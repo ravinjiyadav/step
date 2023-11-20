@@ -1,0 +1,54 @@
+import 'package:flutter/material.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:get/get.dart';
+
+double getWidth([double size = 1.0]) {
+  return Get.width * size;
+}
+
+double getHeight([double size = 1.0]) {
+  return Get.height * size;
+}
+
+Widget sizedboxGetwidth([double width = 0.1]) {
+  return SizedBox(
+    width: Get.width * width,
+  );
+}
+
+Widget sizedboxGetheight([double height = 0.1]) {
+  return SizedBox(
+    height: Get.height * height,
+  );
+}
+
+Widget sizedboxheight(double height) {
+  return SizedBox(
+    height: height.h,
+  );
+}
+
+Widget sizedboxWidth(double width) {
+  return SizedBox(
+    width: width.w,
+  );
+}
+
+BorderRadius borderRadiuscircular(var radius) {
+  return BorderRadius.circular(double.parse(radius.toString()));
+}
+
+
+
+// -----  widgets ------
+
+// Widget containerImage() {
+//   return Container(
+//     width: 50.h,
+//     height: 50.h,
+//     decoration: BoxDecoration(
+//         color: Colors.yellow,
+//         borderRadius: borderRadiuscircular(10),
+//         image: DecorationImage(image: AssetImage(ImageUtility.logo))),
+//   );
+// }

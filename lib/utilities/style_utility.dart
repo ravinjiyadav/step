@@ -1,0 +1,70 @@
+import 'package:flutter/material.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:google_fonts/google_fonts.dart';
+import 'package:step_app/utilities/color_utility.dart';
+import 'package:step_app/utilities/text_size_utility.dart';
+
+class StyleUtility {
+  // static TextStyle buttonTextStyle = GoogleFonts.sora(
+  //     fontWeight: FontWeight.w400,
+  //     //  fontSize: TextSizeUtility.textSize18,
+  //     color: Colors.white);
+
+  static TextStyle buttonTextStyle = GoogleFonts.sora(
+      fontWeight: FontWeight.w400,
+      fontSize: TextSizeUtility.textSize16.sp,
+      color: Colors.white);
+  static TextStyle inputTextStyle = GoogleFonts.sora(
+      fontWeight: FontWeight.w400,
+      fontSize: TextSizeUtility.textSize16.sp,
+      color: Colors.black);
+  static TextStyle hintTextStyle = GoogleFonts.sora(
+      fontWeight: FontWeight.w400,
+      fontSize: TextSizeUtility.textSize16,
+      color: ColorUtility.colorFBF8FF);
+
+  static TextStyle headerTextStyle = GoogleFonts.sora(
+      fontWeight: FontWeight.w400, color: ColorUtility.colorFBF8FF);
+
+  static TextStyle bottomTabTextStyle = GoogleFonts.sora(
+    fontWeight: FontWeight.w400,
+  );
+
+  static TextStyle soraRegularWhiteTextStyle =
+      GoogleFonts.sora(fontWeight: FontWeight.w400, color: Colors.white);
+
+  static TextStyle soraBoldE8E8E8TextStyle = GoogleFonts.sora(
+      fontWeight: FontWeight.w700, color: ColorUtility.colorE8E8E8);
+
+  static TextStyle soraSemiBold2F3034TextStyle = GoogleFonts.sora(
+      fontWeight: FontWeight.w600, color: ColorUtility.color2F3034);
+
+  static TextStyle soraRegular2F3034TextStyle = GoogleFonts.sora(
+      fontWeight: FontWeight.w400, color: ColorUtility.color2F3034);
+
+  static TextStyle soraRegular999999TextStyle = GoogleFonts.sora(
+      fontWeight: FontWeight.w700, color: ColorUtility.color999999);
+
+  //
+
+  static TextStyle ts12white300Soro = GoogleFonts.sora(
+      fontWeight: FontWeight.w300,
+      fontSize: 12.sp,
+      color: ColorUtility.colorD0D0D0);
+
+  static TextStyle ts14white400Soro = GoogleFonts.sora(
+      fontWeight: FontWeight.w400, fontSize: 14.sp, color: Colors.white);
+
+  static TextStyle ts16white400SoroFBF8FF = GoogleFonts.sora(
+      fontWeight: FontWeight.w400,
+      fontSize: 16.sp,
+      color: ColorUtility.colorFBF8FF);
+  static TextStyle ts16white700SoroFBF8FF = GoogleFonts.sora(
+      fontWeight: FontWeight.w700,
+      fontSize: 16.sp,
+      color: ColorUtility.colorFBF8FF);
+  static TextStyle ts15white600SoroFBF8FF = GoogleFonts.sora(
+      fontWeight: FontWeight.w600,
+      fontSize: 15.sp,
+      color: ColorUtility.colorFBF8FF);
+}

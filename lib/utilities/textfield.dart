@@ -1,0 +1,238 @@
+// ignore_for_file: prefer_const_constructors, prefer_typing_uninitialized_variables, unnecessary_null_in_if_null_operators
+
+import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:step_app/utilities/color_utility.dart';
+import 'package:step_app/utilities/style_utility.dart';
+import 'package:step_app/utilities/text_size_utility.dart';
+
+class SimpleTextField extends StatelessWidget {
+  const SimpleTextField({
+    Key? key,
+    required this.controller,
+    required this.hintText,
+    this.textInputType,
+    this.passwordObscure,
+    this.onPrefixIconTap,
+    this.maxLine,
+    this.inputFormatter,
+    this.enabled,
+    this.fillColor,
+    this.suffixImage,
+    this.inputTextHeader,
+    this.hintStyle,
+    this.inputTextStyle,
+    this.labelText,
+    this.star,this.validators
+  }) : super(key: key);
+
+  final TextEditingController controller;
+  final String hintText;
+  final TextInputType? textInputType;
+  final bool? passwordObscure;
+  final int? maxLine;
+  final List<TextInputFormatter>? inputFormatter;
+  final VoidCallback? onPrefixIconTap;
+  final String? suffixImage;
+  final bool? enabled;
+  final String? inputTextHeader;
+  final TextStyle? hintStyle;
+  final bool? star;
+  final fillColor;
+  final TextStyle? inputTextStyle;
+  final  validators;
+  final  labelText;
+
+  @override
+  Widget build(BuildContext context) {
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        inputTextHeader != null
+            ? Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Row(
+                    children: [
+                      Text(
+                        inputTextHeader ?? "",
+                        style: StyleUtility.soraRegularWhiteTextStyle.copyWith(
+                          fontSize: TextSizeUtility.textSize16.sp,
+                          fontWeight: FontWeight.w400
+                        ),
+                        
+                      ),
+                      star ==true ? Text("*",style: StyleUtility.soraRegularWhiteTextStyle.copyWith(
+                          fontSize: TextSizeUtility.textSize16.sp,
+                          color: ColorUtility.colorFC2E2E,
+                          fontWeight: FontWeight.w400 ,)):Container()
+                    ],
+                  ),
+                  SizedBox(
+                    height: 5.h,
+                  ),
+                  Container(
+                    height: 44,
+
+                    alignment:Alignment.center,
+                    child: TextFormField(
+                      obscureText: passwordObscure ?? false,
+                      controller: controller,
+                      textAlign: TextAlign.start,
+                      keyboardType: textInputType ?? TextInputType.text,
+                      maxLines: maxLine ?? 1,
+                      style: inputTextStyle ?? StyleUtility.inputTextStyle,
+                      textAlignVertical: TextAlignVertical.center,
+                      inputFormatters: inputFormatter,
+                      readOnly: enabled ?? false,
+                      validator: validators ?? null,
+                      decoration: InputDecoration(
+                        contentPadding:
+                            EdgeInsets.only(left: 10.w, top: 2.h,right: 10.w),
+                        filled: true,
+                        fillColor: fillColor ?? Colors.transparent,
+                        hintStyle: hintStyle ?? StyleUtility.hintTextStyle,
+                        hintText: hintText,
+                        label: Text(hintText),
+                        labelStyle: StyleUtility.hintTextStyle,
+                        
+                        border: OutlineInputBorder(
+                          borderRadius: BorderRadius.circular(4.r),
+                          borderSide: BorderSide(
+                              color: ColorUtility.colorFBF8FF.withOpacity(0.30),
+                              width: 1),
+                        ),
+                        disabledBorder: OutlineInputBorder(
+                          borderRadius: BorderRadius.circular(10.r),
+                          borderSide: BorderSide(
+                              color: ColorUtility.colorFBF8FF.withOpacity(0.30),
+                              width: 1),
+                        ),
+                        enabledBorder: OutlineInputBorder(
+                          borderRadius: BorderRadius.circular(4.r),
+                          borderSide: BorderSide(
+                              color: ColorUtility.colorFBF8FF.withOpacity(0.30),
+                              width: 1),
+                        ),
+                        focusedBorder: OutlineInputBorder(
+                          borderRadius: BorderRadius.circular(4.r),
+                          borderSide: BorderSide(
+                              color: ColorUtility.colorFBF8FF.withOpacity(0.30),
+                              width: 1),
+                        ),
+                        focusedErrorBorder: OutlineInputBorder(
+                          borderRadius: BorderRadius.circular(4.r),
+                          borderSide: BorderSide(
+                              color: ColorUtility.colorFBF8FF.withOpacity(0.30),
+                              width: 1),
+                        ),
+                        errorBorder: OutlineInputBorder(
+                          borderRadius: BorderRadius.circular(4.r),
+                          borderSide: BorderSide(
+                            color: ColorUtility.color999999,
+                          ),
+                        ),
+                        suffixIcon: suffixImage != null
+                            ? SizedBox(
+                                height: 55.sp,
+                                child: Padding(
+                                  padding: EdgeInsets.symmetric(vertical: 20.sp),
+                                  child: InkWell(
+                                    onTap: onPrefixIconTap,
+                                    child: Image.asset(
+                                      suffixImage!,
+                                      height: 5.h,
+                                      // color: Colors.blue,
+                                    ),
+                                  ),
+                                ),
+                              )
+                            : const SizedBox(),
+                        focusColor: Colors.white,
+                      ),
+                    ),
+                  ),
+                ],
+              )
+            : Container(
+                // height: 55.sp,
+                child: TextFormField(
+                  obscureText: passwordObscure ?? false,
+                  controller: controller,
+                  textAlign: TextAlign.start,
+                  keyboardType: textInputType ?? TextInputType.text,
+                  maxLines: maxLine ?? 1,
+                  style: StyleUtility.inputTextStyle,
+                  textAlignVertical: TextAlignVertical.center,
+                  inputFormatters: inputFormatter,
+                  readOnly: enabled ?? false,
+                  decoration: InputDecoration(
+                    contentPadding: EdgeInsets.only(
+                        left: 20.w, top: 16, bottom: 16, right: 5.w),
+                    filled: true,
+                    fillColor: Colors.white,
+                    hintStyle:hintStyle?? StyleUtility.hintTextStyle,
+                    hintText: hintText,
+                    label: labelText ?? null,
+                    labelStyle: StyleUtility.hintTextStyle,
+                    border: OutlineInputBorder(
+                      borderRadius: BorderRadius.circular(10.r),
+                      borderSide: BorderSide(
+                        color: ColorUtility.colorFBF8FF,
+                      ),
+                    ),
+                    disabledBorder: OutlineInputBorder(
+                      borderRadius: BorderRadius.circular(10.r),
+                      borderSide: BorderSide(
+                        color: ColorUtility.colorFBF8FF,
+                      ),
+                    ),
+                    enabledBorder: OutlineInputBorder(
+                      borderRadius: BorderRadius.circular(10.r),
+                      borderSide: BorderSide(
+                        color: ColorUtility.colorFBF8FF,
+                      ),
+                    ),
+                    focusedBorder: OutlineInputBorder(
+                      borderRadius: BorderRadius.circular(10.r),
+                      borderSide: BorderSide(
+                        color: ColorUtility.colorFBF8FF, // focused color
+                      ),
+                    ),
+                    focusedErrorBorder: OutlineInputBorder(
+                      borderRadius: BorderRadius.circular(10.r),
+                      borderSide: BorderSide(
+                        color: ColorUtility.colorFBF8FF,
+                      ),
+                    ),
+                    errorBorder: OutlineInputBorder(
+                      borderRadius: BorderRadius.circular(10.r),
+                      borderSide: BorderSide(
+                        color: ColorUtility.color999999,
+                      ),
+                    ),
+                    suffixIcon: suffixImage != null
+                        ? SizedBox(
+                            height: 55.sp,
+                            child: Padding(
+                              padding: EdgeInsets.symmetric(vertical: 20.sp),
+                              child: InkWell(
+                                onTap: onPrefixIconTap,
+                                child: Image.asset(
+                                  suffixImage!,
+                                  height: 5.h,
+                                  // color: Colors.blue,
+                                ),
+                              ),
+                            ),
+                          )
+                        : const SizedBox(),
+                    focusColor: Colors.white,
+                  ),
+                ),
+              ),
+      ],
+    );
+  }
+}

@@ -1,0 +1,42 @@
+import 'package:flutter/material.dart';
+
+class ColorUtility {
+  ColorUtility._();
+
+  static const List<Color> blueGradientColor = [
+    ColorUtility.color53CFD2,
+    ColorUtility.color5C65E1,
+    ColorUtility.colorC8219C,
+  ];
+
+  static  List<Color> borderButtonColor = [
+    ColorUtility.color53CFD2.withOpacity(0.10),
+    ColorUtility.color5C65E1.withOpacity(0.10),
+    ColorUtility.colorC8219C.withOpacity(0.10),
+  ];
+  static  List<Color> borderButtonColor20opacity = [
+    ColorUtility.color53CFD2.withOpacity(0.20),
+    ColorUtility.color5C65E1.withOpacity(0.20),
+    ColorUtility.colorC8219C.withOpacity(0.20),
+  ];
+
+  static const Color bgColor = Color(0xFF0E0E0F);
+  static const Color whiteColor = Colors.white;
+  static const Color color53CFD2 = Color(0xFF53CFD2);
+  static const Color color5C65E1 = Color(0xFF5C65E1);
+  static const Color colorC8219C = Color(0xFFC8219C);
+  static const Color colorF1E3FF = Color(0xFFF1E3FF);
+  static const Color colorFBF8FF = Color(0xFFFBF8FF);
+  static const Color colorE8E8E8 = Color(0xFFE8E8E8);
+  static const Color color999999 = Color(0xFF999999);
+  static const Color color20CA3B = Color(0xFF20CA3B);
+  static const Color colorDBDBDB = Color(0xFFDBDBDB);
+  static const Color color2F3034 = Color(0xFF2F3034);
+  static const Color colorFC2E2E = Color(0xFFFC2E2E);
+  static const Color colorD0D0D0 = Color(0xFFD0D0D0);
+  static const Color color0D0D0E = Color(0xFF0D0D0E);
+  static const Color colorFFFFF = Color(0xFFFFFFFF);
+  static  Color borderColor = Colors.grey.withOpacity(0.5);
+
+
+}
