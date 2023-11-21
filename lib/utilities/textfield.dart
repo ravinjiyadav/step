@@ -1,4 +1,4 @@
-// ignore_for_file: prefer_const_constructors, prefer_typing_uninitialized_variables, unnecessary_null_in_if_null_operators
+// ignore_for_file: prefer_const_constructors, prefer_typing_uninitialized_variables, unnecessary_null_in_if_null_operators, avoid_unnecessary_containers
 
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
@@ -8,24 +8,25 @@ import 'package:step_app/utilities/style_utility.dart';
 import 'package:step_app/utilities/text_size_utility.dart';
 
 class SimpleTextField extends StatelessWidget {
-  const SimpleTextField({
-    Key? key,
-    required this.controller,
-    required this.hintText,
-    this.textInputType,
-    this.passwordObscure,
-    this.onPrefixIconTap,
-    this.maxLine,
-    this.inputFormatter,
-    this.enabled,
-    this.fillColor,
-    this.suffixImage,
-    this.inputTextHeader,
-    this.hintStyle,
-    this.inputTextStyle,
-    this.labelText,
-    this.star,this.validators
-  }) : super(key: key);
+  const SimpleTextField(
+      {Key? key,
+      required this.controller,
+      required this.hintText,
+      this.textInputType,
+      this.passwordObscure,
+      this.onPrefixIconTap,
+      this.maxLine,
+      this.inputFormatter,
+      this.enabled,
+      this.fillColor,
+      this.suffixImage,
+      this.inputTextHeader,
+      this.hintStyle,
+      this.inputTextStyle,
+      this.labelText,
+      this.star,
+      this.validators})
+      : super(key: key);
 
   final TextEditingController controller;
   final String hintText;
@@ -41,8 +42,8 @@ class SimpleTextField extends StatelessWidget {
   final bool? star;
   final fillColor;
   final TextStyle? inputTextStyle;
-  final  validators;
-  final  labelText;
+  final validators;
+  final labelText;
 
   @override
   Widget build(BuildContext context) {
@@ -51,22 +52,25 @@ class SimpleTextField extends StatelessWidget {
       children: [
         inputTextHeader != null
             ? Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
+                crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   Row(
                     children: [
                       Text(
                         inputTextHeader ?? "",
                         style: StyleUtility.soraRegularWhiteTextStyle.copyWith(
-                          fontSize: TextSizeUtility.textSize16.sp,
-                          fontWeight: FontWeight.w400
-                        ),
-                        
+                            fontSize: TextSizeUtility.textSize16.sp,
+                            fontWeight: FontWeight.w400),
                       ),
-                      star ==true ? Text("*",style: StyleUtility.soraRegularWhiteTextStyle.copyWith(
-                          fontSize: TextSizeUtility.textSize16.sp,
-                          color: ColorUtility.colorFC2E2E,
-                          fontWeight: FontWeight.w400 ,)):Container()
+                      star == true
+                          ? Text("*",
+                              style: StyleUtility.soraRegularWhiteTextStyle
+                                  .copyWith(
+                                fontSize: TextSizeUtility.textSize16.sp,
+                                color: ColorUtility.colorFC2E2E,
+                                fontWeight: FontWeight.w400,
+                              ))
+                          : Container()
                     ],
                   ),
                   SizedBox(
@@ -74,8 +78,7 @@ class SimpleTextField extends StatelessWidget {
                   ),
                   Container(
                     height: 44,
-
-                    alignment:Alignment.center,
+                    alignment: Alignment.center,
                     child: TextFormField(
                       obscureText: passwordObscure ?? false,
                       controller: controller,
@@ -89,14 +92,13 @@ class SimpleTextField extends StatelessWidget {
                       validator: validators ?? null,
                       decoration: InputDecoration(
                         contentPadding:
-                            EdgeInsets.only(left: 10.w, top: 2.h,right: 10.w),
+                            EdgeInsets.only(left: 10.w, top: 2.h, right: 10.w),
                         filled: true,
                         fillColor: fillColor ?? Colors.transparent,
                         hintStyle: hintStyle ?? StyleUtility.hintTextStyle,
                         hintText: hintText,
                         label: Text(hintText),
                         labelStyle: StyleUtility.hintTextStyle,
-                        
                         border: OutlineInputBorder(
                           borderRadius: BorderRadius.circular(4.r),
                           borderSide: BorderSide(
@@ -137,7 +139,8 @@ class SimpleTextField extends StatelessWidget {
                             ? SizedBox(
                                 height: 55.sp,
                                 child: Padding(
-                                  padding: EdgeInsets.symmetric(vertical: 20.sp),
+                                  padding:
+                                      EdgeInsets.symmetric(vertical: 20.sp),
                                   child: InkWell(
                                     onTap: onPrefixIconTap,
                                     child: Image.asset(
@@ -172,7 +175,7 @@ class SimpleTextField extends StatelessWidget {
                         left: 20.w, top: 16, bottom: 16, right: 5.w),
                     filled: true,
                     fillColor: Colors.white,
-                    hintStyle:hintStyle?? StyleUtility.hintTextStyle,
+                    hintStyle: hintStyle ?? StyleUtility.hintTextStyle,
                     hintText: hintText,
                     label: labelText ?? null,
                     labelStyle: StyleUtility.hintTextStyle,

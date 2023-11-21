@@ -1,16 +1,16 @@
 import 'package:get/get.dart';
 import 'package:step_app/bindings/bottom_nav_bar_binding.dart';
-import 'package:step_app/bottomNavigation/bottom_navigation.dart';
-import 'package:step_app/modules/intro/intro_screen.dart';
-import 'package:step_app/modules/settings/edit_profile/edit_profile_screen.dart';
-import 'package:step_app/modules/settings/help_and_support_screen.dart';
-import 'package:step_app/modules/settings/howItWork/how_it_work_screen.dart';
-import 'package:step_app/modules/settings/matching_bonus/matching_bonus_screen.dart';
-import 'package:step_app/modules/settings/privacyPolicy/privacy_policy_screen.dart';
-import 'package:step_app/modules/settings/referralSystem/referral_system_screen.dart';
-import 'package:step_app/modules/settings/setting/setting_screen.dart';
-import 'package:step_app/modules/settings/termCondition/term_condition_screen.dart';
-import 'package:step_app/modules/splash/splash_screen.dart';
+import 'package:step_app/screens/bottomNavigation/bottom_navigation.dart';
+import 'package:step_app/screens/auth/intro/intro_screen.dart';
+import 'package:step_app/screens/bottomNavigation/settings/edit_profile/edit_profile_screen.dart';
+import 'package:step_app/screens/bottomNavigation/settings/help_and_support_screen.dart';
+import 'package:step_app/screens/bottomNavigation/settings/howItWork/how_it_work_screen.dart';
+import 'package:step_app/screens/bottomNavigation/settings/matching_bonus/matching_bonus_screen.dart';
+import 'package:step_app/screens/bottomNavigation/settings/privacyPolicy/privacy_policy_screen.dart';
+import 'package:step_app/screens/bottomNavigation/settings/referralSystem/referral_system_screen.dart';
+import 'package:step_app/screens/bottomNavigation/settings/setting/setting_screen.dart';
+import 'package:step_app/screens/bottomNavigation/settings/termCondition/term_condition_screen.dart';
+import 'package:step_app/screens/auth/splash/splash_screen.dart';
 import 'package:step_app/routes/route_name.dart';
 
 class Routes {
