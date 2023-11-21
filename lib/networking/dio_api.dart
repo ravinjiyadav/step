@@ -1,0 +1,36 @@
+// ignore_for_file: empty_catches
+
+import 'package:dio/dio.dart';
+
+class DioAPI {
+  static Dio? _dio;
+
+  // static int timerRunSecond = 8;
+  // static String androidPackageName = 'com.blockduelers.premium_dio';
+  // static String iosPackageName = 'com.blockduelers.premium_dio';
+
+  // ----- testing server ----
+
+  static String baseURL = "https://www.espsofttechnologies.com/stepApi/user";
+  static String imageBaseURL = 'https://www.espsofttechnologies.com//uploads/';
+
+  // -----
+
+  // ----- production url
+
+  // static String baseURL = "https://app.centurycoin.io/api";
+  // static String imageBaseURL = 'https://app.centurycoin.io/api/uploads/';
+
+  // -----
+
+  static Dio? getDioInstance() {
+    try {
+      if (_dio == null) {
+        _dio = Dio();
+        _dio!.options.baseUrl = baseURL;
+      }
+    } catch (err) {}
+
+    return _dio;
+  }
+}

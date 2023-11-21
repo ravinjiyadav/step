@@ -1,0 +1,168 @@
+// ignore_for_file: avoid_print, prefer_const_constructors
+import 'dart:convert';
+import 'package:dio/dio.dart';
+import 'package:get/instance_manager.dart';
+import 'package:step_app/user_controller/user_controller.dart';
+import 'package:step_app/utilities/common_method.dart';
+import 'package:step_app/utilities/const_funtions.dart';
+import 'dio_api.dart';
+
+class NetworkCalls {
+  static final UserController _userController = Get.find();
+
+  static Future<void> isSesssionExpired(Response res) async {
+    bool isSessionExpire = false;
+
+    if (res.statusCode == 403 && isSessionExpire == false) {
+      isSessionExpire = true;
+
+      CommonMethod.showSuccessToast(
+          msg: "Session Expire code ${res.statusCode}", isSuccess: false);
+      _userController.userLogout('Session Expired', isfcmApiRun: false);
+      await Future.delayed(Duration(seconds: 100));
+      isSessionExpire = false;
+    }
+  }
+
+  static Future<Map> getRequest(String path,
+      {Map<String, dynamic>? queryParameter,
+      CancelToken? cancelToken,
+      bool isPrint = true}) async {
+    Map res = {
+      "success": false,
+      "msg": "Something went wrong, please try agian later!!!",
+    };
+    try {
+      final Dio? dio = DioAPI.getDioInstance();
+      final Response response = await dio!.get(
+        path,
+        queryParameters: queryParameter,
+        options: Options(
+          headers: {"authorization": _userController.userData.value.jwtToken},
+          responseType: ResponseType.json,
+          validateStatus: (int? status) {
+            return true;
+          },
+        ),
+        cancelToken: cancelToken,
+      );
+
+      if (isPrint) {
+        await isSesssionExpired(response);
+        printDebugCustom(
+            'get jwt token ==>${_userController.userData.value.jwtToken}');
+        printDebugCustom(
+            'get api path ===> ${DioAPI.baseURL}$path, peram ==>$queryParameter, response ===> ${response.data}');
+      } else {
+        printDebugCustom(
+            ' get api run in loop path ===> ${DioAPI.baseURL}$path,');
+      }
+
+      res = response.data;
+    } catch (err) {
+      // printDebugCustom(
+      //     'eroor print ==> get api path ===> ${DioAPI.baseURL}$path, queryParameters ==>$queryParameter, err ==>${err.toString()}');
+      return res;
+    }
+
+    return res;
+  }
+
+  static Future<Map> postRequest(String path,
+      {Map<String, dynamic>? queryParam,
+      dynamic perms,
+      CancelToken? cancelToken,
+      bool isPrint = true}) async {
+    Map res = {
+      "success": false,
+      "msg": "Something went wrong, please try again later!!!",
+    };
+
+    try {
+      final Dio? dio = DioAPI.getDioInstance();
+
+      final Response response = await dio!.post(
+        path,
+        data: perms,
+        options: Options(
+          headers: {"authorization": _userController.userData.value.jwtToken},
+          responseType: ResponseType.json,
+          validateStatus: (int? status) {
+            return true;
+          },
+        ),
+        cancelToken: cancelToken,
+      );
+
+      if (isPrint) {
+        await isSesssionExpired(response);
+        printDebugCustom(
+            'post jwt token ==>${_userController.userData.value.jwtToken}');
+        printDebugCustom(
+            'post api path ===> ${DioAPI.baseURL}$path, peram ==> $perms, queryParam ==> $queryParam , response ===> ${response.data}');
+      } else {
+        printDebugCustom(
+            'post api run in loop path ===> ${DioAPI.baseURL}$path,');
+      }
+
+      res = response.data;
+    } catch (err) {
+      return res;
+    }
+
+    return res;
+  }
+
+// api call
+
+  static Future<Map> privacyPolicy() async {
+    const String path = "/getcms?show=privacypolicy";
+    return await getRequest(path);
+  }
+
+  static Future<Map> login(Map<String, dynamic> data) async {
+    const String path = "/userLogin";
+    return await postRequest(path, perms: jsonEncode(data));
+  }
+
+  // static Future<Map> updateUserProfile(Map<String, dynamic> data) async {
+  //   const String path = "/UpdateUserProfile";
+  //   return await postRequest(path, perms: FormData.fromMap(data));
+  // }
+
+  // static Future<Map> orderExchBook(
+  //     Map<String, dynamic> data, bool isPrint) async {
+  //   const String path = "/orderExchBook";
+  //   return await postRequest(path, perms: jsonEncode(data), isPrint: isPrint);
+  // }
+
+  // static Future<Map> updateFCMToken(Map<String, dynamic> data) async {
+  //   const String path = "/updateFCMToken";
+  //   return await postRequest(path, perms: jsonEncode(data));
+  // }
+
+  // static Future<Map> getAllOrderList(bool isPrint) async {
+  //   const String path = "/getAllOrderList";
+  //   return await getRequest(path, isPrint: isPrint);
+  // }
+
+  // static Future<Map> referralSignUpBonusHistory() async {
+  //   const String path = "/referralSignUpBonusHistory";
+  //   return await getRequest(path);
+  // }
+
+  // static Future<Map> marketplaceCategory(String pathcome) async {
+  //   String path = pathcome;
+  //   return await getRequest(path);
+  // }
+
+  // static Future<Map> updateProfile(Map<String, dynamic> data) async {
+  //   const String path = "/updateProfile";
+  //   return await postRequest(path, perms: FormData.fromMap(data));
+  // }
+
+  // static Future<Map> submitUpiWithdrawRequest(Map<String, dynamic> data) async {
+  //   const String path = "/submitUpiWithdrawRequest";
+  //   return await postRequest(path, perms: jsonEncode(data));
+  // }
+}

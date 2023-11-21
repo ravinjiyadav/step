@@ -1,3 +1,4 @@
+import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
@@ -36,6 +37,12 @@ Widget sizedboxWidth(double width) {
 
 BorderRadius borderRadiuscircular(var radius) {
   return BorderRadius.circular(double.parse(radius.toString()));
+}
+
+printDebugCustom(dynamic text) {
+  if (kDebugMode) {
+    print(text.toString());
+  }
 }
 
 

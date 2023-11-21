@@ -20,6 +20,6 @@ class TextSizeUtility {
 
   static double textSize40 = 40;
   // --
-  static double scafoldPadding = 20;
+  static double scafoldPadding = 20.h;
   static double itemBorderRadius12 = 10.r;
 }

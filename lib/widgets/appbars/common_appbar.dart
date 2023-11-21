@@ -1,11 +1,18 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:step_app/utilities/color_utility.dart';
 
 import '../../utilities/style_utility.dart';
 
-AppBar appbarOnlyTitleCenter(String titleText) {
+AppBar appbarOnlyTitleCenter(String titleText, {bool centerTitle = true}) {
   return AppBar(
-    centerTitle: true,
+    centerTitle: centerTitle,
     backgroundColor: Colors.transparent,
+    leading: Icon(
+      Icons.arrow_back_ios,
+      color: ColorUtility.whiteColor,
+      size: 20.h,
+    ),
     title: Text(
       titleText,
       style: StyleUtility.soraRegularWhiteTextStyle,

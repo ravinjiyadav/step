@@ -3,16 +3,20 @@
 import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:get/get.dart';
+import 'package:step_app/routes/app_routes.dart';
+import 'package:step_app/screens/auth/connect%20wallet/connectwallet_controller.dart';
 import 'package:step_app/screens/auth/selectCountry/select_country_screen.dart';
-import 'package:step_app/screens/bottomNavigation/settings/termCondition/term_condition_screen.dart';
 import 'package:step_app/utilities/enum.dart';
 import 'package:step_app/utilities/image_utility.dart';
 import 'package:step_app/utilities/style_utility.dart';
 import 'package:step_app/utilities/text_size_utility.dart';
 import 'package:step_app/widgets/buttons/custom_button.dart';
 
-class IntroScreen extends StatelessWidget {
-  const IntroScreen({super.key});
+class ConnectWalletScreen extends StatelessWidget {
+  ConnectWalletScreen({super.key});
+
+  final ConnectWalletController controller = Get.find();
 
   @override
   Widget build(BuildContext context) {
@@ -87,11 +91,7 @@ class IntroScreen extends StatelessWidget {
                         ),
                         recognizer: TapGestureRecognizer()
                           ..onTap = () {
-                            Navigator.push(
-                                context,
-                                MaterialPageRoute(
-                                    builder: (context) =>
-                                        TermConditionScreen()));
+                            Routes.termConditionScreen();
                             // Single tapped.
                           },
                       ),
@@ -110,6 +110,7 @@ class IntroScreen extends StatelessWidget {
                         recognizer: TapGestureRecognizer()
                           ..onTap = () {
                             // Single tapped.
+                            Routes.htmViewScreen();
                           },
                       ),
                     ],
