@@ -8,13 +8,18 @@ class ColorUtility {
     ColorUtility.color5C65E1,
     ColorUtility.colorC8219C,
   ];
+  static List<Color> blueGradientColorDisable = [
+    ColorUtility.color53CFD2.withOpacity(0.5),
+    ColorUtility.color5C65E1.withOpacity(0.5),
+    ColorUtility.colorC8219C.withOpacity(0.5)
+  ];
 
-  static  List<Color> borderButtonColor = [
+  static List<Color> borderButtonColor = [
     ColorUtility.color53CFD2.withOpacity(0.10),
     ColorUtility.color5C65E1.withOpacity(0.10),
     ColorUtility.colorC8219C.withOpacity(0.10),
   ];
-  static  List<Color> borderButtonColor20opacity = [
+  static List<Color> borderButtonColor20opacity = [
     ColorUtility.color53CFD2.withOpacity(0.20),
     ColorUtility.color5C65E1.withOpacity(0.20),
     ColorUtility.colorC8219C.withOpacity(0.20),
@@ -36,7 +41,5 @@ class ColorUtility {
   static const Color colorD0D0D0 = Color(0xFFD0D0D0);
   static const Color color0D0D0E = Color(0xFF0D0D0E);
   static const Color colorFFFFF = Color(0xFFFFFFFF);
-  static  Color borderColor = Colors.grey.withOpacity(0.5);
-
-
+  static Color borderColor = Colors.grey.withOpacity(0.5);
 }

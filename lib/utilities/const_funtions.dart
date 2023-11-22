@@ -45,6 +45,10 @@ printDebugCustom(dynamic text) {
   }
 }
 
+DecorationImage decorationAssetImage(String assetPath) {
+  return DecorationImage(image: AssetImage(assetPath), fit: BoxFit.fill);
+}
+
 
 
 // -----  widgets ------

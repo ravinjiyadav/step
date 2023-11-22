@@ -1,7 +1,11 @@
 class RouteName {
   // screens
+
+  // -- auth
   static const String splashScreen = "/";
   static const String connectWalletScreen = "/connectWalletScreen";
+  static const String selectCountryScreen = "/SelectCountryScreen";
+  static const String signUpSceen = "/SignUpSceen";
   static const String bottomBarScreen = "/bottomBarScreen";
   static const String settingScreen = "/settingScreen";
   static const String termConditionScreen = "/termConditionScreen";

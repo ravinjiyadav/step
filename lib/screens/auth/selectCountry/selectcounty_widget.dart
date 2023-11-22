@@ -1,0 +1,68 @@
+import 'package:flutter/material.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:get/get.dart';
+import 'package:step_app/models/country_model.dart';
+import 'package:step_app/screens/auth/selectCountry/select_country_controller.dart';
+import 'package:step_app/utilities/color_utility.dart';
+import 'package:step_app/utilities/style_utility.dart';
+import 'package:step_app/utilities/text_size_utility.dart';
+
+Widget appBarCountry() {
+  return Padding(
+    padding: EdgeInsets.symmetric(horizontal: 16.w),
+    child: Text(
+      "Select your Country",
+      style: StyleUtility.soraSemiBold2F3034TextStyle
+          .copyWith(fontSize: TextSizeUtility.textSize16.sp),
+    ),
+  );
+}
+
+Widget countryList(SelectCountryController controller) {
+  return Expanded(
+    child: ListView.builder(
+      padding: EdgeInsets.only(bottom: 25.h),
+      itemCount: controller.countryList.length,
+      itemBuilder: (context, index) {
+        return Obx(() {
+          CountryModel countryModel = controller.countryList[index];
+
+          bool isSelected =
+              controller.selectedCountyId.value == countryModel.id;
+
+          return GestureDetector(
+            onTap: () {
+              controller.selectedCountyId.value = countryModel.id;
+            },
+            child: Container(
+              margin: EdgeInsets.symmetric(
+                  horizontal: TextSizeUtility.scafoldPadding),
+              color: isSelected
+                  ? ColorUtility.colorF1E3FF
+                  : ColorUtility.colorFBF8FF,
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Container(
+                    margin: EdgeInsets.only(top: 16.h, bottom: 16.h),
+                    padding: EdgeInsets.symmetric(horizontal: 16.w),
+                    child: Text(
+                      countryModel.name,
+                      style: StyleUtility.soraSemiBold2F3034TextStyle
+                          .copyWith(fontSize: TextSizeUtility.textSize16.sp),
+                    ),
+                  ),
+                  Container(
+                    height: 1,
+                    width: MediaQuery.of(context).size.width,
+                    color: ColorUtility.borderColor,
+                  ),
+                ],
+              ),
+            ),
+          );
+        });
+      },
+    ),
+  );
+}

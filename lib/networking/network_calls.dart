@@ -120,9 +120,19 @@ class NetworkCalls {
     return await getRequest(path);
   }
 
-  static Future<Map> login(Map<String, dynamic> data) async {
-    const String path = "/userLogin";
+  static Future<Map> getcountrylist() async {
+    const String path = "/getcountrylist";
+    return await getRequest(path);
+  }
+
+  static Future<Map> applogin(Map<String, dynamic> data) async {
+    const String path = "/applogin";
     return await postRequest(path, perms: jsonEncode(data));
+  }
+
+  static Future<Map> updatecountry(int countryId) async {
+    String path = "/updatecountry?id=$countryId";
+    return await getRequest(path);
   }
 
   // static Future<Map> updateUserProfile(Map<String, dynamic> data) async {

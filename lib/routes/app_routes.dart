@@ -1,9 +1,15 @@
+// ignore_for_file: prefer_const_constructors
+
 import 'package:get/get.dart';
 import 'package:step_app/bindings/bottom_nav_bar_binding.dart';
 import 'package:step_app/bindings/connectwallet_binding.dart';
 import 'package:step_app/bindings/htmlview_binding.dart';
+import 'package:step_app/bindings/select_country_binding.dart';
+import 'package:step_app/bindings/signUp_binding.dart';
 import 'package:step_app/bindings/splash_binding.dart';
 import 'package:step_app/bindings/term_condition_binding.dart';
+import 'package:step_app/screens/auth/selectCountry/select_country_screen.dart';
+import 'package:step_app/screens/auth/signup/signup_screen.dart';
 import 'package:step_app/screens/bottomNavigation/bottom_navigation.dart';
 import 'package:step_app/screens/auth/connect%20wallet/connectwallet_screen.dart';
 import 'package:step_app/screens/bottomNavigation/settings/edit_profile/edit_profile_screen.dart';
@@ -32,6 +38,20 @@ class Routes {
       page: () => ConnectWalletScreen(),
       popGesture: true,
       binding: ConnectWalletBinding(),
+      showCupertinoParallax: true,
+    ),
+    GetPage(
+      name: RouteName.selectCountryScreen,
+      page: () => SelectCountryScreen(),
+      popGesture: true,
+      binding: SelectCountryBinding(),
+      showCupertinoParallax: true,
+    ),
+    GetPage(
+      name: RouteName.signUpSceen,
+      page: () => SignUpSceen(),
+      popGesture: true,
+      binding: SignUpBinding(),
       showCupertinoParallax: true,
     ),
     GetPage(
@@ -112,6 +132,14 @@ class Routes {
 
   static Future<void> connectWalletScreen() async {
     return await Get.offAllNamed(RouteName.connectWalletScreen);
+  }
+
+  static Future<void> selectCountryScreen() async {
+    return await Get.toNamed(RouteName.selectCountryScreen);
+  }
+
+  static Future<void> signUpSceen() async {
+    return await Get.toNamed(RouteName.signUpSceen);
   }
 
   static Future<void> bottomBarScreen() async {

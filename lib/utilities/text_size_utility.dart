@@ -1,8 +1,6 @@
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 class TextSizeUtility {
-  static double buttonHeight = 48;
-
   static double textSize9 = 9;
   static double textSize10 = 10;
   static double textSize12 = 12;
@@ -20,6 +18,10 @@ class TextSizeUtility {
 
   static double textSize40 = 40;
   // --
-  static double scafoldPadding = 20.h;
+  static double buttonHeight = 48.h;
+  static double btnBorderRadius = 12.sp;
+
+  static double scafoldPadding = 16.h;
+
   static double itemBorderRadius12 = 10.r;
 }
