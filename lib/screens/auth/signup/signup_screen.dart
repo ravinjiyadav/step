@@ -1,16 +1,16 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
+import 'package:step_app/screens/auth/signup/signup_controller.dart';
 import 'package:step_app/screens/auth/signup/signup_widgets.dart';
 import 'package:step_app/utilities/color_utility.dart';
 import 'package:step_app/utilities/const_funtions.dart';
 import 'package:step_app/utilities/image_utility.dart';
-import 'package:step_app/utilities/style_utility.dart';
 import 'package:step_app/utilities/text_size_utility.dart';
 
 class SignUpSceen extends StatelessWidget {
-  const SignUpSceen({Key? key}) : super(key: key);
-
+  SignUpSceen({Key? key}) : super(key: key);
+  final SignUpController controller = Get.find();
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -34,15 +34,33 @@ class SignUpSceen extends StatelessWidget {
             margin: EdgeInsets.symmetric(
                 horizontal: TextSizeUtility.scafoldPadding),
             width: getWidth(),
-            height: getHeight(0.7),
+            padding: EdgeInsets.symmetric(horizontal: 16.w),
             decoration: BoxDecoration(
                 borderRadius: BorderRadius.circular(16.r),
                 image: decorationAssetImage(ImageUtility.signupBg)),
             child: Column(
+              crossAxisAlignment: CrossAxisAlignment.center,
               children: [
-                sizedboxheight(24),
+                sizedboxheight(20),
                 signupHeaderText(),
-                sizedboxheight(24),
+                sizedboxheight(12),
+                pleaseConnectWithMetamaskBtn(),
+                Form(
+                    child: Column(
+                  children: [
+                    sizedboxheight(25),
+                    emailTextFieldSignup(controller),
+                    sizedboxheight(16),
+                    passwordTextFieldSignUp(controller),
+                    sizedboxheight(16),
+                    cnfPasswordTextFieldSignUp(controller),
+                    sizedboxheight(16),
+                    referralIdTextFieldSignUp(controller),
+                    sizedboxheight(30),
+                    connectWalletBtnSignup(controller),
+                    sizedboxheight(20),
+                  ],
+                ))
               ],
             ),
           )

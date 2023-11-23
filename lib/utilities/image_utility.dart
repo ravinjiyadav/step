@@ -52,4 +52,5 @@ class ImageUtility {
   static const String logOutIcon = 'assets/icons/logout_icon.png';
   static const String copy = 'assets/icons/copy.png';
   static const String camera = 'assets/icons/camera.png';
+  static const String metamask = 'assets/icons/metamask.png';
 }
