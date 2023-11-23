@@ -19,4 +19,8 @@ class RouteName {
   // widgets
 
   static const String htmViewScreen = "/htmViewScreen";
+  static const String webViewScreenTermCondition =
+      "/webViewScreen-termCondition";
+  static const String webViewScreenPrivacyPolicy =
+      "/webViewScreenPrivacyPolicy";
 }

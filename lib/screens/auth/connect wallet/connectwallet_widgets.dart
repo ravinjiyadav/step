@@ -2,10 +2,8 @@ import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/widgets.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:get/get.dart';
 import 'package:step_app/routes/app_routes.dart';
 import 'package:step_app/screens/auth/connect%20wallet/connectwallet_controller.dart';
-import 'package:step_app/screens/auth/selectCountry/select_country_screen.dart';
 import 'package:step_app/utilities/const_funtions.dart';
 import 'package:step_app/utilities/enum.dart';
 import 'package:step_app/utilities/image_utility.dart';
@@ -90,8 +88,8 @@ mixin LoginScreenWidgets {
                   ),
                   recognizer: TapGestureRecognizer()
                     ..onTap = () {
-                      Routes.termConditionScreen();
-                      // Single tapped.
+                      // Routes.termConditionScreen();
+                      Routes.webViewScreenTermCondition();
                     },
                 ),
                 TextSpan(
@@ -109,7 +107,7 @@ mixin LoginScreenWidgets {
                   recognizer: TapGestureRecognizer()
                     ..onTap = () {
                       // Single tapped.
-                      Routes.htmViewScreen();
+                      Routes.webViewScreenPrivacyPolicy();
                     },
                 ),
               ],

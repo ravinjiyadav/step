@@ -27,44 +27,57 @@ class SignUpSceen extends StatelessWidget {
           ),
         ),
       ),
-      body: Column(
-        children: [
-          sizedboxGetheight(0.05),
-          Container(
-            margin: EdgeInsets.symmetric(
-                horizontal: TextSizeUtility.scafoldPadding),
-            width: getWidth(),
-            padding: EdgeInsets.symmetric(horizontal: 16.w),
-            decoration: BoxDecoration(
-                borderRadius: BorderRadius.circular(16.r),
-                image: decorationAssetImage(ImageUtility.signupBg)),
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.center,
-              children: [
-                sizedboxheight(20),
-                signupHeaderText(),
-                sizedboxheight(12),
-                pleaseConnectWithMetamaskBtn(),
-                Form(
-                    child: Column(
-                  children: [
-                    sizedboxheight(25),
-                    emailTextFieldSignup(controller),
-                    sizedboxheight(16),
-                    passwordTextFieldSignUp(controller),
-                    sizedboxheight(16),
-                    cnfPasswordTextFieldSignUp(controller),
-                    sizedboxheight(16),
-                    referralIdTextFieldSignUp(controller),
-                    sizedboxheight(30),
-                    connectWalletBtnSignup(controller),
-                    sizedboxheight(20),
-                  ],
-                ))
-              ],
-            ),
-          )
-        ],
+      body: SingleChildScrollView(
+        child: Column(
+          children: [
+            sizedboxGetheight(0.05),
+            Container(
+              margin: EdgeInsets.symmetric(
+                  horizontal: TextSizeUtility.scafoldPadding),
+              width: getWidth(),
+              padding: EdgeInsets.symmetric(horizontal: 16.w),
+              decoration: BoxDecoration(
+                  borderRadius: BorderRadius.circular(16.r),
+                  image: decorationAssetImage(ImageUtility.signupBg)),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.center,
+                children: [
+                  sizedboxheight(20),
+                  signupHeaderText(),
+                  Obx(
+                    () => controller.userWalletConnect.value
+                        ? Container()
+                        : Column(
+                            children: [
+                              sizedboxheight(12),
+                              pleaseConnectWithMetamaskBtn(controller),
+                            ],
+                          ),
+                  ),
+                  Form(
+                      key: controller.signupformKey,
+                      child: SingleChildScrollView(
+                        child: Column(
+                          children: [
+                            sizedboxheight(25),
+                            emailTextFieldSignup(controller),
+                            sizedboxheight(16),
+                            passwordTextFieldSignUp(controller),
+                            sizedboxheight(16),
+                            cnfPasswordTextFieldSignUp(controller),
+                            sizedboxheight(16),
+                            referralIdTextFieldSignUp(controller),
+                            sizedboxheight(30),
+                            connectWalletBtnSignup(controller),
+                            sizedboxheight(20),
+                          ],
+                        ),
+                      ))
+                ],
+              ),
+            )
+          ],
+        ),
       ),
     );
   }

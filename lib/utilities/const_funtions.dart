@@ -49,6 +49,10 @@ DecorationImage decorationAssetImage(String assetPath) {
   return DecorationImage(image: AssetImage(assetPath), fit: BoxFit.fill);
 }
 
+removeFocusTwo({BuildContext? context}) {
+  FocusScope.of(context ?? Get.context!).requestFocus(FocusNode());
+}
+
 
 
 // -----  widgets ------

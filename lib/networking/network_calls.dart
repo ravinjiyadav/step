@@ -130,6 +130,11 @@ class NetworkCalls {
     return await postRequest(path, perms: jsonEncode(data));
   }
 
+  static Future<Map> userRegister(Map<String, dynamic> data) async {
+    const String path = "/userRegister";
+    return await postRequest(path, perms: jsonEncode(data));
+  }
+
   static Future<Map> updatecountry(int countryId) async {
     String path = "/updatecountry?id=$countryId";
     return await getRequest(path);

@@ -18,7 +18,7 @@ Widget signupHeaderText() {
   );
 }
 
-Widget pleaseConnectWithMetamaskBtn() {
+Widget pleaseConnectWithMetamaskBtn(SignUpController controller) {
   return Row(
     mainAxisAlignment: MainAxisAlignment.center,
     children: [
@@ -28,7 +28,9 @@ Widget pleaseConnectWithMetamaskBtn() {
         child: Image.asset(ImageUtility.metamask),
       ),
       sizedboxWidth(5),
-      textButtonCustom("Please Connect metamask", onPressed: () {})
+      textButtonCustom("Please Connect metamask", onPressed: () {
+        controller.connectWalletBtnClick();
+      })
     ],
   );
 }
@@ -77,7 +79,7 @@ Widget connectWalletBtnSignup(SignUpController controller) {
   return CustomButton(
     buttonText: "Connect Wallet",
     onTap: () async {
-      await controller.connectWalletBtnClick();
+      await controller.signupBtnClick();
     },
   );
 }

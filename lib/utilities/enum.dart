@@ -1,1 +1,3 @@
-enum ButtonType {borderType}
+enum ButtonType { borderType }
+
+enum PageType { termcondWebview, privecyPolicyWebview }

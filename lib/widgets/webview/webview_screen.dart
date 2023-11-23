@@ -1,0 +1,23 @@
+// ignore_for_file: prefer_const_constructors
+
+import 'package:flutter/material.dart';
+import 'package:get/get.dart';
+import 'package:step_app/widgets/appbars/common_appbar.dart';
+import 'package:step_app/widgets/webview/webview_controller.dart';
+import 'package:webview_flutter/webview_flutter.dart';
+
+class WebViewScreen extends StatelessWidget {
+  WebViewScreen({Key? key}) : super(key: key);
+
+  final WebViewScreenController controller = Get.find();
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      appBar: appbarOnlyTitleCenter("Privacy Policy", centerTitle: false),
+      body: controller.webviewcontroller == null
+          ? Container()
+          : WebViewWidget(controller: controller.webviewcontroller!),
+    );
+  }
+}

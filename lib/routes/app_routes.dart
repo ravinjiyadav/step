@@ -8,6 +8,7 @@ import 'package:step_app/bindings/select_country_binding.dart';
 import 'package:step_app/bindings/signUp_binding.dart';
 import 'package:step_app/bindings/splash_binding.dart';
 import 'package:step_app/bindings/term_condition_binding.dart';
+import 'package:step_app/bindings/webview_buinding.dart';
 import 'package:step_app/screens/auth/selectCountry/select_country_screen.dart';
 import 'package:step_app/screens/auth/signup/signup_screen.dart';
 import 'package:step_app/screens/bottomNavigation/bottom_navigation.dart';
@@ -22,7 +23,9 @@ import 'package:step_app/screens/bottomNavigation/settings/setting/setting_scree
 import 'package:step_app/screens/bottomNavigation/settings/termCondition/term_condition_screen.dart';
 import 'package:step_app/screens/auth/splash/splash_screen.dart';
 import 'package:step_app/routes/route_name.dart';
+import 'package:step_app/utilities/enum.dart';
 import 'package:step_app/widgets/htmlview/htmlview_screen.dart';
+import 'package:step_app/widgets/webview/webview_screen.dart';
 
 class Routes {
   static final List<GetPage<dynamic>> getPages = [
@@ -80,6 +83,20 @@ class Routes {
       page: () => HtmlViewScreen(),
       popGesture: true,
       binding: HtmlViewBinding(),
+      showCupertinoParallax: true,
+    ),
+    GetPage(
+      name: RouteName.webViewScreenTermCondition,
+      page: () => WebViewScreen(),
+      popGesture: true,
+      binding: WebViewBinding(PageType.termcondWebview),
+      showCupertinoParallax: true,
+    ),
+    GetPage(
+      name: RouteName.webViewScreenPrivacyPolicy,
+      page: () => WebViewScreen(),
+      popGesture: true,
+      binding: WebViewBinding(PageType.privecyPolicyWebview),
       showCupertinoParallax: true,
     ),
     GetPage(
@@ -180,5 +197,13 @@ class Routes {
 
   static Future<void> htmViewScreen() async {
     return await Get.toNamed(RouteName.htmViewScreen);
+  }
+
+  static Future<void> webViewScreenTermCondition() async {
+    return await Get.toNamed(RouteName.webViewScreenTermCondition);
+  }
+
+  static Future<void> webViewScreenPrivacyPolicy() async {
+    return await Get.toNamed(RouteName.webViewScreenPrivacyPolicy);
   }
 }

@@ -12,7 +12,8 @@ class ConnectWalletController extends GetxController {
   Future<void> connectWalletBtnClick() async {
     if (termCondCheckBox.value == false) {
       CommonMethod.showSuccessToast(
-          msg: "Please Check Terms & Condition and Privacy Policy");
+          msg: "Please Check Terms & Condition and Privacy Policy",
+          isSuccess: false);
     }
 
     //
