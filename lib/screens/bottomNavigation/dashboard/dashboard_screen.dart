@@ -1,26 +1,152 @@
 // ignore_for_file: prefer_const_literals_to_create_immutables, prefer_const_constructors
 import 'package:flutter/material.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:provider/provider.dart';
+import 'package:simple_circular_progress_bar/simple_circular_progress_bar.dart';
 import 'package:step_app/screens/bottomNavigation/dashboard/dashboard_screen_provider.dart';
 import 'package:step_app/routes/app_routes.dart';
+import 'package:step_app/utilities/color_utility.dart';
 import 'package:step_app/utilities/const_funtions.dart';
+import 'package:step_app/utilities/enum.dart';
+import 'package:step_app/utilities/image_utility.dart';
+import 'package:step_app/utilities/style_utility.dart';
+import 'package:step_app/utilities/text_size_utility.dart';
+import 'package:step_app/widgets/buttons/custom_button.dart';
 
 class DashBoardScreen extends StatelessWidget {
   const DashBoardScreen({Key? key}) : super(key: key);
 
   @override
   Widget build(BuildContext context) {
+    double? valueNotifer = 2.0;
     return Scaffold(
-      body: Container(
-        color: Colors.yellow,
-        width: getWidth(),
-        height: getHeight(),
-        child: Column(
-          children: [Text('ab')],
+        body: Container(
+            width: getWidth(),
+            decoration: BoxDecoration(
+                image: DecorationImage(
+                    image: ExactAssetImage(
+                      ImageUtility.dashboardBg,
+                    ),
+                    fit: BoxFit.cover)),
+            child: SafeArea(
+              child: Padding(
+                padding: EdgeInsets.symmetric(horizontal: 16.w),
+                child: Column(
+                  children: [
+                    Row(
+                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                      children: [
+                        SizedBox(
+                          width: 24.w,
+                          child: Image.asset(ImageUtility.settingIcon),
+                        ),
+                        SizedBox(
+                          width: 24.w,
+                          child: Image.asset(ImageUtility.userProfileIicon),
+                        ),
+                      ],
+                    ),
+                    SizedBox(
+                      height: 24.h,
+                    ),
+                    Container(
+                      height: 227.h,
+                      width: 227.w,
+                      decoration: BoxDecoration(
+                          shape: BoxShape.circle,
+                          gradient: LinearGradient(
+                              colors: ColorUtility.borderButtonColor20opacity)),
+                      child: SimpleCircularProgressBar(
+                        valueNotifier: ValueNotifier(valueNotifer),
+                        progressColors: ColorUtility.blueGradientColor,
+                        backColor: Colors.blueGrey,
+                        mergeMode: true,
+                        onGetText: (double value) {
+                          return Text(
+                            '${value.toInt()}',
+                            style: const TextStyle(
+                              fontSize: 30,
+                              fontWeight: FontWeight.bold,
+                              color: Colors.white,
+                            ),
+                          );
+                        },
+                      ),
+                    ),
+                    SizedBox(
+                      height: 24.h,
+                    ),
+                    Row(
+                      mainAxisAlignment: MainAxisAlignment.center,
+                      children: [
+                        containerTimer("01", ColorUtility.color0D0D0E, "Hours"),
+                        sizedboxGetwidth(0.04),
+                        containerTimer(
+                            "46", ColorUtility.color0D0D0E, "Minute"),
+                        sizedboxGetwidth(0.04),
+                        containerTimer("23", ColorUtility.color20CA3B, "Second")
+                      ],
+                    ),
+                    SizedBox(
+                      height: 24.h,
+                    ),
+                    CustomButton(buttonText: "Send"),
+                    SizedBox(
+                      height: 24.h,
+                    ),
+                    Container(
+                      height: 48,
+                      alignment: Alignment.center,
+                      width: 343.w,
+                      decoration: BoxDecoration(
+                          color: ColorUtility.colorFBF8FF,
+                          borderRadius: BorderRadius.circular(8.0)),
+                      child: Text(
+                        "Stop",
+                        style: StyleUtility.soraRegular2F3034TextStyle.copyWith(
+                            color: ColorUtility.colorFC2E2E,
+                            fontSize: TextSizeUtility.textSize16),
+                      ),
+                    ),
+                    SizedBox(
+                      height: 24.h,
+                    ),
+                    CustomButton(
+                      buttonText: "Claim Your Reward",
+                      buttonType: ButtonType.borderType,
+                    )
+                  ],
+                ),
+              ),
+            )));
+  }
+}
+
+Widget containerTimer(text, color, textName) {
+  return Column(
+    children: [
+      Container(
+        alignment: Alignment.center,
+        width: 48.w,
+        height: 48.h,
+        decoration: BoxDecoration(
+            borderRadius: BorderRadius.circular(8.0),
+            color: ColorUtility.colorDBDBDB),
+        child: Text(
+          text,
+          style: StyleUtility.soraRegular2F3034TextStyle
+              .copyWith(color: color, fontSize: TextSizeUtility.textSize24),
         ),
       ),
-    );
-  }
+      sizedboxGetheight(0.02),
+      Text(
+        textName,
+        style: StyleUtility.soraRegular2F3034TextStyle.copyWith(
+            color: ColorUtility.colorE8E8E8,
+            fontSize: TextSizeUtility.textSize14),
+      )
+    ],
+  );
 }
 
 class DashBoardScreen1 extends StatefulWidget {
