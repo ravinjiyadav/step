@@ -63,9 +63,22 @@ class SignUpController extends GetxController {
   resetVariable() {
     isLoading.value = false;
     userWalletConnect.value = false;
+    walletAddress.value = "";
     emailController.clear();
     passwordController.clear();
     cnfPasswordController.clear();
     referralIdController.clear();
+  }
+
+  @override
+  void dispose() {
+    super.dispose();
+    isLoading.close();
+    userWalletConnect.close();
+    walletAddress.close();
+    emailController.dispose();
+    passwordController.dispose();
+    cnfPasswordController.dispose();
+    referralIdController.dispose();
   }
 }

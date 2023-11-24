@@ -4,6 +4,7 @@ import 'package:step_app/screens/bottomNavigation/nft_packages/nft_package_contr
 import 'package:step_app/screens/bottomNavigation/nft_packages/nft_package_widgets.dart';
 import 'package:step_app/utilities/const_funtions.dart';
 import 'package:step_app/widgets/appbars/common_appbar.dart';
+import 'package:step_app/widgets/no_data_found.dart';
 
 class NftPackagesScreen extends StatelessWidget with NFTWidgets {
   NftPackagesScreen({Key? key}) : super(key: key);
@@ -12,14 +13,18 @@ class NftPackagesScreen extends StatelessWidget with NFTWidgets {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: appbarOnlyTitleCenter("NFTs Package"),
-      body: Obx(() => Column(
-            children: [
-              sizedboxheight(16),
-              tabbarCustomNFT(controller),
-              sizedboxheight(24),
-              tabViewWidgetNFT(controller)
-            ],
-          )),
+      body: Obx(() => controller.isLoading.value
+          ? circleProgressIndCustom()
+          : Column(
+              children: [
+                sizedboxheight(16),
+                tabbarCustomNFT(controller),
+                sizedboxheight(24),
+                tabViewWidgetNFT(controller.tabCurrentIndex.value == 0
+                    ? controller.packageListBasic
+                    : controller.packageListLimitedEdition)
+              ],
+            )),
     );
   }
 }

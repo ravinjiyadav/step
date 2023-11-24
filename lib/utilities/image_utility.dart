@@ -17,8 +17,9 @@ class ImageUtility {
   static const String faqImage = 'assets/images/faq_image.png';
   static const String contactImage = 'assets/images/contact_image.png';
   static const String mntTokenImage = 'assets/images/mnt_token_image.png';
-  static const String price = 'assets/images/price.png';
+  static const String prize = 'assets/images/prize.png';
   static const String signupBg = 'assets/images/signup_bg.png';
+  static const String dashboardBg = 'assets/images/dashboard_bg_image.png';
 
   // Icons
   static const String talentIcon = 'assets/icons/talent_icon.png';

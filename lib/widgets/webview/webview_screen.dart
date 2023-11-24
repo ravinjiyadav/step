@@ -13,11 +13,12 @@ class WebViewScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
-      appBar: appbarOnlyTitleCenter("Privacy Policy", centerTitle: false),
-      body: controller.webviewcontroller == null
-          ? Container()
-          : WebViewWidget(controller: controller.webviewcontroller!),
-    );
+    return Obx(() => Scaffold(
+          appBar: appbarOnlyTitleCenter(controller.appbarTitle.value,
+              centerTitle: false, isBackBtnShow: true),
+          body: controller.webviewcontroller == null
+              ? Container()
+              : WebViewWidget(controller: controller.webviewcontroller!),
+        ));
   }
 }

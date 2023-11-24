@@ -32,3 +32,5 @@ Widget noDataFound(
     ),
   );
 }
+
+//  controller.isLoading.value ? circleProgressIndCustom(): controller.leaderboardList.isEmpty ? noDataFound(text: 'No Data')              :

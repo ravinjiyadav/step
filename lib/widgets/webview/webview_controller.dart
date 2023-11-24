@@ -1,4 +1,5 @@
 import 'package:get/get.dart';
+import 'package:step_app/networking/dio_api.dart';
 import 'package:step_app/utilities/color_utility.dart';
 import 'package:step_app/utilities/enum.dart';
 import 'package:step_app/widgets/no_data_found.dart';
@@ -24,15 +25,14 @@ class WebViewScreenController extends GetxController {
     // ---- Term condition webview
     if (pageType == PageType.termcondWebview) {
       appbarTitle.value = "Terms & Conditions";
-      webviewUrl =
-          "https://espsofttechnologies.com/stepmint/termsandconditions";
+      webviewUrl = DioAPI.termConditionUrl;
     } else if (pageType == PageType.privecyPolicyWebview) {
       appbarTitle.value = "Privacy Policy";
-      webviewUrl = "https://espsofttechnologies.com/stepmint/privacypolicy";
+      webviewUrl = DioAPI.privacyPolicyUrl;
     } else {
       // default
       appbarTitle.value = "Privacy Policy";
-      webviewUrl = "https://espsofttechnologies.com/stepmint/privacypolicy";
+      webviewUrl = DioAPI.termConditionUrl;
     }
 
     webviewcontroller = WebViewController()

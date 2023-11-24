@@ -6,8 +6,8 @@ import 'package:step_app/user_controller/user_controller.dart';
 import 'package:step_app/utilities/common_method.dart';
 
 class ConnectWalletController extends GetxController {
-  RxBool termCondCheckBox = true.obs;
   RxBool isLoading = false.obs;
+  RxBool termCondCheckBox = true.obs;
 
   Future<void> connectWalletBtnClick() async {
     if (termCondCheckBox.value == false) {
@@ -48,5 +48,13 @@ class ConnectWalletController extends GetxController {
 
   resetVariable() {
     isLoading.value = false;
+    termCondCheckBox.value = true;
+  }
+
+  @override
+  void dispose() {
+    super.dispose();
+    isLoading.close();
+    termCondCheckBox.close();
   }
 }

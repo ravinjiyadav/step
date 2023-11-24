@@ -12,7 +12,8 @@ class DioAPI {
   // ----- testing server ----
 
   static String baseURL = "https://www.espsofttechnologies.com/stepApi/user";
-  static String imageBaseURL = 'https://www.espsofttechnologies.com//uploads/';
+  static String imageBaseURLMedia = 'https://mrmint.io/media/';
+  static String imageBaseURLNft = 'https://stepmint.io/media/nft/';
 
   // -----
 
@@ -22,6 +23,11 @@ class DioAPI {
   // static String imageBaseURL = 'https://app.centurycoin.io/api/uploads/';
 
   // -----
+
+  static String termConditionUrl =
+      "https://espsofttechnologies.com/stepmint/termsandconditions";
+  static String privacyPolicyUrl =
+      "https://espsofttechnologies.com/stepmint/privacypolicy";
 
   static Dio? getDioInstance() {
     try {

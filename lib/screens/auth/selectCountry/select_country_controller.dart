@@ -55,4 +55,12 @@ class SelectCountryController extends GetxController {
     }
     isLoading.value = false;
   }
+
+  @override
+  void dispose() {
+    super.dispose();
+    isLoading.close();
+    selectedCountyId.close();
+    countryList.close();
+  }
 }

@@ -8,6 +8,10 @@ import 'package:step_app/utilities/text_size_utility.dart';
 class CustomButton extends StatelessWidget {
   final String buttonText;
   String? icon;
+  double? width;
+  double? height;
+  double? fontsize;
+  double? borderRadius;
   final VoidCallback? onTap;
   final ButtonType? buttonType;
 
@@ -16,6 +20,10 @@ class CustomButton extends StatelessWidget {
     required this.buttonText,
     this.onTap,
     this.icon,
+    this.width,
+    this.height,
+    this.fontsize,
+    this.borderRadius,
     this.buttonType,
   }) : super(key: key);
 
@@ -25,13 +33,13 @@ class CustomButton extends StatelessWidget {
         colors: buttonType == ButtonType.borderType
             ? ColorUtility.borderButtonColor
             : ColorUtility.blueGradientColor);
-    final borderRadius = BorderRadius.circular(8);
+
     return Container(
-      height: 50,
-      width: MediaQuery.of(context).size.width,
+      height: height ?? 50.h,
+      width: width ?? MediaQuery.of(context).size.width,
       decoration: BoxDecoration(
         gradient: gradient,
-        borderRadius: borderRadius,
+        borderRadius: BorderRadius.circular(borderRadius ?? 8),
         border: buttonType == ButtonType.borderType
             ? Border.all(color: ColorUtility.colorF1E3FF)
             : null,
@@ -48,7 +56,7 @@ class CustomButton extends StatelessWidget {
             buttonText,
             maxLines: 1,
             style: StyleUtility.soraRegularWhiteTextStyle
-                .copyWith(fontSize: TextSizeUtility.textSize16.sp),
+                .copyWith(fontSize: fontsize ?? TextSizeUtility.textSize16.sp),
           )),
     );
   }

@@ -89,7 +89,7 @@ mixin LoginScreenWidgets {
                   recognizer: TapGestureRecognizer()
                     ..onTap = () {
                       // Routes.termConditionScreen();
-                      Routes.webViewScreenTermCondition();
+                      Routes.termConditionWebViewScreen();
                     },
                 ),
                 TextSpan(
@@ -107,7 +107,7 @@ mixin LoginScreenWidgets {
                   recognizer: TapGestureRecognizer()
                     ..onTap = () {
                       // Single tapped.
-                      Routes.webViewScreenPrivacyPolicy();
+                      Routes.privacyPolicyWebViewScreen();
                     },
                 ),
               ],

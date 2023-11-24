@@ -15,7 +15,8 @@ class HtmlViewScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: appbarOnlyTitleCenter("Privacy Policy", centerTitle: false),
+      appBar: appbarOnlyTitleCenter("Privacy Policy",
+          centerTitle: false, isBackBtnShow: true),
       body: Padding(
           padding: EdgeInsets.all(TextSizeUtility.scafoldPadding),
           child: Obx(

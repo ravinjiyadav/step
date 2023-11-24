@@ -125,6 +125,16 @@ class NetworkCalls {
     return await getRequest(path);
   }
 
+  static Future<Map> displayallsubscriptionplanforuser() async {
+    const String path = "/displayallsubscriptionplanforuser";
+    return await getRequest(path);
+  }
+
+  static Future<Map> getleaderboard() async {
+    const String path = "/getleaderboard";
+    return await getRequest(path);
+  }
+
   static Future<Map> applogin(Map<String, dynamic> data) async {
     const String path = "/applogin";
     return await postRequest(path, perms: jsonEncode(data));

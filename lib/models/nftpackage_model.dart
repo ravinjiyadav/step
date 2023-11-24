@@ -1,0 +1,38 @@
+import 'package:step_app/networking/dio_api.dart';
+import 'package:step_app/networking/uitil_function.dart';
+
+class NftPackageModel {
+  int _id = -1;
+  int _editionTypeId = -1;
+  String _name = '';
+  String _image = '';
+  String _price = '';
+  String _expireDate = '';
+  int _remaining = 0;
+  int _purchased = 0;
+
+  NftPackageModel();
+
+  NftPackageModel.fromMap(Map data) {
+    _id = apiPeramInt(data['id']);
+    _editionTypeId = apiPeramInt(data['editionTypeId']);
+    _name = apiPeramString(data['name']);
+    _image = apiPeramString(data['image']);
+    _price = apiPeramString(data['price']);
+    _expireDate = apiPeramString(data['expiryDate']);
+
+    _remaining = apiPeramInt(data['remaining']);
+    _purchased = apiPeramInt(data['purchased']);
+  }
+
+  int get id => _id;
+  int get editionTypeId => _editionTypeId;
+
+  String get name => _name;
+  String get image => _image == "" ? "" : DioAPI.imageBaseURLNft + _image;
+  String get price => _price;
+  String get expireDate => _expireDate;
+
+  int get remaining => _remaining;
+  bool get purchased => _purchased == 1 ? true : false;
+}

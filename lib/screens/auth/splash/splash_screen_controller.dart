@@ -51,7 +51,7 @@ class SplashScreenController extends GetxController {
 
   @override
   void onClose() {
-    timer?.cancel();
     super.onClose();
+    timer?.cancel();
   }
 }

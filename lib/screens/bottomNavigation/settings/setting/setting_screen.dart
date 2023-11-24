@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:get/get.dart';
 import 'package:step_app/routes/app_routes.dart';
+import 'package:step_app/user_controller/user_controller.dart';
 import 'package:step_app/utilities/color_utility.dart';
 import 'package:step_app/utilities/image_utility.dart';
 import 'package:step_app/utilities/style_utility.dart';
@@ -86,7 +88,7 @@ class _SettingScreenState extends State<SettingScreen> {
               image: ImageUtility.termConditionIcon,
               onTap: () {
                 // Navigator.pushNamed(context, RouteName.termConditionScreen);
-                Routes.termConditionScreen();
+                Routes.termConditionWebViewScreen();
               },
             ),
             SettingTileWidget(
@@ -94,7 +96,7 @@ class _SettingScreenState extends State<SettingScreen> {
               image: ImageUtility.privacyPolicyIcon,
               onTap: () {
                 // Navigator.pushNamed(context, RouteName.privacyPolicyScreen);
-                Routes.privacyPolicyScreen();
+                Routes.privacyPolicyWebViewScreen();
               },
             ),
             SettingTileWidget(
@@ -106,7 +108,10 @@ class _SettingScreenState extends State<SettingScreen> {
               },
             ),
             InkWell(
-              onTap: () {},
+              onTap: () {
+                final UserController userController = Get.find();
+                userController.userLogout("Logout Successfull");
+              },
               child: Padding(
                 padding: EdgeInsets.only(
                     left: 25.w, right: 25.w, top: 10.h, bottom: 10.h),

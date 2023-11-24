@@ -1,7 +1,10 @@
+import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
+import 'package:step_app/networking/dio_api.dart';
+import 'package:step_app/utilities/style_utility.dart';
 
 double getWidth([double size = 1.0]) {
   return Get.width * size;
@@ -53,7 +56,99 @@ removeFocusTwo({BuildContext? context}) {
   FocusScope.of(context ?? Get.context!).requestFocus(FocusNode());
 }
 
+Widget cachedNetworkImageCustom(String imgUrl, {String errorImgUrl = ''}) {
+  return imgUrl == '' ||
+          imgUrl == 'null' ||
+          imgUrl == DioAPI.imageBaseURLMedia ||
+          imgUrl == DioAPI.imageBaseURLNft
+      ? errorImgUrl == ''
+          ? const Icon(Icons.error)
+          : Image.asset(
+              errorImgUrl,
+              fit: BoxFit.contain,
+            )
+      : CachedNetworkImage(
+          imageUrl: imgUrl,
+          placeholder: (context, url) =>
+              const Center(child: CircularProgressIndicator()),
+          errorWidget: (context, url, error) => errorImgUrl == ''
+              ? const Icon(
+                  Icons.error,
+                  color: Colors.red,
+                )
+              : Image.asset(
+                  errorImgUrl,
+                  fit: BoxFit.contain,
+                ),
+          fit: BoxFit.cover,
+        );
+}
 
+BoxBorder borderCustom(
+    {Color? color, double? width, bool isTransperent = false}) {
+  return Border.all(
+      color: isTransperent ? Colors.transparent : color ?? Colors.white24,
+      width: isTransperent ? 0.0 : width ?? getHeight(0.001));
+}
+
+Widget titleValueRowWidget(String title, String value,
+    {bool isCopy = false, bool isShortView = false}) {
+  // String orignalValue = value;
+  if (value.length > 8 && isShortView) {
+    value =
+        '${value.substring(0, 4)}....${value.substring(value.length - 4, value.length)}';
+  }
+  return value == ''
+      ? Container()
+      : Row(
+          mainAxisAlignment: MainAxisAlignment.start,
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Text(
+              "$title : ",
+              style: StyleUtility.ts12white300Soro,
+            ),
+            Expanded(
+              child: Text(
+                value,
+                style: StyleUtility.ts14white400Soro,
+              ),
+            ),
+            // isCopy
+            //     ? InkWell(
+            //         onTap: () {
+            //           Clipboard.setData(ClipboardData(
+            //               text: isShortView ? orignalValue : value));
+            //           showToast("Text Copied");
+            //         },
+            //         child: SizedBox(
+            //           height: getHeight(0.028),
+            //           width: getWidth(0.07),
+            //           child: const Icon(Icons.copy),
+            //         ))
+            //     : Container()
+          ],
+        );
+}
+
+Widget textWidgetWithPlusIcon(String text) {
+  return Row(
+    crossAxisAlignment: CrossAxisAlignment.start,
+    children: [
+      Text(
+        '+',
+        style: TextStyle(color: Colors.blue, fontSize: 15.sp),
+      ),
+      sizedboxWidth(6.w),
+      Expanded(
+        child: Text(
+          text,
+          style: StyleUtility.ts12white300Soro,
+        ),
+      )
+    ],
+  );
+}
 
 // -----  widgets ------
 
