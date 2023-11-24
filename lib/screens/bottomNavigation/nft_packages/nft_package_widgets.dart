@@ -70,70 +70,76 @@ mixin NFTWidgets {
                   spacing: 10.w,
                   crossAxisAlignment: WrapCrossAlignment.end,
                   children: packageList
-                      .map((NftPackageModel nftPackageModel) => Container(
-                            width: getWidth(0.44),
-                            // height: 300,
-                            padding: EdgeInsets.all(8.w),
-                            decoration: BoxDecoration(
-                                color: ColorUtility.bgColor,
-                                borderRadius: borderRadiuscircular(8.r)),
-                            child: Column(
-                              children: [
-                                Container(
-                                    width: getWidth(0.44),
-                                    height: 106.h,
-                                    decoration: BoxDecoration(
-                                        border: borderCustom(),
-                                        borderRadius:
-                                            borderRadiuscircular(6.r)),
-                                    child: cachedNetworkImageCustom(
-                                        nftPackageModel.image)),
-                                sizedboxheight(10.0),
-                                Column(
-                                  children: [
-                                    SizedBox(
+                      .map((NftPackageModel nftPackageModel) => InkWell(
+                            onTap: () {
+                              Routes.nftDetailScreen();
+                            },
+                            child: Container(
+                              width: getWidth(0.44),
+                              // height: 300,
+                              padding: EdgeInsets.all(8.w),
+                              decoration: BoxDecoration(
+                                  color: ColorUtility.bgColor,
+                                  borderRadius: borderRadiuscircular(8.r)),
+                              child: Column(
+                                children: [
+                                  Container(
                                       width: getWidth(0.44),
-                                      child: Row(
-                                        mainAxisAlignment:
-                                            MainAxisAlignment.spaceBetween,
-                                        children: [
-                                          Expanded(
-                                            child: Text(
-                                              nftPackageModel.name,
+                                      height: 106.h,
+                                      decoration: BoxDecoration(
+                                          border: borderCustom(),
+                                          borderRadius:
+                                              borderRadiuscircular(6.r)),
+                                      child: cachedNetworkImageCustom(
+                                          nftPackageModel.image)),
+                                  sizedboxheight(10.0),
+                                  Column(
+                                    children: [
+                                      SizedBox(
+                                        width: getWidth(0.44),
+                                        child: Row(
+                                          mainAxisAlignment:
+                                              MainAxisAlignment.spaceBetween,
+                                          children: [
+                                            Expanded(
+                                              child: Text(
+                                                nftPackageModel.name,
+                                                style: StyleUtility
+                                                    .ts15white600SoroFBF8FF
+                                                    .copyWith(fontSize: 12.sp),
+                                              ),
+                                            ),
+                                            Text(
+                                              '\$${nftPackageModel.price}',
                                               style: StyleUtility
-                                                  .ts15white600SoroFBF8FF
+                                                  .ts14white400Soro
                                                   .copyWith(fontSize: 12.sp),
                                             ),
-                                          ),
-                                          Text(
-                                            '\$${nftPackageModel.price}',
-                                            style: StyleUtility.ts14white400Soro
-                                                .copyWith(fontSize: 12.sp),
-                                          ),
-                                        ],
+                                          ],
+                                        ),
                                       ),
-                                    ),
-                                    sizedboxheight(4.h),
-                                    titleValueRowWidget("Remaining",
-                                        nftPackageModel.remaining.toString()),
-                                    titleValueRowWidget("Expire Date",
-                                        nftPackageModel.expireDate),
-                                    sizedboxheight(12.h),
-                                    CustomButton(
-                                      buttonText: nftPackageModel.purchased
-                                          ? "Subscribed"
-                                          : "Buy",
-                                      width: getWidth(0.4),
-                                      height: 30.h,
-                                      fontsize: 12.sp,
-                                      borderRadius: 4.r,
-                                      onTap: () {
-                                        Routes.settingScreen();
-                                      },
-                                    )
-                                  ],
-                                )
-                              ],
+                                      sizedboxheight(4.h),
+                                      titleValueRowWidget("Remaining",
+                                          nftPackageModel.remaining.toString()),
+                                      titleValueRowWidget("Expire Date",
+                                          nftPackageModel.expireDate),
+                                      sizedboxheight(12.h),
+                                      CustomButton(
+                                        buttonText: nftPackageModel.purchased
+                                            ? "Subscribed"
+                                            : "Buy",
+                                        width: getWidth(0.4),
+                                        height: 30.h,
+                                        fontsize: 12.sp,
+                                        borderRadius: 4.r,
+                                        onTap: () {
+                                          Routes.settingScreen();
+                                        },
+                                      )
+                                    ],
+                                  )
+                                ],
+                              ),
                             ),
                           ))
                       .toList(),

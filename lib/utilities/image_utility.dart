@@ -20,6 +20,8 @@ class ImageUtility {
   static const String prize = 'assets/images/prize.png';
   static const String signupBg = 'assets/images/signup_bg.png';
   static const String dashboardBg = 'assets/images/dashboard_bg_image.png';
+  static const String detailBgImage = 'assets/images/detail_bg_image.png';
+  static const String nftDetailImage = 'assets/images/nft_detail_image.png';
 
   // Icons
   static const String talentIcon = 'assets/icons/talent_icon.png';
@@ -54,4 +56,6 @@ class ImageUtility {
   static const String copy = 'assets/icons/copy.png';
   static const String camera = 'assets/icons/camera.png';
   static const String metamask = 'assets/icons/metamask.png';
+  static const String settingIcon = 'assets/icons/setting_icon.png';
+  static const String userProfileIicon = 'assets/icons/user_profile_icon.png';
 }

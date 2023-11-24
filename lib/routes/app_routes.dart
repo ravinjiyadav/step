@@ -5,6 +5,7 @@ import 'package:step_app/bindings/bottom_nav_bar_binding.dart';
 import 'package:step_app/bindings/connectwallet_binding.dart';
 import 'package:step_app/bindings/helpsupport_binding.dart';
 import 'package:step_app/bindings/htmlview_binding.dart';
+import 'package:step_app/bindings/nft_detail_binding.dart';
 import 'package:step_app/bindings/select_country_binding.dart';
 import 'package:step_app/bindings/signUp_binding.dart';
 import 'package:step_app/bindings/splash_binding.dart';
@@ -21,6 +22,7 @@ import 'package:step_app/screens/bottomNavigation/settings/referralSystem/referr
 import 'package:step_app/screens/bottomNavigation/settings/setting/setting_screen.dart';
 import 'package:step_app/screens/auth/splash/splash_screen.dart';
 import 'package:step_app/routes/route_name.dart';
+import 'package:step_app/screens/nft_package_detail/nft_package_detail_screen.dart';
 import 'package:step_app/utilities/enum.dart';
 import 'package:step_app/widgets/htmlview/htmlview_screen.dart';
 import 'package:step_app/widgets/webview/webview_screen.dart';
@@ -139,6 +141,13 @@ class Routes {
       binding: HelpSupportBinding(),
       showCupertinoParallax: true,
     ),
+    GetPage(
+      name: RouteName.nftDetailScreen,
+      page: () => const NFTDetailScreen(),
+      popGesture: true,
+      binding: NFTDetailBindings(),
+      showCupertinoParallax: true,
+    ),
   ];
 
   static Future<void> splashScreen() async {
@@ -203,5 +212,9 @@ class Routes {
 
   static Future<void> privacyPolicyWebViewScreen() async {
     return await Get.toNamed(RouteName.privacyPolicyWebViewScreen);
+  }
+
+  static Future<void> nftDetailScreen() async {
+    return await Get.toNamed(RouteName.nftDetailScreen);
   }
 }
