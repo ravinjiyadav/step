@@ -135,6 +135,26 @@ class NetworkCalls {
     return await getRequest(path);
   }
 
+  static Future<Map> referraluserlist() async {
+    const String path = "/referraluserlist";
+    return await getRequest(path);
+  }
+
+  static Future<Map> matchingteamandnodelist() async {
+    const String path = "/matchingteamandnodelist";
+    return await getRequest(path);
+  }
+
+  static Future<Map> referralHistory() async {
+    const String path = "/showreferralORmatchingbonushistory?type=1";
+    return await getRequest(path);
+  }
+
+  static Future<Map> matichingBonusHistory() async {
+    const String path = "/showreferralORmatchingbonushistory?type=2";
+    return await getRequest(path);
+  }
+
   static Future<Map> applogin(Map<String, dynamic> data) async {
     const String path = "/applogin";
     return await postRequest(path, perms: jsonEncode(data));

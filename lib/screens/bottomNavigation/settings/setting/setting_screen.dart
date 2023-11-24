@@ -71,9 +71,11 @@ class _SettingScreenState extends State<SettingScreen> {
               },
             ),
             SettingTileWidget(
-              title: "Change Password",
+              title: "Matching Bonus",
               image: ImageUtility.passwordIcon,
-              onTap: () {},
+              onTap: () {
+                Routes.matchingBonusScreen();
+              },
             ),
             SettingTileWidget(
               title: "Help & Support",

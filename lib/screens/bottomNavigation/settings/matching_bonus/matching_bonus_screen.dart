@@ -2,10 +2,14 @@
 
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:get/get.dart';
+import 'package:step_app/models/matching_bonus_model.dart';
+import 'package:step_app/screens/bottomNavigation/settings/matching_bonus/matching_bonous_controller.dart';
 import 'package:step_app/utilities/color_utility.dart';
 import 'package:step_app/utilities/image_utility.dart';
 import 'package:step_app/utilities/style_utility.dart';
 import 'package:step_app/utilities/text_size_utility.dart';
+import 'package:step_app/widgets/no_data_found.dart';
 
 class MatchingBonusScreen extends StatefulWidget {
   const MatchingBonusScreen({super.key});
@@ -15,6 +19,7 @@ class MatchingBonusScreen extends StatefulWidget {
 }
 
 class _MatchingBonusScreenState extends State<MatchingBonusScreen> {
+  final MatchingBonusController controller = Get.find();
   int isSelect = 1;
   @override
   Widget build(BuildContext context) {
@@ -82,15 +87,17 @@ class _MatchingBonusScreenState extends State<MatchingBonusScreen> {
                                                 fontSize: TextSizeUtility
                                                     .textSize14.sp),
                                       ),
-                                      Text(
-                                        "0",
-                                        style: StyleUtility
-                                            .soraRegularWhiteTextStyle
-                                            .copyWith(
-                                                color: ColorUtility.colorE8E8E8,
-                                                fontSize: TextSizeUtility
-                                                    .textSize14.sp),
-                                      )
+                                      Obx(() => Text(
+                                            controller.teamSize.value
+                                                .toString(),
+                                            style: StyleUtility
+                                                .soraRegularWhiteTextStyle
+                                                .copyWith(
+                                                    color: ColorUtility
+                                                        .colorE8E8E8,
+                                                    fontSize: TextSizeUtility
+                                                        .textSize14.sp),
+                                          ))
                                     ],
                                   ),
                                 ),
@@ -116,15 +123,16 @@ class _MatchingBonusScreenState extends State<MatchingBonusScreen> {
                                                 fontSize: TextSizeUtility
                                                     .textSize14.sp),
                                       ),
-                                      Text(
-                                        "\$0",
-                                        style: StyleUtility
-                                            .soraRegularWhiteTextStyle
-                                            .copyWith(
-                                                color: ColorUtility.colorE8E8E8,
-                                                fontSize: TextSizeUtility
-                                                    .textSize14.sp),
-                                      )
+                                      Obx(() => Text(
+                                            "\$${controller.teamPurchase.value}",
+                                            style: StyleUtility
+                                                .soraRegularWhiteTextStyle
+                                                .copyWith(
+                                                    color: ColorUtility
+                                                        .colorE8E8E8,
+                                                    fontSize: TextSizeUtility
+                                                        .textSize14.sp),
+                                          ))
                                     ],
                                   ),
                                 ),
@@ -150,15 +158,16 @@ class _MatchingBonusScreenState extends State<MatchingBonusScreen> {
                                                 fontSize: TextSizeUtility
                                                     .textSize14.sp),
                                       ),
-                                      Text(
-                                        "\$0,00",
-                                        style: StyleUtility
-                                            .soraRegularWhiteTextStyle
-                                            .copyWith(
-                                                color: ColorUtility.colorE8E8E8,
-                                                fontSize: TextSizeUtility
-                                                    .textSize14.sp),
-                                      )
+                                      Obx(() => Text(
+                                            "\$${controller.teamIncome.value}",
+                                            style: StyleUtility
+                                                .soraRegularWhiteTextStyle
+                                                .copyWith(
+                                                    color: ColorUtility
+                                                        .colorE8E8E8,
+                                                    fontSize: TextSizeUtility
+                                                        .textSize14.sp),
+                                          ))
                                     ],
                                   ),
                                 ),
@@ -291,23 +300,27 @@ class _MatchingBonusScreenState extends State<MatchingBonusScreen> {
                           SizedBox(
                             height: 10.h,
                           ),
-                          isSelect == 1
-                              ? teamList()
-                              : isSelect == 2
-                                  ? nodes()
-                                  : isSelect == 3
-                                      ? bonusHistory()
-                                      : Container()
+                          Obx(() => controller.isLoading.value
+                              ? circleProgressIndCustom()
+                              : isSelect == 1
+                                  ? teamList(controller.teamList)
+                                  : isSelect == 2
+                                      ? nodes(controller.nodeList)
+                                      : isSelect == 3
+                                          ? bonusHistory(
+                                              controller.bonusHistoryList)
+                                          : Container())
                         ])))));
   }
 }
 
-Widget teamList() {
+Widget teamList(List<MatchingBonusTeamModel> dataList) {
   return ListView.builder(
     shrinkWrap: true,
     physics: NeverScrollableScrollPhysics(),
-    itemCount: 5,
+    itemCount: dataList.length,
     itemBuilder: (context, index) {
+      MatchingBonusTeamModel data = dataList[index];
       return Container(
         height: 120,
         padding: EdgeInsets.all(10.0),
@@ -332,7 +345,7 @@ Widget teamList() {
                           fontSize: TextSizeUtility.textSize12.sp),
                     ),
                     Text(
-                      "Info@espsofttech.com",
+                      data.email,
                       style: StyleUtility.soraRegular2F3034TextStyle.copyWith(
                           color: ColorUtility.colorFBF8FF,
                           fontSize: TextSizeUtility.textSize14.sp),
@@ -349,7 +362,7 @@ Widget teamList() {
                           fontSize: TextSizeUtility.textSize12.sp),
                     ),
                     Text(
-                      "Stepmint",
+                      data.referredBy,
                       style: StyleUtility.soraRegular2F3034TextStyle.copyWith(
                           color: ColorUtility.colorFBF8FF,
                           fontSize: TextSizeUtility.textSize14.sp),
@@ -371,7 +384,7 @@ Widget teamList() {
                       fontSize: TextSizeUtility.textSize12.sp),
                 ),
                 Text(
-                  "10/10/23",
+                  data.createdAt,
                   style: StyleUtility.soraRegular2F3034TextStyle.copyWith(
                       color: ColorUtility.colorFBF8FF,
                       fontSize: TextSizeUtility.textSize14.sp),
@@ -385,12 +398,13 @@ Widget teamList() {
   );
 }
 
-Widget nodes() {
+Widget nodes(List<MatchingBonusNodeModel> dataList) {
   return ListView.builder(
     shrinkWrap: true,
     physics: NeverScrollableScrollPhysics(),
-    itemCount: 5,
+    itemCount: dataList.length,
     itemBuilder: (context, index) {
+      MatchingBonusNodeModel data = dataList[index];
       return Container(
         height: 168,
         padding: EdgeInsets.all(8.0),
@@ -415,7 +429,7 @@ Widget nodes() {
                           fontSize: TextSizeUtility.textSize12.sp),
                     ),
                     Text(
-                      "Info@espsofttech.com",
+                      data.email,
                       style: StyleUtility.soraRegular2F3034TextStyle.copyWith(
                           color: ColorUtility.colorFBF8FF,
                           fontSize: TextSizeUtility.textSize14.sp),
@@ -432,7 +446,7 @@ Widget nodes() {
                           fontSize: TextSizeUtility.textSize12.sp),
                     ),
                     Text(
-                      "XYZ12334",
+                      data.bnbAddress,
                       style: StyleUtility.soraRegular2F3034TextStyle.copyWith(
                           color: ColorUtility.colorFBF8FF,
                           fontSize: TextSizeUtility.textSize14.sp),
@@ -456,7 +470,7 @@ Widget nodes() {
                           fontSize: TextSizeUtility.textSize12.sp),
                     ),
                     Text(
-                      "22.440 MNT",
+                      "\$${data.totalBusiness}",
                       style: StyleUtility.soraRegular2F3034TextStyle.copyWith(
                           color: ColorUtility.colorFBF8FF,
                           fontSize: TextSizeUtility.textSize14.sp),
@@ -473,7 +487,7 @@ Widget nodes() {
                           fontSize: TextSizeUtility.textSize12.sp),
                     ),
                     Text(
-                      "12,540",
+                      "\$${data.remainingBalance}",
                       style: StyleUtility.soraRegular2F3034TextStyle.copyWith(
                           color: ColorUtility.colorFBF8FF,
                           fontSize: TextSizeUtility.textSize14.sp),
@@ -495,7 +509,7 @@ Widget nodes() {
                       fontSize: TextSizeUtility.textSize12.sp),
                 ),
                 Text(
-                  "10/10/23",
+                  data.createdAt,
                   style: StyleUtility.soraRegular2F3034TextStyle.copyWith(
                       color: ColorUtility.colorFBF8FF,
                       fontSize: TextSizeUtility.textSize14.sp),
@@ -509,12 +523,13 @@ Widget nodes() {
   );
 }
 
-Widget bonusHistory() {
+Widget bonusHistory(List<MatchingBonusHistoryModel> dataList) {
   return ListView.builder(
     shrinkWrap: true,
     physics: NeverScrollableScrollPhysics(),
-    itemCount: 5,
+    itemCount: dataList.length,
     itemBuilder: (context, index) {
+      MatchingBonusHistoryModel data = dataList[index];
       return Container(
         height: 168,
         padding: EdgeInsets.all(8.0),
@@ -538,7 +553,7 @@ Widget bonusHistory() {
                           fontSize: TextSizeUtility.textSize12.sp),
                     ),
                     Text(
-                      "John",
+                      data.name,
                       style: StyleUtility.soraRegular2F3034TextStyle.copyWith(
                           color: ColorUtility.colorFBF8FF,
                           fontSize: TextSizeUtility.textSize14.sp),
@@ -555,7 +570,7 @@ Widget bonusHistory() {
                           fontSize: TextSizeUtility.textSize12.sp),
                     ),
                     Text(
-                      "3.010%",
+                      "${data.referralPercent}%",
                       style: StyleUtility.soraRegular2F3034TextStyle.copyWith(
                           color: ColorUtility.colorFBF8FF,
                           fontSize: TextSizeUtility.textSize14.sp),
@@ -574,13 +589,13 @@ Widget bonusHistory() {
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     Text(
-                      "Type",
+                      "Amount",
                       style: StyleUtility.soraRegular2F3034TextStyle.copyWith(
                           color: ColorUtility.color999999,
                           fontSize: TextSizeUtility.textSize12.sp),
                     ),
                     Text(
-                      "Basic NFT",
+                      "\$${data.usdAmount}~${data.amount}",
                       style: StyleUtility.soraRegular2F3034TextStyle.copyWith(
                           color: ColorUtility.colorFBF8FF,
                           fontSize: TextSizeUtility.textSize14.sp),
@@ -588,22 +603,22 @@ Widget bonusHistory() {
                   ],
                 ),
                 Column(
-                  crossAxisAlignment: CrossAxisAlignment.end,
+                  crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     Text(
-                      "Amount",
+                      "",
                       style: StyleUtility.soraRegular2F3034TextStyle.copyWith(
                           color: ColorUtility.color999999,
                           fontSize: TextSizeUtility.textSize12.sp),
                     ),
                     Text(
-                      "\$100",
+                      "",
                       style: StyleUtility.soraRegular2F3034TextStyle.copyWith(
                           color: ColorUtility.colorFBF8FF,
                           fontSize: TextSizeUtility.textSize14.sp),
                     ),
                   ],
-                )
+                ),
               ],
             ),
             Divider(
@@ -619,7 +634,7 @@ Widget bonusHistory() {
                       fontSize: TextSizeUtility.textSize12.sp),
                 ),
                 Text(
-                  "10/10/23",
+                  data.datetime,
                   style: StyleUtility.soraRegular2F3034TextStyle.copyWith(
                       color: ColorUtility.colorFBF8FF,
                       fontSize: TextSizeUtility.textSize14.sp),

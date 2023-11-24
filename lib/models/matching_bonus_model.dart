@@ -1,0 +1,95 @@
+// Team List
+
+import 'package:step_app/networking/uitil_function.dart';
+
+class MatchingBonusTeamModel {
+  int _id = 0;
+  String _email = '';
+  String _createdAt = '';
+  String _referredBy = '';
+
+  MatchingBonusTeamModel();
+
+  MatchingBonusTeamModel.fromMap(Map data) {
+    _id = apiPeramInt(data['id']);
+    _email = apiPeramString(data['email']);
+    _createdAt = apiPeramString(data['created_at']);
+    _referredBy = apiPeramString(data['referred_by']);
+  }
+
+  int get id => _id;
+  String get email => _email;
+  String get createdAt => _createdAt;
+  String get referredBy => _referredBy;
+}
+
+// node list
+
+class MatchingBonusNodeModel {
+  int _id = 0;
+  String _email = '';
+  String _createdAt = '';
+  String _bnbAddress = '';
+
+  num _totalBusiness = 0;
+  num _captureBalance = 0;
+  num _remainingBalance = 0;
+
+  MatchingBonusNodeModel();
+
+  MatchingBonusNodeModel.fromMap(Map data) {
+    _id = apiPeramInt(data['id']);
+    _email = apiPeramString(data['email']);
+    _createdAt = apiPeramString(data['created_at']);
+    _bnbAddress = apiPeramString(data['bnb_address']);
+
+    _totalBusiness = apiPeramNumber(data['totalBusiness']);
+    _captureBalance = apiPeramNumber(data['captureBalance']);
+    _remainingBalance = apiPeramNumber(data['remainingBalance']);
+  }
+
+  int get id => _id;
+  String get email => _email;
+  String get createdAt => _createdAt;
+
+  String get bnbAddress => _bnbAddress;
+
+  num get totalBusiness => _totalBusiness;
+  num get captureBalance => _captureBalance;
+  num get remainingBalance => _remainingBalance;
+}
+
+// bonus history
+
+class MatchingBonusHistoryModel {
+  int _userPlanId = 0;
+  String _amount = '';
+  String _usdAmount = '';
+  String _referralPercent = '';
+  String _description = '';
+  String _datetime = '';
+  String _name = '';
+  String _user = '';
+
+  MatchingBonusHistoryModel();
+
+  MatchingBonusHistoryModel.fromMap(Map data) {
+    _userPlanId = apiPeramInt(data['userPlanId']);
+    _amount = apiPeramString(data['amount']);
+    _usdAmount = apiPeramString(data['usdAmount']);
+    _referralPercent = apiPeramString(data['referralPercent']);
+    _description = apiPeramString(data['description']);
+    _datetime = apiPeramString(data['datetime']);
+    _name = apiPeramString(data['name']);
+    _user = apiPeramString(data['user']);
+  }
+
+  int get userPlanId => _userPlanId;
+  String get amount => _amount;
+  String get usdAmount => _usdAmount;
+  String get referralPercent => _referralPercent;
+  String get description => _description;
+  String get datetime => _datetime;
+  String get name => _name;
+  String get user => _user;
+}

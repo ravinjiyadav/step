@@ -42,7 +42,7 @@ class DashBoardScreen extends StatelessWidget {
                         ),
                         SizedBox(
                           width: 24.w,
-                          child: Image.asset(ImageUtility.userProfileIicon),
+                          child: Image.asset(ImageUtility.profileImage),
                         ),
                       ],
                     ),

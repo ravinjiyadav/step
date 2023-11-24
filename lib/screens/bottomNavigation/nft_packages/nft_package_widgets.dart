@@ -118,6 +118,33 @@ mixin NFTWidgets {
                                           ],
                                         ),
                                       ),
+
+                                    ),
+                                    sizedboxheight(4.h),
+                                    titleValueRowWidget("Remaining",
+                                        nftPackageModel.remaining.toString()),
+                                    titleValueRowWidget(
+                                        nftPackageModel.purchased
+                                            ? "Expire"
+                                            : "Validity",
+                                        nftPackageModel.expireDate),
+                                    sizedboxheight(12.h),
+                                    CustomButton(
+                                      buttonText: nftPackageModel.purchased
+                                          ? "Subscribed"
+                                          : "Buy",
+                                      width: getWidth(0.4),
+                                      height: 30.h,
+                                      fontsize: 12.sp,
+                                      borderRadius: 4.r,
+                                      onTap: () {
+                                        Routes.settingScreen();
+                                      },
+                                    )
+                                  ],
+                                )
+                              ],
+
                                       sizedboxheight(4.h),
                                       titleValueRowWidget("Remaining",
                                           nftPackageModel.remaining.toString()),
@@ -140,6 +167,7 @@ mixin NFTWidgets {
                                   )
                                 ],
                               ),
+
                             ),
                           ))
                       .toList(),

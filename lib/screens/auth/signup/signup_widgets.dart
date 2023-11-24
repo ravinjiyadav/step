@@ -41,7 +41,7 @@ Widget emailTextFieldSignup(SignUpController controller) {
       // star: false,
       validators: Validators(Get.context!).validatorName,
       controller: controller.emailController,
-      fillColor: Colors.white,
+      // fillColor: Colors.white,
       hintText: "Enter Your Email Address");
 }
 
@@ -51,7 +51,7 @@ Widget passwordTextFieldSignUp(SignUpController controller) {
       // star: false,
       validators: Validators(Get.context!).validatorName,
       controller: controller.passwordController,
-      fillColor: Colors.white,
+      // fillColor: Colors.white,
       hintText: "Enter Password");
 }
 
@@ -61,7 +61,7 @@ Widget cnfPasswordTextFieldSignUp(SignUpController controller) {
       // star: false,
       validators: Validators(Get.context!).validatorName,
       controller: controller.cnfPasswordController,
-      fillColor: Colors.white,
+      // fillColor: Colors.white,
       hintText: "Enter Confirm Password");
 }
 
@@ -71,7 +71,7 @@ Widget referralIdTextFieldSignUp(SignUpController controller) {
       // star: false,
       validators: Validators(Get.context!).validatorName,
       controller: controller.referralIdController,
-      fillColor: Colors.white,
+      // fillColor: Colors.white,
       hintText: "Eg. 0x0000000000");
 }
 

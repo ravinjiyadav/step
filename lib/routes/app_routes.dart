@@ -5,6 +5,8 @@ import 'package:step_app/bindings/bottom_nav_bar_binding.dart';
 import 'package:step_app/bindings/connectwallet_binding.dart';
 import 'package:step_app/bindings/helpsupport_binding.dart';
 import 'package:step_app/bindings/htmlview_binding.dart';
+import 'package:step_app/bindings/matching_bonous_binding.dart';
+import 'package:step_app/bindings/referral_system_bindings.dart';
 import 'package:step_app/bindings/nft_detail_binding.dart';
 import 'package:step_app/bindings/select_country_binding.dart';
 import 'package:step_app/bindings/signUp_binding.dart';
@@ -115,16 +117,16 @@ class Routes {
     // ),
     GetPage(
       name: RouteName.referralSystemScreen,
-      page: () => const ReferralSystemScreen(),
+      page: () => ReferralSystemScreen(),
       popGesture: true,
-      // binding: LoginBinding(),
+      binding: ReferralSystemBinding(),
       showCupertinoParallax: true,
     ),
     GetPage(
       name: RouteName.matchingBonusScreen,
       page: () => const MatchingBonusScreen(),
       popGesture: true,
-      // binding: LoginBinding(),
+      binding: MatchingBonousBinding(),
       showCupertinoParallax: true,
     ),
     GetPage(

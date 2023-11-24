@@ -38,6 +38,10 @@ Widget sizedboxWidth(double width) {
   );
 }
 
+double getDoubleFromString(String data) {
+  return (double.tryParse(data) ?? int.tryParse(data) ?? 0).toDouble();
+}
+
 BorderRadius borderRadiuscircular(var radius) {
   return BorderRadius.circular(double.parse(radius.toString()));
 }

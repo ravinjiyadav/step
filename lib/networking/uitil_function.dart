@@ -14,6 +14,10 @@ int apiPeramInt(dynamic perm) {
   return (perm ?? -1);
 }
 
+num apiPeramNumber(dynamic perm) {
+  return (num.tryParse(perm.toString()) ?? 0);
+}
+
 // api error dialog
 showdialogApiError(String erroText, {String title = 'Error'}) {
   return showDialog(
