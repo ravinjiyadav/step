@@ -18,6 +18,9 @@ class ConnectWalletController extends GetxController {
 
     //
 // connect wallet code
+    // final CryptoController cryptoPaymentController = Get.find();
+
+    // String metamaskAddress = await cryptoPaymentController.metamaskConnect();
     //
 
     final Map<String, dynamic> rawData = {

@@ -18,7 +18,6 @@ class LeaderBoardModel {
     _profilePic = apiPeramString(data['profile_pic']);
     _bnbAddress = apiPeramString(data['bnb_address']);
     _totalSteps = apiPeramString(data['total_steps']);
-    print('aaaaa---->${data['profile_pic']}');
   }
 
   int get userId => _userId;

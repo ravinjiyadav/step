@@ -10,22 +10,24 @@ class HelpSupportController extends GetxController {
 
   GlobalKey<FormState> contactUpformKey = GlobalKey();
   TextEditingController nameController = TextEditingController();
+  TextEditingController phoneController = TextEditingController();
   TextEditingController emailController = TextEditingController();
   TextEditingController subjectController = TextEditingController();
   TextEditingController messageController = TextEditingController();
 
   Future<void> sendBtnClick() async {
     if (!contactUpformKey.currentState!.validate()) return;
-
+    isLoading.value = true;
     await removeFocusTwo();
     final Map<String, dynamic> rawData = {
       "name": nameController.text.trim(),
       "email": emailController.text.trim(),
-      "name": subjectController.text.trim(),
-      "name": messageController.text.trim(),
+      "phone": phoneController.text.trim(),
+      "subject": subjectController.text.trim(),
+      "text": messageController.text.trim(),
     };
 
-    final Map res = await NetworkCalls.applogin(rawData);
+    final Map res = await NetworkCalls.contactus(rawData);
 
     if (res["success"]) {
       CommonMethod.showSuccessToast(msg: res["msg"] ?? "");

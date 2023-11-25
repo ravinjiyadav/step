@@ -1,5 +1,5 @@
 import 'package:get/get.dart';
-import 'package:step_app/screens/nft_package_detail/nft_package_detail_controller.dart';
+import 'package:step_app/screens/bottomNavigation/nft_package_detail/nft_package_detail_controller.dart';
 
 class NFTDetailBindings implements Bindings {
   @override

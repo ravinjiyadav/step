@@ -70,7 +70,7 @@ Widget leaderBoardList(LeaderBoardController controller) {
                                       style: StyleUtility.headerTextStyle,
                                     ),
                                     Text(
-                                      leaderBoardModel.totalSteps,
+                                      "${leaderBoardModel.totalSteps} Steps",
                                       style: StyleUtility.headerTextStyle,
                                     ),
                                   ],

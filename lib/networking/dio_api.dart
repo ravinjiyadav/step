@@ -29,6 +29,14 @@ class DioAPI {
   static String privacyPolicyUrl =
       "https://espsofttechnologies.com/stepmint/privacypolicy";
 
+  // for crypto
+  static int chainNo = 80001;
+  // static String projectIdWalletConnect = '57eacadffe31823014787a0c3a3a9c1c'; // collecto
+  static String projectIdWalletConnect =
+      'dbfca88822ca2255baf49e5de703fef3'; // stepmint vk local
+  static String rpcURLMumbaiTestnet = 'https://rpc-mumbai.maticvigil.com/';
+  //
+
   static Dio? getDioInstance() {
     try {
       if (_dio == null) {

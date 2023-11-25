@@ -1,20 +1,20 @@
-import 'package:flutter/cupertino.dart';
+// import 'package:flutter/cupertino.dart';
 
 
-class Validators {
-  BuildContext context;
+// class Validators {
+//   BuildContext context;
 
-  Validators(this.context);
+//   Validators(this.context);
 
-  String? validatorName(value) {
-    if (value.isEmpty) {
-      return "Not Valid";
-    }
-    return null;
-  }
-
-
+//   String? validatorName(value) {
+//     if (value.isEmpty) {
+//       return "Not Valid";
+//     }
+//     return null;
+//   }
 
 
 
-}
+
+
+// }

@@ -303,12 +303,18 @@ class _MatchingBonusScreenState extends State<MatchingBonusScreen> {
                           Obx(() => controller.isLoading.value
                               ? circleProgressIndCustom()
                               : isSelect == 1
-                                  ? teamList(controller.teamList)
+                                  ? controller.teamList.isEmpty
+                                      ? noDataFound(topPadding: 20.h)
+                                      : teamList(controller.teamList)
                                   : isSelect == 2
-                                      ? nodes(controller.nodeList)
+                                      ? controller.nodeList.isEmpty
+                                          ? noDataFound(topPadding: 20.h)
+                                          : nodes(controller.nodeList)
                                       : isSelect == 3
-                                          ? bonusHistory(
-                                              controller.bonusHistoryList)
+                                          ? controller.bonusHistoryList.isEmpty
+                                              ? noDataFound(topPadding: 20.h)
+                                              : bonusHistory(
+                                                  controller.bonusHistoryList)
                                           : Container())
                         ])))));
   }

@@ -1,0 +1,77 @@
+import 'package:flutter/material.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:get/get.dart';
+import 'package:step_app/screens/bottomNavigation/settings/wallet/wallet_controller.dart';
+import 'package:step_app/screens/bottomNavigation/settings/wallet/wallet_widget.dart';
+import 'package:step_app/utilities/const_funtions.dart';
+import 'package:step_app/utilities/image_utility.dart';
+import 'package:step_app/utilities/style_utility.dart';
+import 'package:step_app/widgets/appbars/common_appbar.dart';
+
+class WalletScreen extends StatelessWidget {
+  WalletScreen({super.key});
+  final WalletController controller = Get.find();
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+        appBar: appbarOnlyTitleCenter("Wallet",
+            centerTitle: false, isBackBtnShow: true),
+        body: SafeArea(
+            child: SingleChildScrollView(
+                child: Padding(
+                    padding: EdgeInsets.all(8.w),
+                    child: Obx(() => Column(
+                            crossAxisAlignment: CrossAxisAlignment.center,
+                            children: [
+                              sizedboxheight(10),
+                              mainWalletContainer(controller),
+                              sizedboxheight(24.h),
+                              stepMintWallet(controller),
+                              sizedboxheight(24.h),
+                              SingleChildScrollView(
+                                scrollDirection: Axis.horizontal,
+                                child: Row(
+                                  children: [
+                                    comanContainerTransferWithdrawDeposit(
+                                        "Transfer", ImageUtility.transferIcon),
+                                    sizedboxWidth(5),
+                                    comanContainerTransferWithdrawDeposit(
+                                        "Withdraw", ImageUtility.withdraw),
+                                    sizedboxWidth(5),
+                                    comanContainerTransferWithdrawDeposit(
+                                        "Deposit", ImageUtility.depositIcon),
+                                  ],
+                                ),
+                              ),
+                              sizedboxheight(24.h),
+                              Align(
+                                alignment: Alignment.centerLeft,
+                                child: Text(
+                                  "Statistics",
+                                  style: StyleUtility.ts16white400SoroFBF8FF,
+                                ),
+                              ),
+                              sizedboxheight(15.h),
+                              SingleChildScrollView(
+                                scrollDirection: Axis.horizontal,
+                                child: Row(
+                                  children: [
+                                    statics(
+                                        "\$${controller.walletStatisticsMap.value.referralAmount}",
+                                        "Referral Earning"),
+                                    sizedboxWidth(5),
+                                    statics(
+                                        "\$${controller.walletStatisticsMap.value.matchingAmount}",
+                                        "Total Matching\n Bonus"),
+                                    sizedboxWidth(5),
+                                    statics(
+                                        "${controller.walletStatisticsMap.value.stepReward} MNT",
+                                        "Step Reward"),
+                                  ],
+                                ),
+                              ),
+                              sizedboxheight(15.h),
+                              recentPurchase(controller)
+                            ]))))));
+  }
+}

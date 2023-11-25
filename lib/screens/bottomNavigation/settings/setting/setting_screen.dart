@@ -52,7 +52,9 @@ class _SettingScreenState extends State<SettingScreen> {
             SettingTileWidget(
               title: "Wallet",
               image: ImageUtility.walletIcon,
-              onTap: () {},
+              onTap: () {
+                Routes.walletScreen();
+              },
             ),
             SettingTileWidget(
               title: "Referral System",
@@ -106,7 +108,7 @@ class _SettingScreenState extends State<SettingScreen> {
               image: ImageUtility.faqIcon,
               onTap: () {
                 // Navigator.pushNamed(context, RouteName.matchingBonusScreen);
-                Routes.matchingBonusScreen();
+                Routes.faqScreen();
               },
             ),
             InkWell(

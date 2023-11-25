@@ -72,8 +72,6 @@ Widget referralCodeLinkWidget(ReferralSystemController controller) {
               onTap: () {
                 Clipboard.setData(
                     ClipboardData(text: controller.referralLink.value));
-                print('copy-->${controller.referralLink.value}');
-                // -> show a notification
               },
               child: Container(
                 height: 32,
@@ -188,7 +186,7 @@ Widget detailsContainerReferral(ReferralSystemController controller) {
                       color: ColorUtility.colorD0D0D0),
                 )),
                 Text(
-                  "TRAINEE",
+                  controller.getReferralRank(),
                   style: StyleUtility.headerTextStyle.copyWith(
                       fontSize: TextSizeUtility.textSize14.sp,
                       color: ColorUtility.colorD0D0D0),

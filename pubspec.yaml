@@ -52,6 +52,9 @@ dependencies:
   step_progress_indicator: ^1.0.2
   progress_indicator: ^0.2.2
   share_plus: ^7.2.1
+  intl: ^0.18.1
+  url_launcher: ^6.2.1
+  walletconnect_flutter_v2: ^2.1.10
 
 dev_dependencies:
   flutter_test:

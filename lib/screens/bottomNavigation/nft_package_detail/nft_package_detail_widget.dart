@@ -1,9 +1,10 @@
 // ignore_for_file: prefer_const_constructors
 
 import 'package:flutter/material.dart';
-import 'package:flutter/widgets.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:step_app/models/nft_package_detail_model.dart';
 import 'package:step_app/routes/app_routes.dart';
+import 'package:step_app/screens/bottomNavigation/nft_package_detail/nft_package_detail_controller.dart';
 import 'package:step_app/utilities/color_utility.dart';
 import 'package:step_app/utilities/const_funtions.dart';
 import 'package:step_app/utilities/image_utility.dart';
@@ -11,7 +12,7 @@ import 'package:step_app/utilities/style_utility.dart';
 import 'package:step_app/utilities/text_size_utility.dart';
 import 'package:step_app/widgets/buttons/custom_button.dart';
 
-Widget nftDetailData() {
+Widget nftDetailData(NFTDetailController controller) {
   return Container(
     // height: 634.h,
     width: getWidth(),
@@ -28,7 +29,7 @@ Widget nftDetailData() {
               image: DecorationImage(
                   image: ExactAssetImage(ImageUtility.detailBgImage),
                   fit: BoxFit.contain)),
-          child: Image.asset(ImageUtility.nftDetailImage),
+          child: cachedNetworkImageCustom(controller.packageData.value.image),
         ),
         sizedboxheight(13),
         Row(
@@ -39,7 +40,7 @@ Widget nftDetailData() {
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Text(
-                  "WALKER",
+                  controller.packageData.value.name,
                   style: StyleUtility.ts16white600SoroFBFBFF,
                 ),
                 sizedboxheight(5),
@@ -48,7 +49,7 @@ Widget nftDetailData() {
                   decoration: BoxDecoration(
                       color: ColorUtility.color999999.withOpacity(0.10)),
                   child: Text(
-                    "\$100~222.39 MNT",
+                    "\$${controller.packageData.value.price}~222.39 MNT",
                     style: StyleUtility.ts12white400Soro
                         .copyWith(color: ColorUtility.color999999),
                   ),
@@ -61,16 +62,21 @@ Widget nftDetailData() {
         sizedboxheight(20),
         commanDataContainer("Type of NFT", "Basic NFT"),
         sizedboxheight(8),
-        commanDataContainer(
-            "Subscription Period\n(Starts after App launch)", "1 Year"),
+        commanDataContainer("Subscription Period\n(Starts after App launch)",
+            controller.packageData.value.userPlanExpiryDate),
         sizedboxheight(8),
-        commanDataContainer("Capacity (Steps)", "10,000"),
+        commanDataContainer(
+            "Capacity (Steps)", controller.packageData.value.capacity),
+        sizedboxheight(8),
+        commanDataContainer(
+            "Unique NFT Id", controller.packageData.value.uniqueNFTId),
         sizedboxheight(8),
         commanDataContainer("Per Month Reward", "1.00%"),
         sizedboxheight(8),
-        commanDataContainer("Total Supply", "4,000 NFTs"),
+        commanDataContainer(
+            "Total Supply", "${controller.packageData.value.quantity} NFTs"),
         sizedboxheight(8),
-        commanDataContainer("Sold", "287 NFT"),
+        commanDataContainer("Sold", "${controller.packageData.value.sold} NFT"),
       ],
     ),
   );
@@ -117,7 +123,7 @@ Widget commanDataContainer(firstText, secondText) {
 }
 
 ////////////////////////////Recent purchase
-Widget recentPurchase() {
+Widget recentPurchase(List<NftPackageHistoryModel> dataList) {
   return Column(
     crossAxisAlignment: CrossAxisAlignment.start,
     children: [
@@ -127,10 +133,11 @@ Widget recentPurchase() {
       ),
       sizedboxheight(10),
       ListView.builder(
-          itemCount: 5,
+          itemCount: dataList.length,
           shrinkWrap: true,
           physics: NeverScrollableScrollPhysics(),
           itemBuilder: (context, i) {
+            NftPackageHistoryModel data = dataList[i];
             return Container(
               // height: 208,
               padding: EdgeInsets.all(8.0),
@@ -156,7 +163,7 @@ Widget recentPurchase() {
                                     fontSize: TextSizeUtility.textSize12.sp),
                           ),
                           Text(
-                            "7 minutes ago",
+                            data.datetime,
                             style: StyleUtility.soraRegular2F3034TextStyle
                                 .copyWith(
                                     color: ColorUtility.colorFBF8FF,
@@ -202,7 +209,7 @@ Widget recentPurchase() {
                                     fontSize: TextSizeUtility.textSize12.sp),
                           ),
                           Text(
-                            "162421515111",
+                            data.uniqueId.toString(),
                             style: StyleUtility.soraRegular2F3034TextStyle
                                 .copyWith(
                                     color: ColorUtility.colorFBF8FF,
@@ -221,7 +228,7 @@ Widget recentPurchase() {
                                     fontSize: TextSizeUtility.textSize12.sp),
                           ),
                           Text(
-                            "22.12 MNT",
+                            "${data.priceMNT} MNT",
                             style: StyleUtility.soraRegular2F3034TextStyle
                                 .copyWith(
                                     color: ColorUtility.colorFBF8FF,
@@ -248,7 +255,7 @@ Widget recentPurchase() {
                                     fontSize: TextSizeUtility.textSize12.sp),
                           ),
                           Text(
-                            "\$100",
+                            "\$${data.priceUSD}",
                             style: StyleUtility.soraRegular2F3034TextStyle
                                 .copyWith(
                                     color: ColorUtility.colorFBF8FF,
@@ -267,7 +274,7 @@ Widget recentPurchase() {
                                     fontSize: TextSizeUtility.textSize12.sp),
                           ),
                           Text(
-                            "\$100",
+                            data.purchaseBy,
                             style: StyleUtility.soraRegular2F3034TextStyle
                                 .copyWith(
                                     color: ColorUtility.colorFBF8FF,

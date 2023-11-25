@@ -9,7 +9,7 @@ import 'package:step_app/utilities/image_utility.dart';
 import 'package:step_app/utilities/style_utility.dart';
 import 'package:step_app/utilities/text_size_utility.dart';
 import 'package:step_app/utilities/textfield.dart';
-import 'package:step_app/utilities/validation.dart';
+import 'package:step_app/widgets/textfield/validations_field.dart';
 
 class EditProfileScreen extends StatefulWidget {
   const EditProfileScreen({super.key});
@@ -117,7 +117,7 @@ class _EditProfileScreenState extends State<EditProfileScreen> {
                             child: SimpleTextField(
                                 inputTextHeader: "Name",
                                 // star: false,
-                                validators: Validators(context).validatorName,
+                                validators: validateName,
                                 controller: firstNameController,
                                 fillColor: Colors.white,
                                 hintText: "Enter your Name"),

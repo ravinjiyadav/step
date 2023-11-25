@@ -1,5 +1,3 @@
-// ---- tab -----
-
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get_state_manager/src/rx_flutter/rx_obx_widget.dart';
@@ -72,7 +70,7 @@ mixin NFTWidgets {
                   children: packageList
                       .map((NftPackageModel nftPackageModel) => InkWell(
                             onTap: () {
-                              Routes.nftDetailScreen();
+                              Routes.nftDetailScreen(nftPackageModel.id);
                             },
                             child: Container(
                               width: getWidth(0.44),
@@ -118,37 +116,13 @@ mixin NFTWidgets {
                                           ],
                                         ),
                                       ),
-
-                                    ),
-                                    sizedboxheight(4.h),
-                                    titleValueRowWidget("Remaining",
-                                        nftPackageModel.remaining.toString()),
-                                    titleValueRowWidget(
-                                        nftPackageModel.purchased
-                                            ? "Expire"
-                                            : "Validity",
-                                        nftPackageModel.expireDate),
-                                    sizedboxheight(12.h),
-                                    CustomButton(
-                                      buttonText: nftPackageModel.purchased
-                                          ? "Subscribed"
-                                          : "Buy",
-                                      width: getWidth(0.4),
-                                      height: 30.h,
-                                      fontsize: 12.sp,
-                                      borderRadius: 4.r,
-                                      onTap: () {
-                                        Routes.settingScreen();
-                                      },
-                                    )
-                                  ],
-                                )
-                              ],
-
                                       sizedboxheight(4.h),
                                       titleValueRowWidget("Remaining",
                                           nftPackageModel.remaining.toString()),
-                                      titleValueRowWidget("Expire Date",
+                                      titleValueRowWidget(
+                                          nftPackageModel.purchased
+                                              ? "Expire"
+                                              : "Validity",
                                           nftPackageModel.expireDate),
                                       sizedboxheight(12.h),
                                       CustomButton(
@@ -167,7 +141,6 @@ mixin NFTWidgets {
                                   )
                                 ],
                               ),
-
                             ),
                           ))
                       .toList(),

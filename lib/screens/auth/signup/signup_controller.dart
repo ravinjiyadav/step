@@ -25,11 +25,11 @@ class SignUpController extends GetxController {
   }
 
   Future<void> signupBtnClick() async {
-    if (userWalletConnect.value == false) {
-      CommonMethod.showSuccessToast(
-          msg: "Please Connect Metamask", isSuccess: false);
-      return;
-    }
+    // if (userWalletConnect.value == false) {
+    //   CommonMethod.showSuccessToast(
+    //       msg: "Please Connect Metamask", isSuccess: false);
+    //   return;
+    // }
     print('run1');
     if (!signupformKey.currentState!.validate()) return;
     print('run1=2');

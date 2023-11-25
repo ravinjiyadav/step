@@ -38,7 +38,7 @@ SnackbarController showToastSnakBar(String msg,
       leadingIcon,
       color: textColor,
     ),
-    duration: Duration(seconds: 2),
+    duration: const Duration(seconds: 2),
     backgroundColor: bgColor,
     snackStyle: SnackStyle.FLOATING,
     titleText: title == null

@@ -16,6 +16,7 @@ class ReferralSystemController extends GetxController {
     referalLinkCreate();
     getReferralHistoryListApi();
     getReferralUserListApi();
+    getReferralRank();
   }
 
   RxString directRefers = "".obs;
@@ -88,5 +89,41 @@ class ReferralSystemController extends GetxController {
           'Signup Step mint with my Referral link ${referralLink.value} and get more reward',
       sharePositionOrigin: box!.localToGlobal(Offset.zero) & box.size,
     );
+  }
+
+  String getReferralRank() {
+    num referralcount = 0;
+    if (referralcount < 50) {
+      return "TRAINEE";
+    } else if (referralcount > 50 && referralcount < 250) {
+      return "TRAINER";
+    } else if (referralcount > 250 && referralcount < 750) {
+      return "COACH";
+    } else if (referralcount > 750 && referralcount < 2250) {
+      return "SENIOR COACH";
+    } else if (referralcount > 2250 && referralcount < 6750) {
+      return "CONSULTANT";
+    } else if (referralcount > 6750 && referralcount < 13500) {
+      return "NUTRICIAN";
+    } else if (referralcount > 13500 && referralcount < 27000) {
+      return "MANAGER";
+    } else if (referralcount > 27000 && referralcount < 54000) {
+      return "CLUB";
+    } else if (referralcount > 54000) {
+      return "GYM OWNER";
+    }
+    return "";
+  }
+
+  @override
+  void dispose() {
+    super.dispose();
+    isLoading.close();
+    tabSelectedIndex.close();
+    directRefers.close();
+    teamIncome.close();
+    referralLink.close();
+    referralHistoryList.close();
+    referralUserList.close();
   }
 }

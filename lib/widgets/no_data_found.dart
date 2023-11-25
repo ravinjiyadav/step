@@ -4,10 +4,13 @@ import 'package:step_app/utilities/const_funtions.dart';
 import 'package:step_app/utilities/style_utility.dart';
 
 Widget circleProgressIndCustom(
-    {bool isTopPadding = false, Color color = Colors.purpleAccent}) {
+    {bool isTopPadding = false,
+    double? topPadding,
+    Color color = Colors.purpleAccent}) {
   return Center(
     child: Padding(
-      padding: EdgeInsets.only(top: isTopPadding ? getHeight(0.2) : 0),
+      padding: EdgeInsets.only(
+          top: topPadding ?? (isTopPadding ? getHeight(0.2) : 0)),
       child: SizedBox(
         width: getHeight(0.038),
         height: getHeight(0.038),
@@ -21,10 +24,13 @@ Widget circleProgressIndCustom(
 }
 
 Widget noDataFound(
-    {String text = 'No Data Available', bool isTopPadding = false}) {
+    {String text = 'No Data Available',
+    double? topPadding,
+    bool isTopPadding = false}) {
   return Center(
     child: Padding(
-      padding: EdgeInsets.only(top: isTopPadding ? getHeight(0.2) : 0),
+      padding: EdgeInsets.only(
+          top: topPadding ?? (isTopPadding ? getHeight(0.2) : 0)),
       child: Text(
         text,
         style: StyleUtility.ts16white400SoroFBF8FF,

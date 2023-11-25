@@ -79,4 +79,17 @@ class MatchingBonusController extends GetxController {
 
     isLoading.value = false;
   }
+
+  @override
+  void dispose() {
+    super.dispose();
+
+    isLoading.close();
+    teamSize.close();
+    teamPurchase.close();
+    teamIncome.close();
+    teamList.close();
+    nodeList.close();
+    bonusHistoryList.close();
+  }
 }

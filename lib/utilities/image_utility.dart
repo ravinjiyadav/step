@@ -23,6 +23,9 @@ class ImageUtility {
   static const String detailBgImage = 'assets/images/detail_bg_image.png';
   static const String nftDetailImage = 'assets/images/nft_detail_image.png';
 
+  static const String walletBackgroundImage =
+      'assets/images/wallet_background_image.png';
+
   // Icons
   static const String talentIcon = 'assets/icons/talent_icon.png';
   static const String selectDashboardIcon =
@@ -58,4 +61,9 @@ class ImageUtility {
   static const String metamask = 'assets/icons/metamask.png';
   static const String settingIcon = 'assets/icons/setting_icon.png';
   static const String userProfileIicon = 'assets/icons/user_profile_icon.png';
+
+  static const String withdraw = 'assets/icons/withdraw.png';
+  static const String transferIcon = 'assets/icons/transfer_icon.png';
+  static const String depositIcon = 'assets/icons/deposit_icon.png';
+  static const String coinIcon = 'assets/icons/coin_icon.png';
 }

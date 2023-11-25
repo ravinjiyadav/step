@@ -9,6 +9,7 @@ import 'package:step_app/utilities/const_funtions.dart';
 import 'package:step_app/utilities/image_utility.dart';
 import 'package:step_app/widgets/appbars/common_appbar.dart';
 import 'package:step_app/widgets/buttons/custom_button.dart';
+import 'package:step_app/widgets/no_data_found.dart';
 
 class ReferralSystemScreen extends StatelessWidget {
   ReferralSystemScreen({Key? key}) : super(key: key);
@@ -68,12 +69,20 @@ class ReferralSystemScreen extends StatelessWidget {
                               tabRowReferral(controller),
                               sizedboxheight(10),
                               if (controller.tabSelectedIndex.value == 0) ...{
-                                tabViewReferralHistoryWidget(
-                                    controller.referralHistoryList),
+                                controller.isLoading.value
+                                    ? circleProgressIndCustom(topPadding: 20.h)
+                                    : controller.referralHistoryList.isEmpty
+                                        ? noDataFound(topPadding: 20.h)
+                                        : tabViewReferralHistoryWidget(
+                                            controller.referralHistoryList),
                               } else if (controller.tabSelectedIndex.value ==
                                   1) ...{
-                                tabViewReferralUserWidget(
-                                    controller.referralUserList),
+                                controller.isLoading.value
+                                    ? circleProgressIndCustom(topPadding: 30.h)
+                                    : controller.referralHistoryList.isEmpty
+                                        ? noDataFound(topPadding: 20.h)
+                                        : tabViewReferralUserWidget(
+                                            controller.referralUserList),
                               }
                             ]))))));
   }

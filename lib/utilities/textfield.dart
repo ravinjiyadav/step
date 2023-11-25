@@ -42,7 +42,7 @@ class SimpleTextField extends StatelessWidget {
   final bool? star;
   final fillColor;
   final TextStyle? inputTextStyle;
-  final validators;
+  final String? Function(String?)? validators;
   final labelText;
 
   @override

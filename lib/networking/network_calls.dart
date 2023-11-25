@@ -155,8 +155,33 @@ class NetworkCalls {
     return await getRequest(path);
   }
 
+  static Future<Map> walletStatistics() async {
+    const String path = "/walletStatistics";
+    return await getRequest(path);
+  }
+
+  static Future<Map> depositwithdrwalhistory() async {
+    const String path = "/depositwithdrwalhistory";
+    return await getRequest(path);
+  }
+
+  static Future<Map> nftPackageDetail(int id) async {
+    String path = "/displayselectedsubscriptionplanforuser?id=$id";
+    return await getRequest(path);
+  }
+
+  static Future<Map> getFAQslist() async {
+    String path = "/getFAQslist";
+    return await getRequest(path);
+  }
+
   static Future<Map> applogin(Map<String, dynamic> data) async {
     const String path = "/applogin";
+    return await postRequest(path, perms: jsonEncode(data));
+  }
+
+  static Future<Map> contactus(Map<String, dynamic> data) async {
+    const String path = "/contactus";
     return await postRequest(path, perms: jsonEncode(data));
   }
 

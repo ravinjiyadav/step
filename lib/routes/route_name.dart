@@ -16,6 +16,8 @@ class RouteName {
   static const String editProfileScreen = "/editProfileScreen";
   static const String helpAndSupportScreen = "/HelpAndSupportScreen";
   static const String nftDetailScreen = "/NFTDetailScreen";
+  static const String walletScreen = "/WalletScreen";
+  static const String faqScreen = "/FaqScreen";
 
   // widgets
 

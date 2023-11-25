@@ -3,20 +3,23 @@
 import 'package:get/get.dart';
 import 'package:step_app/bindings/bottom_nav_bar_binding.dart';
 import 'package:step_app/bindings/connectwallet_binding.dart';
+import 'package:step_app/bindings/faq_binding.dart';
 import 'package:step_app/bindings/helpsupport_binding.dart';
 import 'package:step_app/bindings/htmlview_binding.dart';
 import 'package:step_app/bindings/matching_bonous_binding.dart';
 import 'package:step_app/bindings/referral_system_bindings.dart';
 import 'package:step_app/bindings/nft_detail_binding.dart';
 import 'package:step_app/bindings/select_country_binding.dart';
-import 'package:step_app/bindings/signUp_binding.dart';
+import 'package:step_app/bindings/signup_binding.dart';
 import 'package:step_app/bindings/splash_binding.dart';
+import 'package:step_app/bindings/wallet_binding.dart';
 import 'package:step_app/bindings/webview_buinding.dart';
 import 'package:step_app/screens/auth/selectCountry/select_country_screen.dart';
 import 'package:step_app/screens/auth/signup/signup_screen.dart';
 import 'package:step_app/screens/bottomNavigation/bottom_navigation.dart';
 import 'package:step_app/screens/auth/connect%20wallet/connectwallet_screen.dart';
 import 'package:step_app/screens/bottomNavigation/settings/edit_profile/edit_profile_screen.dart';
+import 'package:step_app/screens/bottomNavigation/settings/faq/faq_screen.dart';
 import 'package:step_app/screens/bottomNavigation/settings/help%20support/help_and_support_screen.dart';
 import 'package:step_app/screens/bottomNavigation/settings/howItWork/how_it_work_screen.dart';
 import 'package:step_app/screens/bottomNavigation/settings/matching_bonus/matching_bonus_screen.dart';
@@ -24,7 +27,8 @@ import 'package:step_app/screens/bottomNavigation/settings/referralSystem/referr
 import 'package:step_app/screens/bottomNavigation/settings/setting/setting_screen.dart';
 import 'package:step_app/screens/auth/splash/splash_screen.dart';
 import 'package:step_app/routes/route_name.dart';
-import 'package:step_app/screens/nft_package_detail/nft_package_detail_screen.dart';
+import 'package:step_app/screens/bottomNavigation/nft_package_detail/nft_package_detail_screen.dart';
+import 'package:step_app/screens/bottomNavigation/settings/wallet/wallet_screen.dart';
 import 'package:step_app/utilities/enum.dart';
 import 'package:step_app/widgets/htmlview/htmlview_screen.dart';
 import 'package:step_app/widgets/webview/webview_screen.dart';
@@ -145,9 +149,23 @@ class Routes {
     ),
     GetPage(
       name: RouteName.nftDetailScreen,
-      page: () => const NFTDetailScreen(),
+      page: () => NFTDetailScreen(),
       popGesture: true,
       binding: NFTDetailBindings(),
+      showCupertinoParallax: true,
+    ),
+    GetPage(
+      name: RouteName.walletScreen,
+      page: () => WalletScreen(),
+      popGesture: true,
+      binding: WalletBinding(),
+      showCupertinoParallax: true,
+    ),
+    GetPage(
+      name: RouteName.faqScreen,
+      page: () => FaqScreen(),
+      popGesture: true,
+      binding: FaqBinding(),
       showCupertinoParallax: true,
     ),
   ];
@@ -216,7 +234,15 @@ class Routes {
     return await Get.toNamed(RouteName.privacyPolicyWebViewScreen);
   }
 
-  static Future<void> nftDetailScreen() async {
-    return await Get.toNamed(RouteName.nftDetailScreen);
+  static Future<void> walletScreen() async {
+    return await Get.toNamed(RouteName.walletScreen);
+  }
+
+  static Future<void> faqScreen() async {
+    return await Get.toNamed(RouteName.faqScreen);
+  }
+
+  static Future<void> nftDetailScreen(int id) async {
+    return await Get.toNamed(RouteName.nftDetailScreen, arguments: {"id": id});
   }
 }
