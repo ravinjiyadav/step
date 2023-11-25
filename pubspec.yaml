@@ -55,6 +55,7 @@ dependencies:
   intl: ^0.18.1
   url_launcher: ^6.2.1
   walletconnect_flutter_v2: ^2.1.10
+  getwidget: ^4.0.0
 
 dev_dependencies:
   flutter_test:

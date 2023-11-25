@@ -1,8 +1,10 @@
 // ignore_for_file: prefer_const_literals_to_create_immutables, prefer_const_constructors
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:get/get_connect/http/src/utils/utils.dart';
+import 'package:getwidget/components/progress_bar/gf_progress_bar.dart';
+import 'package:getwidget/getwidget.dart';
 import 'package:provider/provider.dart';
-import 'package:simple_circular_progress_bar/simple_circular_progress_bar.dart';
 import 'package:step_app/screens/bottomNavigation/dashboard/dashboard_screen_provider.dart';
 import 'package:step_app/routes/app_routes.dart';
 import 'package:step_app/utilities/color_utility.dart';
@@ -36,41 +38,95 @@ class DashBoardScreen extends StatelessWidget {
                     Row(
                       mainAxisAlignment: MainAxisAlignment.spaceBetween,
                       children: [
-                        SizedBox(
-                          width: 24.w,
-                          child: Image.asset(ImageUtility.settingIcon),
+                        InkWell(
+                          onTap: () {
+                            Routes.settingScreen();
+                          },
+                          child: SizedBox(
+                            width: 24.w,
+                            child: Image.asset(ImageUtility.settingIcon),
+                          ),
                         ),
                         SizedBox(
                           width: 24.w,
-                          child: Image.asset(ImageUtility.profileImage),
+                          child: Image.asset(ImageUtility.userProfileIicon),
                         ),
                       ],
                     ),
                     SizedBox(
-                      height: 24.h,
+                      height: 34.h,
                     ),
                     Container(
                       height: 227.h,
                       width: 227.w,
+                      alignment: Alignment.center,
                       decoration: BoxDecoration(
-                          shape: BoxShape.circle,
-                          gradient: LinearGradient(
-                              colors: ColorUtility.borderButtonColor20opacity)),
-                      child: SimpleCircularProgressBar(
-                        valueNotifier: ValueNotifier(valueNotifer),
-                        progressColors: ColorUtility.blueGradientColor,
-                        backColor: Colors.blueGrey,
-                        mergeMode: true,
-                        onGetText: (double value) {
-                          return Text(
-                            '${value.toInt()}',
-                            style: const TextStyle(
-                              fontSize: 30,
-                              fontWeight: FontWeight.bold,
-                              color: Colors.white,
-                            ),
-                          );
-                        },
+                        shape: BoxShape.circle,
+                        gradient: LinearGradient(
+                            colors: ColorUtility.borderButtonColor20opacity),
+                      ),
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.center,
+                        mainAxisAlignment: MainAxisAlignment.center,
+                        children: [
+                          Stack(
+                            children: [
+                              CircleAvatar(
+                                backgroundColor: Colors.white,
+                                radius: 82.0,
+                                child: GFProgressBar(
+                                  percentage: 0.5,
+                                  fromRightToLeft: false,
+                                  lineHeight: 50.0,
+                                  circleWidth: 7.0,
+                                  onProgressChanged: (val) {},
+                                  radius: 180,
+                                  type: GFProgressType.circular,
+                                  backgroundColor: Colors.transparent,
+                                  linearGradient: LinearGradient(
+                                    colors: ColorUtility.circleGradientColor,
+                                    // begin:
+                                  ),
+                                ),
+                              ),
+                              Positioned(
+                                  top: 25.h,
+                                  left: 25.w,
+                                  child: Column(
+                                    mainAxisAlignment:
+                                        MainAxisAlignment.spaceBetween,
+                                    children: [
+                                      sizedboxheight(15),
+                                      Text(
+                                        "6,050",
+                                        style: StyleUtility
+                                            .ts24white600SoroFBF8FF
+                                            .copyWith(
+                                                color:
+                                                    ColorUtility.color0D0D0E),
+                                      ),
+                                      sizedboxheight(5),
+                                      Text(
+                                        "/10,000",
+                                        style: StyleUtility
+                                            .ts16white400SoroFBF8FF
+                                            .copyWith(
+                                                color:
+                                                    ColorUtility.color2F3034),
+                                      ),
+                                      sizedboxheight(10),
+                                      Text(
+                                        "450 Steps Left",
+                                        style: StyleUtility.ts12white400Soro
+                                            .copyWith(
+                                                color:
+                                                    ColorUtility.color2F3034),
+                                      )
+                                    ],
+                                  ))
+                            ],
+                          ),
+                        ],
                       ),
                     ),
                     SizedBox(
@@ -90,7 +146,36 @@ class DashBoardScreen extends StatelessWidget {
                     SizedBox(
                       height: 24.h,
                     ),
-                    CustomButton(buttonText: "Send"),
+                    GFProgressBar(
+                      padding: EdgeInsets.only(right: 45.w, left: 45.w),
+                      percentage: 0.5,
+                      fromRightToLeft: false,
+                      lineHeight: 7.0,
+                      onProgressChanged: (val) {},
+                      radius: 180,
+                      type: GFProgressType.linear,
+                      backgroundColor: Colors.white,
+                      linearGradient: LinearGradient(
+                        colors: ColorUtility.blueGradientColor,
+                        // begin:
+                      ),
+                    ),
+                    SizedBox(height: 10.h,),
+                    Padding(
+                      padding: const EdgeInsets.only(right:45.0),
+                      child: Align(
+                        alignment: Alignment.centerRight,
+                        child: Text(
+                          "6 Hours",
+                          style: StyleUtility.ts14white400Soro
+                              .copyWith(color: ColorUtility.colorE8E8E8),
+                        ),
+                      ),
+                    ),
+                    SizedBox(
+                      height: 24.h,
+                    ),
+                    CustomButton(buttonText: "Start"),
                     SizedBox(
                       height: 24.h,
                     ),
