@@ -5,6 +5,7 @@ import 'package:get/get_connect/http/src/utils/utils.dart';
 import 'package:getwidget/components/progress_bar/gf_progress_bar.dart';
 import 'package:getwidget/getwidget.dart';
 import 'package:provider/provider.dart';
+import 'package:simple_circular_progress_bar/simple_circular_progress_bar.dart';
 import 'package:step_app/screens/bottomNavigation/dashboard/dashboard_screen_provider.dart';
 import 'package:step_app/routes/app_routes.dart';
 import 'package:step_app/utilities/color_utility.dart';
@@ -151,6 +152,7 @@ class DashBoardScreen extends StatelessWidget {
                       percentage: 0.5,
                       fromRightToLeft: false,
                       lineHeight: 7.0,
+                      // circleWidth: 7.0,
                       onProgressChanged: (val) {},
                       radius: 180,
                       type: GFProgressType.linear,

@@ -9,7 +9,7 @@ class ColorUtility {
     ColorUtility.colorC8219C,
   ];
    static  List<Color> circleGradientColor = [
-    ColorUtility.color53CFD2.withOpacity(100),
+    ColorUtility.color53CFD2.withOpacity(1.0),
     ColorUtility.color5C65E1.withOpacity(0.7),
     ColorUtility.colorC8219C.withOpacity(0.3),
   ];
