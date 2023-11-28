@@ -30,9 +30,9 @@ class SignUpController extends GetxController {
     //       msg: "Please Connect Metamask", isSuccess: false);
     //   return;
     // }
-    print('run1');
+
     if (!signupformKey.currentState!.validate()) return;
-    print('run1=2');
+
     await removeFocusTwo();
 
     isLoading.value = true;

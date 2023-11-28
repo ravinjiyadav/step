@@ -2,6 +2,8 @@
 
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:get/get.dart';
+import 'package:step_app/models/deposit_model.dart';
 import 'package:step_app/screens/bottomNavigation/settings/deposit/deposit_controller.dart';
 import 'package:step_app/utilities/color_utility.dart';
 import 'package:step_app/utilities/const_funtions.dart';
@@ -9,6 +11,7 @@ import 'package:step_app/utilities/style_utility.dart';
 import 'package:step_app/utilities/text_size_utility.dart';
 import 'package:step_app/utilities/textfield.dart';
 import 'package:step_app/widgets/buttons/button.dart';
+import 'package:step_app/widgets/no_data_found.dart';
 
 Widget depositContainer(DepositController controller) {
   return Container(
@@ -177,7 +180,7 @@ Widget depositBtn() {
   );
 }
 
-Widget depositHistory() {
+Widget depositHistory(DepositController controller) {
   return Column(
     crossAxisAlignment: CrossAxisAlignment.start,
     children: [
@@ -186,123 +189,140 @@ Widget depositHistory() {
         style: StyleUtility.ts16white400SoroFBF8FF,
       ),
       sizedboxheight(10),
-      // controller.isLoading.value
-      //     ? circleProgressIndCustom(topPadding: 20.h)
-      //     : controller.walletHistoryDepoWithList.isEmpty
-      //         ? noDataFound(topPadding: 20.h)
-      // :
-      ListView.builder(
-          itemCount: 4,
-          shrinkWrap: true,
-          physics: NeverScrollableScrollPhysics(),
-          itemBuilder: (context, i) {
-            return Container(
-              padding: EdgeInsets.all(12.0),
-              margin: EdgeInsets.only(top: 20.0),
-              decoration: BoxDecoration(
-                  border: Border.all(color: Colors.white.withOpacity(0.2)),
-                  borderRadius: BorderRadius.circular(8.0),
-                  gradient:
-                      LinearGradient(colors: ColorUtility.borderButtonColor)),
-              child: Column(
-                children: [
-                  sizedboxheight(10),
-                  Row(
-                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                    children: [
-                      Column(
-                        crossAxisAlignment: CrossAxisAlignment.start,
+      Obx(() => controller.isLoading.value
+          ? circleProgressIndCustom(topPadding: 20.h)
+          : controller.dipositHistoryList.isEmpty
+              ? noDataFound(topPadding: 20.h)
+              : ListView.builder(
+                  itemCount: controller.dipositHistoryList.length,
+                  shrinkWrap: true,
+                  physics: NeverScrollableScrollPhysics(),
+                  itemBuilder: (context, i) {
+                    DepositHistoryModel data = controller.dipositHistoryList[i];
+                    return Container(
+                      padding: EdgeInsets.all(12.0),
+                      margin: EdgeInsets.only(top: 20.0),
+                      decoration: BoxDecoration(
+                          border:
+                              Border.all(color: Colors.white.withOpacity(0.2)),
+                          borderRadius: BorderRadius.circular(8.0),
+                          gradient: LinearGradient(
+                              colors: ColorUtility.borderButtonColor)),
+                      child: Column(
                         children: [
-                          Text(
-                            "Amount",
-                            style: StyleUtility.soraRegular2F3034TextStyle
-                                .copyWith(
-                                    color: ColorUtility.color999999,
-                                    fontSize: TextSizeUtility.textSize12.sp),
+                          sizedboxheight(10),
+                          Row(
+                            mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                            children: [
+                              Column(
+                                crossAxisAlignment: CrossAxisAlignment.start,
+                                children: [
+                                  Text(
+                                    "Amount",
+                                    style: StyleUtility
+                                        .soraRegular2F3034TextStyle
+                                        .copyWith(
+                                            color: ColorUtility.color999999,
+                                            fontSize:
+                                                TextSizeUtility.textSize12.sp),
+                                  ),
+                                  Text(
+                                    "${data.amount} MNT",
+                                    style: StyleUtility
+                                        .soraRegular2F3034TextStyle
+                                        .copyWith(
+                                            color: ColorUtility.colorFBF8FF,
+                                            fontSize:
+                                                TextSizeUtility.textSize14.sp),
+                                  ),
+                                ],
+                              ),
+                              Column(
+                                crossAxisAlignment: CrossAxisAlignment.end,
+                                children: [
+                                  Text(
+                                    "Has",
+                                    style: StyleUtility
+                                        .soraRegular2F3034TextStyle
+                                        .copyWith(
+                                            color: ColorUtility.color999999,
+                                            fontSize:
+                                                TextSizeUtility.textSize12.sp),
+                                  ),
+                                  Text(
+                                    data.txHash,
+                                    style: StyleUtility
+                                        .soraRegular2F3034TextStyle
+                                        .copyWith(
+                                            color: ColorUtility.colorFBF8FF,
+                                            fontSize:
+                                                TextSizeUtility.textSize14.sp),
+                                  ),
+                                ],
+                              )
+                            ],
                           ),
-                          Text(
-                            "1,250 MNT",
-                            style: StyleUtility.soraRegular2F3034TextStyle
-                                .copyWith(
-                                    color: ColorUtility.colorFBF8FF,
-                                    fontSize: TextSizeUtility.textSize14.sp),
+                          Divider(
+                            color: ColorUtility.color999999.withOpacity(0.20),
+                          ),
+                          Row(
+                            mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                            children: [
+                              Column(
+                                crossAxisAlignment: CrossAxisAlignment.start,
+                                children: [
+                                  Text(
+                                    "Date",
+                                    style: StyleUtility
+                                        .soraRegular2F3034TextStyle
+                                        .copyWith(
+                                            color: ColorUtility.color999999,
+                                            fontSize:
+                                                TextSizeUtility.textSize12.sp),
+                                  ),
+                                  Text(
+                                    data.timestamp,
+                                    style: StyleUtility
+                                        .soraRegular2F3034TextStyle
+                                        .copyWith(
+                                            color: ColorUtility.colorFBF8FF,
+                                            fontSize:
+                                                TextSizeUtility.textSize14.sp),
+                                  ),
+                                ],
+                              ),
+                              Column(
+                                crossAxisAlignment: CrossAxisAlignment.end,
+                                children: [
+                                  Text(
+                                    "Wallet Address",
+                                    style: StyleUtility
+                                        .soraRegular2F3034TextStyle
+                                        .copyWith(
+                                            color: ColorUtility.color999999,
+                                            fontSize:
+                                                TextSizeUtility.textSize12.sp),
+                                  ),
+                                  Text(
+                                    data.walletAddress,
+                                    style: StyleUtility
+                                        .soraRegular2F3034TextStyle
+                                        .copyWith(
+                                            color: ColorUtility.colorFBF8FF,
+                                            fontSize:
+                                                TextSizeUtility.textSize14.sp),
+                                  ),
+                                ],
+                              )
+                            ],
+                          ),
+                          Divider(
+                            color: ColorUtility.color999999.withOpacity(0.20),
                           ),
                         ],
                       ),
-                      Column(
-                        crossAxisAlignment: CrossAxisAlignment.end,
-                        children: [
-                          Text(
-                            "Has",
-                            style: StyleUtility.soraRegular2F3034TextStyle
-                                .copyWith(
-                                    color: ColorUtility.color999999,
-                                    fontSize: TextSizeUtility.textSize12.sp),
-                          ),
-                          Text(
-                            "0100",
-                            style: StyleUtility.soraRegular2F3034TextStyle
-                                .copyWith(
-                                    color: ColorUtility.colorFBF8FF,
-                                    fontSize: TextSizeUtility.textSize14.sp),
-                          ),
-                        ],
-                      )
-                    ],
-                  ),
-                  Divider(
-                    color: ColorUtility.color999999.withOpacity(0.20),
-                  ),
-                  Row(
-                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                    children: [
-                      Column(
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        children: [
-                          Text(
-                            "Date",
-                            style: StyleUtility.soraRegular2F3034TextStyle
-                                .copyWith(
-                                    color: ColorUtility.color999999,
-                                    fontSize: TextSizeUtility.textSize12.sp),
-                          ),
-                          Text(
-                            "10/08/23",
-                            style: StyleUtility.soraRegular2F3034TextStyle
-                                .copyWith(
-                                    color: ColorUtility.colorFBF8FF,
-                                    fontSize: TextSizeUtility.textSize14.sp),
-                          ),
-                        ],
-                      ),
-                      Column(
-                        crossAxisAlignment: CrossAxisAlignment.end,
-                        children: [
-                          Text(
-                            "Wallet Address",
-                            style: StyleUtility.soraRegular2F3034TextStyle
-                                .copyWith(
-                                    color: ColorUtility.color999999,
-                                    fontSize: TextSizeUtility.textSize12.sp),
-                          ),
-                          Text(
-                            "15/08/23",
-                            style: StyleUtility.soraRegular2F3034TextStyle
-                                .copyWith(
-                                    color: ColorUtility.colorFBF8FF,
-                                    fontSize: TextSizeUtility.textSize14.sp),
-                          ),
-                        ],
-                      )
-                    ],
-                  ),
-                  Divider(
-                    color: ColorUtility.color999999.withOpacity(0.20),
-                  ),
-                ],
-              ),
-            );
-          }),
+                    );
+                  })),
     ],
   );
 }

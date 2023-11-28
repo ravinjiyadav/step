@@ -3,6 +3,7 @@ import 'package:step_app/models/nft_package_detail_model.dart';
 import 'package:step_app/models/nftpackage_model.dart';
 import 'package:step_app/networking/network_calls.dart';
 import 'package:step_app/screens/bottomNavigation/nft_packages/nft_package_controller.dart';
+import 'package:step_app/user_controller/global_controller.dart';
 import 'package:step_app/utilities/common_method.dart';
 import 'package:step_app/utilities/const_funtions.dart';
 
@@ -52,8 +53,8 @@ class NFTDetailController extends GetxController {
       CommonMethod.showSuccessToast(msg: "Already Purchesh");
       return;
     }
-
-    double mailBalance = await getUserBalance();
+    final GlobalController globalController = Get.find();
+    double mailBalance = await globalController.getUserBalance();
 
     if (mailBalance < getDoubleFromString(packageData.value.price)) {
       // low balance dialog deposit redirect
@@ -72,14 +73,5 @@ class NFTDetailController extends GetxController {
     } else {
       CommonMethod.showSuccessToast(msg: res['msg']);
     }
-  }
-
-  Future<double> getUserBalance() async {
-    final Map res = await NetworkCalls.userprofile();
-    if (res["success"]) {
-      return getDoubleFromString(res["data"]["main_balance"] ?? "0");
-    }
-
-    return 0.0;
   }
 }

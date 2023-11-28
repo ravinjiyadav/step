@@ -1,4 +1,3 @@
-import 'package:get/get.dart';
 import 'package:step_app/networking/dio_api.dart';
 import 'package:step_app/networking/uitil_function.dart';
 import 'package:step_app/utilities/const_funtions.dart';

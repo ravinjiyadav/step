@@ -175,6 +175,16 @@ class NetworkCalls {
     return await getRequest(path);
   }
 
+  static Future<Map> withdrawalhistory() async {
+    const String path = "/withdrawalhistory";
+    return await getRequest(path);
+  }
+
+  static Future<Map> mntdeposithistory() async {
+    const String path = "/mntdeposithistory";
+    return await getRequest(path);
+  }
+
   static Future<Map> transfertomainwallet() async {
     const String path = "/transfertomainwallet";
     return await getRequest(path);
@@ -217,6 +227,11 @@ class NetworkCalls {
 
   static Future<Map> userRegister(Map<String, dynamic> data) async {
     const String path = "/userRegister";
+    return await postRequest(path, perms: jsonEncode(data));
+  }
+
+  static Future<Map> addWithdrawRequest(Map<String, dynamic> data) async {
+    const String path = "/addWithdrawRequest";
     return await postRequest(path, perms: jsonEncode(data));
   }
 

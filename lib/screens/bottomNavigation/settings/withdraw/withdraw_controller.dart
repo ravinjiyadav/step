@@ -1,7 +1,86 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
+import 'package:step_app/models/withdraw_model.dart';
+import 'package:step_app/networking/network_calls.dart';
+import 'package:step_app/networking/uitil_function.dart';
+import 'package:step_app/utilities/common_method.dart';
 
-class WithdrawController extends GetxController{
+class WithdrawController extends GetxController {
+  RxBool isLoading = false.obs;
+  GlobalKey<FormState> formKey = GlobalKey();
+  @override
+  void onInit() {
+    super.onInit();
+
+    getWithdrawStaticAndHistoryApi();
+  }
+
+  refreshPage() {
+    getWithdrawStaticAndHistoryApi();
+  }
+
+  Rx<WithdrawStaticsModel> withdrawStatisticsMap = WithdrawStaticsModel().obs;
+  RxList<WithdrawHistoryModel> withdrawHistoryList =
+      <WithdrawHistoryModel>[].obs;
+  Future<void> getWithdrawStaticAndHistoryApi() async {
+    isLoading.value = true;
+
+    final Map res = await NetworkCalls.withdrawalhistory();
+
+    WithdrawStaticsModel withdrawStatisticsMap = WithdrawStaticsModel();
+    List<WithdrawHistoryModel> withdrawHistoryList = [];
+
+    if (res["success"]) {
+      withdrawStatisticsMap =
+          WithdrawStaticsModel.fromMap(res["data"]["statistics"][0] ?? {});
+      final List data = res["data"]["History"] ?? [];
+      for (Map d in data) {
+        withdrawHistoryList.add(WithdrawHistoryModel.fromMap(d));
+      }
+    }
+
+    this.withdrawStatisticsMap.value = withdrawStatisticsMap;
+    this.withdrawHistoryList.assignAll(withdrawHistoryList);
+
+    isLoading.value = false;
+  }
+
   TextEditingController withdrawAddressController = TextEditingController();
-  TextEditingController  amountcontroller = TextEditingController();
+  TextEditingController amountcontroller = TextEditingController();
+
+  Future<void> withdrawBtnClick() async {
+    if (!formKey.currentState!.validate()) return;
+    isLoading.value = true;
+    final Map<String, dynamic> rawData = {"usd_amount": 20};
+
+    final Map res = await NetworkCalls.addWithdrawRequest(rawData);
+
+    if (res["success"]) {
+      CommonMethod.showSuccessToast(msg: res["msg"] ?? "");
+
+      resetVariable();
+
+      refreshPage();
+    } else {
+      showdialogApiError(res["msg"]);
+    }
+    isLoading.value = false;
+  }
+
+  resetVariable() {
+    isLoading.value = false;
+    withdrawAddressController.clear();
+    amountcontroller.clear();
+  }
+
+  @override
+  void dispose() {
+    super.dispose();
+
+    withdrawAddressController.dispose();
+    amountcontroller.dispose();
+    withdrawStatisticsMap.close();
+    withdrawHistoryList.close();
+    isLoading.close();
+  }
 }

@@ -3,7 +3,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:step_app/models/nft_package_detail_model.dart';
-import 'package:step_app/routes/app_routes.dart';
 import 'package:step_app/screens/bottomNavigation/nft_package_detail/nft_package_detail_controller.dart';
 import 'package:step_app/utilities/color_utility.dart';
 import 'package:step_app/utilities/const_funtions.dart';

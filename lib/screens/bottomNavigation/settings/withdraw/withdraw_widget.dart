@@ -2,6 +2,7 @@
 
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:step_app/models/withdraw_model.dart';
 import 'package:step_app/screens/bottomNavigation/settings/withdraw/withdraw_controller.dart';
 import 'package:step_app/utilities/color_utility.dart';
 import 'package:step_app/utilities/const_funtions.dart';
@@ -9,42 +10,47 @@ import 'package:step_app/utilities/style_utility.dart';
 import 'package:step_app/utilities/text_size_utility.dart';
 import 'package:step_app/utilities/textfield.dart';
 import 'package:step_app/widgets/buttons/button.dart';
+import 'package:step_app/widgets/no_data_found.dart';
+import 'package:step_app/widgets/textfield/validations_field.dart';
 
 Widget withdrawContainer(WithdrawController controller) {
-  return Container(
-      // height: 551.h,
-      width: getWidth(),
-      padding: EdgeInsets.all(10.w),
-      // margin: EdgeInsets.all(6.w) ,
-      decoration: BoxDecoration(
-          borderRadius: BorderRadius.circular(12.w),
-          gradient: LinearGradient(colors: ColorUtility.borderButtonColor)),
-      child: Column(children: [
-        sizedboxheight(10),
-        Text(
-          "Withdraw",
-          style: StyleUtility.ts24white400SoroFBF8FF,
-        ),
-        Text(
-          "Get your balance in your registered Wallet",
-          style: StyleUtility.ts14white400Soro
-              .copyWith(color: ColorUtility.color999999),
-        ),
-        sizedboxheight(25),
-        withdrawAddress(controller),
-        sizedboxheight(25),
-        amountField(controller),
-        sizedboxheight(15),
-        text("Withdraw Fee 2 %"),
-        sizedboxheight(7),
-        text("Tax Fee 1%"),
-        sizedboxheight(7),
-        text("You will get : 0.00 MNT"),
-        sizedboxheight(20),
-        withdrawBtn(),
-        sizedboxheight(10),
-        textNote()
-      ]));
+  return Form(
+    key: controller.formKey,
+    child: Container(
+        // height: 551.h,
+        width: getWidth(),
+        padding: EdgeInsets.all(10.w),
+        // margin: EdgeInsets.all(6.w) ,
+        decoration: BoxDecoration(
+            borderRadius: BorderRadius.circular(12.w),
+            gradient: LinearGradient(colors: ColorUtility.borderButtonColor)),
+        child: Column(children: [
+          sizedboxheight(10),
+          Text(
+            "Withdraw",
+            style: StyleUtility.ts24white400SoroFBF8FF,
+          ),
+          Text(
+            "Get your balance in your registered Wallet",
+            style: StyleUtility.ts14white400Soro
+                .copyWith(color: ColorUtility.color999999),
+          ),
+          sizedboxheight(25),
+          withdrawAddress(controller),
+          sizedboxheight(25),
+          amountField(controller),
+          sizedboxheight(15),
+          text("Withdraw Fee 2%"),
+          sizedboxheight(7),
+          text("Tax Fee 1%"),
+          sizedboxheight(7),
+          text("You will get : 0.00 MNT"),
+          sizedboxheight(20),
+          withdrawBtn(controller),
+          sizedboxheight(10),
+          textNote()
+        ])),
+  );
 }
 
 Widget withdrawAddress(WithdrawController controller) {
@@ -52,6 +58,7 @@ Widget withdrawAddress(WithdrawController controller) {
     controller: controller.withdrawAddressController,
     hintText: 'Enter Wallet Address',
     inputTextHeader: "Withdraw Address",
+    validators: validateAddressWallet,
   );
 }
 
@@ -67,7 +74,7 @@ Widget amountField(WithdrawController controller) {
                 .copyWith(color: ColorUtility.colorE8E8E8),
           ),
           Text(
-            "Balance: 0.00 MNT",
+            "Balance: ${controller.withdrawStatisticsMap.value.mainBalance} MNT",
             style: StyleUtility.ts14white400Soro
                 .copyWith(color: ColorUtility.colorE8E8E8),
           ),
@@ -83,13 +90,12 @@ Widget amountField(WithdrawController controller) {
               child: TextFormField(
                 controller: controller.amountcontroller,
                 textAlign: TextAlign.start,
-                keyboardType: TextInputType.text,
+                keyboardType: TextInputType.number,
                 maxLines: 1,
                 style: StyleUtility.inputTextStyle,
                 textAlignVertical: TextAlignVertical.center,
                 readOnly: false,
-
-                // validator: validators ?? null,
+                validator: validaterequired,
                 decoration: InputDecoration(
                   floatingLabelBehavior: FloatingLabelBehavior.never,
                   contentPadding:
@@ -101,7 +107,10 @@ Widget amountField(WithdrawController controller) {
                   // label: Text(hintText),
                   labelStyle: StyleUtility.hintTextStyle,
                   suffixIcon: InkWell(
-                    onTap: () {},
+                    onTap: () {
+                      controller.amountcontroller.text =
+                          controller.withdrawStatisticsMap.value.mainBalance;
+                    },
                     child: Container(
                       width: 83.w,
                       height: 20.h,
@@ -177,9 +186,11 @@ Widget text(text) {
   );
 }
 
-Widget withdrawBtn() {
+Widget withdrawBtn(WithdrawController controller) {
   return Button(
-    onPressed: () {},
+    onPressed: () {
+      controller.withdrawBtnClick();
+    },
     buttonName: "Withdraw",
     borderRadius: BorderRadius.circular(8.0),
   );
@@ -204,7 +215,7 @@ Widget textNote() {
   );
 }
 
-Widget withdrawHistory() {
+Widget withdrawHistory(List<WithdrawHistoryModel> dataList) {
   return Column(
     crossAxisAlignment: CrossAxisAlignment.start,
     children: [
@@ -213,123 +224,129 @@ Widget withdrawHistory() {
         style: StyleUtility.ts16white400SoroFBF8FF,
       ),
       sizedboxheight(10),
-      // controller.isLoading.value
-      //     ? circleProgressIndCustom(topPadding: 20.h)
-      //     : controller.walletHistoryDepoWithList.isEmpty
-      //         ? noDataFound(topPadding: 20.h)
-      // :
-      ListView.builder(
-          itemCount: 4,
-          shrinkWrap: true,
-          physics: NeverScrollableScrollPhysics(),
-          itemBuilder: (context, i) {
-            return Container(
-              padding: EdgeInsets.all(12.0),
-              margin: EdgeInsets.only(top: 20.0),
-              decoration: BoxDecoration(
-                  border: Border.all(color: Colors.white.withOpacity(0.2)),
-                  borderRadius: BorderRadius.circular(8.0),
-                  gradient:
-                      LinearGradient(colors: ColorUtility.borderButtonColor)),
-              child: Column(
-                children: [
-                  sizedboxheight(10),
-                  Row(
-                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
+      dataList.isEmpty
+          ? noDataFound(topPadding: 20.h)
+          : ListView.builder(
+              itemCount: dataList.length,
+              shrinkWrap: true,
+              physics: NeverScrollableScrollPhysics(),
+              itemBuilder: (context, i) {
+                WithdrawHistoryModel data = dataList[i];
+                return Container(
+                  padding: EdgeInsets.all(12.0),
+                  margin: EdgeInsets.only(top: 20.0),
+                  decoration: BoxDecoration(
+                      border: Border.all(color: Colors.white.withOpacity(0.2)),
+                      borderRadius: BorderRadius.circular(8.0),
+                      gradient: LinearGradient(
+                          colors: ColorUtility.borderButtonColor)),
+                  child: Column(
                     children: [
-                      Column(
-                        crossAxisAlignment: CrossAxisAlignment.start,
+                      sizedboxheight(10),
+                      Row(
+                        mainAxisAlignment: MainAxisAlignment.spaceBetween,
                         children: [
-                          Text(
-                            "Amount",
-                            style: StyleUtility.soraRegular2F3034TextStyle
-                                .copyWith(
-                                    color: ColorUtility.color999999,
-                                    fontSize: TextSizeUtility.textSize12.sp),
+                          Column(
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            children: [
+                              Text(
+                                "Amount",
+                                style: StyleUtility.soraRegular2F3034TextStyle
+                                    .copyWith(
+                                        color: ColorUtility.color999999,
+                                        fontSize:
+                                            TextSizeUtility.textSize12.sp),
+                              ),
+                              Text(
+                                "${data.usdAmount} MNT",
+                                style: StyleUtility.soraRegular2F3034TextStyle
+                                    .copyWith(
+                                        color: ColorUtility.colorFBF8FF,
+                                        fontSize:
+                                            TextSizeUtility.textSize14.sp),
+                              ),
+                            ],
                           ),
-                          Text(
-                            "1,250 MNT",
-                            style: StyleUtility.soraRegular2F3034TextStyle
-                                .copyWith(
-                                    color: ColorUtility.colorFBF8FF,
-                                    fontSize: TextSizeUtility.textSize14.sp),
-                          ),
+                          Column(
+                            crossAxisAlignment: CrossAxisAlignment.end,
+                            children: [
+                              Text(
+                                "Status",
+                                style: StyleUtility.soraRegular2F3034TextStyle
+                                    .copyWith(
+                                        color: ColorUtility.color999999,
+                                        fontSize:
+                                            TextSizeUtility.textSize12.sp),
+                              ),
+                              Text(
+                                data.status,
+                                style: StyleUtility.soraRegular2F3034TextStyle
+                                    .copyWith(
+                                        color: ColorUtility.colorFBF8FF,
+                                        fontSize:
+                                            TextSizeUtility.textSize14.sp),
+                              ),
+                            ],
+                          )
                         ],
                       ),
-                      Column(
-                        crossAxisAlignment: CrossAxisAlignment.end,
+                      Divider(
+                        color: ColorUtility.color999999.withOpacity(0.20),
+                      ),
+                      Row(
+                        mainAxisAlignment: MainAxisAlignment.spaceBetween,
                         children: [
-                          Text(
-                            "NFT Type",
-                            style: StyleUtility.soraRegular2F3034TextStyle
-                                .copyWith(
-                                    color: ColorUtility.color999999,
-                                    fontSize: TextSizeUtility.textSize12.sp),
+                          Column(
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            children: [
+                              Text(
+                                "Date",
+                                style: StyleUtility.soraRegular2F3034TextStyle
+                                    .copyWith(
+                                        color: ColorUtility.color999999,
+                                        fontSize:
+                                            TextSizeUtility.textSize12.sp),
+                              ),
+                              Text(
+                                data.time,
+                                style: StyleUtility.soraRegular2F3034TextStyle
+                                    .copyWith(
+                                        color: ColorUtility.colorFBF8FF,
+                                        fontSize:
+                                            TextSizeUtility.textSize14.sp),
+                              ),
+                            ],
                           ),
-                          Text(
-                            "Basic NFT",
-                            style: StyleUtility.soraRegular2F3034TextStyle
-                                .copyWith(
-                                    color: ColorUtility.colorFBF8FF,
-                                    fontSize: TextSizeUtility.textSize14.sp),
-                          ),
-                        ],
-                      )
-                    ],
-                  ),
-                  Divider(
-                    color: ColorUtility.color999999.withOpacity(0.20),
-                  ),
-                  Row(
-                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                    children: [
-                      Column(
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        children: [
-                          Text(
-                            "Date",
-                            style: StyleUtility.soraRegular2F3034TextStyle
-                                .copyWith(
-                                    color: ColorUtility.color999999,
-                                    fontSize: TextSizeUtility.textSize12.sp),
-                          ),
-                          Text(
-                            "10/08/23",
-                            style: StyleUtility.soraRegular2F3034TextStyle
-                                .copyWith(
-                                    color: ColorUtility.colorFBF8FF,
-                                    fontSize: TextSizeUtility.textSize14.sp),
-                          ),
+                          Column(
+                            crossAxisAlignment: CrossAxisAlignment.end,
+                            children: [
+                              Text(
+                                "Approve date",
+                                style: StyleUtility.soraRegular2F3034TextStyle
+                                    .copyWith(
+                                        color: ColorUtility.color999999,
+                                        fontSize:
+                                            TextSizeUtility.textSize12.sp),
+                              ),
+                              Text(
+                                data.approvedDate,
+                                style: StyleUtility.soraRegular2F3034TextStyle
+                                    .copyWith(
+                                        color: ColorUtility.colorFBF8FF,
+                                        fontSize:
+                                            TextSizeUtility.textSize14.sp),
+                              ),
+                            ],
+                          )
                         ],
                       ),
-                      Column(
-                        crossAxisAlignment: CrossAxisAlignment.end,
-                        children: [
-                          Text(
-                            "Approve date",
-                            style: StyleUtility.soraRegular2F3034TextStyle
-                                .copyWith(
-                                    color: ColorUtility.color999999,
-                                    fontSize: TextSizeUtility.textSize12.sp),
-                          ),
-                          Text(
-                            "15/08/23",
-                            style: StyleUtility.soraRegular2F3034TextStyle
-                                .copyWith(
-                                    color: ColorUtility.colorFBF8FF,
-                                    fontSize: TextSizeUtility.textSize14.sp),
-                          ),
-                        ],
-                      )
+                      Divider(
+                        color: ColorUtility.color999999.withOpacity(0.20),
+                      ),
                     ],
                   ),
-                  Divider(
-                    color: ColorUtility.color999999.withOpacity(0.20),
-                  ),
-                ],
-              ),
-            );
-          }),
+                );
+              }),
     ],
   );
 }

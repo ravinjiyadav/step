@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
+import 'package:intl/intl.dart';
 import 'package:step_app/utilities/color_utility.dart';
 import 'package:step_app/utilities/const_funtions.dart';
 import 'package:step_app/utilities/style_utility.dart';
@@ -16,6 +17,18 @@ int apiPeramInt(dynamic perm) {
 
 num apiPeramNumber(dynamic perm) {
   return (num.tryParse(perm.toString()) ?? 0);
+}
+
+String dateTimeFormatedDMMHHMMAm(dynamic datetime) {
+  if (datetime == null ||
+      datetime == "" ||
+      datetime == "null" ||
+      datetime == Null) return '';
+
+  DateTime dateCome = DateTime.parse(datetime);
+
+  // return DateFormat('d MMM, hh:mm a').format(dateCome); //25 May, 10:04 AM
+  return DateFormat('d MMM yyyy').format(dateCome); //25 May, 10:04 AM
 }
 
 // api error dialog

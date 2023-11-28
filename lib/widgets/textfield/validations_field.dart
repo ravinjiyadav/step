@@ -198,7 +198,7 @@ String? validateAddressName(value) {
   return null;
 }
 
-String? validateWalletAddress(value) {
+String? validateAddressWallet(value) {
   if (value.isEmpty) {
     return 'Required';
   } else if (value.length != 42) {

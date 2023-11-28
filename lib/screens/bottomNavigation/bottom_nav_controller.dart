@@ -1,6 +1,4 @@
 // ignore_for_file: prefer_const_constructors
-
-import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:step_app/screens/bottomNavigation/activities/activities_screen.dart';
 import 'package:step_app/screens/bottomNavigation/dashboard/dashboard_screen.dart';

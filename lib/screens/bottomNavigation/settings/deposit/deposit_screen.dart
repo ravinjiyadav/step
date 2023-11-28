@@ -40,7 +40,7 @@ class DepositScreen extends StatelessWidget {
                           SizedBox(
                             height: 24.h,
                           ),
-                          depositHistory()
+                          depositHistory(controller)
                         ])))));
   }
 }

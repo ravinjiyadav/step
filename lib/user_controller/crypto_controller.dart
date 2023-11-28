@@ -2,7 +2,6 @@
 
 import 'package:get/get.dart';
 import 'package:step_app/networking/dio_api.dart';
-import 'package:step_app/networking/uitil_function.dart';
 import 'package:url_launcher/url_launcher_string.dart';
 import 'package:walletconnect_flutter_v2/walletconnect_flutter_v2.dart';
 
