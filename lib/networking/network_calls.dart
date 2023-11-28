@@ -27,13 +27,15 @@ class NetworkCalls {
   static Future<Map> getRequest(String path,
       {Map<String, dynamic>? queryParameter,
       CancelToken? cancelToken,
-      bool isPrint = true}) async {
+      bool isPrint = true,
+      int baseUrl = 1}) async {
     Map res = {
       "success": false,
       "msg": "Something went wrong, please try agian later!!!",
     };
     try {
-      final Dio? dio = DioAPI.getDioInstance();
+      final Dio? dio =
+          baseUrl == 1 ? DioAPI.getDioInstance() : DioAPI.getDioInstance2();
       final Response response = await dio!.get(
         path,
         queryParameters: queryParameter,
@@ -128,6 +130,17 @@ class NetworkCalls {
   static Future<Map> displayallsubscriptionplanforuser() async {
     const String path = "/displayallsubscriptionplanforuser";
     return await getRequest(path);
+  }
+
+  static Future<Map> getUserProfileforstepmint(int id) async {
+    String path = "/getUserProfileforstepmint?user_id=$id";
+    return await getRequest(path, baseUrl: 2);
+  }
+
+  static Future<Map> updateUserProfileforstepmint(
+      Map<String, dynamic> data) async {
+    const String path = "/UpdateUserProfileforstepmint";
+    return await postRequest(path, perms: FormData.fromMap(data));
   }
 
   static Future<Map> getleaderboard() async {
