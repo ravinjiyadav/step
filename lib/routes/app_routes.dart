@@ -12,6 +12,7 @@ import 'package:step_app/bindings/matching_bonous_binding.dart';
 import 'package:step_app/bindings/referral_system_bindings.dart';
 import 'package:step_app/bindings/nft_detail_binding.dart';
 import 'package:step_app/bindings/select_country_binding.dart';
+import 'package:step_app/bindings/setting_bindings.dart';
 import 'package:step_app/bindings/signup_binding.dart';
 import 'package:step_app/bindings/splash_binding.dart';
 import 'package:step_app/bindings/wallet_binding.dart';
@@ -80,7 +81,7 @@ class Routes {
       name: RouteName.settingScreen,
       page: () => const SettingScreen(),
       popGesture: true,
-      // binding: LoginBinding(),
+      binding: SettingBindings(),
       showCupertinoParallax: true,
     ),
     // GetPage(

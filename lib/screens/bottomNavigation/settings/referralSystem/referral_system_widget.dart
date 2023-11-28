@@ -289,6 +289,7 @@ Widget tabViewReferralHistoryWidget(List<ReferralHistoryModel> dataList) {
               mainAxisAlignment: MainAxisAlignment.spaceBetween,
               children: [
                 Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     Text(
                       "Name",
@@ -330,6 +331,8 @@ Widget tabViewReferralHistoryWidget(List<ReferralHistoryModel> dataList) {
               mainAxisAlignment: MainAxisAlignment.spaceBetween,
               children: [
                 Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+
                   children: [
                     Text(
                       "Amount",
@@ -371,6 +374,8 @@ Widget tabViewReferralHistoryWidget(List<ReferralHistoryModel> dataList) {
               mainAxisAlignment: MainAxisAlignment.spaceBetween,
               children: [
                 Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+
                   children: [
                     Text(
                       "Type",

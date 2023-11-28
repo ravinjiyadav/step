@@ -103,8 +103,8 @@ Widget mainWalletContainer(WalletController controller) {
 
 Widget stepMintWallet(WalletController controller) {
   return Container(
-    padding: EdgeInsets.all(8.0),
-    width: 343.w,
+    padding: EdgeInsets.all(8.w),
+    width: getWidth(),
     decoration: BoxDecoration(
         borderRadius: BorderRadius.circular(8.r),
         gradient:

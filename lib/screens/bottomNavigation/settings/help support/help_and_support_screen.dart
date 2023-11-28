@@ -5,6 +5,7 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
 import 'package:step_app/screens/bottomNavigation/settings/help%20support/help_support_controller.dart';
 import 'package:step_app/utilities/color_utility.dart';
+import 'package:step_app/utilities/const_funtions.dart';
 import 'package:step_app/utilities/image_utility.dart';
 import 'package:step_app/utilities/style_utility.dart';
 import 'package:step_app/utilities/text_size_utility.dart';
@@ -61,8 +62,8 @@ class _HelpAndSupportScreenState extends State<HelpAndSupportScreen> {
                               Form(
                                 key: controller.contactUpformKey,
                                 child: Container(
-                                  height: 560.h,
-                                  // width: 999.w,
+                                  height: 650.h,
+                                  width: getWidth(),
                                   padding:
                                       EdgeInsets.only(right: 8.0, left: 8.0),
                                   decoration: BoxDecoration(
@@ -73,6 +74,9 @@ class _HelpAndSupportScreenState extends State<HelpAndSupportScreen> {
                                   child: Column(
                                     // mainAxisAlignment: MainAxisAlignment.spaceBetween,
                                     children: [
+                                      SizedBox(
+                                        height: 10.h,
+                                      ),
                                       Text("Quick Contact",
                                           style: StyleUtility
                                               .soraRegularWhiteTextStyle
@@ -125,128 +129,118 @@ class _HelpAndSupportScreenState extends State<HelpAndSupportScreen> {
                                       ),
                                       Expanded(
                                         child: SizedBox(
-                                            height: 150.h,
+                                            // height: 100.h,
                                             child: Column(
+                                          children: [
+                                            Row(
                                               children: [
-                                                Row(
-                                                  children: [
-                                                    Text(
-                                                      "Message",
-                                                      style: StyleUtility
-                                                          .soraRegularWhiteTextStyle
-                                                          .copyWith(
-                                                              fontSize:
-                                                                  TextSizeUtility
-                                                                      .textSize16
-                                                                      .sp,
-                                                              fontWeight:
-                                                                  FontWeight
-                                                                      .w400),
-                                                    ),
-                                                    Text("*",
-                                                        style: StyleUtility
-                                                            .soraRegularWhiteTextStyle
-                                                            .copyWith(
+                                                Text(
+                                                  "Message",
+                                                  style: StyleUtility
+                                                      .soraRegularWhiteTextStyle
+                                                      .copyWith(
                                                           fontSize:
                                                               TextSizeUtility
                                                                   .textSize16
                                                                   .sp,
-                                                          color: ColorUtility
-                                                              .colorFC2E2E,
                                                           fontWeight:
-                                                              FontWeight.w400,
-                                                        ))
-                                                  ],
+                                                              FontWeight.w400),
                                                 ),
-                                                TextFormField(
-                                                  controller: controller
-                                                      .messageController,
-                                                  textAlign: TextAlign.start,
-                                                  maxLines: 6,
-                                                  style: StyleUtility
-                                                      .inputTextStyle,
-                                                  textAlignVertical:
-                                                      TextAlignVertical.center,
-                                                  validator: validaterequired,
-                                                  decoration: InputDecoration(
-                                                    fillColor:
-                                                        Colors.transparent,
-                                                    hintStyle: StyleUtility
-                                                        .hintTextStyle,
-                                                    hintText: "Enter Message",
-                                                    border: OutlineInputBorder(
-                                                      borderRadius:
-                                                          BorderRadius.circular(
-                                                              4.r),
-                                                      borderSide: BorderSide(
-                                                          color: ColorUtility
-                                                              .colorFBF8FF
-                                                              .withOpacity(
-                                                                  0.30),
-                                                          width: 1),
-                                                    ),
-                                                    disabledBorder:
-                                                        OutlineInputBorder(
-                                                      borderRadius:
-                                                          BorderRadius.circular(
-                                                              10.r),
-                                                      borderSide: BorderSide(
-                                                          color: ColorUtility
-                                                              .colorFBF8FF
-                                                              .withOpacity(
-                                                                  0.30),
-                                                          width: 1),
-                                                    ),
-                                                    enabledBorder:
-                                                        OutlineInputBorder(
-                                                      borderRadius:
-                                                          BorderRadius.circular(
-                                                              4.r),
-                                                      borderSide: BorderSide(
-                                                          color: ColorUtility
-                                                              .colorFBF8FF
-                                                              .withOpacity(
-                                                                  0.30),
-                                                          width: 1),
-                                                    ),
-                                                    focusedBorder:
-                                                        OutlineInputBorder(
-                                                      borderRadius:
-                                                          BorderRadius.circular(
-                                                              4.r),
-                                                      borderSide: BorderSide(
-                                                          color: ColorUtility
-                                                              .colorFBF8FF
-                                                              .withOpacity(
-                                                                  0.30),
-                                                          width: 1),
-                                                    ),
-                                                    focusedErrorBorder:
-                                                        OutlineInputBorder(
-                                                      borderRadius:
-                                                          BorderRadius.circular(
-                                                              4.r),
-                                                      borderSide: BorderSide(
-                                                          color: ColorUtility
-                                                              .colorFBF8FF
-                                                              .withOpacity(
-                                                                  0.30),
-                                                          width: 1),
-                                                    ),
-                                                    errorBorder:
-                                                        OutlineInputBorder(
-                                                      borderRadius:
-                                                          BorderRadius.circular(
-                                                              4.r),
-                                                      borderSide: BorderSide(
-                                                        color: ColorUtility
-                                                            .color999999,
-                                                      ),
-                                                    ),
+                                                Text("*",
+                                                    style: StyleUtility
+                                                        .soraRegularWhiteTextStyle
+                                                        .copyWith(
+                                                      fontSize: TextSizeUtility
+                                                          .textSize16.sp,
+                                                      color: ColorUtility
+                                                          .colorFC2E2E,
+                                                      fontWeight:
+                                                          FontWeight.w400,
+                                                    ))
+                                              ],
+                                            ),
+                                            TextFormField(
+                                              controller:
+                                                  controller.messageController,
+                                              textAlign: TextAlign.start,
+                                              maxLines: 6,
+                                              style:
+                                                  StyleUtility.inputTextStyle,
+                                              textAlignVertical:
+                                                  TextAlignVertical.center,
+                                              validator: validaterequired,
+                                              decoration: InputDecoration(
+                                                fillColor: Colors.transparent,
+                                                hintStyle:
+                                                    StyleUtility.hintTextStyle,
+                                                hintText: "Enter Message",
+                                                border: OutlineInputBorder(
+                                                  borderRadius:
+                                                      BorderRadius.circular(
+                                                          4.r),
+                                                  borderSide: BorderSide(
+                                                      color: ColorUtility
+                                                          .colorFBF8FF
+                                                          .withOpacity(0.30),
+                                                      width: 1),
+                                                ),
+                                                disabledBorder:
+                                                    OutlineInputBorder(
+                                                  borderRadius:
+                                                      BorderRadius.circular(
+                                                          10.r),
+                                                  borderSide: BorderSide(
+                                                      color: ColorUtility
+                                                          .colorFBF8FF
+                                                          .withOpacity(0.30),
+                                                      width: 1),
+                                                ),
+                                                enabledBorder:
+                                                    OutlineInputBorder(
+                                                  borderRadius:
+                                                      BorderRadius.circular(
+                                                          4.r),
+                                                  borderSide: BorderSide(
+                                                      color: ColorUtility
+                                                          .colorFBF8FF
+                                                          .withOpacity(0.30),
+                                                      width: 1),
+                                                ),
+                                                focusedBorder:
+                                                    OutlineInputBorder(
+                                                  borderRadius:
+                                                      BorderRadius.circular(
+                                                          4.r),
+                                                  borderSide: BorderSide(
+                                                      color: ColorUtility
+                                                          .colorFBF8FF
+                                                          .withOpacity(0.30),
+                                                      width: 1),
+                                                ),
+                                                focusedErrorBorder:
+                                                    OutlineInputBorder(
+                                                  borderRadius:
+                                                      BorderRadius.circular(
+                                                          4.r),
+                                                  borderSide: BorderSide(
+                                                      color: ColorUtility
+                                                          .colorFBF8FF
+                                                          .withOpacity(0.30),
+                                                      width: 1),
+                                                ),
+                                                errorBorder: OutlineInputBorder(
+                                                  borderRadius:
+                                                      BorderRadius.circular(
+                                                          4.r),
+                                                  borderSide: BorderSide(
+                                                    color: ColorUtility
+                                                        .color999999,
                                                   ),
                                                 ),
-                                              ],
-                                            )),
+                                              ),
+                                            ),
+                                          ],
+                                        )),
                                       ),
                                     ],
                                   ),

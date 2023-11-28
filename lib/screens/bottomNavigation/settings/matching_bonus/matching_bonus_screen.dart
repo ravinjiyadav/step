@@ -6,6 +6,7 @@ import 'package:get/get.dart';
 import 'package:step_app/models/matching_bonus_model.dart';
 import 'package:step_app/screens/bottomNavigation/settings/matching_bonus/matching_bonous_controller.dart';
 import 'package:step_app/utilities/color_utility.dart';
+import 'package:step_app/utilities/const_funtions.dart';
 import 'package:step_app/utilities/image_utility.dart';
 import 'package:step_app/utilities/style_utility.dart';
 import 'package:step_app/utilities/text_size_utility.dart';
@@ -328,7 +329,7 @@ Widget teamList(List<MatchingBonusTeamModel> dataList) {
     itemBuilder: (context, index) {
       MatchingBonusTeamModel data = dataList[index];
       return Container(
-        height: 120,
+        // height: 120,
         padding: EdgeInsets.all(10.0),
         margin: EdgeInsets.only(top: 20.0),
         decoration: BoxDecoration(
@@ -341,39 +342,44 @@ Widget teamList(List<MatchingBonusTeamModel> dataList) {
             Row(
               mainAxisAlignment: MainAxisAlignment.spaceBetween,
               children: [
-                Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Text(
-                      "Email",
-                      style: StyleUtility.soraRegular2F3034TextStyle.copyWith(
-                          color: ColorUtility.color999999,
-                          fontSize: TextSizeUtility.textSize12.sp),
-                    ),
-                    Text(
-                      data.email,
-                      style: StyleUtility.soraRegular2F3034TextStyle.copyWith(
-                          color: ColorUtility.colorFBF8FF,
-                          fontSize: TextSizeUtility.textSize14.sp),
-                    ),
-                  ],
+                Expanded(
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Text(
+                        "Email",
+                        style: StyleUtility.soraRegular2F3034TextStyle.copyWith(
+                            color: ColorUtility.color999999,
+                            fontSize: TextSizeUtility.textSize12.sp),
+                      ),
+                      Text(
+                        data.email,
+                        style: StyleUtility.soraRegular2F3034TextStyle.copyWith(
+                            color: ColorUtility.colorFBF8FF,
+                            fontSize: TextSizeUtility.textSize14.sp),
+                      ),
+                    ],
+                  ),
                 ),
-                Column(
-                  crossAxisAlignment: CrossAxisAlignment.end,
-                  children: [
-                    Text(
-                      "Referred By",
-                      style: StyleUtility.soraRegular2F3034TextStyle.copyWith(
-                          color: ColorUtility.color999999,
-                          fontSize: TextSizeUtility.textSize12.sp),
-                    ),
-                    Text(
-                      data.referredBy,
-                      style: StyleUtility.soraRegular2F3034TextStyle.copyWith(
-                          color: ColorUtility.colorFBF8FF,
-                          fontSize: TextSizeUtility.textSize14.sp),
-                    ),
-                  ],
+                sizedboxWidth(10),
+                Expanded(
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.end,
+                    children: [
+                      Text(
+                        "Referred By",
+                        style: StyleUtility.soraRegular2F3034TextStyle.copyWith(
+                            color: ColorUtility.color999999,
+                            fontSize: TextSizeUtility.textSize12.sp),
+                      ),
+                      Text(
+                        data.referredBy,
+                        style: StyleUtility.soraRegular2F3034TextStyle.copyWith(
+                            color: ColorUtility.colorFBF8FF,
+                            fontSize: TextSizeUtility.textSize14.sp),
+                      ),
+                    ],
+                  ),
                 )
               ],
             ),
@@ -412,7 +418,7 @@ Widget nodes(List<MatchingBonusNodeModel> dataList) {
     itemBuilder: (context, index) {
       MatchingBonusNodeModel data = dataList[index];
       return Container(
-        height: 168,
+        // height: 168,
         padding: EdgeInsets.all(8.0),
         margin: EdgeInsets.only(top: 20.0),
         decoration: BoxDecoration(
@@ -425,39 +431,44 @@ Widget nodes(List<MatchingBonusNodeModel> dataList) {
             Row(
               mainAxisAlignment: MainAxisAlignment.spaceBetween,
               children: [
-                Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Text(
-                      "Email",
-                      style: StyleUtility.soraRegular2F3034TextStyle.copyWith(
-                          color: ColorUtility.color999999,
-                          fontSize: TextSizeUtility.textSize12.sp),
-                    ),
-                    Text(
-                      data.email,
-                      style: StyleUtility.soraRegular2F3034TextStyle.copyWith(
-                          color: ColorUtility.colorFBF8FF,
-                          fontSize: TextSizeUtility.textSize14.sp),
-                    ),
-                  ],
+                Expanded(
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Text(
+                        "Email",
+                        style: StyleUtility.soraRegular2F3034TextStyle.copyWith(
+                            color: ColorUtility.color999999,
+                            fontSize: TextSizeUtility.textSize12.sp),
+                      ),
+                      Text(
+                        data.email,
+                        style: StyleUtility.soraRegular2F3034TextStyle.copyWith(
+                            color: ColorUtility.colorFBF8FF,
+                            fontSize: TextSizeUtility.textSize14.sp),
+                      ),
+                    ],
+                  ),
                 ),
-                Column(
-                  crossAxisAlignment: CrossAxisAlignment.end,
-                  children: [
-                    Text(
-                      "Address",
-                      style: StyleUtility.soraRegular2F3034TextStyle.copyWith(
-                          color: ColorUtility.color999999,
-                          fontSize: TextSizeUtility.textSize12.sp),
-                    ),
-                    Text(
-                      data.bnbAddress,
-                      style: StyleUtility.soraRegular2F3034TextStyle.copyWith(
-                          color: ColorUtility.colorFBF8FF,
-                          fontSize: TextSizeUtility.textSize14.sp),
-                    ),
-                  ],
+                sizedboxWidth(10),
+                Expanded(
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.end,
+                    children: [
+                      Text(
+                        "Address",
+                        style: StyleUtility.soraRegular2F3034TextStyle.copyWith(
+                            color: ColorUtility.color999999,
+                            fontSize: TextSizeUtility.textSize12.sp),
+                      ),
+                      Text(
+                        data.bnbAddress,
+                        style: StyleUtility.soraRegular2F3034TextStyle.copyWith(
+                            color: ColorUtility.colorFBF8FF,
+                            fontSize: TextSizeUtility.textSize14.sp),
+                      ),
+                    ],
+                  ),
                 )
               ],
             ),
@@ -467,38 +478,43 @@ Widget nodes(List<MatchingBonusNodeModel> dataList) {
             Row(
               mainAxisAlignment: MainAxisAlignment.spaceBetween,
               children: [
-                Column(
-                  children: [
-                    Text(
-                      "Total Bussiness",
-                      style: StyleUtility.soraRegular2F3034TextStyle.copyWith(
-                          color: ColorUtility.color999999,
-                          fontSize: TextSizeUtility.textSize12.sp),
-                    ),
-                    Text(
-                      "\$${data.totalBusiness}",
-                      style: StyleUtility.soraRegular2F3034TextStyle.copyWith(
-                          color: ColorUtility.colorFBF8FF,
-                          fontSize: TextSizeUtility.textSize14.sp),
-                    ),
-                  ],
+                Expanded(
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Text(
+                        "Total Bussiness",
+                        style: StyleUtility.soraRegular2F3034TextStyle.copyWith(
+                            color: ColorUtility.color999999,
+                            fontSize: TextSizeUtility.textSize12.sp),
+                      ),
+                      Text(
+                        "\$${data.totalBusiness}",
+                        style: StyleUtility.soraRegular2F3034TextStyle.copyWith(
+                            color: ColorUtility.colorFBF8FF,
+                            fontSize: TextSizeUtility.textSize14.sp),
+                      ),
+                    ],
+                  ),
                 ),
-                Column(
-                  crossAxisAlignment: CrossAxisAlignment.end,
-                  children: [
-                    Text(
-                      "Remaining Amount",
-                      style: StyleUtility.soraRegular2F3034TextStyle.copyWith(
-                          color: ColorUtility.color999999,
-                          fontSize: TextSizeUtility.textSize12.sp),
-                    ),
-                    Text(
-                      "\$${data.remainingBalance}",
-                      style: StyleUtility.soraRegular2F3034TextStyle.copyWith(
-                          color: ColorUtility.colorFBF8FF,
-                          fontSize: TextSizeUtility.textSize14.sp),
-                    ),
-                  ],
+                Expanded(
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.end,
+                    children: [
+                      Text(
+                        "Remaining Amount",
+                        style: StyleUtility.soraRegular2F3034TextStyle.copyWith(
+                            color: ColorUtility.color999999,
+                            fontSize: TextSizeUtility.textSize12.sp),
+                      ),
+                      Text(
+                        "\$${data.remainingBalance}",
+                        style: StyleUtility.soraRegular2F3034TextStyle.copyWith(
+                            color: ColorUtility.colorFBF8FF,
+                            fontSize: TextSizeUtility.textSize14.sp),
+                      ),
+                    ],
+                  ),
                 ),
               ],
             ),
@@ -537,7 +553,7 @@ Widget bonusHistory(List<MatchingBonusHistoryModel> dataList) {
     itemBuilder: (context, index) {
       MatchingBonusHistoryModel data = dataList[index];
       return Container(
-        height: 168,
+        // height: 168,
         padding: EdgeInsets.all(8.0),
         margin: EdgeInsets.only(top: 20.0),
         decoration: BoxDecoration(
@@ -551,6 +567,7 @@ Widget bonusHistory(List<MatchingBonusHistoryModel> dataList) {
               mainAxisAlignment: MainAxisAlignment.spaceBetween,
               children: [
                 Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     Text(
                       "Name",
