@@ -68,4 +68,5 @@ class ImageUtility {
   static const String transferIcon = 'assets/icons/transfer_icon.png';
   static const String depositIcon = 'assets/icons/deposit_icon.png';
   static const String coinIcon = 'assets/icons/coin_icon.png';
+  static const String howToStartIcon = 'assets/icons/how_to_start_icon.png';
 }

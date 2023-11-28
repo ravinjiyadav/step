@@ -35,24 +35,21 @@ class ReferralSystemScreen extends StatelessWidget {
                                     width: MediaQuery.of(context).size.width),
                               ),
                               sizedboxheight(15),
-                              SingleChildScrollView(
-                                scrollDirection: Axis.horizontal,
-                                child: Row(
-                                  children: [
-                                    rowGradientContainer(
-                                        "1", "Refer Your Friends"),
-                                    SizedBox(
-                                      width: 5.w,
-                                    ),
-                                    rowGradientContainer(
-                                        "2", "They Purchase Plan"),
-                                    SizedBox(
-                                      width: 5.w,
-                                    ),
-                                    rowGradientContainer(
-                                        "3", "You Start Earning")
-                                  ],
-                                ),
+                              Column(
+                                children: [
+                                  rowGradientContainer(
+                                      "1", "Refer Your Friends"),
+                                  SizedBox(
+                                    height: 8.h,
+                                  ),
+                                  rowGradientContainer(
+                                      "2", "They Purchase Plan"),
+                                  SizedBox(
+                                   height: 8.h,
+                                  ),
+                                  rowGradientContainer(
+                                      "3", "You Start Earning")
+                                ],
                               ),
                               sizedboxheight(24),
                               referralCodeLinkWidget(controller),

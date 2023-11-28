@@ -1,7 +1,10 @@
+// ignore_for_file: prefer_const_constructors
+
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
 import 'package:step_app/routes/app_routes.dart';
+import 'package:step_app/screens/bottomNavigation/settings/setting/setting_controller.dart';
 import 'package:step_app/user_controller/user_controller.dart';
 import 'package:step_app/utilities/color_utility.dart';
 import 'package:step_app/utilities/image_utility.dart';
@@ -16,6 +19,7 @@ class SettingScreen extends StatefulWidget {
 }
 
 class _SettingScreenState extends State<SettingScreen> {
+  // final SettingController controller = Get.find();
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -23,7 +27,6 @@ class _SettingScreenState extends State<SettingScreen> {
       backgroundColor: ColorUtility.colorFBF8FF,
       appBar: AppBar(
         iconTheme: const IconThemeData(
-            // color: ColorUtility.whiteColor
             color: Colors.black),
         elevation: 0,
         // backgroundColor: ColorUtility.bgColor,
@@ -42,14 +45,17 @@ class _SettingScreenState extends State<SettingScreen> {
               height: 25.h,
             ),
             SettingTileWidget(
+              index: 1,
               title: "How its Work",
-              image: ImageUtility.walletIcon,
+              image: ImageUtility.howToStartIcon,
               onTap: () {
+                
                 // Navigator.pushNamed(context, RouteName.howItWorkScreen);
                 Routes.howItWorkScreen();
               },
             ),
             SettingTileWidget(
+              index: 2,
               title: "Wallet",
               image: ImageUtility.walletIcon,
               onTap: () {
@@ -57,6 +63,7 @@ class _SettingScreenState extends State<SettingScreen> {
               },
             ),
             SettingTileWidget(
+              index: 3,
               title: "Referral System",
               image: ImageUtility.referIcon,
               onTap: () {
@@ -65,6 +72,7 @@ class _SettingScreenState extends State<SettingScreen> {
               },
             ),
             SettingTileWidget(
+              index: 4,
               title: "Edit Profile",
               image: ImageUtility.profileIcon,
               onTap: () {
@@ -73,6 +81,7 @@ class _SettingScreenState extends State<SettingScreen> {
               },
             ),
             SettingTileWidget(
+              index: 5,
               title: "Matching Bonus",
               image: ImageUtility.passwordIcon,
               onTap: () {
@@ -80,6 +89,7 @@ class _SettingScreenState extends State<SettingScreen> {
               },
             ),
             SettingTileWidget(
+              index: 6,
               title: "Help & Support",
               image: ImageUtility.helpSupportIcon,
               onTap: () {
@@ -88,6 +98,7 @@ class _SettingScreenState extends State<SettingScreen> {
               },
             ),
             SettingTileWidget(
+              index: 7,
               title: "Terms & Conditions",
               image: ImageUtility.termConditionIcon,
               onTap: () {
@@ -96,6 +107,7 @@ class _SettingScreenState extends State<SettingScreen> {
               },
             ),
             SettingTileWidget(
+              index: 8,
               title: "Privacy Policy",
               image: ImageUtility.privacyPolicyIcon,
               onTap: () {
@@ -104,6 +116,7 @@ class _SettingScreenState extends State<SettingScreen> {
               },
             ),
             SettingTileWidget(
+              index: 9,
               title: "FAQs",
               image: ImageUtility.faqIcon,
               onTap: () {
@@ -118,7 +131,7 @@ class _SettingScreenState extends State<SettingScreen> {
               },
               child: Padding(
                 padding: EdgeInsets.only(
-                    left: 25.w, right: 25.w, top: 10.h, bottom: 10.h),
+                    left: 35.w, right: 25.w, top: 10.h, bottom: 10.h),
                 child: Row(
                   children: [
                     Image.asset(
@@ -152,13 +165,68 @@ class _SettingScreenState extends State<SettingScreen> {
   }
 }
 
+Widget settingWidget(title, image, onTap,index) {
+  return InkWell(
+      onTap: onTap,
+      child: Padding(
+        padding: EdgeInsets.all(8.0),
+        child: Container(
+          // padding: EdgeInsets.all(8.w),
+          // padding: index ==1 ? EdgeInsets.all(8.w) : EdgeInsets.zero,
+          decoration: index == 1
+              ? BoxDecoration(
+                  borderRadius: index == 1 ? BorderRadius.circular(6.0) : null,
+                  gradient:
+                      LinearGradient(colors: ColorUtility.blueGradientColor))
+              : null,
+          child: Padding(
+            padding: EdgeInsets.only(
+                left: 25.w, right: 25.w, top: 10.h, bottom: 10.h),
+            child: Row(
+              children: [
+                Image.asset(image,
+                    width: 20.w,
+                    height: 20.w,
+                    fit: BoxFit.fill,
+                    color: index == 1
+                        ? ColorUtility.whiteColor
+                        : ColorUtility.color0D0D0E.withOpacity(0.99)),
+                SizedBox(
+                  width: 15.w,
+                ),
+                Expanded(
+                  child: Text(
+                    title,
+                    style: StyleUtility.soraRegular2F3034TextStyle.copyWith(
+                        fontSize: TextSizeUtility.textSize16.sp,
+                        color: index == 1
+                            ? ColorUtility.whiteColor
+                            : ColorUtility.color2F3034),
+                  ),
+                ),
+                index == 1
+                    ? Container()
+                    : Image.asset(
+                        ImageUtility.forwardIcon,
+                        width: 8.w,
+                      )
+              ],
+            ),
+          ),
+        ),
+      ),
+    );
+}
+
 class SettingTileWidget extends StatelessWidget {
   final String title;
+  final int index;
   final String image;
   final VoidCallback onTap;
 
   const SettingTileWidget({
     super.key,
+    required this.index,
     required this.title,
     required this.image,
     required this.onTap,
@@ -169,31 +237,50 @@ class SettingTileWidget extends StatelessWidget {
     return InkWell(
       onTap: onTap,
       child: Padding(
-        padding:
-            EdgeInsets.only(left: 25.w, right: 25.w, top: 10.h, bottom: 10.h),
-        child: Row(
-          children: [
-            Image.asset(
-              image,
-              width: 20.w,
-              height: 20.w,
-              fit: BoxFit.fill,
+        padding: EdgeInsets.all(8.0),
+        child: Container(
+          // padding: EdgeInsets.all(8.w),
+          // padding: index ==1 ? EdgeInsets.all(8.w) : EdgeInsets.zero,
+          decoration: index == 1
+              ? BoxDecoration(
+                  borderRadius: index == 1 ? BorderRadius.circular(6.0) : null,
+                  gradient:
+                      LinearGradient(colors: ColorUtility.blueGradientColor))
+              : null,
+          child: Padding(
+            padding: EdgeInsets.only(
+                left: 25.w, right: 25.w, top: 10.h, bottom: 10.h),
+            child: Row(
+              children: [
+                Image.asset(image,
+                    width: 20.w,
+                    height: 20.w,
+                    fit: BoxFit.fill,
+                    color: index == 1
+                        ? ColorUtility.whiteColor
+                        : ColorUtility.color0D0D0E.withOpacity(0.99)),
+                SizedBox(
+                  width: 15.w,
+                ),
+                Expanded(
+                  child: Text(
+                    title,
+                    style: StyleUtility.soraRegular2F3034TextStyle.copyWith(
+                        fontSize: TextSizeUtility.textSize16.sp,
+                        color: index == 1
+                            ? ColorUtility.whiteColor
+                            : ColorUtility.color2F3034),
+                  ),
+                ),
+                index == 1
+                    ? Container()
+                    : Image.asset(
+                        ImageUtility.forwardIcon,
+                        width: 8.w,
+                      )
+              ],
             ),
-            SizedBox(
-              width: 15.w,
-            ),
-            Expanded(
-              child: Text(
-                title,
-                style: StyleUtility.soraRegular2F3034TextStyle
-                    .copyWith(fontSize: TextSizeUtility.textSize16.sp),
-              ),
-            ),
-            Image.asset(
-              ImageUtility.forwardIcon,
-              width: 8.w,
-            )
-          ],
+          ),
         ),
       ),
     );

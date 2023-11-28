@@ -351,6 +351,7 @@ class _DashBoardScreen1State extends State<DashBoardScreen1> {
             children: <Widget>[
               GestureDetector(
                   onTap: () {
+                    
                     // Navigator.pushNamed(context, RouteName.settingScreen);
                     Routes.settingScreen();
                   },
