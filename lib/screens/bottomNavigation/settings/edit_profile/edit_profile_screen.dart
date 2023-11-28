@@ -3,12 +3,18 @@
 import 'dart:io';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:get/get.dart';
 import 'package:image_picker/image_picker.dart';
+import 'package:step_app/screens/bottomNavigation/settings/edit_profile/edit_profile_controller.dart';
+import 'package:step_app/screens/bottomNavigation/settings/edit_profile/edit_profile_widget.dart';
 import 'package:step_app/utilities/color_utility.dart';
+import 'package:step_app/utilities/const_funtions.dart';
 import 'package:step_app/utilities/image_utility.dart';
 import 'package:step_app/utilities/style_utility.dart';
 import 'package:step_app/utilities/text_size_utility.dart';
 import 'package:step_app/utilities/textfield.dart';
+import 'package:step_app/widgets/appbars/common_appbar.dart';
+import 'package:step_app/widgets/buttons/custom_button.dart';
 import 'package:step_app/widgets/textfield/validations_field.dart';
 
 class EditProfileScreen extends StatefulWidget {
@@ -19,35 +25,15 @@ class EditProfileScreen extends StatefulWidget {
 }
 
 class _EditProfileScreenState extends State<EditProfileScreen> {
-  TextEditingController firstNameController = TextEditingController();
-  XFile? profileFile;
-
-  Future getProfileImage() async {
-    ImagePicker picker = ImagePicker();
-    var image = await picker.pickImage(source: ImageSource.gallery);
-    print('PickedFileLogo: ${image.toString()}');
-    setState(() {
-      profileFile = XFile(image!.path);
-      // Navigator.pop(this.context);
-    });
-  }
+  final EditProfileController controller = Get.find();
 
   @override
   Widget build(BuildContext context) {
     return Scaffold(
         backgroundColor: ColorUtility.bgColor,
         // backgroundColor: ColorUtility.colorFFFFF,
-        appBar: AppBar(
-          iconTheme: const IconThemeData(color: ColorUtility.whiteColor),
-          elevation: 0,
-          backgroundColor: ColorUtility.bgColor,
-          centerTitle: false,
-          title: Text(
-            'Edit Profile',
-            style: StyleUtility.headerTextStyle
-                .copyWith(fontSize: TextSizeUtility.textSize16.sp),
-          ),
-        ),
+        appBar: appbarOnlyTitleCenter("Edit Profile",
+            centerTitle: false, isBackBtnShow: true),
         body: SafeArea(
             child: SingleChildScrollView(
                 child: Padding(
@@ -55,73 +41,36 @@ class _EditProfileScreenState extends State<EditProfileScreen> {
                     child: Column(
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
-                          SizedBox(
-                            height: 10.h,
+                          profileContainer(controller),
+                          sizedboxheight(16),
+                          Form(
+                            key: controller.profileformKey,
+                            child: Container(
+                              width: getWidth(),
+                              padding: EdgeInsets.symmetric(
+                                  horizontal: 16.w, vertical: 16.h),
+                              decoration: BoxDecoration(
+                                  borderRadius: BorderRadius.circular(16.r),
+                                  image: decorationAssetImage(
+                                      ImageUtility.signupBg)),
+                              child: Column(
+                                children: [
+                                  firstNameTextFieldEditProfile(controller),
+                                  lastNameTextFieldEditProfile(controller),
+                                  emailTextFieldEditProfile(controller),
+                                  bioTextFieldEditProfile(controller),
+                                ],
+                              ),
+                            ),
                           ),
-                          Center(
-                            child: SizedBox(
-                                width: 135,
-                                height: 135,
-                                child: Stack(children: [
-                                  profileFile == null
-                                      ? SizedBox(
-                                          width: 135,
-                                          height: 135,
-                                          child: ClipOval(
-                                              child: Image.asset(
-                                                  ImageUtility.profileImage)
-                                              // CachedNetworkImage(
-                                              //     imageUrl:
-                                              //         ImageUtility.profileImage,
-                                              //     fit: BoxFit.cover)),
-                                              ))
-                                      : SizedBox(
-                                          width: 135,
-                                          height: 135,
-                                          child: ClipOval(
-                                              child: Image.file(
-                                            File(profileFile!.path),
-                                            fit: BoxFit.cover,
-                                          )),
-                                        ),
-                                  Positioned(
-                                    right: 0,
-                                    bottom: 25,
-                                    child: GestureDetector(
-                                      onTap: () {
-                                        print("tap");
-                                        getProfileImage().then((value) {
-                                          setState(() {});
-                                        });
-                                      },
-                                      child: Container(
-                                        width: 25,
-                                        height: 25,
-                                        decoration: BoxDecoration(
-                                            gradient: LinearGradient(
-                                                colors: ColorUtility
-                                                    .borderButtonColor),
-                                            borderRadius:
-                                                BorderRadius.circular(8.0)),
-                                        child:
-                                            // Icon(Icons.camera)
-                                            Image.asset(ImageUtility.camera),
-                                      ),
-                                    ),
-                                  ),
-                                ])),
+                          sizedboxheight(16),
+                          CustomButton(
+                            buttonText: "Update",
+                            onTap: () {
+                              controller.updateBtnClick();
+                            },
                           ),
-                          Padding(
-                            padding:
-                                const EdgeInsets.only(right: 8.0, left: 8.0),
-                            child: SimpleTextField(
-                                inputTextHeader: "Name",
-                                // star: false,
-                                validators: validateName,
-                                controller: firstNameController,
-                                fillColor: Colors.white,
-                                hintText: "Enter your Name"),
-                          ),
+                          sizedboxheight(16),
                         ])))));
   }
 }

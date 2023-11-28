@@ -49,18 +49,22 @@ Widget nftDetailData(NFTDetailController controller) {
                   decoration: BoxDecoration(
                       color: ColorUtility.color999999.withOpacity(0.10)),
                   child: Text(
-                    "\$${controller.packageData.value.price}~222.39 MNT",
+                    "\$${controller.packageData.value.price}~${controller.packageData.value.priceEquivalntMnt} MNT",
                     style: StyleUtility.ts12white400Soro
                         .copyWith(color: ColorUtility.color999999),
                   ),
                 )
               ],
             ),
-            buyBtn()
+            buyBtn(controller)
           ],
         ),
         sizedboxheight(20),
-        commanDataContainer("Type of NFT", "Basic NFT"),
+        commanDataContainer(
+            "Type of NFT",
+            controller.packageData.value.editionTypeId == 1
+                ? "Basic NFT"
+                : "Limited Edition NFT"),
         sizedboxheight(8),
         commanDataContainer("Subscription Period\n(Starts after App launch)",
             controller.packageData.value.userPlanExpiryDate),
@@ -71,7 +75,8 @@ Widget nftDetailData(NFTDetailController controller) {
         commanDataContainer(
             "Unique NFT Id", controller.packageData.value.uniqueNFTId),
         sizedboxheight(8),
-        commanDataContainer("Per Month Reward", "1.00%"),
+        commanDataContainer("Per Month Reward",
+            "${controller.packageData.value.perMonthReward}%"),
         sizedboxheight(8),
         commanDataContainer(
             "Total Supply", "${controller.packageData.value.quantity} NFTs"),
@@ -82,15 +87,16 @@ Widget nftDetailData(NFTDetailController controller) {
   );
 }
 
-Widget buyBtn() {
+Widget buyBtn(NFTDetailController controller) {
   return CustomButton(
-    buttonText: "Buy",
+    buttonText:
+        controller.nftPackageModelCome.value.purchased ? "Subscribed" : "Buy",
     width: getWidth(0.24),
     height: 26.h,
     fontsize: 12.sp,
     borderRadius: 2.r,
     onTap: () {
-      Routes.settingScreen();
+      controller.buyBtnClick();
     },
   );
 }
@@ -182,7 +188,9 @@ Widget recentPurchase(List<NftPackageHistoryModel> dataList) {
                                     fontSize: TextSizeUtility.textSize12.sp),
                           ),
                           Text(
-                            "Basic NFT",
+                            data.editionTypeId == 1
+                                ? "Basic NFT"
+                                : "Limited Edition NFT",
                             style: StyleUtility.soraRegular2F3034TextStyle
                                 .copyWith(
                                     color: ColorUtility.colorFBF8FF,

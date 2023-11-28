@@ -1,5 +1,7 @@
+import 'package:get/get.dart';
 import 'package:step_app/networking/dio_api.dart';
 import 'package:step_app/networking/uitil_function.dart';
+import 'package:step_app/utilities/const_funtions.dart';
 
 class NftPackageDetailModel {
   num _livePrice = 0;
@@ -52,10 +54,14 @@ class NftPackageDetailModel {
   String get image => _image == "" ? "" : DioAPI.imageBaseURLNft + _image;
   String get capacity => _capacity;
   String get price => _price;
+  String get priceEquivalntMnt =>
+      (getDoubleFromString(_price) / livePrice).toStringAsFixed(2);
   String get phase1EndDate => _phase1EndDate;
   String get phase2EndDate => _phase2EndDate;
   // String get rewardPercent => _rewardPercent;
   String get rewardPercentPhase1 => _rewardPercentPhase1;
+  String get perMonthReward =>
+      (getDoubleFromString(_rewardPercentPhase1) * 31).toStringAsFixed(2);
   // String get rewardPercentPhase2 => _rewardPercentPhase2;
 
   num get quantity => _quantity;

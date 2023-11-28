@@ -173,6 +173,11 @@ class NetworkCalls {
     return await getRequest(path);
   }
 
+  static Future<Map> transfertomainwallet() async {
+    const String path = "/transfertomainwallet";
+    return await getRequest(path);
+  }
+
   static Future<Map> depositwithdrwalhistory() async {
     const String path = "/depositwithdrwalhistory";
     return await getRequest(path);
@@ -183,8 +188,18 @@ class NetworkCalls {
     return await getRequest(path);
   }
 
+  static Future<Map> buyNftPackage(int id) async {
+    String path = "/purchasesubscription?planId=$id";
+    return await getRequest(path);
+  }
+
   static Future<Map> getFAQslist() async {
     String path = "/getFAQslist";
+    return await getRequest(path);
+  }
+
+  static Future<Map> userprofile() async {
+    String path = "/userprofile";
     return await getRequest(path);
   }
 

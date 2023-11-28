@@ -54,7 +54,7 @@ class DioAPI {
       _dio = null;
       if (_dio == null) {
         _dio = Dio();
-        _dio!.options.baseUrl = baseURL;
+        _dio!.options.baseUrl = baseURL2;
       }
     } catch (err) {}
 

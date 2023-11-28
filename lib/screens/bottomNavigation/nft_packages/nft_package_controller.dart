@@ -12,6 +12,10 @@ class NftPackagesController extends GetxController {
     getNftPackageListApi();
   }
 
+  refreshPage() {
+    getNftPackageListApi();
+  }
+
   RxList<NftPackageModel> packageListBasic = <NftPackageModel>[].obs;
   RxList<NftPackageModel> packageListLimitedEdition = <NftPackageModel>[].obs;
   Future<void> getNftPackageListApi() async {

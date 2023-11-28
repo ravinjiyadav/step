@@ -3,6 +3,7 @@
 import 'package:get/get.dart';
 import 'package:step_app/bindings/bottom_nav_bar_binding.dart';
 import 'package:step_app/bindings/connectwallet_binding.dart';
+import 'package:step_app/bindings/edit_profile_binding.dart';
 import 'package:step_app/bindings/faq_binding.dart';
 import 'package:step_app/bindings/helpsupport_binding.dart';
 import 'package:step_app/bindings/htmlview_binding.dart';
@@ -14,6 +15,7 @@ import 'package:step_app/bindings/signup_binding.dart';
 import 'package:step_app/bindings/splash_binding.dart';
 import 'package:step_app/bindings/wallet_binding.dart';
 import 'package:step_app/bindings/webview_buinding.dart';
+import 'package:step_app/models/nftpackage_model.dart';
 import 'package:step_app/screens/auth/selectCountry/select_country_screen.dart';
 import 'package:step_app/screens/auth/signup/signup_screen.dart';
 import 'package:step_app/screens/bottomNavigation/bottom_navigation.dart';
@@ -137,7 +139,7 @@ class Routes {
       name: RouteName.editProfileScreen,
       page: () => const EditProfileScreen(),
       popGesture: true,
-      // binding: LoginBinding(),
+      binding: EditProfileBinding(),
       showCupertinoParallax: true,
     ),
     GetPage(
@@ -242,7 +244,8 @@ class Routes {
     return await Get.toNamed(RouteName.faqScreen);
   }
 
-  static Future<void> nftDetailScreen(int id) async {
-    return await Get.toNamed(RouteName.nftDetailScreen, arguments: {"id": id});
+  static Future<void> nftDetailScreen(NftPackageModel nftPackageModel) async {
+    return await Get.toNamed(RouteName.nftDetailScreen,
+        arguments: {"nftPackageModel": nftPackageModel});
   }
 }

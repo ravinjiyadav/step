@@ -2,6 +2,7 @@ import 'package:get/get.dart';
 import 'package:step_app/models/wallet_deposit_withdraw_history_model.dart';
 import 'package:step_app/models/wallet_statistics_model.dart';
 import 'package:step_app/networking/network_calls.dart';
+import 'package:step_app/utilities/common_method.dart';
 
 class WalletController extends GetxController {
   String text = "0x54fee345d9d0c10b946101f758e6e3c6c4a";
@@ -56,7 +57,18 @@ class WalletController extends GetxController {
     isLoading.value = false;
   }
 
-  Future<void> amountTransfer() async {}
+  Future<void> amountTransfer() async {
+    isLoading.value = true;
+
+    final Map res = await NetworkCalls.transfertomainwallet();
+    if (res["success"]) {
+      CommonMethod.showSuccessToast(msg: res["msg"] ?? "");
+    } else {
+      CommonMethod.showSuccessToast(msg: res["msg"] ?? "");
+    }
+    isLoading.value = false;
+  }
+
   @override
   void dispose() {
     super.dispose();

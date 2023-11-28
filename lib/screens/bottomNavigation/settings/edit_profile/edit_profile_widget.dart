@@ -12,6 +12,7 @@ import 'package:step_app/utilities/image_utility.dart';
 import 'package:step_app/utilities/style_utility.dart';
 import 'package:step_app/utilities/text_size_utility.dart';
 import 'package:step_app/utilities/textfield.dart';
+import 'package:step_app/widgets/no_data_found.dart';
 import 'package:step_app/widgets/textfield/validations_field.dart';
 
 Widget profileContainer(EditProfileController controller) {
@@ -30,21 +31,24 @@ Widget profileContainer(EditProfileController controller) {
                       border: borderCustom(),
                       borderRadius: borderRadiuscircular(135 / 2)),
                   child: ClipOval(
-                      child: Obx(() => controller.selectImagePath.value == "" &&
-                              controller.userProfileData.value.profilePicName ==
-                                  ""
-                          ? Icon(
-                              Icons.person_2_outlined,
-                              color: Colors.grey,
-                              size: getHeight(0.05),
-                            )
-                          : controller.selectImagePath.value == ""
-                              ? cachedNetworkImageCustom(
-                                  DioAPI.imageBaseURLMedia +
-                                      controller
-                                          .userProfileData.value.profilePicName)
-                              : Image.file(
-                                  File(controller.selectImagePath.value))))),
+                      child: Obx(() => controller.isLoading.value
+                          ? circleProgressIndCustom()
+                          : controller.selectImagePath.value == "" &&
+                                  controller.userProfileData.value
+                                          .profilePicName ==
+                                      ""
+                              ? Icon(
+                                  Icons.person_2_outlined,
+                                  color: Colors.grey,
+                                  size: getHeight(0.05),
+                                )
+                              : controller.selectImagePath.value == ""
+                                  ? cachedNetworkImageCustom(
+                                      DioAPI.imageBaseURLMedia +
+                                          controller.userProfileData.value
+                                              .profilePicName)
+                                  : Image.file(File(
+                                      controller.selectImagePath.value))))),
               Positioned(
                 right: 0,
                 bottom: 25,

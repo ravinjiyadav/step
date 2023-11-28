@@ -2,6 +2,7 @@ import 'package:get/get.dart';
 import 'package:step_app/networking/network_calls.dart';
 import 'package:step_app/networking/uitil_function.dart';
 import 'package:step_app/routes/app_routes.dart';
+import 'package:step_app/user_controller/encrypt_hash.dart';
 import 'package:step_app/user_controller/user_controller.dart';
 import 'package:step_app/utilities/common_method.dart';
 
@@ -21,6 +22,11 @@ class ConnectWalletController extends GetxController {
     // final CryptoController cryptoPaymentController = Get.find();
 
     // String metamaskAddress = await cryptoPaymentController.metamaskConnect();
+
+    String encrypted =
+        encryptAESCryptoJS("my stepmint login", "ASZFGKJKLASDHGHJ");
+    print('encrypted--->$encrypted');
+    // return;
     //
 
     final Map<String, dynamic> rawData = {
