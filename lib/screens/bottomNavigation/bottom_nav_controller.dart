@@ -2,6 +2,7 @@
 
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
+import 'package:step_app/screens/bottomNavigation/activities/activities_screen.dart';
 import 'package:step_app/screens/bottomNavigation/dashboard/dashboard_screen.dart';
 import 'package:step_app/screens/bottomNavigation/leaderboard/leaderboard_screen.dart';
 import 'package:step_app/screens/bottomNavigation/nft_packages/nft_packages_screen.dart';
@@ -11,9 +12,10 @@ class BottomNavBarController extends GetxController {
   RxInt bottomNavBarCurrentIndex = 0.obs;
   RxList bottombarScreensList = [
     DashBoardScreen(),
-    Center(
-      child: Text("About"),
-    ),
+    ActivitiesScreen(),
+    // Center(
+    //   child: Text("About"),
+    // ),
     LeaderBoardScreen(),
     NftPackagesScreen()
   ].obs;
