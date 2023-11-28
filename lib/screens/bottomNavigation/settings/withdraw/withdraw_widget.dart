@@ -2,6 +2,7 @@
 
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:get/get.dart';
 import 'package:step_app/models/withdraw_model.dart';
 import 'package:step_app/screens/bottomNavigation/settings/withdraw/withdraw_controller.dart';
 import 'package:step_app/utilities/color_utility.dart';
@@ -44,7 +45,9 @@ Widget withdrawContainer(WithdrawController controller) {
           sizedboxheight(7),
           text("Tax Fee 1%"),
           sizedboxheight(7),
-          text("You will get : 0.00 MNT"),
+          Obx(
+            () => text("You will get : ${controller.recievedAmount.value} MNT"),
+          ),
           sizedboxheight(20),
           withdrawBtn(controller),
           sizedboxheight(10),
@@ -96,6 +99,10 @@ Widget amountField(WithdrawController controller) {
                 textAlignVertical: TextAlignVertical.center,
                 readOnly: false,
                 validator: validaterequired,
+                onChanged: (val) {
+                  controller.recievedAmount.value = getPercentRemaingAmount(
+                      getDoubleFromString(controller.amountcontroller.text), 3);
+                },
                 decoration: InputDecoration(
                   floatingLabelBehavior: FloatingLabelBehavior.never,
                   contentPadding:
@@ -106,6 +113,7 @@ Widget amountField(WithdrawController controller) {
                   hintText: "Enter Amount",
                   // label: Text(hintText),
                   labelStyle: StyleUtility.hintTextStyle,
+
                   suffixIcon: InkWell(
                     onTap: () {
                       controller.amountcontroller.text =

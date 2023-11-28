@@ -4,9 +4,11 @@ import 'package:step_app/models/withdraw_model.dart';
 import 'package:step_app/networking/network_calls.dart';
 import 'package:step_app/networking/uitil_function.dart';
 import 'package:step_app/utilities/common_method.dart';
+import 'package:step_app/utilities/const_funtions.dart';
 
 class WithdrawController extends GetxController {
   RxBool isLoading = false.obs;
+  RxnNum recievedAmount = RxnNum(0);
   GlobalKey<FormState> formKey = GlobalKey();
   @override
   void onInit() {
@@ -50,8 +52,16 @@ class WithdrawController extends GetxController {
 
   Future<void> withdrawBtnClick() async {
     if (!formKey.currentState!.validate()) return;
+
+    if (getDoubleFromString(amountcontroller.text) >
+        getDoubleFromString(withdrawStatisticsMap.value.mainBalance)) {
+      CommonMethod.showSuccessToast(
+          msg: "withdraw amount should be less then available balance");
+      return;
+    }
+
     isLoading.value = true;
-    final Map<String, dynamic> rawData = {"usd_amount": 20};
+    final Map<String, dynamic> rawData = {"usd_amount": amountcontroller.text};
 
     final Map res = await NetworkCalls.addWithdrawRequest(rawData);
 
