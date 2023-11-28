@@ -91,6 +91,7 @@ class SimpleTextField extends StatelessWidget {
                       readOnly: enabled ?? false,
                       validator: validators ?? null,
                       decoration: InputDecoration(
+                        floatingLabelBehavior: FloatingLabelBehavior.never,
                         contentPadding:
                             EdgeInsets.only(left: 10.w, top: 2.h, right: 10.w),
                         filled: true,

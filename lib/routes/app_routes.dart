@@ -3,6 +3,7 @@
 import 'package:get/get.dart';
 import 'package:step_app/bindings/bottom_nav_bar_binding.dart';
 import 'package:step_app/bindings/connectwallet_binding.dart';
+import 'package:step_app/bindings/deposit_bindings.dart';
 import 'package:step_app/bindings/edit_profile_binding.dart';
 import 'package:step_app/bindings/faq_binding.dart';
 import 'package:step_app/bindings/helpsupport_binding.dart';
@@ -15,11 +16,13 @@ import 'package:step_app/bindings/signup_binding.dart';
 import 'package:step_app/bindings/splash_binding.dart';
 import 'package:step_app/bindings/wallet_binding.dart';
 import 'package:step_app/bindings/webview_buinding.dart';
+import 'package:step_app/bindings/withdraw_bindings.dart';
 import 'package:step_app/models/nftpackage_model.dart';
 import 'package:step_app/screens/auth/selectCountry/select_country_screen.dart';
 import 'package:step_app/screens/auth/signup/signup_screen.dart';
 import 'package:step_app/screens/bottomNavigation/bottom_navigation.dart';
 import 'package:step_app/screens/auth/connect%20wallet/connectwallet_screen.dart';
+import 'package:step_app/screens/bottomNavigation/deposit/deposit/deposit_screen.dart';
 import 'package:step_app/screens/bottomNavigation/settings/edit_profile/edit_profile_screen.dart';
 import 'package:step_app/screens/bottomNavigation/settings/faq/faq_screen.dart';
 import 'package:step_app/screens/bottomNavigation/settings/help%20support/help_and_support_screen.dart';
@@ -31,6 +34,7 @@ import 'package:step_app/screens/auth/splash/splash_screen.dart';
 import 'package:step_app/routes/route_name.dart';
 import 'package:step_app/screens/bottomNavigation/nft_package_detail/nft_package_detail_screen.dart';
 import 'package:step_app/screens/bottomNavigation/settings/wallet/wallet_screen.dart';
+import 'package:step_app/screens/bottomNavigation/withdraw/withdraw/withdraw_screen.dart';
 import 'package:step_app/utilities/enum.dart';
 import 'package:step_app/widgets/htmlview/htmlview_screen.dart';
 import 'package:step_app/widgets/webview/webview_screen.dart';
@@ -112,6 +116,20 @@ class Routes {
       page: () => const HowItWorkScreen(),
       popGesture: true,
       // binding: LoginBinding(),
+      showCupertinoParallax: true,
+    ),
+    GetPage(
+      name: RouteName.withdrawScreen,
+      page: () => WithdrawScreen(),
+      popGesture: true,
+      binding: WithdrawBindings(),
+      showCupertinoParallax: true,
+    ),
+    GetPage(
+      name: RouteName.depositScreen,
+      page: () => DepositScreen(),
+      popGesture: true,
+      binding: DepositBindings(),
       showCupertinoParallax: true,
     ),
     // GetPage(
@@ -247,5 +265,13 @@ class Routes {
   static Future<void> nftDetailScreen(NftPackageModel nftPackageModel) async {
     return await Get.toNamed(RouteName.nftDetailScreen,
         arguments: {"nftPackageModel": nftPackageModel});
+  }
+
+  static Future<void> depositScreen() async {
+    return await Get.toNamed(RouteName.depositScreen);
+  }
+
+  static Future<void> withdrawScreen() async {
+    return await Get.toNamed(RouteName.withdrawScreen);
   }
 }

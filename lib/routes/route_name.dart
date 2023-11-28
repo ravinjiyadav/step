@@ -18,6 +18,8 @@ class RouteName {
   static const String nftDetailScreen = "/NFTDetailScreen";
   static const String walletScreen = "/WalletScreen";
   static const String faqScreen = "/FaqScreen";
+  static const String depositScreen = "/DepositScreen";
+  static const String withdrawScreen = "/WithdrawScreen";
 
   // widgets
 

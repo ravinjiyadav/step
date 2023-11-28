@@ -45,6 +45,7 @@ class HelpSupportController extends GetxController {
     emailController.clear();
     subjectController.clear();
     messageController.clear();
+    phoneController.clear();
   }
 
   @override
@@ -55,5 +56,6 @@ class HelpSupportController extends GetxController {
     emailController.dispose();
     subjectController.dispose();
     messageController.dispose();
+    phoneController.dispose();
   }
 }

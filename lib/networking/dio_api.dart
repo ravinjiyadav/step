@@ -4,6 +4,7 @@ import 'package:dio/dio.dart';
 
 class DioAPI {
   static Dio? _dio;
+  static Dio? _dio2;
 
   // static int timerRunSecond = 8;
   // static String androidPackageName = 'com.blockduelers.premium_dio';
@@ -51,13 +52,12 @@ class DioAPI {
 
   static Dio? getDioInstance2() {
     try {
-      _dio = null;
-      if (_dio == null) {
-        _dio = Dio();
-        _dio!.options.baseUrl = baseURL2;
+      if (_dio2 == null) {
+        _dio2 = Dio();
+        _dio2!.options.baseUrl = baseURL2;
       }
     } catch (err) {}
 
-    return _dio;
+    return _dio2;
   }
 }

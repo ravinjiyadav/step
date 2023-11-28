@@ -54,10 +54,10 @@ class NetworkCalls {
         printDebugCustom(
             'get jwt token ==>${_userController.userData.value.jwtToken}');
         printDebugCustom(
-            'get api path ===> ${DioAPI.baseURL}$path, peram ==>$queryParameter, response ===> ${response.data}');
+            'get api path ===> ${baseUrl == 1 ? DioAPI.baseURL : DioAPI.baseURL2}$path, peram ==>$queryParameter, response ===> ${response.data}');
       } else {
         printDebugCustom(
-            ' get api run in loop path ===> ${DioAPI.baseURL}$path,');
+            ' get api run in loop path ===> ${baseUrl == 1 ? DioAPI.baseURL : DioAPI.baseURL2}$path,');
       }
 
       res = response.data;
@@ -74,14 +74,16 @@ class NetworkCalls {
       {Map<String, dynamic>? queryParam,
       dynamic perms,
       CancelToken? cancelToken,
-      bool isPrint = true}) async {
+      bool isPrint = true,
+      int baseUrl = 1}) async {
     Map res = {
       "success": false,
       "msg": "Something went wrong, please try again later!!!",
     };
 
     try {
-      final Dio? dio = DioAPI.getDioInstance();
+      final Dio? dio =
+          baseUrl == 1 ? DioAPI.getDioInstance() : DioAPI.getDioInstance2();
 
       final Response response = await dio!.post(
         path,
@@ -101,10 +103,10 @@ class NetworkCalls {
         printDebugCustom(
             'post jwt token ==>${_userController.userData.value.jwtToken}');
         printDebugCustom(
-            'post api path ===> ${DioAPI.baseURL}$path, peram ==> $perms, queryParam ==> $queryParam , response ===> ${response.data}');
+            'post api path ===> ${baseUrl == 1 ? DioAPI.baseURL : DioAPI.baseURL2}$path, peram ==> $perms, queryParam ==> $queryParam , response ===> ${response.data}');
       } else {
         printDebugCustom(
-            'post api run in loop path ===> ${DioAPI.baseURL}$path,');
+            'post api run in loop path ===> ${baseUrl == 1 ? DioAPI.baseURL : DioAPI.baseURL2}$path,');
       }
 
       res = response.data;
@@ -140,7 +142,7 @@ class NetworkCalls {
   static Future<Map> updateUserProfileforstepmint(
       Map<String, dynamic> data) async {
     const String path = "/UpdateUserProfileforstepmint";
-    return await postRequest(path, perms: FormData.fromMap(data));
+    return await postRequest(path, perms: FormData.fromMap(data), baseUrl: 2);
   }
 
   static Future<Map> getleaderboard() async {

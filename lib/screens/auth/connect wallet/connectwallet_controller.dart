@@ -2,6 +2,7 @@ import 'package:get/get.dart';
 import 'package:step_app/networking/network_calls.dart';
 import 'package:step_app/networking/uitil_function.dart';
 import 'package:step_app/routes/app_routes.dart';
+import 'package:step_app/user_controller/crypto_controller.dart';
 import 'package:step_app/user_controller/encrypt_hash.dart';
 import 'package:step_app/user_controller/user_controller.dart';
 import 'package:step_app/utilities/common_method.dart';
@@ -21,11 +22,18 @@ class ConnectWalletController extends GetxController {
 // connect wallet code
     // final CryptoController cryptoPaymentController = Get.find();
 
-    // String metamaskAddress = await cryptoPaymentController.metamaskConnect();
+    // String? metamaskAddress = await cryptoPaymentController.metamaskConnect();
 
-    String encrypted =
-        encryptAESCryptoJS("my stepmint login", "ASZFGKJKLASDHGHJ");
-    print('encrypted--->$encrypted');
+    // if (metamaskAddress == null) {
+    //   CommonMethod.showSuccessToast(msg: "Please Re-connect");
+    //   return;
+    // }
+    // print('metamaskAddress----$metamaskAddress');
+
+    // String encrypted = encryptAESCryptoJS(metamaskAddress, "ASZFGKJKLASDHGHJ");
+    // String encrypted = encryptAESCryptoJS(
+    //     "0x585532dee350b146d86490ba3b42333182308b3b", "ASZFGKJKLASDHGHJ");
+    // print('encrypted--->$encrypted');
     // return;
     //
 

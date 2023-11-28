@@ -22,6 +22,10 @@ class EditProfileController extends GetxController {
     getUserProfileDataApi();
   }
 
+  refreshPage() {
+    getUserProfileDataApi();
+  }
+
   Rx<UserProfileModel> userProfileData = UserProfileModel().obs;
 
   Future<void> getUserProfileDataApi() async {
@@ -79,9 +83,9 @@ class EditProfileController extends GetxController {
   Future<void> updateBtnClick() async {
     if (!profileformKey.currentState!.validate()) return;
 
-    if (emailController.text == userProfileData.value.oldEmail) {
-      CommonMethod.showSuccessToast(msg: "you can update email only one time");
-    }
+    // if (emailController.text == userProfileData.value.oldEmail) {
+    //   CommonMethod.showSuccessToast(msg: "you can update email only one time");
+    // }
 
     dio.MultipartFile? multipartFileProfilePic;
     if (selectImagePath.value != '') {
@@ -101,7 +105,9 @@ class EditProfileController extends GetxController {
       "bio": bioController.text,
       "profile_pic": multipartFileProfilePic,
       "old_profile_pic": userProfileData.value.profilePicName,
-      "whichquerytorun": "updateuser_with_email"
+      "whichquerytorun": emailController.text == userProfileData.value.email
+          ? "updateuser_without_email"
+          : "updateuser_with_email"
     };
 
     print('raw data--->$rawData');
@@ -109,9 +115,8 @@ class EditProfileController extends GetxController {
     final Map res = await NetworkCalls.updateUserProfileforstepmint(rawData);
 
     if (res["success"]) {
-      // showToast(res["msg"], color: colorGreenBtn72C180);
-
-      // resetVariable();
+      CommonMethod.showSuccessToast(msg: res["msg"]);
+      refreshPage();
     } else {
       showdialogApiError(res["msg"]);
     }

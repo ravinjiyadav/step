@@ -9,7 +9,7 @@ import 'package:walletconnect_flutter_v2/walletconnect_flutter_v2.dart';
 class CryptoController extends GetxController {
   RxString metamaskUri = ''.obs;
   // metamask connect --- working
-  Future<String> metamaskConnect() async {
+  Future<String?> metamaskConnect() async {
     Web3App wcClient = await Web3App.createInstance(
       relayUrl:
           'wss://relay.walletconnect.com', // The relay websocket URL, leave blank to use the default
@@ -49,18 +49,18 @@ class CryptoController extends GetxController {
     print(
         'length chani ===>${session.namespaces['eip155']!.accounts.length > 1}');
     // if (session.requiredNamespaces!['eip155']!.chains!.length > 1) {
-    if (session.namespaces['eip155']!.accounts.length > 1) {
-      showdialogApiError(
-        'Please connect with mumbai polygon!',
-      );
-      metamaskUri.value = '';
-      return '';
-    }
+    // if (session.namespaces['eip155']!.accounts.length > 1) {
+    //   showdialogApiError(
+    //     'Please connect with mumbai polygon!',
+    //   );
+    //   metamaskUri.value = '';
+    //   return null;
+    // }
 
     if (session.namespaces['eip155']!.accounts.isNotEmpty) {
       return session.namespaces['eip155']!.accounts[0].split(':')[2]; // address
     }
     metamaskUri.value = '';
-    return 'chainError';
+    return null;
   }
 }
