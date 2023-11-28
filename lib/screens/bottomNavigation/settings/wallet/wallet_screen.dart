@@ -33,13 +33,22 @@ class WalletScreen extends StatelessWidget {
                                 child: Row(
                                   children: [
                                     comanContainerTransferWithdrawDeposit(
-                                        "Transfer", ImageUtility.transferIcon),
+                                        "Transfer",
+                                        ImageUtility.transferIcon,
+                                        1,
+                                        controller),
                                     sizedboxWidth(5),
                                     comanContainerTransferWithdrawDeposit(
-                                        "Withdraw", ImageUtility.withdraw),
+                                        "Withdraw",
+                                        ImageUtility.withdraw,
+                                        2,
+                                        controller),
                                     sizedboxWidth(5),
                                     comanContainerTransferWithdrawDeposit(
-                                        "Deposit", ImageUtility.depositIcon),
+                                        "Deposit",
+                                        ImageUtility.depositIcon,
+                                        3,
+                                        controller),
                                   ],
                                 ),
                               ),

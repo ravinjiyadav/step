@@ -12,6 +12,7 @@ class DioAPI {
   // ----- testing server ----
 
   static String baseURL = "https://www.espsofttechnologies.com/stepApi/user";
+  static String baseURL2 = "https://www.espsofttechnologies.com/api";
   static String imageBaseURLMedia = 'https://mrmint.io/media/';
   static String imageBaseURLNft = 'https://stepmint.io/media/nft/';
 
@@ -39,6 +40,18 @@ class DioAPI {
 
   static Dio? getDioInstance() {
     try {
+      if (_dio == null) {
+        _dio = Dio();
+        _dio!.options.baseUrl = baseURL;
+      }
+    } catch (err) {}
+
+    return _dio;
+  }
+
+  static Dio? getDioInstance2() {
+    try {
+      _dio = null;
       if (_dio == null) {
         _dio = Dio();
         _dio!.options.baseUrl = baseURL;

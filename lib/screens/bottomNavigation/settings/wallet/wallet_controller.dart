@@ -56,6 +56,7 @@ class WalletController extends GetxController {
     isLoading.value = false;
   }
 
+  Future<void> amountTransfer() async {}
   @override
   void dispose() {
     super.dispose();

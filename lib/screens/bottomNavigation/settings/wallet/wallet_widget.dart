@@ -141,7 +141,8 @@ Widget stepMintWallet(WalletController controller) {
   );
 }
 
-Widget comanContainerTransferWithdrawDeposit(buttonText, image) {
+Widget comanContainerTransferWithdrawDeposit(
+    buttonText, image, int type, WalletController controller) {
   return Container(
     height: 50.h,
     // width: 115.w,
@@ -150,7 +151,18 @@ Widget comanContainerTransferWithdrawDeposit(buttonText, image) {
       borderRadius: BorderRadius.circular(8),
     ),
     child: ElevatedButton(
-        onPressed: () {},
+        onPressed: () {
+          switch (type) {
+            case 1:
+              controller.amountTransfer();
+              break;
+            case 2:
+              break;
+            case 3:
+              break;
+            default:
+          }
+        },
         style: ElevatedButton.styleFrom(
           backgroundColor: Colors.transparent,
           shadowColor: const Color.fromARGB(0, 89, 51, 51),
