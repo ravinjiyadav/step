@@ -1,0 +1,46 @@
+import 'package:step_app/networking/uitil_function.dart';
+
+class UserProfileModel {
+  num _mainBalance = 0;
+  int _userId = -1;
+
+  String _bnbAddress = '';
+  String _firstName = '';
+  String _lastName = '';
+  String _email = '';
+  String _oldEmail = '';
+  String _bio = '';
+  String _profilePicName = '';
+  num _block = 0;
+  num _stage = 0;
+
+  UserProfileModel();
+
+  UserProfileModel.fromMap(Map data) {
+    _mainBalance = apiPeramNumber(data['main_balance']);
+
+    _userId = apiPeramInt(data['id']);
+    _bnbAddress = apiPeramString(data['bnb_address']);
+    _firstName = apiPeramString(data['first_name']);
+    _lastName = apiPeramString(data['last_name']);
+    _email = apiPeramString(data['email']);
+    _oldEmail = apiPeramString(data['old_email']);
+    _bio = apiPeramString(data['bio']);
+    _profilePicName = apiPeramString(data['profile_pic']);
+    _block = apiPeramNumber(data['block']);
+    _stage = apiPeramNumber(data['stage']);
+  }
+
+  num get mainBalance => _mainBalance;
+  int get userId => _userId;
+  String get bnbAddress => _bnbAddress;
+  String get firstName => _firstName;
+  String get lastName => _lastName;
+  String get name => "$firstName $lastName";
+  String get email => _email;
+  String get oldEmail => _oldEmail;
+  String get bio => _bio;
+  String get profilePicName => _profilePicName;
+  num get block => _block;
+  num get stage => _stage;
+}

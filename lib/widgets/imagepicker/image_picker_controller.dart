@@ -1,0 +1,146 @@
+// ignore_for_file: depend_on_referenced_packages
+import 'package:file_picker/file_picker.dart';
+import 'package:flutter/material.dart';
+import 'package:flutter_image_compress/flutter_image_compress.dart';
+import 'package:get/get.dart';
+import 'package:image_cropper/image_cropper.dart';
+import 'package:image_picker/image_picker.dart';
+import 'package:path/path.dart' as p;
+import 'package:path_provider/path_provider.dart';
+import 'package:step_app/utilities/color_utility.dart';
+import 'package:step_app/utilities/const_funtions.dart';
+import 'package:step_app/utilities/style_utility.dart';
+
+class ImagePickerController extends GetxController {
+  Future<String> getImageFromImagePicker(
+      ImageSource imageSource, bool isProfile, RxBool isLoad) async {
+    isLoad.value = true;
+    await Future.delayed(const Duration(milliseconds: 300));
+
+    final pickedFile =
+        await ImagePicker().pickImage(source: imageSource, imageQuality: 100);
+
+    await Future.delayed(const Duration(seconds: 2));
+    if (pickedFile == null) {
+      Get.snackbar('Error'.tr, 'No image Clicked',
+          snackPosition: SnackPosition.BOTTOM);
+      isLoad.value = false;
+      return '';
+    }
+    await Future.delayed(const Duration(milliseconds: 300));
+    XFile? xFile = await cropImage(pickedFile, isProfile);
+    if (xFile == null) {
+      isLoad.value = false;
+      return '';
+    }
+    await Future.delayed(const Duration(milliseconds: 300));
+    xFile = await compressImage(xFile.path, 35);
+
+    if (xFile == null) {
+      isLoad.value = false;
+      return '';
+    }
+    await Future.delayed(const Duration(milliseconds: 300));
+    isLoad.value = false;
+    return xFile.path;
+  }
+
+  static Future<XFile?> cropImage(XFile file, isProfile) async {
+    final CroppedFile? croppedImage = await ImageCropper().cropImage(
+        sourcePath: file.path,
+        aspectRatio: CropAspectRatio(
+            ratioX: isProfile ? 1 : 3, ratioY: isProfile ? 1 : 2));
+    if (croppedImage == null) return null;
+    return XFile(croppedImage.path);
+  }
+
+  Future<XFile?> compressImage(String path, int quality) async {
+    final newPath = p.join((await getTemporaryDirectory()).path,
+        "${DateTime.now()}.${p.extension(path)}");
+
+    final result = await FlutterImageCompress.compressAndGetFile(path, newPath,
+        quality: quality);
+    return result;
+  }
+
+  // ----- image pick full size
+  Future<String> getFullImageFromImagePicker(
+      ImageSource imageSource, bool isProfile) async {
+    await Future.delayed(const Duration(milliseconds: 300));
+    final pickedFile = await ImagePicker()
+        .pickImage(source: imageSource, maxWidth: 1440, imageQuality: 70);
+
+    await Future.delayed(const Duration(seconds: 1));
+    if (pickedFile == null) {
+      Get.snackbar('Error'.tr, 'No image Clicked');
+      return '';
+    }
+    XFile? xFile = pickedFile;
+
+    xFile = await compressImage(xFile.path, 35);
+    if (xFile == null) {
+      return '';
+    }
+    await Future.delayed(const Duration(milliseconds: 300));
+
+    return xFile.path;
+  }
+
+  // -----  file upload from gallary --- USING FILE PICKER PACKAGE
+  filepickersubmit(RxString filepathFront, RxString fileNameFront,
+      RxString fileExtensionFront) async {
+    FilePickerResult? result = await FilePicker.platform.pickFiles(
+        type: FileType.custom,
+        allowedExtensions: ['png', 'jpg', 'pdf', 'jpeg']);
+
+    if (result != null) {
+      PlatformFile pickedfile = result.files.first;
+
+      filepathFront.value = pickedfile.path.toString();
+      fileNameFront.value = pickedfile.name;
+      fileExtensionFront.value = pickedfile.extension.toString();
+    }
+  }
+}
+
+Future<int> showdialogImagePickerSelect() async {
+  final showPopUp = await showDialog(
+    context: Get.context!,
+    builder: (context) {
+      return AlertDialog(
+        title: Text(
+          'Select Camera',
+          textAlign: TextAlign.center,
+          style: StyleUtility.ts16white400SoroFBF8FF,
+        ),
+        content: SizedBox(
+          height: getHeight(0.15),
+          child: Column(
+            mainAxisAlignment: MainAxisAlignment.center,
+            children: [
+              TextButton(
+                  onPressed: () {
+                    Navigator.of(context).pop(1);
+                  },
+                  child: Text(
+                    'Camera',
+                    style: StyleUtility.ts14white400Soro,
+                  )),
+              sizedboxGetheight(0.01),
+              TextButton(
+                  onPressed: () {
+                    Navigator.of(context).pop(2);
+                  },
+                  child: Text(
+                    'Gallary',
+                    style: StyleUtility.ts14white400Soro,
+                  )),
+            ],
+          ),
+        ),
+        backgroundColor: ColorUtility.bgColor,
+      );
+    },
+  );
+  return showPopUp ?? 0;
+}
