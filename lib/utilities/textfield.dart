@@ -77,7 +77,7 @@ class SimpleTextField extends StatelessWidget {
                     height: 5.h,
                   ),
                   Container(
-                    height: 44,
+                    // height: 44,
                     alignment: Alignment.center,
                     child: TextFormField(
                       obscureText: passwordObscure ?? false,
@@ -85,7 +85,9 @@ class SimpleTextField extends StatelessWidget {
                       textAlign: TextAlign.start,
                       keyboardType: textInputType ?? TextInputType.text,
                       maxLines: maxLine ?? 1,
-                      style: inputTextStyle ?? StyleUtility.inputTextStyle,
+                      style: inputTextStyle ??
+                          StyleUtility.inputTextStyle
+                              .copyWith(color: ColorUtility.colorFFFFF),
                       textAlignVertical: TextAlignVertical.center,
                       inputFormatters: inputFormatter,
                       enabled: enabled ?? true,

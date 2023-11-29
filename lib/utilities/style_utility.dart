@@ -17,7 +17,7 @@ class StyleUtility {
   static TextStyle inputTextStyle = GoogleFonts.sora(
       fontWeight: FontWeight.w400,
       fontSize: TextSizeUtility.textSize16.sp,
-      color: Colors.black);
+      color: Colors.white);
   static TextStyle hintTextStyle = GoogleFonts.sora(
       fontWeight: FontWeight.w400,
       fontSize: TextSizeUtility.textSize16,

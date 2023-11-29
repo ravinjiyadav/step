@@ -48,9 +48,13 @@ class _EditProfileScreenState extends State<EditProfileScreen> {
                                       ImageUtility.signupBg)),
                               child: Column(
                                 children: [
+                                  sizedboxheight(5),
                                   firstNameTextFieldEditProfile(controller),
+                                  sizedboxheight(10),
                                   lastNameTextFieldEditProfile(controller),
+                                  sizedboxheight(10),
                                   emailTextFieldEditProfile(controller),
+                                  sizedboxheight(10),
                                   bioTextFieldEditProfile(controller),
                                 ],
                               ),
