@@ -21,22 +21,22 @@ class ConnectWalletController extends GetxController {
 
     //
     // connect wallet code----- production ----------
-    // isLoading.value = true;
-    // final CryptoController cryptoPaymentController = Get.find();
+    isLoading.value = true;
+    final CryptoController cryptoPaymentController = Get.find();
 
-    // String? metamaskAddress =
-    //     await cryptoPaymentController.metamaskConnect(isLoading);
+    String? metamaskAddress =
+        await cryptoPaymentController.metamaskConnect(isLoading);
 
-    // if (metamaskAddress == null) {
-    //   CommonMethod.showSuccessToast(msg: "Please Re-connect");
-    //   isLoading.value = false;
-    //   return;
-    // }
+    if (metamaskAddress == null) {
+      CommonMethod.showSuccessToast(msg: "Please Re-connect");
+      isLoading.value = false;
+      return;
+    }
 
-    // String encryptedHash =
-    //     encryptAESCryptoJS(metamaskAddress, "ASZFGKJKLASDHGHJ");
-    // isLoading.value = true;
-    // final Map<String, dynamic> rawData = {"hash": encryptedHash};
+    String encryptedHash =
+        encryptAESCryptoJS(metamaskAddress, "ASZFGKJKLASDHGHJ");
+    isLoading.value = true;
+    final Map<String, dynamic> rawData = {"hash": encryptedHash};
 
     // ---------------------------------- test --------
 
@@ -45,10 +45,10 @@ class ConnectWalletController extends GetxController {
     // print('encrypted--->$encryptedHash');
     // return;
 
-    final Map<String, dynamic> rawData = {
-      "hash":
-          "U2FsdGVkX1/a6c2Vb98l5YfdX1OpMa4QtN+yomFhfSlbzQqnWQFZ5FcaC8sgU3aMjFVUEQgaA6BlKjHyD9/KFA=="
-    };
+    // final Map<String, dynamic> rawData = {
+    //   "hash":
+    //       "U2FsdGVkX1/a6c2Vb98l5YfdX1OpMa4QtN+yomFhfSlbzQqnWQFZ5FcaC8sgU3aMjFVUEQgaA6BlKjHyD9/KFA=="
+    // };
 
     // -----------------------------------------
 
