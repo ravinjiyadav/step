@@ -2,6 +2,9 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:step_app/models/deposit_model.dart';
 import 'package:step_app/networking/network_calls.dart';
+import 'package:step_app/networking/uitil_function.dart';
+import 'package:step_app/utilities/common_method.dart';
+import 'package:step_app/utilities/const_funtions.dart';
 
 class DepositController extends GetxController {
   RxBool isLoading = false.obs;
@@ -11,6 +14,11 @@ class DepositController extends GetxController {
   void onInit() {
     super.onInit();
 
+    getDipositHistoryApi();
+    resetVariable();
+  }
+
+  refreshPage() {
     getDipositHistoryApi();
   }
 
@@ -38,32 +46,48 @@ class DepositController extends GetxController {
   TextEditingController connectedAddressController = TextEditingController();
   TextEditingController ownerAddressController = TextEditingController();
 
-  //
+ 
+  Future<void> depositBtnClick() async {
+    if (!formKey.currentState!.validate()) return;
 
-  // Future<void> withdrawBtnClick() async {
-  //   if (!formKey.currentState!.validate()) return;
+    if (getDoubleFromString(amountcontroller.text) < 1) {
+      CommonMethod.showSuccessToast(
+          msg: "withdraw amount should be less then available balance");
+      return;
+    }
 
-  //   if (getDoubleFromString(amountcontroller.text) >
-  //       getDoubleFromString(withdrawStatisticsMap.value.mainBalance)) {
-  //     CommonMethod.showSuccessToast(
-  //         msg: "withdraw amount should be less then available balance");
-  //     return;
-  //   }
+    isLoading.value = true;
+    final Map<String, dynamic> rawData = {"usd_amount": amountcontroller.text};
 
-  //   isLoading.value = true;
-  //   final Map<String, dynamic> rawData = {"usd_amount": amountcontroller.text};
+    final Map res = await NetworkCalls.addWithdrawRequest(rawData);
 
-  //   final Map res = await NetworkCalls.addWithdrawRequest(rawData);
+    if (res["success"]) {
+      CommonMethod.showSuccessToast(msg: res["msg"] ?? "");
 
-  //   if (res["success"]) {
-  //     CommonMethod.showSuccessToast(msg: res["msg"] ?? "");
+      resetVariable();
 
-  //     resetVariable();
+      refreshPage();
+    } else {
+      showdialogApiError(res["msg"]);
+    }
+    isLoading.value = false;
+  }
 
-  //     refreshPage();
-  //   } else {
-  //     showdialogApiError(res["msg"]);
-  //   }
-  //   isLoading.value = false;
-  // }
+  resetVariable() {
+    isLoading.value = false;
+    amountcontroller.clear();
+    connectedAddressController.clear();
+    ownerAddressController.clear();
+  }
+
+  @override
+  void dispose() {
+    super.dispose();
+    isLoading.close();
+    amountcontroller.dispose();
+    connectedAddressController.dispose();
+    ownerAddressController.dispose();
+    dipositHistoryList.close();
+  }
+
 }

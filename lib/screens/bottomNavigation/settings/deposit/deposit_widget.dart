@@ -44,6 +44,7 @@ Widget depositContainer(DepositController controller) {
           sizedboxheight(25),
           amountField(controller),
           sizedboxheight(20),
+          depositBtn(controller),
           depositBtn(),
           sizedboxheight(10),
         ]),
@@ -183,9 +184,11 @@ Widget amountField(DepositController controller) {
   );
 }
 
-Widget depositBtn() {
+Widget depositBtn(DepositController controller) {
   return Button(
-    onPressed: () {},
+    onPressed: () {
+      controller.depositBtnClick();
+    },
     buttonName: "Deposit",
     borderRadius: BorderRadius.circular(8.0),
   );
