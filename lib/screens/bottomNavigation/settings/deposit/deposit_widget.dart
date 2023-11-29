@@ -1,6 +1,7 @@
 // ignore_for_file: prefer_const_constructors
 
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
 import 'package:step_app/models/deposit_model.dart';
@@ -12,6 +13,7 @@ import 'package:step_app/utilities/text_size_utility.dart';
 import 'package:step_app/utilities/textfield.dart';
 import 'package:step_app/widgets/buttons/button.dart';
 import 'package:step_app/widgets/no_data_found.dart';
+import 'package:step_app/widgets/textfield/validations_field.dart';
 
 Widget depositContainer(DepositController controller) {
   return Container(
@@ -22,27 +24,30 @@ Widget depositContainer(DepositController controller) {
       decoration: BoxDecoration(
           borderRadius: BorderRadius.circular(12.w),
           gradient: LinearGradient(colors: ColorUtility.borderButtonColor)),
-      child: Column(children: [
-        sizedboxheight(10),
-        Text(
-          "Deposit",
-          style: StyleUtility.ts24white400SoroFBF8FF,
-        ),
-        Text(
-          "Deposit your MNT from metamask account",
-          style: StyleUtility.ts14white400Soro
-              .copyWith(color: ColorUtility.color999999),
-        ),
-        sizedboxheight(25),
-        ownerAddress(controller),
-        sizedboxheight(25),
-        connectedAddress(controller),
-        sizedboxheight(25),
-        amountField(controller),
-        sizedboxheight(20),
-        depositBtn(),
-        sizedboxheight(10),
-      ]));
+      child: Form(
+        key: controller.formKey,
+        child: Column(children: [
+          sizedboxheight(10),
+          Text(
+            "Deposit",
+            style: StyleUtility.ts24white400SoroFBF8FF,
+          ),
+          Text(
+            "Deposit your MNT from metamask account",
+            style: StyleUtility.ts14white400Soro
+                .copyWith(color: ColorUtility.color999999),
+          ),
+          sizedboxheight(25),
+          ownerAddress(controller),
+          sizedboxheight(25),
+          connectedAddress(controller),
+          sizedboxheight(25),
+          amountField(controller),
+          sizedboxheight(20),
+          depositBtn(),
+          sizedboxheight(10),
+        ]),
+      ));
 }
 
 Widget ownerAddress(DepositController controller) {
@@ -50,6 +55,7 @@ Widget ownerAddress(DepositController controller) {
     controller: controller.ownerAddressController,
     hintText: 'Enter  Address',
     inputTextHeader: "Owner Address",
+    validators: validateAddressWallet,
   );
 }
 
@@ -58,6 +64,7 @@ Widget connectedAddress(DepositController controller) {
     controller: controller.connectedAddressController,
     hintText: 'Enter  Address',
     inputTextHeader: "Connected Address",
+    validators: validateAddressWallet,
   );
 }
 
@@ -89,13 +96,17 @@ Widget amountField(DepositController controller) {
               child: TextFormField(
                 controller: controller.amountcontroller,
                 textAlign: TextAlign.start,
-                keyboardType: TextInputType.text,
+                // keyboardType: TextInputType.text,
                 maxLines: 1,
                 style: StyleUtility.inputTextStyle,
                 textAlignVertical: TextAlignVertical.center,
                 readOnly: false,
-
-                // validator: validators ?? null,
+                keyboardType: TextInputType.numberWithOptions(decimal: true),
+                inputFormatters: [
+                  FilteringTextInputFormatter.allow(
+                      RegExp(r'^(\d+)?\.?\d{0,2}'))
+                ],
+                validator: validaterequired,
                 decoration: InputDecoration(
                   floatingLabelBehavior: FloatingLabelBehavior.never,
                   contentPadding:

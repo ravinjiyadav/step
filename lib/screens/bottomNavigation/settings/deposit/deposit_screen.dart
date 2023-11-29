@@ -6,6 +6,7 @@ import 'package:step_app/screens/bottomNavigation/settings/deposit/deposit_widge
 import 'package:step_app/utilities/color_utility.dart';
 import 'package:step_app/utilities/image_utility.dart';
 import 'package:step_app/widgets/appbars/common_appbar.dart';
+import 'package:step_app/widgets/no_data_found.dart';
 
 class DepositScreen extends StatelessWidget {
   DepositScreen({super.key});
@@ -19,7 +20,9 @@ class DepositScreen extends StatelessWidget {
         appBar: appbarOnlyTitleCenter("Deposit",
             centerTitle: false, isBackBtnShow: true),
         body: SafeArea(
-            child: SingleChildScrollView(
+            child: Stack(
+          children: [
+            SingleChildScrollView(
                 child: Padding(
                     padding: EdgeInsets.symmetric(horizontal: 16.w),
                     child: Column(
@@ -41,6 +44,11 @@ class DepositScreen extends StatelessWidget {
                             height: 24.h,
                           ),
                           depositHistory(controller)
-                        ])))));
+                        ]))),
+            Obx(() => controller.isLoading.value
+                ? circleProgressIndCustomDialogBehv()
+                : Container())
+          ],
+        )));
   }
 }

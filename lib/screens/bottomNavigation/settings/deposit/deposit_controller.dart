@@ -5,6 +5,7 @@ import 'package:step_app/networking/network_calls.dart';
 
 class DepositController extends GetxController {
   RxBool isLoading = false.obs;
+  GlobalKey<FormState> formKey = GlobalKey();
 
   @override
   void onInit() {
@@ -36,4 +37,33 @@ class DepositController extends GetxController {
   TextEditingController amountcontroller = TextEditingController();
   TextEditingController connectedAddressController = TextEditingController();
   TextEditingController ownerAddressController = TextEditingController();
+
+  //
+
+  // Future<void> withdrawBtnClick() async {
+  //   if (!formKey.currentState!.validate()) return;
+
+  //   if (getDoubleFromString(amountcontroller.text) >
+  //       getDoubleFromString(withdrawStatisticsMap.value.mainBalance)) {
+  //     CommonMethod.showSuccessToast(
+  //         msg: "withdraw amount should be less then available balance");
+  //     return;
+  //   }
+
+  //   isLoading.value = true;
+  //   final Map<String, dynamic> rawData = {"usd_amount": amountcontroller.text};
+
+  //   final Map res = await NetworkCalls.addWithdrawRequest(rawData);
+
+  //   if (res["success"]) {
+  //     CommonMethod.showSuccessToast(msg: res["msg"] ?? "");
+
+  //     resetVariable();
+
+  //     refreshPage();
+  //   } else {
+  //     showdialogApiError(res["msg"]);
+  //   }
+  //   isLoading.value = false;
+  // }
 }

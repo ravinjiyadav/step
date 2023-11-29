@@ -48,7 +48,8 @@ class UserController extends GetxController {
 
   Future<void> updateProfilPicData() async {}
 
-  Future<void> userLogout(String msg, {isfcmApiRun = true}) async {
+  Future<void> userLogout(String msg,
+      {isfcmApiRun = true, bool isTostShow = true}) async {
     // if (isfcmApiRun) {
     //   await NetworkCalls.updateFCMToken({"FCM_token": ''});
     // }
@@ -58,9 +59,11 @@ class UserController extends GetxController {
     await pref.remove('userData');
     await pref.remove('allreadyLogin');
     await pref.clear();
+    if (isTostShow) {
+      Routes.connectWalletScreen(); // login
 
-    Routes.connectWalletScreen(); // login
-    CommonMethod.showSuccessToast(msg: msg);
+      CommonMethod.showSuccessToast(msg: msg);
+    }
 
     // final GoogleLoginController googleConroller =
     //     Get.put(GoogleLoginController());

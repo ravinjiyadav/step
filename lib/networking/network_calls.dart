@@ -84,7 +84,7 @@ class NetworkCalls {
     try {
       final Dio? dio =
           baseUrl == 1 ? DioAPI.getDioInstance() : DioAPI.getDioInstance2();
-
+      await Future.delayed(Duration(milliseconds: 50));
       final Response response = await dio!.post(
         path,
         data: perms,
@@ -227,7 +227,7 @@ class NetworkCalls {
 
   static Future<Map> userRegister(Map<String, dynamic> data) async {
     const String path = "/userRegister";
-    return await postRequest(path, perms: jsonEncode(data));
+    return await postRequest(path, perms: jsonEncode(data), baseUrl: 2);
   }
 
   static Future<Map> addWithdrawRequest(Map<String, dynamic> data) async {

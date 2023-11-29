@@ -6,13 +6,11 @@ import 'package:step_app/networking/network_calls.dart';
 import 'package:step_app/networking/uitil_function.dart';
 import 'package:step_app/routes/app_routes.dart';
 import 'package:step_app/user_controller/crypto_controller.dart';
-import 'package:step_app/user_controller/encrypt_hash.dart';
 import 'package:step_app/utilities/common_method.dart';
 import 'package:step_app/utilities/const_funtions.dart';
 
 class SignUpController extends GetxController {
   RxBool isLoading = false.obs;
-
   RxString walletAddress = "".obs;
 
   GlobalKey<FormState> signupformKey = GlobalKey();
@@ -42,6 +40,7 @@ class SignUpController extends GetxController {
     if (walletAddress.value == "") {
       CommonMethod.showSuccessToast(
           msg: "Please Connect Metamask", isSuccess: false);
+      connectWalletBtnClick();
       return;
     }
 
