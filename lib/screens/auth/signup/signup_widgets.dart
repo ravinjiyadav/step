@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:get/get.dart';
 import 'package:step_app/screens/auth/signup/signup_controller.dart';
 import 'package:step_app/utilities/const_funtions.dart';
 import 'package:step_app/utilities/image_utility.dart';
@@ -27,9 +28,12 @@ Widget pleaseConnectWithMetamaskBtn(SignUpController controller) {
         child: Image.asset(ImageUtility.metamask),
       ),
       sizedboxWidth(5),
-      textButtonCustom("Please Connect metamask", onPressed: () {
-        controller.connectWalletBtnClick();
-      })
+      Obx(() => textButtonCustom(
+              controller.encryptedHash.value != ""
+                  ? "Metamask Connected"
+                  : "Please Connect metamask", onPressed: () {
+            controller.connectWalletBtnClick();
+          }))
     ],
   );
 }

@@ -5,14 +5,15 @@ import 'package:get/get.dart';
 import 'package:step_app/networking/network_calls.dart';
 import 'package:step_app/networking/uitil_function.dart';
 import 'package:step_app/routes/app_routes.dart';
+import 'package:step_app/user_controller/crypto_controller.dart';
+import 'package:step_app/user_controller/encrypt_hash.dart';
 import 'package:step_app/utilities/common_method.dart';
 import 'package:step_app/utilities/const_funtions.dart';
 
 class SignUpController extends GetxController {
   RxBool isLoading = false.obs;
 
-  RxBool userWalletConnect = false.obs;
-  RxString walletAddress = "".obs;
+  RxString encryptedHash = "".obs;
 
   GlobalKey<FormState> signupformKey = GlobalKey();
   TextEditingController emailController = TextEditingController();
@@ -21,15 +22,29 @@ class SignUpController extends GetxController {
   TextEditingController referralIdController = TextEditingController();
 
   Future<void> connectWalletBtnClick() async {
-    userWalletConnect.value = true;
+    isLoading.value = true;
+    final CryptoController cryptoPaymentController = Get.find();
+
+    String? metamaskAddress =
+        await cryptoPaymentController.metamaskConnect(isLoading);
+
+    if (metamaskAddress == null) {
+      CommonMethod.showSuccessToast(msg: "Please Re-connect");
+      isLoading.value = false;
+      return;
+    }
+
+    encryptedHash.value =
+        encryptAESCryptoJS(metamaskAddress, "ASZFGKJKLASDHGHJ");
+    isLoading.value = false;
   }
 
   Future<void> signupBtnClick() async {
-    // if (userWalletConnect.value == false) {
-    //   CommonMethod.showSuccessToast(
-    //       msg: "Please Connect Metamask", isSuccess: false);
-    //   return;
-    // }
+    if (encryptedHash.value == "") {
+      CommonMethod.showSuccessToast(
+          msg: "Please Connect Metamask", isSuccess: false);
+      return;
+    }
 
     if (!signupformKey.currentState!.validate()) return;
 
@@ -38,7 +53,8 @@ class SignUpController extends GetxController {
     isLoading.value = true;
 
     final Map<String, dynamic> rawData = {
-      "bnb_address": walletAddress.value,
+      // "bnb_address": encryptedHash.value,
+      "hash": encryptedHash.value,
       "confirm_password": cnfPasswordController.text.trim(),
       "email": emailController.text.trim(),
       "password": passwordController.text.trim(),
@@ -62,8 +78,8 @@ class SignUpController extends GetxController {
 
   resetVariable() {
     isLoading.value = false;
-    userWalletConnect.value = false;
-    walletAddress.value = "";
+
+    encryptedHash.value = "";
     emailController.clear();
     passwordController.clear();
     cnfPasswordController.clear();
@@ -74,8 +90,8 @@ class SignUpController extends GetxController {
   void dispose() {
     super.dispose();
     isLoading.close();
-    userWalletConnect.close();
-    walletAddress.close();
+
+    encryptedHash.close();
     emailController.dispose();
     passwordController.dispose();
     cnfPasswordController.dispose();

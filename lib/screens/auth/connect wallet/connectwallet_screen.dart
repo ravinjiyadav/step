@@ -6,6 +6,7 @@ import 'package:step_app/screens/auth/connect%20wallet/connectwallet_controller.
 import 'package:step_app/screens/auth/connect%20wallet/connectwallet_widgets.dart';
 import 'package:step_app/utilities/const_funtions.dart';
 import 'package:step_app/utilities/image_utility.dart';
+import 'package:step_app/widgets/no_data_found.dart';
 
 class ConnectWalletScreen extends StatelessWidget with LoginScreenWidgets {
   ConnectWalletScreen({super.key});
@@ -22,25 +23,32 @@ class ConnectWalletScreen extends StatelessWidget with LoginScreenWidgets {
       decoration: BoxDecoration(
           image: decorationAssetImage(ImageUtility.splashBgImage)),
       child: SafeArea(
-        child: Padding(
-          padding: EdgeInsets.symmetric(horizontal: 16.w),
-          child: SafeArea(
-            child: Column(
-              mainAxisAlignment: MainAxisAlignment.end,
-              children: [
-                logoContentLogin(),
-                SizedBox(height: 170.h),
-                walletSignupBtn(controller),
-                SizedBox(
-                  height: 16.h,
+        child: Stack(
+          children: [
+            SafeArea(
+              child: Padding(
+                padding: EdgeInsets.symmetric(horizontal: 16.w),
+                child: Column(
+                  mainAxisAlignment: MainAxisAlignment.end,
+                  children: [
+                    logoContentLogin(),
+                    SizedBox(height: 170.h),
+                    walletSignupBtn(controller),
+                    SizedBox(
+                      height: 16.h,
+                    ),
+                    checkboxTermsPolicyWidget(controller),
+                    SizedBox(
+                      height: 30.h,
+                    ),
+                  ],
                 ),
-                checkboxTermsPolicyWidget(controller),
-                SizedBox(
-                  height: 30.h,
-                ),
-              ],
+              ),
             ),
-          ),
+            Obx(() => controller.isLoading.value
+                ? circleProgressIndCustomDialogBehv()
+                : Container())
+          ],
         ),
       ),
     ));

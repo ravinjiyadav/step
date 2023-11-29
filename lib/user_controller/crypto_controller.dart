@@ -7,8 +7,9 @@ import 'package:walletconnect_flutter_v2/walletconnect_flutter_v2.dart';
 
 class CryptoController extends GetxController {
   RxString metamaskUri = ''.obs;
+
   // metamask connect --- working
-  Future<String?> metamaskConnect() async {
+  Future<String?> metamaskConnect(RxBool isLoading) async {
     Web3App wcClient = await Web3App.createInstance(
       relayUrl:
           'wss://relay.walletconnect.com', // The relay websocket URL, leave blank to use the default
@@ -34,7 +35,7 @@ class CryptoController extends GetxController {
 
     await launchUrlString(uri1.toString(),
         mode: LaunchMode.externalApplication);
-
+    isLoading.value = false;
     final SessionData session = await resp1.session.future;
 
     print('metamask session data ==>$session');
