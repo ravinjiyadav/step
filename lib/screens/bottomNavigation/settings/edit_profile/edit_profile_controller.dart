@@ -1,5 +1,7 @@
 // ignore_for_file: avoid_print
 
+import 'dart:io';
+
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:image_picker/image_picker.dart';
@@ -70,7 +72,13 @@ class EditProfileController extends GetxController {
 
     final ImagePickerController imagepickerController = Get.find();
 
-    selectImagePath.value = await imagepickerController.getImageFromImagePicker(
+    // XFile? abc = await ImagePicker().pickImage(source: ImageSource.gallery);
+    // if (abc == null) {
+    //   return;
+    // }
+    // selectImagePath.value = abc.path;
+    // print('pickkkkked---->${selectImagePath.value}');
+    await imagepickerController.getImageFromImagePicker(
         selectCameraGallary == 1 ? ImageSource.camera : ImageSource.gallery,
         true,
         isLoading);
@@ -86,14 +94,26 @@ class EditProfileController extends GetxController {
     // if (emailController.text == userProfileData.value.oldEmail) {
     //   CommonMethod.showSuccessToast(msg: "you can update email only one time");
     // }
+    print('selected image----path---->${selectImagePath.value}');
+    print('selected image----name---->${basename(selectImagePath.value)}');
 
     dio.MultipartFile? multipartFileProfilePic;
     if (selectImagePath.value != '') {
+      XFile profileFile = XFile(selectImagePath.value);
+
+      // multipartFileProfilePic = await dio.MultipartFile.fromFile(
+      //   selectImagePath.value,
+      //   filename: basename(selectImagePath.value),
+      // );
+
       multipartFileProfilePic = await dio.MultipartFile.fromFile(
-        selectImagePath.value,
-        filename: basename(selectImagePath.value),
+        profileFile.path,
+        filename: profileFile.name,
       );
     }
+    print(
+        'multipartFileProfilePic?.filename--->${multipartFileProfilePic?.filename}');
+    isLoading.value = false;
 
     final UserController userController = Get.find();
     final Map<String, dynamic> rawData = {
@@ -103,7 +123,7 @@ class EditProfileController extends GetxController {
       "email": emailController.text,
       // "email": '',
       "bio": bioController.text,
-      "profile_pic": multipartFileProfilePic,
+      "profile_pic": multipartFileProfilePic ?? "",
       "old_profile_pic": userProfileData.value.profilePicName,
       "whichquerytorun": emailController.text == userProfileData.value.email
           ? "updateuser_without_email"

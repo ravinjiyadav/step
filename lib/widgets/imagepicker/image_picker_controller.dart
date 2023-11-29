@@ -55,8 +55,10 @@ class ImagePickerController extends GetxController {
   }
 
   Future<XFile?> compressImage(String path, int quality) async {
+    // final newPath = p.join((await getTemporaryDirectory()).path,
+    //     "${DateTime.now()}.${p.extension(path)}"); // ..png
     final newPath = p.join((await getTemporaryDirectory()).path,
-        "${DateTime.now()}.${p.extension(path)}");
+        "image-${DateTime.now().microsecondsSinceEpoch}${p.extension(path)}"); // .png
 
     final result = await FlutterImageCompress.compressAndGetFile(path, newPath,
         quality: quality);

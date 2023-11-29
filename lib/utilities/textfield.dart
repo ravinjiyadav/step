@@ -88,7 +88,7 @@ class SimpleTextField extends StatelessWidget {
                       style: inputTextStyle ?? StyleUtility.inputTextStyle,
                       textAlignVertical: TextAlignVertical.center,
                       inputFormatters: inputFormatter,
-                      readOnly: enabled ?? false,
+                      enabled: enabled ?? false,
                       validator: validators ?? null,
                       decoration: InputDecoration(
                         floatingLabelBehavior: FloatingLabelBehavior.never,

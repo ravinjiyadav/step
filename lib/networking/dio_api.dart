@@ -16,13 +16,13 @@ class DioAPI {
   static String baseURL2 = "https://www.espsofttechnologies.com/api";
   static String imageBaseURLMedia = 'https://mrmint.io/media/';
   static String imageBaseURLNft = 'https://stepmint.io/media/nft/';
+  static String imageBaseURLProfilePic =
+      'https://espsofttechnologies.com/media/';
 
   // -----
 
   // ----- production url
-
-  // static String baseURL = "https://app.centurycoin.io/api";
-  // static String imageBaseURL = 'https://app.centurycoin.io/api/uploads/';
+  // static String imageBaseURLProfilePic = "https://mrmint.io/images/";
 
   // -----
 

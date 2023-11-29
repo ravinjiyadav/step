@@ -1,6 +1,7 @@
 // ignore_for_file: prefer_const_constructors
 
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
 import 'package:step_app/models/withdraw_model.dart';
@@ -93,7 +94,7 @@ Widget amountField(WithdrawController controller) {
               child: TextFormField(
                 controller: controller.amountcontroller,
                 textAlign: TextAlign.start,
-                keyboardType: TextInputType.number,
+                // keyboardType: TextInputType.number,
                 maxLines: 1,
                 style: StyleUtility.inputTextStyle,
                 textAlignVertical: TextAlignVertical.center,
@@ -103,6 +104,11 @@ Widget amountField(WithdrawController controller) {
                   controller.recievedAmount.value = getPercentRemaingAmount(
                       getDoubleFromString(controller.amountcontroller.text), 3);
                 },
+                keyboardType: TextInputType.numberWithOptions(decimal: true),
+                inputFormatters: [
+                  FilteringTextInputFormatter.allow(
+                      RegExp(r'^(\d+)?\.?\d{0,2}'))
+                ],
                 decoration: InputDecoration(
                   floatingLabelBehavior: FloatingLabelBehavior.never,
                   contentPadding:

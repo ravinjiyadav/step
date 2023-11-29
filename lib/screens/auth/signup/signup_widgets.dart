@@ -29,7 +29,7 @@ Widget pleaseConnectWithMetamaskBtn(SignUpController controller) {
       ),
       sizedboxWidth(5),
       Obx(() => textButtonCustom(
-              controller.encryptedHash.value != ""
+              controller.walletAddress.value != ""
                   ? "Metamask Connected"
                   : "Please Connect metamask", onPressed: () {
             controller.connectWalletBtnClick();

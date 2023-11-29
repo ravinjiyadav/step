@@ -1,7 +1,5 @@
 import 'dart:io';
-
 import 'package:flutter/material.dart';
-import 'package:flutter/widgets.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
 import 'package:step_app/networking/dio_api.dart';
@@ -44,7 +42,7 @@ Widget profileContainer(EditProfileController controller) {
                                 )
                               : controller.selectImagePath.value == ""
                                   ? cachedNetworkImageCustom(
-                                      DioAPI.imageBaseURLMedia +
+                                      DioAPI.imageBaseURLProfilePic +
                                           controller.userProfileData.value
                                               .profilePicName)
                                   : Image.file(File(
@@ -70,16 +68,18 @@ Widget profileContainer(EditProfileController controller) {
             ])),
       ),
       sizedboxheight(10),
-      InkWell(
-        onTap: () {
-          print(
-              '${controller.userProfileData.value.oldEmail}, ${controller.userProfileData.value.oldEmail == "" ? false : true}');
-        },
-        child: Text(
-          controller.userProfileData.value.name,
-          style: StyleUtility.ts16white600SoroFBFBFF.copyWith(fontSize: 20.sp),
-        ),
-      )
+      Obx(() => InkWell(
+            onTap: () {
+              print(controller.userProfileData.value.oldEmail == ""
+                  ? true
+                  : false);
+            },
+            child: Text(
+              controller.userProfileData.value.name,
+              style:
+                  StyleUtility.ts16white600SoroFBFBFF.copyWith(fontSize: 20.sp),
+            ),
+          ))
     ],
   );
 }

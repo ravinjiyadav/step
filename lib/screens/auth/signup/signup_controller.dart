@@ -13,7 +13,7 @@ import 'package:step_app/utilities/const_funtions.dart';
 class SignUpController extends GetxController {
   RxBool isLoading = false.obs;
 
-  RxString encryptedHash = "".obs;
+  RxString walletAddress = "".obs;
 
   GlobalKey<FormState> signupformKey = GlobalKey();
   TextEditingController emailController = TextEditingController();
@@ -34,13 +34,12 @@ class SignUpController extends GetxController {
       return;
     }
 
-    encryptedHash.value =
-        encryptAESCryptoJS(metamaskAddress, "ASZFGKJKLASDHGHJ");
+    walletAddress.value = metamaskAddress;
     isLoading.value = false;
   }
 
   Future<void> signupBtnClick() async {
-    if (encryptedHash.value == "") {
+    if (walletAddress.value == "") {
       CommonMethod.showSuccessToast(
           msg: "Please Connect Metamask", isSuccess: false);
       return;
@@ -53,8 +52,7 @@ class SignUpController extends GetxController {
     isLoading.value = true;
 
     final Map<String, dynamic> rawData = {
-      // "bnb_address": encryptedHash.value,
-      "hash": encryptedHash.value,
+      "bnb_address": walletAddress.value,
       "confirm_password": cnfPasswordController.text.trim(),
       "email": emailController.text.trim(),
       "password": passwordController.text.trim(),
@@ -79,7 +77,7 @@ class SignUpController extends GetxController {
   resetVariable() {
     isLoading.value = false;
 
-    encryptedHash.value = "";
+    walletAddress.value = "";
     emailController.clear();
     passwordController.clear();
     cnfPasswordController.clear();
@@ -91,7 +89,7 @@ class SignUpController extends GetxController {
     super.dispose();
     isLoading.close();
 
-    encryptedHash.close();
+    walletAddress.close();
     emailController.dispose();
     passwordController.dispose();
     cnfPasswordController.dispose();
