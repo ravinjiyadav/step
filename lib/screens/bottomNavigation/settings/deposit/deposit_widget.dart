@@ -45,7 +45,6 @@ Widget depositContainer(DepositController controller) {
           amountField(controller),
           sizedboxheight(20),
           depositBtn(controller),
-          depositBtn(),
           sizedboxheight(10),
         ]),
       ));
