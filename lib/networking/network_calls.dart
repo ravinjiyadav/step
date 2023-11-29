@@ -2,6 +2,9 @@
 import 'dart:convert';
 import 'package:dio/dio.dart';
 import 'package:get/instance_manager.dart';
+import 'package:step_app/screens/bottomNavigation/dashboard/model/dashboard_data_model.dart';
+import 'package:step_app/screens/bottomNavigation/dashboard/model/start_walk_model.dart';
+import 'package:step_app/screens/bottomNavigation/dashboard/model/stop_walk_model.dart';
 import 'package:step_app/user_controller/user_controller.dart';
 import 'package:step_app/utilities/common_method.dart';
 import 'package:step_app/utilities/const_funtions.dart';
@@ -24,7 +27,7 @@ class NetworkCalls {
     }
   }
 
-  static Future<Map> getRequest(String path,
+  static Future<dynamic> getRequest(String path,
       {Map<String, dynamic>? queryParameter,
       CancelToken? cancelToken,
       bool isPrint = true,
@@ -40,7 +43,8 @@ class NetworkCalls {
         path,
         queryParameters: queryParameter,
         options: Options(
-          headers: {"authorization": _userController.userData.value.jwtToken},
+          headers: {
+            "authorization": _userController.userData.value.jwtToken},
           responseType: ResponseType.json,
           validateStatus: (int? status) {
             return true;
@@ -70,7 +74,7 @@ class NetworkCalls {
     return res;
   }
 
-  static Future<Map> postRequest(String path,
+  static Future<dynamic> postRequest(String path,
       {Map<String, dynamic>? queryParam,
       dynamic perms,
       CancelToken? cancelToken,
@@ -208,7 +212,41 @@ class NetworkCalls {
     return await getRequest(path);
   }
 
-  // static Future<Map> updateUserProfile(Map<String, dynamic> data) async {
+
+
+
+
+
+  static Future<DashboardDataModel> dashboardDataApi() {
+    String path = "/mobiledashboard";
+    return getRequest(path)
+        .then((value) => DashboardDataModel.fromJson(value));
+  }
+
+
+
+  static Future<StartWalkModel> startWalkApi() {
+    String path = "/startstepcount";
+    return getRequest(path)
+        .then((value) => StartWalkModel.fromJson(value));
+  }
+
+
+  static Future<StopWalkModel> stopWalkApi(Map<String, dynamic> data) {
+    String path = "/stopstepcount";
+    return postRequest(path, perms: jsonEncode(data))
+        .then((value) => StopWalkModel.fromJson(value));
+  }
+
+
+
+
+
+
+
+
+
+// static Future<Map> updateUserProfile(Map<String, dynamic> data) async {
   //   const String path = "/UpdateUserProfile";
   //   return await postRequest(path, perms: FormData.fromMap(data));
   // }

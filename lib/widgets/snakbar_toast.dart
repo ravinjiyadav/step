@@ -56,6 +56,7 @@ SnackbarController showToastSnakBar(String msg,
 
 // toast
 showToast(String msg, {Color color = Colors.red}) {
+
   Fluttertoast.showToast(
       msg: msg,
       toastLength: Toast.LENGTH_LONG,

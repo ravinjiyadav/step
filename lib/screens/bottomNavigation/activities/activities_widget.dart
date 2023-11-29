@@ -1,253 +1,253 @@
-// ignore_for_file: prefer_const_constructors, prefer_interpolation_to_compose_strings
-
-import 'package:fl_chart/fl_chart.dart';
-import 'package:flutter/material.dart';
-import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:step_app/screens/bottomNavigation/activities/activities_controller.dart';
-import 'package:step_app/utilities/color_utility.dart';
-import 'package:step_app/utilities/const_funtions.dart';
-import 'package:step_app/utilities/style_utility.dart';
-
-Widget tabRowactivity(ActivitiesController controller) {
-  return Row(
-    children: [
-      Expanded(
-        child: GestureDetector(
-          onTap: () {
-            controller.tabSelectedIndex.value = 0;
-          },
-          child: Container(
-            padding: EdgeInsets.all(8.0),
-            alignment: Alignment.center,
-            decoration: BoxDecoration(
-              borderRadius: BorderRadius.circular(4.0),
-              color: controller.tabSelectedIndex.value == 0
-                  ? ColorUtility.colorFBF8FF // Selected color
-                  : ColorUtility.color999999
-                      .withOpacity(0.10), // Non-selected color
-            ),
-            child: Text(
-              "Every day",
-              style: controller.tabSelectedIndex.value == 0
-                  ? StyleUtility.soraRegularWhiteTextStyle.copyWith(
-                      color: ColorUtility.color0D0D0E) // Selected text style
-                  : StyleUtility.soraRegularWhiteTextStyle.copyWith(
-                      color:
-                          ColorUtility.colorDBDBDB), // Non-selected text style
-            ),
-          ),
-        ),
-      ),
-      SizedBox(
-        width: 10.w,
-      ),
-      Expanded(
-        child: GestureDetector(
-          onTap: () {
-            controller.tabSelectedIndex.value = 1;
-          },
-          child: Container(
-            padding: EdgeInsets.all(8.0),
-            alignment: Alignment.center,
-            decoration: BoxDecoration(
-              borderRadius: BorderRadius.circular(4.0),
-              color: controller.tabSelectedIndex.value == 1
-                  ? ColorUtility.colorFBF8FF // Selected color
-                  : ColorUtility.color999999
-                      .withOpacity(0.10), // Non-selected color
-            ),
-            child: Text(
-              "Week",
-              style: controller.tabSelectedIndex.value == 1
-                  ? StyleUtility.soraRegularWhiteTextStyle.copyWith(
-                      color: ColorUtility.color0D0D0E) // Selected text style
-                  : StyleUtility.soraRegularWhiteTextStyle.copyWith(
-                      color:
-                          ColorUtility.colorDBDBDB), // Non-selected text style
-            ),
-          ),
-        ),
-      ),
-      SizedBox(
-        width: 10.w,
-      ),
-      Expanded(
-        child: GestureDetector(
-          onTap: () {
-            controller.tabSelectedIndex.value = 2;
-          },
-          child: Container(
-            // height: 32.h,
-            padding: EdgeInsets.all(8.0),
-            alignment: Alignment.center,
-            decoration: BoxDecoration(
-              borderRadius: BorderRadius.circular(4.0),
-              color: controller.tabSelectedIndex.value == 2
-                  ? ColorUtility.colorFBF8FF // Selected color
-                  : ColorUtility.color999999
-                      .withOpacity(0.10), // Non-selected color
-            ),
-            child: Text(
-              "Month",
-              style: controller.tabSelectedIndex.value == 2
-                  ? StyleUtility.soraRegularWhiteTextStyle.copyWith(
-                      color: ColorUtility.color0D0D0E) // Selected text style
-                  : StyleUtility.soraRegularWhiteTextStyle.copyWith(
-                      color:
-                          ColorUtility.colorDBDBDB), // Non-selected text style
-            ),
-          ),
-        ),
-      ),
-    ],
-  );
-}
-
-Widget flchartBar() {
-  return Container(
-    width: getWidth(),
-    height: getHeight(0.5),
-    padding: EdgeInsets.all(8.w),
-    decoration: BoxDecoration(
-        borderRadius: BorderRadius.circular(16.0),
-        gradient: LinearGradient(colors: ColorUtility.borderButtonColor)),
-    child: Column(children: [
-      sizedboxheight(10),
-      BarChart(BarChartData(
-          borderData: FlBorderData(
-              border: const Border(
-            top: BorderSide.none,
-            right: BorderSide.none,
-            left: BorderSide(width: 1),
-            bottom: BorderSide(width: 1),
-          )),
-          groupsSpace: 10,
-          barGroups: [
-            BarChartGroupData(x: 1, barRods: [
-              BarChartRodData(
-                  fromY: 0, toY: 10, width: 15, color: Colors.amber),
-            ]),
-            BarChartGroupData(x: 2, barRods: [
-              BarChartRodData(
-                  fromY: 0, toY: 10, width: 15, color: Colors.amber),
-            ]),
-            BarChartGroupData(x: 3, barRods: [
-              BarChartRodData(
-                  fromY: 0, toY: 15, width: 15, color: Colors.amber),
-            ]),
-            BarChartGroupData(x: 4, barRods: [
-              BarChartRodData(
-                  fromY: 0, toY: 10, width: 15, color: Colors.amber),
-            ]),
-            BarChartGroupData(x: 5, barRods: [
-              BarChartRodData(
-                  fromY: 0, toY: 11, width: 15, color: Colors.amber),
-            ]),
-            BarChartGroupData(x: 6, barRods: [
-              BarChartRodData(
-                  fromY: 0, toY: 10, width: 15, color: Colors.amber),
-            ]),
-            BarChartGroupData(x: 7, barRods: [
-              BarChartRodData(
-                  fromY: 0, toY: 10, width: 15, color: Colors.amber),
-            ]),
-            BarChartGroupData(x: 8, barRods: [
-              BarChartRodData(
-                  fromY: 0, toY: 10, width: 15, color: Colors.amber),
-            ]),
-          ])),
-    ]),
-  );
-}
-
-Widget barChart() {
-  return Container(
-      width: getWidth(),
-      height: getHeight(0.5),
-      padding: EdgeInsets.all(8.w),
-      decoration: BoxDecoration(
-          borderRadius: BorderRadius.circular(16.0),
-          gradient: LinearGradient(colors: ColorUtility.borderButtonColor)),
-      child: AspectRatio(
-        aspectRatio: 1.3,
-        child: BarChart(
-          BarChartData(
-            backgroundColor: Colors.transparent,
-            alignment: BarChartAlignment.spaceAround,
-            maxY: 100,
-
-            titlesData: FlTitlesData(
-              rightTitles: AxisTitles(
-                sideTitles: SideTitles(
-                  showTitles: true,
-                  getTitlesWidget: (value, meta) {
-                    return Text(
-                      "Data",
-                      style: TextStyle(color: Colors.white),
-                    );
-                  },
-                ),
-              ),
-              // leftTitles: Null,
-              // Update here
-              bottomTitles: AxisTitles(
-                sideTitles: SideTitles(
-                  showTitles: true,
-                  getTitlesWidget: (value, meta) {
-                    return Text(
-                      "Data",
-                      style: TextStyle(color: Colors.white),
-                    );
-                  },
-                ),
-              ), // Update here
-            ),
-            // titlesData: FlTitlesData(
-            //   leftTitles: SideTitles(showTitles: true),
-            //   bottomTitles: SideTitles(showTitles: true),
-            // ),
-            borderData: FlBorderData(
-              show: true,
-              border: Border.all(color: const Color(0xff37434d), width: 1),
-            ),
-            barGroups: getBarGroups(),
-          ),
-        ),
-      ));
-}
-
-List<BarChartGroupData> getBarGroups() {
-  List<BarChartGroupData> barGroups = [];
-
-  // Sample data, you can replace it with your own data
-  List<double> barChart1 = [
-    20,
-    45,
-    78,
-    32,
-    56,
-    44,
-    45,
-  ];
-  // List<double> barChart2 = [30, 15, 45, 80];
-
-  for (var i = 0; i < barChart1.length; i++) {
-    barGroups.add(BarChartGroupData(
-      x: i,
-      barsSpace: 4,
-      barRods: [
-        BarChartRodData(
-          color: Colors.blue,
-          width: 16.0,
-          toY: barChart1[i],
-        ),
-        // BarChartRodData(
-        //   toY: barChart2[i],
-        //   color: Colors.red,
-        //   width: 16,
-        // ),
-      ],
-    ));
-  }
-  return barGroups.isNotEmpty ? barGroups : List<BarChartGroupData>.empty();
-}
+// // ignore_for_file: prefer_const_constructors, prefer_interpolation_to_compose_strings
+//
+// import 'package:fl_chart/fl_chart.dart';
+// import 'package:flutter/material.dart';
+// import 'package:flutter_screenutil/flutter_screenutil.dart';
+// import 'package:step_app/screens/bottomNavigation/activities/activities_controller.dart';
+// import 'package:step_app/utilities/color_utility.dart';
+// import 'package:step_app/utilities/const_funtions.dart';
+// import 'package:step_app/utilities/style_utility.dart';
+//
+// Widget tabRowactivity(ActivitiesController controller) {
+//   return Row(
+//     children: [
+//       Expanded(
+//         child: GestureDetector(
+//           onTap: () {
+//             controller.tabSelectedIndex.value = 0;
+//           },
+//           child: Container(
+//             padding: EdgeInsets.all(8.0),
+//             alignment: Alignment.center,
+//             decoration: BoxDecoration(
+//               borderRadius: BorderRadius.circular(4.0),
+//               color: controller.tabSelectedIndex.value == 0
+//                   ? ColorUtility.colorFBF8FF // Selected color
+//                   : ColorUtility.color999999
+//                       .withOpacity(0.10), // Non-selected color
+//             ),
+//             child: Text(
+//               "Every day",
+//               style: controller.tabSelectedIndex.value == 0
+//                   ? StyleUtility.soraRegularWhiteTextStyle.copyWith(
+//                       color: ColorUtility.color0D0D0E) // Selected text style
+//                   : StyleUtility.soraRegularWhiteTextStyle.copyWith(
+//                       color:
+//                           ColorUtility.colorDBDBDB), // Non-selected text style
+//             ),
+//           ),
+//         ),
+//       ),
+//       SizedBox(
+//         width: 10.w,
+//       ),
+//       Expanded(
+//         child: GestureDetector(
+//           onTap: () {
+//             controller.tabSelectedIndex.value = 1;
+//           },
+//           child: Container(
+//             padding: EdgeInsets.all(8.0),
+//             alignment: Alignment.center,
+//             decoration: BoxDecoration(
+//               borderRadius: BorderRadius.circular(4.0),
+//               color: controller.tabSelectedIndex.value == 1
+//                   ? ColorUtility.colorFBF8FF // Selected color
+//                   : ColorUtility.color999999
+//                       .withOpacity(0.10), // Non-selected color
+//             ),
+//             child: Text(
+//               "Week",
+//               style: controller.tabSelectedIndex.value == 1
+//                   ? StyleUtility.soraRegularWhiteTextStyle.copyWith(
+//                       color: ColorUtility.color0D0D0E) // Selected text style
+//                   : StyleUtility.soraRegularWhiteTextStyle.copyWith(
+//                       color:
+//                           ColorUtility.colorDBDBDB), // Non-selected text style
+//             ),
+//           ),
+//         ),
+//       ),
+//       SizedBox(
+//         width: 10.w,
+//       ),
+//       Expanded(
+//         child: GestureDetector(
+//           onTap: () {
+//             controller.tabSelectedIndex.value = 2;
+//           },
+//           child: Container(
+//             // height: 32.h,
+//             padding: EdgeInsets.all(8.0),
+//             alignment: Alignment.center,
+//             decoration: BoxDecoration(
+//               borderRadius: BorderRadius.circular(4.0),
+//               color: controller.tabSelectedIndex.value == 2
+//                   ? ColorUtility.colorFBF8FF // Selected color
+//                   : ColorUtility.color999999
+//                       .withOpacity(0.10), // Non-selected color
+//             ),
+//             child: Text(
+//               "Month",
+//               style: controller.tabSelectedIndex.value == 2
+//                   ? StyleUtility.soraRegularWhiteTextStyle.copyWith(
+//                       color: ColorUtility.color0D0D0E) // Selected text style
+//                   : StyleUtility.soraRegularWhiteTextStyle.copyWith(
+//                       color:
+//                           ColorUtility.colorDBDBDB), // Non-selected text style
+//             ),
+//           ),
+//         ),
+//       ),
+//     ],
+//   );
+// }
+//
+// Widget flchartBar() {
+//   return Container(
+//     width: getWidth(),
+//     height: getHeight(0.5),
+//     padding: EdgeInsets.all(8.w),
+//     decoration: BoxDecoration(
+//         borderRadius: BorderRadius.circular(16.0),
+//         gradient: LinearGradient(colors: ColorUtility.borderButtonColor)),
+//     child: Column(children: [
+//       sizedboxheight(10),
+//       BarChart(BarChartData(
+//           borderData: FlBorderData(
+//               border: const Border(
+//             top: BorderSide.none,
+//             right: BorderSide.none,
+//             left: BorderSide(width: 1),
+//             bottom: BorderSide(width: 1),
+//           )),
+//           groupsSpace: 10,
+//           barGroups: [
+//             BarChartGroupData(x: 1, barRods: [
+//               BarChartRodData(
+//                   fromY: 0, toY: 10, width: 15, color: Colors.amber),
+//             ]),
+//             BarChartGroupData(x: 2, barRods: [
+//               BarChartRodData(
+//                   fromY: 0, toY: 10, width: 15, color: Colors.amber),
+//             ]),
+//             BarChartGroupData(x: 3, barRods: [
+//               BarChartRodData(
+//                   fromY: 0, toY: 15, width: 15, color: Colors.amber),
+//             ]),
+//             BarChartGroupData(x: 4, barRods: [
+//               BarChartRodData(
+//                   fromY: 0, toY: 10, width: 15, color: Colors.amber),
+//             ]),
+//             BarChartGroupData(x: 5, barRods: [
+//               BarChartRodData(
+//                   fromY: 0, toY: 11, width: 15, color: Colors.amber),
+//             ]),
+//             BarChartGroupData(x: 6, barRods: [
+//               BarChartRodData(
+//                   fromY: 0, toY: 10, width: 15, color: Colors.amber),
+//             ]),
+//             BarChartGroupData(x: 7, barRods: [
+//               BarChartRodData(
+//                   fromY: 0, toY: 10, width: 15, color: Colors.amber),
+//             ]),
+//             BarChartGroupData(x: 8, barRods: [
+//               BarChartRodData(
+//                   fromY: 0, toY: 10, width: 15, color: Colors.amber),
+//             ]),
+//           ])),
+//     ]),
+//   );
+// }
+//
+// Widget barChart() {
+//   return Container(
+//       width: getWidth(),
+//       height: getHeight(0.5),
+//       padding: EdgeInsets.all(8.w),
+//       decoration: BoxDecoration(
+//           borderRadius: BorderRadius.circular(16.0),
+//           gradient: LinearGradient(colors: ColorUtility.borderButtonColor)),
+//       child: AspectRatio(
+//         aspectRatio: 1.3,
+//         child: BarChart(
+//           BarChartData(
+//             backgroundColor: Colors.transparent,
+//             alignment: BarChartAlignment.spaceAround,
+//             maxY: 100,
+//
+//             titlesData: FlTitlesData(
+//               rightTitles: AxisTitles(
+//                 sideTitles: SideTitles(
+//                   showTitles: true,
+//                   getTitlesWidget: (value, meta) {
+//                     return Text(
+//                       "Data",
+//                       style: TextStyle(color: Colors.white),
+//                     );
+//                   },
+//                 ),
+//               ),
+//               // leftTitles: Null,
+//               // Update here
+//               bottomTitles: AxisTitles(
+//                 sideTitles: SideTitles(
+//                   showTitles: true,
+//                   getTitlesWidget: (value, meta) {
+//                     return Text(
+//                       "Data",
+//                       style: TextStyle(color: Colors.white),
+//                     );
+//                   },
+//                 ),
+//               ), // Update here
+//             ),
+//             // titlesData: FlTitlesData(
+//             //   leftTitles: SideTitles(showTitles: true),
+//             //   bottomTitles: SideTitles(showTitles: true),
+//             // ),
+//             borderData: FlBorderData(
+//               show: true,
+//               border: Border.all(color: const Color(0xff37434d), width: 1),
+//             ),
+//             barGroups: getBarGroups(),
+//           ),
+//         ),
+//       ));
+// }
+//
+// List<BarChartGroupData> getBarGroups() {
+//   List<BarChartGroupData> barGroups = [];
+//
+//   // Sample data, you can replace it with your own data
+//   List<double> barChart1 = [
+//     20,
+//     45,
+//     78,
+//     32,
+//     56,
+//     44,
+//     45,
+//   ];
+//   // List<double> barChart2 = [30, 15, 45, 80];
+//
+//   for (var i = 0; i < barChart1.length; i++) {
+//     barGroups.add(BarChartGroupData(
+//       x: i,
+//       barsSpace: 4,
+//       barRods: [
+//         BarChartRodData(
+//           color: Colors.blue,
+//           width: 16.0,
+//           toY: barChart1[i],
+//         ),
+//         // BarChartRodData(
+//         //   toY: barChart2[i],
+//         //   color: Colors.red,
+//         //   width: 16,
+//         // ),
+//       ],
+//     ));
+//   }
+//   return barGroups.isNotEmpty ? barGroups : List<BarChartGroupData>.empty();
+// }

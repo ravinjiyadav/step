@@ -48,7 +48,12 @@ mixin LoginScreenWidgets {
         CustomButton(
           buttonText: "Connect Wallet",
           onTap: () async {
-            await controller.connectWalletBtnClick();
+            ///Usable code
+            ///
+          //  await controller.connectWalletBtnClick();
+
+            ///temp
+            Routes.bottomBarScreen();
           },
         ),
         SizedBox(

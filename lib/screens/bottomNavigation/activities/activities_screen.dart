@@ -46,9 +46,9 @@ class _ActivitiesScreenState extends State<ActivitiesScreen> {
                 ),
               ),
               sizedboxheight(20.0),
-              Obx(() => tabRowactivity(controller)),
+            //  Obx(() => tabRowactivity(controller)),
               sizedboxheight(20.0),
-              barChart()
+            //  barChart()
               // flchartBar()
             ],
           ),

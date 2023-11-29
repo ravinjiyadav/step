@@ -11,7 +11,11 @@ import 'package:step_app/widgets/dialogs.dart';
 class BottomNavBarController extends GetxController {
   RxInt bottomNavBarCurrentIndex = 0.obs;
   RxList bottombarScreensList = [
+
     DashBoardScreen(),
+
+  //  DashBoardScreenOld(),
+
     ActivitiesScreen(),
     // Center(
     //   child: Text("About"),

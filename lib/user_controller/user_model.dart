@@ -23,6 +23,7 @@ class UserModel {
   String get email => _email;
   String get bnbAddress => _bnbAddress;
   int get countryId => _countryId;
-  String get jwtToken => _jwtToken;
+//  String get jwtToken => _jwtToken;
+  String get jwtToken => "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJlbWFpbCI6InJhdmluZHJhQGVzcHNvZnR0ZWNoLm9yZyIsImlkIjoxMjc1NiwiYm5iX2FkZHJlc3MiOiIweDViMTZhMzg0YTU1MTRlOTA4MzBkOWY4NDI4ZjU5MWRjNDEzNDYyZTciLCJqd3RJZCI6ImY1ZGMyNGEwLThkZTAtMTFlZS04M2I3LWM1NmQ0NzNjNmM5OCIsImlhdCI6MTcwMTE3MDc4MywiZXhwIjoxNzMyNzA2NzgzfQ.8HZtd9oPzAhiUZ4krO32GvfurM8lEwNbXHH0E75Kuew";
   bool get allreadyLogin => _allreadyLogin;
 }
