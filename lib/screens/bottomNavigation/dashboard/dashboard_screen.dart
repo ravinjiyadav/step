@@ -4,6 +4,7 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
 import 'package:getwidget/getwidget.dart';
 import 'package:provider/provider.dart';
+import 'package:step_app/networking/uitil_function.dart';
 import 'package:step_app/screens/bottomNavigation/dashboard/dashboard_screen_provider.dart';
 import 'package:step_app/routes/app_routes.dart';
 import 'package:step_app/utilities/color_utility.dart';
@@ -340,6 +341,20 @@ class _DashBoardScreenState extends State<DashBoardScreen> {
                               CustomButton(
                                 buttonText: "Claim Your Reward",
                                 buttonType: ButtonType.borderType,
+                                onTap: (){
+
+                                  // String binaryString = (10*18).toRadixString(2);
+                                  // String binaryString2 = (10*25).toRadixString(2);
+                                  //
+                                  // int decimalNumber = int.parse("1010", radix: 2);
+                                  // var number =  decimalNumber ~/ 18;
+                                  //
+                                  //
+                                  //
+                                  // print("Bimary $binaryString");
+                                  // print("number $number");
+
+                                },
                               )
                             ],
                           ),
@@ -348,6 +363,20 @@ class _DashBoardScreenState extends State<DashBoardScreen> {
               ),
             )));
   }
+
+  String intToBinary(int integer) {
+    // Convert the integer to binary using toRadixString(2) method
+    String binaryString = integer.toRadixString(2);
+    return binaryString;
+  }
+
+  int binaryToInt(String binaryString) {
+    // Parse the binary string to an integer using int.parse with radix 2
+    int decimalNumber = int.parse(binaryString, radix: 2);
+    return decimalNumber ~/ 18;
+  }
+
+
 }
 
 Widget containerTimer(text, color, textName) {

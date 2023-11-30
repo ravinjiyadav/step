@@ -62,7 +62,13 @@ class DashBoardScreenProvider extends ChangeNotifier {
     isLoading = true;
     print("Dashboard Api is called");
 
-    await NetworkCalls.dashboardDataApi().then((value) {
+    print("Current Time millisecondsSinceEpoch");
+    double time = DateTime.now().toUtc().millisecondsSinceEpoch / 1000;
+
+    int mobileTime = time.toInt();
+
+    await NetworkCalls.dashboardDataApi(queryParameter: {"epoch": mobileTime})
+        .then((value) {
       if (value.success == true) {
         dashboardDataModel = value;
 
@@ -71,6 +77,8 @@ class DashBoardScreenProvider extends ChangeNotifier {
         totalSteps = int.parse(dashboardDataModel?.data?.totalsteps ?? "0");
 
         setWalkTime();
+
+        checkEpochTime();
       } else {
         showdialogApiError(value.msg ?? "");
       }
@@ -80,21 +88,6 @@ class DashBoardScreenProvider extends ChangeNotifier {
 
     notifyListeners();
   }
-
- //  checkEpochTime(){
- //
- //    print("Current Time millisecondsSinceEpoch");
- //    double time = DateTime.now().toUtc().millisecondsSinceEpoch / 1000;
- //
- //  int mobileTime = time.toInt();
- //
- //    dashboardDataModel!.epoch;
- //
- // // int differentTime = mobileTime - dashboardDataModel!.epoch ?? 0;
- //  int differentTime = mobileTime - dashboardDataModel!.epoch ?? 0;
- //
- //
- //  }
 
   Future<void> startWalkApi() async {
     startWalkModel = StartWalkModel();
@@ -107,7 +100,7 @@ class DashBoardScreenProvider extends ChangeNotifier {
       if (value.success == true) {
         startWalkModel = value;
 
-        setDataAfterStartWalkSuccess();  // Set data like start timer,isWalking = true etc.
+        setDataAfterStartWalkSuccess(); // Set data like start timer,isWalking = true etc.
       } else {
         showdialogApiError(value.msg ?? "");
       }
@@ -116,7 +109,7 @@ class DashBoardScreenProvider extends ChangeNotifier {
     notifyListeners();
   }
 
-  stopWalkApi(DateTime? stopTimeForApi) async {
+  stopWalkApi(DateTime? stopTimeForApi, String from) async {
     // stopTimeforApi = DateTime.now();
     print("Dashboard Api is called");
     print("Walk id ${startWalkModel?.data?.walkId ?? 0}");
@@ -124,19 +117,39 @@ class DashBoardScreenProvider extends ChangeNotifier {
     print("startTime $startTime");
     print("stopTime $stopTimeForApi");
 
+    // Convert step into 2 type binary and send it
+
+    // newWalkStep = 25;
+
+    String binaryString1 = (newWalkStep * 18).toRadixString(2);
+    String binaryString2 = (newWalkStep * 25).toRadixString(2);
+
     await NetworkCalls.stopWalkApi({
       "id": startWalkModel?.data?.walkId ?? 0,
-      "step_count": newWalkStep,
+      //  "step_count": newWalkStep,
+      "step_count": [binaryString1, binaryString2],
       "start": startTime.toString() ?? "",
       "stop": stopTimeForApi.toString() ?? ""
     }).then((value) {
       if (value.success == true) {
       } else {
-        showdialogApiError(value.msg ?? "");
+        if (from == "StopButtonClick") {
+          showdialogApiError(value.msg ?? "");
+        }
       }
     });
 
     notifyListeners();
+  }
+
+  checkEpochTime() {
+    if (dashboardDataModel?.data?.timediff == false) {
+      print("Show dialog and cloase the app");
+
+      dashboardDataModel = DashboardDataModel();
+      notifyListeners();
+      showDialogExitAppForTime();
+    }
   }
 
   setWalkTime() {
@@ -174,26 +187,19 @@ class DashBoardScreenProvider extends ChangeNotifier {
       }
 
       DateTime now = DateTime.now();
-      // Create a DateTime object representing 12:00 AM today
+
       DateTime midnight = DateTime(now.year, now.month, now.day, 00, 00, 00);
-      //  DateTime midnight = DateTime(now.year, now.month, now.day, 18, 10, 00);
 
-      print("Now  $now");
-      print("Midnight $midnight");
-
-      print(
-          "Compare ${now.hour == midnight.hour && now.minute == midnight.minute && now.second == midnight.second}");
+      // print("Now  $now");
+      // print("Midnight $midnight");
+      // print("Compare ${now.hour == midnight.hour && now.minute == midnight.minute && now.second == midnight.second}");
 
       // Check if the current time is 12:00 AM then stop Api call
-      //  if (now.isAtSameMomentAs(midnight)) {
       if (now.hour == midnight.hour &&
           now.minute == midnight.minute &&
           now.second == midnight.second) {
         onStopButtonClick();
-
         print("Midnight api call");
-
-        // Perform your operation here
       }
 
       notifyListeners();
@@ -201,8 +207,6 @@ class DashBoardScreenProvider extends ChangeNotifier {
   }
 
   onStartButtonClick() async {
-
-
     if (await checkPermission() == true) {
       // Start Api call and set timer and send walk data timer
       startWalkApi();
@@ -229,7 +233,7 @@ class DashBoardScreenProvider extends ChangeNotifier {
 
       stopTime = DateTime.now();
 
-      stopWalkApi(stopTime);
+      stopWalkApi(stopTime, "timer");
     });
   }
 
@@ -241,8 +245,7 @@ class DashBoardScreenProvider extends ChangeNotifier {
 
     stopTime = DateTime.now();
 
-    stopWalkApi(stopTime);
-
+    stopWalkApi(stopTime, "StopButtonClick");
   }
 
   void onStepCount(StepCount event) {

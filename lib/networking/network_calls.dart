@@ -39,12 +39,15 @@ class NetworkCalls {
     try {
       final Dio? dio =
           baseUrl == 1 ? DioAPI.getDioInstance() : DioAPI.getDioInstance2();
+
+
+
+
       final Response response = await dio!.get(
         path,
         queryParameters: queryParameter,
         options: Options(
-          headers: {
-            "authorization": _userController.userData.value.jwtToken},
+          headers: {"authorization": _userController.userData.value.jwtToken},
           responseType: ResponseType.json,
           validateStatus: (int? status) {
             return true;
@@ -212,25 +215,16 @@ class NetworkCalls {
     return await getRequest(path);
   }
 
-
-
-
-
-
-  static Future<DashboardDataModel> dashboardDataApi() {
+  static Future<DashboardDataModel> dashboardDataApi({Map<String, dynamic>? queryParameter}) {
     String path = "/mobiledashboard";
-    return getRequest(path)
+    return getRequest(path, queryParameter: queryParameter)
         .then((value) => DashboardDataModel.fromJson(value));
   }
 
-
-
   static Future<StartWalkModel> startWalkApi() {
     String path = "/startstepcount";
-    return getRequest(path)
-        .then((value) => StartWalkModel.fromJson(value));
+    return getRequest(path).then((value) => StartWalkModel.fromJson(value));
   }
-
 
   static Future<StopWalkModel> stopWalkApi(Map<String, dynamic> data) {
     String path = "/stopstepcount";
@@ -238,52 +232,44 @@ class NetworkCalls {
         .then((value) => StopWalkModel.fromJson(value));
   }
 
-
-
-
-
-
-
-
-
 // static Future<Map> updateUserProfile(Map<String, dynamic> data) async {
-  //   const String path = "/UpdateUserProfile";
-  //   return await postRequest(path, perms: FormData.fromMap(data));
-  // }
+//   const String path = "/UpdateUserProfile";
+//   return await postRequest(path, perms: FormData.fromMap(data));
+// }
 
-  // static Future<Map> orderExchBook(
-  //     Map<String, dynamic> data, bool isPrint) async {
-  //   const String path = "/orderExchBook";
-  //   return await postRequest(path, perms: jsonEncode(data), isPrint: isPrint);
-  // }
+// static Future<Map> orderExchBook(
+//     Map<String, dynamic> data, bool isPrint) async {
+//   const String path = "/orderExchBook";
+//   return await postRequest(path, perms: jsonEncode(data), isPrint: isPrint);
+// }
 
-  // static Future<Map> updateFCMToken(Map<String, dynamic> data) async {
-  //   const String path = "/updateFCMToken";
-  //   return await postRequest(path, perms: jsonEncode(data));
-  // }
+// static Future<Map> updateFCMToken(Map<String, dynamic> data) async {
+//   const String path = "/updateFCMToken";
+//   return await postRequest(path, perms: jsonEncode(data));
+// }
 
-  // static Future<Map> getAllOrderList(bool isPrint) async {
-  //   const String path = "/getAllOrderList";
-  //   return await getRequest(path, isPrint: isPrint);
-  // }
+// static Future<Map> getAllOrderList(bool isPrint) async {
+//   const String path = "/getAllOrderList";
+//   return await getRequest(path, isPrint: isPrint);
+// }
 
-  // static Future<Map> referralSignUpBonusHistory() async {
-  //   const String path = "/referralSignUpBonusHistory";
-  //   return await getRequest(path);
-  // }
+// static Future<Map> referralSignUpBonusHistory() async {
+//   const String path = "/referralSignUpBonusHistory";
+//   return await getRequest(path);
+// }
 
-  // static Future<Map> marketplaceCategory(String pathcome) async {
-  //   String path = pathcome;
-  //   return await getRequest(path);
-  // }
+// static Future<Map> marketplaceCategory(String pathcome) async {
+//   String path = pathcome;
+//   return await getRequest(path);
+// }
 
-  // static Future<Map> updateProfile(Map<String, dynamic> data) async {
-  //   const String path = "/updateProfile";
-  //   return await postRequest(path, perms: FormData.fromMap(data));
-  // }
+// static Future<Map> updateProfile(Map<String, dynamic> data) async {
+//   const String path = "/updateProfile";
+//   return await postRequest(path, perms: FormData.fromMap(data));
+// }
 
-  // static Future<Map> submitUpiWithdrawRequest(Map<String, dynamic> data) async {
-  //   const String path = "/submitUpiWithdrawRequest";
-  //   return await postRequest(path, perms: jsonEncode(data));
-  // }
+// static Future<Map> submitUpiWithdrawRequest(Map<String, dynamic> data) async {
+//   const String path = "/submitUpiWithdrawRequest";
+//   return await postRequest(path, perms: jsonEncode(data));
+// }
 }
