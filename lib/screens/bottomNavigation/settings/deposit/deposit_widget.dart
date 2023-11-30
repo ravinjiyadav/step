@@ -38,12 +38,12 @@ Widget depositContainer(DepositController controller) {
                 .copyWith(color: ColorUtility.color999999),
           ),
           sizedboxheight(25),
-          ownerAddress(controller),
-          sizedboxheight(25),
-          connectedAddress(controller),
-          sizedboxheight(25),
-          amountField(controller),
-          sizedboxheight(20),
+          // ownerAddress(controller),
+          // sizedboxheight(25),
+          // connectedAddress(controller),
+          // sizedboxheight(25),
+          // amountField(controller),
+          // sizedboxheight(20),
           depositBtn(controller),
           sizedboxheight(10),
         ]),
@@ -254,37 +254,6 @@ Widget depositHistory(DepositController controller) {
                                 crossAxisAlignment: CrossAxisAlignment.end,
                                 children: [
                                   Text(
-                                    "Has",
-                                    style: StyleUtility
-                                        .soraRegular2F3034TextStyle
-                                        .copyWith(
-                                            color: ColorUtility.color999999,
-                                            fontSize:
-                                                TextSizeUtility.textSize12.sp),
-                                  ),
-                                  Text(
-                                    data.txHash,
-                                    style: StyleUtility
-                                        .soraRegular2F3034TextStyle
-                                        .copyWith(
-                                            color: ColorUtility.colorFBF8FF,
-                                            fontSize:
-                                                TextSizeUtility.textSize14.sp),
-                                  ),
-                                ],
-                              )
-                            ],
-                          ),
-                          Divider(
-                            color: ColorUtility.color999999.withOpacity(0.20),
-                          ),
-                          Row(
-                            mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                            children: [
-                              Column(
-                                crossAxisAlignment: CrossAxisAlignment.start,
-                                children: [
-                                  Text(
                                     "Date",
                                     style: StyleUtility
                                         .soraRegular2F3034TextStyle
@@ -304,20 +273,51 @@ Widget depositHistory(DepositController controller) {
                                   ),
                                 ],
                               ),
-                              Column(
-                                crossAxisAlignment: CrossAxisAlignment.end,
-                                children: [
-                                  Text(
-                                    "Wallet Address",
-                                    style: StyleUtility
-                                        .soraRegular2F3034TextStyle
-                                        .copyWith(
-                                            color: ColorUtility.color999999,
-                                            fontSize:
-                                                TextSizeUtility.textSize12.sp),
-                                  ),
-                                  Text(
+                              // Column(
+                              //   crossAxisAlignment: CrossAxisAlignment.end,
+                              //   children: [
+                              //     Text(
+                              //       "Has",
+                              //       style: StyleUtility
+                              //           .soraRegular2F3034TextStyle
+                              //           .copyWith(
+                              //               color: ColorUtility.color999999,
+                              //               fontSize:
+                              //                   TextSizeUtility.textSize12.sp),
+                              //     ),
+                              //     Text(
+                              //       data.txHash,
+                              //       style: StyleUtility
+                              //           .soraRegular2F3034TextStyle
+                              //           .copyWith(
+                              //               color: ColorUtility.colorFBF8FF,
+                              //               fontSize:
+                              //                   TextSizeUtility.textSize14.sp),
+                              //     ),
+                              //   ],
+                              // )
+                            ],
+                          ),
+                          Divider(
+                            color: ColorUtility.color999999.withOpacity(0.20),
+                          ),
+                          Column(
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            children: [
+                              Text(
+                                "Wallet Address",
+                                style: StyleUtility.soraRegular2F3034TextStyle
+                                    .copyWith(
+                                        color: ColorUtility.color999999,
+                                        fontSize:
+                                            TextSizeUtility.textSize12.sp),
+                              ),
+                              SizedBox(
+                                width: getWidth(),
+                                child: Expanded(
+                                  child: Text(
                                     data.walletAddress,
+                                    // overflow: TextOverflow.ellipsis,
                                     style: StyleUtility
                                         .soraRegular2F3034TextStyle
                                         .copyWith(
@@ -325,12 +325,40 @@ Widget depositHistory(DepositController controller) {
                                             fontSize:
                                                 TextSizeUtility.textSize14.sp),
                                   ),
-                                ],
-                              )
+                                ),
+                              ),
                             ],
                           ),
                           Divider(
                             color: ColorUtility.color999999.withOpacity(0.20),
+                          ),
+                          Column(
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            children: [
+                              Text(
+                                "Has",
+                                style: StyleUtility.soraRegular2F3034TextStyle
+                                    .copyWith(
+                                        color: ColorUtility.color999999,
+                                        fontSize:
+                                            TextSizeUtility.textSize12.sp),
+                              ),
+                              SizedBox(
+                                width: getWidth(),
+                                child: Expanded(
+                                  child: Text(
+                                    data.txHash,
+                                    // overflow: TextOverflow.ellipsis,
+                                    style: StyleUtility
+                                        .soraRegular2F3034TextStyle
+                                        .copyWith(
+                                            color: ColorUtility.colorFBF8FF,
+                                            fontSize:
+                                                TextSizeUtility.textSize14.sp),
+                                  ),
+                                ),
+                              ),
+                            ],
                           ),
                         ],
                       ),

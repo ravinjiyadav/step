@@ -5,6 +5,7 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
 import 'package:step_app/networking/dio_api.dart';
 import 'package:step_app/utilities/style_utility.dart';
+import 'package:url_launcher/url_launcher_string.dart';
 
 double getWidth([double size = 1.0]) {
   return Get.width * size;
@@ -138,6 +139,16 @@ Widget titleValueRowWidget(String title, String value,
             //     : Container()
           ],
         );
+}
+
+Future<void> launchUrlMetamask(String url) async {
+  try {
+    if (await launchUrlString(url, mode: LaunchMode.externalApplication)) {
+      await launchUrlString(url, mode: LaunchMode.externalApplication);
+    }
+  } catch (err) {
+    printDebugCustom('err --->$err');
+  }
 }
 
 Widget textWidgetWithPlusIcon(String text) {

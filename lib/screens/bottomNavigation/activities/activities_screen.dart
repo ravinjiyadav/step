@@ -23,33 +23,22 @@ class _ActivitiesScreenState extends State<ActivitiesScreen> {
       appBar: appbarOnlyTitleCenter("Your Activity"),
       body: SafeArea(
         child: Padding(
-          padding: EdgeInsets.all(8.w),
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.center,
-            // mainAxisAlignment: MainAxisAlignment.center,
-            children: [
-              sizedboxheight(16.0),
-              Align(
-                alignment: Alignment.center,
-                child: Text(
-                  "6,050 Steps",
-                  style: StyleUtility.ts24white400SoroFBF8FF.copyWith(
-                    color: ColorUtility.colorE8E8E8,
-                  ),
-                ),
-              ),
-              Text(
-                "Goal: 10,000 Steps",
-                style: StyleUtility.ts14white400Soro.copyWith(
-                  color: ColorUtility.color999999,
-                ),
-              ),
-              sizedboxheight(20.0),
-              Obx(() => tabRowactivity(controller)),
-              sizedboxheight(20.0),
-              barChart()
-              // flchartBar()
-            ],
+          padding: EdgeInsets.symmetric(horizontal: 16.w),
+          child: SingleChildScrollView(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                sizedboxheight(10.0),
+                dailyStepsDetails(),
+                sizedboxheight(20.0),
+                Obx(() => tabRowactivity(controller)),
+                sizedboxheight(20.0),
+                barChart(),
+                // flchartBar()
+                sizedboxheight(10.0),
+                highestRecordList()
+              ],
+            ),
           ),
         ),
       ),

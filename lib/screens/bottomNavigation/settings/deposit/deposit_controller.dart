@@ -3,6 +3,7 @@ import 'package:get/get.dart';
 import 'package:step_app/models/deposit_model.dart';
 import 'package:step_app/networking/network_calls.dart';
 import 'package:step_app/networking/uitil_function.dart';
+import 'package:step_app/user_controller/user_controller.dart';
 import 'package:step_app/utilities/common_method.dart';
 import 'package:step_app/utilities/const_funtions.dart';
 
@@ -46,31 +47,25 @@ class DepositController extends GetxController {
   TextEditingController connectedAddressController = TextEditingController();
   TextEditingController ownerAddressController = TextEditingController();
 
- 
   Future<void> depositBtnClick() async {
-    if (!formKey.currentState!.validate()) return;
+    // if (!formKey.currentState!.validate()) return;
 
-    if (getDoubleFromString(amountcontroller.text) < 1) {
-      CommonMethod.showSuccessToast(
-          msg: "withdraw amount should be less then available balance");
-      return;
-    }
+    // if (getDoubleFromString(amountcontroller.text) < 1) {
+    //   CommonMethod.showSuccessToast(msg: "Deposit amount should be minimum 1");
+    //   return;
+    // }
 
-    isLoading.value = true;
-    final Map<String, dynamic> rawData = {"usd_amount": amountcontroller.text};
+    final UserController userController = Get.find();
+    if (userController.userData.value.jwtToken == "") {}
 
-    final Map res = await NetworkCalls.addWithdrawRequest(rawData);
+    String depositUrl =
+        'https://espsofttechnologies.com/stepmint/mntDespositFromMobile.html?data={"id":${userController.userData.value.userId},"email":"${userController.userData.value.email}","bnb_address":"${userController.userData.value.bnbAddress}","authtoken":"${userController.userData.value.jwtToken}"}';
 
-    if (res["success"]) {
-      CommonMethod.showSuccessToast(msg: res["msg"] ?? "");
+    print('depositUrl--->$depositUrl');
+    // return;
+    await launchUrlMetamask(depositUrl);
 
-      resetVariable();
-
-      refreshPage();
-    } else {
-      showdialogApiError(res["msg"]);
-    }
-    isLoading.value = false;
+    refreshPage();
   }
 
   resetVariable() {
@@ -89,5 +84,4 @@ class DepositController extends GetxController {
     ownerAddressController.dispose();
     dipositHistoryList.close();
   }
-
 }

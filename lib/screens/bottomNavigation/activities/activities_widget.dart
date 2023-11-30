@@ -8,6 +8,28 @@ import 'package:step_app/utilities/color_utility.dart';
 import 'package:step_app/utilities/const_funtions.dart';
 import 'package:step_app/utilities/style_utility.dart';
 
+Widget dailyStepsDetails() {
+  return Column(
+    children: [
+      Align(
+        alignment: Alignment.center,
+        child: Text(
+          "6,050 Steps",
+          style: StyleUtility.ts24white400SoroFBF8FF.copyWith(
+            color: ColorUtility.colorE8E8E8,
+          ),
+        ),
+      ),
+      Text(
+        "Goal: 10,000 Steps",
+        style: StyleUtility.ts14white400Soro.copyWith(
+          color: ColorUtility.color999999,
+        ),
+      ),
+    ],
+  );
+}
+
 Widget tabRowactivity(ActivitiesController controller) {
   return Row(
     children: [
@@ -163,57 +185,102 @@ Widget flchartBar() {
 Widget barChart() {
   return Container(
       width: getWidth(),
-      height: getHeight(0.5),
+      // height: getHeight(0.5),
       padding: EdgeInsets.all(8.w),
       decoration: BoxDecoration(
           borderRadius: BorderRadius.circular(16.0),
           gradient: LinearGradient(colors: ColorUtility.borderButtonColor)),
-      child: AspectRatio(
-        aspectRatio: 1.3,
-        child: BarChart(
-          BarChartData(
-            backgroundColor: Colors.transparent,
-            alignment: BarChartAlignment.spaceAround,
-            maxY: 100,
+      child: Column(
+        children: [
+          AspectRatio(
+            aspectRatio: 1.3,
+            child: BarChart(
+              BarChartData(
+                backgroundColor: Colors.transparent,
+                alignment: BarChartAlignment.spaceAround,
+                maxY: 100,
 
-            titlesData: FlTitlesData(
-              rightTitles: AxisTitles(
-                sideTitles: SideTitles(
-                  showTitles: true,
-                  getTitlesWidget: (value, meta) {
-                    return Text(
-                      "Data",
-                      style: TextStyle(color: Colors.white),
-                    );
-                  },
+                titlesData: FlTitlesData(
+                  rightTitles: AxisTitles(
+                    sideTitles: SideTitles(
+                      showTitles: true,
+                      getTitlesWidget: (value, meta) {
+                        return Text(
+                          "Data",
+                          style: TextStyle(color: Colors.white),
+                        );
+                      },
+                    ),
+                  ),
+                  // leftTitles: Null,
+                  // Update here
+                  bottomTitles: AxisTitles(
+                    sideTitles: SideTitles(
+                      showTitles: true,
+                      getTitlesWidget: (value, meta) {
+                        return Text(
+                          "Data",
+                          style: TextStyle(color: Colors.white),
+                        );
+                      },
+                    ),
+                  ), // Update here
                 ),
+                // titlesData: FlTitlesData(
+                //   leftTitles: SideTitles(showTitles: true),
+                //   bottomTitles: SideTitles(showTitles: true),
+                // ),
+                borderData: FlBorderData(
+                  show: true,
+                  border: Border.all(color: const Color(0xff37434d), width: 1),
+                ),
+                barGroups: getBarGroups(),
               ),
-              // leftTitles: Null,
-              // Update here
-              bottomTitles: AxisTitles(
-                sideTitles: SideTitles(
-                  showTitles: true,
-                  getTitlesWidget: (value, meta) {
-                    return Text(
-                      "Data",
-                      style: TextStyle(color: Colors.white),
-                    );
-                  },
-                ),
-              ), // Update here
             ),
-            // titlesData: FlTitlesData(
-            //   leftTitles: SideTitles(showTitles: true),
-            //   bottomTitles: SideTitles(showTitles: true),
-            // ),
-            borderData: FlBorderData(
-              show: true,
-              border: Border.all(color: const Color(0xff37434d), width: 1),
-            ),
-            barGroups: getBarGroups(),
+          ),
+          sizedboxheight(10),
+          Divider(
+            color: ColorUtility.color999999.withOpacity(0.20),
+          ),
+          sizedboxheight(10),
+          Row(
+            mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+            children: [
+              dailyStepsChartDetails("Avg Daily Steps", "6,050", "Steps"),
+              dailyStepsChartDetails("Avg Daily Distance", "1.34", "KM"),
+              dailyStepsChartDetails("Steps", "25,015", "KM")
+            ],
+          )
+        ],
+      ));
+}
+
+Widget dailyStepsChartDetails(String titile, String value, String subText) {
+  return Column(
+    children: [
+      Text(
+        titile,
+        style: StyleUtility.ts12white400Soro
+            .copyWith(color: ColorUtility.color999999, fontSize: 10.sp),
+      ),
+      Align(
+        alignment: Alignment.center,
+        child: Text(
+          value,
+          style: StyleUtility.ts14white400Soro.copyWith(
+            color: ColorUtility.colorE8E8E8,
           ),
         ),
-      ));
+      ),
+      Text(
+        subText,
+        style: StyleUtility.ts14white400Soro.copyWith(
+          color: ColorUtility.colorE8E8E8,
+          fontSize: 10.sp,
+        ),
+      ),
+    ],
+  );
 }
 
 List<BarChartGroupData> getBarGroups() {
@@ -250,4 +317,36 @@ List<BarChartGroupData> getBarGroups() {
     ));
   }
   return barGroups.isNotEmpty ? barGroups : List<BarChartGroupData>.empty();
+}
+
+Widget highestRecordList() {
+  return Column(
+    crossAxisAlignment: CrossAxisAlignment.start,
+    children: [
+      Text(
+        "Highest Single-Week record",
+        style: StyleUtility.ts12white400Soro
+            .copyWith(color: ColorUtility.color999999),
+      ),
+      sizedboxheight(15),
+      ListView.builder(
+          itemCount: 10,
+          shrinkWrap: true,
+          itemBuilder: (context, i) {
+            return Container(
+              padding: EdgeInsets.all(16.h),
+              margin: EdgeInsets.only(bottom: 10.h),
+              decoration: BoxDecoration(
+                  gradient:
+                      LinearGradient(colors: ColorUtility.borderButtonColor),
+                  borderRadius: borderRadiuscircular(10.r)),
+              child: Text(
+                "10/10/23 / 17/10/23",
+                style: StyleUtility.ts14white400Soro
+                    .copyWith(color: ColorUtility.colorFBF8FF),
+              ),
+            );
+          })
+    ],
+  );
 }
