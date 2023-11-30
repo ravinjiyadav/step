@@ -198,6 +198,9 @@ class DashBoardScreen extends StatelessWidget {
                       height: 24.h,
                     ),
                     CustomButton(
+                      onTap: () {
+                        Routes.claimRewardScreen();
+                      },
                       buttonText: "Claim Your Reward",
                       buttonType: ButtonType.borderType,
                     )
@@ -351,7 +354,6 @@ class _DashBoardScreen1State extends State<DashBoardScreen1> {
             children: <Widget>[
               GestureDetector(
                   onTap: () {
-                    
                     // Navigator.pushNamed(context, RouteName.settingScreen);
                     Routes.settingScreen();
                   },

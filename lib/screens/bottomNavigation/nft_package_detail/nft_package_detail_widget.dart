@@ -251,43 +251,47 @@ Widget recentPurchase(List<NftPackageHistoryModel> dataList) {
                   Row(
                     mainAxisAlignment: MainAxisAlignment.spaceBetween,
                     children: [
-                      Column(
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        children: [
-                          Text(
-                            "Price USD",
-                            style: StyleUtility.soraRegular2F3034TextStyle
-                                .copyWith(
-                                    color: ColorUtility.color999999,
-                                    fontSize: TextSizeUtility.textSize12.sp),
-                          ),
-                          Text(
-                            "\$${data.priceUSD}",
-                            style: StyleUtility.soraRegular2F3034TextStyle
-                                .copyWith(
-                                    color: ColorUtility.colorFBF8FF,
-                                    fontSize: TextSizeUtility.textSize14.sp),
-                          ),
-                        ],
+                      Expanded(
+                        child: Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            Text(
+                              "Price USD",
+                              style: StyleUtility.soraRegular2F3034TextStyle
+                                  .copyWith(
+                                      color: ColorUtility.color999999,
+                                      fontSize: TextSizeUtility.textSize12.sp),
+                            ),
+                            Text(
+                              "\$${data.priceUSD}",
+                              style: StyleUtility.soraRegular2F3034TextStyle
+                                  .copyWith(
+                                      color: ColorUtility.colorFBF8FF,
+                                      fontSize: TextSizeUtility.textSize14.sp),
+                            ),
+                          ],
+                        ),
                       ),
-                      Column(
-                        crossAxisAlignment: CrossAxisAlignment.end,
-                        children: [
-                          Text(
-                            "Purchased By",
-                            style: StyleUtility.soraRegular2F3034TextStyle
-                                .copyWith(
-                                    color: ColorUtility.color999999,
-                                    fontSize: TextSizeUtility.textSize12.sp),
-                          ),
-                          Text(
-                            data.purchaseBy,
-                            style: StyleUtility.soraRegular2F3034TextStyle
-                                .copyWith(
-                                    color: ColorUtility.colorFBF8FF,
-                                    fontSize: TextSizeUtility.textSize14.sp),
-                          ),
-                        ],
+                      Expanded(
+                        child: Column(
+                          crossAxisAlignment: CrossAxisAlignment.end,
+                          children: [
+                            Text(
+                              "Purchased By",
+                              style: StyleUtility.soraRegular2F3034TextStyle
+                                  .copyWith(
+                                      color: ColorUtility.color999999,
+                                      fontSize: TextSizeUtility.textSize12.sp),
+                            ),
+                            Text(
+                              data.purchaseBy,
+                              style: StyleUtility.soraRegular2F3034TextStyle
+                                  .copyWith(
+                                      color: ColorUtility.colorFBF8FF,
+                                      fontSize: TextSizeUtility.textSize14.sp),
+                            ),
+                          ],
+                        ),
                       )
                     ],
                   ),

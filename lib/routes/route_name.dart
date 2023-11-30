@@ -20,6 +20,8 @@ class RouteName {
   static const String faqScreen = "/FaqScreen";
   static const String depositScreen = "/DepositScreen";
   static const String withdrawScreen = "/WithdrawScreen";
+  static const String claimRewardScreen = "/ClaimRewardScreen";
+  static const String stepRewardHistory = "/StepRewardHistory";
 
   // widgets
 
