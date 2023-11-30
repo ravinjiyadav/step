@@ -1,120 +1,310 @@
-// ignore_for_file: avoid_print
-
 import 'package:flutter/cupertino.dart';
 import 'dart:async';
 import 'package:flutter/material.dart';
 import 'package:pedometer/pedometer.dart';
 import 'package:permission_handler/permission_handler.dart';
+import 'package:step_app/networking/network_calls.dart';
+import 'package:step_app/networking/uitil_function.dart';
+import 'package:step_app/screens/bottomNavigation/dashboard/model/start_walk_model.dart';
 import 'package:step_app/utilities/common_method.dart';
+import 'package:step_app/widgets/snakbar_toast.dart';
+
+import 'model/dashboard_data_model.dart';
 
 class DashBoardScreenProvider extends ChangeNotifier {
-  var value = 0;
-
   late Stream<StepCount> _stepCountStream;
   late Stream<PedestrianStatus> _pedestrianStatusStream;
-  String status = '?', steps = '0';
+  String status = 'stopped';
 
+  int totalSteps = 0;
+  int oldCompleteSteps = 0;
+  int startStep = 0;
+  int endStep = 0;
+
+  int newWalkStep = 0;
+
+  bool isWalking = false;
   bool isGetInitialValue = false;
-  int pedometerInitialValue = 0;
 
+  // int pedometerInitialValue = 0;
   ////////
 
-  Timer? apiTimer;
+  Timer? apiTimerForSendWalkData;
 
   bool shouldCallApiFunction = true;
+
+  bool isLoading = true;
+
+  DateTime? startTime;
+  DateTime? stopTime;
+
+  DashboardDataModel? dashboardDataModel;
+  StartWalkModel? startWalkModel;
+
+  /// walk timer related var
+  Timer? walkTimer;
+  int walkHours = 0;
+  int walkMinutes = 0; // 360 minutes
+  int walkSeconds = 0;
 
   DashBoardScreenProvider() {
     print("Provider init called");
   }
 
-  updateV() {
-    value = 12;
-
-    print("value $value");
-  }
-
-  getV() {
-    print("value $value");
-  }
-
-  addTimerForApiCall() {
-    apiTimer = Timer.periodic(const Duration(seconds: 5), (timer) {
-      // Call your function here
-      print('Function called at ${DateTime.now()}');
-      CommonMethod.showSuccessToast(msg: "Api Called");
-    });
-  }
-
-  void onStepCount(StepCount event) {
-    print(event);
-    // setState(() {
-    if (isGetInitialValue == false) {
-      //  pedometerInitialValue = event.steps;
-      pedometerInitialValue = event.steps - int.parse(steps);
-      isGetInitialValue = true;
+  dashboardApiCallOrNot() {
+    if (isWalking == false) {
+      dashboardGetDataApi();
     }
-    //   _steps = event.steps.toString();
+  }
 
-    var calculatedStep = event.steps - pedometerInitialValue;
-    steps = calculatedStep.toString();
-    //   });
+  Future<void> dashboardGetDataApi() async {
+    dashboardDataModel = DashboardDataModel();
+    isLoading = true;
+    print("Dashboard Api is called");
+
+    print("Current Time millisecondsSinceEpoch");
+    double time = DateTime.now().toUtc().millisecondsSinceEpoch / 1000;
+
+    int mobileTime = time.toInt();
+
+    await NetworkCalls.dashboardDataApi(queryParameter: {"epoch": mobileTime})
+        .then((value) {
+      if (value.success == true) {
+        dashboardDataModel = value;
+
+        oldCompleteSteps =
+            int.parse(dashboardDataModel?.data?.totalsteps ?? "0");
+        totalSteps = int.parse(dashboardDataModel?.data?.totalsteps ?? "0");
+
+        setWalkTime();
+
+        checkEpochTime();
+      } else {
+        showdialogApiError(value.msg ?? "");
+      }
+    });
+
+    isLoading = false;
 
     notifyListeners();
   }
 
-  void dummyMethod() {
-    // var actualValue = 0;
+  Future<void> startWalkApi() async {
+    startWalkModel = StartWalkModel();
+    startTime = DateTime.now();
+    newWalkStep = 0;
 
-    // actualValue = streamPedometer - startPedometerData;
+    print("Dashboard Api is called");
+
+    await NetworkCalls.startWalkApi().then((value) {
+      if (value.success == true) {
+        startWalkModel = value;
+
+        setDataAfterStartWalkSuccess(); // Set data like start timer,isWalking = true etc.
+      } else {
+        showdialogApiError(value.msg ?? "");
+      }
+    });
+
+    notifyListeners();
+  }
+
+  stopWalkApi(DateTime? stopTimeForApi, String from) async {
+    // stopTimeforApi = DateTime.now();
+    print("Dashboard Api is called");
+    print("Walk id ${startWalkModel?.data?.walkId ?? 0}");
+    print("New steps $newWalkStep");
+    print("startTime $startTime");
+    print("stopTime $stopTimeForApi");
+
+    // Convert step into 2 type binary and send it
+
+    // newWalkStep = 25;
+
+    String binaryString1 = (newWalkStep * 18).toRadixString(2);
+    String binaryString2 = (newWalkStep * 25).toRadixString(2);
+
+    await NetworkCalls.stopWalkApi({
+      "id": startWalkModel?.data?.walkId ?? 0,
+      //  "step_count": newWalkStep,
+      "step_count": [binaryString1, binaryString2],
+      "start": startTime.toString() ?? "",
+      "stop": stopTimeForApi.toString() ?? ""
+    }).then((value) {
+      if (value.success == true) {
+      } else {
+        if (from == "StopButtonClick") {
+          showdialogApiError(value.msg ?? "");
+        }
+      }
+    });
+
+    notifyListeners();
+  }
+
+  checkEpochTime() {
+    if (dashboardDataModel?.data?.timediff == false) {
+      print("Show dialog and cloase the app");
+
+      dashboardDataModel = DashboardDataModel();
+      notifyListeners();
+      showDialogExitAppForTime();
+    }
+  }
+
+  setWalkTime() {
+    int totalMinutes =
+        int.parse(dashboardDataModel?.data?.totalDuration ?? "0");
+    walkHours = totalMinutes ~/ 60; // ~ is the integer division operator
+    walkMinutes = totalMinutes % 60; // 360 minutes
+    walkSeconds = 0;
+    print("totalMinutes => $totalMinutes");
+    print("Hour => $walkHours \n Minutes => $walkMinutes");
+  }
+
+  int getTotalWalKedTime() {
+    int totalTime = (walkHours * 60) + walkMinutes;
+    return totalTime;
+  }
+
+  void startWalkTimer() {
+    walkTimer = Timer.periodic(Duration(seconds: 1), (Timer timer) {
+      if (walkSeconds == 59) {
+        walkSeconds = 0;
+        if (walkMinutes == 59) {
+          walkMinutes = 0;
+          walkHours++;
+        } else {
+          walkMinutes++;
+        }
+      } else {
+        walkSeconds++;
+      }
+
+      // Condition for stop walk when time limit is full
+      if (getTotalWalKedTime() >= 360) {
+        onStopButtonClick();
+      }
+
+      DateTime now = DateTime.now();
+
+      DateTime midnight = DateTime(now.year, now.month, now.day, 00, 00, 00);
+
+      // print("Now  $now");
+      // print("Midnight $midnight");
+      // print("Compare ${now.hour == midnight.hour && now.minute == midnight.minute && now.second == midnight.second}");
+
+      // Check if the current time is 12:00 AM then stop Api call
+      if (now.hour == midnight.hour &&
+          now.minute == midnight.minute &&
+          now.second == midnight.second) {
+        onStopButtonClick();
+        print("Midnight api call");
+      }
+
+      notifyListeners();
+    });
+  }
+
+  onStartButtonClick() async {
+    if (await checkPermission() == true) {
+      // Start Api call and set timer and send walk data timer
+      startWalkApi();
+    } else {
+      showToast(
+          "Go to Your App Setting and allow physical activity permission to start walk.");
+    } // check permission and start pedometer
+  }
+
+  setDataAfterStartWalkSuccess() {
+    startWalkTimer(); // For show time on dashboard screen
+
+    // set walking
+    isWalking = true;
+    isGetInitialValue =
+        false; // For get default pedometer and stop condition value
+
+    //Added timer for send walk data
+    apiTimerForSendWalkData =
+        Timer.periodic(const Duration(seconds: 10), (timer) {
+      // Call your function here
+      print('Function called at ${DateTime.now()}');
+      CommonMethod.showSuccessToast(msg: "Send Data Api Called $newWalkStep");
+
+      stopTime = DateTime.now();
+
+      stopWalkApi(stopTime, "timer");
+    });
+  }
+
+  onStopButtonClick() {
+    apiTimerForSendWalkData?.cancel();
+    isWalking = false;
+    oldCompleteSteps = totalSteps;
+    walkTimer?.cancel(); //Stop walk timer
+
+    stopTime = DateTime.now();
+
+    stopWalkApi(stopTime, "StopButtonClick");
+  }
+
+  void onStepCount(StepCount event) {
+    print(event);
+
+    if (isWalking == true) {
+      if (isGetInitialValue == false) {
+        startStep = event.steps;
+        isGetInitialValue = true;
+      }
+      endStep = event.steps;
+      newWalkStep = endStep - startStep;
+      totalSteps = oldCompleteSteps + newWalkStep;
+      notifyListeners();
+      print("start value $startStep");
+      print("end value $endStep");
+      print("calculatedStep $newWalkStep");
+    }
+    notifyListeners();
   }
 
   void onPedestrianStatusChanged(PedestrianStatus event) {
     print(event);
-    // setState(() {
     status = event.status;
-    //  });
-
     notifyListeners();
   }
 
   void onPedestrianStatusError(error) {
     print('onPedestrianStatusError: $error');
-    // setState(() {
     status = 'Pedestrian Status not available';
-    //  });
     print(status);
     notifyListeners();
   }
 
   void onStepCountError(error) {
     print('onStepCountError: $error');
-    //  setState(() {
-    steps = 'Step Count not available';
     notifyListeners();
-    //  });
   }
 
-  Future<void> checkPermission() async {
-    // PermissionStatus status = await Permission.activityRecognition.status;
+  Future<bool> checkPermission() async {
     PermissionStatus status = await Permission.activityRecognition.request();
 
     if (status.isGranted) {
       // Permission is already granted, proceed with using the pedometer
-
       initPlatformState();
+
+      return true;
     } else {
       // Permission is not granted, request it
+      print("Permision denied");
+      return false;
     }
   }
-
-  stopPedometer() {}
 
   void initPlatformState() {
     _pedestrianStatusStream = Pedometer.pedestrianStatusStream;
     _pedestrianStatusStream
         .listen(onPedestrianStatusChanged)
         .onError(onPedestrianStatusError);
-
     _stepCountStream = Pedometer.stepCountStream;
     _stepCountStream.listen(onStepCount).onError(onStepCountError);
 

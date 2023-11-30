@@ -2,6 +2,9 @@
 import 'dart:convert';
 import 'package:dio/dio.dart';
 import 'package:get/instance_manager.dart';
+import 'package:step_app/screens/bottomNavigation/dashboard/model/dashboard_data_model.dart';
+import 'package:step_app/screens/bottomNavigation/dashboard/model/start_walk_model.dart';
+import 'package:step_app/screens/bottomNavigation/dashboard/model/stop_walk_model.dart';
 import 'package:step_app/user_controller/user_controller.dart';
 import 'package:step_app/utilities/common_method.dart';
 import 'package:step_app/utilities/const_funtions.dart';
@@ -25,7 +28,7 @@ class NetworkCalls {
     }
   }
 
-  static Future<Map> getRequest(String path,
+  static Future<dynamic> getRequest(String path,
       {Map<String, dynamic>? queryParameter,
       CancelToken? cancelToken,
       bool isPrint = true,
@@ -37,6 +40,10 @@ class NetworkCalls {
     try {
       final Dio? dio =
           baseUrl == 1 ? DioAPI.getDioInstance() : DioAPI.getDioInstance2();
+
+
+
+
       final Response response = await dio!.get(
         path,
         queryParameters: queryParameter,
@@ -71,7 +78,7 @@ class NetworkCalls {
     return res;
   }
 
-  static Future<Map> postRequest(String path,
+  static Future<dynamic> postRequest(String path,
       {Map<String, dynamic>? queryParam,
       dynamic perms,
       CancelToken? cancelToken,
@@ -264,44 +271,61 @@ class NetworkCalls {
     return await getRequest(path);
   }
 
-  // static Future<Map> updateUserProfile(Map<String, dynamic> data) async {
-  //   const String path = "/UpdateUserProfile";
-  //   return await postRequest(path, perms: FormData.fromMap(data));
-  // }
+  static Future<DashboardDataModel> dashboardDataApi({Map<String, dynamic>? queryParameter}) {
+    String path = "/mobiledashboard";
+    return getRequest(path, queryParameter: queryParameter)
+        .then((value) => DashboardDataModel.fromJson(value));
+  }
 
-  // static Future<Map> orderExchBook(
-  //     Map<String, dynamic> data, bool isPrint) async {
-  //   const String path = "/orderExchBook";
-  //   return await postRequest(path, perms: jsonEncode(data), isPrint: isPrint);
-  // }
+  static Future<StartWalkModel> startWalkApi() {
+    String path = "/startstepcount";
+    return getRequest(path).then((value) => StartWalkModel.fromJson(value));
+  }
 
-  // static Future<Map> updateFCMToken(Map<String, dynamic> data) async {
-  //   const String path = "/updateFCMToken";
-  //   return await postRequest(path, perms: jsonEncode(data));
-  // }
+  static Future<StopWalkModel> stopWalkApi(Map<String, dynamic> data) {
+    String path = "/stopstepcount";
+    return postRequest(path, perms: jsonEncode(data))
+        .then((value) => StopWalkModel.fromJson(value));
+  }
 
-  // static Future<Map> getAllOrderList(bool isPrint) async {
-  //   const String path = "/getAllOrderList";
-  //   return await getRequest(path, isPrint: isPrint);
-  // }
+// static Future<Map> updateUserProfile(Map<String, dynamic> data) async {
+//   const String path = "/UpdateUserProfile";
+//   return await postRequest(path, perms: FormData.fromMap(data));
+// }
 
-  // static Future<Map> referralSignUpBonusHistory() async {
-  //   const String path = "/referralSignUpBonusHistory";
-  //   return await getRequest(path);
-  // }
+// static Future<Map> orderExchBook(
+//     Map<String, dynamic> data, bool isPrint) async {
+//   const String path = "/orderExchBook";
+//   return await postRequest(path, perms: jsonEncode(data), isPrint: isPrint);
+// }
 
-  // static Future<Map> marketplaceCategory(String pathcome) async {
-  //   String path = pathcome;
-  //   return await getRequest(path);
-  // }
+// static Future<Map> updateFCMToken(Map<String, dynamic> data) async {
+//   const String path = "/updateFCMToken";
+//   return await postRequest(path, perms: jsonEncode(data));
+// }
 
-  // static Future<Map> updateProfile(Map<String, dynamic> data) async {
-  //   const String path = "/updateProfile";
-  //   return await postRequest(path, perms: FormData.fromMap(data));
-  // }
+// static Future<Map> getAllOrderList(bool isPrint) async {
+//   const String path = "/getAllOrderList";
+//   return await getRequest(path, isPrint: isPrint);
+// }
 
-  // static Future<Map> submitUpiWithdrawRequest(Map<String, dynamic> data) async {
-  //   const String path = "/submitUpiWithdrawRequest";
-  //   return await postRequest(path, perms: jsonEncode(data));
-  // }
+// static Future<Map> referralSignUpBonusHistory() async {
+//   const String path = "/referralSignUpBonusHistory";
+//   return await getRequest(path);
+// }
+
+// static Future<Map> marketplaceCategory(String pathcome) async {
+//   String path = pathcome;
+//   return await getRequest(path);
+// }
+
+// static Future<Map> updateProfile(Map<String, dynamic> data) async {
+//   const String path = "/updateProfile";
+//   return await postRequest(path, perms: FormData.fromMap(data));
+// }
+
+// static Future<Map> submitUpiWithdrawRequest(Map<String, dynamic> data) async {
+//   const String path = "/submitUpiWithdrawRequest";
+//   return await postRequest(path, perms: jsonEncode(data));
+// }
 }
