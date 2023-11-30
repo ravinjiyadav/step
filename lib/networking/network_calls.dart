@@ -5,6 +5,7 @@ import 'package:get/instance_manager.dart';
 import 'package:step_app/user_controller/user_controller.dart';
 import 'package:step_app/utilities/common_method.dart';
 import 'package:step_app/utilities/const_funtions.dart';
+import 'package:step_app/utilities/enum.dart';
 import 'dio_api.dart';
 
 class NetworkCalls {
@@ -180,8 +181,31 @@ class NetworkCalls {
     return await getRequest(path);
   }
 
+  static Future<Map> userweeklyMonthlystatistics(
+      ActivityTab activityTab) async {
+    String path = activityTab == ActivityTab.week
+        ? "/userweeklystatistics"
+        : "/usermonthlystatistics";
+    return await getRequest(path);
+  }
+
   static Future<Map> mntdeposithistory() async {
     const String path = "/mntdeposithistory";
+    return await getRequest(path);
+  }
+
+  static Future<Map> steprewardhistory() async {
+    const String path = "/steprewardhistory";
+    return await getRequest(path);
+  }
+
+  static Future<Map> claimstatistics() async {
+    const String path = "/claimstatistics";
+    return await getRequest(path);
+  }
+
+  static Future<Map> claimstepreward() async {
+    const String path = "/claimstepreward";
     return await getRequest(path);
   }
 

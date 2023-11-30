@@ -1,58 +1,58 @@
 import 'package:get/get.dart';
+import 'package:step_app/models/activity_week_static_model.dart';
+import 'package:step_app/networking/network_calls.dart';
+import 'package:step_app/utilities/enum.dart';
 
 class ActivitiesController extends GetxController {
   RxBool isLoading = false.obs;
-  RxInt tabSelectedIndex = 0.obs;
+  Rx<ActivityTab> tabSelected = ActivityTab.week.obs;
 
-//  @override
-//   void onInit() {
-//     super.onInit();
+  @override
+  void onInit() {
+    super.onInit();
 
-//     getWithdrawStaticAndHistoryApi();
-//   }
-//     refreshPage() {
-//     getWithdrawStaticAndHistoryApi();
-//   }
+    getActivityWeekMonthlyApi();
+  }
 
-//     RxList<WithdrawHistoryModel> withdrawHistoryList =
-//       <WithdrawHistoryModel>[].obs;
-//   Future<void> getWithdrawStaticAndHistoryApi() async {
-//     isLoading.value = true;
+  refreshPage() {
+    getActivityWeekMonthlyApi();
+  }
 
-//     final Map res = await NetworkCalls.withdrawalhistory();
+  Rx<ActivityWeekMonthStaticModel> activityWeekMonthModel =
+      ActivityWeekMonthStaticModel().obs;
 
-//     WithdrawStaticsModel withdrawStatisticsMap = WithdrawStaticsModel();
-//     List<WithdrawHistoryModel> withdrawHistoryList = [];
+  Future<void> getActivityWeekMonthlyApi() async {
+    isLoading.value = true;
 
-//     if (res["success"]) {
-//       withdrawStatisticsMap =
-//           WithdrawStaticsModel.fromMap(res["data"]["statistics"][0] ?? {});
-//       final List data = res["data"]["History"] ?? [];
-//       for (Map d in data) {
-//         withdrawHistoryList.add(WithdrawHistoryModel.fromMap(d));
-//       }
-//     }
+    final Map res =
+        await NetworkCalls.userweeklyMonthlystatistics(tabSelected.value);
 
-//     this.withdrawStatisticsMap.value = withdrawStatisticsMap;
-//     this.withdrawHistoryList.assignAll(withdrawHistoryList);
+    ActivityWeekMonthStaticModel activityWeekMonthModel =
+        ActivityWeekMonthStaticModel();
 
-//     isLoading.value = false;
-//   }
+    if (res["success"]) {
+      activityWeekMonthModel =
+          ActivityWeekMonthStaticModel.fromMap(res["data"] ?? {});
+    }
 
-//  resetVariable() {
-//     isLoading.value = false;
-//     withdrawAddressController.clear();
-//     amountcontroller.clear();
-//   }
+    this.activityWeekMonthModel.value = activityWeekMonthModel;
 
-//     @override
-//   void dispose() {
-//     super.dispose();
+    isLoading.value = false;
+  }
 
-//     withdrawAddressController.dispose();
-//     amountcontroller.dispose();
-//     withdrawStatisticsMap.close();
-//     withdrawHistoryList.close();
-//     isLoading.close();
-//   }
+  resetVariable() {
+    isLoading.value = false;
+    activityWeekMonthModel.value = ActivityWeekMonthStaticModel();
+    tabSelected.value = ActivityTab.week;
+    // amountcontroller.clear();
+  }
+
+  @override
+  void dispose() {
+    super.dispose();
+
+    activityWeekMonthModel.close();
+    isLoading.close();
+    tabSelected.close();
+  }
 }

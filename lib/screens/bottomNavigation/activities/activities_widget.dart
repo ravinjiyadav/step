@@ -6,6 +6,7 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:step_app/screens/bottomNavigation/activities/activities_controller.dart';
 import 'package:step_app/utilities/color_utility.dart';
 import 'package:step_app/utilities/const_funtions.dart';
+import 'package:step_app/utilities/enum.dart';
 import 'package:step_app/utilities/style_utility.dart';
 
 Widget dailyStepsDetails() {
@@ -36,21 +37,21 @@ Widget tabRowactivity(ActivitiesController controller) {
       Expanded(
         child: GestureDetector(
           onTap: () {
-            controller.tabSelectedIndex.value = 0;
+            controller.tabSelected.value = ActivityTab.everyday;
           },
           child: Container(
             padding: EdgeInsets.all(8.0),
             alignment: Alignment.center,
             decoration: BoxDecoration(
               borderRadius: BorderRadius.circular(4.0),
-              color: controller.tabSelectedIndex.value == 0
+              color: controller.tabSelected.value == ActivityTab.everyday
                   ? ColorUtility.colorFBF8FF // Selected color
                   : ColorUtility.color999999
                       .withOpacity(0.10), // Non-selected color
             ),
             child: Text(
               "Every day",
-              style: controller.tabSelectedIndex.value == 0
+              style: controller.tabSelected.value == ActivityTab.everyday
                   ? StyleUtility.soraRegularWhiteTextStyle.copyWith(
                       color: ColorUtility.color0D0D0E) // Selected text style
                   : StyleUtility.soraRegularWhiteTextStyle.copyWith(
@@ -66,21 +67,21 @@ Widget tabRowactivity(ActivitiesController controller) {
       Expanded(
         child: GestureDetector(
           onTap: () {
-            controller.tabSelectedIndex.value = 1;
+            controller.tabSelected.value = ActivityTab.week;
           },
           child: Container(
             padding: EdgeInsets.all(8.0),
             alignment: Alignment.center,
             decoration: BoxDecoration(
               borderRadius: BorderRadius.circular(4.0),
-              color: controller.tabSelectedIndex.value == 1
+              color: controller.tabSelected.value == ActivityTab.week
                   ? ColorUtility.colorFBF8FF // Selected color
                   : ColorUtility.color999999
                       .withOpacity(0.10), // Non-selected color
             ),
             child: Text(
               "Week",
-              style: controller.tabSelectedIndex.value == 1
+              style: controller.tabSelected.value == ActivityTab.week
                   ? StyleUtility.soraRegularWhiteTextStyle.copyWith(
                       color: ColorUtility.color0D0D0E) // Selected text style
                   : StyleUtility.soraRegularWhiteTextStyle.copyWith(
@@ -96,7 +97,7 @@ Widget tabRowactivity(ActivitiesController controller) {
       Expanded(
         child: GestureDetector(
           onTap: () {
-            controller.tabSelectedIndex.value = 2;
+            controller.tabSelected.value = ActivityTab.month;
           },
           child: Container(
             // height: 32.h,
@@ -104,14 +105,14 @@ Widget tabRowactivity(ActivitiesController controller) {
             alignment: Alignment.center,
             decoration: BoxDecoration(
               borderRadius: BorderRadius.circular(4.0),
-              color: controller.tabSelectedIndex.value == 2
+              color: controller.tabSelected.value == ActivityTab.month
                   ? ColorUtility.colorFBF8FF // Selected color
                   : ColorUtility.color999999
                       .withOpacity(0.10), // Non-selected color
             ),
             child: Text(
               "Month",
-              style: controller.tabSelectedIndex.value == 2
+              style: controller.tabSelected.value == ActivityTab.month
                   ? StyleUtility.soraRegularWhiteTextStyle.copyWith(
                       color: ColorUtility.color0D0D0E) // Selected text style
                   : StyleUtility.soraRegularWhiteTextStyle.copyWith(
