@@ -51,6 +51,7 @@ class CustomButton extends StatelessWidget {
           style: ElevatedButton.styleFrom(
             backgroundColor: Colors.transparent,
             shadowColor: Colors.transparent,
+            padding: EdgeInsets.symmetric(horizontal: 8),
             shape:
                 RoundedRectangleBorder(borderRadius: BorderRadius.circular(8)),
           ),
@@ -58,7 +59,7 @@ class CustomButton extends StatelessWidget {
             buttonText,
             maxLines: 1,
             style: StyleUtility.soraRegularWhiteTextStyle
-                .copyWith(fontSize: fontsize ?? TextSizeUtility.textSize16.sp),
+                .copyWith(fontSize: fontsize ?? 13.sp),
           )),
     );
   }

@@ -90,7 +90,7 @@ Widget buyBtn(NFTDetailController controller) {
   return CustomButton(
     buttonText:
         controller.nftPackageModelCome.value.purchased ? "Subscribed" : "Buy",
-    width: getWidth(0.24),
+    width: getWidth(0.32),
     height: 26.h,
     fontsize: 12.sp,
     borderRadius: 2.r,

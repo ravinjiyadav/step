@@ -28,13 +28,13 @@ class ClaimRewardModel {
     }
   }
 
-  String get totalsteps => _totalsteps;
+  String get totalsteps => _totalsteps == "" ? "0" : _totalsteps;
   String get totalDuration => _totalDuration;
   String get claimeds => _claimeds;
 
   num get maxSteps => _maxSteps;
   num get maxDuration => _maxDuration;
-  String get finalReward => _finalReward;
+  String get finalReward => _finalReward == "" ? "0" : _finalReward;
 
   List<ClaimNftRewardListModel> get nftRewardedList => _nftRewardedList;
 }

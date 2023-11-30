@@ -1,6 +1,5 @@
 // ignore_for_file: prefer_const_constructors
 
-
 import 'package:get/get.dart';
 import 'package:provider/provider.dart';
 import 'package:step_app/bindings/bottom_nav_bar_binding.dart';
@@ -8,6 +7,7 @@ import 'package:step_app/bindings/claim_reward_bindings.dart';
 import 'package:step_app/bindings/connectwallet_binding.dart';
 import 'package:step_app/bindings/deposit_bindings.dart';
 import 'package:step_app/bindings/edit_profile_binding.dart';
+import 'package:step_app/bindings/faq_binding.dart';
 import 'package:step_app/bindings/helpsupport_binding.dart';
 import 'package:step_app/bindings/htmlview_binding.dart';
 import 'package:step_app/bindings/matching_bonous_binding.dart';
@@ -30,6 +30,7 @@ import 'package:step_app/screens/bottomNavigation/claim_reward/claim_reward_scre
 import 'package:step_app/screens/bottomNavigation/settings/deposit/deposit_screen.dart';
 import 'package:step_app/screens/bottomNavigation/dashboard/dashboard_screen_provider.dart';
 import 'package:step_app/screens/bottomNavigation/settings/edit_profile/edit_profile_screen.dart';
+import 'package:step_app/screens/bottomNavigation/settings/faq/faq_screen.dart';
 import 'package:step_app/screens/bottomNavigation/settings/help%20support/help_and_support_screen.dart';
 import 'package:step_app/screens/bottomNavigation/settings/howItWork/how_it_work_screen.dart';
 import 'package:step_app/screens/bottomNavigation/settings/matching_bonus/matching_bonus_screen.dart';
@@ -85,14 +86,14 @@ class Routes {
 
     GetPage(
       name: RouteName.bottomBarScreen,
-      page: () =>  ChangeNotifierProvider(
+      page: () => ChangeNotifierProvider(
         create: (context) => DashBoardScreenProvider(),
-        child: BottomNavigationScreen(),),
+        child: BottomNavigationScreen(),
+      ),
       popGesture: true,
       binding: BottomNavBarBindings(),
       showCupertinoParallax: true,
     ),
-
 
     GetPage(
       name: RouteName.settingScreen,
@@ -211,6 +212,13 @@ class Routes {
       page: () => StepRewardHistoryScreen(),
       popGesture: true,
       binding: StepRewardHistoryBindings(),
+      showCupertinoParallax: true,
+    ),
+    GetPage(
+      name: RouteName.faqScreen,
+      page: () => FaqScreen(),
+      popGesture: true,
+      binding: FaqBinding(),
       showCupertinoParallax: true,
     ),
   ];
