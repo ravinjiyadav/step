@@ -61,6 +61,8 @@ class ConnectWalletController extends GetxController {
       if (userController.userData.value.countryId == -1 ||
           userController.userData.value.countryId == 0) {
         Routes.selectCountryScreen();
+        isLoading.value = false;
+        return;
       }
       CommonMethod.showSuccessToast(msg: res["msg"] ?? "");
 

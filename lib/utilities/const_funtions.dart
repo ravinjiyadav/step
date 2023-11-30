@@ -45,11 +45,15 @@ double getDoubleFromString(String data) {
 
 num getPercentRemaingAmount(num amount, num persentFees) {
   return getDoubleFromString(
-      ((amount * (100 - persentFees)) / 100).toStringAsFixed(2));
+      ((amount * (100 - persentFees)) / 100).toStringAsFixed(4));
 }
 
 BorderRadius borderRadiuscircular(var radius) {
   return BorderRadius.circular(double.parse(radius.toString()));
+}
+
+String getHourFromMinute(double min) {
+  return (min / 60).toStringAsFixed(2);
 }
 
 printDebugCustom(dynamic text) {
