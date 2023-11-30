@@ -27,6 +27,7 @@ class ImageUtility {
       'assets/images/wallet_background_image.png';
   static const String withdrawImage = 'assets/images/withdraw_image.png';
   static const String depositImage = 'assets/images/deposit_image.png';
+  static const String claimRewardImage = 'assets/images/claim_reward_image.png';
 
   // Icons
   static const String talentIcon = 'assets/icons/talent_icon.png';

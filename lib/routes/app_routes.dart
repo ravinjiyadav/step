@@ -2,10 +2,10 @@
 
 import 'package:get/get.dart';
 import 'package:step_app/bindings/bottom_nav_bar_binding.dart';
+import 'package:step_app/bindings/claim_reward_bindings.dart';
 import 'package:step_app/bindings/connectwallet_binding.dart';
 import 'package:step_app/bindings/deposit_bindings.dart';
 import 'package:step_app/bindings/edit_profile_binding.dart';
-import 'package:step_app/bindings/faq_binding.dart';
 import 'package:step_app/bindings/helpsupport_binding.dart';
 import 'package:step_app/bindings/htmlview_binding.dart';
 import 'package:step_app/bindings/matching_bonous_binding.dart';
@@ -15,6 +15,7 @@ import 'package:step_app/bindings/select_country_binding.dart';
 import 'package:step_app/bindings/setting_bindings.dart';
 import 'package:step_app/bindings/signup_binding.dart';
 import 'package:step_app/bindings/splash_binding.dart';
+import 'package:step_app/bindings/step_reward_history_bindings.dart';
 import 'package:step_app/bindings/wallet_binding.dart';
 import 'package:step_app/bindings/webview_buinding.dart';
 import 'package:step_app/bindings/withdraw_bindings.dart';
@@ -23,9 +24,9 @@ import 'package:step_app/screens/auth/selectCountry/select_country_screen.dart';
 import 'package:step_app/screens/auth/signup/signup_screen.dart';
 import 'package:step_app/screens/bottomNavigation/bottom_navigation.dart';
 import 'package:step_app/screens/auth/connect%20wallet/connectwallet_screen.dart';
+import 'package:step_app/screens/bottomNavigation/claim_reward/claim_reward_screen.dart';
 import 'package:step_app/screens/bottomNavigation/settings/deposit/deposit_screen.dart';
 import 'package:step_app/screens/bottomNavigation/settings/edit_profile/edit_profile_screen.dart';
-import 'package:step_app/screens/bottomNavigation/settings/faq/faq_screen.dart';
 import 'package:step_app/screens/bottomNavigation/settings/help%20support/help_and_support_screen.dart';
 import 'package:step_app/screens/bottomNavigation/settings/howItWork/how_it_work_screen.dart';
 import 'package:step_app/screens/bottomNavigation/settings/matching_bonus/matching_bonus_screen.dart';
@@ -36,6 +37,7 @@ import 'package:step_app/routes/route_name.dart';
 import 'package:step_app/screens/bottomNavigation/nft_package_detail/nft_package_detail_screen.dart';
 import 'package:step_app/screens/bottomNavigation/settings/wallet/wallet_screen.dart';
 import 'package:step_app/screens/bottomNavigation/settings/withdraw/withdraw_screen.dart';
+import 'package:step_app/screens/bottomNavigation/stepRewardHistory/step_reward_history_screen.dart';
 import 'package:step_app/utilities/enum.dart';
 import 'package:step_app/widgets/htmlview/htmlview_screen.dart';
 import 'package:step_app/widgets/webview/webview_screen.dart';
@@ -183,10 +185,17 @@ class Routes {
       showCupertinoParallax: true,
     ),
     GetPage(
-      name: RouteName.faqScreen,
-      page: () => FaqScreen(),
+      name: RouteName.claimRewardScreen,
+      page: () => ClaimRewardScreen(),
       popGesture: true,
-      binding: FaqBinding(),
+      binding: ClaimRewardBindings(),
+      showCupertinoParallax: true,
+    ),
+    GetPage(
+      name: RouteName.stepRewardHistory,
+      page: () => StepRewardHistoryScreen(),
+      popGesture: true,
+      binding: StepRewardHistoryBindings(),
       showCupertinoParallax: true,
     ),
   ];
@@ -274,5 +283,13 @@ class Routes {
 
   static Future<void> withdrawScreen() async {
     return await Get.toNamed(RouteName.withdrawScreen);
+  }
+
+  static Future<void> claimRewardScreen() async {
+    return await Get.toNamed(RouteName.claimRewardScreen);
+  }
+
+  static Future<void> stepRewardHistory() async {
+    return await Get.toNamed(RouteName.stepRewardHistory);
   }
 }
