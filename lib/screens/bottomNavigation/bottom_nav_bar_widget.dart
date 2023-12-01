@@ -2,7 +2,6 @@ import 'package:flutter/material.dart';
 import 'package:step_app/screens/bottomNavigation/bottom_nav_controller.dart';
 import 'package:step_app/utilities/color_utility.dart';
 import 'package:step_app/utilities/image_utility.dart';
-
 import '../../utilities/style_utility.dart';
 
 bottomNavBarPagewidget(BottomNavBarController controller) {
@@ -24,26 +23,8 @@ bottomNavBarPagewidget(BottomNavBarController controller) {
         showUnselectedLabels: true,
         selectedLabelStyle:
             StyleUtility.bottomTabTextStyle.copyWith(fontSize: 10),
-        onTap: (index) {
-          controller.bottomNavBarCurrentIndex.value = index;
-          if (index == 0) {
-            // final DashboardController dashboardController = Get.find();
-            // dashboardController.refreshPage();
-
-            //   closeTimers('closeAll');
-          } else if (index == 1) {
-            // final PackagePurchaseController packagePurchaseController =
-            //     Get.find();
-            // packagePurchaseController.refreshPage();
-          } else if (index == 2) {
-            // final PrizeDashboardController prizeDashboardController =
-            //     Get.find();
-            // prizeDashboardController.refreshPage();
-          } else if (index == 3) {
-            // final AffiliateSystemController affiliateSystemController =
-            //     Get.find();
-            // affiliateSystemController.refreshPage();
-          }
+        onTap: (index) async {
+          await controller.onTapBottomNavItem(index);
         },
         currentIndex: controller.bottomNavBarCurrentIndex.value,
         items: [

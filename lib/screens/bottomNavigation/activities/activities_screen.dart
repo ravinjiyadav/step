@@ -21,24 +21,25 @@ class _ActivitiesScreenState extends State<ActivitiesScreen> {
       appBar: appbarOnlyTitleCenter("Your Activity"),
       body: SafeArea(
         child: Padding(
-          padding: EdgeInsets.symmetric(horizontal: 16.w),
-          child: SingleChildScrollView(
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                sizedboxheight(10.0),
-                dailyStepsDetails(),
-                sizedboxheight(20.0),
-                Obx(() => tabRowactivity(controller)),
-                sizedboxheight(20.0),
-                barChart(),
-                // flchartBar()
-                sizedboxheight(10.0),
-                highestRecordList()
-              ],
-            ),
-          ),
-        ),
+            padding: EdgeInsets.symmetric(horizontal: 16.w),
+            child: Obx(
+              () => SingleChildScrollView(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    sizedboxheight(10.0),
+                    dailyStepsDetails(),
+                    sizedboxheight(20.0),
+                    tabRowactivity(controller),
+                    sizedboxheight(20.0),
+                    barChart(controller),
+                    // flchartBar()
+                    sizedboxheight(10.0),
+                    highestRecordList()
+                  ],
+                ),
+              ),
+            )),
       ),
     );
   }

@@ -5,10 +5,14 @@ import 'package:step_app/networking/network_calls.dart';
 class LeaderBoardController extends GetxController {
   RxBool isLoading = false.obs;
 
-  @override
-  void onInit() {
-    super.onInit();
-    getLeaderBoardListApi();
+  // @override
+  // void onInit() {
+  //   super.onInit();
+  //   getLeaderBoardListApi();
+  // }
+
+  refreshPage() async {
+    await getLeaderBoardListApi();
   }
 
   RxList<LeaderBoardModel> leaderboardList = <LeaderBoardModel>[].obs;

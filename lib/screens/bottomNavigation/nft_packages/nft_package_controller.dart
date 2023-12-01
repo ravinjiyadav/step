@@ -6,14 +6,14 @@ class NftPackagesController extends GetxController {
   RxBool isLoading = false.obs;
   RxInt tabCurrentIndex = 0.obs;
 
-  @override
-  void onInit() {
-    super.onInit();
-    getNftPackageListApi();
-  }
+  // @override
+  // void onInit() {
+  //   super.onInit();
+  //   getNftPackageListApi();
+  // }
 
-  refreshPage() {
-    getNftPackageListApi();
+  refreshPage() async {
+    await getNftPackageListApi();
   }
 
   RxList<NftPackageModel> packageListBasic = <NftPackageModel>[].obs;

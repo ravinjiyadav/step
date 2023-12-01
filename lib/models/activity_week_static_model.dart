@@ -6,6 +6,7 @@ class ActivityWeekMonthStaticModel {
   num _inMinutes = 0;
   num _totalGoal = 0;
   List<ActivityWeekMonthListModel> _weekMonth = <ActivityWeekMonthListModel>[];
+  List<double> _flColumnChartValueList = [];
 
   ActivityWeekMonthStaticModel();
 
@@ -17,7 +18,11 @@ class ActivityWeekMonthStaticModel {
 
     List weekData = data["week"] ?? [];
     for (var i = 0; i < weekData.length; i++) {
-      _weekMonth.add(ActivityWeekMonthListModel.fromMap(weekData[i]));
+      ActivityWeekMonthListModel activityWeekMonthListModel =
+          ActivityWeekMonthListModel.fromMap(weekData[i]);
+      _weekMonth.add(activityWeekMonthListModel);
+      _flColumnChartValueList
+          .add(double.parse(activityWeekMonthListModel.totalSteps.toString()));
     }
   }
 
@@ -25,7 +30,8 @@ class ActivityWeekMonthStaticModel {
   num get maxSteps => _maxSteps;
   num get inMinutes => _inMinutes;
   num get totalGoal => _totalGoal;
-  List<ActivityWeekMonthListModel> get weekMonth => _weekMonth;
+  List<ActivityWeekMonthListModel> get weekMonthList => _weekMonth;
+  List<double> get flColumnChartValueList => _flColumnChartValueList;
 }
 
 class ActivityWeekMonthListModel {

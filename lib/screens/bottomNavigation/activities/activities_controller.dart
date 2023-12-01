@@ -7,15 +7,14 @@ class ActivitiesController extends GetxController {
   RxBool isLoading = false.obs;
   Rx<ActivityTab> tabSelected = ActivityTab.week.obs;
 
-  @override
-  void onInit() {
-    super.onInit();
-
-    getActivityWeekMonthlyApi();
+  refreshPage() async {
+    await getActivityWeekMonthlyApi();
   }
 
-  refreshPage() {
-    getActivityWeekMonthlyApi();
+  Future<void> onClickTab(ActivityTab activityTabValue) async {
+    tabSelected.value = activityTabValue;
+
+    await getActivityWeekMonthlyApi();
   }
 
   Rx<ActivityWeekMonthStaticModel> activityWeekMonthModel =

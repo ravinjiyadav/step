@@ -1,29 +1,45 @@
 // ignore_for_file: prefer_const_constructors
 import 'package:get/get.dart';
+import 'package:step_app/screens/bottomNavigation/activities/activities_controller.dart';
 import 'package:step_app/screens/bottomNavigation/activities/activities_screen.dart';
 import 'package:step_app/screens/bottomNavigation/dashboard/dashboard_screen.dart';
+import 'package:step_app/screens/bottomNavigation/leaderboard/leaderboard_controller.dart';
 import 'package:step_app/screens/bottomNavigation/leaderboard/leaderboard_screen.dart';
+import 'package:step_app/screens/bottomNavigation/nft_packages/nft_package_controller.dart';
 import 'package:step_app/screens/bottomNavigation/nft_packages/nft_packages_screen.dart';
 import 'package:step_app/widgets/dialogs.dart';
 
 class BottomNavBarController extends GetxController {
   RxInt bottomNavBarCurrentIndex = 0.obs;
+
   RxList bottombarScreensList = [
-
     DashBoardScreen(),
-
-  //  DashBoardScreenOld(),
-
     ActivitiesScreen(),
-    // Center(
-    //   child: Text("About"),
-    // ),
     LeaderBoardScreen(),
     NftPackagesScreen()
   ].obs;
 
   onitemtap(index) {
     bottomNavBarCurrentIndex = index;
+  }
+
+  Future<void> onTapBottomNavItem(int index) async {
+    bottomNavBarCurrentIndex.value = index;
+    if (bottomNavBarCurrentIndex.value == 0) {
+      // final DashboardController dashboardController = Get.find();
+      // dashboardController.refreshPage();
+
+      //   closeTimers('closeAll');
+    } else if (bottomNavBarCurrentIndex.value == 1) {
+      final ActivitiesController activitiesController = Get.find();
+      await activitiesController.refreshPage();
+    } else if (bottomNavBarCurrentIndex.value == 2) {
+      final LeaderBoardController leaderBoardController = Get.find();
+      await leaderBoardController.refreshPage();
+    } else if (bottomNavBarCurrentIndex.value == 3) {
+      final NftPackagesController nftPackagesController = Get.find();
+      await nftPackagesController.refreshPage();
+    }
   }
 
   Future<bool> onbottomBackClick(context) async {

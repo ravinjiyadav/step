@@ -1,9 +1,8 @@
 // ignore_for_file: prefer_const_constructors, prefer_interpolation_to_compose_strings
-
-import 'package:fl_chart/fl_chart.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:step_app/screens/bottomNavigation/activities/activities_controller.dart';
+import 'package:step_app/screens/bottomNavigation/activities/fl_bar_column_chart_widget.dart';
 import 'package:step_app/utilities/color_utility.dart';
 import 'package:step_app/utilities/const_funtions.dart';
 import 'package:step_app/utilities/enum.dart';
@@ -36,8 +35,8 @@ Widget tabRowactivity(ActivitiesController controller) {
     children: [
       Expanded(
         child: GestureDetector(
-          onTap: () {
-            controller.tabSelected.value = ActivityTab.everyday;
+          onTap: () async {
+            await controller.onClickTab(ActivityTab.everyday);
           },
           child: Container(
             padding: EdgeInsets.all(8.0),
@@ -66,8 +65,8 @@ Widget tabRowactivity(ActivitiesController controller) {
       ),
       Expanded(
         child: GestureDetector(
-          onTap: () {
-            controller.tabSelected.value = ActivityTab.week;
+          onTap: () async {
+            await controller.onClickTab(ActivityTab.week);
           },
           child: Container(
             padding: EdgeInsets.all(8.0),
@@ -96,8 +95,8 @@ Widget tabRowactivity(ActivitiesController controller) {
       ),
       Expanded(
         child: GestureDetector(
-          onTap: () {
-            controller.tabSelected.value = ActivityTab.month;
+          onTap: () async {
+            await controller.onClickTab(ActivityTab.month);
           },
           child: Container(
             // height: 32.h,
@@ -183,7 +182,7 @@ Widget tabRowactivity(ActivitiesController controller) {
 //   );
 // }
 
-Widget barChart() {
+Widget barChart(ActivitiesController controller) {
   return Container(
       width: getWidth(),
       // height: getHeight(0.5),
@@ -193,52 +192,7 @@ Widget barChart() {
           gradient: LinearGradient(colors: ColorUtility.borderButtonColor)),
       child: Column(
         children: [
-          AspectRatio(
-            aspectRatio: 1.3,
-            child: BarChart(
-              BarChartData(
-                backgroundColor: Colors.transparent,
-                alignment: BarChartAlignment.spaceAround,
-                maxY: 100,
-
-                titlesData: FlTitlesData(
-                  rightTitles: AxisTitles(
-                    sideTitles: SideTitles(
-                      showTitles: true,
-                      getTitlesWidget: (value, meta) {
-                        return Text(
-                          "Data",
-                          style: TextStyle(color: Colors.white),
-                        );
-                      },
-                    ),
-                  ),
-                  // leftTitles: Null,
-                  // Update here
-                  bottomTitles: AxisTitles(
-                    sideTitles: SideTitles(
-                      showTitles: true,
-                      getTitlesWidget: (value, meta) {
-                        return Text(
-                          "Data",
-                          style: TextStyle(color: Colors.white),
-                        );
-                      },
-                    ),
-                  ), // Update here
-                ),
-                // titlesData: FlTitlesData(
-                //   leftTitles: SideTitles(showTitles: true),
-                //   bottomTitles: SideTitles(showTitles: true),
-                // ),
-                borderData: FlBorderData(
-                  show: true,
-                  border: Border.all(color: const Color(0xff37434d), width: 1),
-                ),
-                barGroups: getBarGroups(),
-              ),
-            ),
-          ),
+          flBarColumnChartWidget(controller),
           sizedboxheight(10),
           Divider(
             color: ColorUtility.color999999.withOpacity(0.20),
@@ -282,42 +236,6 @@ Widget dailyStepsChartDetails(String titile, String value, String subText) {
       ),
     ],
   );
-}
-
-List<BarChartGroupData> getBarGroups() {
-  List<BarChartGroupData> barGroups = [];
-
-  // Sample data, you can replace it with your own data
-  List<double> barChart1 = [
-    20,
-    45,
-    78,
-    32,
-    56,
-    44,
-    45,
-  ];
-  // List<double> barChart2 = [30, 15, 45, 80];
-
-  for (var i = 0; i < barChart1.length; i++) {
-    barGroups.add(BarChartGroupData(
-      x: i,
-      barsSpace: 4,
-      barRods: [
-        BarChartRodData(
-          color: Colors.blue,
-          width: 16.0,
-          toY: barChart1[i],
-        ),
-        // BarChartRodData(
-        //   toY: barChart2[i],
-        //   color: Colors.red,
-        //   width: 16,
-        // ),
-      ],
-    ));
-  }
-  return barGroups.isNotEmpty ? barGroups : List<BarChartGroupData>.empty();
 }
 
 Widget highestRecordList() {
