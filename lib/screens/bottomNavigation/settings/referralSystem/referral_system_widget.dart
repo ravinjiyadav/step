@@ -12,13 +12,14 @@ import 'package:step_app/utilities/const_funtions.dart';
 import 'package:step_app/utilities/image_utility.dart';
 import 'package:step_app/utilities/style_utility.dart';
 import 'package:step_app/utilities/text_size_utility.dart';
+import 'package:step_app/widgets/snakbar_toast.dart';
 
 Widget rowGradientContainer(textnumber, text) {
   return Row(
     children: [
       Container(
-        height: 16.h,
-        width: 16.w,
+        height: 25.h,
+        width: 25.w,
         alignment: Alignment.center,
         decoration: BoxDecoration(
             shape: BoxShape.circle,
@@ -35,7 +36,7 @@ Widget rowGradientContainer(textnumber, text) {
       Text(
         text,
         style: StyleUtility.headerTextStyle
-            .copyWith(fontSize: TextSizeUtility.textSize10.sp),
+            .copyWith(fontSize: TextSizeUtility.textSize14.sp),
       )
     ],
   );
@@ -49,12 +50,12 @@ Widget referralCodeLinkWidget(ReferralSystemController controller) {
       Text(
         "Referral Code",
         style: StyleUtility.headerTextStyle
-            .copyWith(fontSize: TextSizeUtility.textSize14.sp),
+            .copyWith(fontSize: TextSizeUtility.textSize16.sp),
       ),
       sizedboxheight(10),
       Container(
         // height: 48,
-        padding: EdgeInsets.all(10.0),
+        padding: EdgeInsets.all(8.0),
         decoration: BoxDecoration(
             borderRadius: BorderRadius.circular(4.0),
             border: Border.all(color: Colors.white, width: 0.25)),
@@ -65,13 +66,14 @@ Widget referralCodeLinkWidget(ReferralSystemController controller) {
                   child: Text(
                 controller.referralLink.value,
                 style: StyleUtility.soraBoldE8E8E8TextStyle
-                    .copyWith(fontSize: TextSizeUtility.textSize10.sp),
+                    .copyWith(fontSize: TextSizeUtility.textSize11.sp),
               )),
             ),
             InkWell(
               onTap: () {
                 Clipboard.setData(
                     ClipboardData(text: controller.referralLink.value));
+                showToast("Copied", color: Colors.green);
               },
               child: Container(
                 height: 32,
@@ -98,7 +100,7 @@ Widget referralCodeLinkWidget(ReferralSystemController controller) {
 Widget detailsContainerReferral(ReferralSystemController controller) {
   final UserController userController = Get.find();
   return Container(
-    height: 200,
+    // height: 200,
     padding: EdgeInsets.all(8.0),
     decoration: BoxDecoration(
         borderRadius: BorderRadius.circular(8.0),
@@ -106,6 +108,7 @@ Widget detailsContainerReferral(ReferralSystemController controller) {
             LinearGradient(colors: ColorUtility.borderButtonColor20opacity)),
     child: Obx(() => Column(
           children: [
+            sizedboxheight(5.h),
             Row(
               mainAxisAlignment: MainAxisAlignment.spaceBetween,
               children: [
@@ -332,7 +335,6 @@ Widget tabViewReferralHistoryWidget(List<ReferralHistoryModel> dataList) {
               children: [
                 Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
-
                   children: [
                     Text(
                       "Amount",
@@ -375,7 +377,6 @@ Widget tabViewReferralHistoryWidget(List<ReferralHistoryModel> dataList) {
               children: [
                 Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
-
                   children: [
                     Text(
                       "Type",

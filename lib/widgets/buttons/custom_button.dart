@@ -43,7 +43,7 @@ class CustomButton extends StatelessWidget {
         gradient: gradient,
         borderRadius: BorderRadius.circular(borderRadius ?? 8),
         border: buttonType == ButtonType.borderType
-            ? Border.all(color: ColorUtility.colorF1E3FF)
+            ? Border.all(color: ColorUtility.colorD0D0D0.withOpacity(0.30))
             : null,
       ),
       child: ElevatedButton(
@@ -59,7 +59,7 @@ class CustomButton extends StatelessWidget {
             buttonText,
             maxLines: 1,
             style: StyleUtility.soraRegularWhiteTextStyle
-                .copyWith(fontSize: fontsize ?? 13.sp),
+                .copyWith(fontSize: fontsize ?? 16.sp),
           )),
     );
   }

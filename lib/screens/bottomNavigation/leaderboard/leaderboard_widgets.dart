@@ -67,6 +67,7 @@ Widget leaderBoardList(LeaderBoardController controller) {
                                   children: [
                                     Text(
                                       leaderBoardModel.name,
+                                      overflow: TextOverflow.ellipsis,
                                       style: StyleUtility.headerTextStyle,
                                     ),
                                     Text(

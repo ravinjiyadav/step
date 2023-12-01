@@ -12,7 +12,7 @@ class NftPackagesScreen extends StatelessWidget with NFTWidgets {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: appbarOnlyTitleCenter("NFTs Package"),
+      appBar: appbarOnlyTitleCenter("Package Plan"),
       body: Obx(() => controller.isLoading.value
           ? circleProgressIndCustom()
           : Column(

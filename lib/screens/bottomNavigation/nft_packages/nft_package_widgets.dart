@@ -1,3 +1,5 @@
+// ignore_for_file: prefer_const_constructors
+
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get_state_manager/src/rx_flutter/rx_obx_widget.dart';
@@ -64,29 +66,35 @@ mixin NFTWidgets {
             : SingleChildScrollView(
                 child: Wrap(
                   alignment: WrapAlignment.spaceBetween,
-                  runSpacing: 8.h,
+                  runSpacing: 15.h,
                   spacing: 10.w,
                   crossAxisAlignment: WrapCrossAlignment.end,
                   children: packageList
                       .map((NftPackageModel nftPackageModel) => Container(
                             width: getWidth(0.44),
-                            // height: 300,
                             padding: EdgeInsets.all(8.w),
                             decoration: BoxDecoration(
                                 color: ColorUtility.bgColor,
+                                gradient: LinearGradient(
+                                    colors: ColorUtility.borderButtonColor),
                                 borderRadius: borderRadiuscircular(8.r)),
                             child: Column(
+                              mainAxisAlignment: MainAxisAlignment.spaceBetween,
                               children: [
                                 Container(
-                                    width: getWidth(0.44),
+                                    width: getWidth(0.46),
                                     height: 106.h,
                                     decoration: BoxDecoration(
                                         border: borderCustom(),
+                                        gradient: LinearGradient(
+                                            colors: ColorUtility
+                                                .borderColor30opacity),
                                         borderRadius:
                                             borderRadiuscircular(6.r)),
                                     child: cachedNetworkImageCustom(
-                                        nftPackageModel.image)),
-                                sizedboxheight(10.0),
+                                        nftPackageModel.image,
+                                        fit: true)),
+                                sizedboxheight(20.0),
                                 Column(
                                   children: [
                                     SizedBox(
@@ -111,29 +119,30 @@ mixin NFTWidgets {
                                         ],
                                       ),
                                     ),
-                                    sizedboxheight(4.h),
+                                    sizedboxheight(10.h),
                                     titleValueRowWidget("Remaining",
                                         nftPackageModel.remaining.toString()),
+                                    sizedboxheight(8.h),
                                     titleValueRowWidget(
                                         nftPackageModel.purchased
                                             ? "Expire"
                                             : "Validity",
                                         nftPackageModel.expireDate),
-                                    sizedboxheight(12.h),
+                                    sizedboxGetheight(0.035),
                                     CustomButton(
                                       buttonText: nftPackageModel.purchased
                                           ? "Subscribed"
                                           : "Buy",
-                                      width: getWidth(0.4),
-                                      height: 30.h,
-                                      fontsize: 12.sp,
+                                      width: getWidth(0.38),
+                                      height: 32.h,
+                                      fontsize: 16.sp,
                                       borderRadius: 4.r,
                                       onTap: () {
                                         Routes.nftDetailScreen(nftPackageModel);
                                       },
                                     )
                                   ],
-                                )
+                                ),
                               ],
                             ),
                           ))

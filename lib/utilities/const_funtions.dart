@@ -1,10 +1,12 @@
 import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
 import 'package:step_app/networking/dio_api.dart';
 import 'package:step_app/utilities/style_utility.dart';
+import 'package:step_app/widgets/snakbar_toast.dart';
 import 'package:url_launcher/url_launcher_string.dart';
 
 double getWidth([double size = 1.0]) {
@@ -70,7 +72,8 @@ removeFocusTwo({BuildContext? context}) {
   FocusScope.of(context ?? Get.context!).requestFocus(FocusNode());
 }
 
-Widget cachedNetworkImageCustom(String imgUrl, {String errorImgUrl = ''}) {
+Widget cachedNetworkImageCustom(String imgUrl,
+    {String errorImgUrl = '', bool fit = false}) {
   return imgUrl == '' ||
           imgUrl == 'null' ||
           imgUrl == DioAPI.imageBaseURLMedia ||
@@ -94,7 +97,7 @@ Widget cachedNetworkImageCustom(String imgUrl, {String errorImgUrl = ''}) {
                   errorImgUrl,
                   fit: BoxFit.contain,
                 ),
-          fit: BoxFit.cover,
+          fit: fit ? BoxFit.contain : BoxFit.cover,
         );
 }
 
@@ -128,21 +131,31 @@ Widget titleValueRowWidget(String title, String value,
                 style: StyleUtility.ts14white400Soro,
               ),
             ),
-            // isCopy
-            //     ? InkWell(
-            //         onTap: () {
-            //           Clipboard.setData(ClipboardData(
-            //               text: isShortView ? orignalValue : value));
-            //           showToast("Text Copied");
-            //         },
-            //         child: SizedBox(
-            //           height: getHeight(0.028),
-            //           width: getWidth(0.07),
-            //           child: const Icon(Icons.copy),
-            //         ))
-            //     : Container()
+            isCopy
+                ? InkWell(
+                    onTap: () {
+                      Clipboard.setData(
+                          ClipboardData(text: isShortView ? value : value));
+                      showToast("Text Copied");
+                    },
+                    child: SizedBox(
+                      height: getHeight(0.028),
+                      width: getWidth(0.07),
+                      child: const Icon(Icons.copy),
+                    ))
+                : Container()
           ],
         );
+}
+
+String getFormattedText(String fullText) {
+  if (fullText.length >= 8) {
+    String firstFour = fullText.substring(0, 4);
+    String lastFour = fullText.substring(fullText.length - 4);
+    return "$firstFour...$lastFour";
+  } else {
+    return fullText; // Handle cases where the string has less than 8 characters
+  }
 }
 
 Future<void> launchUrlMetamask(String url) async {

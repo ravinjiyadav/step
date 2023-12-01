@@ -8,7 +8,7 @@ class ColorUtility {
     ColorUtility.color5C65E1,
     ColorUtility.colorC8219C,
   ];
-   static  List<Color> circleGradientColor = [
+  static List<Color> circleGradientColor = [
     ColorUtility.color53CFD2.withOpacity(1.0),
     ColorUtility.color5C65E1.withOpacity(0.7),
     ColorUtility.colorC8219C.withOpacity(0.3),
@@ -23,6 +23,12 @@ class ColorUtility {
     ColorUtility.color53CFD2.withOpacity(0.10),
     ColorUtility.color5C65E1.withOpacity(0.10),
     ColorUtility.colorC8219C.withOpacity(0.10),
+  ];
+
+  static List<Color> borderColor30opacity = [
+    ColorUtility.color53CFD2.withOpacity(0.25),
+    ColorUtility.color5C65E1.withOpacity(0.25),
+    ColorUtility.colorC8219C.withOpacity(0.25),
   ];
   static List<Color> borderButtonColor20opacity = [
     ColorUtility.color53CFD2.withOpacity(0.20),
