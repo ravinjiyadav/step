@@ -19,7 +19,7 @@ class SettingScreen extends StatefulWidget {
 }
 
 class _SettingScreenState extends State<SettingScreen> {
-  // final SettingController controller = Get.find();
+  final SettingController controller = Get.find();
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -128,6 +128,14 @@ class _SettingScreenState extends State<SettingScreen> {
               onTap: () {
                 // Navigator.pushNamed(context, RouteName.matchingBonusScreen);
                 Routes.faqScreen();
+              },
+            ),
+            SettingTileWidget(
+              index: 10,
+              title: "Delete Account",
+              image: ImageUtility.faqIcon,
+              onTap: () {
+                controller.deleteAccountApi();
               },
             ),
             InkWell(

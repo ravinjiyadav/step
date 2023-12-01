@@ -1,10 +1,15 @@
+// ignore_for_file: prefer_const_literals_to_create_immutables
+
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
+import 'package:screenshot/screenshot.dart';
 import 'package:step_app/screens/bottomNavigation/activities/activities_controller.dart';
 import 'package:step_app/screens/bottomNavigation/activities/activities_widget.dart';
 import 'package:step_app/utilities/const_funtions.dart';
-import 'package:step_app/widgets/appbars/common_appbar.dart';
+import 'package:step_app/utilities/style_utility.dart';
+
+import 'package:step_app/widgets/screenshot/screenshot_controller.dart';
 
 class ActivitiesScreen extends StatefulWidget {
   const ActivitiesScreen({super.key});
@@ -15,28 +20,51 @@ class ActivitiesScreen extends StatefulWidget {
 
 class _ActivitiesScreenState extends State<ActivitiesScreen> {
   final ActivitiesController controller = Get.find();
+  final ScreenShotCaptureController screenshotController = Get.find();
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: appbarOnlyTitleCenter("Your Activity"),
+      appBar: AppBar(
+        centerTitle: true,
+        backgroundColor: Colors.transparent,
+        title: Text(
+          "Your Activity",
+          style: StyleUtility.soraRegularWhiteTextStyle,
+        ),
+        actions: [
+          InkWell(
+            onTap: () {
+              screenshotController.screenShotCapture();
+            },
+            child: const Icon(
+              Icons.screenshot,
+              color: Colors.white60,
+            ),
+          ),
+          sizedboxWidth(15)
+        ],
+      ),
       body: SafeArea(
         child: Padding(
             padding: EdgeInsets.symmetric(horizontal: 16.w),
             child: Obx(
-              () => SingleChildScrollView(
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    sizedboxheight(10.0),
-                    dailyStepsDetails(),
-                    sizedboxheight(20.0),
-                    tabRowactivity(controller),
-                    sizedboxheight(20.0),
-                    barChart(controller),
-                    // flchartBar()
-                    sizedboxheight(10.0),
-                    highestRecordList()
-                  ],
+              () => Screenshot(
+                controller: screenshotController.screenshotController,
+                child: SingleChildScrollView(
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      sizedboxheight(10.0),
+                      dailyStepsDetails(controller),
+                      sizedboxheight(20.0),
+                      tabRowactivity(controller),
+                      sizedboxheight(20.0),
+                      barChart(controller),
+                      // flchartBar()
+                      sizedboxheight(10.0),
+                      highestRecordList(controller)
+                    ],
+                  ),
                 ),
               ),
             )),

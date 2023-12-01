@@ -30,8 +30,8 @@ class ActivitiesController extends GetxController {
         ActivityWeekMonthStaticModel();
 
     if (res["success"]) {
-      activityWeekMonthModel =
-          ActivityWeekMonthStaticModel.fromMap(res["data"] ?? {});
+      activityWeekMonthModel = ActivityWeekMonthStaticModel.fromMap(
+          res["data"] ?? {}, tabSelected.value);
     }
 
     this.activityWeekMonthModel.value = activityWeekMonthModel;

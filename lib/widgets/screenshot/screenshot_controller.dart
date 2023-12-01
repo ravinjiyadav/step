@@ -1,0 +1,98 @@
+import 'dart:io';
+import 'dart:typed_data';
+import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:get/get.dart';
+import 'package:path_provider/path_provider.dart';
+import 'package:screenshot/screenshot.dart';
+import 'package:share_plus/share_plus.dart';
+import 'package:step_app/utilities/color_utility.dart';
+import 'package:step_app/utilities/const_funtions.dart';
+import 'package:step_app/utilities/style_utility.dart';
+import 'package:step_app/widgets/buttons/button.dart';
+
+class ScreenShotCaptureController extends GetxController {
+  // screen shot
+  ScreenshotController screenshotController = ScreenshotController();
+  // Rx<Uint8List>? screenShotUint8List;
+  Rx<File> screenShotFile = File('').obs;
+
+  Future<void> screenShotCapture() async {
+    await screenshotController
+        .capture(delay: const Duration(milliseconds: 10))
+        .then((Uint8List? image) async {
+      if (image != null) {
+        final directory = await getApplicationDocumentsDirectory();
+        final File imageFile =
+            await File('${directory.path}/image.png').create();
+        screenShotFile.value = imageFile;
+        int result = await showdialogScreenShot(screenShotFile.value);
+        // print('result--$result');
+        if (result == 0 || result == 2) {
+          screenShotFile.value = File('');
+          return;
+        }
+
+        await imageFile.writeAsBytes(image);
+
+        // Share Plugin
+        await Share.shareFiles([imageFile.path]);
+      }
+    });
+  }
+}
+
+// dialog
+
+// show dialog screenshot
+Future<int> showdialogScreenShot(File screenShotFile) async {
+  final showPopUp = await showDialog(
+    context: Get.context!,
+    builder: (BuildContext context) {
+      return AlertDialog(
+        backgroundColor: ColorUtility.bgColor,
+        titlePadding: EdgeInsets.all(22.h).copyWith(bottom: 5.h),
+        contentPadding: EdgeInsets.all(16.h),
+        shape: RoundedRectangleBorder(borderRadius: borderRadiuscircular(8.r)),
+        title: Text(
+          "ScreenShot",
+          style: StyleUtility.ts16white700SoroFBF8FF,
+        ),
+        content: Container(
+          width: 250.h,
+          height: 250.h,
+          decoration: BoxDecoration(
+              border: borderCustom(), borderRadius: borderRadiuscircular(8.r)),
+          child: Image.file(screenShotFile),
+        ),
+        actionsAlignment: MainAxisAlignment.center,
+        actions: <Widget>[
+          Button(
+            onPressed: () {
+              Navigator.of(context).pop(1);
+            },
+            buttonName: 'Share',
+            btnWidth: getWidth(0.28),
+            btnHeight: getHeight(0.045),
+            btnfontsize: 12.sp,
+            borderRadius: borderRadiuscircular(3.r),
+          ),
+          sizedboxWidth(10),
+          Button(
+            onPressed: () {
+              Navigator.of(context).pop(2);
+            },
+            buttonName: 'Discard',
+            btnWidth: getWidth(0.28),
+            btnHeight: getHeight(0.045),
+            btnfontsize: 12.sp,
+            borderRadius: borderRadiuscircular(3.r),
+          ),
+        ],
+      );
+    },
+  );
+
+  return showPopUp ?? 0;
+}

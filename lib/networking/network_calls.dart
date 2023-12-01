@@ -41,9 +41,6 @@ class NetworkCalls {
       final Dio? dio =
           baseUrl == 1 ? DioAPI.getDioInstance() : DioAPI.getDioInstance2();
 
-
-
-
       final Response response = await dio!.get(
         path,
         queryParameters: queryParameter,
@@ -271,7 +268,13 @@ class NetworkCalls {
     return await getRequest(path);
   }
 
-  static Future<DashboardDataModel> dashboardDataApi({Map<String, dynamic>? queryParameter}) {
+  static Future<Map> deleteuser() async {
+    String path = "/deleteuser";
+    return await getRequest(path);
+  }
+
+  static Future<DashboardDataModel> dashboardDataApi(
+      {Map<String, dynamic>? queryParameter}) {
     String path = "/mobiledashboard";
     return getRequest(path, queryParameter: queryParameter)
         .then((value) => DashboardDataModel.fromJson(value));

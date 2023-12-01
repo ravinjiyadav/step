@@ -83,21 +83,138 @@ showdialogApiError(String erroText, {String title = 'Error'}) {
   );
 }
 
+// deleteAccount
+Future<bool> showdialogDeleteAccount() async {
+  final showPopUp = await showDialog(
+    context: Get.context!,
+    builder: (BuildContext context) {
+      return AlertDialog(
+        backgroundColor: ColorUtility.bgColor,
+        titlePadding: EdgeInsets.all(22.h).copyWith(bottom: 5.h),
+        contentPadding: EdgeInsets.all(16.h),
+        shape: RoundedRectangleBorder(borderRadius: borderRadiuscircular(8.r)),
+        title: Text(
+          "Delete Account",
+          style: StyleUtility.ts16white700SoroFBF8FF,
+        ),
+        content: SizedBox(
+          width: double.infinity,
+          child: Row(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            mainAxisAlignment: MainAxisAlignment.start,
+            children: [
+              Expanded(
+                child: Text("Are you sure you want to delete this account?",
+                    textAlign: TextAlign.center,
+                    style: StyleUtility.ts14white400Soro),
+              ),
+            ],
+          ),
+        ),
+        actionsAlignment: MainAxisAlignment.center,
+        actions: <Widget>[
+          Button(
+            onPressed: () {
+              Navigator.of(context).pop(true);
+            },
+            buttonName: 'Yes',
+            btnWidth: getWidth(0.15),
+            btnHeight: getHeight(0.045),
+            btnfontsize: 12.sp,
+            borderRadius: borderRadiuscircular(3.r),
+          ),
+          sizedboxWidth(10),
+          Button(
+            onPressed: () {
+              Navigator.of(context).pop(false);
+            },
+            buttonName: 'No',
+            btnWidth: getWidth(0.15),
+            btnHeight: getHeight(0.045),
+            btnfontsize: 12.sp,
+            borderRadius: borderRadiuscircular(3.r),
+          ),
+        ],
+      );
+    },
+  );
+
+  return showPopUp ?? false;
+}
+
+// deleteAccount2
+Future<bool> showdialogDeleteAccount2() async {
+  final showPopUp = await showDialog(
+    context: Get.context!,
+    builder: (BuildContext context) {
+      return AlertDialog(
+        backgroundColor: ColorUtility.bgColor,
+        titlePadding: EdgeInsets.all(22.h).copyWith(bottom: 5.h),
+        contentPadding: EdgeInsets.all(16.h),
+        shape: RoundedRectangleBorder(borderRadius: borderRadiuscircular(8.r)),
+        title: Text(
+          "Alert",
+          style: StyleUtility.ts16white700SoroFBF8FF,
+        ),
+        content: SizedBox(
+          width: double.infinity,
+          child: Row(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            mainAxisAlignment: MainAxisAlignment.start,
+            children: [
+              Expanded(
+                child: Text("your data will not Recover in future?",
+                    textAlign: TextAlign.center,
+                    style: StyleUtility.ts14white400Soro),
+              ),
+            ],
+          ),
+        ),
+        actionsAlignment: MainAxisAlignment.center,
+        actions: <Widget>[
+          Button(
+            onPressed: () {
+              Navigator.of(context).pop(true);
+            },
+            buttonName: 'Confirm',
+            btnWidth: getWidth(0.15),
+            btnHeight: getHeight(0.045),
+            btnfontsize: 12.sp,
+            borderRadius: borderRadiuscircular(3.r),
+          ),
+          sizedboxWidth(10),
+          Button(
+            onPressed: () {
+              Navigator.of(context).pop(false);
+            },
+            buttonName: 'No',
+            btnWidth: getWidth(0.15),
+            btnHeight: getHeight(0.045),
+            btnfontsize: 12.sp,
+            borderRadius: borderRadiuscircular(3.r),
+          ),
+        ],
+      );
+    },
+  );
+
+  return showPopUp ?? false;
+}
+
 // api error dialog
 showDialogExitAppForTime() {
   return showDialog(
     barrierDismissible: false,
     context: Get.context!,
-
     builder: (BuildContext context) {
       return WillPopScope(
         onWillPop: () async => false,
         child: AlertDialog(
-
           backgroundColor: ColorUtility.bgColor,
           titlePadding: EdgeInsets.all(22.h).copyWith(bottom: 5.h),
           contentPadding: EdgeInsets.all(16.h),
-          shape: RoundedRectangleBorder(borderRadius: borderRadiuscircular(8.r)),
+          shape:
+              RoundedRectangleBorder(borderRadius: borderRadiuscircular(8.r)),
           title: Text(
             "Device time not correct.",
             style: StyleUtility.ts16white700SoroFBF8FF,
@@ -108,9 +225,9 @@ showDialogExitAppForTime() {
               crossAxisAlignment: CrossAxisAlignment.start,
               mainAxisAlignment: MainAxisAlignment.start,
               children: [
-
                 Expanded(
-                  child: Text("Your device time is not correct please correct it.",
+                  child: Text(
+                      "Your device time is not correct please correct it.",
                       textAlign: TextAlign.left,
                       style: StyleUtility.ts14white400Soro),
                 ),
@@ -120,7 +237,7 @@ showDialogExitAppForTime() {
           actions: <Widget>[
             Button(
               onPressed: () {
-               SystemNavigator.pop();
+                SystemNavigator.pop();
               },
               buttonName: 'Ok',
               btnWidth: getWidth(0.15),
@@ -134,4 +251,3 @@ showDialogExitAppForTime() {
     },
   );
 }
-
