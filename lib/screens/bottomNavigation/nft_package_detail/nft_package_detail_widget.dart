@@ -23,14 +23,16 @@ Widget nftDetailData(NFTDetailController controller) {
       children: [
         Container(
           width: getWidth(0.9),
-          height: 184.h,
+          height: 190.h,
+          padding: EdgeInsets.all(2.w),
           decoration: BoxDecoration(
               image: DecorationImage(
                   image: ExactAssetImage(ImageUtility.detailBgImage),
-                  fit: BoxFit.contain)),
-          child: cachedNetworkImageCustom(controller.packageData.value.image),
+                  fit: BoxFit.fill)),
+          child: cachedNetworkImageCustom(controller.packageData.value.image,
+              fit: true),
         ),
-        sizedboxheight(13),
+        sizedboxheight(25.h),
         Row(
           mainAxisAlignment: MainAxisAlignment.spaceBetween,
           crossAxisAlignment: CrossAxisAlignment.start,
@@ -42,9 +44,9 @@ Widget nftDetailData(NFTDetailController controller) {
                   controller.packageData.value.name,
                   style: StyleUtility.ts16white600SoroFBFBFF,
                 ),
-                sizedboxheight(5),
+                sizedboxheight(7.h),
                 Container(
-                  padding: EdgeInsets.all(4.w),
+                  padding: EdgeInsets.all(8.w),
                   decoration: BoxDecoration(
                       color: ColorUtility.color999999.withOpacity(0.10)),
                   child: Text(
@@ -70,16 +72,19 @@ Widget nftDetailData(NFTDetailController controller) {
         sizedboxheight(8),
         commanDataContainer(
             "Capacity (Steps)", controller.packageData.value.capacity),
-        sizedboxheight(8),
+        sizedboxheight(8.h),
         commanDataContainer(
             "Unique NFT Id", controller.packageData.value.uniqueNFTId),
-        sizedboxheight(8),
+        sizedboxheight(8.h),
+        commanDataContainer(
+            "Per Day Reward", controller.packageData.value.rewardPercentPhase1),
+        sizedboxheight(8.h),
         commanDataContainer("Per Month Reward",
             "${controller.packageData.value.perMonthReward}%"),
-        sizedboxheight(8),
+        sizedboxheight(8.h),
         commanDataContainer(
             "Total Supply", "${controller.packageData.value.quantity} NFTs"),
-        sizedboxheight(8),
+        sizedboxheight(8.h),
         commanDataContainer("Sold", "${controller.packageData.value.sold} NFT"),
       ],
     ),
@@ -90,10 +95,10 @@ Widget buyBtn(NFTDetailController controller) {
   return CustomButton(
     buttonText:
         controller.nftPackageModelCome.value.purchased ? "Subscribed" : "Buy",
-    width: getWidth(0.32),
-    height: 26.h,
-    fontsize: 12.sp,
-    borderRadius: 2.r,
+    width: getWidth(0.31),
+    height: 40.h,
+    fontsize: 16.sp,
+    borderRadius: 4.r,
     onTap: () {
       controller.buyBtnClick();
     },
@@ -143,9 +148,11 @@ Widget recentPurchase(List<NftPackageHistoryModel> dataList) {
           physics: NeverScrollableScrollPhysics(),
           itemBuilder: (context, i) {
             NftPackageHistoryModel data = dataList[i];
+            String formattedText = getFormattedText(data.purchaseBy);
+
             return Container(
               // height: 208,
-              padding: EdgeInsets.all(8.0),
+              padding: EdgeInsets.all(8.w),
               margin: EdgeInsets.only(top: 20.0),
               decoration: BoxDecoration(
                   border: Border.all(color: Colors.white.withOpacity(0.2)),
@@ -272,6 +279,8 @@ Widget recentPurchase(List<NftPackageHistoryModel> dataList) {
                           ],
                         ),
                       ),
+                      // titleValueRowWidget(
+                      //     "Purchased By", data.purchaseBy.toString()),
                       Expanded(
                         child: Column(
                           crossAxisAlignment: CrossAxisAlignment.end,
@@ -284,7 +293,8 @@ Widget recentPurchase(List<NftPackageHistoryModel> dataList) {
                                       fontSize: TextSizeUtility.textSize12.sp),
                             ),
                             Text(
-                              data.purchaseBy,
+                              // formattedText,
+                              getFormattedText(data.purchaseBy),
                               style: StyleUtility.soraRegular2F3034TextStyle
                                   .copyWith(
                                       color: ColorUtility.colorFBF8FF,

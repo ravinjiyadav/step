@@ -67,6 +67,7 @@ class _DashBoardScreenState extends State<DashBoardScreen> {
                           : SingleChildScrollView(
                               child: Column(
                                 children: [
+                                  sizedboxheight(15),
                                   Row(
                                     mainAxisAlignment:
                                         MainAxisAlignment.spaceBetween,
@@ -76,15 +77,23 @@ class _DashBoardScreenState extends State<DashBoardScreen> {
                                           Routes.settingScreen();
                                         },
                                         child: SizedBox(
-                                          width: 24.w,
+                                          width: 28.w,
                                           child: Image.asset(
-                                              ImageUtility.settingIcon),
+                                            ImageUtility.settingIcon,
+                                            // fit: BoxFit.contain,
+                                          ),
                                         ),
                                       ),
-                                      SizedBox(
-                                        width: 24.w,
-                                        child: Image.asset(
-                                            ImageUtility.userProfileIicon),
+                                      InkWell(
+                                        onTap: () {
+                                          Routes.editProfileScreen();
+                                        },
+                                        child: SizedBox(
+                                          width: 30.w,
+                                          // height: 35.h,
+                                          child: Image.asset(
+                                              ImageUtility.userProfileIicon),
+                                        ),
                                       ),
                                     ],
                                   ),

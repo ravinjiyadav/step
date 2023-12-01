@@ -19,10 +19,10 @@ bottomNavBarPagewidget(BottomNavBarController controller) {
         // showUnselectedLabels: true,
         // showSelectedLabels: true,
         // selectedFontSize: 0,
-        // unselectedFontSize: 0,
+        unselectedFontSize: 13,
         showUnselectedLabels: true,
         selectedLabelStyle:
-            StyleUtility.bottomTabTextStyle.copyWith(fontSize: 10),
+            StyleUtility.bottomTabTextStyle.copyWith(fontSize: 12),
         onTap: (index) async {
           await controller.onTapBottomNavItem(index);
         },
@@ -48,7 +48,7 @@ BottomNavigationBarItem bottomNavBarItem(
         child: Image.asset(
           currentIndex == itemIndex
               ? getBottomNavSelectedItemImage(itemIndex)
-              : getBottomNavSelectedItemImage(itemIndex),
+              : getBottomNavUnSelectedItemImage(itemIndex),
           width: 22,
         ),
       ),

@@ -462,7 +462,8 @@ Widget nodes(List<MatchingBonusNodeModel> dataList) {
                             fontSize: TextSizeUtility.textSize12.sp),
                       ),
                       Text(
-                        data.bnbAddress,
+                        getFormattedText(data.bnbAddress),
+                        // data.bnbAddress,
                         style: StyleUtility.soraRegular2F3034TextStyle.copyWith(
                             color: ColorUtility.colorFBF8FF,
                             fontSize: TextSizeUtility.textSize14.sp),
