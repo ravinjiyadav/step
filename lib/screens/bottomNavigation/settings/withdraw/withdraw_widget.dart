@@ -89,7 +89,7 @@ Widget amountField(WithdrawController controller) {
       ),
       sizedboxheight(5),
       Container(
-        height: 44,
+        // height: 44,
         alignment: Alignment.center,
         child: Row(
           children: [
