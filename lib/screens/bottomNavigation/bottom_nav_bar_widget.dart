@@ -35,7 +35,7 @@ bottomNavBarPagewidget(BottomNavBarController controller) {
           bottomNavBarItem(
               controller.bottomNavBarCurrentIndex.value, 2, "Leaderboard"),
           bottomNavBarItem(
-              controller.bottomNavBarCurrentIndex.value, 3, "NFT Package")
+              controller.bottomNavBarCurrentIndex.value, 3, "Package Plan")
         ]),
   );
 }
