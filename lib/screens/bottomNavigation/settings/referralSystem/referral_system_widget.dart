@@ -279,7 +279,7 @@ Widget tabViewReferralHistoryWidget(List<ReferralHistoryModel> dataList) {
     itemBuilder: (context, index) {
       ReferralHistoryModel data = dataList[index];
       return Container(
-        height: 208,
+        // height: 208,
         padding: EdgeInsets.all(8.0),
         margin: EdgeInsets.only(top: 20.0),
         decoration: BoxDecoration(
@@ -288,6 +288,9 @@ Widget tabViewReferralHistoryWidget(List<ReferralHistoryModel> dataList) {
             gradient: LinearGradient(colors: ColorUtility.borderButtonColor)),
         child: Column(
           children: [
+            SizedBox(
+              height: 7.h,
+            ),
             Row(
               mainAxisAlignment: MainAxisAlignment.spaceBetween,
               children: [
@@ -299,6 +302,9 @@ Widget tabViewReferralHistoryWidget(List<ReferralHistoryModel> dataList) {
                       style: StyleUtility.soraRegular2F3034TextStyle.copyWith(
                           color: ColorUtility.color999999,
                           fontSize: TextSizeUtility.textSize12.sp),
+                    ),
+                    SizedBox(
+                      height: 7.h,
                     ),
                     Text(
                       data.name,
@@ -317,6 +323,9 @@ Widget tabViewReferralHistoryWidget(List<ReferralHistoryModel> dataList) {
                           color: ColorUtility.color999999,
                           fontSize: TextSizeUtility.textSize12.sp),
                     ),
+                    SizedBox(
+                      height: 7.h,
+                    ),
                     Text(
                       "${data.referralPercent}%",
                       style: StyleUtility.soraRegular2F3034TextStyle.copyWith(
@@ -326,6 +335,9 @@ Widget tabViewReferralHistoryWidget(List<ReferralHistoryModel> dataList) {
                   ],
                 )
               ],
+            ),
+            SizedBox(
+              height: 7.h,
             ),
             Divider(
               color: ColorUtility.color999999.withOpacity(0.20),
@@ -341,6 +353,9 @@ Widget tabViewReferralHistoryWidget(List<ReferralHistoryModel> dataList) {
                       style: StyleUtility.soraRegular2F3034TextStyle.copyWith(
                           color: ColorUtility.color999999,
                           fontSize: TextSizeUtility.textSize12.sp),
+                    ),
+                    SizedBox(
+                      height: 7.h,
                     ),
                     Text(
                       "\$${data.amount}",
@@ -359,6 +374,9 @@ Widget tabViewReferralHistoryWidget(List<ReferralHistoryModel> dataList) {
                           color: ColorUtility.color999999,
                           fontSize: TextSizeUtility.textSize12.sp),
                     ),
+                    SizedBox(
+                      height: 7.h,
+                    ),
                     Text(
                       data.datetime,
                       style: StyleUtility.soraRegular2F3034TextStyle.copyWith(
@@ -368,6 +386,9 @@ Widget tabViewReferralHistoryWidget(List<ReferralHistoryModel> dataList) {
                   ],
                 )
               ],
+            ),
+            SizedBox(
+              height: 7.h,
             ),
             Divider(
               color: ColorUtility.color999999.withOpacity(0.20),
@@ -383,6 +404,9 @@ Widget tabViewReferralHistoryWidget(List<ReferralHistoryModel> dataList) {
                       style: StyleUtility.soraRegular2F3034TextStyle.copyWith(
                           color: ColorUtility.color999999,
                           fontSize: TextSizeUtility.textSize12.sp),
+                    ),
+                    SizedBox(
+                      height: 7.h,
                     ),
                     Text(
                       "Basic",
@@ -430,7 +454,7 @@ Widget tabViewReferralUserWidget(List<ReferralUserModel> dataList) {
     itemBuilder: (context, index) {
       ReferralUserModel data = dataList[index];
       return Container(
-        height: 208,
+        // height: 208,
         padding: EdgeInsets.all(8.0),
         margin: EdgeInsets.only(top: 20.0),
         decoration: BoxDecoration(
@@ -438,7 +462,11 @@ Widget tabViewReferralUserWidget(List<ReferralUserModel> dataList) {
             borderRadius: BorderRadius.circular(8.0),
             gradient: LinearGradient(colors: ColorUtility.borderButtonColor)),
         child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
           children: [
+            SizedBox(
+              height: 7.h,
+            ),
             Row(
               mainAxisAlignment: MainAxisAlignment.spaceBetween,
               children: [
@@ -449,6 +477,9 @@ Widget tabViewReferralUserWidget(List<ReferralUserModel> dataList) {
                       style: StyleUtility.soraRegular2F3034TextStyle.copyWith(
                           color: ColorUtility.color999999,
                           fontSize: TextSizeUtility.textSize12.sp),
+                    ),
+                    SizedBox(
+                      height: 7.h,
                     ),
                     Text(
                       data.packageCount,
@@ -467,6 +498,9 @@ Widget tabViewReferralUserWidget(List<ReferralUserModel> dataList) {
                           color: ColorUtility.color999999,
                           fontSize: TextSizeUtility.textSize12.sp),
                     ),
+                    SizedBox(
+                      height: 7.h,
+                    ),
                     Text(
                       data.purchaseAmount,
                       style: StyleUtility.soraRegular2F3034TextStyle.copyWith(
@@ -477,88 +511,72 @@ Widget tabViewReferralUserWidget(List<ReferralUserModel> dataList) {
                 )
               ],
             ),
+            SizedBox(
+              height: 7.h,
+            ),
             Divider(
               color: ColorUtility.color999999.withOpacity(0.20),
             ),
-            Row(
-              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+            Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Column(
-                  children: [
-                    Text(
-                      "Email",
-                      style: StyleUtility.soraRegular2F3034TextStyle.copyWith(
-                          color: ColorUtility.color999999,
-                          fontSize: TextSizeUtility.textSize12.sp),
-                    ),
-                    Text(
-                      data.email,
-                      style: StyleUtility.soraRegular2F3034TextStyle.copyWith(
-                          color: ColorUtility.colorFBF8FF,
-                          fontSize: TextSizeUtility.textSize14.sp),
-                    ),
-                  ],
+                Text(
+                  "Email",
+                  style: StyleUtility.soraRegular2F3034TextStyle.copyWith(
+                      color: ColorUtility.color999999,
+                      fontSize: TextSizeUtility.textSize12.sp),
                 ),
-                Column(
-                  crossAxisAlignment: CrossAxisAlignment.end,
-                  children: [
-                    Text(
-                      "",
-                      style: StyleUtility.soraRegular2F3034TextStyle.copyWith(
-                          color: ColorUtility.color999999,
-                          fontSize: TextSizeUtility.textSize12.sp),
-                    ),
-                    Text(
-                      "",
-                      style: StyleUtility.soraRegular2F3034TextStyle.copyWith(
-                          color: ColorUtility.colorFBF8FF,
-                          fontSize: TextSizeUtility.textSize14.sp),
-                    ),
-                  ],
-                )
+                SizedBox(
+                  height: 7.h,
+                ),
+                Text(
+                  data.email,
+                  style: StyleUtility.soraRegular2F3034TextStyle.copyWith(
+                      color: ColorUtility.colorFBF8FF,
+                      fontSize: TextSizeUtility.textSize14.sp),
+                ),
               ],
             ),
             Divider(
               color: ColorUtility.color999999.withOpacity(0.20),
             ),
-            Row(
-              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+            Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Column(
-                  children: [
-                    Text(
-                      "Address",
-                      style: StyleUtility.soraRegular2F3034TextStyle.copyWith(
-                          color: ColorUtility.color999999,
-                          fontSize: TextSizeUtility.textSize12.sp),
-                    ),
-                    Text(
-                      data.bnbAddress,
-                      style: StyleUtility.soraRegular2F3034TextStyle.copyWith(
-                          color: ColorUtility.colorFBF8FF,
-                          fontSize: TextSizeUtility.textSize12.sp),
-                    ),
-                  ],
+                Text(
+                  "Address",
+                  style: StyleUtility.soraRegular2F3034TextStyle.copyWith(
+                      color: ColorUtility.color999999,
+                      fontSize: TextSizeUtility.textSize12.sp),
                 ),
-                Column(
-                  crossAxisAlignment: CrossAxisAlignment.end,
-                  children: [
-                    Text(
-                      "",
-                      style: StyleUtility.soraRegular2F3034TextStyle.copyWith(
-                          color: ColorUtility.color999999,
-                          fontSize: TextSizeUtility.textSize12.sp),
-                    ),
-                    Text(
-                      "",
-                      style: StyleUtility.soraRegular2F3034TextStyle.copyWith(
-                          color: ColorUtility.colorFBF8FF,
-                          fontSize: TextSizeUtility.textSize14.sp),
-                    ),
-                  ],
-                )
+                SizedBox(
+                  height: 7.h,
+                ),
+                Text(
+                  data.bnbAddress,
+                  style: StyleUtility.soraRegular2F3034TextStyle.copyWith(
+                      color: ColorUtility.colorFBF8FF,
+                      fontSize: TextSizeUtility.textSize12.sp),
+                ),
               ],
             ),
+            // Column(
+            //   crossAxisAlignment: CrossAxisAlignment.end,
+            //   children: [
+            //     Text(
+            //       "",
+            //       style: StyleUtility.soraRegular2F3034TextStyle.copyWith(
+            //           color: ColorUtility.color999999,
+            //           fontSize: TextSizeUtility.textSize12.sp),
+            //     ),
+            //     Text(
+            //       "",
+            //       style: StyleUtility.soraRegular2F3034TextStyle.copyWith(
+            //           color: ColorUtility.colorFBF8FF,
+            //           fontSize: TextSizeUtility.textSize14.sp),
+            //     ),
+            //   ],
+            // ),
             Divider(
               color: ColorUtility.color999999.withOpacity(0.20),
             )

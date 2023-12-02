@@ -22,8 +22,8 @@ Widget stepRewardList(StepRewardHistoryController controller) {
                   StepRewardHistoryModel stepRewardHistoryModel =
                       controller.stepRewardHistoryList[i];
                   return Container(
-                    padding: EdgeInsets.all(8.0),
-                    margin: EdgeInsets.only(top: 15.0),
+                    padding: EdgeInsets.all(10.w),
+                    margin: EdgeInsets.only(top: 15.h),
                     decoration: BoxDecoration(
                         border:
                             Border.all(color: Colors.white.withOpacity(0.2)),
@@ -32,7 +32,7 @@ Widget stepRewardList(StepRewardHistoryController controller) {
                             colors: ColorUtility.borderButtonColor)),
                     child: Column(
                       children: [
-                        sizedboxheight(5),
+                        sizedboxheight(5.h),
                         Row(
                           mainAxisAlignment: MainAxisAlignment.spaceBetween,
                           children: [
@@ -46,6 +46,9 @@ Widget stepRewardList(StepRewardHistoryController controller) {
                                           color: ColorUtility.color999999,
                                           fontSize:
                                               TextSizeUtility.textSize12.sp),
+                                ),
+                                SizedBox(
+                                  height: 7.h,
                                 ),
                                 Text(
                                   stepRewardHistoryModel.uniqueId,
@@ -67,6 +70,9 @@ Widget stepRewardList(StepRewardHistoryController controller) {
                                           color: ColorUtility.color999999,
                                           fontSize:
                                               TextSizeUtility.textSize12.sp),
+                                ),
+                                SizedBox(
+                                  height: 7.h,
                                 ),
                                 Text(
                                   stepRewardHistoryModel.datetime,
@@ -97,6 +103,9 @@ Widget stepRewardList(StepRewardHistoryController controller) {
                                           fontSize:
                                               TextSizeUtility.textSize12.sp),
                                 ),
+                                SizedBox(
+                                  height: 7.h,
+                                ),
                                 Text(
                                   stepRewardHistoryModel.amount,
                                   style: StyleUtility.soraRegular2F3034TextStyle
@@ -117,6 +126,9 @@ Widget stepRewardList(StepRewardHistoryController controller) {
                                           color: ColorUtility.color999999,
                                           fontSize:
                                               TextSizeUtility.textSize12.sp),
+                                ),
+                                SizedBox(
+                                  height: 7.h,
                                 ),
                                 Text(
                                   stepRewardHistoryModel.steps.toString(),
