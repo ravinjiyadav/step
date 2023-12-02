@@ -8,6 +8,7 @@ import 'package:step_app/networking/uitil_function.dart';
 import 'package:step_app/screens/bottomNavigation/dashboard/dashboard_screen_provider.dart';
 import 'package:step_app/routes/app_routes.dart';
 import 'package:step_app/utilities/color_utility.dart';
+import 'package:step_app/utilities/common_method.dart';
 import 'package:step_app/utilities/const_funtions.dart';
 import 'package:step_app/utilities/enum.dart';
 import 'package:step_app/utilities/image_utility.dart';
@@ -29,11 +30,6 @@ class _DashBoardScreenState extends State<DashBoardScreen> {
     // TODO: implement initState
     super.initState();
     context.read<DashBoardScreenProvider>().dashboardApiCallOrNot();
-
-    // print("Current Time millisecondsSinceEpoch");
-    // double time = DateTime.now().toUtc().millisecondsSinceEpoch / 1000;
-    //
-    // print(time.toInt());
   }
 
   @override
@@ -301,11 +297,26 @@ class _DashBoardScreenState extends State<DashBoardScreen> {
 
                                   provider.isWalking == false
                                       ? CustomButton(
+
                                           onTap: () {
+
                                             if (provider.getTotalWalKedTime() <
                                                 360) {
                                               // for 6 hour
-                                              provider.onStartButtonClick();
+
+
+                                              CommonMethod.showLoadingDialog(context);
+                                              provider.onStartButtonClick(
+                                                onSuccess: (msg){
+                                                  Navigator.pop(context);
+                                                },
+                                                onFailure: (msg){
+                                                  Navigator.pop(context);
+                                                }
+                                              );
+
+
+
                                               setState(() {});
                                             } else {
                                               showToast(
@@ -313,6 +324,9 @@ class _DashBoardScreenState extends State<DashBoardScreen> {
                                             }
                                           },
                                           buttonText: "Start")
+
+
+
                                       : const SizedBox(),
 
                                   provider.isWalking == true

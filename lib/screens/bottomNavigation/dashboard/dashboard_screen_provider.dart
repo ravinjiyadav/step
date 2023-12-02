@@ -47,6 +47,13 @@ class DashBoardScreenProvider extends ChangeNotifier {
   int walkMinutes = 0; // 360 minutes
   int walkSeconds = 0;
 
+
+
+  bool isStatButtonLoading = true;
+
+
+
+
   DashBoardScreenProvider() {
     print("Provider init called");
   }
@@ -89,7 +96,10 @@ class DashBoardScreenProvider extends ChangeNotifier {
     notifyListeners();
   }
 
-  Future<void> startWalkApi() async {
+  Future<void> startWalkApi({
+    required ValueChanged<String> onSuccess,
+    required ValueChanged<String> onFailure,
+}) async {
     startWalkModel = StartWalkModel();
     startTime = DateTime.now();
     newWalkStep = 0;
@@ -100,11 +110,18 @@ class DashBoardScreenProvider extends ChangeNotifier {
       if (value.success == true) {
         startWalkModel = value;
 
+        isStatButtonLoading = false;
+
+        onSuccess.call("");
+
         setDataAfterStartWalkSuccess(); // Set data like start timer,isWalking = true etc.
       } else {
+        isStatButtonLoading = false;
+        onFailure.call("");
         showdialogApiError(value.msg ?? "");
       }
     });
+    isStatButtonLoading = false;
 
     notifyListeners();
   }
@@ -117,9 +134,6 @@ class DashBoardScreenProvider extends ChangeNotifier {
     print("startTime $startTime");
     print("stopTime $stopTimeForApi");
 
-    // Convert step into 2 type binary and send it
-
-    // newWalkStep = 25;
 
     String binaryString1 = (newWalkStep * 18).toRadixString(2);
     String binaryString2 = (newWalkStep * 25).toRadixString(2);
@@ -135,8 +149,16 @@ class DashBoardScreenProvider extends ChangeNotifier {
       } else {
         if (from == "StopButtonClick") {
           showdialogApiError(value.msg ?? "");
+
+          ///Here sqlite use
+
+
+
         }
       }
+    }).onError((error, stackTrace) {
+
+
     });
 
     notifyListeners();
@@ -206,10 +228,23 @@ class DashBoardScreenProvider extends ChangeNotifier {
     });
   }
 
-  onStartButtonClick() async {
+  onStartButtonClick({
+    required ValueChanged<String> onSuccess,
+    required ValueChanged<String> onFailure,
+}) async {
     if (await checkPermission() == true) {
       // Start Api call and set timer and send walk data timer
-      startWalkApi();
+
+      isStatButtonLoading = true;
+      notifyListeners();
+      startWalkApi(onFailure: (msg){
+
+        onFailure.call("");
+      },
+          onSuccess: (msg){
+
+        onSuccess.call("");
+          });
     } else {
       showToast(
           "Go to Your App Setting and allow physical activity permission to start walk.");
