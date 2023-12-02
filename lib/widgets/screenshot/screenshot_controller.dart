@@ -26,8 +26,10 @@ class ScreenShotCaptureController extends GetxController {
         .then((Uint8List? image) async {
       if (image != null) {
         final directory = await getApplicationDocumentsDirectory();
+
         final File imageFile =
             await File('${directory.path}/image.png').create();
+        await imageFile.writeAsBytes(image);
         screenShotFile.value = imageFile;
         Future.delayed(const Duration(milliseconds: 50));
         isLoading.value = false;
@@ -45,7 +47,7 @@ class ScreenShotCaptureController extends GetxController {
           return;
         }
 
-        await imageFile.writeAsBytes(image);
+        // await imageFile.writeAsBytes(image);
 
         // Share Plugin
         await Share.shareFiles([imageFile.path]);
