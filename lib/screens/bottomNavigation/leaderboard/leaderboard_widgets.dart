@@ -35,6 +35,7 @@ Widget leaderBoardList(LeaderBoardController controller) {
                               TextSizeUtility.itemBorderRadius12)),
                       child: Row(
                         mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                        crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
                           Container(
                             width: getWidth(0.13),
