@@ -2,12 +2,14 @@ import 'package:get/get.dart';
 import 'package:step_app/models/wallet_deposit_withdraw_history_model.dart';
 import 'package:step_app/models/wallet_statistics_model.dart';
 import 'package:step_app/networking/network_calls.dart';
+import 'package:step_app/networking/uitil_function.dart';
 import 'package:step_app/utilities/common_method.dart';
 
 class WalletController extends GetxController {
   String text = "0x54fee345d9d0c10b946101f758e6e3c6c4a";
 
   RxBool isLoading = false.obs;
+  RxBool isLoadingTranfer = false.obs;
 
   @override
   void onInit() {
@@ -24,7 +26,7 @@ class WalletController extends GetxController {
 
   Rx<WalletStatisticsModel> walletStatisticsMap = WalletStatisticsModel().obs;
   Future<void> getWalletStaticsApi() async {
-    isLoading.value = true;
+    // isLoading.value = true;
 
     final Map res = await NetworkCalls.walletStatistics();
 
@@ -63,22 +65,23 @@ class WalletController extends GetxController {
   }
 
   Future<void> amountTransfer() async {
-    isLoading.value = true;
+    isLoadingTranfer.value = true;
 
     final Map res = await NetworkCalls.transfertomainwallet();
     if (res["success"]) {
       CommonMethod.showSuccessToast(msg: res["msg"] ?? "");
-      await refreshPage();
+      getWalletStaticsApi();
     } else {
-      CommonMethod.showSuccessToast(msg: res["msg"] ?? "");
+      showdialogApiError(res["msg"] ?? "");
     }
-    isLoading.value = false;
+    isLoadingTranfer.value = false;
   }
 
   @override
   void dispose() {
     super.dispose();
     isLoading.close();
+    isLoadingTranfer.close();
     walletStatisticsMap.close();
   }
 }

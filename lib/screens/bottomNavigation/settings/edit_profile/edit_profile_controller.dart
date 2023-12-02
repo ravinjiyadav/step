@@ -77,7 +77,7 @@ class EditProfileController extends GetxController {
     if (!profileformKey.currentState!.validate()) return;
 
     // if (emailController.text == userProfileData.value.oldEmail) {
-    //   CommonMethod.showSuccessToast(msg: "you can update email only one time");
+    //   CommonMethod.showSuccessToast(msg: "you can update email only one time" , isSuccess: false);
     // }
     print('selected image----path---->${selectImagePath.value}');
     print('selected image----name---->${basename(selectImagePath.value)}');

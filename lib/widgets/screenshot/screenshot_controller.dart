@@ -18,17 +18,21 @@ class ScreenShotCaptureController extends GetxController {
   // Rx<Uint8List>? screenShotUint8List;
   Rx<File> screenShotFile = File('').obs;
 
-  Future<void> screenShotCapture() async {
+  Future<void> screenShotCapture(RxBool isLoading) async {
     await screenshotController
-        .capture(delay: const Duration(milliseconds: 10))
+        .capture(delay: const Duration(milliseconds: 30))
         .then((Uint8List? image) async {
       if (image != null) {
         final directory = await getApplicationDocumentsDirectory();
         final File imageFile =
             await File('${directory.path}/image.png').create();
         screenShotFile.value = imageFile;
+        Future.delayed(Duration(milliseconds: 50));
+        if (screenShotFile.value.path == "") {
+          return;
+        }
         int result = await showdialogScreenShot(screenShotFile.value);
-        // print('result--$result');
+
         if (result == 0 || result == 2) {
           screenShotFile.value = File('');
           return;

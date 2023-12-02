@@ -2,6 +2,7 @@ import 'package:get/get.dart';
 import 'package:step_app/models/nft_package_detail_model.dart';
 import 'package:step_app/models/nftpackage_model.dart';
 import 'package:step_app/networking/network_calls.dart';
+import 'package:step_app/networking/uitil_function.dart';
 import 'package:step_app/screens/bottomNavigation/nft_packages/nft_package_controller.dart';
 import 'package:step_app/user_controller/global_controller.dart';
 import 'package:step_app/utilities/common_method.dart';
@@ -50,7 +51,7 @@ class NFTDetailController extends GetxController {
 
   Future<void> buyBtnClick() async {
     if (nftPackageModelCome.value.purchased) {
-      CommonMethod.showSuccessToast(msg: "Already Purchesh");
+      CommonMethod.showSuccessToast(msg: "Already Purchase", isSuccess: false);
       return;
     }
     final GlobalController globalController = Get.find();
@@ -59,7 +60,8 @@ class NFTDetailController extends GetxController {
     if (mailBalance < getDoubleFromString(packageData.value.price)) {
       // low balance dialog deposit redirect
       //
-      CommonMethod.showSuccessToast(msg: "you have insufficient balance");
+      CommonMethod.showSuccessToast(
+          msg: "you have insufficient balance", isSuccess: false);
       return;
     }
     isLoading.value = true;
@@ -71,7 +73,7 @@ class NFTDetailController extends GetxController {
       Get.back();
       await nftPackagesController.refreshPage();
     } else {
-      CommonMethod.showSuccessToast(msg: res['msg']);
+      showdialogApiError(res['msg']);
     }
   }
 }

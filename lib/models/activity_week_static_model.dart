@@ -5,7 +5,7 @@ import 'package:step_app/utilities/enum.dart';
 class ActivityWeekMonthStaticModel {
   String _dayWithMaxSteps = '';
   num _maxSteps = 0;
-  num _inMinutes = 0;
+  int _inMinutes = 0;
   num _totalGoal = 0;
   final List<ActivityWeekMonthListModel> _weekMonth =
       <ActivityWeekMonthListModel>[];
@@ -22,7 +22,7 @@ class ActivityWeekMonthStaticModel {
     Map statistics = data["Statistics"] ?? {};
     _dayWithMaxSteps = apiPeramString(statistics['dayWithMaxSteps']);
     _maxSteps = apiPeramNumber(statistics['maxSteps']);
-    _inMinutes = apiPeramNumber(statistics['in_minutes']);
+    _inMinutes = apiPeramInt(statistics['in_minutes']);
     _totalGoal = apiPeramNumber(statistics['total_goal']);
 
     List weekData = getWeekData(activityTab, data);
@@ -42,7 +42,7 @@ class ActivityWeekMonthStaticModel {
   String get dayWithMaxSteps => _dayWithMaxSteps;
 
   num get maxSteps => _maxSteps;
-  num get inMinutes => _inMinutes;
+  int get inMinutes => _inMinutes;
   num get totalGoal => _totalGoal;
   List<ActivityWeekMonthListModel> get weekMonthList => _weekMonth;
   List<double> get flColumnChartValueList => _flColumnChartValueList;
@@ -54,8 +54,7 @@ class ActivityWeekMonthStaticModel {
       ((_totalSteps / (stepsAvrageWeekMonthPerm(enableTab) * 1000)) * 0.75)
           .toStringAsFixed(2);
   String get distanceTotal => ((_totalSteps / 1000) * 0.75).toStringAsFixed(2);
-  String get hourFromMin =>
-      getHourFromMinute(getDoubleFromString(inMinutes.toString()));
+  String get hourFromMin => hourMinReadFormate(inMinutes);
 
   String get calloryBurn =>
       "${(totalSteps * 0.02).toStringAsFixed(2)} to ${(totalSteps * 0.04).toStringAsFixed(2)}";

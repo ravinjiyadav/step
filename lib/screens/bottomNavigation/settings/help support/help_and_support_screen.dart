@@ -77,7 +77,7 @@ class _HelpAndSupportScreenState extends State<HelpAndSupportScreen> {
                                       SizedBox(
                                         height: 10.h,
                                       ),
-                                      Text("Quick Contact",
+                                      Text("Support",
                                           style: StyleUtility
                                               .soraRegularWhiteTextStyle
                                               .copyWith(

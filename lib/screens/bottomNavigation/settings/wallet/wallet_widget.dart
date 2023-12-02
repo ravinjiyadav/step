@@ -9,6 +9,7 @@ import 'package:step_app/routes/app_routes.dart';
 import 'package:step_app/screens/bottomNavigation/settings/wallet/wallet_controller.dart';
 import 'package:step_app/user_controller/user_controller.dart';
 import 'package:step_app/utilities/color_utility.dart';
+import 'package:step_app/utilities/common_method.dart';
 import 'package:step_app/utilities/const_funtions.dart';
 import 'package:step_app/utilities/image_utility.dart';
 import 'package:step_app/utilities/style_utility.dart';
@@ -75,6 +76,9 @@ Widget mainWalletContainer(WalletController controller) {
                       Clipboard.setData(ClipboardData(
                         text: userController.userData.value.bnbAddress,
                       ));
+                      CommonMethod.showSuccessToast(
+                          msg:
+                              '${userController.userData.value.bnbAddress} Copied');
                     },
                     child: Container(
                       width: 38.w,

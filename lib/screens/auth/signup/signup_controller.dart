@@ -27,7 +27,7 @@ class SignUpController extends GetxController {
         await cryptoPaymentController.metamaskConnect(isLoading);
 
     if (metamaskAddress == null) {
-      CommonMethod.showSuccessToast(msg: "Please Re-connect");
+      CommonMethod.showSuccessToast(msg: "Please Re-connect", isSuccess: false);
       isLoading.value = false;
       return;
     }

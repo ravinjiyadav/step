@@ -359,16 +359,16 @@ class _DashBoardScreenState extends State<DashBoardScreen> {
                                       )
                                     : const SizedBox(),
 
-                                SizedBox(
-                                  height: 24.h,
-                                ),
-                                CustomButton(
-                                  buttonText: "Claim Your Reward",
-                                  buttonType: ButtonType.borderType,
-                                  onTap: () {
-                                    Routes.claimRewardScreen();
-                                  },
-                                )
+                                // SizedBox(
+                                //   height: 24.h,
+                                // ),
+                                // CustomButton(
+                                //   buttonText: "Claim Your Reward",
+                                //   buttonType: ButtonType.borderType,
+                                //   onTap: () {
+                                //     Routes.claimRewardScreen();
+                                //   },
+                                // )
                               ],
                             );
                 }),

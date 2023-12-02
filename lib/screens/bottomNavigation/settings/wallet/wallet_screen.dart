@@ -7,6 +7,7 @@ import 'package:step_app/utilities/const_funtions.dart';
 import 'package:step_app/utilities/image_utility.dart';
 import 'package:step_app/utilities/style_utility.dart';
 import 'package:step_app/widgets/appbars/common_appbar.dart';
+import 'package:step_app/widgets/no_data_found.dart';
 
 class WalletScreen extends StatelessWidget {
   WalletScreen({super.key});
@@ -17,7 +18,9 @@ class WalletScreen extends StatelessWidget {
         appBar: appbarOnlyTitleCenter("Wallet",
             centerTitle: false, isBackBtnShow: true),
         body: SafeArea(
-            child: SingleChildScrollView(
+            child: Stack(
+          children: [
+            SingleChildScrollView(
                 child: Padding(
                     padding: EdgeInsets.all(8.w),
                     child: Obx(() => Column(
@@ -81,6 +84,11 @@ class WalletScreen extends StatelessWidget {
                               ),
                               sizedboxheight(15.h),
                               recentPurchase(controller)
-                            ]))))));
+                            ])))),
+            Obx(() => controller.isLoadingTranfer.value
+                ? circleProgressIndCustomDialogBehv()
+                : Container())
+          ],
+        )));
   }
 }

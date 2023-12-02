@@ -72,6 +72,24 @@ removeFocusTwo({BuildContext? context}) {
   FocusScope.of(context ?? Get.context!).requestFocus(FocusNode());
 }
 
+String hourMinReadFormate1(int minutes) {
+  var d = Duration(minutes: minutes);
+  List<String> parts = d.toString().split(':');
+  return '${parts[0].padLeft(2, '0')}:${parts[1].padLeft(2, '0')}';
+}
+
+String hourMinReadFormate(int minutes) {
+  final duration = Duration(minutes: minutes);
+  final zero = DateTime(0);
+  final dateTime = zero.add(duration);
+
+  if (dateTime.hour == 0) {
+    return '${dateTime.minute} minutes';
+  } else {
+    return '${dateTime.hour} hour ${dateTime.minute} minutes';
+  }
+}
+
 Widget cachedNetworkImageCustom(String imgUrl,
     {String errorImgUrl = '',
     bool fit = false,
@@ -163,7 +181,10 @@ String getFormattedText(String fullText) {
 Future<void> launchUrlMetamask(String url) async {
   try {
     if (await launchUrlString(url, mode: LaunchMode.externalApplication)) {
-      await launchUrlString(url, mode: LaunchMode.externalApplication);
+      var refersh =
+          await launchUrlString(url, mode: LaunchMode.externalApplication);
+
+      print('refersh--$refersh');
     }
   } catch (err) {
     printDebugCustom('err --->$err');

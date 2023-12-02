@@ -2,13 +2,12 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:step_app/models/deposit_model.dart';
 import 'package:step_app/networking/network_calls.dart';
-import 'package:step_app/networking/uitil_function.dart';
 import 'package:step_app/user_controller/user_controller.dart';
-import 'package:step_app/utilities/common_method.dart';
 import 'package:step_app/utilities/const_funtions.dart';
 
 class DepositController extends GetxController {
   RxBool isLoading = false.obs;
+  RxBool isLoading1 = false.obs;
   GlobalKey<FormState> formKey = GlobalKey();
 
   @override
@@ -16,11 +15,11 @@ class DepositController extends GetxController {
     super.onInit();
 
     getDipositHistoryApi();
-    resetVariable();
   }
 
   refreshPage() {
     getDipositHistoryApi();
+    resetVariable();
   }
 
   RxList<DepositHistoryModel> dipositHistoryList = <DepositHistoryModel>[].obs;
@@ -51,25 +50,27 @@ class DepositController extends GetxController {
     // if (!formKey.currentState!.validate()) return;
 
     // if (getDoubleFromString(amountcontroller.text) < 1) {
-    //   CommonMethod.showSuccessToast(msg: "Deposit amount should be minimum 1");
+    //   CommonMethod.showSuccessToast(msg: "Deposit amount should be minimum 1" , isSuccess: false);
     //   return;
     // }
-
+    isLoading1.value = true;
     final UserController userController = Get.find();
     if (userController.userData.value.jwtToken == "") {}
 
     String depositUrl =
         'https://espsofttechnologies.com/stepmint/mntDespositFromMobile.html?data={"id":${userController.userData.value.userId},"email":"${userController.userData.value.email}","bnb_address":"${userController.userData.value.bnbAddress}","authtoken":"${userController.userData.value.jwtToken}"}';
 
-    print('depositUrl--->$depositUrl');
+    // print('depositUrl--->$depositUrl');
     // return;
     await launchUrlMetamask(depositUrl);
+    isLoading1.value = false;
 
-    refreshPage();
+    // refreshPage();
   }
 
   resetVariable() {
     isLoading.value = false;
+    isLoading1.value = false;
     amountcontroller.clear();
     connectedAddressController.clear();
     ownerAddressController.clear();

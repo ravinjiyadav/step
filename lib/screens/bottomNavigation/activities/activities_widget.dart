@@ -31,7 +31,7 @@ Widget dailyStepsDetails(ActivitiesController controller) {
               ),
             ),
             Text(
-              "Goal: ${controller.activityWeekMonthModel.value.totalGoal} Steps",
+              "Goal: ${controller.activityWeekMonthModel.value.totalGoal} Steps/day",
               style: StyleUtility.ts14white400Soro.copyWith(
                 color: ColorUtility.color999999,
               ),
@@ -270,7 +270,7 @@ Widget highestRecordList(ActivitiesController controller) {
               controller.activityWeekMonthModel.value.dayWithMaxSteps),
           sizedboxheight(15),
           staticsDetailWidget(
-              "${controller.activityWeekMonthModel.value.hourFromMin} hour"),
+              "${controller.activityWeekMonthModel.value.hourFromMin} Walk"),
           sizedboxheight(15),
           staticsDetailWidget(
               "${controller.activityWeekMonthModel.value.maxSteps} Steps"),

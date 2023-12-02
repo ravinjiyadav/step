@@ -60,7 +60,8 @@ class WithdrawController extends GetxController {
     if (getDoubleFromString(amountcontroller.text) >
         getDoubleFromString(withdrawStatisticsMap.value.mainBalance)) {
       CommonMethod.showSuccessToast(
-          msg: "withdraw amount should be less then available balance");
+          msg: "withdraw amount should be less then available balance",
+          isSuccess: false);
       return;
     }
 
@@ -85,6 +86,7 @@ class WithdrawController extends GetxController {
     isLoading.value = false;
     // withdrawAddressController.clear();
     amountcontroller.clear();
+    recievedAmount.value = 0;
   }
 
   @override
@@ -95,6 +97,7 @@ class WithdrawController extends GetxController {
     amountcontroller.dispose();
     withdrawStatisticsMap.close();
     withdrawHistoryList.close();
+    recievedAmount.close();
     isLoading.close();
   }
 }

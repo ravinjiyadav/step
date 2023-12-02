@@ -38,9 +38,9 @@ class ClaimRewardController extends GetxController {
 
   Future<void> claimNowBtnClick() async {
     if (claimRewardData.value.claimeds != "0") {
-      CommonMethod.showSuccessToast(msg: "You have no Claim Reward");
+      CommonMethod.showSuccessToast(
+          msg: "You have no Claim Reward", isSuccess: false);
       return;
-
     }
 
     isLoading.value = true;

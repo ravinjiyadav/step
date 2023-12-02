@@ -62,7 +62,7 @@ class UserController extends GetxController {
     if (isTostShow) {
       Routes.connectWalletScreen(); // login
 
-      CommonMethod.showSuccessToast(msg: msg);
+      CommonMethod.showSuccessToast(msg: msg, isSuccess: false);
     }
 
     // final GoogleLoginController googleConroller =
