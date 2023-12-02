@@ -60,7 +60,7 @@ class DepositController extends GetxController {
     String depositUrl =
         'https://espsofttechnologies.com/stepmint/mntDespositFromMobile.html?data={"id":${userController.userData.value.userId},"email":"${userController.userData.value.email}","bnb_address":"${userController.userData.value.bnbAddress}","authtoken":"${userController.userData.value.jwtToken}"}';
 
-    // print('depositUrl--->$depositUrl');
+    // printDebugCustom('depositUrl--->$depositUrl');
     // return;
     await launchUrlMetamask(depositUrl);
     isLoading1.value = false;

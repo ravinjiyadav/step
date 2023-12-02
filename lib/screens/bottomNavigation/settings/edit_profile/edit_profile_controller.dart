@@ -8,6 +8,7 @@ import 'package:step_app/networking/network_calls.dart';
 import 'package:step_app/networking/uitil_function.dart';
 import 'package:step_app/user_controller/user_controller.dart';
 import 'package:step_app/utilities/common_method.dart';
+import 'package:step_app/utilities/const_funtions.dart';
 import 'package:step_app/widgets/imagepicker/image_picker_controller.dart';
 import 'package:dio/dio.dart' as dio;
 import 'package:path/path.dart';
@@ -79,8 +80,6 @@ class EditProfileController extends GetxController {
     // if (emailController.text == userProfileData.value.oldEmail) {
     //   CommonMethod.showSuccessToast(msg: "you can update email only one time" , isSuccess: false);
     // }
-    print('selected image----path---->${selectImagePath.value}');
-    print('selected image----name---->${basename(selectImagePath.value)}');
 
     dio.MultipartFile? multipartFileProfilePic;
     if (selectImagePath.value != '') {
@@ -96,7 +95,7 @@ class EditProfileController extends GetxController {
         filename: profileFile.name,
       );
     }
-    print(
+    printDebugCustom(
         'multipartFileProfilePic?.filename--->${multipartFileProfilePic?.filename}');
     isLoading.value = false;
 
@@ -115,7 +114,7 @@ class EditProfileController extends GetxController {
           : "updateuser_with_email"
     };
 
-    print('raw data--->$rawData');
+    printDebugCustom('raw data--->$rawData');
 
     final Map res = await NetworkCalls.updateUserProfileforstepmint(rawData);
 

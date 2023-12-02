@@ -3,8 +3,11 @@ import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
 import 'package:step_app/networking/connectivity_plus/connectivity_plus_controller.dart';
+import 'package:step_app/utilities/color_utility.dart';
+import 'package:step_app/utilities/const_funtions.dart';
 import 'package:step_app/utilities/image_utility.dart';
 
+bool canPress = true;
 // show dialog screenshot
 Future<bool> noInternetErrorDialog() async {
   final showPopUp = await showDialog(
@@ -13,9 +16,11 @@ Future<bool> noInternetErrorDialog() async {
     builder: (BuildContext context) {
       return WillPopScope(
         onWillPop: () {
-          return Future(() => false);
+          return Future(() => true); // back enable
+          // return Future(() => false);
         },
         child: AlertDialog(
+          backgroundColor: ColorUtility.bgColor,
           shape:
               RoundedRectangleBorder(borderRadius: BorderRadius.circular(10.0)),
           content: Column(
@@ -24,51 +29,55 @@ Future<bool> noInternetErrorDialog() async {
             children: [
               SizedBox(
                   width: 200.h,
-                  height: 200.h,
-                  child: Image.asset(ImageUtility.noInternetImage)),
-              const SizedBox(height: 15),
+                  height: 150.h,
+                  child: ClipRRect(
+                    borderRadius: borderRadiuscircular(8.r),
+                    child: Image.asset(
+                      ImageUtility.noInternetImage,
+                      fit: BoxFit.fill,
+                    ),
+                  )),
+              const SizedBox(height: 10),
               const Text(
                 "Whoops!",
-                style: TextStyle(fontSize: 16, fontWeight: FontWeight.w700),
+                style: TextStyle(
+                    fontSize: 16,
+                    fontWeight: FontWeight.w700,
+                    color: Colors.white),
                 textAlign: TextAlign.center,
               ),
               SizedBox(height: 16.h),
               const Text(
                 "No internet connection found.",
-                style: TextStyle(fontSize: 14, fontWeight: FontWeight.w500),
+                style: TextStyle(
+                    fontSize: 14,
+                    fontWeight: FontWeight.w500,
+                    color: Colors.white70),
                 textAlign: TextAlign.center,
               ),
               SizedBox(height: 8.h),
               Text(
                 "Check your connection and try again.",
-                style: TextStyle(fontSize: 12.sp),
+                style: TextStyle(fontSize: 12.sp, color: Colors.white70),
                 textAlign: TextAlign.center,
               ),
               SizedBox(height: 16.h),
               ElevatedButton(
                 child: const Text("Try Again"),
                 onPressed: () async {
-                  ConnectivityPlusController connectivityPlusController =
-                      Get.find();
-                  bool res =
-                      await connectivityPlusController.checkInternetConnection(
-                          showSnak: true, dialogAction: true);
+                  if (canPress == true) {
+                    canPress = false;
 
-                  print('res connectivity dialog result --->$res');
+                    ConnectivityPlusController connectivityPlusController =
+                        Get.find();
+                    Navigator.of(context).pop(true);
+                    bool res = await connectivityPlusController
+                        .checkInternetConnection(dialogAction: true);
 
-                  Navigator.of(context).pop(true);
-
-                  // final connectivityResult =
-                  //     await Connectivity().checkConnectivity();
-                  // if (connectivityResult == ConnectivityResult.none) {
-                  //   ScaffoldMessenger.of(context).showSnackBar(const SnackBar(
-                  //       content:
-                  //           Text('Please turn on your wifi or mobile data'))
-
-                  //           );
-                  // } else {
-                  //   Navigator.of(context).pop(true);
-                  // }
+                    printDebugCustom('res connectivity dialog result --->$res');
+                    await Future.delayed(Duration(seconds: 5));
+                    canPress = true;
+                  }
                 },
               )
             ],

@@ -59,66 +59,34 @@ Widget stepMintDurationClaim(ClaimRewardController controller) {
               LinearGradient(colors: ColorUtility.borderButtonColor20opacity)),
       child: Padding(
         padding: const EdgeInsets.all(8.0),
-        child: InkWell(
-          onTap: () {
-            print(controller.claimRewardData.value.totalDuration);
-          },
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              sizedboxheight(10),
-              Obx(
-                () => Text(
-                  "${getHourFromMinute(getDoubleFromString(controller.claimRewardData.value.totalDuration))} / ${getHourFromMinute(getDoubleFromString(controller.claimRewardData.value.maxDuration.toString()))} hour Running",
-                  style: StyleUtility.ts14white400Soro
-                      .copyWith(color: ColorUtility.colorE8E8E8),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            sizedboxheight(10),
+            Obx(
+              () => Text(
+                "${getHourFromMinute(getDoubleFromString(controller.claimRewardData.value.totalDuration))} / ${getHourFromMinute(getDoubleFromString(controller.claimRewardData.value.maxDuration.toString()))} hour Running",
+                style: StyleUtility.ts14white400Soro
+                    .copyWith(color: ColorUtility.colorE8E8E8),
+              ),
+            ),
+            sizedboxheight(10),
+            Row(
+              children: [
+                SizedBox(
+                  width: getWidth(0.07),
+                  child: Image.asset(ImageUtility.coinIcon),
                 ),
-              ),
-              sizedboxheight(10),
-              Row(
-                children: [
-                  SizedBox(
-                    width: getWidth(0.07),
-                    child: Image.asset(ImageUtility.coinIcon),
-                  ),
-                  sizedboxWidth(5),
-                  Text(
-                    "10000 Steps",
-                    style: StyleUtility.ts18white600SoroFBFBFF
-                        .copyWith(color: ColorUtility.colorFFFFF),
-                  )
-                ],
-              ),
-              sizedboxheight(15),
-            ],
-          ),
-          // child: Column(
-          //   crossAxisAlignment: CrossAxisAlignment.start,
-          //   children: [
-          //     sizedboxheight(10),
-          //     Text(
-          //       "8 hour Steps counted",
-          //       style: StyleUtility.ts14white400Soro
-          //           .copyWith(color: ColorUtility.colorE8E8E8),
-          //     ),
-          //     sizedboxheight(10),
-          //     Row(
-          //       children: [
-          //         SizedBox(
-          //           width: getWidth(0.07),
-          //           child: Image.asset(ImageUtility.coinIcon),
-          //         ),
-          //         sizedboxWidth(5),
-          //         Text(
-          //           "${controller.claimRewardData.value.finalReward} MNT",
-          //           style: StyleUtility.ts18white600SoroFBFBFF
-          //               .copyWith(color: ColorUtility.colorFFFFF),
-          //         )
-          //       ],
-          //     ),
-          //     sizedboxheight(15),
-          //   ],
-          // ),
+                sizedboxWidth(5),
+                Text(
+                  "10000 Steps",
+                  style: StyleUtility.ts18white600SoroFBFBFF
+                      .copyWith(color: ColorUtility.colorFFFFF),
+                )
+              ],
+            ),
+            sizedboxheight(15),
+          ],
         ),
       ));
 }

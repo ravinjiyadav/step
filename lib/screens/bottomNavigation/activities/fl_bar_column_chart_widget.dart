@@ -10,6 +10,7 @@ import 'package:intl/intl.dart';
 import 'package:step_app/screens/bottomNavigation/activities/activities_controller.dart';
 import 'package:step_app/utilities/color_utility.dart';
 import 'package:step_app/utilities/const_funtions.dart';
+import 'package:step_app/utilities/enum.dart';
 import 'package:step_app/utilities/style_utility.dart';
 import 'package:step_app/widgets/no_data_found.dart';
 
@@ -39,7 +40,8 @@ Widget flBarColumnChartWidget(ActivitiesController controller) {
                             sideTitles: SideTitles(showTitles: false)),
                         leftTitles: AxisTitles(
                             sideTitles: SideTitles(showTitles: false)),
-                        bottomTitles: AxisTitles(sideTitles: bottomTitles()),
+                        bottomTitles:
+                            AxisTitles(sideTitles: bottomTitles(controller)),
                         rightTitles: AxisTitles(sideTitles: rightTitles())),
                     borderData: FlBorderData(
                         border: const Border(
@@ -83,7 +85,7 @@ List<BarChartGroupData> getBarGroups(List<double> barChartValue) {
 
 // bottom tile
 
-bottomTitles() {
+bottomTitles(ActivitiesController controller) {
   return SideTitles(
     // reservedSize: 30,
     reservedSize: getHeight(0.0222) + 9,
@@ -91,27 +93,17 @@ bottomTitles() {
     showTitles: true,
     getTitlesWidget: (value, meta) {
       return Center(
-        child: Text(value.toInt().toString(),
+          child: Obx(
+        () => Text(
+            controller.tabSelected.value == ActivityTab.week
+                ? weekLetterList[value.toInt() - 1]
+                : monthLetterList[value.toInt() - 1],
             style: StyleUtility.ts12white300Soro),
-      );
+      ));
     },
   );
 }
 
-// leftTitles() {
-//   return SideTitles(
-//     // reservedSize: 30,
-//     reservedSize: getHeight(0.0222) + 9,
-//     interval: 1,
-//     showTitles: true,
-//     getTitlesWidget: (value, meta) {
-//       return Center(
-//         child: Text(value.toInt().toString(),
-//             style: StyleUtility.ts12white300Soro),
-//       );
-//     },
-//   );
-// }
 rightTitles() {
   bool metaGreter = false;
 
@@ -134,25 +126,18 @@ rightTitles() {
   );
 }
 
-
-// bottomTitles(MyPortfolioController _controller) {
-//   return SideTitles(
-//     // reservedSize: 30,
-//     reservedSize: getHeight(0.0222) + 9,
-//     interval: 1,
-//     showTitles: true,
-//     getTitlesWidget: (value, meta) {
-//       String text = '';
-//       text = _controller.bottomTileList[value.toInt() - 1];
-
-//       return Center(
-//         child: Text(text,
-//             style: textStyleSubTitle2()!.copyWith(
-//               color: colorWhite,
-//               fontSize: fontsizeTextStyleSubTitle2,
-//             )),
-//       );
-//     },
-//   );
-// }
-
+List weekLetterList = ['M', 'T', 'W', 'T', 'F', 'S', 'S'];
+List monthLetterList = [
+  'J',
+  'F',
+  'M',
+  'A',
+  'M',
+  'J',
+  'J',
+  'A',
+  'S',
+  'O',
+  'N',
+  'D'
+];

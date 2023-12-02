@@ -181,10 +181,7 @@ String getFormattedText(String fullText) {
 Future<void> launchUrlMetamask(String url) async {
   try {
     if (await launchUrlString(url, mode: LaunchMode.externalApplication)) {
-      var refersh =
-          await launchUrlString(url, mode: LaunchMode.externalApplication);
-
-      print('refersh--$refersh');
+      await launchUrlString(url, mode: LaunchMode.externalApplication);
     }
   } catch (err) {
     printDebugCustom('err --->$err');

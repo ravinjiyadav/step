@@ -38,20 +38,6 @@ class ConnectWalletController extends GetxController {
     isLoading.value = true;
     final Map<String, dynamic> rawData = {"hash": encryptedHash};
 
-    // ---------------------------------- test --------
-
-    // String encryptedHash = encryptAESCryptoJS(
-    //     "0x5b16a384a5514e90830d9f8428f591dc413462e7", "ASZFGKJKLASDHGHJ");
-    // print('encrypted--->$encryptedHash');
-    // return;
-
-    // final Map<String, dynamic> rawData = {
-    //   "hash":
-    //       "U2FsdGVkX1/a6c2Vb98l5YfdX1OpMa4QtN+yomFhfSlbzQqnWQFZ5FcaC8sgU3aMjFVUEQgaA6BlKjHyD9/KFA=="
-    // };
-
-    // -----------------------------------------
-
     final Map res = await NetworkCalls.applogin(rawData);
 
     if (res["success"]) {
