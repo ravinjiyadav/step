@@ -2,6 +2,7 @@
 
 import 'package:get/get.dart';
 import 'package:step_app/networking/dio_api.dart';
+import 'package:step_app/networking/uitil_function.dart';
 import 'package:url_launcher/url_launcher_string.dart';
 import 'package:walletconnect_flutter_v2/walletconnect_flutter_v2.dart';
 
@@ -33,34 +34,25 @@ class CryptoController extends GetxController {
 
     metamaskUri.value = resp1.uri.toString();
 
-    await launchUrlString(uri1.toString(),
-        mode: LaunchMode.externalApplication);
     isLoading.value = false;
+    await launchMetamaskApp(uri1.toString());
+
     final SessionData session = await resp1.session.future;
-
-    print('metamask session data ==>$session');
-
-    // if (session.requiredNamespaces!['eip155']!.chains![0].split(':')[1] !=
-    //     DioAPI.chainNo) {
-    //   showdialogApiError('Error', 'Please connect with mumbai polygon!');
-    //   metamaskUri.value = '';
-    //   return '';
-    // }
-    print(
-        'length chani ===>${session.namespaces['eip155']!.accounts.length > 1}');
-    // if (session.requiredNamespaces!['eip155']!.chains!.length > 1) {
-    // if (session.namespaces['eip155']!.accounts.length > 1) {
-    //   showdialogApiError(
-    //     'Please connect with mumbai polygon!',
-    //   );
-    //   metamaskUri.value = '';
-    //   return null;
-    // }
 
     if (session.namespaces['eip155']!.accounts.isNotEmpty) {
       return session.namespaces['eip155']!.accounts[0].split(':')[2]; // address
     }
     metamaskUri.value = '';
     return null;
+  }
+
+  Future<void> launchMetamaskApp(String uri1) async {
+    try {
+      await launchUrlString(uri1.toString(),
+          mode: LaunchMode.externalApplication);
+    } catch (e) {
+      showdialogApiError(
+          'Please Make Sure Metamask or Trustwallet app downloaded in your phone.');
+    }
   }
 }

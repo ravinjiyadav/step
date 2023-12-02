@@ -2,6 +2,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
+import 'package:step_app/networking/connectivity_plus/connectivity_plus_controller.dart';
 import 'package:step_app/screens/bottomNavigation/activities/activities_controller.dart';
 import 'package:step_app/screens/bottomNavigation/activities/fl_bar_column_chart_widget.dart';
 import 'package:step_app/utilities/color_utility.dart';
@@ -11,7 +12,7 @@ import 'package:step_app/utilities/style_utility.dart';
 
 Widget dailyStepsDetails(ActivitiesController controller) {
   return Obx(() => InkWell(
-        onTap: () {},
+        onTap: () async {},
         child: Column(
           children: [
             Align(

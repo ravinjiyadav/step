@@ -69,11 +69,7 @@ Widget profileContainer(EditProfileController controller) {
       ),
       sizedboxheight(10),
       Obx(() => InkWell(
-            onTap: () {
-              print(controller.userProfileData.value.oldEmail == ""
-                  ? true
-                  : false);
-            },
+            onTap: () {},
             child: Text(
               controller.userProfileData.value.name,
               style:

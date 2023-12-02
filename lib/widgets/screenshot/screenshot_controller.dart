@@ -43,6 +43,16 @@ class ScreenShotCaptureController extends GetxController {
   }
 }
 
+// ex
+// 1) onTap: () {
+//           screenshotController.screenShotCapture();
+//         },
+
+// 2) Obx(
+//           () => Screenshot(
+//             controller: screenshotController.screenshotController,
+//             child: SingleChildScrollView(
+
 // dialog
 
 // show dialog screenshot

@@ -78,7 +78,7 @@ class EditProfileController extends GetxController {
     // }
     // selectImagePath.value = abc.path;
     // print('pickkkkked---->${selectImagePath.value}');
-    await imagepickerController.getImageFromImagePicker(
+    selectImagePath.value = await imagepickerController.getImageFromImagePicker(
         selectCameraGallary == 1 ? ImageSource.camera : ImageSource.gallery,
         true,
         isLoading);

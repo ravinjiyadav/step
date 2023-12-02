@@ -4,6 +4,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
+import 'package:step_app/networking/connectivity_plus/connectivity_plus_controller.dart';
 import 'package:step_app/routes/app_routes.dart';
 import 'package:step_app/routes/route_name.dart';
 import 'package:step_app/user_controller/crypto_controller.dart';
@@ -23,12 +24,14 @@ void main() async {
 Future<void> dependencyInjection() async {
   final UserController userController = UserController();
   final GlobalController globalController = GlobalController();
-  final CryptoController cryptoController = CryptoController();
+  final ConnectivityPlusController connectivityPlusController =
+      ConnectivityPlusController();
 
   // Get.put(preferences, permanent: true);
   Get.put(userController, permanent: true);
   Get.put(globalController, permanent: true);
-  Get.put(cryptoController, permanent: true);
+  Get.put(connectivityPlusController, permanent: true);
+
   userController.alreadyLoginCheck();
 }
 
