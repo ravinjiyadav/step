@@ -6,7 +6,8 @@ import 'package:connectivity_plus/connectivity_plus.dart';
 import 'package:step_app/networking/connectivity_plus/no_internet_dialog.dart';
 
 class ConnectivityPlusController extends GetxController {
-  Future<bool> checkInternetConnection({bool showSnak = false}) async {
+  Future<bool> checkInternetConnection(
+      {bool showSnak = false, bool dialogAction = false}) async {
     bool isConnectedInternet = await isConnectedInertNet();
 
     if (isConnectedInternet == false) {
@@ -30,8 +31,11 @@ class ConnectivityPlusController extends GetxController {
     }
 
     bool isOnline = await hasNetwork();
+    // if (dialogAction == false) {
+    //   bool res1 = await noInternetErrorDialog();
 
-    print('isOnline network---$isOnline');
+    //   print('isOnline network---$isOnline ,res --->$res1');
+    // }
 
     return true;
   }
@@ -46,12 +50,14 @@ class ConnectivityPlusController extends GetxController {
   }
 
   Future<bool> hasNetwork() async {
-    try {
-      final result = await InternetAddress.lookup('pub.dev');
-      print('result hasNetwork--->$result');
-      return result.isNotEmpty && result[0].rawAddress.isNotEmpty;
-    } on SocketException catch (_) {
-      return false;
-    }
+    return false;
+    // try {
+
+    //   final result = await InternetAddress.lookup('google.com');
+    //   print('result hasNetwork--->$result');
+    //   return result.isNotEmpty && result[0].rawAddress.isNotEmpty;
+    // } on SocketException catch (_) {
+    //   return false;
+    // }
   }
 }

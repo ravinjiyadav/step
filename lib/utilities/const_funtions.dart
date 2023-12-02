@@ -73,13 +73,15 @@ removeFocusTwo({BuildContext? context}) {
 }
 
 Widget cachedNetworkImageCustom(String imgUrl,
-    {String errorImgUrl = '', bool fit = false}) {
+    {String errorImgUrl = '',
+    bool fit = false,
+    IconData errorIcon = Icons.error}) {
   return imgUrl == '' ||
           imgUrl == 'null' ||
           imgUrl == DioAPI.imageBaseURLMedia ||
           imgUrl == DioAPI.imageBaseURLNft
       ? errorImgUrl == ''
-          ? const Icon(Icons.error)
+          ? Icon(errorIcon)
           : Image.asset(
               errorImgUrl,
               fit: BoxFit.contain,

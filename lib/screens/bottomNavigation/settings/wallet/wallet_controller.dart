@@ -17,6 +17,11 @@ class WalletController extends GetxController {
     getWalletHistoryListApi();
   }
 
+  refreshPage() async {
+    getWalletStaticsApi();
+    getWalletHistoryListApi();
+  }
+
   Rx<WalletStatisticsModel> walletStatisticsMap = WalletStatisticsModel().obs;
   Future<void> getWalletStaticsApi() async {
     isLoading.value = true;
@@ -63,6 +68,7 @@ class WalletController extends GetxController {
     final Map res = await NetworkCalls.transfertomainwallet();
     if (res["success"]) {
       CommonMethod.showSuccessToast(msg: res["msg"] ?? "");
+      await refreshPage();
     } else {
       CommonMethod.showSuccessToast(msg: res["msg"] ?? "");
     }

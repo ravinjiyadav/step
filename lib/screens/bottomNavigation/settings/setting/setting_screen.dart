@@ -44,7 +44,7 @@ class _SettingScreenState extends State<SettingScreen> {
               height: 25.h,
             ),
             SettingTileWidget(
-              index: 1,
+              index: 0,
               title: "How its Work",
               image: ImageUtility.howToStartIcon,
               onTap: () {

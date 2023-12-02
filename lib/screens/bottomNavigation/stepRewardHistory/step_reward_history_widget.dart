@@ -36,19 +36,47 @@ Widget stepRewardList(StepRewardHistoryController controller) {
                         Row(
                           mainAxisAlignment: MainAxisAlignment.spaceBetween,
                           children: [
-                            Text(
-                              "Date",
-                              style: StyleUtility.soraRegular2F3034TextStyle
-                                  .copyWith(
-                                      color: ColorUtility.color999999,
-                                      fontSize: TextSizeUtility.textSize12.sp),
+                            Column(
+                              crossAxisAlignment: CrossAxisAlignment.start,
+                              children: [
+                                Text(
+                                  "Unique Nft Id",
+                                  style: StyleUtility.soraRegular2F3034TextStyle
+                                      .copyWith(
+                                          color: ColorUtility.color999999,
+                                          fontSize:
+                                              TextSizeUtility.textSize12.sp),
+                                ),
+                                Text(
+                                  stepRewardHistoryModel.uniqueId,
+                                  style: StyleUtility.soraRegular2F3034TextStyle
+                                      .copyWith(
+                                          color: ColorUtility.colorD0D0D0,
+                                          fontSize:
+                                              TextSizeUtility.textSize14.sp),
+                                ),
+                              ],
                             ),
-                            Text(
-                              stepRewardHistoryModel.datetime,
-                              style: StyleUtility.soraRegular2F3034TextStyle
-                                  .copyWith(
-                                      color: ColorUtility.colorD0D0D0,
-                                      fontSize: TextSizeUtility.textSize14.sp),
+                            Column(
+                              crossAxisAlignment: CrossAxisAlignment.end,
+                              children: [
+                                Text(
+                                  "Date",
+                                  style: StyleUtility.soraRegular2F3034TextStyle
+                                      .copyWith(
+                                          color: ColorUtility.color999999,
+                                          fontSize:
+                                              TextSizeUtility.textSize12.sp),
+                                ),
+                                Text(
+                                  stepRewardHistoryModel.datetime,
+                                  style: StyleUtility.soraRegular2F3034TextStyle
+                                      .copyWith(
+                                          color: ColorUtility.colorD0D0D0,
+                                          fontSize:
+                                              TextSizeUtility.textSize14.sp),
+                                ),
+                              ],
                             ),
                           ],
                         ),

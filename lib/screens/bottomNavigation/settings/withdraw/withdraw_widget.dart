@@ -6,6 +6,7 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
 import 'package:step_app/models/withdraw_model.dart';
 import 'package:step_app/screens/bottomNavigation/settings/withdraw/withdraw_controller.dart';
+import 'package:step_app/user_controller/user_controller.dart';
 import 'package:step_app/utilities/color_utility.dart';
 import 'package:step_app/utilities/const_funtions.dart';
 import 'package:step_app/utilities/style_utility.dart';
@@ -60,9 +61,11 @@ Widget withdrawContainer(WithdrawController controller) {
 Widget withdrawAddress(WithdrawController controller) {
   return SimpleTextField(
     controller: controller.withdrawAddressController,
+    readOnly: true,
+
     hintText: 'Enter Wallet Address',
     inputTextHeader: "Withdraw Address",
-    validators: validateAddressWallet,
+    // validators: validateAddressWallet,
   );
 }
 

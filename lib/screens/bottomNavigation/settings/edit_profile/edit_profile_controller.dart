@@ -1,7 +1,5 @@
 // ignore_for_file: avoid_print
 
-import 'dart:io';
-
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:image_picker/image_picker.dart';
@@ -66,25 +64,12 @@ class EditProfileController extends GetxController {
 
   // image picker
   Future<void> profilePictureOnClick() async {
-    int selectCameraGallary = await showdialogImagePickerSelect();
-
-    if (selectCameraGallary == 0) return;
-
     final ImagePickerController imagepickerController = Get.find();
 
-    // XFile? abc = await ImagePicker().pickImage(source: ImageSource.gallery);
-    // if (abc == null) {
-    //   return;
-    // }
-    // selectImagePath.value = abc.path;
-    // print('pickkkkked---->${selectImagePath.value}');
-    selectImagePath.value = await imagepickerController.getImageFromImagePicker(
-        selectCameraGallary == 1 ? ImageSource.camera : ImageSource.gallery,
-        true,
-        isLoading);
+    selectImagePath.value =
+        await imagepickerController.getImageFromImagePicker(true, isLoading);
 
     isLoading.value = false;
-    if (selectImagePath.value == '') return;
   }
 
   // update btn click

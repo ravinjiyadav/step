@@ -1,6 +1,4 @@
 // ignore_for_file: use_build_context_synchronously
-
-import 'package:connectivity_plus/connectivity_plus.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
@@ -52,10 +50,12 @@ Future<bool> noInternetErrorDialog() async {
                 onPressed: () async {
                   ConnectivityPlusController connectivityPlusController =
                       Get.find();
-                  bool res = await connectivityPlusController
-                      .checkInternetConnection(showSnak: true);
+                  bool res =
+                      await connectivityPlusController.checkInternetConnection(
+                          showSnak: true, dialogAction: true);
 
                   print('res connectivity dialog result --->$res');
+
                   Navigator.of(context).pop(true);
 
                   // final connectivityResult =

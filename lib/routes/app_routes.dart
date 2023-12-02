@@ -96,12 +96,12 @@ class Routes {
     ),
 
     GetPage(
-      name: RouteName.settingScreen,
-      page: () => const SettingScreen(),
-      popGesture: true,
-      binding: SettingBindings(),
-      showCupertinoParallax: true,
-    ),
+        name: RouteName.settingScreen,
+        page: () => const SettingScreen(),
+        popGesture: true,
+        binding: SettingBindings(),
+        showCupertinoParallax: true,
+        transition: Transition.leftToRight),
     // GetPage(
     //   name: RouteName.termConditionScreen,
     //   page: () => const TermConditionScreen(),

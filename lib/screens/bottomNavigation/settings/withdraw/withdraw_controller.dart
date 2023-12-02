@@ -3,6 +3,7 @@ import 'package:get/get.dart';
 import 'package:step_app/models/withdraw_model.dart';
 import 'package:step_app/networking/network_calls.dart';
 import 'package:step_app/networking/uitil_function.dart';
+import 'package:step_app/user_controller/user_controller.dart';
 import 'package:step_app/utilities/common_method.dart';
 import 'package:step_app/utilities/const_funtions.dart';
 
@@ -10,9 +11,12 @@ class WithdrawController extends GetxController {
   RxBool isLoading = false.obs;
   RxnNum recievedAmount = RxnNum(0);
   GlobalKey<FormState> formKey = GlobalKey();
+  final UserController userController = Get.find();
   @override
   void onInit() {
     super.onInit();
+
+    withdrawAddressController.text = userController.userData.value.bnbAddress;
 
     getWithdrawStaticAndHistoryApi();
   }
@@ -79,7 +83,7 @@ class WithdrawController extends GetxController {
 
   resetVariable() {
     isLoading.value = false;
-    withdrawAddressController.clear();
+    // withdrawAddressController.clear();
     amountcontroller.clear();
   }
 

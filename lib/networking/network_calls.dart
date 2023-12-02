@@ -74,8 +74,8 @@ class NetworkCalls {
 
       res = response.data;
     } catch (err) {
-      // printDebugCustom(
-      //     'eroor print ==> get api path ===> ${DioAPI.baseURL}$path, queryParameters ==>$queryParameter, err ==>${err.toString()}');
+      printDebugCustom(
+          'eroor print ==> get api path ===> ${DioAPI.baseURL}$path, queryParameters ==>$queryParameter, err ==>${err.toString()}');
       return res;
     }
 

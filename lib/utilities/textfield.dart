@@ -18,6 +18,7 @@ class SimpleTextField extends StatelessWidget {
       this.maxLine,
       this.inputFormatter,
       this.enabled,
+      this.readOnly,
       this.fillColor,
       this.suffixImage,
       this.inputTextHeader,
@@ -37,6 +38,7 @@ class SimpleTextField extends StatelessWidget {
   final VoidCallback? onPrefixIconTap;
   final String? suffixImage;
   final bool? enabled;
+  final bool? readOnly;
   final String? inputTextHeader;
   final TextStyle? hintStyle;
   final bool? star;
@@ -83,6 +85,7 @@ class SimpleTextField extends StatelessWidget {
                       obscureText: passwordObscure ?? false,
                       controller: controller,
                       textAlign: TextAlign.start,
+                      readOnly: readOnly ?? false,
                       keyboardType: textInputType ?? TextInputType.text,
                       maxLines: maxLine ?? 1,
                       style: inputTextStyle ??
@@ -154,7 +157,7 @@ class SimpleTextField extends StatelessWidget {
                                   ),
                                 ),
                               )
-                            : const SizedBox(),
+                            : null,
                         focusColor: Colors.white,
                       ),
                     ),

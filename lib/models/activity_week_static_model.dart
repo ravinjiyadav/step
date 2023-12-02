@@ -57,7 +57,8 @@ class ActivityWeekMonthStaticModel {
   String get hourFromMin =>
       getHourFromMinute(getDoubleFromString(inMinutes.toString()));
 
-  String get calloryBurn => "${totalSteps * 0.02} to ${totalSteps * 0.04}";
+  String get calloryBurn =>
+      "${(totalSteps * 0.02).toStringAsFixed(2)} to ${(totalSteps * 0.04).toStringAsFixed(2)}";
 }
 
 class ActivityWeekMonthListModel {
