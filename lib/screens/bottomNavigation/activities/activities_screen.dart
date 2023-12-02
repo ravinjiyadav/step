@@ -9,7 +9,7 @@ import 'package:step_app/screens/bottomNavigation/activities/activities_widget.d
 import 'package:step_app/utilities/const_funtions.dart';
 import 'package:step_app/utilities/image_utility.dart';
 import 'package:step_app/utilities/style_utility.dart';
-
+import 'package:step_app/widgets/no_data_found.dart';
 import 'package:step_app/widgets/screenshot/screenshot_controller.dart';
 
 class ActivitiesScreen extends StatefulWidget {
@@ -42,7 +42,7 @@ class _ActivitiesScreenState extends State<ActivitiesScreen> {
             //   Icons.screenshot,
             //   color: Colors.white60,
             // ),
-            child: Container(
+            child: SizedBox(
               width: 25.h,
               height: 25.h,
               child: Image.asset(
@@ -57,24 +57,31 @@ class _ActivitiesScreenState extends State<ActivitiesScreen> {
         child: Padding(
             padding: EdgeInsets.symmetric(horizontal: 16.w),
             child: Obx(
-              () => Screenshot(
-                controller: screenshotController.screenshotController,
-                child: SingleChildScrollView(
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      sizedboxheight(10.0),
-                      dailyStepsDetails(controller),
-                      sizedboxheight(20.0),
-                      tabRowactivity(controller),
-                      sizedboxheight(20.0),
-                      barChart(controller),
-                      // flchartBar()
-                      sizedboxheight(10.0),
-                      highestRecordList(controller)
-                    ],
+              () => Stack(
+                children: [
+                  Screenshot(
+                    controller: screenshotController.screenshotController,
+                    child: SingleChildScrollView(
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          sizedboxheight(10.0),
+                          dailyStepsDetails(controller),
+                          sizedboxheight(20.0),
+                          tabRowactivity(controller),
+                          sizedboxheight(20.0),
+                          barChart(controller),
+                          // flchartBar()
+                          sizedboxheight(10.0),
+                          highestRecordList(controller)
+                        ],
+                      ),
+                    ),
                   ),
-                ),
+                  Obx(() => controller.isLoadingScreenShot.value
+                      ? circleProgressIndCustomDialogBehv()
+                      : Container())
+                ],
               ),
             )),
       ),

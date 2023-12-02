@@ -51,7 +51,7 @@ class NFTDetailController extends GetxController {
 
   Future<void> buyBtnClick() async {
     if (nftPackageModelCome.value.purchased) {
-      CommonMethod.showSuccessToast(msg: "Already Purchase", isSuccess: false);
+      CommonMethod.showSuccessToast(msg: "Already Purchased", isSuccess: false);
       return;
     }
     final GlobalController globalController = Get.find();

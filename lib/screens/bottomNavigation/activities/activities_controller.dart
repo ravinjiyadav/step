@@ -42,6 +42,7 @@ class ActivitiesController extends GetxController {
 
   resetVariable() {
     isLoading.value = false;
+    isLoadingScreenShot.value = false;
     activityWeekMonthModel.value = ActivityWeekMonthStaticModel();
     tabSelected.value = ActivityTab.week;
     // amountcontroller.clear();
@@ -53,6 +54,7 @@ class ActivitiesController extends GetxController {
 
     activityWeekMonthModel.close();
     isLoading.close();
+    isLoadingScreenShot.close();
     tabSelected.close();
   }
 }

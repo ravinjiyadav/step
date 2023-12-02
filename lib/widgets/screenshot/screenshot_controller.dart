@@ -8,6 +8,7 @@ import 'package:path_provider/path_provider.dart';
 import 'package:screenshot/screenshot.dart';
 import 'package:share_plus/share_plus.dart';
 import 'package:step_app/utilities/color_utility.dart';
+import 'package:step_app/utilities/common_method.dart';
 import 'package:step_app/utilities/const_funtions.dart';
 import 'package:step_app/utilities/style_utility.dart';
 import 'package:step_app/widgets/buttons/button.dart';
@@ -19,19 +20,25 @@ class ScreenShotCaptureController extends GetxController {
   Rx<File> screenShotFile = File('').obs;
 
   Future<void> screenShotCapture(RxBool isLoading) async {
+    isLoading.value = true;
     await screenshotController
-        .capture(delay: const Duration(milliseconds: 30))
+        .capture(delay: const Duration(milliseconds: 50))
         .then((Uint8List? image) async {
       if (image != null) {
         final directory = await getApplicationDocumentsDirectory();
         final File imageFile =
             await File('${directory.path}/image.png').create();
         screenShotFile.value = imageFile;
-        Future.delayed(Duration(milliseconds: 50));
+        Future.delayed(const Duration(milliseconds: 50));
+        isLoading.value = false;
         if (screenShotFile.value.path == "") {
+          CommonMethod.showSuccessToast(
+              msg: "Please Try Again!", isSuccess: false);
+          isLoading.value = false;
           return;
         }
-        int result = await showdialogScreenShot(screenShotFile.value);
+
+        int result = await showdialogScreenShot(screenShotFile);
 
         if (result == 0 || result == 2) {
           screenShotFile.value = File('');
@@ -44,6 +51,7 @@ class ScreenShotCaptureController extends GetxController {
         await Share.shareFiles([imageFile.path]);
       }
     });
+    isLoading.value = false;
   }
 }
 
@@ -60,7 +68,7 @@ class ScreenShotCaptureController extends GetxController {
 // dialog
 
 // show dialog screenshot
-Future<int> showdialogScreenShot(File screenShotFile) async {
+Future<int> showdialogScreenShot(Rx<File> screenShotFile) async {
   final showPopUp = await showDialog(
     context: Get.context!,
     builder: (BuildContext context) {
@@ -78,7 +86,7 @@ Future<int> showdialogScreenShot(File screenShotFile) async {
           height: 250.h,
           decoration: BoxDecoration(
               border: borderCustom(), borderRadius: borderRadiuscircular(8.r)),
-          child: Image.file(screenShotFile),
+          child: Obx(() => Image.file(screenShotFile.value)),
         ),
         actionsAlignment: MainAxisAlignment.center,
         actions: <Widget>[
