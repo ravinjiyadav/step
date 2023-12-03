@@ -41,6 +41,9 @@ class ConnectivityPlusController extends GetxController {
         }
       } else {
         bool res = await noInternetErrorDialog();
+
+        print(
+            'internetConnected checkInternetConnection--> wifi off internet, dialog response--->$res');
         if (res) {
           return true;
         }

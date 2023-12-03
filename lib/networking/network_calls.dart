@@ -44,7 +44,7 @@ class NetworkCalls {
       bool internetConnected =
           await connectivityPlusController.checkInternetConnection();
 
-      printDebugCustom('internetConnected api --->$internetConnected');
+      printDebugCustom('internetConnected api get --->$internetConnected');
       final Dio? dio =
           baseUrl == 1 ? DioAPI.getDioInstance() : DioAPI.getDioInstance2();
 
@@ -97,7 +97,7 @@ class NetworkCalls {
       bool internetConnected =
           await connectivityPlusController.checkInternetConnection();
 
-      printDebugCustom('internetConnected api --->$internetConnected');
+      printDebugCustom('internetConnected api post --->$internetConnected');
       final Dio? dio =
           baseUrl == 1 ? DioAPI.getDioInstance() : DioAPI.getDioInstance2();
       await Future.delayed(Duration(milliseconds: 50));
