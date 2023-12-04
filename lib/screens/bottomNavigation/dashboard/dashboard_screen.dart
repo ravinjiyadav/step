@@ -11,6 +11,7 @@ import 'package:step_app/screens/bottomNavigation/settings/edit_profile/edit_pro
 import 'package:step_app/utilities/color_utility.dart';
 import 'package:step_app/utilities/const_funtions.dart';
 import 'package:step_app/utilities/image_utility.dart';
+import 'package:step_app/utilities/squre_progress_bar.dart';
 import 'package:step_app/utilities/style_utility.dart';
 import 'package:step_app/utilities/text_size_utility.dart';
 import 'package:step_app/widgets/buttons/custom_button.dart';
@@ -116,7 +117,7 @@ class _DashBoardScreenState extends State<DashBoardScreen> {
                                 ),
                                 Container(
                                   height: 227.h,
-                                  width: 227.w,
+                                  width: 227.h,
                                   alignment: Alignment.center,
                                   decoration: BoxDecoration(
                                     shape: BoxShape.circle,
@@ -129,69 +130,160 @@ class _DashBoardScreenState extends State<DashBoardScreen> {
                                         CrossAxisAlignment.center,
                                     mainAxisAlignment: MainAxisAlignment.center,
                                     children: [
-                                      Stack(
-                                        children: [
-                                          CircleAvatar(
-                                            backgroundColor: Colors.white,
-                                            radius: 82.0,
-                                            child: GFProgressBar(
-                                              percentage: 0.5,
-                                              fromRightToLeft: false,
-                                              lineHeight: 50.0,
-                                              circleWidth: 7.0,
-                                              onProgressChanged: (val) {},
-                                              radius: 180,
-                                              type: GFProgressType.circular,
-                                              backgroundColor:
-                                                  Colors.transparent,
-                                              linearGradient: LinearGradient(
-                                                colors: ColorUtility
-                                                    .circleGradientColor,
-                                                // begin:
-                                              ),
-                                            ),
-                                          ),
-                                          Positioned(
-                                              top: 25.h,
-                                              left: 25.w,
-                                              child: Column(
-                                                mainAxisAlignment:
-                                                    MainAxisAlignment
-                                                        .spaceBetween,
-                                                children: [
-                                                  sizedboxheight(15),
-                                                  Text(
-                                                    // "6,050",
-                                                    "${provider.totalSteps}",
-                                                    style: StyleUtility
-                                                        .ts24white600SoroFBF8FF
-                                                        .copyWith(
-                                                            color: ColorUtility
-                                                                .color0D0D0E),
-                                                  ),
-                                                  sizedboxheight(5),
-                                                  Text(
-                                                    "/10,000",
-                                                    style: StyleUtility
-                                                        .ts16white400SoroFBF8FF
-                                                        .copyWith(
-                                                            color: ColorUtility
-                                                                .color2F3034),
-                                                  ),
-                                                  sizedboxheight(10),
-                                                  Text(
-                                                    //  "450 Steps Left",
-                                                    "${10000 - provider.totalSteps} Steps Left",
-                                                    style: StyleUtility
-                                                        .ts12white400Soro
-                                                        .copyWith(
-                                                            color: ColorUtility
-                                                                .color2F3034),
-                                                  )
-                                                ],
-                                              ))
+                                      SquareProgressBar(
+                                        strokeWdth: 15,
+                                        // borderColor: Colors.green,
+                                        // borderColor:
+                                        //     ColorUtility.circleGradientColor,
+                                        borderColor:
+                                            ColorUtility.circleGradientColor1,
+
+                                        borderBgColor: [
+                                          // Colors.grey.shade100,
+                                          // Colors.grey.shade100,
+                                          // Colors.grey.shade100
+
+                                          Colors.transparent,
+                                          Colors.transparent,
+                                          Colors.transparent,
                                         ],
+                                        progress: 0.5,
+                                        child: Container(
+                                          width: 150,
+                                          height: 150,
+                                          decoration: BoxDecoration(
+                                              color: Colors.white,
+                                              borderRadius:
+                                                  borderRadiuscircular(100)),
+                                          child: Stack(
+                                            children: [
+                                              // CircleAvatar(
+                                              //   backgroundColor: Colors.white,
+                                              //   radius: 82.0,
+                                              //   child: GFProgressBar(
+                                              //     percentage: 0.5,
+                                              //     fromRightToLeft: false,
+                                              //     lineHeight: 50.0,
+                                              //     circleWidth: 7.0,
+                                              //     onProgressChanged: (val) {},
+                                              //     radius: 180,
+                                              //     type: GFProgressType.circular,
+                                              //     backgroundColor:
+                                              //         Colors.transparent,
+                                              //     linearGradient:
+                                              //         LinearGradient(
+                                              //       colors: ColorUtility
+                                              //           .circleGradientColor,
+                                              //       // begin:
+                                              //     ),
+                                              //   ),
+                                              // ),
+                                              Positioned(
+                                                  top: 25.h,
+                                                  left: 25.w,
+                                                  child: Column(
+                                                    mainAxisAlignment:
+                                                        MainAxisAlignment
+                                                            .spaceBetween,
+                                                    children: [
+                                                      sizedboxheight(15),
+                                                      Text(
+                                                        // "6,050",
+                                                        "${provider.totalSteps}",
+                                                        style: StyleUtility
+                                                            .ts24white600SoroFBF8FF
+                                                            .copyWith(
+                                                                color: ColorUtility
+                                                                    .color0D0D0E),
+                                                      ),
+                                                      sizedboxheight(5),
+                                                      Text(
+                                                        "/10,000",
+                                                        style: StyleUtility
+                                                            .ts16white400SoroFBF8FF
+                                                            .copyWith(
+                                                                color: ColorUtility
+                                                                    .color2F3034),
+                                                      ),
+                                                      sizedboxheight(10),
+                                                      Text(
+                                                        //  "450 Steps Left",
+                                                        "${10000 - provider.totalSteps} Steps Left",
+                                                        style: StyleUtility
+                                                            .ts12white400Soro
+                                                            .copyWith(
+                                                                color: ColorUtility
+                                                                    .color2F3034),
+                                                      )
+                                                    ],
+                                                  ))
+                                            ],
+                                          ),
+                                        ),
                                       ),
+                                      // Stack(
+                                      //   children: [
+                                      //     CircleAvatar(
+                                      //       backgroundColor: Colors.white,
+                                      //       radius: 82.0,
+                                      //       child: GFProgressBar(
+                                      //         percentage: 0.5,
+                                      //         fromRightToLeft: false,
+                                      //         lineHeight: 50.0,
+                                      //         circleWidth: 7.0,
+                                      //         onProgressChanged: (val) {},
+                                      //         radius: 180,
+                                      //         type: GFProgressType.circular,
+                                      //         backgroundColor:
+                                      //             Colors.transparent,
+                                      //         linearGradient: LinearGradient(
+                                      //           colors: ColorUtility
+                                      //               .circleGradientColor,
+                                      //           // begin:
+                                      //         ),
+                                      //       ),
+                                      //     ),
+                                      //     Positioned(
+                                      //         top: 25.h,
+                                      //         left: 25.w,
+                                      //         child: Column(
+                                      //           mainAxisAlignment:
+                                      //               MainAxisAlignment
+                                      //                   .spaceBetween,
+                                      //           children: [
+                                      //             sizedboxheight(15),
+                                      //             Text(
+                                      //               // "6,050",
+                                      //               "${provider.totalSteps}",
+                                      //               style: StyleUtility
+                                      //                   .ts24white600SoroFBF8FF
+                                      //                   .copyWith(
+                                      //                       color: ColorUtility
+                                      //                           .color0D0D0E),
+                                      //             ),
+                                      //             sizedboxheight(5),
+                                      //             Text(
+                                      //               "/10,000",
+                                      //               style: StyleUtility
+                                      //                   .ts16white400SoroFBF8FF
+                                      //                   .copyWith(
+                                      //                       color: ColorUtility
+                                      //                           .color2F3034),
+                                      //             ),
+                                      //             sizedboxheight(10),
+                                      //             Text(
+                                      //               //  "450 Steps Left",
+                                      //               "${10000 - provider.totalSteps} Steps Left",
+                                      //               style: StyleUtility
+                                      //                   .ts12white400Soro
+                                      //                   .copyWith(
+                                      //                       color: ColorUtility
+                                      //                           .color2F3034),
+                                      //             )
+                                      //           ],
+                                      //         ))
+                                      //   ],
+                                      // ),
                                     ],
                                   ),
                                 ),

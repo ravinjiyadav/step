@@ -1,8 +1,7 @@
 import 'dart:async';
 import 'package:flutter/services.dart';
 import 'package:get/get.dart';
-import 'package:shared_preferences/shared_preferences.dart';
-import 'package:step_app/routes/app_routes.dart';
+import 'package:step_app/user_controller/user_controller.dart';
 
 class SplashScreenController extends GetxController {
   Timer? timer;
@@ -11,7 +10,8 @@ class SplashScreenController extends GetxController {
   void onInit() {
     super.onInit();
 
-    _redirect(2500);
+    _redirect(3000);
+    // _redirect(111115500);
   }
 
   Future<void> _redirect(timemillisecond) async {
@@ -26,27 +26,11 @@ class SplashScreenController extends GetxController {
           ],
         );
 
-        await alreadyLoginCheck();
+        final UserController userController = Get.find();
+
+        await userController.alreadyLoginCheck();
       },
     );
-  }
-
-  alreadyLoginCheck() async {
-    //
-    Routes.connectWalletScreen();
-    //
-    SharedPreferences pref = await SharedPreferences.getInstance();
-
-    final bool allreadyLogin = pref.getBool('allreadyLogin') ?? false;
-
-    await Future.delayed(const Duration(milliseconds: 20));
-    if (allreadyLogin) {
-      // final UserController userController = Get.find();
-      // userController.getUserData();
-      // Routes.bottomNavigationScreen();
-    } else {
-      // Routes.loginScreen();
-    }
   }
 
   @override

@@ -1,4 +1,5 @@
 import 'package:get/get.dart';
+import 'package:step_app/networking/dio_api.dart';
 import 'package:step_app/networking/network_calls.dart';
 import 'package:step_app/networking/uitil_function.dart';
 import 'package:step_app/routes/app_routes.dart';
@@ -34,7 +35,7 @@ class ConnectWalletController extends GetxController {
     }
 
     String encryptedHash =
-        encryptAESCryptoJS(metamaskAddress, "ASZFGKJKLASDHGHJ");
+        encryptAESCryptoJS(metamaskAddress, DioAPI.encryptHashKey);
     isLoading.value = true;
     final Map<String, dynamic> rawData = {"hash": encryptedHash};
 

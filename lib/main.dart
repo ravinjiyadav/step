@@ -31,7 +31,7 @@ Future<void> dependencyInjection() async {
   Get.put(globalController, permanent: true);
   Get.put(connectivityPlusController, permanent: true);
 
-  userController.alreadyLoginCheck();
+  // userController.alreadyLoginCheck();
 }
 
 class MyApp extends StatelessWidget {
