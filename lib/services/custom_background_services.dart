@@ -137,8 +137,9 @@ void onStart(ServiceInstance service) async {
      //   if you don't using custom notification, uncomment this
         service.setForegroundNotificationInfo(
         //  title: "My App Service step ${provider.totalSteps}",
-          title: "My App Service step ",
-          content: "Updated at ${DateTime.now()}",
+          title: "Service",
+        //  content: "Updated at ${DateTime.now()}",
+          content: "",
         );
       }
     }
@@ -150,7 +151,7 @@ void onStart(ServiceInstance service) async {
 
 
   //  Provider.of<DashBoardScreenProvider>(context,listen: false);
-    print('Total step: ${NavigationService.navigatorKey.currentContext?.read<DashBoardScreenProvider>().totalSteps.toString()}');
+  //  print('Total step: ${NavigationService.navigatorKey.currentContext?.read<DashBoardScreenProvider>().totalSteps.toString()}');
     print('FLUTTER BACKGROUND SERVICE: ${DateTime.now()}');
 
     // test using external plugin
