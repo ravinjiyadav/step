@@ -2,7 +2,6 @@
 
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:get/get.dart';
 import 'package:step_app/utilities/const_funtions.dart';
 import 'package:step_app/utilities/style_utility.dart';
 

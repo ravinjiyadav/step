@@ -1,13 +1,8 @@
 // ignore_for_file: avoid_print
-
 import 'dart:io';
-import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:connectivity_plus/connectivity_plus.dart';
-import 'package:step_app/networking/connectivity_plus/no_internet_dialog.dart';
-import 'package:step_app/utilities/const_funtions.dart';
 import 'package:step_app/utilities/snakbar.dart';
-import 'package:step_app/utilities/style_utility.dart';
 
 class ConnectivityPlusController extends GetxController {
   // internet check with snakbar
@@ -50,11 +45,11 @@ class ConnectivityPlusController extends GetxController {
   //   } else {
   //     // wifi , mobile data off h
 
-  //     print('abcd wifi mob data off, dialog response before');
+  //     printDebugCustom('abcd wifi mob data off, dialog response before');
 
   //     bool res = await noInternetErrorDialog();
 
-  //     print('abcd wifi mob data off, dialog response--->$res');
+  //     printDebugCustom('abcd wifi mob data off, dialog response--->$res');
   //     if (res) {
   //       return true;
   //     }

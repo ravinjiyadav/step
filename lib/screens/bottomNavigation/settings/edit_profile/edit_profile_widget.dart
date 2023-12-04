@@ -156,7 +156,7 @@ Widget bioTextFieldEditProfile(EditProfileController controller) {
           ),
           errorBorder: OutlineInputBorder(
             borderRadius: BorderRadius.circular(4.r),
-            borderSide: BorderSide(
+            borderSide: const BorderSide(
               color: ColorUtility.color999999,
             ),
           ),

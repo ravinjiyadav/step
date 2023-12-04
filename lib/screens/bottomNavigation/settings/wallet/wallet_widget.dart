@@ -133,7 +133,7 @@ Widget stepMintWallet(WalletController controller) {
               ),
               sizedboxWidth(10),
               Text(
-                "${controller.walletStatisticsMap.value.stepBalance}",
+                controller.walletStatisticsMap.value.stepBalance,
                 style: StyleUtility.ts18white600SoroFBFBFF
                     .copyWith(color: ColorUtility.colorFFFFF),
               ),

@@ -106,7 +106,7 @@ Widget nftRewardList(List<ClaimNftRewardListModel> dataList) {
             ListView.builder(
                 itemCount: dataList.length,
                 shrinkWrap: true,
-                physics: NeverScrollableScrollPhysics(),
+                physics: const NeverScrollableScrollPhysics(),
                 itemBuilder: (context, i) {
                   ClaimNftRewardListModel data = dataList[i];
                   return Container(

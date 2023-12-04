@@ -226,7 +226,7 @@ class _MatchingBonusScreenState extends State<MatchingBonusScreen> {
                                   onTap: () {
                                     setState(() {
                                       isSelect = 2;
-                                      print("isSelect $isSelect");
+                                      // printDebugCustom("isSelect $isSelect");
                                     });
                                   },
                                   child: Container(
@@ -266,7 +266,7 @@ class _MatchingBonusScreenState extends State<MatchingBonusScreen> {
                                   onTap: () {
                                     setState(() {
                                       isSelect = 3;
-                                      print("isSelect $isSelect");
+                                      // printDebugCustom("isSelect $isSelect");
                                     });
                                   },
                                   child: Container(
@@ -504,17 +504,15 @@ Widget nodes(List<MatchingBonusNodeModel> dataList) {
                     GestureDetector(
                         onTap: () async {
                           await Clipboard.setData(
-                              ClipboardData(text: data.bnbAddress ?? ""));
+                              ClipboardData(text: data.bnbAddress));
                           showToast("Copied ${data.bnbAddress}",
                               color: Colors.green);
                           // copied successfully
                         },
-                        child: Container(
-                          child: Icon(
-                            Icons.copy,
-                            size: 20,
-                            color: ColorUtility.colorFFFFF,
-                          ),
+                        child: Icon(
+                          Icons.copy,
+                          size: 20,
+                          color: ColorUtility.colorFFFFF,
                         ))
                   ],
                 ),

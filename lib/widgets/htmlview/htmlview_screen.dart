@@ -64,7 +64,7 @@ class HtmlViewScreen extends StatelessWidget {
                     // },
 
                     // this callback will be triggered when user taps a link
-                    // onTapUrl: (url) => print('tapped $url'),
+                    // onTapUrl: (url) => printDebugCustom('tapped $url'),
 
                     // select the render mode for HTML body
                     // by default, a simple `Column` is rendered

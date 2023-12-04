@@ -11,7 +11,6 @@ import 'package:step_app/utilities/common_method.dart';
 import 'package:step_app/utilities/const_funtions.dart';
 import 'package:step_app/widgets/imagepicker/image_picker_controller.dart';
 import 'package:dio/dio.dart' as dio;
-import 'package:path/path.dart';
 
 class EditProfileController extends GetxController {
   RxBool isLoading = false.obs;

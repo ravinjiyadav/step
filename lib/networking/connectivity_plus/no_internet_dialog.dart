@@ -12,7 +12,7 @@
 // // show dialog screenshot
 // Future<bool> noInternetErrorDialog() async {
 //   if (alertDiloagInternetOpen == true) {
-//     print('dilaog get.back run');
+//     printDebugCustom('dilaog get.back run');
 //     Get.back();
 //   }
 //   alertDiloagInternetOpen = true;

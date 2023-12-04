@@ -150,7 +150,7 @@ Widget recentPurchase(List<NftPackageHistoryModel> dataList) {
           physics: NeverScrollableScrollPhysics(),
           itemBuilder: (context, i) {
             NftPackageHistoryModel data = dataList[i];
-            String formattedText = getFormattedText(data.purchaseBy);
+            // String formattedText = getFormattedText(data.purchaseBy);
 
             return Container(
               // height: 208,
@@ -308,18 +308,16 @@ Widget recentPurchase(List<NftPackageHistoryModel> dataList) {
                                 ),
                                 GestureDetector(
                                     onTap: () async {
-                                      await Clipboard.setData(ClipboardData(
-                                          text: data.purchaseBy ?? ""));
+                                      await Clipboard.setData(
+                                          ClipboardData(text: data.purchaseBy));
                                       showToast("Copied ${data.purchaseBy}",
                                           color: Colors.green);
                                       // copied successfully
                                     },
-                                    child: Container(
-                                      child: Icon(
-                                        Icons.copy,
-                                        size: 20,
-                                        color: ColorUtility.colorFFFFF,
-                                      ),
+                                    child: Icon(
+                                      Icons.copy,
+                                      size: 20,
+                                      color: ColorUtility.colorFFFFF,
                                     ))
                               ],
                             ),
