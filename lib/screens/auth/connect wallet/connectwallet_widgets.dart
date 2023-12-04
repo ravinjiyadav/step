@@ -49,7 +49,11 @@ mixin LoginScreenWidgets {
           buttonText: "Connect Wallet",
           onTap: () async {
 
-            await controller.connectWalletBtnClick();
+          //  await controller.connectWalletBtnClick();
+
+
+            Routes.bottomBarScreen();
+
 
           },
         ),

@@ -1,11 +1,13 @@
 import 'package:flutter/cupertino.dart';
 import 'dart:async';
 import 'package:flutter/material.dart';
+import 'package:flutter_background_service/flutter_background_service.dart';
 import 'package:pedometer/pedometer.dart';
 import 'package:permission_handler/permission_handler.dart';
 import 'package:step_app/networking/network_calls.dart';
 import 'package:step_app/networking/uitil_function.dart';
 import 'package:step_app/screens/bottomNavigation/dashboard/model/start_walk_model.dart';
+import 'package:step_app/services/custom_background_services.dart';
 import 'package:step_app/utilities/common_method.dart';
 import 'package:step_app/widgets/snakbar_toast.dart';
 
@@ -47,12 +49,7 @@ class DashBoardScreenProvider extends ChangeNotifier {
   int walkMinutes = 0; // 360 minutes
   int walkSeconds = 0;
 
-
-
   bool isStatButtonLoading = true;
-
-
-
 
   DashBoardScreenProvider() {
     print("Provider init called");
@@ -89,6 +86,10 @@ class DashBoardScreenProvider extends ChangeNotifier {
       } else {
         showdialogApiError(value.msg ?? "");
       }
+    }).onError((error, stackTrace) {
+      isLoading = false;
+
+      notifyListeners();
     });
 
     isLoading = false;
@@ -99,7 +100,7 @@ class DashBoardScreenProvider extends ChangeNotifier {
   Future<void> startWalkApi({
     required ValueChanged<String> onSuccess,
     required ValueChanged<String> onFailure,
-}) async {
+  }) async {
     startWalkModel = StartWalkModel();
     startTime = DateTime.now();
     newWalkStep = 0;
@@ -134,7 +135,6 @@ class DashBoardScreenProvider extends ChangeNotifier {
     print("startTime $startTime");
     print("stopTime $stopTimeForApi");
 
-
     String binaryString1 = (newWalkStep * 18).toRadixString(2);
     String binaryString2 = (newWalkStep * 25).toRadixString(2);
 
@@ -151,15 +151,9 @@ class DashBoardScreenProvider extends ChangeNotifier {
           showdialogApiError(value.msg ?? "");
 
           ///Here sqlite use
-
-
-
         }
       }
-    }).onError((error, stackTrace) {
-
-
-    });
+    }).onError((error, stackTrace) {});
 
     notifyListeners();
   }
@@ -231,27 +225,24 @@ class DashBoardScreenProvider extends ChangeNotifier {
   onStartButtonClick({
     required ValueChanged<String> onSuccess,
     required ValueChanged<String> onFailure,
-}) async {
+  }) async {
     if (await checkPermission() == true) {
       // Start Api call and set timer and send walk data timer
 
       isStatButtonLoading = true;
       notifyListeners();
-      startWalkApi(onFailure: (msg){
-
+      startWalkApi(onFailure: (msg) {
         onFailure.call("");
-      },
-          onSuccess: (msg){
-
+      }, onSuccess: (msg) {
         onSuccess.call("");
-          });
+      });
     } else {
       showToast(
           "Go to Your App Setting and allow physical activity permission to start walk.");
     } // check permission and start pedometer
   }
 
-  setDataAfterStartWalkSuccess() {
+  setDataAfterStartWalkSuccess() async {
     startWalkTimer(); // For show time on dashboard screen
 
     // set walking
@@ -270,7 +261,12 @@ class DashBoardScreenProvider extends ChangeNotifier {
 
       stopWalkApi(stopTime, "timer");
     });
+
+
+
   }
+
+
 
   onStopButtonClick() {
     apiTimerForSendWalkData?.cancel();
