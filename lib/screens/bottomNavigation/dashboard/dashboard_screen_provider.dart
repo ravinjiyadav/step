@@ -105,8 +105,6 @@ class DashBoardScreenProvider extends ChangeNotifier {
     startTime = DateTime.now();
     newWalkStep = 0;
 
-    print("Dashboard Api is called");
-
     await NetworkCalls.startWalkApi().then((value) {
       if (value.success == true) {
         startWalkModel = value;
@@ -129,7 +127,7 @@ class DashBoardScreenProvider extends ChangeNotifier {
 
   stopWalkApi(DateTime? stopTimeForApi, String from) async {
     // stopTimeforApi = DateTime.now();
-    print("Dashboard Api is called");
+
     print("Walk id ${startWalkModel?.data?.walkId ?? 0}");
     print("New steps $newWalkStep");
     print("startTime $startTime");
