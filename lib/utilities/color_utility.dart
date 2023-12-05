@@ -13,11 +13,7 @@ class ColorUtility {
     ColorUtility.color5C65E1.withOpacity(0.7),
     ColorUtility.colorC8219C.withOpacity(0.3),
   ];
-  static List<Color> circleGradientColor1 = [
-    ColorUtility.color5C65E1.withOpacity(0.4),
-    ColorUtility.colorC8219C.withOpacity(0.3),
-    ColorUtility.color53CFD2.withOpacity(0.3),
-  ];
+
   static List<Color> blueGradientColorDisable = [
     ColorUtility.color53CFD2.withOpacity(0.5),
     ColorUtility.color5C65E1.withOpacity(0.5),
