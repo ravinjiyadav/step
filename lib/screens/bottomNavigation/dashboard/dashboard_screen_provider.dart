@@ -1,17 +1,15 @@
 import 'package:flutter/cupertino.dart';
 import 'dart:async';
 import 'package:flutter/material.dart';
-import 'package:flutter_background_service/flutter_background_service.dart';
 import 'package:pedometer/pedometer.dart';
 import 'package:permission_handler/permission_handler.dart';
 import 'package:step_app/networking/network_calls.dart';
 import 'package:step_app/networking/uitil_function.dart';
 import 'package:step_app/screens/bottomNavigation/dashboard/model/start_walk_model.dart';
-import 'package:step_app/services/custom_background_services.dart';
 import 'package:step_app/utilities/common_method.dart';
 import 'package:step_app/widgets/snakbar_toast.dart';
-
 import 'model/dashboard_data_model.dart';
+
 
 class DashBoardScreenProvider extends ChangeNotifier {
   late Stream<StepCount> _stepCountStream;
@@ -27,9 +25,6 @@ class DashBoardScreenProvider extends ChangeNotifier {
 
   bool isWalking = false;
   bool isGetInitialValue = false;
-
-  // int pedometerInitialValue = 0;
-  ////////
 
   Timer? apiTimerForSendWalkData;
 
@@ -48,6 +43,7 @@ class DashBoardScreenProvider extends ChangeNotifier {
   int walkHours = 0;
   int walkMinutes = 0; // 360 minutes
   int walkSeconds = 0;
+  int totalMinutes = 0;
 
   bool isStatButtonLoading = true;
 
@@ -119,6 +115,11 @@ class DashBoardScreenProvider extends ChangeNotifier {
         onFailure.call("");
         showdialogApiError(value.msg ?? "");
       }
+    }).onError((error, stackTrace){
+
+      isStatButtonLoading = false;
+      notifyListeners();
+
     });
     isStatButtonLoading = false;
 
@@ -126,7 +127,6 @@ class DashBoardScreenProvider extends ChangeNotifier {
   }
 
   stopWalkApi(DateTime? stopTimeForApi, String from) async {
-    // stopTimeforApi = DateTime.now();
 
     print("Walk id ${startWalkModel?.data?.walkId ?? 0}");
     print("New steps $newWalkStep");
@@ -138,7 +138,6 @@ class DashBoardScreenProvider extends ChangeNotifier {
 
     await NetworkCalls.stopWalkApi({
       "id": startWalkModel?.data?.walkId ?? 0,
-      //  "step_count": newWalkStep,
       "step_count": [binaryString1, binaryString2],
       "start": startTime.toString() ?? "",
       "stop": stopTimeForApi.toString() ?? ""
@@ -167,8 +166,7 @@ class DashBoardScreenProvider extends ChangeNotifier {
   }
 
   setWalkTime() {
-    int totalMinutes =
-        int.parse(dashboardDataModel?.data?.totalDuration ?? "0");
+    totalMinutes = int.parse(dashboardDataModel?.data?.totalDuration ?? "0");
     walkHours = totalMinutes ~/ 60; // ~ is the integer division operator
     walkMinutes = totalMinutes % 60; // 360 minutes
     walkSeconds = 0;
@@ -272,6 +270,13 @@ class DashBoardScreenProvider extends ChangeNotifier {
     oldCompleteSteps = totalSteps;
     walkTimer?.cancel(); //Stop walk timer
 
+    ///set Total minutes for onResume logic
+    totalMinutes = (walkHours*60) +walkMinutes;
+
+
+
+
+
     stopTime = DateTime.now();
 
     stopWalkApi(stopTime, "StopButtonClick");
@@ -294,6 +299,50 @@ class DashBoardScreenProvider extends ChangeNotifier {
       print("calculatedStep $newWalkStep");
     }
     notifyListeners();
+  }
+
+  void onResumeApp(){
+
+    if(isWalking == true){
+
+
+      DateTime now = DateTime.now();
+
+      // Calculate the difference
+      Duration difference = now.difference(startTime!);
+
+      // Extract hours and minutes from the difference
+      int totalHours = difference.inHours;
+      int remainingMinutes = difference.inMinutes.remainder(60);
+      int remainingSecond = difference.inSeconds.remainder(60);
+
+      print('Timer set walk is running');
+
+
+
+      int hour =   difference.inHours;
+      int minutes =  difference.inMinutes.remainder(60);
+      int second =  difference.inSeconds.remainder(60);
+
+
+      int totalDiffMinutes = (hour*60) + minutes;
+
+      walkHours = (totalMinutes + totalDiffMinutes) ~/ 60; // ~ is the integer division operator
+      walkMinutes = (totalMinutes + totalDiffMinutes) % 60; // 360 minutes
+      walkSeconds = second;
+
+
+      notifyListeners();
+
+      print("Total Minutes ${totalMinutes}");
+
+
+    }
+
+
+
+
+
   }
 
   void onPedestrianStatusChanged(PedestrianStatus event) {

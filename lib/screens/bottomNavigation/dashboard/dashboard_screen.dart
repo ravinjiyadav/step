@@ -19,7 +19,7 @@ import 'package:step_app/utilities/text_size_utility.dart';
 import 'package:step_app/widgets/buttons/custom_button.dart';
 import 'package:step_app/widgets/snakbar_toast.dart';
 
-DashBoardScreenProvider dashBoardScreenProviderGlobal = DashBoardScreenProvider();
+//DashBoardScreenProvider dashBoardScreenProviderGlobal =DashBoardScreenProvider();
 
 class DashBoardScreen extends StatefulWidget {
   const DashBoardScreen({Key? key}) : super(key: key);
@@ -28,20 +28,25 @@ class DashBoardScreen extends StatefulWidget {
   State<DashBoardScreen> createState() => _DashBoardScreenState();
 }
 
-class _DashBoardScreenState extends State<DashBoardScreen> {
+class _DashBoardScreenState extends State<DashBoardScreen> with WidgetsBindingObserver{
+
+  DashBoardScreenProvider dashBoardScreenProviderGlobal =DashBoardScreenProvider();
   @override
   void initState() {
     // TODO: implement initState
     super.initState();
+
+    WidgetsBinding.instance!.addObserver(this);
+
     context.read<DashBoardScreenProvider>().dashboardApiCallOrNot();
 
     dashBoardScreenProviderGlobal = context.read<DashBoardScreenProvider>();
 
+
+
     //  DashBoardScreenProvider dashBoardScreenProvider = DashBoardScreenProvider();
 
-    dashBoardScreenProviderGlobal =
-        Provider.of<DashBoardScreenProvider>(context, listen: false);
-    print("Total steps is ${dashBoardScreenProviderGlobal.totalSteps}");
+
     //  print("Total steps is ${context.read<DashBoardScreenProvider>().totalSteps}");
     // print("Total steps is ${Provider.of<DashBoardScreenProvider>(context,listen: false).totalSteps}");
   }
@@ -256,26 +261,8 @@ class _DashBoardScreenState extends State<DashBoardScreen> {
                                   SizedBox(
                                     height: 24.h,
                                   ),
-                                  // CustomButton(buttonText: "Start"),
-                                  // SizedBox(
-                                  //   height: 24.h,
-                                  // ),
-                                  // Container(
-                                  //   height: 48,
-                                  //   alignment: Alignment.center,
-                                  //   width: 343.w,
-                                  //   decoration: BoxDecoration(
-                                  //       color: ColorUtility.colorFBF8FF,
-                                  //       borderRadius: BorderRadius.circular(8.0)),
-                                  //   child: Text(
-                                  //     "Stop",
-                                  //     style: StyleUtility.soraRegular2F3034TextStyle.copyWith(
-                                  //         color: ColorUtility.colorFC2E2E,
-                                  //         fontSize: TextSizeUtility.textSize16),
-                                  //   ),
-                                  // ),
 
-                                  /// Temp code Start
+                                  /// Temp code  Pedestrian Start
 
                                   // Text(
                                   //   'Pedestrian Status',
@@ -308,7 +295,7 @@ class _DashBoardScreenState extends State<DashBoardScreen> {
                                   //   height: 20.h,
                                   // ),
 
-                                  /// Temp code End
+                                  /// Temp code Pedestrian End
 
                                   provider.isWalking == false
                                       ? CustomButton(
@@ -323,7 +310,8 @@ class _DashBoardScreenState extends State<DashBoardScreen> {
                                                   onSuccess: (msg) async {
                                                 Navigator.pop(context);
 
-                                                print("Total step when call ${provider?.totalSteps}");
+                                                print(
+                                                    "Total step when call ${provider?.totalSteps}");
 
                                                 // await initializeService();
 
@@ -332,8 +320,6 @@ class _DashBoardScreenState extends State<DashBoardScreen> {
 
                                                 service
                                                     .startService(); // start send data services
-
-
                                               }, onFailure: (msg) {
                                                 Navigator.pop(context);
                                               });
@@ -355,11 +341,10 @@ class _DashBoardScreenState extends State<DashBoardScreen> {
                                                   .onStopButtonClick(); // Cancel the timer if it's running
                                             });
 
-                                            final service = FlutterBackgroundService();
+                                            final service =
+                                                FlutterBackgroundService();
 
-                                              service.invoke("stopService");
-
-
+                                            service.invoke("stopService");
                                           },
                                           child: Container(
                                             height: 48,
@@ -400,6 +385,28 @@ class _DashBoardScreenState extends State<DashBoardScreen> {
               ),
             )));
   }
+
+  @override
+  void didChangeAppLifecycleState(AppLifecycleState state) {
+    if (state == AppLifecycleState.resumed) {
+      // Handle onResume event
+      print('App has resumed');
+      print('App has resumed ${dashBoardScreenProviderGlobal.totalSteps}');
+
+
+      dashBoardScreenProviderGlobal.onResumeApp();
+
+
+    }
+  }
+
+
+  @override
+  void dispose() {
+    WidgetsBinding.instance.removeObserver(this);
+    super.dispose();
+  }
+
 }
 
 Widget containerTimer(text, color, textName) {
@@ -427,4 +434,7 @@ Widget containerTimer(text, color, textName) {
       )
     ],
   );
+
+
+
 }

@@ -33,7 +33,6 @@ class _ActivitiesScreenState extends State<ActivitiesScreen> {
 
 
 
-    print("Total steps is ${dashBoardScreenProviderGlobal.totalSteps}");
     print("Total steps is ${context.read<DashBoardScreenProvider>().totalSteps}");
 
     print('Total step: ${NavigationService.navigatorKey.currentContext?.read<DashBoardScreenProvider>().totalSteps.toString()}');
