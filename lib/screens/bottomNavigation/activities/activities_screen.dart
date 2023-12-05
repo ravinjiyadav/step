@@ -38,17 +38,18 @@ class _ActivitiesScreenState extends State<ActivitiesScreen> {
               screenshotController
                   .screenShotCapture(controller.isLoadingScreenShot);
             },
-            // child: const Icon(
-            //   Icons.screenshot,
-            //   color: Colors.white60,
-            // ),
-            child: SizedBox(
-              width: 25.h,
-              height: 25.h,
-              child: Image.asset(
-                ImageUtility.camera,
-              ),
+            child: const Icon(
+              Icons.share,
+              color: Colors.white60,
             ),
+            // child:
+            //  SizedBox(
+            //   width: 25.h,
+            //   height: 25.h,
+            //   child: Image.asset(
+            //     ImageUtility.s,
+            //   ),
+            // ),
           ),
           sizedboxWidth(20)
         ],

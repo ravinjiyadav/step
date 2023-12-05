@@ -71,5 +71,10 @@ class ImageUtility {
   static const String depositIcon = 'assets/icons/deposit_icon.png';
   static const String coinIcon = 'assets/icons/coin_icon.png';
   static const String howToStartIcon = 'assets/icons/how_to_start_icon.png';
+  static const String matchingBonusIcon =
+      'assets/icons/matching_bonus_icon.png';
+  static const String referralBonusIcon =
+      'assets/icons/referral_bonus_icon.png';
+  static const String stepRewardIcon = 'assets/icons/step_reward_icon.png';
   static const String screenshotIcon = 'assets/icons/screenshot.jpg';
 }

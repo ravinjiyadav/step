@@ -69,6 +69,10 @@ class WalletScreen extends StatelessWidget {
                                 child: Row(
                                   children: [
                                     statics(
+                                        "${controller.walletStatisticsMap.value.stepReward} MNT",
+                                        "Step Reward"),
+                                    sizedboxWidth(5),
+                                    statics(
                                         "\$${controller.walletStatisticsMap.value.referralAmount}",
                                         "Referral Earning"),
                                     sizedboxWidth(5),
@@ -76,9 +80,6 @@ class WalletScreen extends StatelessWidget {
                                         "\$${controller.walletStatisticsMap.value.matchingAmount}",
                                         "Matching Bonus"),
                                     sizedboxWidth(5),
-                                    statics(
-                                        "${controller.walletStatisticsMap.value.stepReward} MNT",
-                                        "Step Reward"),
                                   ],
                                 ),
                               ),

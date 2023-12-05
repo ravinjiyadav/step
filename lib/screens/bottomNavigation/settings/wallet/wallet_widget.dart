@@ -212,28 +212,34 @@ Widget statics(text, buttonText) {
         Text(text,
             style: StyleUtility.ts14white400Soro.copyWith(
                 color: ColorUtility.color0D0D0E, fontWeight: FontWeight.w700)),
-        Container(
-          height: 50.h,
-          // width: 115.w,
-          decoration: BoxDecoration(
-            gradient: LinearGradient(colors: ColorUtility.blueGradientColor),
-            borderRadius: BorderRadius.circular(4),
-          ),
-          child: ElevatedButton(
-              onPressed: () {},
-              style: ElevatedButton.styleFrom(
-                backgroundColor: Colors.transparent,
-                shadowColor: const Color.fromARGB(0, 89, 51, 51),
-                shape: RoundedRectangleBorder(
-                    borderRadius: BorderRadius.circular(8)),
-              ),
-              child: Text(
-                buttonText,
-                maxLines: 1,
-                style: StyleUtility.soraRegularWhiteTextStyle
-                    .copyWith(fontSize: TextSizeUtility.textSize14.sp),
-              )),
+
+        Text(
+          buttonText,
+          style: StyleUtility.soraRegularWhiteTextStyle
+              .copyWith(fontSize: TextSizeUtility.textSize14.sp),
         )
+        // Container(
+        //   height: 50.h,
+        //   // width: 115.w,
+        //   decoration: BoxDecoration(
+        //     gradient: LinearGradient(colors: ColorUtility.blueGradientColor),
+        //     borderRadius: BorderRadius.circular(4),
+        //   ),
+        //   child: ElevatedButton(
+        //       onPressed: () {},
+        //       style: ElevatedButton.styleFrom(
+        //         backgroundColor: Colors.transparent,
+        //         shadowColor: const Color.fromARGB(0, 89, 51, 51),
+        //         shape: RoundedRectangleBorder(
+        //             borderRadius: BorderRadius.circular(8)),
+        //       ),
+        //       child: Text(
+        //         buttonText,
+        //         maxLines: 1,
+        //         style: StyleUtility.soraRegularWhiteTextStyle
+        //             .copyWith(fontSize: TextSizeUtility.textSize14.sp),
+        //       )),
+        // )
       ],
     ),
   );
