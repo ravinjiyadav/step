@@ -8,11 +8,11 @@ import 'package:step_app/networking/dio_api.dart';
 import 'package:step_app/screens/bottomNavigation/dashboard/dashboard_screen_provider.dart';
 import 'package:step_app/routes/app_routes.dart';
 import 'package:step_app/screens/bottomNavigation/settings/edit_profile/edit_profile_controller.dart';
+import 'package:step_app/utilities/circular_progress_bar.dart';
 import 'package:step_app/utilities/color_utility.dart';
 import 'package:step_app/utilities/common_method.dart';
 import 'package:step_app/utilities/const_funtions.dart';
 import 'package:step_app/utilities/image_utility.dart';
-import 'package:step_app/utilities/squre_progress_bar.dart';
 import 'package:step_app/utilities/style_utility.dart';
 import 'package:step_app/utilities/text_size_utility.dart';
 import 'package:step_app/widgets/buttons/custom_button.dart';
@@ -126,25 +126,16 @@ class _DashBoardScreenState extends State<DashBoardScreen> {
                                         CrossAxisAlignment.center,
                                     mainAxisAlignment: MainAxisAlignment.center,
                                     children: [
-                                      SquareProgressBar(
-                                        strokeWdth: 15,
-                                        // borderColor: Colors.green,
-                                        // borderColor:
-                                        //     ColorUtility.circleGradientColor,
-                                        borderColor:
-                                            ColorUtility.circleGradientColor1,
-
-                                        borderBgColor: [
-                                          // Colors.grey.shade100,
-                                          // Colors.grey.shade100,
-                                          // Colors.grey.shade100
-
-                                          Colors.transparent,
-                                          Colors.transparent,
-                                          Colors.transparent,
-                                        ],
-                                        progress: 0.5,
+                                      // testWidget(20),
+                                      CustomPaint(
+                                        foregroundPainter: MyPainter(
+                                            lineColor: Colors.transparent,
+                                            completeColor: ColorUtility
+                                                .circleGradientColor,
+                                            completePercent: 80,
+                                            width: 8.0.sp),
                                         child: Container(
+                                          margin: EdgeInsets.all(3.sp),
                                           width: 150,
                                           height: 150,
                                           decoration: BoxDecoration(
@@ -153,27 +144,7 @@ class _DashBoardScreenState extends State<DashBoardScreen> {
                                                   borderRadiuscircular(100)),
                                           child: Stack(
                                             children: [
-                                              // CircleAvatar(
-                                              //   backgroundColor: Colors.white,
-                                              //   radius: 82.0,
-                                              //   child: GFProgressBar(
-                                              //     percentage: 0.5,
-                                              //     fromRightToLeft: false,
-                                              //     lineHeight: 50.0,
-                                              //     circleWidth: 7.0,
-                                              //     onProgressChanged: (val) {},
-                                              //     radius: 180,
-                                              //     type: GFProgressType.circular,
-                                              //     backgroundColor:
-                                              //         Colors.transparent,
-                                              //     linearGradient:
-                                              //         LinearGradient(
-                                              //       colors: ColorUtility
-                                              //           .circleGradientColor,
-                                              //       // begin:
-                                              //     ),
-                                              //   ),
-                                              // ),
+
                                               Positioned(
                                                   top: 25.h,
                                                   left: 25.w,
@@ -217,69 +188,6 @@ class _DashBoardScreenState extends State<DashBoardScreen> {
                                           ),
                                         ),
                                       ),
-                                      // Stack(
-                                      //   children: [
-                                      //     CircleAvatar(
-                                      //       backgroundColor: Colors.white,
-                                      //       radius: 82.0,
-                                      //       child: GFProgressBar(
-                                      //         percentage: 0.5,
-                                      //         fromRightToLeft: false,
-                                      //         lineHeight: 50.0,
-                                      //         circleWidth: 7.0,
-                                      //         onProgressChanged: (val) {},
-                                      //         radius: 180,
-                                      //         type: GFProgressType.circular,
-                                      //         backgroundColor:
-                                      //             Colors.transparent,
-                                      //         linearGradient: LinearGradient(
-                                      //           colors: ColorUtility
-                                      //               .circleGradientColor,
-                                      //           // begin:
-                                      //         ),
-                                      //       ),
-                                      //     ),
-                                      //     Positioned(
-                                      //         top: 25.h,
-                                      //         left: 25.w,
-                                      //         child: Column(
-                                      //           mainAxisAlignment:
-                                      //               MainAxisAlignment
-                                      //                   .spaceBetween,
-                                      //           children: [
-                                      //             sizedboxheight(15),
-                                      //             Text(
-                                      //               // "6,050",
-                                      //               "${provider.totalSteps}",
-                                      //               style: StyleUtility
-                                      //                   .ts24white600SoroFBF8FF
-                                      //                   .copyWith(
-                                      //                       color: ColorUtility
-                                      //                           .color0D0D0E),
-                                      //             ),
-                                      //             sizedboxheight(5),
-                                      //             Text(
-                                      //               "/10,000",
-                                      //               style: StyleUtility
-                                      //                   .ts16white400SoroFBF8FF
-                                      //                   .copyWith(
-                                      //                       color: ColorUtility
-                                      //                           .color2F3034),
-                                      //             ),
-                                      //             sizedboxheight(10),
-                                      //             Text(
-                                      //               //  "450 Steps Left",
-                                      //               "${10000 - provider.totalSteps} Steps Left",
-                                      //               style: StyleUtility
-                                      //                   .ts12white400Soro
-                                      //                   .copyWith(
-                                      //                       color: ColorUtility
-                                      //                           .color2F3034),
-                                      //             )
-                                      //           ],
-                                      //         ))
-                                      //   ],
-                                      // ),
                                     ],
                                   ),
                                 ),
@@ -399,44 +307,9 @@ class _DashBoardScreenState extends State<DashBoardScreen> {
 
                                 /// Temp code End
 
-                                provider.isWalking == false
-                                    ? CustomButton(
-                                        onTap: () {
-                                          if (provider.getTotalWalKedTime() <
-                                              360) {
-                                            // for 6 hour
-                                            provider.onStartButtonClick();
-                                            setState(() {});
-                                          } else {
-                                            showToast(
-                                                "You can not start walk your time limit have fulled for today.");
-                                          }
-                                        },
-                                        buttonText: "Start")
-                                    : const SizedBox(),
 
-                                provider.isWalking == true
-                                    ? GestureDetector(
-                                        onTap: () {
-                                          setState(() {
-                                            provider
-                                                .onStopButtonClick(); // Cancel the timer if it's running
-                                          });
-                                        },
-                                        child: Container(
-                                          height: 48,
-                                          alignment: Alignment.center,
-                                          width: 343.w,
-                                          decoration: BoxDecoration(
-                                              color: ColorUtility.colorFBF8FF,
-                                              borderRadius:
-                                                  BorderRadius.circular(8.0)),
-                                          child: Text(
-                                            "Stop",
-                                            style: StyleUtility.ts14white400Soro
-                                                .copyWith(color: Colors.red)),
-                                  ),
-                      ),
+
+
 
                                   SizedBox(
                                     height: 20.h,
@@ -505,8 +378,7 @@ class _DashBoardScreenState extends State<DashBoardScreen> {
                                                           .textSize16),
                                             ),
                                           ),
-                                        ),
-                                      )
+                                        )
                                     : const SizedBox(),
 
                                 // SizedBox(
