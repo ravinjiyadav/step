@@ -76,24 +76,28 @@ class Routes {
       binding: SignUpBinding(),
       showCupertinoParallax: true,
     ),
-    // GetPage(
-    //   name: RouteName.bottomBarScreen,
-    //   page: () => const BottomNavigationScreen(),
-    //   popGesture: true,
-    //   binding: BottomNavBarBindings(),
-    //   showCupertinoParallax: true,
-    // ),
+
 
     GetPage(
       name: RouteName.bottomBarScreen,
-      page: () => ChangeNotifierProvider(
-        create: (context) => DashBoardScreenProvider(),
-        child: BottomNavigationScreen(),
-      ),
+      page: () => const BottomNavigationScreen(),
       popGesture: true,
       binding: BottomNavBarBindings(),
       showCupertinoParallax: true,
     ),
+
+    // GetPage(
+    //   name: RouteName.bottomBarScreen,
+    //   page: () => ChangeNotifierProvider(
+    //     create: (context) => DashBoardScreenProvider(),
+    //     child: BottomNavigationScreen(),
+    //   ),
+    //   popGesture: true,
+    //   binding: BottomNavBarBindings(),
+    //   showCupertinoParallax: true,
+    // ),
+    //
+
 
     GetPage(
         name: RouteName.settingScreen,

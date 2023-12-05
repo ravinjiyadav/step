@@ -3,9 +3,13 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
+import 'package:provider/provider.dart';
 import 'package:screenshot/screenshot.dart';
 import 'package:step_app/screens/bottomNavigation/activities/activities_controller.dart';
 import 'package:step_app/screens/bottomNavigation/activities/activities_widget.dart';
+import 'package:step_app/screens/bottomNavigation/dashboard/dashboard_screen.dart';
+import 'package:step_app/screens/bottomNavigation/dashboard/dashboard_screen_provider.dart';
+import 'package:step_app/services/Navigation_service.dart';
 import 'package:step_app/utilities/const_funtions.dart';
 import 'package:step_app/utilities/image_utility.dart';
 import 'package:step_app/utilities/style_utility.dart';
@@ -22,6 +26,19 @@ class ActivitiesScreen extends StatefulWidget {
 class _ActivitiesScreenState extends State<ActivitiesScreen> {
   final ActivitiesController controller = Get.find();
   final ScreenShotCaptureController screenshotController = Get.find();
+
+  @override
+  void initState() {
+    // TODO: implement initState
+    super.initState();
+
+
+
+    print("Total steps is ${context.read<DashBoardScreenProvider>().totalSteps}");
+
+    print('Total step: ${NavigationService.navigatorKey.currentContext?.read<DashBoardScreenProvider>().totalSteps.toString()}');
+
+  }
   @override
   Widget build(BuildContext context) {
     return Scaffold(

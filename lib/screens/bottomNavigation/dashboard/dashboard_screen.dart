@@ -1,5 +1,6 @@
 // ignore_for_file: prefer_const_literals_to_create_immutables, prefer_const_constructors
 import 'package:flutter/material.dart';
+import 'package:flutter_background_service/flutter_background_service.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
 import 'package:getwidget/getwidget.dart';
@@ -8,6 +9,7 @@ import 'package:step_app/networking/dio_api.dart';
 import 'package:step_app/screens/bottomNavigation/dashboard/dashboard_screen_provider.dart';
 import 'package:step_app/routes/app_routes.dart';
 import 'package:step_app/screens/bottomNavigation/settings/edit_profile/edit_profile_controller.dart';
+import 'package:step_app/services/custom_background_services.dart';
 import 'package:step_app/utilities/circular_progress_bar.dart';
 import 'package:step_app/utilities/color_utility.dart';
 import 'package:step_app/utilities/common_method.dart';
@@ -18,6 +20,8 @@ import 'package:step_app/utilities/text_size_utility.dart';
 import 'package:step_app/widgets/buttons/custom_button.dart';
 import 'package:step_app/widgets/snakbar_toast.dart';
 
+//DashBoardScreenProvider dashBoardScreenProviderGlobal =DashBoardScreenProvider();
+
 class DashBoardScreen extends StatefulWidget {
   const DashBoardScreen({Key? key}) : super(key: key);
 
@@ -25,12 +29,27 @@ class DashBoardScreen extends StatefulWidget {
   State<DashBoardScreen> createState() => _DashBoardScreenState();
 }
 
-class _DashBoardScreenState extends State<DashBoardScreen> {
+class _DashBoardScreenState extends State<DashBoardScreen> with WidgetsBindingObserver{
+
+  DashBoardScreenProvider dashBoardScreenProviderGlobal =DashBoardScreenProvider();
   @override
   void initState() {
     // TODO: implement initState
     super.initState();
+
+    WidgetsBinding.instance!.addObserver(this);
+
     context.read<DashBoardScreenProvider>().dashboardApiCallOrNot();
+
+    dashBoardScreenProviderGlobal = context.read<DashBoardScreenProvider>();
+
+
+
+    //  DashBoardScreenProvider dashBoardScreenProvider = DashBoardScreenProvider();
+
+
+    //  print("Total steps is ${context.read<DashBoardScreenProvider>().totalSteps}");
+    // print("Total steps is ${Provider.of<DashBoardScreenProvider>(context,listen: false).totalSteps}");
   }
 
   final EditProfileController editProfileController = Get.find();
@@ -40,6 +59,7 @@ class _DashBoardScreenState extends State<DashBoardScreen> {
     return Scaffold(
         body: Container(
             width: getWidth(),
+            height: double.infinity,
             decoration: BoxDecoration(
                 image: DecorationImage(
                     image: ExactAssetImage(
@@ -238,106 +258,85 @@ class _DashBoardScreenState extends State<DashBoardScreen> {
                                 SizedBox(
                                   height: 10.h,
                                 ),
-                                Padding(
-                                  padding: const EdgeInsets.only(right: 45.0),
-                                  child: Align(
-                                    alignment: Alignment.centerRight,
-                                    child: Text(
-                                      "6 Hours",
-                                      style: StyleUtility.ts14white400Soro
-                                          .copyWith(
-                                              color: ColorUtility.colorE8E8E8),
+
+                                  Padding(
+                                    padding: const EdgeInsets.only(right: 45.0),
+                                    child: Align(
+                                      alignment: Alignment.centerRight,
+                                      child: Text(
+                                        "6 Hours",
+                                        style: StyleUtility.ts14white400Soro
+                                            .copyWith(
+                                                color:
+                                                    ColorUtility.colorE8E8E8),
+                                      ),
                                     ),
                                   ),
-                                ),
-                                SizedBox(
-                                  height: 24.h,
-                                ),
-                                // CustomButton(buttonText: "Start"),
-                                // SizedBox(
-                                //   height: 24.h,
-                                // ),
-                                // Container(
-                                //   height: 48,
-                                //   alignment: Alignment.center,
-                                //   width: 343.w,
-                                //   decoration: BoxDecoration(
-                                //       color: ColorUtility.colorFBF8FF,
-                                //       borderRadius: BorderRadius.circular(8.0)),
-                                //   child: Text(
-                                //     "Stop",
-                                //     style: StyleUtility.soraRegular2F3034TextStyle.copyWith(
-                                //         color: ColorUtility.colorFC2E2E,
-                                //         fontSize: TextSizeUtility.textSize16),
-                                //   ),
-                                // ),
-
-                                /// Temp code Start
-
-                                // Text(
-                                //   'Pedestrian Status',
-                                //   style: StyleUtility.ts14white400Soro
-                                //       .copyWith(
-                                //           color: ColorUtility.colorE8E8E8),
-                                // ),
-                                // Icon(
-                                //   provider.status == 'walking'
-                                //       ? Icons.directions_walk
-                                //       : provider.status == 'stopped'
-                                //           ? Icons.accessibility_new
-                                //           : Icons.error,
-                                //   color: Colors.white,
-                                //   size: 50,
-                                // ),
-                                // Center(
-                                //   child: Text(provider.status,
-                                //       style: provider.status == 'walking' ||
-                                //               provider.status == 'stopped'
-                                //           ? StyleUtility.ts14white400Soro
-                                //               .copyWith(
-                                //                   color: ColorUtility
-                                //                       .colorE8E8E8)
-                                //           : StyleUtility.ts14white400Soro
-                                //               .copyWith(color: Colors.red)),
-                                // ),
-
-                                SizedBox(
-                                  height: 20.h,
-                                ),
-
-                                /// Temp code End
-
-
-
-
-
                                   SizedBox(
-                                    height: 20.h,
+                                    height: 24.h,
                                   ),
 
-                                  /// Temp code End
+                                  /// Temp code  Pedestrian Start
+
+                                  // Text(
+                                  //   'Pedestrian Status',
+                                  //   style: StyleUtility.ts14white400Soro
+                                  //       .copyWith(
+                                  //           color: ColorUtility.colorE8E8E8),
+                                  // ),
+                                  // Icon(
+                                  //   provider.status == 'walking'
+                                  //       ? Icons.directions_walk
+                                  //       : provider.status == 'stopped'
+                                  //           ? Icons.accessibility_new
+                                  //           : Icons.error,
+                                  //   color: Colors.white,
+                                  //   size: 50,
+                                  // ),
+                                  // Center(
+                                  //   child: Text(provider.status,
+                                  //       style: provider.status == 'walking' ||
+                                  //               provider.status == 'stopped'
+                                  //           ? StyleUtility.ts14white400Soro
+                                  //               .copyWith(
+                                  //                   color: ColorUtility
+                                  //                       .colorE8E8E8)
+                                  //           : StyleUtility.ts14white400Soro
+                                  //               .copyWith(color: Colors.red)),
+                                  // ),
+                                  //
+                                  // SizedBox(
+                                  //   height: 20.h,
+                                  // ),
+
+                                  /// Temp code Pedestrian End
 
                                   provider.isWalking == false
                                       ? CustomButton(
-
                                           onTap: () {
-
                                             if (provider.getTotalWalKedTime() <
                                                 360) {
                                               // for 6 hour
 
-
-                                              CommonMethod.showLoadingDialog(context);
+                                              CommonMethod.showLoadingDialog(
+                                                  context);
                                               provider.onStartButtonClick(
-                                                onSuccess: (msg){
-                                                  Navigator.pop(context);
-                                                },
-                                                onFailure: (msg){
-                                                  Navigator.pop(context);
-                                                }
-                                              );
+                                                  onSuccess: (msg) async {
+                                                Navigator.pop(context);
 
+                                                print(
+                                                    "Total step when call ${provider?.totalSteps}");
 
+                                                // await initializeService();
+
+                                                final service =
+                                                    FlutterBackgroundService();
+
+                                                service
+                                                    .startService(); // start send data services
+                                              }, onFailure: (msg) {
+                                                Navigator.pop(context);
+                                              });
 
                                               setState(() {});
                                             } else {
@@ -346,9 +345,6 @@ class _DashBoardScreenState extends State<DashBoardScreen> {
                                             }
                                           },
                                           buttonText: "Start")
-
-
-
                                       : const SizedBox(),
 
                                   provider.isWalking == true
@@ -358,6 +354,11 @@ class _DashBoardScreenState extends State<DashBoardScreen> {
                                               provider
                                                   .onStopButtonClick(); // Cancel the timer if it's running
                                             });
+
+                                            final service =
+                                                FlutterBackgroundService();
+
+                                            service.invoke("stopService");
                                           },
                                           child: Container(
                                             height: 48,
@@ -397,6 +398,28 @@ class _DashBoardScreenState extends State<DashBoardScreen> {
               ),
             )));
   }
+
+  @override
+  void didChangeAppLifecycleState(AppLifecycleState state) {
+    if (state == AppLifecycleState.resumed) {
+      // Handle onResume event
+      print('App has resumed');
+      print('App has resumed ${dashBoardScreenProviderGlobal.totalSteps}');
+
+
+      dashBoardScreenProviderGlobal.onResumeApp();
+
+
+    }
+  }
+
+
+  @override
+  void dispose() {
+    WidgetsBinding.instance.removeObserver(this);
+    super.dispose();
+  }
+
 }
 
 Widget containerTimer(text, color, textName) {
@@ -424,4 +447,7 @@ Widget containerTimer(text, color, textName) {
       )
     ],
   );
+
+
+
 }

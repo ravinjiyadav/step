@@ -7,17 +7,36 @@ import 'package:get/get.dart';
 import 'package:step_app/networking/connectivity_plus/connectivity_plus_controller.dart';
 import 'package:step_app/routes/app_routes.dart';
 import 'package:step_app/routes/route_name.dart';
+import 'package:provider/provider.dart';
+import 'package:step_app/routes/app_routes.dart';
+import 'package:step_app/routes/route_name.dart';
+import 'package:step_app/screens/bottomNavigation/dashboard/dashboard_screen_provider.dart';
+import 'package:step_app/services/Navigation_service.dart';
+import 'package:step_app/services/custom_background_services.dart';
+import 'package:step_app/user_controller/crypto_controller.dart';
 import 'package:step_app/user_controller/global_controller.dart';
 import 'package:step_app/user_controller/user_controller.dart';
+//import 'package:wakelock/wakelock.dart';
 
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
+  //Wakelock.enable();
+  await initializeService();
   await SystemChrome.setPreferredOrientations([DeviceOrientation.portraitUp]);
   SystemChrome.setSystemUIOverlayStyle(SystemUiOverlayStyle(
       systemNavigationBarColor: Colors.black,
       systemNavigationBarIconBrightness: Brightness.light));
   await dependencyInjection();
-  runApp(const MyApp());
+ // runApp(const MyApp());
+  runApp(
+
+  MultiProvider(providers: [
+    ChangeNotifierProvider(create: (_) => DashBoardScreenProvider()),
+  ],child:  MyApp(),),
+
+
+
+  );
 }
 
 Future<void> dependencyInjection() async {
@@ -48,6 +67,7 @@ class MyApp extends StatelessWidget {
           return GetMaterialApp(
             debugShowCheckedModeBanner: false,
             title: 'Step Mint',
+            navigatorKey: NavigationService.navigatorKey,
             theme: ThemeData(
               // primarySwatch: buildMaterialColor(colorPrimary191A23),
               scaffoldBackgroundColor: Colors.black,
