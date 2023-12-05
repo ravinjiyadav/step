@@ -1,6 +1,7 @@
 // ignore_for_file: avoid_print
 import 'package:get/get_utils/get_utils.dart';
 import 'package:intl/intl.dart';
+import 'package:step_app/utilities/const_funtions.dart';
 // import 'package:mask_text_input_formatter/mask_text_input_formatter.dart';
 
 String? validaterequired(value) {
@@ -278,7 +279,7 @@ String? validateExpireDate(value) {
   int currentMM = DateTime.now().month;
   String currentYY11 = DateTime.now().year.toString();
   int currentYY = int.parse(currentYY11.substring(currentYY11.length - 2));
-  print('datetime current --$currentMM , $currentYY');
+  printDebugCustom('datetime current --$currentMM , $currentYY');
 
   int enterMM = getMM(value, 'MM');
   int enterYY = getMM(value, '');

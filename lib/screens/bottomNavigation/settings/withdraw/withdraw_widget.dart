@@ -13,6 +13,7 @@ import 'package:step_app/utilities/text_size_utility.dart';
 import 'package:step_app/utilities/textfield.dart';
 import 'package:step_app/widgets/buttons/button.dart';
 import 'package:step_app/widgets/no_data_found.dart';
+import 'package:step_app/widgets/snakbar_toast.dart';
 import 'package:step_app/widgets/textfield/validations_field.dart';
 
 Widget withdrawContainer(WithdrawController controller) {
@@ -58,11 +59,36 @@ Widget withdrawContainer(WithdrawController controller) {
 }
 
 Widget withdrawAddress(WithdrawController controller) {
-  return SimpleTextField(
-    controller: controller.withdrawAddressController,
-    hintText: 'Enter Wallet Address',
-    inputTextHeader: "Withdraw Address",
-    validators: validateAddressWallet,
+  return Column(
+    crossAxisAlignment: CrossAxisAlignment.end,
+    children: [
+      SimpleTextField(
+        controller: controller.withdrawAddressController,
+        readOnly: true,
+
+        hintText: 'Enter Wallet Address',
+        inputTextHeader: "Withdraw Address",
+        // validators: validateAddressWallet,
+      ),
+      sizedboxheight(5),
+      GestureDetector(
+          onTap: () async {
+            await Clipboard.setData(
+                ClipboardData(text: controller.withdrawAddressController.text));
+            showToast("Copied ${controller.withdrawAddressController.text}",
+                color: Colors.green);
+            // copied successfully
+          },
+          child: Container(
+            padding: EdgeInsets.all(6.w),
+            color: ColorUtility.colorF1E3FF,
+            child: Text(
+              "Wallet Address Copy",
+              style: StyleUtility.ts14white400Soro
+                  .copyWith(color: ColorUtility.color0D0D0E),
+            ),
+          ))
+    ],
   );
 }
 
@@ -86,7 +112,7 @@ Widget amountField(WithdrawController controller) {
       ),
       sizedboxheight(5),
       Container(
-        height: 44,
+        // height: 44,
         alignment: Alignment.center,
         child: Row(
           children: [

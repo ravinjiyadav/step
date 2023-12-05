@@ -8,6 +8,7 @@ import 'package:path_provider/path_provider.dart';
 import 'package:screenshot/screenshot.dart';
 import 'package:share_plus/share_plus.dart';
 import 'package:step_app/utilities/color_utility.dart';
+import 'package:step_app/utilities/common_method.dart';
 import 'package:step_app/utilities/const_funtions.dart';
 import 'package:step_app/utilities/style_utility.dart';
 import 'package:step_app/widgets/buttons/button.dart';
@@ -18,35 +19,58 @@ class ScreenShotCaptureController extends GetxController {
   // Rx<Uint8List>? screenShotUint8List;
   Rx<File> screenShotFile = File('').obs;
 
-  Future<void> screenShotCapture() async {
+  Future<void> screenShotCapture(RxBool isLoading) async {
+    isLoading.value = true;
     await screenshotController
-        .capture(delay: const Duration(milliseconds: 10))
+        .capture(delay: const Duration(milliseconds: 50))
         .then((Uint8List? image) async {
       if (image != null) {
         final directory = await getApplicationDocumentsDirectory();
+
         final File imageFile =
             await File('${directory.path}/image.png').create();
+        await imageFile.writeAsBytes(image);
         screenShotFile.value = imageFile;
-        int result = await showdialogScreenShot(screenShotFile.value);
-        // print('result--$result');
+        Future.delayed(const Duration(milliseconds: 50));
+        isLoading.value = false;
+        if (screenShotFile.value.path == "") {
+          CommonMethod.showSuccessToast(
+              msg: "Please Try Again!", isSuccess: false);
+          isLoading.value = false;
+          return;
+        }
+
+        int result = await showdialogScreenShot(screenShotFile);
+
         if (result == 0 || result == 2) {
           screenShotFile.value = File('');
           return;
         }
 
-        await imageFile.writeAsBytes(image);
+        // await imageFile.writeAsBytes(image);
 
         // Share Plugin
         await Share.shareFiles([imageFile.path]);
       }
     });
+    isLoading.value = false;
   }
 }
+
+// ex
+// 1) onTap: () {
+//           screenshotController.screenShotCapture();
+//         },
+
+// 2) Obx(
+//           () => Screenshot(
+//             controller: screenshotController.screenshotController,
+//             child: SingleChildScrollView(
 
 // dialog
 
 // show dialog screenshot
-Future<int> showdialogScreenShot(File screenShotFile) async {
+Future<int> showdialogScreenShot(Rx<File> screenShotFile) async {
   final showPopUp = await showDialog(
     context: Get.context!,
     builder: (BuildContext context) {
@@ -64,7 +88,7 @@ Future<int> showdialogScreenShot(File screenShotFile) async {
           height: 250.h,
           decoration: BoxDecoration(
               border: borderCustom(), borderRadius: borderRadiuscircular(8.r)),
-          child: Image.file(screenShotFile),
+          child: Obx(() => Image.file(screenShotFile.value)),
         ),
         actionsAlignment: MainAxisAlignment.center,
         actions: <Widget>[

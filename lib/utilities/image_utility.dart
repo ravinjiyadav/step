@@ -28,6 +28,7 @@ class ImageUtility {
   static const String withdrawImage = 'assets/images/withdraw_image.png';
   static const String depositImage = 'assets/images/deposit_image.png';
   static const String claimRewardImage = 'assets/images/claim_reward_image.png';
+  static const String noInternetImage = 'assets/images/nointernet.jpg';
 
   // Icons
   static const String talentIcon = 'assets/icons/talent_icon.png';
@@ -70,4 +71,5 @@ class ImageUtility {
   static const String depositIcon = 'assets/icons/deposit_icon.png';
   static const String coinIcon = 'assets/icons/coin_icon.png';
   static const String howToStartIcon = 'assets/icons/how_to_start_icon.png';
+  static const String screenshotIcon = 'assets/icons/screenshot.jpg';
 }

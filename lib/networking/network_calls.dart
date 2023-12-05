@@ -2,6 +2,7 @@
 import 'dart:convert';
 import 'package:dio/dio.dart';
 import 'package:get/instance_manager.dart';
+import 'package:step_app/networking/connectivity_plus/connectivity_plus_controller.dart';
 import 'package:step_app/screens/bottomNavigation/dashboard/model/dashboard_data_model.dart';
 import 'package:step_app/screens/bottomNavigation/dashboard/model/start_walk_model.dart';
 import 'package:step_app/screens/bottomNavigation/dashboard/model/stop_walk_model.dart';
@@ -13,6 +14,8 @@ import 'dio_api.dart';
 
 class NetworkCalls {
   static final UserController _userController = Get.find();
+  static final ConnectivityPlusController connectivityPlusController =
+      Get.find();
 
   static Future<void> isSesssionExpired(Response res) async {
     bool isSessionExpire = false;
@@ -38,6 +41,12 @@ class NetworkCalls {
       "msg": "Something went wrong, please try agian later!!!",
     };
     try {
+      bool internetConnected =
+          await connectivityPlusController.checkInternetConnection();
+
+      if (internetConnected == false) {
+        return res;
+      }
       final Dio? dio =
           baseUrl == 1 ? DioAPI.getDioInstance() : DioAPI.getDioInstance2();
 
@@ -67,8 +76,8 @@ class NetworkCalls {
 
       res = response.data;
     } catch (err) {
-      // printDebugCustom(
-      //     'eroor print ==> get api path ===> ${DioAPI.baseURL}$path, queryParameters ==>$queryParameter, err ==>${err.toString()}');
+      printDebugCustom(
+          'eroor print ==> get api path ===> ${DioAPI.baseURL}$path, queryParameters ==>$queryParameter, err ==>${err.toString()}');
       return res;
     }
 
@@ -87,6 +96,12 @@ class NetworkCalls {
     };
 
     try {
+      bool internetConnected =
+          await connectivityPlusController.checkInternetConnection();
+
+      if (internetConnected == false) {
+        return res;
+      }
       final Dio? dio =
           baseUrl == 1 ? DioAPI.getDioInstance() : DioAPI.getDioInstance2();
       await Future.delayed(Duration(milliseconds: 50));

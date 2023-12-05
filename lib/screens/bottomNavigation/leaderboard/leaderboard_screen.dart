@@ -21,9 +21,13 @@ class LeaderBoardScreen extends StatelessWidget {
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             sizedboxheight(16.0),
-            Text(
-              "Top 20 Users",
-              style: StyleUtility.ts16white700SoroFBF8FF,
+            Obx(
+              () => Text(
+                controller.leaderboardList.length < 20
+                    ? "Top ${controller.leaderboardList.length} Users"
+                    : "Top 20 Users",
+                style: StyleUtility.ts16white700SoroFBF8FF,
+              ),
             ),
             sizedboxheight(16.0),
             leaderBoardList(controller)

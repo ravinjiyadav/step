@@ -45,7 +45,7 @@ class DepositScreen extends StatelessWidget {
                           ),
                           depositHistory(controller)
                         ]))),
-            Obx(() => controller.isLoading.value
+            Obx(() => controller.isLoading1.value
                 ? circleProgressIndCustomDialogBehv()
                 : Container())
           ],

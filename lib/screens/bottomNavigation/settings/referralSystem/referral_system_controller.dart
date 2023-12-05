@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:step_app/models/referral_hisory_model.dart';
+import 'package:step_app/networking/dio_api.dart';
 import 'package:step_app/networking/network_calls.dart';
 import 'package:step_app/user_controller/user_controller.dart';
 import 'package:share_plus/share_plus.dart';
@@ -25,7 +26,7 @@ class ReferralSystemController extends GetxController {
   referalLinkCreate() {
     final UserController userController = Get.find();
     referralLink.value =
-        "https://www.espsofttechnologies.com/stepmint/signup/${userController.userData.value.bnbAddress}";
+        "${DioAPI.referralLinkBaseUrl}${userController.userData.value.bnbAddress}";
   }
 
   // history list

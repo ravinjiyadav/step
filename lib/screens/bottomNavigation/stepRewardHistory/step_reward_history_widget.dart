@@ -22,8 +22,8 @@ Widget stepRewardList(StepRewardHistoryController controller) {
                   StepRewardHistoryModel stepRewardHistoryModel =
                       controller.stepRewardHistoryList[i];
                   return Container(
-                    padding: EdgeInsets.all(8.0),
-                    margin: EdgeInsets.only(top: 15.0),
+                    padding: EdgeInsets.all(10.w),
+                    margin: EdgeInsets.only(top: 15.h),
                     decoration: BoxDecoration(
                         border:
                             Border.all(color: Colors.white.withOpacity(0.2)),
@@ -32,23 +32,57 @@ Widget stepRewardList(StepRewardHistoryController controller) {
                             colors: ColorUtility.borderButtonColor)),
                     child: Column(
                       children: [
-                        sizedboxheight(5),
+                        sizedboxheight(5.h),
                         Row(
                           mainAxisAlignment: MainAxisAlignment.spaceBetween,
                           children: [
-                            Text(
-                              "Date",
-                              style: StyleUtility.soraRegular2F3034TextStyle
-                                  .copyWith(
-                                      color: ColorUtility.color999999,
-                                      fontSize: TextSizeUtility.textSize12.sp),
+                            Column(
+                              crossAxisAlignment: CrossAxisAlignment.start,
+                              children: [
+                                Text(
+                                  "Unique Nft Id",
+                                  style: StyleUtility.soraRegular2F3034TextStyle
+                                      .copyWith(
+                                          color: ColorUtility.color999999,
+                                          fontSize:
+                                              TextSizeUtility.textSize12.sp),
+                                ),
+                                SizedBox(
+                                  height: 7.h,
+                                ),
+                                Text(
+                                  stepRewardHistoryModel.uniqueId,
+                                  style: StyleUtility.soraRegular2F3034TextStyle
+                                      .copyWith(
+                                          color: ColorUtility.colorD0D0D0,
+                                          fontSize:
+                                              TextSizeUtility.textSize14.sp),
+                                ),
+                              ],
                             ),
-                            Text(
-                              stepRewardHistoryModel.datetime,
-                              style: StyleUtility.soraRegular2F3034TextStyle
-                                  .copyWith(
-                                      color: ColorUtility.colorD0D0D0,
-                                      fontSize: TextSizeUtility.textSize14.sp),
+                            Column(
+                              crossAxisAlignment: CrossAxisAlignment.end,
+                              children: [
+                                Text(
+                                  "Date",
+                                  style: StyleUtility.soraRegular2F3034TextStyle
+                                      .copyWith(
+                                          color: ColorUtility.color999999,
+                                          fontSize:
+                                              TextSizeUtility.textSize12.sp),
+                                ),
+                                SizedBox(
+                                  height: 7.h,
+                                ),
+                                Text(
+                                  stepRewardHistoryModel.datetime,
+                                  style: StyleUtility.soraRegular2F3034TextStyle
+                                      .copyWith(
+                                          color: ColorUtility.colorD0D0D0,
+                                          fontSize:
+                                              TextSizeUtility.textSize14.sp),
+                                ),
+                              ],
                             ),
                           ],
                         ),
@@ -68,6 +102,9 @@ Widget stepRewardList(StepRewardHistoryController controller) {
                                           color: ColorUtility.color999999,
                                           fontSize:
                                               TextSizeUtility.textSize12.sp),
+                                ),
+                                SizedBox(
+                                  height: 7.h,
                                 ),
                                 Text(
                                   stepRewardHistoryModel.amount,
@@ -89,6 +126,9 @@ Widget stepRewardList(StepRewardHistoryController controller) {
                                           color: ColorUtility.color999999,
                                           fontSize:
                                               TextSizeUtility.textSize12.sp),
+                                ),
+                                SizedBox(
+                                  height: 7.h,
                                 ),
                                 Text(
                                   stepRewardHistoryModel.steps.toString(),

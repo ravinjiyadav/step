@@ -18,42 +18,46 @@ Widget profileContainer(EditProfileController controller) {
     children: [
       sizedboxheight(10),
       Center(
-        child: SizedBox(
+        child: Container(
             width: 135,
             height: 135,
-            child: Stack(children: [
-              Container(
-                  width: 135,
-                  height: 135,
-                  decoration: BoxDecoration(
-                      border: borderCustom(),
-                      borderRadius: borderRadiuscircular(135 / 2)),
-                  child: ClipOval(
-                      child: Obx(() => controller.isLoading.value
-                          ? circleProgressIndCustom()
-                          : controller.selectImagePath.value == "" &&
-                                  controller.userProfileData.value
-                                          .profilePicName ==
-                                      ""
-                              ? Icon(
-                                  Icons.person_2_outlined,
-                                  color: Colors.grey,
-                                  size: getHeight(0.05),
-                                )
-                              : controller.selectImagePath.value == ""
-                                  ? cachedNetworkImageCustom(
-                                      DioAPI.imageBaseURLProfilePic +
-                                          controller.userProfileData.value
-                                              .profilePicName)
-                                  : Image.file(File(
-                                      controller.selectImagePath.value))))),
-              Positioned(
-                right: 0,
-                bottom: 25,
-                child: GestureDetector(
-                  onTap: () {
-                    controller.profilePictureOnClick();
-                  },
+            decoration: BoxDecoration(
+                border: borderCustom(),
+                borderRadius: borderRadiuscircular(135 / 2)),
+            child: InkWell(
+              splashColor: Colors.transparent,
+              onTap: () {
+                controller.profilePictureOnClick();
+              },
+              child: Stack(children: [
+                Container(
+                    width: 135,
+                    height: 135,
+                    decoration: BoxDecoration(
+                        border: borderCustom(),
+                        borderRadius: borderRadiuscircular(135 / 2)),
+                    child: ClipOval(
+                        child: Obx(() => controller.isLoading.value
+                            ? circleProgressIndCustom()
+                            : controller.selectImagePath.value == "" &&
+                                    controller.userProfileData.value
+                                            .profilePicName ==
+                                        ""
+                                ? Icon(
+                                    Icons.person_2_outlined,
+                                    color: Colors.grey,
+                                    size: getHeight(0.05),
+                                  )
+                                : controller.selectImagePath.value == ""
+                                    ? cachedNetworkImageCustom(
+                                        DioAPI.imageBaseURLProfilePic +
+                                            controller.userProfileData.value
+                                                .profilePicName)
+                                    : Image.file(File(
+                                        controller.selectImagePath.value))))),
+                Positioned(
+                  right: 0,
+                  bottom: 25,
                   child: Container(
                     width: 25,
                     height: 25,
@@ -64,21 +68,14 @@ Widget profileContainer(EditProfileController controller) {
                     child: Image.asset(ImageUtility.camera),
                   ),
                 ),
-              ),
-            ])),
+              ]),
+            )),
       ),
       sizedboxheight(10),
-      Obx(() => InkWell(
-            onTap: () {
-              print(controller.userProfileData.value.oldEmail == ""
-                  ? true
-                  : false);
-            },
-            child: Text(
-              controller.userProfileData.value.name,
-              style:
-                  StyleUtility.ts16white600SoroFBFBFF.copyWith(fontSize: 20.sp),
-            ),
+      Obx(() => Text(
+            controller.userProfileData.value.name,
+            style:
+                StyleUtility.ts16white600SoroFBFBFF.copyWith(fontSize: 20.sp),
           ))
     ],
   );
@@ -127,7 +124,7 @@ Widget bioTextFieldEditProfile(EditProfileController controller) {
         maxLines: 6,
         style: StyleUtility.inputTextStyle,
         textAlignVertical: TextAlignVertical.center,
-        validator: validaterequired,
+        // validator: validaterequired,
         decoration: InputDecoration(
           fillColor: Colors.transparent,
           hintStyle: StyleUtility.hintTextStyle,
@@ -159,7 +156,7 @@ Widget bioTextFieldEditProfile(EditProfileController controller) {
           ),
           errorBorder: OutlineInputBorder(
             borderRadius: BorderRadius.circular(4.r),
-            borderSide: BorderSide(
+            borderSide: const BorderSide(
               color: ColorUtility.color999999,
             ),
           ),

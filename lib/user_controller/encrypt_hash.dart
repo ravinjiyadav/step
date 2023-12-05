@@ -1,4 +1,4 @@
-// ignore_for_file: depend_on_referenced_packages, use_rethrow_when_possible, prefer_is_empty, curly_braces_in_flow_control_structures
+// ignore_for_file: depend_on_referenced_packages, use_rethrow_when_possible, prefer_is_empty, curly_braces_in_flow_control_structures, unnecessary_new
 
 import 'dart:convert';
 import 'dart:math';

@@ -72,14 +72,34 @@ removeFocusTwo({BuildContext? context}) {
   FocusScope.of(context ?? Get.context!).requestFocus(FocusNode());
 }
 
+String hourMinReadFormate1(int minutes) {
+  var d = Duration(minutes: minutes);
+  List<String> parts = d.toString().split(':');
+  return '${parts[0].padLeft(2, '0')}:${parts[1].padLeft(2, '0')}';
+}
+
+String hourMinReadFormate(int minutes) {
+  final duration = Duration(minutes: minutes);
+  final zero = DateTime(0);
+  final dateTime = zero.add(duration);
+
+  if (dateTime.hour == 0) {
+    return '${dateTime.minute} minutes';
+  } else {
+    return '${dateTime.hour} hour ${dateTime.minute} minutes';
+  }
+}
+
 Widget cachedNetworkImageCustom(String imgUrl,
-    {String errorImgUrl = '', bool fit = false}) {
+    {String errorImgUrl = '',
+    bool fit = false,
+    IconData errorIcon = Icons.error}) {
   return imgUrl == '' ||
           imgUrl == 'null' ||
           imgUrl == DioAPI.imageBaseURLMedia ||
           imgUrl == DioAPI.imageBaseURLNft
       ? errorImgUrl == ''
-          ? const Icon(Icons.error)
+          ? Icon(errorIcon)
           : Image.asset(
               errorImgUrl,
               fit: BoxFit.contain,

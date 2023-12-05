@@ -19,6 +19,19 @@ class DioAPI {
   static String imageBaseURLProfilePic =
       'https://espsofttechnologies.com/media/';
 
+  static String referralLinkBaseUrl =
+      "https://www.espsofttechnologies.com/stepmint/signup/";
+  static String termConditionUrl =
+      "https://espsofttechnologies.com/stepmint/termsandconditions";
+  static String privacyPolicyUrl =
+      "https://espsofttechnologies.com/stepmint/privacypolicy";
+  // static String depositeBaseUrl =
+  //     "https://espsofttechnologies.com/stepmint/mntDespositFromMobile.html?data=";
+  // static String depositeBaseUrl =
+  //     "https://metamask.app.link/dapp/stepmint.io/redirect.html?data="; // redirect metamask browser
+  static String depositeBaseUrl =
+      "https://metamask.app.link/dapp/espsofttechnologies.com/stepmint/mntDespositFromMobile.html?data="; // redirect metamask browser
+
   // -----
 
   // ----- production url
@@ -26,10 +39,7 @@ class DioAPI {
 
   // -----
 
-  static String termConditionUrl =
-      "https://espsofttechnologies.com/stepmint/termsandconditions";
-  static String privacyPolicyUrl =
-      "https://espsofttechnologies.com/stepmint/privacypolicy";
+  static String encryptHashKey = "ASZFGKJKLASDHGHJ";
 
   // for crypto
   static int chainNo = 80001;

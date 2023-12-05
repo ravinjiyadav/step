@@ -1,4 +1,5 @@
 import 'package:get/get.dart';
+import 'package:step_app/networking/dio_api.dart';
 import 'package:step_app/networking/network_calls.dart';
 import 'package:step_app/networking/uitil_function.dart';
 import 'package:step_app/routes/app_routes.dart';
@@ -28,29 +29,15 @@ class ConnectWalletController extends GetxController {
         await cryptoPaymentController.metamaskConnect(isLoading);
 
     if (metamaskAddress == null) {
-      CommonMethod.showSuccessToast(msg: "Please Re-connect");
+      CommonMethod.showSuccessToast(msg: "Please Re-connect", isSuccess: false);
       isLoading.value = false;
       return;
     }
 
     String encryptedHash =
-        encryptAESCryptoJS(metamaskAddress, "ASZFGKJKLASDHGHJ");
+        encryptAESCryptoJS(metamaskAddress, DioAPI.encryptHashKey);
     isLoading.value = true;
     final Map<String, dynamic> rawData = {"hash": encryptedHash};
-
-    // ---------------------------------- test --------
-
-    // String encryptedHash = encryptAESCryptoJS(
-    //     "0x5b16a384a5514e90830d9f8428f591dc413462e7", "ASZFGKJKLASDHGHJ");
-    // print('encrypted--->$encryptedHash');
-    // return;
-
-    // final Map<String, dynamic> rawData = {
-    //   "hash":
-    //       "U2FsdGVkX1/a6c2Vb98l5YfdX1OpMa4QtN+yomFhfSlbzQqnWQFZ5FcaC8sgU3aMjFVUEQgaA6BlKjHyD9/KFA=="
-    // };
-
-    // -----------------------------------------
 
     final Map res = await NetworkCalls.applogin(rawData);
 

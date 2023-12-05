@@ -44,7 +44,7 @@ class _SettingScreenState extends State<SettingScreen> {
               height: 25.h,
             ),
             SettingTileWidget(
-              index: 1,
+              index: 0,
               title: "How its Work",
               image: ImageUtility.howToStartIcon,
               onTap: () {
@@ -132,7 +132,7 @@ class _SettingScreenState extends State<SettingScreen> {
             ),
             SettingTileWidget(
               index: 10,
-              title: "Delete Account",
+              title: "Delete Request",
               image: ImageUtility.faqIcon,
               onTap: () {
                 controller.deleteAccountApi();

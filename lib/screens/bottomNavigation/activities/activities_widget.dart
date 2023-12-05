@@ -11,7 +11,7 @@ import 'package:step_app/utilities/style_utility.dart';
 
 Widget dailyStepsDetails(ActivitiesController controller) {
   return Obx(() => InkWell(
-        onTap: () {},
+        onTap: () async {},
         child: Column(
           children: [
             Align(
@@ -30,7 +30,7 @@ Widget dailyStepsDetails(ActivitiesController controller) {
               ),
             ),
             Text(
-              "Goal: ${controller.activityWeekMonthModel.value.totalGoal} Steps",
+              "Goal: ${controller.activityWeekMonthModel.value.totalGoal} Steps/day",
               style: StyleUtility.ts14white400Soro.copyWith(
                 color: ColorUtility.color999999,
               ),
@@ -269,7 +269,7 @@ Widget highestRecordList(ActivitiesController controller) {
               controller.activityWeekMonthModel.value.dayWithMaxSteps),
           sizedboxheight(15),
           staticsDetailWidget(
-              "${controller.activityWeekMonthModel.value.hourFromMin} hour"),
+              "${controller.activityWeekMonthModel.value.hourFromMin} Walk"),
           sizedboxheight(15),
           staticsDetailWidget(
               "${controller.activityWeekMonthModel.value.maxSteps} Steps"),

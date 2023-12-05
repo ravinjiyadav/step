@@ -4,6 +4,7 @@ import 'package:flutter/widgets.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:step_app/routes/app_routes.dart';
 import 'package:step_app/screens/auth/connect%20wallet/connectwallet_controller.dart';
+import 'package:step_app/utilities/common_method.dart';
 import 'package:step_app/utilities/const_funtions.dart';
 import 'package:step_app/utilities/enum.dart';
 import 'package:step_app/utilities/image_utility.dart';
@@ -48,9 +49,7 @@ mixin LoginScreenWidgets {
         CustomButton(
           buttonText: "Connect Wallet",
           onTap: () async {
-
             await controller.connectWalletBtnClick();
-
           },
         ),
         SizedBox(
@@ -58,6 +57,12 @@ mixin LoginScreenWidgets {
         ),
         CustomButton(
           onTap: () {
+            if (controller.termCondCheckBox.value == false) {
+              CommonMethod.showSuccessToast(
+                  msg: "Please Check Terms & Condition and Privacy Policy",
+                  isSuccess: false);
+              return;
+            }
             Routes.signUpSceen();
           },
           buttonText: "Sign up",

@@ -5,6 +5,7 @@ import 'package:step_app/utilities/enum.dart';
 
 class ActivitiesController extends GetxController {
   RxBool isLoading = false.obs;
+  RxBool isLoadingScreenShot = false.obs;
   Rx<ActivityTab> tabSelected = ActivityTab.week.obs;
 
   refreshPage() async {
@@ -41,6 +42,7 @@ class ActivitiesController extends GetxController {
 
   resetVariable() {
     isLoading.value = false;
+    isLoadingScreenShot.value = false;
     activityWeekMonthModel.value = ActivityWeekMonthStaticModel();
     tabSelected.value = ActivityTab.week;
     // amountcontroller.clear();
@@ -52,6 +54,7 @@ class ActivitiesController extends GetxController {
 
     activityWeekMonthModel.close();
     isLoading.close();
+    isLoadingScreenShot.close();
     tabSelected.close();
   }
 }

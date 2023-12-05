@@ -1,6 +1,7 @@
 // ignore_for_file: prefer_const_constructors
 
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:step_app/models/nft_package_detail_model.dart';
 import 'package:step_app/screens/bottomNavigation/nft_package_detail/nft_package_detail_controller.dart';
@@ -10,6 +11,7 @@ import 'package:step_app/utilities/image_utility.dart';
 import 'package:step_app/utilities/style_utility.dart';
 import 'package:step_app/utilities/text_size_utility.dart';
 import 'package:step_app/widgets/buttons/custom_button.dart';
+import 'package:step_app/widgets/snakbar_toast.dart';
 
 Widget nftDetailData(NFTDetailController controller) {
   return Container(
@@ -148,7 +150,7 @@ Widget recentPurchase(List<NftPackageHistoryModel> dataList) {
           physics: NeverScrollableScrollPhysics(),
           itemBuilder: (context, i) {
             NftPackageHistoryModel data = dataList[i];
-            String formattedText = getFormattedText(data.purchaseBy);
+            // String formattedText = getFormattedText(data.purchaseBy);
 
             return Container(
               // height: 208,
@@ -292,13 +294,32 @@ Widget recentPurchase(List<NftPackageHistoryModel> dataList) {
                                       color: ColorUtility.color999999,
                                       fontSize: TextSizeUtility.textSize12.sp),
                             ),
-                            Text(
-                              // formattedText,
-                              getFormattedText(data.purchaseBy),
-                              style: StyleUtility.soraRegular2F3034TextStyle
-                                  .copyWith(
-                                      color: ColorUtility.colorFBF8FF,
-                                      fontSize: TextSizeUtility.textSize14.sp),
+                            Row(
+                              mainAxisAlignment: MainAxisAlignment.end,
+                              children: [
+                                Text(
+                                  // formattedText,
+                                  getFormattedText(data.purchaseBy),
+                                  style: StyleUtility.soraRegular2F3034TextStyle
+                                      .copyWith(
+                                          color: ColorUtility.colorFBF8FF,
+                                          fontSize:
+                                              TextSizeUtility.textSize14.sp),
+                                ),
+                                GestureDetector(
+                                    onTap: () async {
+                                      await Clipboard.setData(
+                                          ClipboardData(text: data.purchaseBy));
+                                      showToast("Copied ${data.purchaseBy}",
+                                          color: Colors.green);
+                                      // copied successfully
+                                    },
+                                    child: Icon(
+                                      Icons.copy,
+                                      size: 20,
+                                      color: ColorUtility.colorFFFFF,
+                                    ))
+                              ],
                             ),
                           ],
                         ),

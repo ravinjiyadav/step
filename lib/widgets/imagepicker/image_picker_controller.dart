@@ -1,4 +1,4 @@
-// ignore_for_file: depend_on_referenced_packages
+// ignore_for_file: depend_on_referenced_packages, avoid_print
 import 'package:file_picker/file_picker.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_image_compress/flutter_image_compress.dart';
@@ -7,18 +7,30 @@ import 'package:image_cropper/image_cropper.dart';
 import 'package:image_picker/image_picker.dart';
 import 'package:path/path.dart' as p;
 import 'package:path_provider/path_provider.dart';
+import 'package:permission_handler/permission_handler.dart';
 import 'package:step_app/utilities/color_utility.dart';
 import 'package:step_app/utilities/const_funtions.dart';
 import 'package:step_app/utilities/style_utility.dart';
+import 'package:step_app/widgets/permission_handler/permission_handler.dart';
 
 class ImagePickerController extends GetxController {
-  Future<String> getImageFromImagePicker(
-      ImageSource imageSource, bool isProfile, RxBool isLoad) async {
+  Future<String> getImageFromImagePicker(bool isProfile, RxBool isLoad) async {
+    int selectCameraGallary = await showdialogImagePickerSelect();
+
+    if (selectCameraGallary == 0) return '';
+
+    bool checkPermission = await PermissionHandlerCustom.permissionCheck(
+        selectCameraGallary == 1 ? Permission.camera : Permission.storage);
+
+    if (checkPermission == false) return '';
+
     isLoad.value = true;
     await Future.delayed(const Duration(milliseconds: 300));
 
-    final pickedFile =
-        await ImagePicker().pickImage(source: imageSource, imageQuality: 100);
+    final pickedFile = await ImagePicker().pickImage(
+        source:
+            selectCameraGallary == 1 ? ImageSource.camera : ImageSource.gallery,
+        imageQuality: 100);
 
     await Future.delayed(const Duration(seconds: 2));
     if (pickedFile == null) {

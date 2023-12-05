@@ -7,8 +7,9 @@ import 'package:screenshot/screenshot.dart';
 import 'package:step_app/screens/bottomNavigation/activities/activities_controller.dart';
 import 'package:step_app/screens/bottomNavigation/activities/activities_widget.dart';
 import 'package:step_app/utilities/const_funtions.dart';
+import 'package:step_app/utilities/image_utility.dart';
 import 'package:step_app/utilities/style_utility.dart';
-
+import 'package:step_app/widgets/no_data_found.dart';
 import 'package:step_app/widgets/screenshot/screenshot_controller.dart';
 
 class ActivitiesScreen extends StatefulWidget {
@@ -34,38 +35,53 @@ class _ActivitiesScreenState extends State<ActivitiesScreen> {
         actions: [
           InkWell(
             onTap: () {
-              screenshotController.screenShotCapture();
+              screenshotController
+                  .screenShotCapture(controller.isLoadingScreenShot);
             },
-            child: const Icon(
-              Icons.screenshot,
-              color: Colors.white60,
+            // child: const Icon(
+            //   Icons.screenshot,
+            //   color: Colors.white60,
+            // ),
+            child: SizedBox(
+              width: 25.h,
+              height: 25.h,
+              child: Image.asset(
+                ImageUtility.camera,
+              ),
             ),
           ),
-          sizedboxWidth(15)
+          sizedboxWidth(20)
         ],
       ),
       body: SafeArea(
         child: Padding(
             padding: EdgeInsets.symmetric(horizontal: 16.w),
             child: Obx(
-              () => Screenshot(
-                controller: screenshotController.screenshotController,
-                child: SingleChildScrollView(
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      sizedboxheight(10.0),
-                      dailyStepsDetails(controller),
-                      sizedboxheight(20.0),
-                      tabRowactivity(controller),
-                      sizedboxheight(20.0),
-                      barChart(controller),
-                      // flchartBar()
-                      sizedboxheight(10.0),
-                      highestRecordList(controller)
-                    ],
+              () => Stack(
+                children: [
+                  Screenshot(
+                    controller: screenshotController.screenshotController,
+                    child: SingleChildScrollView(
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          sizedboxheight(10.0),
+                          dailyStepsDetails(controller),
+                          sizedboxheight(20.0),
+                          tabRowactivity(controller),
+                          sizedboxheight(20.0),
+                          barChart(controller),
+                          // flchartBar()
+                          sizedboxheight(10.0),
+                          highestRecordList(controller)
+                        ],
+                      ),
+                    ),
                   ),
-                ),
+                  Obx(() => controller.isLoadingScreenShot.value
+                      ? circleProgressIndCustomDialogBehv()
+                      : Container())
+                ],
               ),
             )),
       ),

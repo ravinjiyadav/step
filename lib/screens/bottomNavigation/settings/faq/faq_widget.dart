@@ -18,7 +18,7 @@ Widget faqWidget(FaqController controller) {
             ? noDataFound()
             : ListView.builder(
                 itemCount: controller.faqList.length,
-                physics: const NeverScrollableScrollPhysics(),
+                // physics: const NeverScrollableScrollPhysics(),
                 padding: EdgeInsets.only(bottom: 25.h),
                 itemBuilder: (context, index) {
                   FaqModel data = controller.faqList[index];
