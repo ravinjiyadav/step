@@ -273,10 +273,6 @@ class DashBoardScreenProvider extends ChangeNotifier {
     ///set Total minutes for onResume logic
     totalMinutes = (walkHours*60) +walkMinutes;
 
-
-
-
-
     stopTime = DateTime.now();
 
     stopWalkApi(stopTime, "StopButtonClick");
