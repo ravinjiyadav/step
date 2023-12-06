@@ -5,6 +5,7 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
 import 'package:getwidget/getwidget.dart';
 import 'package:provider/provider.dart';
+import 'package:step_app/helper/database_helper.dart';
 import 'package:step_app/networking/dio_api.dart';
 import 'package:step_app/screens/bottomNavigation/dashboard/dashboard_screen_provider.dart';
 import 'package:step_app/routes/app_routes.dart';
@@ -32,6 +33,9 @@ class DashBoardScreen extends StatefulWidget {
 class _DashBoardScreenState extends State<DashBoardScreen> with WidgetsBindingObserver{
 
   DashBoardScreenProvider dashBoardScreenProviderGlobal =DashBoardScreenProvider();
+  final dbHelper = DatabaseHelper();
+
+
   @override
   void initState() {
     // TODO: implement initState
@@ -40,19 +44,24 @@ class _DashBoardScreenState extends State<DashBoardScreen> with WidgetsBindingOb
     WidgetsBinding.instance!.addObserver(this);
 
     context.read<DashBoardScreenProvider>().dashboardApiCallOrNot();
-
     dashBoardScreenProviderGlobal = context.read<DashBoardScreenProvider>();
 
 
 
-    //  DashBoardScreenProvider dashBoardScreenProvider = DashBoardScreenProvider();
+
+    _getRecords();
 
 
-    //  print("Total steps is ${context.read<DashBoardScreenProvider>().totalSteps}");
-    // print("Total steps is ${Provider.of<DashBoardScreenProvider>(context,listen: false).totalSteps}");
   }
 
   final EditProfileController editProfileController = Get.find();
+
+
+  void _getRecords() async {
+    List<Map<String, dynamic>> records = await dbHelper.getRecords();
+    print('Records: $records');
+  }
+
 
   @override
   Widget build(BuildContext context) {
@@ -152,7 +161,9 @@ class _DashBoardScreenState extends State<DashBoardScreen> with WidgetsBindingOb
                                             lineColor: Colors.transparent,
                                             completeColor: ColorUtility
                                                 .circleGradientColor,
-                                            completePercent: 80,
+                                          //  completePercent: 80,
+                                            completePercent: provider.valueForCircularProgress,
+                                          //  completePercent: 100,
                                             width: 8.0.sp),
                                         child: Container(
                                           margin: EdgeInsets.all(3.sp),
@@ -162,7 +173,9 @@ class _DashBoardScreenState extends State<DashBoardScreen> with WidgetsBindingOb
                                               color: Colors.white,
                                               borderRadius:
                                                   borderRadiuscircular(100)),
-                                          child: Stack(
+                                          child:
+
+                                          Stack(
                                             children: [
 
                                               Positioned(
@@ -204,6 +217,7 @@ class _DashBoardScreenState extends State<DashBoardScreen> with WidgetsBindingOb
                                                       )
                                                     ],
                                                   ))
+
                                             ],
                                           ),
                                         ),
@@ -242,7 +256,9 @@ class _DashBoardScreenState extends State<DashBoardScreen> with WidgetsBindingOb
                                 GFProgressBar(
                                   padding:
                                       EdgeInsets.only(right: 45.w, left: 45.w),
-                                  percentage: 0.5,
+                                //  percentage: 0.5,
+                                //  percentage: 1.0,
+                                  percentage: provider.valueForHorizontalProgress,
                                   fromRightToLeft: false,
                                   lineHeight: 7.0,
                                   // circleWidth: 7.0,
@@ -265,6 +281,7 @@ class _DashBoardScreenState extends State<DashBoardScreen> with WidgetsBindingOb
                                       alignment: Alignment.centerRight,
                                       child: Text(
                                         "6 Hours",
+                                       // "${provider.walkHours} Hours",
                                         style: StyleUtility.ts14white400Soro
                                             .copyWith(
                                                 color:
@@ -314,9 +331,11 @@ class _DashBoardScreenState extends State<DashBoardScreen> with WidgetsBindingOb
                                   provider.isWalking == false
                                       ? CustomButton(
                                           onTap: () {
-                                            if (provider.getTotalWalKedTime() <
-                                                360) {
+                                          //  if (provider.getTotalWalKedTime() < 360) {
+                                            if (provider.getTotalWalKedTime() < provider.totalWalkMinuteForUser) {
                                               // for 6 hour
+
+
 
                                               CommonMethod.showLoadingDialog(
                                                   context);

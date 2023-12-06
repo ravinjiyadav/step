@@ -3,6 +3,7 @@ import 'dart:async';
 import 'package:flutter/material.dart';
 import 'package:pedometer/pedometer.dart';
 import 'package:permission_handler/permission_handler.dart';
+import 'package:step_app/helper/database_helper.dart';
 import 'package:step_app/networking/network_calls.dart';
 import 'package:step_app/networking/uitil_function.dart';
 import 'package:step_app/screens/bottomNavigation/dashboard/model/start_walk_model.dart';
@@ -12,6 +13,11 @@ import 'model/dashboard_data_model.dart';
 
 
 class DashBoardScreenProvider extends ChangeNotifier {
+
+  final dbHelper = DatabaseHelper();
+  final int totalWalkMinuteForUser = 360;
+ // final int totalWalkMinuteForUser = 30;
+
   late Stream<StepCount> _stepCountStream;
   late Stream<PedestrianStatus> _pedestrianStatusStream;
   String status = 'stopped';
@@ -41,7 +47,7 @@ class DashBoardScreenProvider extends ChangeNotifier {
   /// walk timer related var
   Timer? walkTimer;
   int walkHours = 0;
-  int walkMinutes = 0; // 360 minutes
+  int walkMinutes = 0;
   int walkSeconds = 0;
   int totalMinutes = 0;
 
@@ -126,12 +132,19 @@ class DashBoardScreenProvider extends ChangeNotifier {
     notifyListeners();
   }
 
-  stopWalkApi(DateTime? stopTimeForApi, String from) async {
+  stopWalkApi({
+   required DateTime? stopTimeForApi,
+   required String? from,
+    ValueChanged<String>? onFailure,}) async {
 
     print("Walk id ${startWalkModel?.data?.walkId ?? 0}");
     print("New steps $newWalkStep");
     print("startTime $startTime");
     print("stopTime $stopTimeForApi");
+
+    print("Stop Api Call");
+
+
 
     String binaryString1 = (newWalkStep * 18).toRadixString(2);
     String binaryString2 = (newWalkStep * 25).toRadixString(2);
@@ -144,13 +157,19 @@ class DashBoardScreenProvider extends ChangeNotifier {
     }).then((value) {
       if (value.success == true) {
       } else {
+        onFailure?.call("");
         if (from == "StopButtonClick") {
           showdialogApiError(value.msg ?? "");
 
           ///Here sqlite use
         }
       }
-    }).onError((error, stackTrace) {});
+    }).onError((error, stackTrace) {
+      print("On Error onFailure call");
+      onFailure?.call("");
+    });
+
+
 
     notifyListeners();
   }
@@ -168,10 +187,13 @@ class DashBoardScreenProvider extends ChangeNotifier {
   setWalkTime() {
     totalMinutes = int.parse(dashboardDataModel?.data?.totalDuration ?? "0");
     walkHours = totalMinutes ~/ 60; // ~ is the integer division operator
-    walkMinutes = totalMinutes % 60; // 360 minutes
+    walkMinutes = totalMinutes % 60;
     walkSeconds = 0;
     print("totalMinutes => $totalMinutes");
     print("Hour => $walkHours \n Minutes => $walkMinutes");
+
+    setHorizontalProgressData();
+    setCircularProgressData();
   }
 
   int getTotalWalKedTime() {
@@ -194,7 +216,9 @@ class DashBoardScreenProvider extends ChangeNotifier {
       }
 
       // Condition for stop walk when time limit is full
-      if (getTotalWalKedTime() >= 360) {
+     // if (getTotalWalKedTime() >= 360) {
+
+      if (getTotalWalKedTime() >= totalWalkMinuteForUser) {
         onStopButtonClick();
       }
 
@@ -214,6 +238,9 @@ class DashBoardScreenProvider extends ChangeNotifier {
         print("Midnight api call");
       }
 
+
+      setHorizontalProgressData();
+      setCircularProgressData();
       notifyListeners();
     });
   }
@@ -251,11 +278,13 @@ class DashBoardScreenProvider extends ChangeNotifier {
         Timer.periodic(const Duration(seconds: 10), (timer) {
       // Call your function here
       print('Function called at ${DateTime.now()}');
-      CommonMethod.showSuccessToast(msg: "Send Data Api Called $newWalkStep");
+
+  //    CommonMethod.showSuccessToast(msg: "Send Data Api Called $newWalkStep");
 
       stopTime = DateTime.now();
 
-      stopWalkApi(stopTime, "timer");
+     // stopWalkApi(stopTime, "timer");
+      stopWalkApi(stopTimeForApi: stopTime, from: "timer");
     });
 
 
@@ -275,8 +304,42 @@ class DashBoardScreenProvider extends ChangeNotifier {
 
     stopTime = DateTime.now();
 
-    stopWalkApi(stopTime, "StopButtonClick");
+  //  stopWalkApi(stopTime, "StopButtonClick");
+    stopWalkApi(stopTimeForApi: stopTime, from: "StopButtonClick",onFailure: (msg) {
+      //Store Value in Local Db
+
+      print("Stored Value in local Db call");
+      _insertRecord();
+
+    }
+
+    );
+
+
+
   }
+
+  void _insertRecord() async {
+
+    print("Walk id ${startWalkModel?.data?.walkId ?? 0}");
+    print("New steps $newWalkStep");
+    print("startTime $startTime");
+
+
+
+    Map<String, dynamic> record = {
+      'id': startWalkModel?.data?.walkId,
+      'stepCount': newWalkStep,
+      'startTime': startTime.toString(),
+      'stopTime': stopTime.toString()
+    };
+    int id = await dbHelper.insertRecord(record);
+    print('Inserted record with id: $id');
+
+
+  }
+
+
 
   void onStepCount(StepCount event) {
     print(event);
@@ -307,10 +370,6 @@ class DashBoardScreenProvider extends ChangeNotifier {
       // Calculate the difference
       Duration difference = now.difference(startTime!);
 
-      // Extract hours and minutes from the difference
-      int totalHours = difference.inHours;
-      int remainingMinutes = difference.inMinutes.remainder(60);
-      int remainingSecond = difference.inSeconds.remainder(60);
 
       print('Timer set walk is running');
 
@@ -340,6 +399,43 @@ class DashBoardScreenProvider extends ChangeNotifier {
 
 
   }
+
+
+
+ // double valueForHorizontalProgress = 0.0;
+  double valueForHorizontalProgress = 0.0;
+
+  void setHorizontalProgressData(){
+    //Formula for get
+    //totalMinutes*100  /totalWalkMinutesForUser
+    double percentageValue = ((walkHours *60 )+walkMinutes)  *100/totalWalkMinuteForUser;
+
+    if(valueForHorizontalProgress < 1.0){
+      valueForHorizontalProgress = percentageValue/100; // for decimal percentage
+    }else{
+      valueForHorizontalProgress = 1.0;
+    }
+    print("valueForHorizontalProgress $valueForHorizontalProgress");
+  //  notifyListeners();
+}
+
+
+double valueForCircularProgress = 0.0;
+
+  void setCircularProgressData(){
+
+    double percentageValue = totalSteps  *100/10000;
+
+
+    if(percentageValue < 100){
+      valueForCircularProgress = percentageValue;
+    }else{
+      valueForCircularProgress = 100.0;
+    }
+    print("valueForCircularProgress $valueForCircularProgress");
+    //notifyListeners();
+  }
+
 
   void onPedestrianStatusChanged(PedestrianStatus event) {
     print(event);

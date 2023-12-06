@@ -34,24 +34,10 @@ class DatabaseHelper {
       onCreate: (Database db, int version) async {
         await db.execute('''
           CREATE TABLE $tableName (
-            
-            
-              id INTEGER PRIMARY KEY AUTOINCREMENT,
+            id INTEGER PRIMARY KEY AUTOINCREMENT,
+            stepCount TEXT,
             startTime TEXT,
-            endTime TEXT,
-            startStep INTEGER,
-            endStep INTEGER,
-            isSend INTEGER,
-            totalStep INTEGER
-            
-            
-            
-             // "id": startWalkModel?.data?.walkId ?? 0,
-             // "step_count": [binaryString1, binaryString2],
-             // "start": startTime.toString() ?? "",
-             // "stop": stopTimeForApi.toString() ?? ""
-             //
-      
+            stopTime TEXT
           )
         ''');
       },
@@ -75,7 +61,7 @@ class DatabaseHelper {
 
   Future<int> updateRecord(int id, Map<String, dynamic> updatedValues) async {
     Database db = await database;
-    return await db.update(tableName, updatedValues, where: 'id = ?', whereArgs: [id]);
+    return await db
+        .update(tableName, updatedValues, where: 'id = ?', whereArgs: [id]);
   }
-
 }
