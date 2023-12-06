@@ -103,7 +103,7 @@ class _SettingScreenState extends State<SettingScreen> {
               title: "Subscription",
               image: ImageUtility.passwordIcon,
               onTap: () {
-                // controller.deleteAccountApi();
+                Routes.subscription();
               },
             ),
             SettingTileWidget(

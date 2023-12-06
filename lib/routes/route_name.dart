@@ -22,6 +22,7 @@ class RouteName {
   static const String withdrawScreen = "/WithdrawScreen";
   static const String claimRewardScreen = "/ClaimRewardScreen";
   static const String stepRewardHistory = "/StepRewardHistory";
+  static const String subscription = "/Subscription";
 
   // widgets
 

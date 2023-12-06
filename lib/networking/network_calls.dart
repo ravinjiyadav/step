@@ -288,6 +288,11 @@ class NetworkCalls {
     return await getRequest(path);
   }
 
+  static Future<Map> userpurchasedplan() async {
+    String path = "/userpurchasedplan";
+    return await getRequest(path);
+  }
+
   static Future<DashboardDataModel> dashboardDataApi(
       {Map<String, dynamic>? queryParameter}) {
     String path = "/mobiledashboard";

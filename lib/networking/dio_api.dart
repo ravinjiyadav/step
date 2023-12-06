@@ -14,6 +14,8 @@ class DioAPI {
 
   static String baseURL = "https://www.espsofttechnologies.com/stepApi/user";
   static String baseURL2 = "https://www.espsofttechnologies.com/api";
+
+  //------------live
   static String imageBaseURLMedia = 'https://mrmint.io/media/';
   static String imageBaseURLNft = 'https://stepmint.io/media/nft/';
   static String imageBaseURLProfilePic =
