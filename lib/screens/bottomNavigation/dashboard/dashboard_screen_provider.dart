@@ -15,8 +15,8 @@ import 'model/dashboard_data_model.dart';
 class DashBoardScreenProvider extends ChangeNotifier {
 
   final dbHelper = DatabaseHelper();
- // final int totalWalkMinuteForUser = 360;
-  final int totalWalkMinuteForUser = 30;
+  final int totalWalkMinuteForUser = 360;
+ // final int totalWalkMinuteForUser = 30;
 
   late Stream<StepCount> _stepCountStream;
   late Stream<PedestrianStatus> _pedestrianStatusStream;
@@ -191,6 +191,9 @@ class DashBoardScreenProvider extends ChangeNotifier {
     walkSeconds = 0;
     print("totalMinutes => $totalMinutes");
     print("Hour => $walkHours \n Minutes => $walkMinutes");
+
+    setHorizontalProgressData();
+    setCircularProgressData();
   }
 
   int getTotalWalKedTime() {
@@ -235,6 +238,9 @@ class DashBoardScreenProvider extends ChangeNotifier {
         print("Midnight api call");
       }
 
+
+      setHorizontalProgressData();
+      setCircularProgressData();
       notifyListeners();
     });
   }
@@ -304,6 +310,7 @@ class DashBoardScreenProvider extends ChangeNotifier {
 
       print("Stored Value in local Db call");
       _insertRecord();
+
     }
 
     );
@@ -363,10 +370,6 @@ class DashBoardScreenProvider extends ChangeNotifier {
       // Calculate the difference
       Duration difference = now.difference(startTime!);
 
-      // Extract hours and minutes from the difference
-      int totalHours = difference.inHours;
-      int remainingMinutes = difference.inMinutes.remainder(60);
-      int remainingSecond = difference.inSeconds.remainder(60);
 
       print('Timer set walk is running');
 
@@ -396,6 +399,43 @@ class DashBoardScreenProvider extends ChangeNotifier {
 
 
   }
+
+
+
+ // double valueForHorizontalProgress = 0.0;
+  double valueForHorizontalProgress = 0.0;
+
+  void setHorizontalProgressData(){
+    //Formula for get
+    //totalMinutes*100  /totalWalkMinutesForUser
+    double percentageValue = ((walkHours *60 )+walkMinutes)  *100/totalWalkMinuteForUser;
+
+    if(valueForHorizontalProgress < 1.0){
+      valueForHorizontalProgress = percentageValue/100; // for decimal percentage
+    }else{
+      valueForHorizontalProgress = 1.0;
+    }
+    print("valueForHorizontalProgress $valueForHorizontalProgress");
+  //  notifyListeners();
+}
+
+
+double valueForCircularProgress = 0.0;
+
+  void setCircularProgressData(){
+
+    double percentageValue = totalSteps  *100/10000;
+
+
+    if(percentageValue < 100){
+      valueForCircularProgress = percentageValue;
+    }else{
+      valueForCircularProgress = 100.0;
+    }
+    print("valueForCircularProgress $valueForCircularProgress");
+    //notifyListeners();
+  }
+
 
   void onPedestrianStatusChanged(PedestrianStatus event) {
     print(event);

@@ -46,6 +46,9 @@ class _DashBoardScreenState extends State<DashBoardScreen> with WidgetsBindingOb
     context.read<DashBoardScreenProvider>().dashboardApiCallOrNot();
     dashBoardScreenProviderGlobal = context.read<DashBoardScreenProvider>();
 
+
+
+
     _getRecords();
 
 
@@ -158,7 +161,9 @@ class _DashBoardScreenState extends State<DashBoardScreen> with WidgetsBindingOb
                                             lineColor: Colors.transparent,
                                             completeColor: ColorUtility
                                                 .circleGradientColor,
-                                            completePercent: 80,
+                                          //  completePercent: 80,
+                                            completePercent: provider.valueForCircularProgress,
+                                          //  completePercent: 100,
                                             width: 8.0.sp),
                                         child: Container(
                                           margin: EdgeInsets.all(3.sp),
@@ -168,7 +173,9 @@ class _DashBoardScreenState extends State<DashBoardScreen> with WidgetsBindingOb
                                               color: Colors.white,
                                               borderRadius:
                                                   borderRadiuscircular(100)),
-                                          child: Stack(
+                                          child:
+
+                                          Stack(
                                             children: [
 
                                               Positioned(
@@ -210,6 +217,7 @@ class _DashBoardScreenState extends State<DashBoardScreen> with WidgetsBindingOb
                                                       )
                                                     ],
                                                   ))
+
                                             ],
                                           ),
                                         ),
@@ -248,7 +256,9 @@ class _DashBoardScreenState extends State<DashBoardScreen> with WidgetsBindingOb
                                 GFProgressBar(
                                   padding:
                                       EdgeInsets.only(right: 45.w, left: 45.w),
-                                  percentage: 0.5,
+                                //  percentage: 0.5,
+                                //  percentage: 1.0,
+                                  percentage: provider.valueForHorizontalProgress,
                                   fromRightToLeft: false,
                                   lineHeight: 7.0,
                                   // circleWidth: 7.0,
@@ -271,6 +281,7 @@ class _DashBoardScreenState extends State<DashBoardScreen> with WidgetsBindingOb
                                       alignment: Alignment.centerRight,
                                       child: Text(
                                         "6 Hours",
+                                       // "${provider.walkHours} Hours",
                                         style: StyleUtility.ts14white400Soro
                                             .copyWith(
                                                 color:
