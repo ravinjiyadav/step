@@ -5,7 +5,7 @@
 		<key>CFBundleDevelopmentRegion</key>
 		<string>$(DEVELOPMENT_LANGUAGE)</string>
 		<key>CFBundleDisplayName</key>
-		<string>Step App</string>
+		<string>Step Mint</string>
 		<key>CFBundleExecutable</key>
 		<string>$(EXECUTABLE_NAME)</string>
 		<key>CFBundleIdentifier</key>
@@ -13,7 +13,7 @@
 		<key>CFBundleInfoDictionaryVersion</key>
 		<string>6.0</string>
 		<key>CFBundleName</key>
-		<string>step_app</string>
+		<string>espstepmint</string>
 		<key>CFBundlePackageType</key>
 		<string>APPL</string>
 		<key>CFBundleShortVersionString</key>
@@ -50,5 +50,15 @@
 			<string>sms</string>
 			<string>tel</string>
 		</array>
+		<key>BGTaskSchedulerPermittedIdentifiers</key>
+        <array>
+            <string>dev.flutter.background.refresh</string>
+        </array>
+		<key>NSMotionUsageDescription</key>
+            <string>This application tracks your steps</string>
+        <key>UIBackgroundModes</key>
+        <array>
+            <string>processing</string>
+        </array>
 	</dict>
 </plist>
