@@ -9,6 +9,7 @@ import 'package:step_app/utilities/const_funtions.dart';
 
 class WithdrawController extends GetxController {
   RxBool isLoading = false.obs;
+  RxBool isWithdrawLoading = false.obs;
   RxnNum recievedAmount = RxnNum(0);
   GlobalKey<FormState> formKey = GlobalKey();
   final UserController userController = Get.find();
@@ -65,7 +66,7 @@ class WithdrawController extends GetxController {
       return;
     }
 
-    isLoading.value = true;
+    isWithdrawLoading.value = true;
     final Map<String, dynamic> rawData = {"usd_amount": amountcontroller.text};
 
     final Map res = await NetworkCalls.addWithdrawRequest(rawData);
@@ -79,7 +80,7 @@ class WithdrawController extends GetxController {
     } else {
       showdialogApiError(res["msg"]);
     }
-    isLoading.value = false;
+    isWithdrawLoading.value = false;
   }
 
   resetVariable() {

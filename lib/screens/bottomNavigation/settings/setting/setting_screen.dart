@@ -145,7 +145,7 @@ class _SettingScreenState extends State<SettingScreen> {
             ),
             SettingTileWidget(
               index: 10,
-              title: "Delete Request",
+              title: "Delete Account Request",
               image: ImageUtility.faqIcon,
               onTap: () {
                 controller.deleteAccountApi();

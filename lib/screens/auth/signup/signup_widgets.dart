@@ -12,7 +12,7 @@ import 'package:step_app/widgets/textfield/validations_field.dart';
 
 Widget signupHeaderText() {
   return Text(
-    "Resister With Us",
+    "Register With Us",
     style: StyleUtility.headerTextStyle
         .copyWith(fontSize: 24.sp, fontWeight: FontWeight.w600),
   );
@@ -41,6 +41,7 @@ Widget pleaseConnectWithMetamaskBtn(SignUpController controller) {
 Widget emailTextFieldSignup(SignUpController controller) {
   return SimpleTextField(
       inputTextHeader: "Email Address",
+
       // star: false,
       validators: validateEmail,
       controller: controller.emailController,

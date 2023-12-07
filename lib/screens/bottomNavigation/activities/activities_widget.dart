@@ -23,14 +23,16 @@ Widget dailyStepsDetails(ActivitiesController controller) {
                 ),
               ),
             ),
+            sizedboxheight(10.h),
             Text(
               "Burned ~${controller.activityWeekMonthModel.value.calloryBurn} Cal",
               style: StyleUtility.ts14white400Soro.copyWith(
                 color: ColorUtility.color999999,
               ),
             ),
+            sizedboxheight(10.h),
             Text(
-              "Goal: ${controller.activityWeekMonthModel.value.totalGoal} Steps/day",
+              "Goal:     ${controller.activityWeekMonthModel.value.totalGoal} Steps/day",
               style: StyleUtility.ts14white400Soro.copyWith(
                 color: ColorUtility.color999999,
               ),

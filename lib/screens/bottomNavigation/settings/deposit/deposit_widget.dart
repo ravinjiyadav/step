@@ -254,7 +254,7 @@ Widget depositHistory(DepositController controller) {
                                 crossAxisAlignment: CrossAxisAlignment.end,
                                 children: [
                                   Text(
-                                    "Date",
+                                    "Has",
                                     style: StyleUtility
                                         .soraRegular2F3034TextStyle
                                         .copyWith(
@@ -263,7 +263,9 @@ Widget depositHistory(DepositController controller) {
                                                 TextSizeUtility.textSize12.sp),
                                   ),
                                   Text(
-                                    data.timestamp,
+                                    getFormattedText(data.txHash),
+
+                                    // overflow: TextOverflow.ellipsis,
                                     style: StyleUtility
                                         .soraRegular2F3034TextStyle
                                         .copyWith(
@@ -273,6 +275,7 @@ Widget depositHistory(DepositController controller) {
                                   ),
                                 ],
                               ),
+
                               // Column(
                               //   crossAxisAlignment: CrossAxisAlignment.end,
                               //   children: [
@@ -301,23 +304,23 @@ Widget depositHistory(DepositController controller) {
                           Divider(
                             color: ColorUtility.color999999.withOpacity(0.20),
                           ),
-                          Column(
-                            crossAxisAlignment: CrossAxisAlignment.start,
+                          Row(
+                            mainAxisAlignment: MainAxisAlignment.spaceBetween,
                             children: [
-                              Text(
-                                "Wallet Address",
-                                style: StyleUtility.soraRegular2F3034TextStyle
-                                    .copyWith(
-                                        color: ColorUtility.color999999,
-                                        fontSize:
-                                            TextSizeUtility.textSize12.sp),
-                              ),
-                              SizedBox(
-                                width: getWidth(),
-                                child: Expanded(
-                                  child: Text(
-                                    data.walletAddress,
-                                    // overflow: TextOverflow.ellipsis,
+                              Column(
+                                crossAxisAlignment: CrossAxisAlignment.start,
+                                children: [
+                                  Text(
+                                    "Date",
+                                    style: StyleUtility
+                                        .soraRegular2F3034TextStyle
+                                        .copyWith(
+                                            color: ColorUtility.color999999,
+                                            fontSize:
+                                                TextSizeUtility.textSize12.sp),
+                                  ),
+                                  Text(
+                                    data.timestamp,
                                     style: StyleUtility
                                         .soraRegular2F3034TextStyle
                                         .copyWith(
@@ -325,40 +328,35 @@ Widget depositHistory(DepositController controller) {
                                             fontSize:
                                                 TextSizeUtility.textSize14.sp),
                                   ),
-                                ),
+                                ],
+                              ),
+                              Column(
+                                crossAxisAlignment: CrossAxisAlignment.start,
+                                children: [
+                                  Text(
+                                    "Wallet Address",
+                                    style: StyleUtility
+                                        .soraRegular2F3034TextStyle
+                                        .copyWith(
+                                            color: ColorUtility.color999999,
+                                            fontSize:
+                                                TextSizeUtility.textSize12.sp),
+                                  ),
+                                  Text(
+                                    getFormattedText(data.walletAddress),
+                                    style: StyleUtility
+                                        .soraRegular2F3034TextStyle
+                                        .copyWith(
+                                            color: ColorUtility.colorFBF8FF,
+                                            fontSize:
+                                                TextSizeUtility.textSize14.sp),
+                                  ),
+                                ],
                               ),
                             ],
                           ),
                           Divider(
                             color: ColorUtility.color999999.withOpacity(0.20),
-                          ),
-                          Column(
-                            crossAxisAlignment: CrossAxisAlignment.start,
-                            children: [
-                              Text(
-                                "Has",
-                                style: StyleUtility.soraRegular2F3034TextStyle
-                                    .copyWith(
-                                        color: ColorUtility.color999999,
-                                        fontSize:
-                                            TextSizeUtility.textSize12.sp),
-                              ),
-                              SizedBox(
-                                width: getWidth(),
-                                child: Expanded(
-                                  child: Text(
-                                    data.txHash,
-                                    // overflow: TextOverflow.ellipsis,
-                                    style: StyleUtility
-                                        .soraRegular2F3034TextStyle
-                                        .copyWith(
-                                            color: ColorUtility.colorFBF8FF,
-                                            fontSize:
-                                                TextSizeUtility.textSize14.sp),
-                                  ),
-                                ),
-                              ),
-                            ],
                           ),
                         ],
                       ),

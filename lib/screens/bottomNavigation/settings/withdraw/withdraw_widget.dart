@@ -71,23 +71,23 @@ Widget withdrawAddress(WithdrawController controller) {
         // validators: validateAddressWallet,
       ),
       sizedboxheight(5),
-      GestureDetector(
-          onTap: () async {
-            await Clipboard.setData(
-                ClipboardData(text: controller.withdrawAddressController.text));
-            showToast("Copied ${controller.withdrawAddressController.text}",
-                color: Colors.green);
-            // copied successfully
-          },
-          child: Container(
-            padding: EdgeInsets.all(6.w),
-            color: ColorUtility.colorF1E3FF,
-            child: Text(
-              "Wallet Address Copy",
-              style: StyleUtility.ts14white400Soro
-                  .copyWith(color: ColorUtility.color0D0D0E),
-            ),
-          ))
+      // GestureDetector(
+      //     onTap: () async {
+      //       await Clipboard.setData(
+      //           ClipboardData(text: controller.withdrawAddressController.text));
+      //       showToast("Copied ${controller.withdrawAddressController.text}",
+      //           color: Colors.green);
+      //       // copied successfully
+      //     },
+      //     child: Container(
+      //       padding: EdgeInsets.all(6.w),
+      //       color: ColorUtility.colorF1E3FF,
+      //       child: Text(
+      //         "Wallet Address Copy",
+      //         style: StyleUtility.ts14white400Soro
+      //             .copyWith(color: ColorUtility.color0D0D0E),
+      //       ),
+      //     ))
     ],
   );
 }
@@ -227,13 +227,14 @@ Widget text(text) {
 }
 
 Widget withdrawBtn(WithdrawController controller) {
-  return Button(
-    onPressed: () {
-      controller.withdrawBtnClick();
-    },
-    buttonName: "Withdraw",
-    borderRadius: BorderRadius.circular(8.0),
-  );
+  return Obx(() => Button(
+        onPressed: () {
+          controller.withdrawBtnClick();
+        },
+        buttonName: "Withdraw",
+        borderRadius: BorderRadius.circular(8.0),
+        isLoading: controller.isWithdrawLoading.value,
+      ));
 }
 
 Widget textNote() {

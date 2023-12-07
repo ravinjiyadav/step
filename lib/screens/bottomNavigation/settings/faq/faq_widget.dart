@@ -42,11 +42,16 @@ Widget faqWidget(FaqController controller) {
                               color: ColorUtility.colorFFFFF),
                         ),
                         children: <Widget>[
+                          // Divider(
+                          //   color: ColorUtility.colorFBF8FF.withOpacity(0.2),
+                          //   thickness: 0.7,
+                          // ),
                           ListTile(
                               title: Text(
                             data.answere,
                             style: StyleUtility.bottomTabTextStyle.copyWith(
                                 fontSize: TextSizeUtility.textSize14.sp,
+                                height: 1.5,
                                 color: ColorUtility.colorFFFFF),
                           )),
                         ],

@@ -127,7 +127,7 @@ Widget commanDataContainer(firstText, secondText) {
         Text(
           secondText,
           style: StyleUtility.ts14white400Soro
-              .copyWith(color: ColorUtility.colorDBDBDB),
+              .copyWith(color: ColorUtility.colorFBF8FF),
         ),
       ],
     ),

@@ -15,18 +15,20 @@ class CustomButton extends StatelessWidget {
   double? borderRadius;
   final VoidCallback? onTap;
   final ButtonType? buttonType;
+  final TextStyle? textStyle;
 
-  CustomButton({
-    Key? key,
-    required this.buttonText,
-    this.onTap,
-    this.icon,
-    this.width,
-    this.height,
-    this.fontsize,
-    this.borderRadius,
-    this.buttonType,
-  }) : super(key: key);
+  CustomButton(
+      {Key? key,
+      required this.buttonText,
+      this.onTap,
+      this.icon,
+      this.width,
+      this.height,
+      this.fontsize,
+      this.borderRadius,
+      this.buttonType,
+      this.textStyle})
+      : super(key: key);
 
   @override
   Widget build(BuildContext context) {
@@ -57,8 +59,9 @@ class CustomButton extends StatelessWidget {
           child: Text(
             buttonText,
             maxLines: 1,
-            style: StyleUtility.soraRegularWhiteTextStyle
-                .copyWith(fontSize: fontsize ?? 16.sp),
+            style: textStyle ??
+                StyleUtility.soraRegularWhiteTextStyle
+                    .copyWith(fontSize: fontsize ?? 16.sp),
           )),
     );
   }

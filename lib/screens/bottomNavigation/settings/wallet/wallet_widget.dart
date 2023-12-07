@@ -198,48 +198,28 @@ Widget comanContainerTransferWithdrawDeposit(
   );
 }
 
-Widget statics(text, buttonText) {
+Widget statics(text, buttonText, index) {
   return Container(
     height: 109.h,
-    padding: EdgeInsets.all(8.0),
+    padding: EdgeInsets.all(20.w),
     decoration: BoxDecoration(
       color: ColorUtility.colorFFFFF,
       borderRadius: BorderRadius.circular(8.0),
     ),
     child: Column(
       mainAxisAlignment: MainAxisAlignment.spaceBetween,
+      crossAxisAlignment: CrossAxisAlignment.center,
       children: [
         Text(text,
             style: StyleUtility.ts14white400Soro.copyWith(
                 color: ColorUtility.color0D0D0E, fontWeight: FontWeight.w700)),
-
         Text(
-          buttonText,
-          style: StyleUtility.soraRegularWhiteTextStyle
-              .copyWith(fontSize: TextSizeUtility.textSize14.sp),
-        )
-        // Container(
-        //   height: 50.h,
-        //   // width: 115.w,
-        //   decoration: BoxDecoration(
-        //     gradient: LinearGradient(colors: ColorUtility.blueGradientColor),
-        //     borderRadius: BorderRadius.circular(4),
-        //   ),
-        //   child: ElevatedButton(
-        //       onPressed: () {},
-        //       style: ElevatedButton.styleFrom(
-        //         backgroundColor: Colors.transparent,
-        //         shadowColor: const Color.fromARGB(0, 89, 51, 51),
-        //         shape: RoundedRectangleBorder(
-        //             borderRadius: BorderRadius.circular(8)),
-        //       ),
-        //       child: Text(
-        //         buttonText,
-        //         maxLines: 1,
-        //         style: StyleUtility.soraRegularWhiteTextStyle
-        //             .copyWith(fontSize: TextSizeUtility.textSize14.sp),
-        //       )),
-        // )
+          index == 3 ? '$buttonText\n Bonus' : buttonText,
+          textAlign: TextAlign.center,
+          style: StyleUtility.soraRegularWhiteTextStyle.copyWith(
+              fontSize: TextSizeUtility.textSize14.sp,
+              color: ColorUtility.color0D0D0E),
+        ),
       ],
     ),
   );

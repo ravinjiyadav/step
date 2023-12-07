@@ -10,10 +10,8 @@ import 'package:provider/provider.dart';
 import 'package:step_app/screens/bottomNavigation/dashboard/dashboard_screen_provider.dart';
 import 'package:step_app/services/Navigation_service.dart';
 
-
 //var p;
 Future<void> initializeService() async {
-
 //  p = provider;
 
   final service = FlutterBackgroundService();
@@ -48,7 +46,7 @@ Future<void> initializeService() async {
     androidConfiguration: AndroidConfiguration(
       // this will be executed when app is in foreground or background in separated isolate
       onStart: onStart,
-    //  onStart:  (service) => onStart(service, provider),
+      //  onStart:  (service) => onStart(service, provider),
 
       // auto start service
       autoStart: true,
@@ -64,7 +62,7 @@ Future<void> initializeService() async {
       autoStart: true,
 
       // this will be executed when app is in foreground in separated isolate
-     // onForeground: onStart,
+      // onForeground: onStart,
       onForeground: onStart,
 
       // you have to enable background fetch capability on xcode project
@@ -134,24 +132,24 @@ void onStart(ServiceInstance service) async {
         //   ),
         // );
 
-     //   if you don't using custom notification, uncomment this
+        //   if you don't using custom notification, uncomment this
         service.setForegroundNotificationInfo(
-        //  title: "My App Service step ${provider.totalSteps}",
+          //  title: "My App Service step ${provider.totalSteps}",
           title: "Service",
-        //  content: "Updated at ${DateTime.now()}",
+          //  content: "Updated at ${DateTime.now()}",
           content: "",
         );
       }
     }
 
     /// you can see this log in logcat
-  //  print('Total step: ${dashBoardScreenProviderGlobal.totalSteps.toString()}');
+    //  print('Total step: ${dashBoardScreenProviderGlobal.totalSteps.toString()}');
 
-    NavigationService.navigatorKey.currentContext?.read<DashBoardScreenProvider>();
+    NavigationService.navigatorKey.currentContext
+        ?.read<DashBoardScreenProvider>();
 
-
-  //  Provider.of<DashBoardScreenProvider>(context,listen: false);
-  //  print('Total step: ${NavigationService.navigatorKey.currentContext?.read<DashBoardScreenProvider>().totalSteps.toString()}');
+    //  Provider.of<DashBoardScreenProvider>(context,listen: false);
+    //  print('Total step: ${NavigationService.navigatorKey.currentContext?.read<DashBoardScreenProvider>().totalSteps.toString()}');
     print('FLUTTER BACKGROUND SERVICE: ${DateTime.now()}');
 
     // test using external plugin

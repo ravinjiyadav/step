@@ -79,7 +79,7 @@ String? validateEmail(value) {
       r'^(([^<>()[\]\\.,;:\s@\"]+(\.[^<>()[\]\\.,;:\s@\"]+)*)|(\".+\"))@((\[[0-9]{1,3}\.[0-9]{1,3}\.[0-9]{1,3}\.[0-9]{1,3}\])|(([a-zA-Z\-0-9]+\.)+[a-zA-Z]{2,}))$';
   RegExp regex = RegExp(pattern as String);
   if (value.isEmpty) {
-    return 'Required'.tr;
+    return 'Required Email'.tr;
   } else if (!regex.hasMatch(value)) {
     return 'Invalid Email'.tr;
   }
@@ -88,18 +88,18 @@ String? validateEmail(value) {
 
 String? validateMobile(value) {
   if (value.isEmpty) {
-    return 'Please Enter phone Number'.tr;
+    return 'Please Enter phone Number';
   } else if (value.length < 9) {
-    return 'Mobile Number at least 9 char'.tr;
+    return 'Mobile Number at least 9 char';
   } else if (value.length > 10) {
-    return 'Mobile Number Invalid'.tr;
+    return 'Mobile Number Invalid';
   }
   return null;
 }
 
 String? validatePassword(value) {
   if (value.isEmpty) {
-    return "Required".tr;
+    return "Required Password".tr;
   }
   if (value.length < 8) {
     return "Should be 8 characters long".tr;
