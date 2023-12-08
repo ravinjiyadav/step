@@ -6,11 +6,11 @@ import 'package:get/get.dart';
 import 'package:getwidget/getwidget.dart';
 import 'package:provider/provider.dart';
 import 'package:step_app/helper/database_helper.dart';
+import 'package:step_app/logger/app_logger.dart';
 import 'package:step_app/networking/dio_api.dart';
 import 'package:step_app/screens/bottomNavigation/dashboard/dashboard_screen_provider.dart';
 import 'package:step_app/routes/app_routes.dart';
 import 'package:step_app/screens/bottomNavigation/settings/edit_profile/edit_profile_controller.dart';
-import 'package:step_app/services/custom_background_services.dart';
 import 'package:step_app/utilities/circular_progress_bar.dart';
 import 'package:step_app/utilities/color_utility.dart';
 import 'package:step_app/utilities/common_method.dart';
@@ -30,11 +30,11 @@ class DashBoardScreen extends StatefulWidget {
   State<DashBoardScreen> createState() => _DashBoardScreenState();
 }
 
-class _DashBoardScreenState extends State<DashBoardScreen> with WidgetsBindingObserver{
-
-  DashBoardScreenProvider dashBoardScreenProviderGlobal =DashBoardScreenProvider();
+class _DashBoardScreenState extends State<DashBoardScreen>
+    with WidgetsBindingObserver {
+  DashBoardScreenProvider dashBoardScreenProviderGlobal =
+      DashBoardScreenProvider();
   final dbHelper = DatabaseHelper();
-
 
   @override
   void initState() {
@@ -46,22 +46,31 @@ class _DashBoardScreenState extends State<DashBoardScreen> with WidgetsBindingOb
     context.read<DashBoardScreenProvider>().dashboardApiCallOrNot();
     dashBoardScreenProviderGlobal = context.read<DashBoardScreenProvider>();
 
-
-
-
     _getRecords();
 
+    DateTime time = DateTime.parse("2023-12-07 10:49:54");
 
+    Duration difference = DateTime.now().difference(time!);
+
+    AppLogger.logD("Date time $time");
+    print("hour ${time.hour}");
+    print("Minutes ${time.minute}");
+    print("Seconds ${time.second}");
+    print("Difference is : $difference");
+    print("Difference is : ${difference.inMinutes}");
+
+    //
+    // walkHours = (totalMinutes + totalDiffMinutes) ~/ 60; // ~ is the integer division operator
+    // walkMinutes = (totalMinutes + totalDiffMinutes) % 60; //
+    // walkSeconds = second;
   }
 
   final EditProfileController editProfileController = Get.find();
-
 
   void _getRecords() async {
     List<Map<String, dynamic>> records = await dbHelper.getRecords();
     print('Records: $records');
   }
-
 
   @override
   Widget build(BuildContext context) {
@@ -141,8 +150,8 @@ class _DashBoardScreenState extends State<DashBoardScreen> with WidgetsBindingOb
                                   height: 34.h,
                                 ),
                                 Container(
-                                  height: 227.h,
-                                  width: 227.h,
+                                  height: 227.sp,
+                                  width: 227.sp,
                                   alignment: Alignment.center,
                                   decoration: BoxDecoration(
                                     shape: BoxShape.circle,
@@ -161,65 +170,55 @@ class _DashBoardScreenState extends State<DashBoardScreen> with WidgetsBindingOb
                                             lineColor: Colors.transparent,
                                             completeColor: ColorUtility
                                                 .circleGradientColor,
-                                          //  completePercent: 80,
-                                            completePercent: provider.valueForCircularProgress,
-                                          //  completePercent: 100,
+                                            //  completePercent: 80,
+                                            completePercent: provider
+                                                .valueForCircularProgress,
+                                            //  completePercent: 100,
                                             width: 8.0.sp),
                                         child: Container(
                                           margin: EdgeInsets.all(3.sp),
-                                          width: 150,
-                                          height: 150,
+                                          width: 176.sp,
+                                          height: 176.sp,
                                           decoration: BoxDecoration(
                                               color: Colors.white,
                                               borderRadius:
                                                   borderRadiuscircular(100)),
-                                          child:
-
-                                          Stack(
+                                          child: Center(
+                                              child: Column(
+                                            mainAxisAlignment:
+                                                MainAxisAlignment.center,
                                             children: [
-
-                                              Positioned(
-                                                  top: 25.h,
-                                                  left: 25.w,
-                                                  child: Column(
-                                                    mainAxisAlignment:
-                                                        MainAxisAlignment
-                                                            .spaceBetween,
-                                                    children: [
-                                                      sizedboxheight(15),
-                                                      Text(
-                                                        // "6,050",
-                                                        "${provider.totalSteps}",
-                                                        style: StyleUtility
-                                                            .ts24white600SoroFBF8FF
-                                                            .copyWith(
-                                                                color: ColorUtility
-                                                                    .color0D0D0E),
-                                                      ),
-                                                      sizedboxheight(5),
-                                                      Text(
-                                                        "/10,000",
-                                                        style: StyleUtility
-                                                            .ts16white400SoroFBF8FF
-                                                            .copyWith(
-                                                                color: ColorUtility
-                                                                    .color2F3034),
-                                                      ),
-                                                      sizedboxheight(10),
-                                                      Text(
-                                                        //  "450 Steps Left",
-                                                        "${10000 - provider.totalSteps} Steps Left",
-                                                        style: StyleUtility
-                                                            .ts12white400Soro
-                                                            .copyWith(
-                                                                color: ColorUtility
-                                                                    .color2F3034),
-                                                      )
-                                                    ],
-                                                  ))
-
+                                              Text(
+                                                // "6,050",
+                                                "${provider.totalSteps}",
+                                                style: StyleUtility
+                                                    .ts24white600SoroFBF8FF
+                                                    .copyWith(
+                                                        color: ColorUtility
+                                                            .color0D0D0E),
+                                              ),
+                                              sizedboxheight(5),
+                                              Text(
+                                                // "/10,000",
+                                                "/${provider.dashboardDataModel?.data?.maxSteps ?? "10000"}",
+                                                style: StyleUtility
+                                                    .ts16white400SoroFBF8FF
+                                                    .copyWith(
+                                                        color: ColorUtility
+                                                            .color2F3034),
+                                              ),
+                                              sizedboxheight(10),
+                                              Text(
+                                                //  "450 Steps Left",
+                                                "${10000 - provider.totalSteps} Steps Left",
+                                                style: StyleUtility
+                                                    .ts12white400Soro
+                                                    .copyWith(
+                                                        color: ColorUtility
+                                                            .color2F3034),
+                                              )
                                             ],
-                                          ),
+                                          )),
                                         ),
                                       ),
                                     ],
@@ -253,12 +252,14 @@ class _DashBoardScreenState extends State<DashBoardScreen> with WidgetsBindingOb
                                 SizedBox(
                                   height: 24.h,
                                 ),
+
                                 GFProgressBar(
                                   padding:
                                       EdgeInsets.only(right: 45.w, left: 45.w),
-                                //  percentage: 0.5,
-                                //  percentage: 1.0,
-                                  percentage: provider.valueForHorizontalProgress,
+                                  //  percentage: 0.5,
+                                  //  percentage: 1.0,
+                                  percentage:
+                                      provider.valueForHorizontalProgress,
                                   fromRightToLeft: false,
                                   lineHeight: 7.0,
                                   // circleWidth: 7.0,
@@ -271,72 +272,76 @@ class _DashBoardScreenState extends State<DashBoardScreen> with WidgetsBindingOb
                                     // begin:
                                   ),
                                 ),
+
                                 SizedBox(
                                   height: 10.h,
                                 ),
 
-                                  Padding(
-                                    padding: const EdgeInsets.only(right: 45.0),
-                                    child: Align(
-                                      alignment: Alignment.centerRight,
-                                      child: Text(
-                                        "6 Hours",
-                                       // "${provider.walkHours} Hours",
-                                        style: StyleUtility.ts14white400Soro
-                                            .copyWith(
-                                                color:
-                                                    ColorUtility.colorE8E8E8),
-                                      ),
+                                Padding(
+                                  padding: const EdgeInsets.only(right: 45.0),
+                                  child: Align(
+                                    alignment: Alignment.centerRight,
+                                    child: Text(
+                                      "6 Hours",
+                                      // "${provider.walkHours} Hours",
+                                      style: StyleUtility.ts14white400Soro
+                                          .copyWith(
+                                              color: ColorUtility.colorE8E8E8),
                                     ),
                                   ),
-                                  SizedBox(
-                                    height: 24.h,
-                                  ),
+                                ),
+                                SizedBox(
+                                  height: 24.h,
+                                ),
 
-                                  /// Temp code  Pedestrian Start
+                                /// Temp code  Pedestrian Start
 
-                                  // Text(
-                                  //   'Pedestrian Status',
-                                  //   style: StyleUtility.ts14white400Soro
-                                  //       .copyWith(
-                                  //           color: ColorUtility.colorE8E8E8),
-                                  // ),
-                                  // Icon(
-                                  //   provider.status == 'walking'
-                                  //       ? Icons.directions_walk
-                                  //       : provider.status == 'stopped'
-                                  //           ? Icons.accessibility_new
-                                  //           : Icons.error,
-                                  //   color: Colors.white,
-                                  //   size: 50,
-                                  // ),
-                                  // Center(
-                                  //   child: Text(provider.status,
-                                  //       style: provider.status == 'walking' ||
-                                  //               provider.status == 'stopped'
-                                  //           ? StyleUtility.ts14white400Soro
-                                  //               .copyWith(
-                                  //                   color: ColorUtility
-                                  //                       .colorE8E8E8)
-                                  //           : StyleUtility.ts14white400Soro
-                                  //               .copyWith(color: Colors.red)),
-                                  // ),
-                                  //
-                                  // SizedBox(
-                                  //   height: 20.h,
-                                  // ),
+                                // Text(
+                                //   'Pedestrian Status',
+                                //   style: StyleUtility.ts14white400Soro
+                                //       .copyWith(
+                                //           color: ColorUtility.colorE8E8E8),
+                                // ),
+                                // Icon(
+                                //   provider.status == 'walking'
+                                //       ? Icons.directions_walk
+                                //       : provider.status == 'stopped'
+                                //           ? Icons.accessibility_new
+                                //           : Icons.error,
+                                //   color: Colors.white,
+                                //   size: 50,
+                                // ),
+                                // Center(
+                                //   child: Text(provider.status,
+                                //       style: provider.status == 'walking' ||
+                                //               provider.status == 'stopped'
+                                //           ? StyleUtility.ts14white400Soro
+                                //               .copyWith(
+                                //                   color: ColorUtility
+                                //                       .colorE8E8E8)
+                                //           : StyleUtility.ts14white400Soro
+                                //               .copyWith(color: Colors.red)),
+                                // ),
+                                //
+                                // SizedBox(
+                                //   height: 20.h,
+                                // ),
 
-                                  /// Temp code Pedestrian End
+                                /// Temp code Pedestrian End
 
-                                  provider.isWalking == false
-                                      ? CustomButton(
-                                          onTap: () {
+                                provider.isWalking == false &&
+                                        provider.startButtonShow == true
+                                    ? CustomButton(
+                                        onTap: () async {
                                           //  if (provider.getTotalWalKedTime() < 360) {
-                                            if (provider.getTotalWalKedTime() < provider.totalWalkMinuteForUser) {
-                                              // for 6 hour
+                                          if (provider.getTotalWalKedTime() <
+                                              provider
+                                                  .totalWalkMinuteForUserAdminSide) {
+                                            // for 6 hour
 
-
-
+                                            if (await provider
+                                                    .checkPermission() ==
+                                                true) {
                                               CommonMethod.showLoadingDialog(
                                                   context);
                                               provider.onStartButtonClick(
@@ -344,62 +349,67 @@ class _DashBoardScreenState extends State<DashBoardScreen> with WidgetsBindingOb
                                                 Navigator.pop(context);
 
                                                 print(
-                                                    "Total step when call ${provider?.totalSteps}");
+                                                    "Total step when call ${provider.totalSteps}");
 
                                                 // await initializeService();
+                                                // final service =
+                                                //     FlutterBackgroundService();
+                                                //
+                                                // service
+                                                //     .startService(); // start send data services
 
-                                                final service =
-                                                    FlutterBackgroundService();
-
-                                                service
-                                                    .startService(); // start send data services
+                                                //Already add in provider
                                               }, onFailure: (msg) {
                                                 Navigator.pop(context);
                                               });
-
-                                              setState(() {});
                                             } else {
                                               showToast(
-                                                  "You can not start walk your time limit have fulled for today.");
+                                                  "Go to Your App Setting and allow physical activity permission to start walk.");
                                             }
-                                          },
-                                          buttonText: "Start")
-                                      : const SizedBox(),
 
-                                  provider.isWalking == true
-                                      ? GestureDetector(
-                                          onTap: () {
-                                            setState(() {
-                                              provider
-                                                  .onStopButtonClick(); // Cancel the timer if it's running
-                                            });
-
-                                            final service =
-                                                FlutterBackgroundService();
-
-                                            service.invoke("stopService");
-                                          },
-                                          child: Container(
-                                            height: 48,
-                                            alignment: Alignment.center,
-                                            width: 343.w,
-                                            decoration: BoxDecoration(
-                                                color: ColorUtility.colorFBF8FF,
-                                                borderRadius:
-                                                    BorderRadius.circular(8.0)),
-                                            child: Text(
-                                              "Stop",
-                                              style: StyleUtility
-                                                  .soraRegular2F3034TextStyle
-                                                  .copyWith(
-                                                      color: ColorUtility
-                                                          .colorFC2E2E,
-                                                      fontSize: TextSizeUtility
-                                                          .textSize16),
-                                            ),
-                                          ),
-                                        )
+                                            setState(() {});
+                                          } else {
+                                            showToast(
+                                                "You can not start walk your time limit have fulled for today.");
+                                          }
+                                        },
+                                        buttonText: "Start")
                                     : const SizedBox(),
+
+                                // provider.isWalking == true
+                                //     ? GestureDetector(
+                                //         onTap: () {
+                                //           setState(() {
+                                //             provider
+                                //                 .onStopButtonClick(); // Cancel the timer if it's running
+                                //           });
+                                //
+                                //           final service =
+                                //               FlutterBackgroundService();
+                                //
+                                //           service.invoke("stopService");
+                                //         },
+                                //         child: Container(
+                                //           height: 48,
+                                //           alignment: Alignment.center,
+                                //           width: 343.w,
+                                //           decoration: BoxDecoration(
+                                //               color: ColorUtility.colorFBF8FF,
+                                //               borderRadius:
+                                //                   BorderRadius.circular(8.0)),
+                                //           child: Text(
+                                //             "Stop",
+                                //             style: StyleUtility
+                                //                 .soraRegular2F3034TextStyle
+                                //                 .copyWith(
+                                //                     color: ColorUtility
+                                //                         .colorFC2E2E,
+                                //                     fontSize: TextSizeUtility
+                                //                         .textSize16),
+                                //           ),
+                                //         ),
+                                //       )
+                                //   : const SizedBox(),
 
                                 // SizedBox(
                                 //   height: 24.h,
@@ -425,20 +435,15 @@ class _DashBoardScreenState extends State<DashBoardScreen> with WidgetsBindingOb
       print('App has resumed');
       print('App has resumed ${dashBoardScreenProviderGlobal.totalSteps}');
 
-
       dashBoardScreenProviderGlobal.onResumeApp();
-
-
     }
   }
-
 
   @override
   void dispose() {
     WidgetsBinding.instance.removeObserver(this);
     super.dispose();
   }
-
 }
 
 Widget containerTimer(text, color, textName) {
@@ -466,7 +471,4 @@ Widget containerTimer(text, color, textName) {
       )
     ],
   );
-
-
-
 }

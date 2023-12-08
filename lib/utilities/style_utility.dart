@@ -14,6 +14,8 @@ class StyleUtility {
       fontWeight: FontWeight.w400,
       fontSize: TextSizeUtility.textSize16.sp,
       color: Colors.white);
+
+
   static TextStyle inputTextStyle = GoogleFonts.sora(
       fontWeight: FontWeight.w400,
       fontSize: TextSizeUtility.textSize16.sp,
@@ -30,7 +32,7 @@ class StyleUtility {
     fontWeight: FontWeight.w400,
   );
 
-  static TextStyle soraRegularWhiteTextStyle =
+  static TextStyle  soraRegularWhiteTextStyle =
       GoogleFonts.sora(fontWeight: FontWeight.w400, color: Colors.white);
 
   static TextStyle soraBoldE8E8E8TextStyle = GoogleFonts.sora(
