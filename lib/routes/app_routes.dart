@@ -8,6 +8,7 @@ import 'package:step_app/bindings/connectwallet_binding.dart';
 import 'package:step_app/bindings/deposit_bindings.dart';
 import 'package:step_app/bindings/edit_profile_binding.dart';
 import 'package:step_app/bindings/faq_binding.dart';
+import 'package:step_app/bindings/forecast_bindings.dart';
 import 'package:step_app/bindings/helpsupport_binding.dart';
 import 'package:step_app/bindings/htmlview_binding.dart';
 import 'package:step_app/bindings/matching_bonous_binding.dart';
@@ -241,7 +242,7 @@ class Routes {
       name: RouteName.forecast,
       page: () => ForecastScreen(),
       popGesture: true,
-      binding: SubscriptionBindings(),
+      binding: ForecastBindings(),
       showCupertinoParallax: true,
     ),
     GetPage(

@@ -1,6 +1,5 @@
-import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter/widgets.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:step_app/utilities/const_funtions.dart';
 import 'package:step_app/utilities/image_utility.dart';
 
@@ -19,7 +18,15 @@ class DoctorsPanelScreen extends StatelessWidget {
                 ImageUtility.doctorsPanel,
               ),
               fit: BoxFit.cover)),
+      child: SafeArea(
+          child: Column(
+        children: [
+          Padding(
+            padding: EdgeInsets.all(15.w),
+            child: appBarRow("Doctors Panel"),
+          ),
+        ],
+      )),
     ));
-    ;
   }
 }

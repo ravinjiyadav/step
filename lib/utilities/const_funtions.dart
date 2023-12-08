@@ -5,6 +5,7 @@ import 'package:flutter/services.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
 import 'package:step_app/networking/dio_api.dart';
+import 'package:step_app/utilities/color_utility.dart';
 import 'package:step_app/utilities/style_utility.dart';
 import 'package:step_app/widgets/snakbar_toast.dart';
 import 'package:url_launcher/url_launcher_string.dart';
@@ -207,6 +208,27 @@ Widget textWidgetWithPlusIcon(String text) {
   );
 }
 
+Widget appBarRow(titleText) {
+  return Row(
+    children: [
+      InkWell(
+        onTap: () {
+          Get.back();
+        },
+        child: Icon(
+          Icons.arrow_back_ios,
+          color: ColorUtility.whiteColor,
+          size: 25.h,
+        ),
+      ),
+      sizedboxWidth(22.w),
+      Text(
+        titleText,
+        style: StyleUtility.ts16white400SoroFBF8FF,
+      ),
+    ],
+  );
+}
 // -----  widgets ------
 
 // Widget containerImage() {
