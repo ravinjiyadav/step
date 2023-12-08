@@ -30,6 +30,8 @@ class DashboardDataModel {
 }
 
 class Data {
+  int? walkId;
+  String? startTime;
   String? totalsteps;
   String? totalDuration;
   String? claimed;
@@ -38,7 +40,9 @@ class Data {
   int? maxDuration;
 
   Data(
-      {this.totalsteps,
+      {this.walkId,
+      this.startTime,
+      this.totalsteps,
         this.totalDuration,
         this.claimed,
         this.timediff,
@@ -46,6 +50,8 @@ class Data {
         this.maxDuration});
 
   Data.fromJson(Map<String, dynamic> json) {
+    walkId = json['walkId'];
+    startTime = json['start_time'];
     totalsteps = json['totalsteps'];
     totalDuration = json['total_duration'];
     claimed = json['claimed'];
@@ -56,6 +62,8 @@ class Data {
 
   Map<String, dynamic> toJson() {
     final Map<String, dynamic> data = new Map<String, dynamic>();
+    data['walkId'] = this.walkId;
+    data['start_time'] = this.startTime;
     data['totalsteps'] = this.totalsteps;
     data['total_duration'] = this.totalDuration;
     data['claimed'] = this.claimed;

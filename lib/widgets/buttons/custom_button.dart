@@ -59,9 +59,8 @@ class CustomButton extends StatelessWidget {
           child: Text(
             buttonText,
             maxLines: 1,
-            style: textStyle ??
-                StyleUtility.soraRegularWhiteTextStyle
-                    .copyWith(fontSize: fontsize ?? 16.sp),
+            style: StyleUtility.soraRegularWhiteTextStyle.copyWith(
+                fontSize: fontsize ?? 16.sp, fontWeight: FontWeight.w600),
           )),
     );
   }
