@@ -5,6 +5,7 @@ import 'package:flutter_background_service/flutter_background_service.dart';
 import 'package:pedometer/pedometer.dart';
 import 'package:permission_handler/permission_handler.dart';
 import 'package:step_app/helper/database_helper.dart';
+import 'package:step_app/logger/app_logger.dart';
 import 'package:step_app/networking/network_calls.dart';
 import 'package:step_app/networking/uitil_function.dart';
 import 'package:step_app/screens/bottomNavigation/dashboard/model/start_walk_model.dart';
@@ -56,7 +57,7 @@ class DashBoardScreenProvider extends ChangeNotifier {
   int walkId = 0;
 
   DashBoardScreenProvider() {
-    print("Provider init called");
+    AppLogger.logD("Provider init called");
   }
 
   dashboardApiCallOrNot() {
@@ -68,9 +69,9 @@ class DashBoardScreenProvider extends ChangeNotifier {
   Future<void> dashboardGetDataApi() async {
     dashboardDataModel = DashboardDataModel();
     isLoading = true;
-    print("Dashboard Api is called");
+    AppLogger.logD("Dashboard Api is called");
 
-    print("Current Time millisecondsSinceEpoch");
+    AppLogger.logD("Current Time millisecondsSinceEpoch");
     double time = DateTime.now().toUtc().millisecondsSinceEpoch / 1000;
 
     int mobileTime = time.toInt();
@@ -164,13 +165,13 @@ class DashBoardScreenProvider extends ChangeNotifier {
     required String? from,
     ValueChanged<String>? onFailure,
   }) async {
-    print("Walk id ${walkId}");
-    print("New steps $newWalkStep");
-    print("New steps $totalSteps");
-    print("startTime $startTime");
-    print("stopTime $stopTimeForApi");
+    AppLogger.logD("Walk id ${walkId}");
+    AppLogger.logD("New steps $newWalkStep");
+    AppLogger.logD("New steps $totalSteps");
+    AppLogger.logD("startTime $startTime");
+    AppLogger.logD("stopTime $stopTimeForApi");
 
-    print("Stop Api Call");
+    AppLogger.logD("Stop Api Call");
 
     // String binaryString1 = (newWalkStep * 18).toRadixString(2);
     // String binaryString2 = (newWalkStep * 25).toRadixString(2);
@@ -195,7 +196,7 @@ class DashBoardScreenProvider extends ChangeNotifier {
         }
       }
     }).onError((error, stackTrace) {
-      print("On Error onFailure call");
+      AppLogger.logD("On Error onFailure call");
       onFailure?.call("");
     });
 
@@ -204,7 +205,7 @@ class DashBoardScreenProvider extends ChangeNotifier {
 
   checkEpochTime() {
     if (dashboardDataModel?.data?.timediff == false) {
-      print("Show dialog and cloase the app");
+      AppLogger.logD("Show dialog and cloase the app");
 
       dashboardDataModel = DashboardDataModel();
       notifyListeners();
@@ -229,8 +230,8 @@ class DashBoardScreenProvider extends ChangeNotifier {
     // walkHours = totalMinutes ~/ 60; // ~ is the integer division operator
     // walkMinutes = totalMinutes % 60;
     // walkSeconds = 0;
-    print("totalMinutes => $totalMinutes");
-    print("Hour => $walkHours \n Minutes => $walkMinutes");
+    AppLogger.logD("TotalMinutes => $totalMinutes");
+    AppLogger.logD("Hour => $walkHours \n Minutes => $walkMinutes");
     setHorizontalProgressData();
     setCircularProgressData();
   }
@@ -266,16 +267,12 @@ class DashBoardScreenProvider extends ChangeNotifier {
 
       DateTime midnight = DateTime(now.year, now.month, now.day, 00, 00, 00);
 
-      // print("Now  $now");
-      // print("Midnight $midnight");
-      // print("Compare ${now.hour == midnight.hour && now.minute == midnight.minute && now.second == midnight.second}");
-
       // Check if the current time is 12:00 AM then stop Api call
       if (now.hour == midnight.hour &&
           now.minute == midnight.minute &&
           now.second == midnight.second) {
         onStopButtonClick();
-        print("Midnight api call");
+        AppLogger.logD("Midnight api call");
         final service = FlutterBackgroundService();
         service.invoke("stopService");
       }
@@ -321,7 +318,7 @@ class DashBoardScreenProvider extends ChangeNotifier {
     apiTimerForSendWalkData =
         Timer.periodic(const Duration(seconds: 10), (timer) {
       // Call your function here
-      print('Function called at ${DateTime.now()}');
+          AppLogger.logD('Function called at ${DateTime.now()}');
 
       //    CommonMethod.showSuccessToast(msg: "Send Data Api Called $newWalkStep");
 
@@ -350,17 +347,17 @@ class DashBoardScreenProvider extends ChangeNotifier {
         onFailure: (msg) {
           //Store Value in Local Db
 
-          print("Stored Value in local Db call");
+          AppLogger.logD("Stored Value in local Db call");
           _insertRecord();
         });
   }
 
   void _insertRecord() async {
-    // print("Walk id ${startWalkModel?.data?.walkId ?? 0}");
-    print("Walk id ${walkId ?? 0}");
-    print("New steps $newWalkStep");
-    print("totalSteps $totalSteps");
-    print("startTime $startTime");
+    // AppLogger.logD("Walk id ${startWalkModel?.data?.walkId ?? 0}");
+    AppLogger.logD("Walk id ${walkId ?? 0}");
+    AppLogger.logD("New steps $newWalkStep");
+    AppLogger.logD("totalSteps $totalSteps");
+    AppLogger.logD("startTime $startTime");
 
     Map<String, dynamic> record = {
       //  'id': startWalkModel?.data?.walkId,
@@ -371,11 +368,11 @@ class DashBoardScreenProvider extends ChangeNotifier {
       'stopTime': stopTime.toString()
     };
     int id = await dbHelper.insertRecord(record);
-    print('Inserted record with id: $id');
+    AppLogger.logD('Inserted record with id: $id');
   }
 
   void onStepCount(StepCount event) {
-    print(event);
+    AppLogger.logD(event);
 
     if (isWalking == true) {
       if (isGetInitialValue == false) {
@@ -386,9 +383,9 @@ class DashBoardScreenProvider extends ChangeNotifier {
       newWalkStep = endStep - startStep;
       totalSteps = oldCompleteSteps + newWalkStep;
       notifyListeners();
-      print("start value $startStep");
-      print("end value $endStep");
-      print("calculatedStep $newWalkStep");
+      AppLogger.logD("Start value $startStep");
+      AppLogger.logD("End value $endStep");
+      AppLogger.logD("CalculatedStep $newWalkStep");
     }
     notifyListeners();
   }
@@ -400,7 +397,7 @@ class DashBoardScreenProvider extends ChangeNotifier {
       // Calculate the difference
       Duration difference = now.difference(startTime!);
 
-      print('Timer set walk is running');
+      AppLogger.logD('Timer set walk is running');
 
       int hour = difference.inHours;
       int minutes = difference.inMinutes.remainder(60);
@@ -427,7 +424,7 @@ class DashBoardScreenProvider extends ChangeNotifier {
 
       notifyListeners();
 
-      print("Total Minutes $totalMinutes");
+      AppLogger.logD("Total Minutes $totalMinutes");
     }
   }
 
@@ -437,8 +434,8 @@ class DashBoardScreenProvider extends ChangeNotifier {
     //Formula for get
     //totalMinutes*100  /totalWalkMinutesForUser
 
-    print("walk Hour $walkHours");
-    print("walkMinutes $walkMinutes");
+    AppLogger.logD("Walk Hour  $walkHours");
+    AppLogger.logD("WalkMinutes  $walkMinutes");
 
     double percentageValue =
         ((walkHours * 60) + walkMinutes) * 100 / totalWalkMinuteForUserAdminSide;
@@ -453,7 +450,7 @@ class DashBoardScreenProvider extends ChangeNotifier {
     } else {
       valueForHorizontalProgress = 1.0;
     }
-    print("valueForHorizontalProgress $valueForHorizontalProgress");
+    AppLogger.logD("ValueForHorizontalProgress $valueForHorizontalProgress");
     //  notifyListeners();
   }
 
@@ -470,25 +467,25 @@ class DashBoardScreenProvider extends ChangeNotifier {
     } else {
       valueForCircularProgress = 100.0;
     }
-    print("valueForCircularProgress $valueForCircularProgress");
+    AppLogger.logD("ValueForCircularProgress $valueForCircularProgress");
     //notifyListeners();
   }
 
   void onPedestrianStatusChanged(PedestrianStatus event) {
-    print(event);
+    AppLogger.logD(event);
     status = event.status;
     notifyListeners();
   }
 
   void onPedestrianStatusError(error) {
-    print('onPedestrianStatusError: $error');
+    AppLogger.logD('onPedestrianStatusError: $error');
     status = 'Pedestrian Status not available';
-    print(status);
+    AppLogger.logD(status);
     notifyListeners();
   }
 
   void onStepCountError(error) {
-    print('onStepCountError: $error');
+    AppLogger.logD('onStepCountError: $error');
     notifyListeners();
   }
 
@@ -502,7 +499,7 @@ class DashBoardScreenProvider extends ChangeNotifier {
       return true;
     } else {
       // Permission is not granted, request it
-      print("Permision denied");
+      AppLogger.logD("Permission Denied");
       return false;
     }
   }

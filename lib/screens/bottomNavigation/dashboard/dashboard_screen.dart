@@ -53,11 +53,11 @@ class _DashBoardScreenState extends State<DashBoardScreen>
     Duration difference = DateTime.now().difference(time!);
 
     AppLogger.logD("Date time $time");
-    print("hour ${time.hour}");
-    print("Minutes ${time.minute}");
-    print("Seconds ${time.second}");
-    print("Difference is : $difference");
-    print("Difference is : ${difference.inMinutes}");
+    AppLogger.logD("hour ${time.hour}");
+    AppLogger.logD("Minutes ${time.minute}");
+    AppLogger.logD("Seconds ${time.second}");
+    AppLogger.logD("Difference is : $difference");
+    AppLogger.logD("Difference is : ${difference.inMinutes}");
 
     //
     // walkHours = (totalMinutes + totalDiffMinutes) ~/ 60; // ~ is the integer division operator
