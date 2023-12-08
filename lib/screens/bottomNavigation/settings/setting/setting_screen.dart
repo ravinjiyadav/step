@@ -43,15 +43,11 @@ class _SettingScreenState extends State<SettingScreen> {
       body: SingleChildScrollView(
         child: Column(
           children: [
-            // SizedBox(
-            //   height: 15.h,
-            // ),
             SettingTileWidget(
               index: 0,
               title: "How its Work",
               image: ImageUtility.howToStartIcon,
               onTap: () {
-                // Navigator.pushNamed(context, RouteName.howItWorkScreen);
                 Routes.howItWorkScreen();
               },
             ),
@@ -60,7 +56,6 @@ class _SettingScreenState extends State<SettingScreen> {
               title: "Edit Profile",
               image: ImageUtility.profileIcon,
               onTap: () {
-                // Navigator.pushNamed(context, RouteName.editProfileScreen);
                 Routes.editProfileScreen();
               },
             ),
@@ -77,7 +72,6 @@ class _SettingScreenState extends State<SettingScreen> {
               title: "Referral System",
               image: ImageUtility.referIcon,
               onTap: () {
-                // Navigator.pushNamed(context, RouteName.referralSystemScreen);
                 Routes.referralSystemScreen();
               },
             ),
@@ -97,7 +91,6 @@ class _SettingScreenState extends State<SettingScreen> {
                 Routes.stepRewardHistory();
               },
             ),
-
             SettingTileWidget(
               index: 11,
               title: "Subscription",
@@ -107,11 +100,50 @@ class _SettingScreenState extends State<SettingScreen> {
               },
             ),
             SettingTileWidget(
+              index: 12,
+              title: "Forecast",
+              image: ImageUtility.forecastIcon,
+              onTap: () {
+                Routes.forecast();
+              },
+            ),
+            SettingTileWidget(
+              index: 13,
+              title: "Community",
+              image: ImageUtility.communityIcon,
+              onTap: () {
+                Routes.community();
+              },
+            ),
+            SettingTileWidget(
+              index: 14,
+              title: "Doctors Panel",
+              image: ImageUtility.doctorsPanelIcon,
+              onTap: () {
+                Routes.doctorsPanel();
+              },
+            ),
+            SettingTileWidget(
+              index: 15,
+              title: "Consult DIETITIAN",
+              image: ImageUtility.consultDietitianIcon,
+              onTap: () {
+                Routes.consultDietition();
+              },
+            ),
+            SettingTileWidget(
+              index: 16,
+              title: "Buy your fitness accessories",
+              image: ImageUtility.buyFitnessAccessoriesIcon,
+              onTap: () {
+                Routes.buyYourFitnessAccessories();
+              },
+            ),
+            SettingTileWidget(
               index: 6,
               title: "Help & Support",
               image: ImageUtility.helpSupportIcon,
               onTap: () {
-                // Navigator.pushNamed(context, RouteName.helpAndSupportScreen);
                 Routes.helpAndSupportScreen();
               },
             ),
@@ -120,7 +152,6 @@ class _SettingScreenState extends State<SettingScreen> {
               title: "Terms & Conditions",
               image: ImageUtility.termConditionIcon,
               onTap: () {
-                // Navigator.pushNamed(context, RouteName.termConditionScreen);
                 Routes.termConditionWebViewScreen();
               },
             ),
@@ -129,29 +160,25 @@ class _SettingScreenState extends State<SettingScreen> {
               title: "Privacy Policy",
               image: ImageUtility.privacyPolicyIcon,
               onTap: () {
-                // Navigator.pushNamed(context, RouteName.privacyPolicyScreen);
                 Routes.privacyPolicyWebViewScreen();
               },
             ),
-
             SettingTileWidget(
               index: 9,
               title: "FAQs",
               image: ImageUtility.faqIcon,
               onTap: () {
-                // Navigator.pushNamed(context, RouteName.matchingBonusScreen);
                 Routes.faqScreen();
               },
             ),
             SettingTileWidget(
               index: 10,
               title: "Delete Account Request",
-              image: ImageUtility.faqIcon,
+              image: ImageUtility.deleteRequestIcon,
               onTap: () {
                 controller.deleteAccountApi();
               },
             ),
-
             InkWell(
               onTap: () {
                 final UserController userController = Get.find();

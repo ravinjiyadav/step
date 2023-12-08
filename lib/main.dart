@@ -27,15 +27,14 @@ void main() async {
       systemNavigationBarColor: Colors.black,
       systemNavigationBarIconBrightness: Brightness.light));
   await dependencyInjection();
- // runApp(const MyApp());
+  // runApp(const MyApp());
   runApp(
-
-  MultiProvider(providers: [
-    ChangeNotifierProvider(create: (_) => DashBoardScreenProvider()),
-  ],child:  MyApp(),),
-
-
-
+    MultiProvider(
+      providers: [
+        ChangeNotifierProvider(create: (_) => DashBoardScreenProvider()),
+      ],
+      child: MyApp(),
+    ),
   );
 }
 
@@ -78,6 +77,7 @@ class MyApp extends StatelessWidget {
               //     centerTitle: true),
             ),
             // initialRoute: RouteName.bottomBarScreen,
+            // initialRoute: RouteName.forecast,
             initialRoute: RouteName.splashScreen,
             popGesture: true,
             defaultTransition: Transition.cupertino,

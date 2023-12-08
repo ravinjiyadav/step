@@ -78,7 +78,7 @@ class _HelpAndSupportScreenState extends State<HelpAndSupportScreen> {
                                       SizedBox(
                                         height: 10.h,
                                       ),
-                                      Text("Support",
+                                      Text("Enter Your Query",
                                           style: StyleUtility
                                               .soraRegularWhiteTextStyle
                                               .copyWith(
@@ -91,7 +91,7 @@ class _HelpAndSupportScreenState extends State<HelpAndSupportScreen> {
                                       SimpleTextField(
                                         inputTextHeader: "Name",
                                         star: true,
-                                        validators: validateName,
+                                        validators: validaterequired,
                                         controller: controller.nameController,
                                         hintText: "Enter your full name",
                                       ),
@@ -229,8 +229,12 @@ class _HelpAndSupportScreenState extends State<HelpAndSupportScreen> {
                                               ),
                                             ),
                                           ),
+                                          // sizedboxheight(10.h)
                                         ],
                                       )),
+                                      SizedBox(
+                                        height: 2.h,
+                                      )
                                     ],
                                   ),
                                 ),

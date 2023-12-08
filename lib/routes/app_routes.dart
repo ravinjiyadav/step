@@ -29,10 +29,15 @@ import 'package:step_app/screens/bottomNavigation/bottom_navigation.dart';
 import 'package:step_app/screens/auth/connect%20wallet/connectwallet_screen.dart';
 import 'package:step_app/screens/bottomNavigation/claim_reward/claim_reward_screen.dart';
 import 'package:step_app/screens/bottomNavigation/settings/Subsciption/subscription_page.dart';
+import 'package:step_app/screens/bottomNavigation/settings/buyYouFitnessAccessories/buy_you_fitness_accessories_screen.dart';
+import 'package:step_app/screens/bottomNavigation/settings/community/community_screen.dart';
+import 'package:step_app/screens/bottomNavigation/settings/consultDietition/consult_dietition_screen.dart';
 import 'package:step_app/screens/bottomNavigation/settings/deposit/deposit_screen.dart';
 import 'package:step_app/screens/bottomNavigation/dashboard/dashboard_screen_provider.dart';
+import 'package:step_app/screens/bottomNavigation/settings/doctorsPanel/doctors_panel_screen.dart';
 import 'package:step_app/screens/bottomNavigation/settings/edit_profile/edit_profile_screen.dart';
 import 'package:step_app/screens/bottomNavigation/settings/faq/faq_screen.dart';
+import 'package:step_app/screens/bottomNavigation/settings/forecast/forecast_screen.dart';
 import 'package:step_app/screens/bottomNavigation/settings/help%20support/help_and_support_screen.dart';
 import 'package:step_app/screens/bottomNavigation/settings/howItWork/how_it_work_screen.dart';
 import 'package:step_app/screens/bottomNavigation/settings/matching_bonus/matching_bonus_screen.dart';
@@ -232,6 +237,35 @@ class Routes {
       binding: SubscriptionBindings(),
       showCupertinoParallax: true,
     ),
+    GetPage(
+      name: RouteName.forecast,
+      page: () => ForecastScreen(),
+      popGesture: true,
+      binding: SubscriptionBindings(),
+      showCupertinoParallax: true,
+    ),
+    GetPage(
+      name: RouteName.community,
+      page: () => CommunityScreen(),
+      popGesture: true,
+      // binding: SubscriptionBindings(),
+      // showCupertinoParallax: true,
+    ),
+    GetPage(
+      name: RouteName.doctorsPanel,
+      page: () => DoctorsPanelScreen(),
+      popGesture: true,
+    ),
+    GetPage(
+      name: RouteName.consultDietition,
+      page: () => ConsultDietitionScreen(),
+      popGesture: true,
+    ),
+    GetPage(
+      name: RouteName.buyYourFitnessAccessories,
+      page: () => BuyYouFitnessScreen(),
+      popGesture: true,
+    )
   ];
 
   static Future<void> splashScreen() async {
@@ -329,5 +363,25 @@ class Routes {
 
   static Future<void> subscription() async {
     return await Get.toNamed(RouteName.subscription);
+  }
+
+  static Future<void> forecast() async {
+    return await Get.toNamed(RouteName.forecast);
+  }
+
+  static Future<void> consultDietition() async {
+    return await Get.toNamed(RouteName.consultDietition);
+  }
+
+  static Future<void> doctorsPanel() async {
+    return await Get.toNamed(RouteName.doctorsPanel);
+  }
+
+  static Future<void> buyYourFitnessAccessories() async {
+    return await Get.toNamed(RouteName.buyYourFitnessAccessories);
+  }
+
+  static Future<void> community() async {
+    return await Get.toNamed(RouteName.community);
   }
 }

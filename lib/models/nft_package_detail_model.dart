@@ -76,15 +76,12 @@ class NftPackageHistoryModel {
   String _purchaseBy = '';
   int _editionTypeId = -1;
   String _name = '';
-
   String _image = '';
   int _userId = -1;
   int _packagePlanId = -1;
-
   String _uniqueId = '';
   String _priceUSD = '';
   String _priceMNT = '';
-
   String _datetime = '';
 
   NftPackageHistoryModel();

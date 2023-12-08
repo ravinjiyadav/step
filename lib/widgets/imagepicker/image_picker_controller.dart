@@ -19,6 +19,8 @@ class ImagePickerController extends GetxController {
 
     if (selectCameraGallary == 0) return '';
 
+    // await PermissionHandlerCustom.requestCameraPermission();
+
     bool checkPermission = await PermissionHandlerCustom.permissionCheck(
         selectCameraGallary == 1 ? Permission.camera : Permission.storage);
 

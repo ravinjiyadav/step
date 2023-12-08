@@ -23,6 +23,11 @@ class RouteName {
   static const String claimRewardScreen = "/ClaimRewardScreen";
   static const String stepRewardHistory = "/StepRewardHistory";
   static const String subscription = "/Subscription";
+  static const String forecast = "/Forecast";
+  static const String community = "/Community";
+  static const String doctorsPanel = "/DoctorsPanel";
+  static const String consultDietition = "/ConsultDietitian";
+  static const String buyYourFitnessAccessories = "/BuyYourFitnessAccessories";
 
   // widgets
 

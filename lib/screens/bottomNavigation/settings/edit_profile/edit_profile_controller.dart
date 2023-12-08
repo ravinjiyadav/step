@@ -6,6 +6,7 @@ import 'package:image_picker/image_picker.dart';
 import 'package:step_app/models/user_profile_model.dart';
 import 'package:step_app/networking/network_calls.dart';
 import 'package:step_app/networking/uitil_function.dart';
+import 'package:step_app/routes/app_routes.dart';
 import 'package:step_app/user_controller/user_controller.dart';
 import 'package:step_app/utilities/common_method.dart';
 import 'package:step_app/utilities/const_funtions.dart';
@@ -104,7 +105,6 @@ class EditProfileController extends GetxController {
       "first_name": firstNameController.text,
       "last_name": lastNameController.text,
       "email": emailController.text,
-      // "email": '',
       "bio": bioController.text,
       "profile_pic": multipartFileProfilePic ?? "",
       "old_profile_pic": userProfileData.value.profilePicName,
@@ -118,8 +118,9 @@ class EditProfileController extends GetxController {
     final Map res = await NetworkCalls.updateUserProfileforstepmint(rawData);
 
     if (res["success"]) {
-      CommonMethod.showSuccessToast(msg: res["msg"]);
+      await CommonMethod.showSuccessToast(msg: res["msg"]);
       refreshPage();
+      Routes.bottomBarScreen();
     } else {
       showdialogApiError(res["msg"]);
     }

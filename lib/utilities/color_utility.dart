@@ -36,6 +36,11 @@ class ColorUtility {
     ColorUtility.color5C65E1.withOpacity(0.20),
     ColorUtility.colorC8219C.withOpacity(0.20),
   ];
+  static List<Color> borderButtonColor80opacity = [
+    ColorUtility.color53CFD2.withOpacity(0.80),
+    ColorUtility.color5C65E1.withOpacity(0.80),
+    ColorUtility.colorC8219C.withOpacity(0.80),
+  ];
 
   static const Color bgColor = Color(0xFF0E0E0F);
   static const Color whiteColor = Colors.white;

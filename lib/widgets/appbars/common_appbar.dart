@@ -51,21 +51,21 @@ AppBar appbarOnlyTitleRightAction(String titleText,
       titleText,
       style: StyleUtility.soraRegularWhiteTextStyle,
     ),
-    actions: [
-      Center(
-        child: Row(
-          children: [
-            InkWell(
-              onTap: () {},
-              child: Text(
-                "History",
-                style: StyleUtility.soraRegularWhiteTextStyle,
-              ),
-            ),
-            sizedboxWidth(15.w)
-          ],
-        ),
-      )
-    ],
+    // actions: [
+    //   Center(
+    //     child: Row(
+    //       children: [
+    //         InkWell(
+    //           onTap: () {},
+    //           child: Text(
+    //             "History",
+    //             style: StyleUtility.soraRegularWhiteTextStyle,
+    //           ),
+    //         ),
+    //         sizedboxWidth(15.w)
+    //       ],
+    // ),
+    // )
+    // ],
   );
 }

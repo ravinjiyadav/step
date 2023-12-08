@@ -93,10 +93,12 @@ Future<bool> showdialogDeleteAccount() async {
         titlePadding: EdgeInsets.all(22.h).copyWith(bottom: 5.h),
         contentPadding: EdgeInsets.all(16.h),
         shape: RoundedRectangleBorder(borderRadius: borderRadiuscircular(8.r)),
-        title: Text(
-          "Delete Account",
-          style: StyleUtility.ts16white700SoroFBF8FF,
-        ),
+        // title: Center(
+        //   child: Text(
+        //     "Delete Account",
+        //     style: StyleUtility.ts16white700SoroFBF8FF,
+        //   ),
+        // ),
         content: SizedBox(
           width: double.infinity,
           child: Row(
@@ -104,7 +106,7 @@ Future<bool> showdialogDeleteAccount() async {
             mainAxisAlignment: MainAxisAlignment.start,
             children: [
               Expanded(
-                child: Text("Are you sure you want to delete this account?",
+                child: Text("Are you sure \n you want to delete this account?",
                     textAlign: TextAlign.center,
                     style: StyleUtility.ts14white400Soro),
               ),

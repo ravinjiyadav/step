@@ -61,7 +61,7 @@ class NFTDetailController extends GetxController {
       // low balance dialog deposit redirect
       //
       CommonMethod.showSuccessToast(
-          msg: "you have insufficient balance", isSuccess: false);
+          msg: "You have insufficient balance", isSuccess: false);
       return;
     }
     isLoading.value = true;

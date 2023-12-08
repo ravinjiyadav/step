@@ -22,6 +22,12 @@ class ImageUtility {
   static const String dashboardBg = 'assets/images/dashboard_bg_image.png';
   static const String detailBgImage = 'assets/images/detail_bg_image.png';
   static const String nftDetailImage = 'assets/images/nft_detail_image.png';
+  static const String forecastImage = 'assets/images/Forecast.png';
+  static const String consultDIETITIAN = 'assets/images/consult_dIETITIAN.png';
+  static const String doctorsPanel = 'assets/images/doctors_panel.png';
+  static const String buyYouFitnessAccessories =
+      'assets/images/buy_you_fitness_accessories.png';
+  static const String community = 'assets/images/Community.png';
 
   static const String walletBackgroundImage =
       'assets/images/wallet_background_image.png';
@@ -65,12 +71,28 @@ class ImageUtility {
   static const String metamask = 'assets/icons/metamask.png';
   static const String settingIcon = 'assets/icons/setting_icon.png';
   static const String userProfileIicon = 'assets/icons/user_profile_icon.png';
+  static const String consultDietitianIcon =
+      'assets/icons/consult_dietitian_icon.png';
+  static const String doctorsPanelIcon = 'assets/icons/doctors_panel_icon.png';
+  static const String buyFitnessAccessoriesIcon =
+      'assets/icons/buy_fitness_accessories.png';
+  static const String communityIcon = 'assets/icons/community_icon.png';
+  static const String forecastIcon = 'assets/icons/forecast_icon.png';
+  static const String deleteRequestIcon =
+      'assets/icons/delete_request_icon.png';
 
   static const String withdraw = 'assets/icons/withdraw.png';
   static const String transferIcon = 'assets/icons/transfer_icon.png';
   static const String depositIcon = 'assets/icons/deposit_icon.png';
   static const String coinIcon = 'assets/icons/coin_icon.png';
   static const String howToStartIcon = 'assets/icons/how_to_start_icon.png';
+  static const String averageAppUsage = 'assets/icons/average_app_usage.png';
+  static const String distanceCoveredIcon =
+      'assets/icons/distance_covered_icon.png';
+  static const String caloriesBurntIcon =
+      'assets/icons/calories_burnt_icon.png';
+  static const String averageStepsIcons =
+      'assets/icons/average_steps_icons.png';
   static const String matchingBonusIcon =
       'assets/icons/matching_bonus_icon.png';
   static const String referralBonusIcon =
