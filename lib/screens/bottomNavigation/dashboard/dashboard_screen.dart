@@ -16,6 +16,7 @@ import 'package:step_app/utilities/color_utility.dart';
 import 'package:step_app/utilities/common_method.dart';
 import 'package:step_app/utilities/const_funtions.dart';
 import 'package:step_app/utilities/image_utility.dart';
+import 'package:step_app/utilities/shared_preference.dart';
 import 'package:step_app/utilities/style_utility.dart';
 import 'package:step_app/utilities/text_size_utility.dart';
 import 'package:step_app/widgets/buttons/custom_button.dart';
@@ -46,18 +47,36 @@ class _DashBoardScreenState extends State<DashBoardScreen>
     context.read<DashBoardScreenProvider>().dashboardApiCallOrNot();
     dashBoardScreenProviderGlobal = context.read<DashBoardScreenProvider>();
 
-    _getRecords();
 
-    DateTime time = DateTime.parse("2023-12-07 10:49:54");
 
-    Duration difference = DateTime.now().difference(time!);
 
-    AppLogger.logD("Date time $time");
-    AppLogger.logD("hour ${time.hour}");
-    AppLogger.logD("Minutes ${time.minute}");
-    AppLogger.logD("Seconds ${time.second}");
-    AppLogger.logD("Difference is : $difference");
-    AppLogger.logD("Difference is : ${difference.inMinutes}");
+   // _getRecords();
+
+    // DateTime time = DateTime.parse("2023-12-07 10:49:54");
+    //
+    // Duration difference = DateTime.now().difference(time!);
+    //
+    // AppLogger.logD("Difference is : $difference");
+    // AppLogger.logD("Difference is : ${difference.inMinutes}");
+    //
+     DateTime givenTime = DateTime.parse("2023-12-08 10:49:54");
+
+    // Get the current date and time
+    DateTime now = DateTime.now();
+
+
+    // Check if the given time is from the previous day
+    bool isPreviousDay = givenTime.isBefore(DateTime(now.year, now.month, now.day));
+
+    // Print the result
+    print("Is the given time from the previous day? $isPreviousDay");
+    AppLogger.logD("getLastWalkSync ${Preference().getLastWalkSync()}");
+    AppLogger.logD("getTotalStep ${Preference().getTotalStep()}");
+    AppLogger.logD("getWalkId ${Preference().getWalkId()}");
+
+
+    dashBoardScreenProviderGlobal.syncDataLogic();
+
 
     //
     // walkHours = (totalMinutes + totalDiffMinutes) ~/ 60; // ~ is the integer division operator

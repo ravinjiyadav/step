@@ -10,6 +10,7 @@ import 'package:step_app/networking/network_calls.dart';
 import 'package:step_app/networking/uitil_function.dart';
 import 'package:step_app/screens/bottomNavigation/dashboard/model/start_walk_model.dart';
 import 'package:step_app/utilities/common_method.dart';
+import 'package:step_app/utilities/shared_preference.dart';
 import 'package:step_app/widgets/snakbar_toast.dart';
 import 'model/dashboard_data_model.dart';
 
@@ -123,9 +124,77 @@ class DashBoardScreenProvider extends ChangeNotifier {
         setDataAfterStartWalkSuccess();
       } else {
         walkHours = 6;
+        //new code
+        final service = FlutterBackgroundService();
+        service.invoke("stopService");
+
+        //sync data logic
+        syncDataLogic();
+
+
       }
+    }else{
+    //new code
+      final service = FlutterBackgroundService();
+      service.invoke("stopService");
     }
   }
+
+
+
+  syncDataLogic(){
+    if(Preference().getLastWalkSync() == false){
+
+      DateTime givenTime = DateTime.parse(Preference().getStartTime());
+      DateTime now = DateTime.now();
+
+      bool isToday =
+          givenTime.year == now.year && givenTime.month == now.month && givenTime.day == now.day;
+
+      if(isToday == true){
+
+        AppLogger.logD("Sync Data Logic Api Call");
+        syncWalkDataApi();
+      }
+
+
+
+    }
+  }
+
+
+  syncWalkDataApi() async {
+
+
+    int prefTotalStep = Preference().getTotalStep();
+
+
+    int prefWalkId = Preference().getWalkId();
+    AppLogger.logD("Walk id ${Preference().getWalkId()}");
+    AppLogger.logD("Step id ${prefWalkId}");
+
+
+    String binaryString1 = (prefTotalStep * 18).toRadixString(2);
+    String binaryString2 = (prefTotalStep * 25).toRadixString(2);
+
+    await NetworkCalls.syncStepApi({
+      "id": prefWalkId,
+      "step_count": [binaryString1, binaryString2],
+    }).then((value) {
+      if (value.success == true) {
+        Preference.setLastWalkSync(true);
+      } else {
+
+      }
+    }).onError((error, stackTrace) {
+      AppLogger.logD("On Error onFailure call");
+    });
+
+    notifyListeners();
+  }
+
+
+
 
   Future<void> startWalkApi({
     required ValueChanged<String> onSuccess,
@@ -187,7 +256,11 @@ class DashBoardScreenProvider extends ChangeNotifier {
       "stop": stopTimeForApi.toString() ?? ""
     }).then((value) {
       if (value.success == true) {
+
+        Preference.setLastWalkSync(true);
+
       } else {
+        insertStepDataIntoPref();
         onFailure?.call("");
         if (from == "StopButtonClick") {
           showdialogApiError(value.msg ?? "");
@@ -196,6 +269,8 @@ class DashBoardScreenProvider extends ChangeNotifier {
         }
       }
     }).onError((error, stackTrace) {
+      insertStepDataIntoPref();
+
       AppLogger.logD("On Error onFailure call");
       onFailure?.call("");
     });
@@ -203,6 +278,17 @@ class DashBoardScreenProvider extends ChangeNotifier {
     notifyListeners();
   }
 
+
+  insertStepDataIntoPref(){
+
+    AppLogger.logD("Insert last step data");
+    Preference.setLastWalkSync(false);
+    Preference.seWalkId(walkId);
+    Preference.setTotalStep(totalSteps);
+    Preference.setStartTime(startTime.toString());
+
+
+  }
   checkEpochTime() {
     if (dashboardDataModel?.data?.timediff == false) {
       AppLogger.logD("Show dialog and cloase the app");
@@ -347,8 +433,8 @@ class DashBoardScreenProvider extends ChangeNotifier {
         onFailure: (msg) {
           //Store Value in Local Db
 
-          AppLogger.logD("Stored Value in local Db call");
-          _insertRecord();
+          // AppLogger.logD("Stored Value in local Db call");
+          // _insertRecord();
         });
   }
 

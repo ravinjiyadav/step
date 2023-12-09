@@ -16,11 +16,10 @@ import 'package:step_app/services/custom_background_services.dart';
 import 'package:step_app/user_controller/crypto_controller.dart';
 import 'package:step_app/user_controller/global_controller.dart';
 import 'package:step_app/user_controller/user_controller.dart';
-//import 'package:wakelock/wakelock.dart';
+import 'package:step_app/utilities/shared_preference.dart';
 
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
-  //Wakelock.enable();
   await initializeService();
   await SystemChrome.setPreferredOrientations([DeviceOrientation.portraitUp]);
   SystemChrome.setSystemUIOverlayStyle(SystemUiOverlayStyle(
@@ -49,11 +48,35 @@ Future<void> dependencyInjection() async {
   Get.put(globalController, permanent: true);
   Get.put(connectivityPlusController, permanent: true);
 
+
   // userController.alreadyLoginCheck();
 }
 
-class MyApp extends StatelessWidget {
+class MyApp extends StatefulWidget {
   const MyApp({super.key});
+
+
+
+
+
+  @override
+  State<MyApp> createState() => _MyAppState();
+}
+
+class _MyAppState extends State<MyApp> {
+
+  @override
+  void initState() {
+    // TODO: implement initState
+    super.initState();
+    prefcall();
+  }
+
+  prefcall() async {
+    await Preference().instance();
+
+  }
+
 
   // This widget is the root of your application.
   @override

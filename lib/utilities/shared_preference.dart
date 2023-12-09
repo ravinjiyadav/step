@@ -1,0 +1,67 @@
+import 'dart:convert';
+
+import 'package:shared_preferences/shared_preferences.dart';
+
+class Preference {
+  static SharedPreferences? _pref;
+
+  Future<SharedPreferences?> instance() async {
+    if (_pref != null) return _pref;
+    await SharedPreferences.getInstance().then((onValue) {
+      _pref = onValue;
+    }).catchError((onError) {
+      _pref = null;
+    });
+    return _pref;
+  }
+
+  static const String _walkId = "walkId";
+  static const String _totalStep = "_totalStep";
+  static const String _lastWalkSync = "lastWalkSync";
+  static const String _startTime = "_startTime";
+
+  static seWalkId(int value) async {
+    _pref?.setInt(_walkId, value);
+  }
+
+  int getWalkId() {
+    return _pref?.getInt(_walkId) ?? 0;
+  }
+
+  static setTotalStep(int value) async {
+    _pref?.setInt(_totalStep, value);
+  }
+
+  int getTotalStep() {
+    return _pref?.getInt(_totalStep) ?? 0;
+  }
+
+  static setLastWalkSync(bool value) async {
+    _pref?.setBool(_lastWalkSync, value);
+  }
+
+
+  bool getLastWalkSync() {
+    return _pref?.getBool(_lastWalkSync) ?? true;
+  }
+
+
+
+  String getStartTime() {
+    return _pref?.getString(_startTime) ?? "";
+  }
+
+  static setStartTime(String value) async {
+    _pref?.setString(_startTime, value);
+  }
+
+
+
+
+
+
+
+  clearSharedPreference() {
+    _pref?.clear();
+  }
+}

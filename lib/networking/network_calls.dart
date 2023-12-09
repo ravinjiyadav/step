@@ -316,6 +316,13 @@ class NetworkCalls {
         .then((value) => StopWalkModel.fromJson(value));
   }
 
+  static Future<StopWalkModel> syncStepApi(Map<String, dynamic> data) {
+    String path = "/lastdaysyncstepcount";
+    return postRequest(path, perms: jsonEncode(data))
+        .then((value) => StopWalkModel.fromJson(value));
+  }
+
+
 // static Future<Map> updateUserProfile(Map<String, dynamic> data) async {
 //   const String path = "/UpdateUserProfile";
 //   return await postRequest(path, perms: FormData.fromMap(data));
