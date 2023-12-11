@@ -52,6 +52,13 @@ class WithdrawController extends GetxController {
     isLoading.value = false;
   }
 
+  maxBtnClick(String value) {
+    // amountcontroller.text = withdrawStatisticsMap.value.mainBalance;
+
+    recievedAmount.value =
+        getPercentRemaingAmount(getDoubleFromString(value), 3);
+  }
+
   TextEditingController withdrawAddressController = TextEditingController();
   TextEditingController amountcontroller = TextEditingController();
 

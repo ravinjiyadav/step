@@ -48,12 +48,6 @@ class DepositController extends GetxController {
   TextEditingController ownerAddressController = TextEditingController();
 
   Future<void> depositBtnClick() async {
-    // if (!formKey.currentState!.validate()) return;
-
-    // if (getDoubleFromString(amountcontroller.text) < 1) {
-    //   CommonMethod.showSuccessToast(msg: "Deposit amount should be minimum 1" , isSuccess: false);
-    //   return;
-    // }
     isLoading1.value = true;
     final UserController userController = Get.find();
     if (userController.userData.value.jwtToken == "") {}
@@ -61,12 +55,8 @@ class DepositController extends GetxController {
     String depositUrl =
         '${DioAPI.depositeBaseUrl}{"id":${userController.userData.value.userId},"email":"${userController.userData.value.email}","bnb_address":"${userController.userData.value.bnbAddress}","authtoken":"${userController.userData.value.jwtToken}"}';
 
-    // printDebugCustom('depositUrl--->$depositUrl');
-    // return;
     await launchUrlMetamask(depositUrl);
     isLoading1.value = false;
-
-    // refreshPage();
   }
 
   resetVariable() {

@@ -1,4 +1,4 @@
-package com.example.step_app
+package com.espsofttech.stepmint
 
 import io.flutter.embedding.android.FlutterActivity
 

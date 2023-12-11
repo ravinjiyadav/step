@@ -271,7 +271,7 @@ Widget highestRecordList(ActivitiesController controller) {
               controller.activityWeekMonthModel.value.dayWithMaxSteps),
           sizedboxheight(15),
           staticsDetailWidget(
-              "${controller.activityWeekMonthModel.value.hourFromMin} Walk"),
+              controller.activityWeekMonthModel.value.hourFromMin),
           sizedboxheight(15),
           staticsDetailWidget(
               "${controller.activityWeekMonthModel.value.maxSteps} Steps"),

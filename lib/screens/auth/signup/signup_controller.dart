@@ -40,7 +40,7 @@ class SignUpController extends GetxController {
     if (walletAddress.value == "") {
       CommonMethod.showSuccessToast(
           msg: "Please Connect Metamask", isSuccess: false);
-      connectWalletBtnClick();
+      await connectWalletBtnClick();
       return;
     }
 

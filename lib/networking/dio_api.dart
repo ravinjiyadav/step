@@ -30,17 +30,13 @@ class DioAPI {
       "https://espsofttechnologies.com/stepmint/termsandconditions";
   static String privacyPolicyUrl =
       "https://espsofttechnologies.com/stepmint/privacypolicy";
-  // static String depositeBaseUrl =
-  //     "https://espsofttechnologies.com/stepmint/mntDespositFromMobile.html?data=";
-  // static String depositeBaseUrl =
-  //     "https://metamask.app.link/dapp/stepmint.io/redirect.html?data="; // redirect metamask browser
+
   static String depositeBaseUrl =
       "https://metamask.app.link/dapp/espsofttechnologies.com/stepmint/mntDespositFromMobile.html?data="; // redirect metamask browser
 
   // -----
 
   // ----- production url
-  // static String imageBaseURLProfilePic = "https://mrmint.io/images/";
 
   // -----
 

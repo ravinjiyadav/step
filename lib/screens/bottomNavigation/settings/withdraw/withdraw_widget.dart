@@ -126,9 +126,8 @@ Widget amountField(WithdrawController controller) {
                 textAlignVertical: TextAlignVertical.center,
                 readOnly: false,
                 validator: validaterequired,
-                onChanged: (val) {
-                  controller.recievedAmount.value = getPercentRemaingAmount(
-                      getDoubleFromString(controller.amountcontroller.text), 3);
+                onChanged: (String val) {
+                  controller.maxBtnClick(val);
                 },
                 keyboardType: TextInputType.numberWithOptions(decimal: true),
                 inputFormatters: [
@@ -150,6 +149,7 @@ Widget amountField(WithdrawController controller) {
                     onTap: () {
                       controller.amountcontroller.text =
                           controller.withdrawStatisticsMap.value.mainBalance;
+                      controller.maxBtnClick(controller.amountcontroller.text);
                     },
                     child: Container(
                       width: 83.w,
