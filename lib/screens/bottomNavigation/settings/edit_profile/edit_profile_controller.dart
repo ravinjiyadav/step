@@ -122,7 +122,7 @@ class EditProfileController extends GetxController {
       refreshPage();
       Routes.bottomBarScreen();
     } else {
-      showdialogApiError(res["msg"]);
+      showdialogApiError(res["msg"]);0
     }
     isLoading.value = false;
   }
