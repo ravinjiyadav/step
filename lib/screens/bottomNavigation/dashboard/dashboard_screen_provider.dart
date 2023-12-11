@@ -34,7 +34,6 @@ class DashBoardScreenProvider extends ChangeNotifier {
 
   Timer? apiTimerForSendWalkData;
 
-  bool shouldCallApiFunction = true;
 
   bool isLoading = true;
 
@@ -50,12 +49,12 @@ class DashBoardScreenProvider extends ChangeNotifier {
   int walkMinutes = 0;
   int walkSeconds = 0;
   int totalMinutes = 0;
-
   bool isStatButtonLoading = true;
-
   bool startButtonShow = true;
-
   int walkId = 0;
+  double valueForHorizontalProgress = 0.0;
+  double valueForCircularProgress = 0.0;
+
 
   DashBoardScreenProvider() {
     AppLogger.logD("Provider init called");
@@ -140,8 +139,6 @@ class DashBoardScreenProvider extends ChangeNotifier {
     }
   }
 
-
-
   syncDataLogic(){
     if(Preference().getLastWalkSync() == false){
 
@@ -161,7 +158,6 @@ class DashBoardScreenProvider extends ChangeNotifier {
 
     }
   }
-
 
   syncWalkDataApi() async {
 
@@ -192,9 +188,6 @@ class DashBoardScreenProvider extends ChangeNotifier {
 
     notifyListeners();
   }
-
-
-
 
   Future<void> startWalkApi({
     required ValueChanged<String> onSuccess,
@@ -438,24 +431,7 @@ class DashBoardScreenProvider extends ChangeNotifier {
         });
   }
 
-  void _insertRecord() async {
-    // AppLogger.logD("Walk id ${startWalkModel?.data?.walkId ?? 0}");
-    AppLogger.logD("Walk id ${walkId ?? 0}");
-    AppLogger.logD("New steps $newWalkStep");
-    AppLogger.logD("totalSteps $totalSteps");
-    AppLogger.logD("startTime $startTime");
 
-    Map<String, dynamic> record = {
-      //  'id': startWalkModel?.data?.walkId,
-      'id': walkId,
-     // 'stepCount': newWalkStep,
-      'stepCount': totalSteps,
-      'startTime': startTime.toString(),
-      'stopTime': stopTime.toString()
-    };
-    int id = await dbHelper.insertRecord(record);
-    AppLogger.logD('Inserted record with id: $id');
-  }
 
   void onStepCount(StepCount event) {
     AppLogger.logD(event);
@@ -514,8 +490,6 @@ class DashBoardScreenProvider extends ChangeNotifier {
     }
   }
 
-  double valueForHorizontalProgress = 0.0;
-
   void setHorizontalProgressData() {
     //Formula for get
     //totalMinutes*100  /totalWalkMinutesForUser
@@ -539,8 +513,6 @@ class DashBoardScreenProvider extends ChangeNotifier {
     AppLogger.logD("ValueForHorizontalProgress $valueForHorizontalProgress");
     //  notifyListeners();
   }
-
-  double valueForCircularProgress = 0.0;
 
   void setCircularProgressData() {
     // double percentageValue = totalSteps  *100/10000;
@@ -600,4 +572,65 @@ class DashBoardScreenProvider extends ChangeNotifier {
 
     //  if (!mounted) return;
   }
+
+  void clearDashBoardData(){
+
+     totalSteps = 0;
+     oldCompleteSteps = 0;
+     startStep = 0;
+     endStep = 0;
+     newWalkStep = 0;
+     isWalking = false;
+     isGetInitialValue = false;
+     apiTimerForSendWalkData?.cancel();
+     isLoading = true;
+
+   //  DateTime? startTime;
+   //  DateTime? stopTime;
+   //  DashboardDataModel? dashboardDataModel;
+   // StartWalkModel? startWalkModel;
+
+     startTime = null;
+     stopTime = null;
+
+     dashboardDataModel = DashboardDataModel();
+     startWalkModel = StartWalkModel();
+
+     /// walk timer related var
+     walkTimer?.cancel();
+     walkHours = 0;
+     walkMinutes = 0;
+     walkSeconds = 0;
+     totalMinutes = 0;
+     isStatButtonLoading = true;
+     startButtonShow = true;
+     walkId = 0;
+     valueForHorizontalProgress = 0.0;
+     valueForCircularProgress = 0.0;
+
+     final service = FlutterBackgroundService();
+     service.invoke("stopService");
+
+
+  }
+
+// void _insertRecord() async {
+//   // AppLogger.logD("Walk id ${startWalkModel?.data?.walkId ?? 0}");
+//   AppLogger.logD("Walk id ${walkId ?? 0}");
+//   AppLogger.logD("New steps $newWalkStep");
+//   AppLogger.logD("totalSteps $totalSteps");
+//   AppLogger.logD("startTime $startTime");
+//
+//   Map<String, dynamic> record = {
+//     //  'id': startWalkModel?.data?.walkId,
+//     'id': walkId,
+//    // 'stepCount': newWalkStep,
+//     'stepCount': totalSteps,
+//     'startTime': startTime.toString(),
+//     'stopTime': stopTime.toString()
+//   };
+//   int id = await dbHelper.insertRecord(record);
+//   AppLogger.logD('Inserted record with id: $id');
+// }
+
 }

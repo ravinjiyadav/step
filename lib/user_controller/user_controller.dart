@@ -3,6 +3,7 @@ import 'dart:convert';
 import 'package:get/get.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:step_app/routes/app_routes.dart';
+import 'package:step_app/screens/bottomNavigation/dashboard/dashboard_screen.dart';
 import 'package:step_app/user_controller/user_model.dart';
 import 'package:step_app/utilities/common_method.dart';
 
@@ -59,6 +60,8 @@ class UserController extends GetxController {
     await pref.remove('userData');
     await pref.remove('allreadyLogin');
     await pref.clear();
+
+    dashBoardScreenProviderGlobal.clearDashBoardData();
     if (isTostShow) {
       Routes.connectWalletScreen(); // login
 
