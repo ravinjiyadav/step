@@ -108,6 +108,7 @@ class DashBoardScreenProvider extends ChangeNotifier {
     if (dashboardDataModel?.data?.walkId != null &&
         dashboardDataModel?.data?.walkId != 0) {
 
+      checkPermission();
       initPlatformState();
       startButtonShow = false;
       startTime = DateTime.parse(dashboardDataModel?.data?.startTime ?? "");
@@ -611,6 +612,8 @@ class DashBoardScreenProvider extends ChangeNotifier {
      final service = FlutterBackgroundService();
      service.invoke("stopService");
 
+
+     AppLogger.logD("Clear dashboard data");
 
   }
 

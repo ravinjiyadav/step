@@ -70,6 +70,7 @@ class ImageUtility {
   static const String camera = 'assets/icons/camera.png';
   static const String metamask = 'assets/icons/metamask.png';
   static const String settingIcon = 'assets/icons/setting_icon.png';
+  static const String menuIcon = 'assets/icons/menu_icon.png';
   static const String userProfileIicon = 'assets/icons/user_profile_icon.png';
   static const String consultDietitianIcon =
       'assets/icons/consult_dietitian_icon.png';
