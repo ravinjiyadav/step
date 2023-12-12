@@ -44,6 +44,12 @@ class _DashBoardScreenState extends State<DashBoardScreen>
     // TODO: implement initState
     super.initState();
 
+    print('User Image ${ DioAPI.imageBaseURLProfilePic +
+        editProfileController
+            .userProfileData
+            .value
+            .profilePicName}');
+
     WidgetsBinding.instance!.addObserver(this);
 
     context.read<DashBoardScreenProvider>().dashboardApiCallOrNot();
@@ -120,7 +126,7 @@ class _DashBoardScreenState extends State<DashBoardScreen>
                                       child: SizedBox(
                                         width: 28.w,
                                         child: Image.asset(
-                                          ImageUtility.settingIcon,
+                                          ImageUtility.menuIcon,
                                           // fit: BoxFit.contain,
                                         ),
                                       ),

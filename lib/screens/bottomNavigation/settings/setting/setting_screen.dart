@@ -182,7 +182,11 @@ class _SettingScreenState extends State<SettingScreen> {
             InkWell(
               onTap: () {
                 final UserController userController = Get.find();
+
                 userController.userLogout("Logout Successfull");
+
+
+
               },
               child: Padding(
                 padding: EdgeInsets.only(
