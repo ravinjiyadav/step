@@ -7,10 +7,12 @@ import 'package:step_app/routes/app_routes.dart';
 import 'package:step_app/screens/bottomNavigation/settings/setting/setting_controller.dart';
 import 'package:step_app/user_controller/user_controller.dart';
 import 'package:step_app/utilities/color_utility.dart';
+import 'package:step_app/utilities/const_funtions.dart';
 import 'package:step_app/utilities/image_utility.dart';
 import 'package:step_app/utilities/style_utility.dart';
 import 'package:step_app/utilities/text_size_utility.dart';
 import 'package:step_app/widgets/appbars/common_appbar.dart';
+import 'package:step_app/widgets/buttons/button.dart';
 
 class SettingScreen extends StatefulWidget {
   const SettingScreen({super.key});
@@ -181,11 +183,12 @@ class _SettingScreenState extends State<SettingScreen> {
             ),
             InkWell(
               onTap: () {
-                final UserController userController = Get.find();
-
-                userController.userLogout("Logout Successfull");
 
 
+                // final UserController userController = Get.find();
+                // userController.userLogout("Logout Successfull");
+
+                showDialogForLogout();
 
               },
               child: Padding(
@@ -223,63 +226,72 @@ class _SettingScreenState extends State<SettingScreen> {
       ),
     );
   }
+
+
+  // deleteAccount
+  Future<void> showDialogForLogout() async {
+    final showPopUp = await showDialog(
+      context: Get.context!,
+      builder: (BuildContext context) {
+        return AlertDialog(
+          backgroundColor: ColorUtility.bgColor,
+          titlePadding: EdgeInsets.all(22.h).copyWith(bottom: 5.h),
+          contentPadding: EdgeInsets.all(16.h),
+          shape: RoundedRectangleBorder(borderRadius: borderRadiuscircular(8.r)),
+          // title: Center(
+          //   child: Text(
+          //     "Delete Account",
+          //     style: StyleUtility.ts16white700SoroFBF8FF,
+          //   ),
+          // ),
+          content: SizedBox(
+            width: double.infinity,
+            child: Row(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              mainAxisAlignment: MainAxisAlignment.start,
+              children: [
+                Expanded(
+                  child: Text("Are you sure \n you want to logout?",
+                      textAlign: TextAlign.center,
+                      style: StyleUtility.ts14white400Soro),
+                ),
+              ],
+            ),
+          ),
+          actionsAlignment: MainAxisAlignment.center,
+          actions: <Widget>[
+            Button(
+              onPressed: () {
+                Navigator.pop(context);
+                final UserController userController = Get.find();
+                userController.userLogout("Logout Successfull");
+              },
+              buttonName: 'Yes',
+              btnWidth: getWidth(0.15),
+              btnHeight: getHeight(0.045),
+              btnfontsize: 12.sp,
+              borderRadius: borderRadiuscircular(3.r),
+            ),
+            sizedboxWidth(10),
+            Button(
+              onPressed: () {
+                Navigator.pop(context);
+              },
+              buttonName: 'No',
+              btnWidth: getWidth(0.15),
+              btnHeight: getHeight(0.045),
+              btnfontsize: 12.sp,
+              borderRadius: borderRadiuscircular(3.r),
+            ),
+          ],
+        );
+      },
+    );
+  }
+
+
 }
 
-// Widget settingWidget(title, image, onTap, index) {
-//   return InkWell(
-//     onTap: onTap,
-//     child: Padding(
-//       padding: EdgeInsets.all(8.0),
-//       child: Container(
-//         // padding: EdgeInsets.all(8.w),
-//         // padding: index ==1 ? EdgeInsets.all(8.w) : EdgeInsets.zero,
-//         decoration: index == 1
-//             ? BoxDecoration(
-//                 borderRadius: index == 1 ? BorderRadius.circular(6.0) : null,
-//                 gradient:
-//                     LinearGradient(colors: ColorUtility.blueGradientColor))
-//             : null,
-//         child: Padding(
-//           padding:
-//               EdgeInsets.only(left: 25.w, right: 25.w, top: 10.h, bottom: 10.h),
-//           child: Row(
-//             children: [
-//               Container(
-//                 color: Colors.red,
-//                 child: Image.asset(image,
-//                     width: 30.w,
-//                     height: 20.w,
-//                     fit: BoxFit.fill,
-//                     color: index == 1
-//                         ? ColorUtility.whiteColor
-//                         : ColorUtility.color0D0D0E.withOpacity(0.99)),
-//               ),
-//               SizedBox(
-//                 width: 15.w,
-//               ),
-//               Expanded(
-//                 child: Text(
-//                   title,
-//                   style: StyleUtility.soraRegular2F3034TextStyle.copyWith(
-//                       fontSize: TextSizeUtility.textSize16.sp,
-//                       color: index == 1
-//                           ? ColorUtility.whiteColor
-//                           : ColorUtility.color2F3034),
-//                 ),
-//               ),
-//               index == 1
-//                   ? Container()
-//                   : Image.asset(
-//                       ImageUtility.forwardIcon,
-//                       width: 8.w,
-//                     )
-//             ],
-//           ),
-//         ),
-//       ),
-//     ),
-//   );
-// }
 
 class SettingTileWidget extends StatelessWidget {
   final String title;
@@ -354,4 +366,8 @@ class SettingTileWidget extends StatelessWidget {
       ),
     );
   }
+
+
+
+
 }
