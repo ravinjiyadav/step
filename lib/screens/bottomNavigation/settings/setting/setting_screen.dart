@@ -28,7 +28,7 @@ class _SettingScreenState extends State<SettingScreen> {
     return Scaffold(
       // backgroundColor: ColorUtility.bgColor,
       backgroundColor: ColorUtility.color0D0D0E,
-      appBar: appbarOnlyTitleCenter("Setting",
+      appBar: appbarOnlyTitleCenter("Menu",
           centerTitle: false, isBackBtnShow: true),
       // AppBar(
       //   iconTheme: const IconThemeData(color: Colors.black),
@@ -183,13 +183,10 @@ class _SettingScreenState extends State<SettingScreen> {
             ),
             InkWell(
               onTap: () {
-
-
                 // final UserController userController = Get.find();
                 // userController.userLogout("Logout Successfull");
 
                 showDialogForLogout();
-
               },
               child: Padding(
                 padding: EdgeInsets.only(
@@ -227,7 +224,6 @@ class _SettingScreenState extends State<SettingScreen> {
     );
   }
 
-
   // deleteAccount
   Future<void> showDialogForLogout() async {
     final showPopUp = await showDialog(
@@ -237,7 +233,8 @@ class _SettingScreenState extends State<SettingScreen> {
           backgroundColor: ColorUtility.bgColor,
           titlePadding: EdgeInsets.all(22.h).copyWith(bottom: 5.h),
           contentPadding: EdgeInsets.all(16.h),
-          shape: RoundedRectangleBorder(borderRadius: borderRadiuscircular(8.r)),
+          shape:
+              RoundedRectangleBorder(borderRadius: borderRadiuscircular(8.r)),
           // title: Center(
           //   child: Text(
           //     "Delete Account",
@@ -288,10 +285,7 @@ class _SettingScreenState extends State<SettingScreen> {
       },
     );
   }
-
-
 }
-
 
 class SettingTileWidget extends StatelessWidget {
   final String title;
@@ -366,8 +360,4 @@ class SettingTileWidget extends StatelessWidget {
       ),
     );
   }
-
-
-
-
 }
