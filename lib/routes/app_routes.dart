@@ -86,24 +86,12 @@ class Routes {
     ),
 
     GetPage(
-      name: RouteName.bottomBarScreen,
-      page: () => const BottomNavigationScreen(),
-      popGesture: true,
-      binding: BottomNavBarBindings(),
-      showCupertinoParallax: true,
-    ),
-
-    // GetPage(
-    //   name: RouteName.bottomBarScreen,
-    //   page: () => ChangeNotifierProvider(
-    //     create: (context) => DashBoardScreenProvider(),
-    //     child: BottomNavigationScreen(),
-    //   ),
-    //   popGesture: true,
-    //   binding: BottomNavBarBindings(),
-    //   showCupertinoParallax: true,
-    // ),
-    //
+        name: RouteName.bottomBarScreen,
+        page: () => const BottomNavigationScreen(),
+        popGesture: true,
+        binding: BottomNavBarBindings(),
+        showCupertinoParallax: true,
+        transition: Transition.leftToRight),
 
     GetPage(
         name: RouteName.settingScreen,

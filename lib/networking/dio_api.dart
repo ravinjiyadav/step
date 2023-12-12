@@ -33,6 +33,8 @@ class DioAPI {
 
   static String depositeBaseUrl =
       "https://metamask.app.link/dapp/espsofttechnologies.com/stepmint/mntDespositFromMobile.html?data="; // redirect metamask browser
+  static String deleteUserBaseUrl =
+      "https://espsofttechnologies.com/stepmint/deleteAccount.html?data="; // redirect metamask browser
 
   // -----
 

@@ -240,7 +240,7 @@ class _HelpAndSupportScreenState extends State<HelpAndSupportScreen> {
                                 ),
                               ),
                               SizedBox(
-                                height: 24.h,
+                                height: 20.h,
                               ),
                               CustomButton(
                                 buttonText: "Send",

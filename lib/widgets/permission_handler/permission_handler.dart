@@ -1,3 +1,5 @@
+// ignore_for_file: avoid_print
+
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
@@ -26,25 +28,18 @@ class PermissionHandlerCustom {
 
   static Future<bool> permissionCheck(Permission permissionCheck) async {
     var status = await permissionCheck.status;
-    // PermissionStatus status = await permissionCheck.request();
 
     if (status.isGranted) {
-      await permissionCheck.request();
-
       return true;
     } else {
       PermissionStatus reqStatus = await permissionCheck.request();
 
-      if (status.isGranted) {
-        print("reqStatus $reqStatus");
+      if (reqStatus.isGranted) {
         return true;
       } else if (reqStatus.isDenied) {
-        print("reqStatus $reqStatus");
-
+        await showdialogOpenSetting();
         return false;
       } else {
-        print("reqStatus $reqStatus");
-
         await showdialogOpenSetting();
         return false;
       }
@@ -88,7 +83,7 @@ Future<bool> showdialogOpenSetting() async {
               Navigator.of(context).pop(false);
             },
             buttonName: 'Cancel',
-            btnWidth: getWidth(0.15),
+            btnWidth: getWidth(0.25),
             btnHeight: getHeight(0.045),
             btnfontsize: 12.sp,
             borderRadius: borderRadiuscircular(3.r),
@@ -100,7 +95,7 @@ Future<bool> showdialogOpenSetting() async {
               Navigator.of(context).pop(false);
             },
             buttonName: 'Continue',
-            btnWidth: getWidth(0.15),
+            btnWidth: getWidth(0.25),
             btnHeight: getHeight(0.045),
             btnfontsize: 12.sp,
             borderRadius: borderRadiuscircular(3.r),

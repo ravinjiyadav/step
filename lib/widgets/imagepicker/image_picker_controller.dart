@@ -16,13 +16,19 @@ import 'package:step_app/widgets/permission_handler/permission_handler.dart';
 class ImagePickerController extends GetxController {
   Future<String> getImageFromImagePicker(bool isProfile, RxBool isLoad) async {
     int selectCameraGallary = await showdialogImagePickerSelect();
-
+    print('selectCameraGallary1--->$selectCameraGallary');
     if (selectCameraGallary == 0) return '';
 
-    // await PermissionHandlerCustom.requestCameraPermission();
+    int version = await deviceVersionAndroid();
 
-    bool checkPermission = await PermissionHandlerCustom.permissionCheck(
-        selectCameraGallary == 1 ? Permission.camera : Permission.storage);
+    // bool checkPermission = await PermissionHandlerCustom.permissionCheck(
+    //     selectCameraGallary == 1 ? Permission.camera : Permission.storage);
+    bool checkPermission =
+        await PermissionHandlerCustom.permissionCheck(selectCameraGallary == 1
+            ? Permission.camera
+            : version >= 33
+                ? Permission.photos
+                : Permission.storage);
 
     if (checkPermission == false) return '';
 

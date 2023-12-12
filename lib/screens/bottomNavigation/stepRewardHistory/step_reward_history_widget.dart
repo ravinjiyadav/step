@@ -107,7 +107,7 @@ Widget stepRewardList(StepRewardHistoryController controller) {
                                   height: 7.h,
                                 ),
                                 Text(
-                                  stepRewardHistoryModel.amount,
+                                  "${stepRewardHistoryModel.amount} MNT",
                                   style: StyleUtility.soraRegular2F3034TextStyle
                                       .copyWith(
                                           color: ColorUtility.colorD0D0D0,

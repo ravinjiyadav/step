@@ -88,7 +88,7 @@ String? validateEmail(value) {
 
 String? validateMobile(value) {
   if (value.isEmpty) {
-    return 'Please Enter phone Number';
+    return 'Please Enter Phone Number';
   } else if (value.length < 9) {
     return 'Mobile Number at least 9 char';
   } else if (value.length > 10) {

@@ -144,8 +144,8 @@ Future<bool> showdialogDeleteAccount() async {
   return showPopUp ?? false;
 }
 
-// deleteAccount2
-Future<bool> showdialogDeleteAccount2() async {
+// confimation dialog
+Future<bool> showdialogDeleteAccount2(String title, String text) async {
   final showPopUp = await showDialog(
     context: Get.context!,
     builder: (BuildContext context) {
@@ -155,7 +155,7 @@ Future<bool> showdialogDeleteAccount2() async {
         contentPadding: EdgeInsets.all(16.h),
         shape: RoundedRectangleBorder(borderRadius: borderRadiuscircular(8.r)),
         title: Text(
-          "Alert",
+          title,
           style: StyleUtility.ts16white700SoroFBF8FF,
         ),
         content: SizedBox(
@@ -165,7 +165,7 @@ Future<bool> showdialogDeleteAccount2() async {
             mainAxisAlignment: MainAxisAlignment.start,
             children: [
               Expanded(
-                child: Text("your data will not Recover in future?",
+                child: Text(text,
                     textAlign: TextAlign.center,
                     style: StyleUtility.ts14white400Soro),
               ),

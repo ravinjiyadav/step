@@ -120,7 +120,7 @@ mixin NFTWidgets {
                                       ),
                                     ),
                                     sizedboxheight(10.h),
-                                    titleValueRowWidget("Remaining",
+                                    titleValueRowWidget("Remaining NFT",
                                         nftPackageModel.remaining.toString()),
                                     sizedboxheight(8.h),
                                     titleValueRowWidget(

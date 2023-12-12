@@ -3,6 +3,7 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:image_picker/image_picker.dart';
+import 'package:path/path.dart';
 import 'package:step_app/models/user_profile_model.dart';
 import 'package:step_app/networking/network_calls.dart';
 import 'package:step_app/networking/uitil_function.dart';
@@ -81,22 +82,29 @@ class EditProfileController extends GetxController {
     //   CommonMethod.showSuccessToast(msg: "you can update email only one time" , isSuccess: false);
     // }
 
+    //    dio.MultipartFile? multipartFileProfilePic;
+    // if (selectImagePath.value != '') {
+    //   multipartFileProfilePic = await dio.MultipartFile.fromFile(
+    //     selectImagePath.value,
+    //     filename: basename(selectImagePath.value),
+    //   );
+    // }
+
     dio.MultipartFile? multipartFileProfilePic;
     if (selectImagePath.value != '') {
-      XFile profileFile = XFile(selectImagePath.value);
-
-      // multipartFileProfilePic = await dio.MultipartFile.fromFile(
-      //   selectImagePath.value,
-      //   filename: basename(selectImagePath.value),
-      // );
+      // XFile profileFile = XFile(selectImagePath.value);
 
       multipartFileProfilePic = await dio.MultipartFile.fromFile(
-        profileFile.path,
-        filename: profileFile.name,
+        selectImagePath.value,
+        filename: basename(selectImagePath.value),
       );
+
+      // multipartFileProfilePic = await dio.MultipartFile.fromFile(
+      //   profileFile.path,
+      //   filename: profileFile.name,
+      // );
     }
-    printDebugCustom(
-        'multipartFileProfilePic?.filename--->${multipartFileProfilePic?.filename}');
+
     isLoading.value = false;
 
     final UserController userController = Get.find();
@@ -114,6 +122,10 @@ class EditProfileController extends GetxController {
     };
 
     printDebugCustom('raw data--->$rawData');
+    // printDebugCustom(
+    // 'raw data multipartFileProfilePic?.filename--->${multipartFileProfilePic?}');
+    printDebugCustom(
+        'raw data multipartFileProfilePic?.filename--->${multipartFileProfilePic?.filename}');
 
     final Map res = await NetworkCalls.updateUserProfileforstepmint(rawData);
 

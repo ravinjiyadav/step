@@ -51,7 +51,7 @@ class NftPackageDetailModel {
 
   String get name => _name;
   String get image => _image == "" ? "" : DioAPI.imageBaseURLNft + _image;
-  String get capacity => _capacity;
+  String get capacity => getDoubleFromString(_capacity).toInt().toString();
   String get price => _price;
   String get priceEquivalntMnt =>
       (getDoubleFromString(_price) / livePrice).toStringAsFixed(2);
