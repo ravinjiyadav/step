@@ -92,9 +92,9 @@ class _SettingScreenState extends State<SettingScreen> {
               },
             ),
             SettingTileWidget(
-              index: 11,
+              index: 18,
               title: "Subscription",
-              image: ImageUtility.passwordIcon,
+              image: ImageUtility.buyFitnessAccessoriesIcon,
               onTap: () {
                 Routes.subscription();
               },
@@ -125,7 +125,7 @@ class _SettingScreenState extends State<SettingScreen> {
             ),
             SettingTileWidget(
               index: 15,
-              title: "Consult DIETITIAN",
+              title: "Consult Dietitian",
               image: ImageUtility.consultDietitianIcon,
               onTap: () {
                 Routes.consultDietition();

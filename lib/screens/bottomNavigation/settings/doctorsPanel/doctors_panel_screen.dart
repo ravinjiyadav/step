@@ -1,7 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:step_app/screens/bottomNavigation/settings/community/community_screen.dart';
 import 'package:step_app/utilities/const_funtions.dart';
 import 'package:step_app/utilities/image_utility.dart';
+import 'package:step_app/widgets/appbars/common_appbar.dart';
 
 class DoctorsPanelScreen extends StatelessWidget {
   const DoctorsPanelScreen({super.key});
@@ -9,24 +11,17 @@ class DoctorsPanelScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-        body: Container(
-      width: getWidth(),
-      height: double.infinity,
-      decoration: const BoxDecoration(
-          image: DecorationImage(
-              image: ExactAssetImage(
-                ImageUtility.doctorsPanel,
-              ),
-              fit: BoxFit.cover)),
-      child: SafeArea(
-          child: Column(
+      appBar: appbarOnlyTitleCenterBackgroundColorBlack("Doctors Panel",
+          isBackBtnShow: true),
+      body: SafeArea(
+          child: Center(
+              child: Column(
         children: [
-          Padding(
-            padding: EdgeInsets.all(15.w),
-            child: appBarRow("Doctors Panel"),
-          ),
+          sizedboxheight(25.h),
+          commanComingSoonWidgetData('Doctors Panel is',
+              ImageUtility.comingSoon, ImageUtility.doctorsPanel),
         ],
-      )),
-    ));
+      ))),
+    );
   }
 }

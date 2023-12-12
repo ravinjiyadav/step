@@ -80,7 +80,7 @@ class WalletScreen extends StatelessWidget {
                                     sizedboxWidth(5),
                                     statics(
                                         "\$${controller.walletStatisticsMap.value.matchingAmount}",
-                                        "Total Matching",
+                                        "Total Matching\nBonus",
                                         3),
                                     sizedboxWidth(5),
                                   ],

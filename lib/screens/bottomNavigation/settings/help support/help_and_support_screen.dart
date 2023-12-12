@@ -34,7 +34,7 @@ class _HelpAndSupportScreenState extends State<HelpAndSupportScreen> {
           backgroundColor: ColorUtility.bgColor,
           centerTitle: false,
           title: Text(
-            'Contact Us',
+            'Contact',
             style: StyleUtility.headerTextStyle
                 .copyWith(fontSize: TextSizeUtility.textSize16.sp),
           ),

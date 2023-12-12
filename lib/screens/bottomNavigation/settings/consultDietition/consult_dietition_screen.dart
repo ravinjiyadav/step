@@ -2,8 +2,10 @@ import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/widgets.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:step_app/screens/bottomNavigation/settings/community/community_screen.dart';
 import 'package:step_app/utilities/const_funtions.dart';
 import 'package:step_app/utilities/image_utility.dart';
+import 'package:step_app/widgets/appbars/common_appbar.dart';
 
 class ConsultDietitionScreen extends StatelessWidget {
   const ConsultDietitionScreen({super.key});
@@ -11,24 +13,18 @@ class ConsultDietitionScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-        body: Container(
-      width: getWidth(),
-      height: double.infinity,
-      decoration: const BoxDecoration(
-          image: DecorationImage(
-              image: ExactAssetImage(
-                ImageUtility.consultDIETITIAN,
-              ),
-              fit: BoxFit.cover)),
-      child: SafeArea(
-          child: Column(
+      appBar: appbarOnlyTitleCenterBackgroundColorBlack("Consult Dietian",
+          isBackBtnShow: true),
+      body: SafeArea(
+          child: Center(
+              child: Column(
         children: [
-          Padding(
-            padding: EdgeInsets.all(15.w),
-            child: appBarRow("Consult  DIETITIAN"),
-          ),
+          sizedboxheight(25.h),
+          commanComingSoonWidgetData('Consult Dietitian is',
+              ImageUtility.comingSoon, ImageUtility.consultDIETITIAN),
         ],
-      )),
-    ));
+      ))),
+    );
+   
   }
 }

@@ -80,7 +80,8 @@ class ReferralSystemScreen extends StatelessWidget {
                                         ? noDataFound(topPadding: 20.h)
                                         : tabViewReferralUserWidget(
                                             controller.referralUserList),
-                              }
+                              },
+                              sizedboxheight(30.h)
                             ]))))));
   }
 }

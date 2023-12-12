@@ -1,8 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:flutter/widgets.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:get/get.dart';
-import 'package:step_app/utilities/color_utility.dart';
 import 'package:step_app/utilities/const_funtions.dart';
 import 'package:step_app/utilities/image_utility.dart';
 import 'package:step_app/utilities/style_utility.dart';
@@ -14,24 +11,35 @@ class CommunityScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-        body: Container(
-      width: getWidth(),
-      height: double.infinity,
-      decoration: const BoxDecoration(
-          image: DecorationImage(
-              image: ExactAssetImage(
-                ImageUtility.community,
-              ),
-              fit: BoxFit.cover)),
-      child: SafeArea(
-          child: Column(
+      appBar: appbarOnlyTitleCenterBackgroundColorBlack("Community",
+          isBackBtnShow: true),
+      body: SafeArea(
+          child: Center(
+              child: Column(
         children: [
-          Padding(
-            padding: EdgeInsets.all(15.w),
-            child: appBarRow("Community"),
-          ),
+          sizedboxheight(25.h),
+          commanComingSoonWidgetData( "Community is",ImageUtility.comingSoon,ImageUtility.community),
         ],
-      )),
-    ));
+      ))),
+    );
   }
+}
+
+Widget commanComingSoonWidgetData(text,comingSoonImage,image) {
+  return Column(
+    mainAxisAlignment: MainAxisAlignment.spaceBetween,
+    crossAxisAlignment: CrossAxisAlignment.center,
+    children: [
+      Text(
+       text,
+        style: StyleUtility.ts24white400SoroFBF8FF,
+      ),
+      sizedboxheight(10.h),
+      SizedBox(
+          width: getWidth(0.6), child: Image.asset(comingSoonImage)),
+      sizedboxheight(20.h),
+      SizedBox(
+          height: getHeight(0.7), child: Image.asset(image)),
+    ],
+  );
 }

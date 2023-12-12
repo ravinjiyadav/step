@@ -7,6 +7,7 @@ import 'package:step_app/utilities/color_utility.dart';
 import 'package:step_app/utilities/const_funtions.dart';
 import 'package:step_app/utilities/image_utility.dart';
 import 'package:step_app/utilities/style_utility.dart';
+import 'package:step_app/widgets/appbars/common_appbar.dart';
 import 'package:step_app/widgets/no_data_found.dart';
 
 class ForecastScreen extends StatelessWidget {
@@ -16,6 +17,8 @@ class ForecastScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
+      // appBar:
+      // appbarOnlyTitleCenter("Forecast",isBackBtnShow: true),
       body: Container(
         width: getWidth(),
         height: double.infinity,
@@ -25,65 +28,85 @@ class ForecastScreen extends StatelessWidget {
                   ImageUtility.forecastImage,
                 ),
                 fit: BoxFit.cover)),
-        child: SafeArea(
-            child: Padding(
+        child: Padding(
           padding: EdgeInsets.symmetric(horizontal: 16.w),
           child: Column(
-            mainAxisAlignment: MainAxisAlignment.end,
+            mainAxisAlignment: MainAxisAlignment.start,
+            crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              // AppBar(),
-              Text(
-                "Lorem ipsum dolor sit amet consectetur.",
-                style: StyleUtility.ts24white600SoroFBF8FF,
+              SizedBox(
+                height: 40.h,
               ),
-              sizedboxheight(10.h),
-              Text(
-                "Lorem ipsum dolor sit amet consectetur. A in aliquet eget dui massa. ",
-                style: StyleUtility.ts16white400SoroFBF8FF
-                    .copyWith(fontSize: 14.sp),
+              InkWell(
+                onTap: () {
+                  Get.back();
+                },
+                child: Icon(
+                  Icons.arrow_back_ios,
+                  color: ColorUtility.whiteColor,
+                  size: 20.h,
+                ),
               ),
-              sizedboxheight(40.h),
-              Container(
-                width: 343.w,
-                height: 297.h,
-                padding: EdgeInsets.all(8.w),
-                decoration: BoxDecoration(
-                    borderRadius: BorderRadius.circular(16.0),
-                    gradient: LinearGradient(
-                        colors: ColorUtility.borderButtonColor80opacity)),
-                child: Obx(
-                  () => controller.isLoading.value
-                      ? circleProgressIndCustom()
-                      : Column(
-                          mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                          children: [
-                            SizedBox(
-                              height: 20.h,
-                            ),
-                            forecastContainercomman(
-                                ImageUtility.averageStepsIcons,
-                                "Average Steps:",
-                                "${controller.userforecastModel.value.stepsPerDay} Steps/day"),
-                            forecastContainercomman(
-                                ImageUtility.caloriesBurntIcon,
-                                "Calories Burned:",
-                                "${controller.userforecastModel.value.minCaloriesPerDay} Cal/day"),
-                            forecastContainercomman(
-                                ImageUtility.distanceCoveredIcon,
-                                "Distance Covered:",
-                                "${controller.userforecastModel.value.distancePerDay} km/day"),
-                            forecastContainercomman(
-                                ImageUtility.averageAppUsage,
-                                "Average App Usage:",
-                                "${controller.userforecastModel.value.averageAppUsagePerDay} min/day"),
-                          ],
-                        ),
+              Spacer(),
+              Center(
+                child: Column(
+                  children: [
+                    Text(
+                      "Lorem ipsum dolor sit amet consectetur.",
+                      style: StyleUtility.ts24white600SoroFBF8FF,
+                    ),
+                    sizedboxheight(10.h),
+                    Text(
+                      "Lorem ipsum dolor sit amet consectetur. A in aliquet eget dui massa. ",
+                      style: StyleUtility.ts16white400SoroFBF8FF
+                          .copyWith(fontSize: 14.sp),
+                    ),
+                    sizedboxheight(40.h),
+                    Container(
+                      width: 343.w,
+                      height: 297.h,
+                      padding: EdgeInsets.all(8.w),
+                      decoration: BoxDecoration(
+                          borderRadius: BorderRadius.circular(16.0),
+                          gradient: LinearGradient(
+                              colors: ColorUtility.borderButtonColor80opacity)),
+                      child: Obx(
+                        () => controller.isLoading.value
+                            ? circleProgressIndCustom()
+                            : Column(
+                                mainAxisAlignment:
+                                    MainAxisAlignment.spaceBetween,
+                                children: [
+                                  SizedBox(
+                                    height: 20.h,
+                                  ),
+                                  forecastContainercomman(
+                                      ImageUtility.averageStepsIcons,
+                                      "Average Steps:",
+                                      "${controller.userforecastModel.value.stepsPerDay} Steps/day"),
+                                  forecastContainercomman(
+                                      ImageUtility.caloriesBurntIcon,
+                                      "Calories Burned:",
+                                      "${controller.userforecastModel.value.minCaloriesPerDay} Cal/day"),
+                                  forecastContainercomman(
+                                      ImageUtility.distanceCoveredIcon,
+                                      "Distance Covered:",
+                                      "${controller.userforecastModel.value.distancePerDay} km/day"),
+                                  forecastContainercomman(
+                                      ImageUtility.averageAppUsage,
+                                      "Average App Usage:",
+                                      "${controller.userforecastModel.value.averageAppUsagePerDay} min/day"),
+                                ],
+                              ),
+                      ),
+                    ),
+                  ],
                 ),
               ),
               sizedboxheight(30.h),
             ],
           ),
-        )),
+        ),
       ),
     );
   }

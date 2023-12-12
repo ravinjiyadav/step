@@ -30,6 +30,30 @@ AppBar appbarOnlyTitleCenter(String titleText,
   );
 }
 
+AppBar appbarOnlyTitleCenterBackgroundColorBlack(String titleText,
+    {bool centerTitle = true, bool isBackBtnShow = false}) {
+  return AppBar(
+    centerTitle: centerTitle,
+    backgroundColor: Colors.black,
+    leading: !isBackBtnShow
+        ? Container()
+        : InkWell(
+            onTap: () {
+              Get.back();
+            },
+            child: Icon(
+              Icons.arrow_back_ios,
+              color: ColorUtility.whiteColor,
+              size: 20.h,
+            ),
+          ),
+    title: Text(
+      titleText,
+      style: StyleUtility.soraRegularWhiteTextStyle,
+    ),
+  );
+}
+
 AppBar appbarOnlyTitleRightAction(String titleText,
     {bool centerTitle = true, bool isBackBtnShow = false}) {
   return AppBar(

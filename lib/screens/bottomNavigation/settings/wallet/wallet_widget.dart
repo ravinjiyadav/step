@@ -214,7 +214,7 @@ Widget statics(text, buttonText, index) {
             style: StyleUtility.ts14white400Soro.copyWith(
                 color: ColorUtility.color0D0D0E, fontWeight: FontWeight.w700)),
         Text(
-          index == 3 ? '$buttonText\n Bonus' : buttonText,
+          index == 3 ? '$buttonText' : buttonText,
           textAlign: TextAlign.center,
           style: StyleUtility.soraRegularWhiteTextStyle.copyWith(
               fontSize: TextSizeUtility.textSize14.sp,
@@ -233,7 +233,7 @@ Widget recentPurchase(WalletController controller) {
         "Recent Withdraw/Deposit Request",
         style: StyleUtility.ts16white400SoroFBF8FF,
       ),
-      sizedboxheight(10),
+      // sizedboxheight(10),
       controller.isLoading.value
           ? circleProgressIndCustom(topPadding: 20.h)
           : controller.walletHistoryDepoWithList.isEmpty

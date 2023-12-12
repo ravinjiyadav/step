@@ -26,9 +26,9 @@ class NFTDetailScreen extends StatelessWidget {
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.center,
                     children: [
-                      sizedboxheight(10),
+                      sizedboxheight(10.h),
                       nftDetailData(controller),
-                      sizedboxheight(10),
+                      sizedboxheight(30.h),
                       recentPurchase(controller.packageHistoryList)
                     ],
                   ),

@@ -28,6 +28,7 @@ class ImageUtility {
   static const String buyYouFitnessAccessories =
       'assets/images/buy_you_fitness_accessories.png';
   static const String community = 'assets/images/Community.png';
+  static const String comingSoon = 'assets/images/coming_soon.png';
 
   static const String walletBackgroundImage =
       'assets/images/wallet_background_image.png';

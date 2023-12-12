@@ -143,7 +143,7 @@ Widget recentPurchase(List<NftPackageHistoryModel> dataList) {
         "Recent Purchase",
         style: StyleUtility.ts16white400SoroFBF8FF,
       ),
-      sizedboxheight(10),
+      sizedboxheight(10.h),
       ListView.builder(
           itemCount: dataList.length,
           shrinkWrap: true,

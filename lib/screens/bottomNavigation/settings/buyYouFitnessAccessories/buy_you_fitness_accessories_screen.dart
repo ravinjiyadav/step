@@ -1,7 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:step_app/screens/bottomNavigation/settings/community/community_screen.dart';
 import 'package:step_app/utilities/const_funtions.dart';
 import 'package:step_app/utilities/image_utility.dart';
+import 'package:step_app/widgets/appbars/common_appbar.dart';
 
 class BuyYouFitnessScreen extends StatelessWidget {
   const BuyYouFitnessScreen({super.key});
@@ -9,30 +11,17 @@ class BuyYouFitnessScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-        body: Container(
-      width: getWidth(),
-      height: double.infinity,
-      decoration: const BoxDecoration(
-          image: DecorationImage(
-              image: ExactAssetImage(
-                ImageUtility.buyYouFitnessAccessories,
-              ),
-              fit: BoxFit.cover)),
-      child: SafeArea(
-          child: Column(
+      appBar: appbarOnlyTitleCenterBackgroundColorBlack(
+          "Buy your Fitness Accessories",
+          isBackBtnShow: true),
+      body: SafeArea(
+          child: Center(
+              child: Column(
         children: [
-          Padding(
-            padding: EdgeInsets.all(15.w),
-            child: appBarRow("Buy your fitness accessories"),
-          ),
-          Center(
-            child: SizedBox(
-              height: 30.h,
-              width: getWidth(0.8),
-            ),
-          )
+          commanComingSoonWidgetData('Buy Your Fitness\n Accessories is',
+              ImageUtility.comingSoon, ImageUtility.buyYouFitnessAccessories),
         ],
-      )),
-    ));
+      ))),
+    );
   }
 }
