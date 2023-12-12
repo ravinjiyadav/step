@@ -62,9 +62,8 @@ class UserController extends GetxController {
     await pref.clear();
 
     dashBoardScreenProviderGlobal.clearDashBoardData();
+    Routes.connectWalletScreen(); // login
     if (isTostShow) {
-      Routes.connectWalletScreen(); // login
-
       CommonMethod.showSuccessToast(msg: msg, isSuccess: false);
     }
 
