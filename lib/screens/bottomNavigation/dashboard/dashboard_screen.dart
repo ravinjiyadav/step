@@ -57,31 +57,29 @@ class _DashBoardScreenState extends State<DashBoardScreen>
     dashBoardScreenProviderGlobal = context.read<DashBoardScreenProvider>();
 
 
-     DateTime givenTime = DateTime.parse("2023-12-08 10:49:54");
-
-    // Get the current date and time
-    DateTime now = DateTime.now();
-
-
-    // Check if the given time is from the previous day
-    bool isPreviousDay = givenTime.isBefore(DateTime(now.year, now.month, now.day));
-
-    // Print the result
-    print("Is the given time from the previous day? $isPreviousDay");
-    AppLogger.logD("getLastWalkSync ${Preference().getLastWalkSync()}");
-    AppLogger.logD("getTotalStep ${Preference().getTotalStep()}");
-    AppLogger.logD("getWalkId ${Preference().getWalkId()}");
-
     dashBoardScreenProvider.syncDataLogic();
+
+
+    AppLogger.logD("Current Time millisecondsSinceEpoch");
+
+
+    DateTime dateTime = DateTime.now();
+    double time = dateTime.toUtc().millisecondsSinceEpoch / 1000;
+
+    print("timeZoneOffset ${dateTime.timeZoneOffset}");
+    print("timeZoneOffset ${dateTime.timeZoneOffset.inMinutes}");
+    print("time1 $time");
+
+
 
   }
 
   final EditProfileController editProfileController = Get.find();
 
-  void _getRecords() async {
-    List<Map<String, dynamic>> records = await dbHelper.getRecords();
-    print('Records: $records');
-  }
+  // void _getRecords() async {
+  //   List<Map<String, dynamic>> records = await dbHelper.getRecords();
+  //   print('Records: $records');
+  // }
 
   @override
   Widget build(BuildContext context) {

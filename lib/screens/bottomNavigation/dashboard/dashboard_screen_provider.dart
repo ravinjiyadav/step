@@ -9,7 +9,7 @@ import 'package:step_app/logger/app_logger.dart';
 import 'package:step_app/networking/network_calls.dart';
 import 'package:step_app/networking/uitil_function.dart';
 import 'package:step_app/screens/bottomNavigation/dashboard/model/start_walk_model.dart';
-import 'package:step_app/utilities/common_method.dart';
+import 'package:step_app/screens/bottomNavigation/dashboard/model/verify_user_time_model.dart';
 import 'package:step_app/utilities/shared_preference.dart';
 import 'package:step_app/widgets/snakbar_toast.dart';
 import 'model/dashboard_data_model.dart';
@@ -289,7 +289,8 @@ class DashBoardScreenProvider extends ChangeNotifier {
 
       dashboardDataModel = DashboardDataModel();
       notifyListeners();
-      showDialogExitAppForTime();
+      showDialogExitAppForTime(title: "Device time not correct.",
+      description: "Your device time is not correct please correct it.");
     }
   }
 
@@ -454,6 +455,44 @@ class DashBoardScreenProvider extends ChangeNotifier {
   }
 
   void onResumeApp() {
+
+    verifyTimeApi();
+
+    // if (isWalking == true) {
+    //   DateTime now = DateTime.now();
+    //
+    //   // Calculate the difference
+    //   Duration difference = now.difference(startTime!);
+    //
+    //   AppLogger.logD('Timer set walk is running');
+    //
+    //   int hour = difference.inHours;
+    //   int minutes = difference.inMinutes.remainder(60);
+    //   int second = difference.inSeconds.remainder(60);
+    //
+    //   int totalDiffMinutes = (hour * 60) + minutes;
+    //
+    //
+    //   walkHours =
+    //       (totalDiffMinutes) ~/ 60; // ~ is the integer division operator
+    //   walkMinutes = (totalDiffMinutes) % 60;
+    //   walkSeconds = second;
+    //
+    //   if (walkHours >= 6) {
+    //     // when time is grether like 7,8 hour then set automatic set 6 hour
+    //     walkHours = 6; // ~ is the integer division operator
+    //     walkMinutes = 0;
+    //     walkSeconds = 0;
+    //   }
+    //
+    //   notifyListeners();
+    //
+    //   AppLogger.logD("Total Minutes $totalMinutes");
+    // }
+  }
+
+
+  setWalkTimeOnResume(){
     if (isWalking == true) {
       DateTime now = DateTime.now();
 
@@ -468,10 +507,6 @@ class DashBoardScreenProvider extends ChangeNotifier {
 
       int totalDiffMinutes = (hour * 60) + minutes;
 
-      //Old Logic for different hour me add total time becase walk start multipale time
-      // walkHours = (totalMinutes + totalDiffMinutes) ~/ 60; // ~ is the integer division operator
-      // walkMinutes = (totalMinutes + totalDiffMinutes) % 60;
-      // walkSeconds = second;
 
       walkHours =
           (totalDiffMinutes) ~/ 60; // ~ is the integer division operator
@@ -488,6 +523,66 @@ class DashBoardScreenProvider extends ChangeNotifier {
       notifyListeners();
 
       AppLogger.logD("Total Minutes $totalMinutes");
+    }
+
+  }
+
+  Future<void> verifyTimeApi() async {
+
+
+    DateTime dateTime = DateTime.now();
+    double epochTime = dateTime.toUtc().millisecondsSinceEpoch / 1000;
+
+    AppLogger.logD("timeZoneOffset ${dateTime.timeZoneOffset.inMinutes}");
+    AppLogger.logD("time1 $epochTime");
+
+
+
+    isLoading = true;
+    notifyListeners();
+
+    VerifyUserTimeModel? verifyUserTimeModel;
+
+    await NetworkCalls.verifyTimeApi({
+    "timezone":dateTime.timeZoneOffset.inMinutes,
+    "epoch": epochTime
+    })
+        .then((value) {
+      AppLogger.logD(value);
+      if (value.success == true) {
+
+        verifyUserTimeModel = value;
+        if(verifyUserTimeModel?.data?.epoch == false){
+
+            clearDashBoardData();
+            showDialogExitAppForTime(title: "Device time not correct.",
+                description: "Your device time is not correct please correct it.");
+        }
+        else if(verifyUserTimeModel?.data?.timezone == false){
+          clearDashBoardData();
+          showDialogExitAppForTime(title: "Device country not correct.",
+              description: "Your device country is not correct please correct it.");
+        }else{
+          setWalkTimeOnResume();
+
+        }
+
+        isLoading = false;
+
+
+      } else {
+        showdialogApiError(value.msg ?? "");
+      }
+    }).onError((error, stackTrace) {
+      isLoading = false;
+
+      notifyListeners();
+    });
+
+    if( 1== 2){
+      clearDashBoardData();
+      showDialogExitAppForTime(title: "Device time not correct.",
+          description: "Your device time is not correct please correct it.");
     }
   }
 
