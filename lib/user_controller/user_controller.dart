@@ -54,6 +54,7 @@ class UserController extends GetxController {
     // if (isfcmApiRun) {
     //   await NetworkCalls.updateFCMToken({"FCM_token": ''});
     // }
+
     SharedPreferences pref = await SharedPreferences.getInstance();
     await pref.remove('userData');
 
