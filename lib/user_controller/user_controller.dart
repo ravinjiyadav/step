@@ -3,6 +3,7 @@ import 'dart:convert';
 import 'package:get/get.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:step_app/routes/app_routes.dart';
+import 'package:step_app/screens/bottomNavigation/dashboard/dashboard_screen.dart';
 import 'package:step_app/user_controller/user_model.dart';
 import 'package:step_app/utilities/common_method.dart';
 
@@ -53,16 +54,19 @@ class UserController extends GetxController {
     // if (isfcmApiRun) {
     //   await NetworkCalls.updateFCMToken({"FCM_token": ''});
     // }
+
     SharedPreferences pref = await SharedPreferences.getInstance();
     await pref.remove('userData');
 
     await pref.remove('userData');
     await pref.remove('allreadyLogin');
     await pref.clear();
-    if (isTostShow) {
-      Routes.connectWalletScreen(); // login
 
+    dashBoardScreenProviderGlobal.clearDashBoardData();
+    Routes.connectWalletScreen(); // login
+    if (isTostShow) {
       CommonMethod.showSuccessToast(msg: msg, isSuccess: false);
+
     }
 
     // final GoogleLoginController googleConroller =

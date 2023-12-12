@@ -24,6 +24,8 @@ import 'package:step_app/widgets/snakbar_toast.dart';
 
 //DashBoardScreenProvider dashBoardScreenProviderGlobal =DashBoardScreenProvider();
 
+DashBoardScreenProvider dashBoardScreenProviderGlobal = DashBoardScreenProvider();
+
 class DashBoardScreen extends StatefulWidget {
   const DashBoardScreen({Key? key}) : super(key: key);
 
@@ -33,7 +35,7 @@ class DashBoardScreen extends StatefulWidget {
 
 class _DashBoardScreenState extends State<DashBoardScreen>
     with WidgetsBindingObserver {
-  DashBoardScreenProvider dashBoardScreenProviderGlobal =
+  DashBoardScreenProvider dashBoardScreenProvider =
       DashBoardScreenProvider();
   final dbHelper = DatabaseHelper();
 
@@ -42,23 +44,19 @@ class _DashBoardScreenState extends State<DashBoardScreen>
     // TODO: implement initState
     super.initState();
 
+    print('User Image ${ DioAPI.imageBaseURLProfilePic +
+        editProfileController
+            .userProfileData
+            .value
+            .profilePicName}');
+
     WidgetsBinding.instance!.addObserver(this);
 
     context.read<DashBoardScreenProvider>().dashboardApiCallOrNot();
+    dashBoardScreenProvider = context.read<DashBoardScreenProvider>();
     dashBoardScreenProviderGlobal = context.read<DashBoardScreenProvider>();
 
 
-
-
-   // _getRecords();
-
-    // DateTime time = DateTime.parse("2023-12-07 10:49:54");
-    //
-    // Duration difference = DateTime.now().difference(time!);
-    //
-    // AppLogger.logD("Difference is : $difference");
-    // AppLogger.logD("Difference is : ${difference.inMinutes}");
-    //
      DateTime givenTime = DateTime.parse("2023-12-08 10:49:54");
 
     // Get the current date and time
@@ -74,14 +72,8 @@ class _DashBoardScreenState extends State<DashBoardScreen>
     AppLogger.logD("getTotalStep ${Preference().getTotalStep()}");
     AppLogger.logD("getWalkId ${Preference().getWalkId()}");
 
+    dashBoardScreenProvider.syncDataLogic();
 
-    dashBoardScreenProviderGlobal.syncDataLogic();
-
-
-    //
-    // walkHours = (totalMinutes + totalDiffMinutes) ~/ 60; // ~ is the integer division operator
-    // walkMinutes = (totalMinutes + totalDiffMinutes) % 60; //
-    // walkSeconds = second;
   }
 
   final EditProfileController editProfileController = Get.find();
@@ -134,7 +126,7 @@ class _DashBoardScreenState extends State<DashBoardScreen>
                                       child: SizedBox(
                                         width: 28.w,
                                         child: Image.asset(
-                                          ImageUtility.settingIcon,
+                                          ImageUtility.menuIcon,
                                           // fit: BoxFit.contain,
                                         ),
                                       ),
@@ -452,9 +444,9 @@ class _DashBoardScreenState extends State<DashBoardScreen>
     if (state == AppLifecycleState.resumed) {
       // Handle onResume event
       print('App has resumed');
-      print('App has resumed ${dashBoardScreenProviderGlobal.totalSteps}');
+      print('App has resumed ${dashBoardScreenProvider.totalSteps}');
 
-      dashBoardScreenProviderGlobal.onResumeApp();
+      dashBoardScreenProvider.onResumeApp();
     }
   }
 
