@@ -35,7 +35,8 @@ class Data {
   String? totalsteps;
   String? totalDuration;
   String? claimed;
-  bool? timediff;
+  bool? epoch;
+  bool? timezone;
   int? maxSteps;
   int? maxDuration;
 
@@ -45,7 +46,8 @@ class Data {
       this.totalsteps,
         this.totalDuration,
         this.claimed,
-        this.timediff,
+        this.epoch,
+        this.timezone,
         this.maxSteps,
         this.maxDuration});
 
@@ -55,7 +57,8 @@ class Data {
     totalsteps = json['totalsteps'];
     totalDuration = json['total_duration'];
     claimed = json['claimed'];
-    timediff = json['timediff'];
+    epoch = json['epoch'];
+    timezone = json['timezone'];
     maxSteps = json['max_steps'];
     maxDuration = json['max_duration'];
   }
@@ -67,7 +70,8 @@ class Data {
     data['totalsteps'] = this.totalsteps;
     data['total_duration'] = this.totalDuration;
     data['claimed'] = this.claimed;
-    data['timediff'] = this.timediff;
+    data['epoch'] = this.epoch;
+    data['timezone'] = this.timezone;
     data['max_steps'] = this.maxSteps;
     data['max_duration'] = this.maxDuration;
     return data;

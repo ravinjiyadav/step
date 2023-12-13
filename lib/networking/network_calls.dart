@@ -6,6 +6,7 @@ import 'package:step_app/networking/connectivity_plus/connectivity_plus_controll
 import 'package:step_app/screens/bottomNavigation/dashboard/model/dashboard_data_model.dart';
 import 'package:step_app/screens/bottomNavigation/dashboard/model/start_walk_model.dart';
 import 'package:step_app/screens/bottomNavigation/dashboard/model/stop_walk_model.dart';
+import 'package:step_app/screens/bottomNavigation/dashboard/model/verify_user_time_model.dart';
 import 'package:step_app/user_controller/user_controller.dart';
 import 'package:step_app/utilities/common_method.dart';
 import 'package:step_app/utilities/const_funtions.dart';
@@ -118,7 +119,9 @@ class NetworkCalls {
         cancelToken: cancelToken,
       );
 
+
       if (isPrint) {
+
         await isSesssionExpired(response);
         printDebugCustom(
             'post jwt token ==>${_userController.userData.value.jwtToken}');
@@ -303,6 +306,12 @@ class NetworkCalls {
     String path = "/mobiledashboard";
     return getRequest(path, queryParameter: queryParameter)
         .then((value) => DashboardDataModel.fromJson(value));
+  }
+
+  static Future<VerifyUserTimeModel> verifyTimeApi(Map<String, dynamic> data) {
+    String path = "/verfiyusertime";
+    return postRequest(path, perms: jsonEncode(data))
+        .then((value) => VerifyUserTimeModel.fromJson(value));
   }
 
   static Future<StartWalkModel> startWalkApi() {

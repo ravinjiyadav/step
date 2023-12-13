@@ -204,7 +204,7 @@ Future<bool> showdialogDeleteAccount2(String title, String text) async {
 }
 
 // api error dialog
-showDialogExitAppForTime() {
+showDialogExitAppForTime({required String title,required String description}) {
   return showDialog(
     barrierDismissible: false,
     context: Get.context!,
@@ -218,7 +218,8 @@ showDialogExitAppForTime() {
           shape:
               RoundedRectangleBorder(borderRadius: borderRadiuscircular(8.r)),
           title: Text(
-            "Device time not correct.",
+           // "Device time not correct.",
+            title,
             style: StyleUtility.ts16white700SoroFBF8FF,
           ),
           content: SizedBox(
@@ -229,7 +230,8 @@ showDialogExitAppForTime() {
               children: [
                 Expanded(
                   child: Text(
-                      "Your device time is not correct please correct it.",
+                     // "Your device time is not correct please correct it.",
+                      description,
                       textAlign: TextAlign.left,
                       style: StyleUtility.ts14white400Soro),
                 ),

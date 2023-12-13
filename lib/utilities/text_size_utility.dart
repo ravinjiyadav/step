@@ -26,3 +26,4 @@ class TextSizeUtility {
 
   static double itemBorderRadius12 = 10.r;
 }
+

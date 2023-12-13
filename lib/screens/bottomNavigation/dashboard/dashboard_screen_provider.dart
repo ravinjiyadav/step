@@ -9,7 +9,7 @@ import 'package:step_app/logger/app_logger.dart';
 import 'package:step_app/networking/network_calls.dart';
 import 'package:step_app/networking/uitil_function.dart';
 import 'package:step_app/screens/bottomNavigation/dashboard/model/start_walk_model.dart';
-import 'package:step_app/utilities/common_method.dart';
+import 'package:step_app/screens/bottomNavigation/dashboard/model/verify_user_time_model.dart';
 import 'package:step_app/utilities/shared_preference.dart';
 import 'package:step_app/widgets/snakbar_toast.dart';
 import 'model/dashboard_data_model.dart';
@@ -34,7 +34,6 @@ class DashBoardScreenProvider extends ChangeNotifier {
 
   Timer? apiTimerForSendWalkData;
 
-
   bool isLoading = true;
 
   DateTime? startTime;
@@ -55,7 +54,6 @@ class DashBoardScreenProvider extends ChangeNotifier {
   double valueForHorizontalProgress = 0.0;
   double valueForCircularProgress = 0.0;
 
-
   DashBoardScreenProvider() {
     AppLogger.logD("Provider init called");
   }
@@ -72,12 +70,16 @@ class DashBoardScreenProvider extends ChangeNotifier {
     AppLogger.logD("Dashboard Api is called");
 
     AppLogger.logD("Current Time millisecondsSinceEpoch");
-    double time = DateTime.now().toUtc().millisecondsSinceEpoch / 1000;
 
-    int mobileTime = time.toInt();
+    DateTime dateTime = DateTime.now();
 
-    await NetworkCalls.dashboardDataApi(queryParameter: {"epoch": mobileTime})
-        .then((value) {
+    double time = dateTime.toUtc().millisecondsSinceEpoch / 1000;
+    int epochTime = time.toInt();
+
+    await NetworkCalls.dashboardDataApi(queryParameter: {
+      "epoch": epochTime,
+      "timezone": dateTime.timeZoneOffset.inMinutes
+    }).then((value) {
       if (value.success == true) {
         dashboardDataModel = value;
 
@@ -107,7 +109,6 @@ class DashBoardScreenProvider extends ChangeNotifier {
   newDashboardLogic() {
     if (dashboardDataModel?.data?.walkId != null &&
         dashboardDataModel?.data?.walkId != 0) {
-
       checkPermission();
       initPlatformState();
       startButtonShow = false;
@@ -130,46 +131,40 @@ class DashBoardScreenProvider extends ChangeNotifier {
 
         //sync data logic
         syncDataLogic();
-
-
       }
-    }else{
-    //new code
+    } else {
+      //new code
       final service = FlutterBackgroundService();
       service.invoke("stopService");
     }
   }
 
-  syncDataLogic(){
-    if(Preference().getLastWalkSync() == false){
+  syncDataLogic() {
+    AppLogger.logD("syncDataLogic method call");
+    AppLogger.logD("Start time ${Preference().getStartTime()}");
+    if (Preference().getLastWalkSync() == false) {
+      if (Preference().getStartTime() != "") {
+        DateTime givenTime = DateTime.parse(Preference().getStartTime());
+        DateTime now = DateTime.now();
 
-      DateTime givenTime = DateTime.parse(Preference().getStartTime());
-      DateTime now = DateTime.now();
+        bool isToday = givenTime.year == now.year &&
+            givenTime.month == now.month &&
+            givenTime.day == now.day;
 
-      bool isToday =
-          givenTime.year == now.year && givenTime.month == now.month && givenTime.day == now.day;
-
-      if(isToday == true){
-
-        AppLogger.logD("Sync Data Logic Api Call");
-        syncWalkDataApi();
+        if (isToday == true) {
+          AppLogger.logD("syncDataLogic Api Call");
+          syncWalkDataApi();
+        }
       }
-
-
-
     }
   }
 
   syncWalkDataApi() async {
-
-
     int prefTotalStep = Preference().getTotalStep();
-
 
     int prefWalkId = Preference().getWalkId();
     AppLogger.logD("Walk id ${Preference().getWalkId()}");
     AppLogger.logD("Step id ${prefWalkId}");
-
 
     String binaryString1 = (prefTotalStep * 18).toRadixString(2);
     String binaryString2 = (prefTotalStep * 25).toRadixString(2);
@@ -180,9 +175,7 @@ class DashBoardScreenProvider extends ChangeNotifier {
     }).then((value) {
       if (value.success == true) {
         Preference.setLastWalkSync(true);
-      } else {
-
-      }
+      } else {}
     }).onError((error, stackTrace) {
       AppLogger.logD("On Error onFailure call");
     });
@@ -228,9 +221,9 @@ class DashBoardScreenProvider extends ChangeNotifier {
     required String? from,
     ValueChanged<String>? onFailure,
   }) async {
-    AppLogger.logD("Walk id ${walkId}");
+    AppLogger.logD("Walk id $walkId");
     AppLogger.logD("New steps $newWalkStep");
-    AppLogger.logD("New steps $totalSteps");
+    AppLogger.logD("Total steps $totalSteps");
     AppLogger.logD("startTime $startTime");
     AppLogger.logD("stopTime $stopTimeForApi");
 
@@ -243,16 +236,13 @@ class DashBoardScreenProvider extends ChangeNotifier {
     String binaryString2 = (totalSteps * 25).toRadixString(2);
 
     await NetworkCalls.stopWalkApi({
-      // "id": startWalkModel?.data?.walkId ?? 0,
       "id": walkId,
       "step_count": [binaryString1, binaryString2],
       "start": startTime.toString() ?? "",
       "stop": stopTimeForApi.toString() ?? ""
     }).then((value) {
       if (value.success == true) {
-
         Preference.setLastWalkSync(true);
-
       } else {
         insertStepDataIntoPref();
         onFailure?.call("");
@@ -272,24 +262,26 @@ class DashBoardScreenProvider extends ChangeNotifier {
     notifyListeners();
   }
 
-
-  insertStepDataIntoPref(){
-
+  insertStepDataIntoPref() {
     AppLogger.logD("Insert last step data");
     Preference.setLastWalkSync(false);
     Preference.seWalkId(walkId);
     Preference.setTotalStep(totalSteps);
     Preference.setStartTime(startTime.toString());
-
-
   }
-  checkEpochTime() {
-    if (dashboardDataModel?.data?.timediff == false) {
-      AppLogger.logD("Show dialog and cloase the app");
 
-      dashboardDataModel = DashboardDataModel();
-      notifyListeners();
-      showDialogExitAppForTime();
+  checkEpochTime() {
+    if (dashboardDataModel?.data?.epoch == false) {
+      clearDashBoardData();
+      showDialogExitAppForTime(
+          title: "Device time not correct.",
+          description: "Your device time is not correct please correct it.");
+    }else if (dashboardDataModel?.data?.timezone == false) {
+      clearDashBoardData();
+      showDialogExitAppForTime(
+          title: "Device country not correct.",
+          description:
+          "Your device country is not correct please correct it.");
     }
   }
 
@@ -307,9 +299,7 @@ class DashBoardScreenProvider extends ChangeNotifier {
     } else {
       walkHours = 6;
     }
-    // walkHours = totalMinutes ~/ 60; // ~ is the integer division operator
-    // walkMinutes = totalMinutes % 60;
-    // walkSeconds = 0;
+
     AppLogger.logD("TotalMinutes => $totalMinutes");
     AppLogger.logD("Hour => $walkHours \n Minutes => $walkMinutes");
     setHorizontalProgressData();
@@ -398,9 +388,7 @@ class DashBoardScreenProvider extends ChangeNotifier {
     apiTimerForSendWalkData =
         Timer.periodic(const Duration(seconds: 10), (timer) {
       // Call your function here
-          AppLogger.logD('Function called at ${DateTime.now()}');
-
-      //    CommonMethod.showSuccessToast(msg: "Send Data Api Called $newWalkStep");
+      AppLogger.logD('Function called at ${DateTime.now()}');
 
       stopTime = DateTime.now();
 
@@ -432,8 +420,6 @@ class DashBoardScreenProvider extends ChangeNotifier {
         });
   }
 
-
-
   void onStepCount(StepCount event) {
     AppLogger.logD(event);
 
@@ -454,6 +440,42 @@ class DashBoardScreenProvider extends ChangeNotifier {
   }
 
   void onResumeApp() {
+    verifyTimeApi();
+
+    // if (isWalking == true) {
+    //   DateTime now = DateTime.now();
+    //
+    //   // Calculate the difference
+    //   Duration difference = now.difference(startTime!);
+    //
+    //   AppLogger.logD('Timer set walk is running');
+    //
+    //   int hour = difference.inHours;
+    //   int minutes = difference.inMinutes.remainder(60);
+    //   int second = difference.inSeconds.remainder(60);
+    //
+    //   int totalDiffMinutes = (hour * 60) + minutes;
+    //
+    //
+    //   walkHours =
+    //       (totalDiffMinutes) ~/ 60; // ~ is the integer division operator
+    //   walkMinutes = (totalDiffMinutes) % 60;
+    //   walkSeconds = second;
+    //
+    //   if (walkHours >= 6) {
+    //     // when time is grether like 7,8 hour then set automatic set 6 hour
+    //     walkHours = 6; // ~ is the integer division operator
+    //     walkMinutes = 0;
+    //     walkSeconds = 0;
+    //   }
+    //
+    //   notifyListeners();
+    //
+    //   AppLogger.logD("Total Minutes $totalMinutes");
+    // }
+  }
+
+  setWalkTimeOnResume() {
     if (isWalking == true) {
       DateTime now = DateTime.now();
 
@@ -467,11 +489,6 @@ class DashBoardScreenProvider extends ChangeNotifier {
       int second = difference.inSeconds.remainder(60);
 
       int totalDiffMinutes = (hour * 60) + minutes;
-
-      //Old Logic for different hour me add total time becase walk start multipale time
-      // walkHours = (totalMinutes + totalDiffMinutes) ~/ 60; // ~ is the integer division operator
-      // walkMinutes = (totalMinutes + totalDiffMinutes) % 60;
-      // walkSeconds = second;
 
       walkHours =
           (totalDiffMinutes) ~/ 60; // ~ is the integer division operator
@@ -491,6 +508,54 @@ class DashBoardScreenProvider extends ChangeNotifier {
     }
   }
 
+  Future<void> verifyTimeApi() async {
+    DateTime dateTime = DateTime.now();
+    double epochTime = dateTime.toUtc().millisecondsSinceEpoch / 1000;
+
+    AppLogger.logD("timeZoneOffset ${dateTime.timeZoneOffset.inMinutes}");
+    AppLogger.logD("time1 $epochTime");
+
+    isLoading = true;
+    notifyListeners();
+
+    VerifyUserTimeModel? verifyUserTimeModel;
+
+    await NetworkCalls.verifyTimeApi(
+            {"timezone": dateTime.timeZoneOffset.inMinutes, "epoch": epochTime})
+        .then((value) {
+      AppLogger.logD(value);
+      if (value.success == true) {
+        verifyUserTimeModel = value;
+        if (verifyUserTimeModel?.data?.epoch == false) {
+          clearDashBoardData();
+          showDialogExitAppForTime(
+              title: "Device time not correct.",
+              description:
+                  "Your device time is not correct please correct it.");
+        } else if (verifyUserTimeModel?.data?.timezone == false) {
+          clearDashBoardData();
+          showDialogExitAppForTime(
+              title: "Device country not correct.",
+              description:
+                  "Your device country is not correct please correct it.");
+        } else {
+          setWalkTimeOnResume();
+        }
+
+        isLoading = false;
+        notifyListeners();
+      } else {
+        showdialogApiError(value.msg ?? "");
+      }
+    }).onError((error, stackTrace) {
+      isLoading = false;
+
+      notifyListeners();
+    });
+
+
+  }
+
   void setHorizontalProgressData() {
     //Formula for get
     //totalMinutes*100  /totalWalkMinutesForUser
@@ -498,8 +563,9 @@ class DashBoardScreenProvider extends ChangeNotifier {
     AppLogger.logD("Walk Hour  $walkHours");
     AppLogger.logD("WalkMinutes  $walkMinutes");
 
-    double percentageValue =
-        ((walkHours * 60) + walkMinutes) * 100 / totalWalkMinuteForUserAdminSide;
+    double percentageValue = ((walkHours * 60) + walkMinutes) *
+        100 /
+        totalWalkMinuteForUserAdminSide;
 
     if (valueForHorizontalProgress <= 1.0) {
       var decimalProgress = percentageValue / 100; // for decimal percentage
@@ -574,47 +640,44 @@ class DashBoardScreenProvider extends ChangeNotifier {
     //  if (!mounted) return;
   }
 
-  void clearDashBoardData(){
+  void clearDashBoardData() {
+    totalSteps = 0;
+    oldCompleteSteps = 0;
+    startStep = 0;
+    endStep = 0;
+    newWalkStep = 0;
+    isWalking = false;
+    isGetInitialValue = false;
+    apiTimerForSendWalkData?.cancel();
+    isLoading = true;
 
-     totalSteps = 0;
-     oldCompleteSteps = 0;
-     startStep = 0;
-     endStep = 0;
-     newWalkStep = 0;
-     isWalking = false;
-     isGetInitialValue = false;
-     apiTimerForSendWalkData?.cancel();
-     isLoading = true;
+    //  DateTime? startTime;
+    //  DateTime? stopTime;
+    //  DashboardDataModel? dashboardDataModel;
+    // StartWalkModel? startWalkModel;
 
-   //  DateTime? startTime;
-   //  DateTime? stopTime;
-   //  DashboardDataModel? dashboardDataModel;
-   // StartWalkModel? startWalkModel;
+    startTime = null;
+    stopTime = null;
 
-     startTime = null;
-     stopTime = null;
+    dashboardDataModel = DashboardDataModel();
+    startWalkModel = StartWalkModel();
 
-     dashboardDataModel = DashboardDataModel();
-     startWalkModel = StartWalkModel();
+    /// walk timer related var
+    walkTimer?.cancel();
+    walkHours = 0;
+    walkMinutes = 0;
+    walkSeconds = 0;
+    totalMinutes = 0;
+    isStatButtonLoading = true;
+    startButtonShow = true;
+    walkId = 0;
+    valueForHorizontalProgress = 0.0;
+    valueForCircularProgress = 0.0;
 
-     /// walk timer related var
-     walkTimer?.cancel();
-     walkHours = 0;
-     walkMinutes = 0;
-     walkSeconds = 0;
-     totalMinutes = 0;
-     isStatButtonLoading = true;
-     startButtonShow = true;
-     walkId = 0;
-     valueForHorizontalProgress = 0.0;
-     valueForCircularProgress = 0.0;
+    final service = FlutterBackgroundService();
+    service.invoke("stopService");
 
-     final service = FlutterBackgroundService();
-     service.invoke("stopService");
-
-
-     AppLogger.logD("Clear dashboard data");
-
+    AppLogger.logD("Clear dashboard data");
   }
 
 // void _insertRecord() async {
@@ -635,5 +698,4 @@ class DashBoardScreenProvider extends ChangeNotifier {
 //   int id = await dbHelper.insertRecord(record);
 //   AppLogger.logD('Inserted record with id: $id');
 // }
-
 }

@@ -1,6 +1,5 @@
 // ignore_for_file: prefer_const_literals_to_create_immutables, prefer_const_constructors
 import 'package:flutter/material.dart';
-import 'package:flutter_background_service/flutter_background_service.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
 import 'package:getwidget/getwidget.dart';
@@ -16,13 +15,12 @@ import 'package:step_app/utilities/color_utility.dart';
 import 'package:step_app/utilities/common_method.dart';
 import 'package:step_app/utilities/const_funtions.dart';
 import 'package:step_app/utilities/image_utility.dart';
-import 'package:step_app/utilities/shared_preference.dart';
 import 'package:step_app/utilities/style_utility.dart';
 import 'package:step_app/utilities/text_size_utility.dart';
 import 'package:step_app/widgets/buttons/custom_button.dart';
 import 'package:step_app/widgets/snakbar_toast.dart';
 
-//DashBoardScreenProvider dashBoardScreenProviderGlobal =DashBoardScreenProvider();
+
 
 DashBoardScreenProvider dashBoardScreenProviderGlobal = DashBoardScreenProvider();
 
@@ -34,7 +32,7 @@ class DashBoardScreen extends StatefulWidget {
 }
 
 class _DashBoardScreenState extends State<DashBoardScreen>
-    with WidgetsBindingObserver {
+    {
   DashBoardScreenProvider dashBoardScreenProvider =
       DashBoardScreenProvider();
   final dbHelper = DatabaseHelper();
@@ -50,38 +48,36 @@ class _DashBoardScreenState extends State<DashBoardScreen>
             .value
             .profilePicName}');
 
-    WidgetsBinding.instance!.addObserver(this);
+   // WidgetsBinding.instance!.addObserver(this);// for onResume
 
     context.read<DashBoardScreenProvider>().dashboardApiCallOrNot();
     dashBoardScreenProvider = context.read<DashBoardScreenProvider>();
     dashBoardScreenProviderGlobal = context.read<DashBoardScreenProvider>();
 
 
-     DateTime givenTime = DateTime.parse("2023-12-08 10:49:54");
-
-    // Get the current date and time
-    DateTime now = DateTime.now();
-
-
-    // Check if the given time is from the previous day
-    bool isPreviousDay = givenTime.isBefore(DateTime(now.year, now.month, now.day));
-
-    // Print the result
-    print("Is the given time from the previous day? $isPreviousDay");
-    AppLogger.logD("getLastWalkSync ${Preference().getLastWalkSync()}");
-    AppLogger.logD("getTotalStep ${Preference().getTotalStep()}");
-    AppLogger.logD("getWalkId ${Preference().getWalkId()}");
-
     dashBoardScreenProvider.syncDataLogic();
+
+
+    AppLogger.logD("Current Time millisecondsSinceEpoch");
+
+
+    DateTime dateTime = DateTime.now();
+    double time = dateTime.toUtc().millisecondsSinceEpoch / 1000;
+
+    print("timeZoneOffset ${dateTime.timeZoneOffset}");
+    print("timeZoneOffset ${dateTime.timeZoneOffset.inMinutes}");
+    print("time1 $time");
+
+
 
   }
 
   final EditProfileController editProfileController = Get.find();
 
-  void _getRecords() async {
-    List<Map<String, dynamic>> records = await dbHelper.getRecords();
-    print('Records: $records');
-  }
+  // void _getRecords() async {
+  //   List<Map<String, dynamic>> records = await dbHelper.getRecords();
+  //   print('Records: $records');
+  // }
 
   @override
   Widget build(BuildContext context) {
@@ -439,22 +435,22 @@ class _DashBoardScreenState extends State<DashBoardScreen>
             )));
   }
 
-  @override
-  void didChangeAppLifecycleState(AppLifecycleState state) {
-    if (state == AppLifecycleState.resumed) {
-      // Handle onResume event
-      print('App has resumed');
-      print('App has resumed ${dashBoardScreenProvider.totalSteps}');
-
-      dashBoardScreenProvider.onResumeApp();
-    }
-  }
-
-  @override
-  void dispose() {
-    WidgetsBinding.instance.removeObserver(this);
-    super.dispose();
-  }
+  // @override
+  // void didChangeAppLifecycleState(AppLifecycleState state) {
+  //   if (state == AppLifecycleState.resumed) {
+  //     // Handle onResume event
+  //     AppLogger.logD('App has resumed');
+  //     AppLogger.logD('App has resumed ${dashBoardScreenProvider.totalSteps}');
+  //
+  //     dashBoardScreenProvider.onResumeApp();
+  //   }
+  // }
+  //
+  // @override
+  // void dispose() {
+  //   WidgetsBinding.instance.removeObserver(this);
+  //   super.dispose();
+  // }
 }
 
 Widget containerTimer(text, color, textName) {
