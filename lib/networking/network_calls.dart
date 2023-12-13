@@ -119,9 +119,7 @@ class NetworkCalls {
         cancelToken: cancelToken,
       );
 
-
       if (isPrint) {
-
         await isSesssionExpired(response);
         printDebugCustom(
             'post jwt token ==>${_userController.userData.value.jwtToken}');
@@ -331,6 +329,10 @@ class NetworkCalls {
         .then((value) => StopWalkModel.fromJson(value));
   }
 
+  static Future<Map> stopapplicationflag() async {
+    String path = "/stopapplicationflag";
+    return await getRequest(path);
+  }
 
 // static Future<Map> updateUserProfile(Map<String, dynamic> data) async {
 //   const String path = "/UpdateUserProfile";

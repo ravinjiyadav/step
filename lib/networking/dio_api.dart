@@ -10,19 +10,32 @@ class DioAPI {
   // static String androidPackageName = 'com.blockduelers.premium_dio';
   // static String iosPackageName = 'com.blockduelers.premium_dio';
 
+// ----------
+  static String iosBundleId = "espstepmint"; // this is for  mirmin server
+  // static String androidBundleId =
+  //     "com.espsofttech.stepmint"; // this is for  mirmin server
+  // -------------
+  // static String iosBundleId = "espstepmint"; // this is for  premium dio server
+  static String androidBundleId =
+      "com.primium.stepmint"; // this is for  premium dio server
+
   // ----- testing server ----
 
-  static String baseURL = "https://www.espsofttechnologies.com/stepApi/user";
+  // static String baseURL = "https://www.espsofttechnologies.com/stepApi/user";
+  // static String baseURL2 = "https://www.espsofttechnologies.com/api";
+  // static String imageBaseURLProfilePic =
+  //   'https://espsofttechnologies.com/media/';
+
+// ---------For Publish ------------------
+  static String baseURL =
+      "https://www.espsofttechnologies.com/steptestapi/user";
   static String baseURL2 = "https://www.espsofttechnologies.com/api";
 
-// ---------For Publish
-  // static String baseURL = "https://www.espsofttechnologies.com/steptestapi/user";
-
-  //------------live
-  static String imageBaseURLMedia = 'https://mrmint.io/media/';
-  static String imageBaseURLNft = 'https://stepmint.io/media/nft/';
   static String imageBaseURLProfilePic =
       'https://espsofttechnologies.com/media/';
+
+  static String imageBaseURLMedia = 'https://mrmint.io/media/';
+  static String imageBaseURLNft = 'https://stepmint.io/media/nft/';
 
   static String referralLinkBaseUrl =
       "https://www.espsofttechnologies.com/stepmint/signup/";
@@ -38,13 +51,8 @@ class DioAPI {
 
   // -----
 
-  // ----- production url
-
-  // -----
-
-  static String encryptHashKey = "ASZFGKJKLASDHGHJ";
-
   // for crypto
+  static String encryptHashKey = "ASZFGKJKLASDHGHJ";
   static int chainNo = 80001;
   // static String projectIdWalletConnect = '57eacadffe31823014787a0c3a3a9c1c'; // collecto
   static String projectIdWalletConnect =
