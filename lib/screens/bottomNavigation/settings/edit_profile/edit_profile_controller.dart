@@ -13,6 +13,8 @@ import 'package:step_app/utilities/common_method.dart';
 import 'package:step_app/utilities/const_funtions.dart';
 import 'package:step_app/widgets/imagepicker/image_picker_controller.dart';
 import 'package:dio/dio.dart' as dio;
+import 'package:mime/mime.dart';
+import 'package:http_parser/http_parser.dart';
 
 class EditProfileController extends GetxController {
   RxBool isLoading = false.obs;
@@ -94,14 +96,28 @@ class EditProfileController extends GetxController {
     if (selectImagePath.value != '') {
       // XFile profileFile = XFile(selectImagePath.value);
 
+// pppppplatinx
+      final mimeType =
+          lookupMimeType(selectImagePath.value) ?? 'image/jpeg'; // 'image/jpeg'
+      List mediaType = mimeType.split('/');
       multipartFileProfilePic = await dio.MultipartFile.fromFile(
-        selectImagePath.value,
-        filename: basename(selectImagePath.value),
-      );
+          selectImagePath.value,
+          filename: basename(selectImagePath.value),
+          contentType: MediaType(mediaType[0], mediaType[1]));
 
+      // abimanu
+      //       String fileName = profileFile.path.split('/').last;
+      // String fileExtension = fileName.split('.').last; // Extract file extension
       // multipartFileProfilePic = await dio.MultipartFile.fromFile(
-      //   profileFile.path,
-      //   filename: profileFile.name,
+      //   selectImagePath.value,
+      //   filename: basename(selectImagePath.value),
+      //   contentType: MediaType('image', fileExtension), // Pass the content type
+      // );
+
+      // working without extension
+      // multipartFileProfilePic = await dio.MultipartFile.fromFile(
+      //   selectImagePath.value,
+      //   filename: basename(selectImagePath.value),
       // );
     }
 
