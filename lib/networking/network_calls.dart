@@ -119,7 +119,9 @@ class NetworkCalls {
         cancelToken: cancelToken,
       );
 
+
       if (isPrint) {
+
         await isSesssionExpired(response);
         printDebugCustom(
             'post jwt token ==>${_userController.userData.value.jwtToken}');

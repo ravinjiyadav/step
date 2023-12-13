@@ -12,6 +12,7 @@ import 'package:step_app/utilities/common_method.dart';
 import 'package:step_app/utilities/const_funtions.dart';
 import 'package:step_app/widgets/imagepicker/image_picker_controller.dart';
 import 'package:dio/dio.dart' as dio;
+import 'package:dio/dio.dart';
 
 class EditProfileController extends GetxController {
   RxBool isLoading = false.obs;
@@ -94,7 +95,11 @@ class EditProfileController extends GetxController {
         profileFile.path,
         filename: profileFile.name,
       );
+      print("Path ${profileFile.path}");
+      print("Name ${profileFile.name}");
     }
+
+
     printDebugCustom(
         'multipartFileProfilePic?.filename--->${multipartFileProfilePic?.filename}');
     isLoading.value = false;
@@ -127,3 +132,5 @@ class EditProfileController extends GetxController {
     isLoading.value = false;
   }
 }
+
+

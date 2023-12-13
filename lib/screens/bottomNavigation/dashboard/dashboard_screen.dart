@@ -1,6 +1,5 @@
 // ignore_for_file: prefer_const_literals_to_create_immutables, prefer_const_constructors
 import 'package:flutter/material.dart';
-import 'package:flutter_background_service/flutter_background_service.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
 import 'package:getwidget/getwidget.dart';
@@ -16,13 +15,12 @@ import 'package:step_app/utilities/color_utility.dart';
 import 'package:step_app/utilities/common_method.dart';
 import 'package:step_app/utilities/const_funtions.dart';
 import 'package:step_app/utilities/image_utility.dart';
-import 'package:step_app/utilities/shared_preference.dart';
 import 'package:step_app/utilities/style_utility.dart';
 import 'package:step_app/utilities/text_size_utility.dart';
 import 'package:step_app/widgets/buttons/custom_button.dart';
 import 'package:step_app/widgets/snakbar_toast.dart';
 
-//DashBoardScreenProvider dashBoardScreenProviderGlobal =DashBoardScreenProvider();
+
 
 DashBoardScreenProvider dashBoardScreenProviderGlobal = DashBoardScreenProvider();
 
@@ -34,7 +32,7 @@ class DashBoardScreen extends StatefulWidget {
 }
 
 class _DashBoardScreenState extends State<DashBoardScreen>
-    with WidgetsBindingObserver {
+    {
   DashBoardScreenProvider dashBoardScreenProvider =
       DashBoardScreenProvider();
   final dbHelper = DatabaseHelper();
@@ -50,7 +48,7 @@ class _DashBoardScreenState extends State<DashBoardScreen>
             .value
             .profilePicName}');
 
-    WidgetsBinding.instance!.addObserver(this);
+   // WidgetsBinding.instance!.addObserver(this);// for onResume
 
     context.read<DashBoardScreenProvider>().dashboardApiCallOrNot();
     dashBoardScreenProvider = context.read<DashBoardScreenProvider>();
@@ -437,22 +435,22 @@ class _DashBoardScreenState extends State<DashBoardScreen>
             )));
   }
 
-  @override
-  void didChangeAppLifecycleState(AppLifecycleState state) {
-    if (state == AppLifecycleState.resumed) {
-      // Handle onResume event
-      print('App has resumed');
-      print('App has resumed ${dashBoardScreenProvider.totalSteps}');
-
-      dashBoardScreenProvider.onResumeApp();
-    }
-  }
-
-  @override
-  void dispose() {
-    WidgetsBinding.instance.removeObserver(this);
-    super.dispose();
-  }
+  // @override
+  // void didChangeAppLifecycleState(AppLifecycleState state) {
+  //   if (state == AppLifecycleState.resumed) {
+  //     // Handle onResume event
+  //     AppLogger.logD('App has resumed');
+  //     AppLogger.logD('App has resumed ${dashBoardScreenProvider.totalSteps}');
+  //
+  //     dashBoardScreenProvider.onResumeApp();
+  //   }
+  // }
+  //
+  // @override
+  // void dispose() {
+  //   WidgetsBinding.instance.removeObserver(this);
+  //   super.dispose();
+  // }
 }
 
 Widget containerTimer(text, color, textName) {

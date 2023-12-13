@@ -1,5 +1,7 @@
 // ignore_for_file: prefer_const_constructors
 
+import 'dart:io';
+
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
@@ -19,6 +21,7 @@ import 'package:step_app/user_controller/user_controller.dart';
 import 'package:step_app/utilities/shared_preference.dart';
 
 void main() async {
+
   WidgetsFlutterBinding.ensureInitialized();
   await initializeService();
   await SystemChrome.setPreferredOrientations([DeviceOrientation.portraitUp]);
