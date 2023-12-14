@@ -6,7 +6,6 @@ import 'package:flutter/services.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
 import 'package:step_app/networking/dio_api.dart';
-import 'package:step_app/networking/network_calls.dart';
 import 'package:step_app/user_controller/user_controller.dart';
 import 'package:new_version_plus/new_version_plus.dart';
 import 'package:step_app/utilities/color_utility.dart';
@@ -28,8 +27,7 @@ class SplashScreenController extends GetxController {
   void onInit() {
     super.onInit();
     advancedStatusCheck(newVersion);
-    stopApplicationInPremiumFutureAPP();
-    // _redirect(3000);
+    _redirect(3000);
   }
 
   // -------------
@@ -78,34 +76,6 @@ class SplashScreenController extends GetxController {
         await userController.alreadyLoginCheck();
       },
     );
-  }
-
-// ----- check stop api -----
-
-  RxBool isLoading = false.obs;
-  Future<void> stopApplicationInPremiumFutureAPP() async {
-    if (DioAPI.androidBundleId != "com.primium.stepmint") {
-      _redirect(3000);
-
-      return;
-    }
-
-    isLoading.value = true;
-
-    final Map res = await NetworkCalls.stopapplicationflag();
-
-    // List<CountryModel> countryList = <CountryModel>[];
-
-    if (res["success"]) {
-      // final List data = res["data"] ?? [];
-
-      await showdialogCloseApplication(
-          "Alert", res['msg'] ?? "", res['data']['link'] ?? "");
-    } else {
-      _redirect(3000);
-    }
-
-    isLoading.value = false;
   }
 
   @override

@@ -1,5 +1,5 @@
 // ignore_for_file: empty_catches
-
+//  this is esp - mr mint app
 import 'package:dio/dio.dart';
 
 class DioAPI {
@@ -12,12 +12,12 @@ class DioAPI {
 
 // ----------
   static String iosBundleId = "espstepmint"; // this is for  mirmin server
-  // static String androidBundleId =
-  //     "com.espsofttech.stepmint"; // this is for  mirmin server
+  static String androidBundleId =
+      "com.espsofttech.stepmint"; // this is for  mirmin server
   // -------------
   // static String iosBundleId = "espstepmint"; // this is for  premium dio server
-  static String androidBundleId =
-      "com.primium.stepmint"; // this is for  premium dio server
+  // static String androidBundleId =
+  //     "com.primium.stepmint"; // this is for  premium dio server
 
   // ----- testing server ----
 
