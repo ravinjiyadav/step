@@ -230,7 +230,11 @@ class _DashBoardScreenState extends State<DashBoardScreen>
                                               sizedboxheight(10),
                                               Text(
                                                 //  "450 Steps Left",
-                                                "${10000 - provider.totalSteps} Steps Left",
+                                              //  "${10000 - provider.totalSteps} Steps Left",
+
+                                                (10000 - provider.totalSteps) >= 0 ?
+                                                "${10000 - provider.totalSteps} Steps Left":
+                                                "0 Steps Left",
                                                 style: StyleUtility
                                                     .ts12white400Soro
                                                     .copyWith(
