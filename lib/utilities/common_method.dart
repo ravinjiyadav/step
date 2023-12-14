@@ -30,17 +30,13 @@ class CommonMethod {
               child: const Center(
                 child: Column(
                     mainAxisAlignment: MainAxisAlignment.center,
-//                crossAxisAlignment: CrossAxisAlignment.center,
                     children: <Widget>[
                       CircularProgressIndicator(
                         valueColor:
                         AlwaysStoppedAnimation<Color>(ColorUtility.color5C65E1),
                         strokeWidth: 2.0,
                       ),
-                      /*Platform.isAndroid
-                      ? */
 
-//                      : SizedBox(),
                     ]),
               ),
             ));

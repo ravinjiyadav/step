@@ -48,7 +48,6 @@ class DashBoardScreenProvider extends ChangeNotifier {
   int walkMinutes = 0;
   int walkSeconds = 0;
   int totalMinutes = 0;
-  bool isStatButtonLoading = true;
   bool startButtonShow = true;
   int walkId = 0;
   double valueForHorizontalProgress = 0.0;
@@ -197,21 +196,17 @@ class DashBoardScreenProvider extends ChangeNotifier {
 
         walkId = startWalkModel?.data?.walkId ?? 0;
 
-        isStatButtonLoading = false;
 
         onSuccess.call("");
 
         setDataAfterStartWalkSuccess(); // Set data like start timer,isWalking = true etc.
       } else {
-        isStatButtonLoading = false;
         onFailure.call("");
         showdialogApiError(value.msg ?? "");
       }
     }).onError((error, stackTrace) {
-      isStatButtonLoading = false;
       notifyListeners();
     });
-    isStatButtonLoading = false;
 
     notifyListeners();
   }
@@ -360,7 +355,6 @@ class DashBoardScreenProvider extends ChangeNotifier {
     if (await checkPermission() == true) {
       // Start Api call and set timer and send walk data timer
 
-      isStatButtonLoading = true;
       notifyListeners();
       startWalkApi(onFailure: (msg) {
         onFailure.call("");
@@ -668,7 +662,6 @@ class DashBoardScreenProvider extends ChangeNotifier {
     walkMinutes = 0;
     walkSeconds = 0;
     totalMinutes = 0;
-    isStatButtonLoading = true;
     startButtonShow = true;
     walkId = 0;
     valueForHorizontalProgress = 0.0;
