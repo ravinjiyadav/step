@@ -56,7 +56,7 @@ class NFTDetailController extends GetxController {
     }
 
     bool result2 = await showdialogDeleteAccount2(
-        "Message", "you want to buy this package.");
+        "Message", "You want to buy this package.");
     if (result2 == false) return;
     final GlobalController globalController = Get.find();
     double mailBalance = await globalController.getUserBalance();

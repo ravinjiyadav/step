@@ -15,7 +15,7 @@ class SelectCountryScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: ColorUtility.colorFBF8FF,
+      backgroundColor: ColorUtility.color0D0D0E,
       body: SafeArea(
           child: Obx(() => controller.isLoading.value
               ? circleProgressIndCustom()
@@ -25,6 +25,8 @@ class SelectCountryScreen extends StatelessWidget {
                     sizedboxheight(25.0),
                     appBarCountry(),
                     sizedboxheight(25.0),
+                    textNote(),
+                    sizedboxheight(15.0),
                     countryList(controller),
                     sizedboxheight(25.0),
                   ],

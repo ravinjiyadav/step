@@ -7,6 +7,7 @@ class MyplanSubscription {
   String _image = "";
   String _name = "";
   int _editionTypeId = 0;
+  int _isminted = 0;
   int _packagePlanId = 0;
   String _uniqueId = '';
   String _priceUSD = "";
@@ -21,6 +22,7 @@ class MyplanSubscription {
     _image = apiPeramString(data['image']);
     _name = apiPeramString(data['name']);
     _editionTypeId = apiPeramInt(data['editionTypeId']);
+    _isminted = apiPeramInt(data['isminted']);
     _packagePlanId = apiPeramInt(data['packagePlanId']);
     _uniqueId = apiPeramString(data['uniqueId']);
     _priceUSD = apiPeramString(data['priceUSD']);
@@ -32,6 +34,7 @@ class MyplanSubscription {
 
   int get editionTypeId => _editionTypeId;
   int get packagePlanId => _packagePlanId;
+  int get isminted => _isminted;
   String get image => _image;
   String get name => _name;
   String get priceUSD => _priceUSD;

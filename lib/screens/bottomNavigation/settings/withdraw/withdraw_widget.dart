@@ -381,6 +381,9 @@ Widget withdrawHistory(List<WithdrawHistoryModel> dataList) {
                                               fontSize: TextSizeUtility
                                                   .textSize12.sp),
                                     ),
+                                    SizedBox(
+                                      height: 7.h,
+                                    ),
                                     Text(
                                       data.approvedDate,
                                       style: StyleUtility

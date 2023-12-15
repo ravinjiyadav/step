@@ -12,8 +12,21 @@ Widget appBarCountry() {
     padding: EdgeInsets.symmetric(horizontal: 16.w),
     child: Text(
       "Select your Country",
-      style: StyleUtility.soraSemiBold2F3034TextStyle
-          .copyWith(fontSize: TextSizeUtility.textSize16.sp),
+      style: StyleUtility.soraSemiBold2F3034TextStyle.copyWith(
+          fontSize: TextSizeUtility.textSize16.sp,
+          color: ColorUtility.colorFFFFF),
+    ),
+  );
+}
+
+Widget textNote() {
+  return Center(
+    child: Padding(
+      padding: EdgeInsets.only(left: 20.w),
+      child: Text(
+          "Note:Selecting the right country is essential : an incorrect choice might cause disruptions.",
+          style: StyleUtility.soraSemiBold2F3034TextStyle.copyWith(
+              fontSize: TextSizeUtility.textSize14.sp, color: Colors.red)),
     ),
   );
 }
@@ -39,7 +52,7 @@ Widget countryList(SelectCountryController controller) {
                   horizontal: TextSizeUtility.scafoldPadding),
               color: isSelected
                   ? ColorUtility.colorF1E3FF
-                  : ColorUtility.colorFBF8FF,
+                  : ColorUtility.color0D0D0E,
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
@@ -48,8 +61,13 @@ Widget countryList(SelectCountryController controller) {
                     padding: EdgeInsets.symmetric(horizontal: 16.w),
                     child: Text(
                       countryModel.name,
-                      style: StyleUtility.soraSemiBold2F3034TextStyle
-                          .copyWith(fontSize: TextSizeUtility.textSize16.sp),
+                      style: StyleUtility.soraSemiBold2F3034TextStyle.copyWith(
+                          fontSize: TextSizeUtility.textSize16.sp,
+                          color: isSelected
+                              ? ColorUtility.color0D0D0E
+                              : ColorUtility.colorFFFFF
+                          // ColorUtility.colorFFFFF
+                          ),
                     ),
                   ),
                   Container(

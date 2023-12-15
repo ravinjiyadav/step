@@ -7,6 +7,7 @@ import 'package:step_app/utilities/color_utility.dart';
 import 'package:step_app/utilities/const_funtions.dart';
 import 'package:step_app/utilities/image_utility.dart';
 import 'package:step_app/utilities/style_utility.dart';
+import 'package:step_app/widgets/appbars/common_appbar.dart';
 import 'package:step_app/widgets/no_data_found.dart';
 
 class ForecastScreen extends StatelessWidget {
@@ -16,8 +17,7 @@ class ForecastScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      // appBar:
-      // appbarOnlyTitleCenter("Forecast",isBackBtnShow: true),
+      appBar: appbarOnlyTitleCenter("Forecast", isBackBtnShow: true),
       body: Container(
         width: getWidth(),
         height: double.infinity,
@@ -30,32 +30,9 @@ class ForecastScreen extends StatelessWidget {
         child: Padding(
           padding: EdgeInsets.symmetric(horizontal: 16.w),
           child: Column(
-            mainAxisAlignment: MainAxisAlignment.start,
+            mainAxisAlignment: MainAxisAlignment.end,
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              SizedBox(
-                height: 40.h,
-              ),
-              Row(
-                children: [
-                  InkWell(
-                    onTap: () {
-                      Get.back();
-                    },
-                    child: Icon(
-                      Icons.arrow_back_ios,
-                      color: ColorUtility.whiteColor,
-                      size: 20.h,
-                    ),
-                  ),
-                  sizedboxGetwidth(0.06),
-                  Text(
-                    'Forecast',
-                    style: StyleUtility.ts24white400SoroFBF8FF
-                        .copyWith(fontSize: 22.sp),
-                  )
-                ],
-              ),
               const Spacer(),
               Center(
                 child: Column(

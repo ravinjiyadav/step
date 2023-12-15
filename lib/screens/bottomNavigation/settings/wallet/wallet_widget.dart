@@ -5,6 +5,7 @@ import 'package:flutter/services.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
 import 'package:step_app/models/wallet_deposit_withdraw_history_model.dart';
+import 'package:step_app/networking/uitil_function.dart';
 import 'package:step_app/routes/app_routes.dart';
 import 'package:step_app/screens/bottomNavigation/settings/wallet/wallet_controller.dart';
 import 'package:step_app/user_controller/user_controller.dart';
@@ -14,6 +15,7 @@ import 'package:step_app/utilities/const_funtions.dart';
 import 'package:step_app/utilities/image_utility.dart';
 import 'package:step_app/utilities/style_utility.dart';
 import 'package:step_app/utilities/text_size_utility.dart';
+import 'package:step_app/widgets/buttons/button.dart';
 import 'package:step_app/widgets/no_data_found.dart';
 
 Widget mainWalletContainer(WalletController controller) {
@@ -164,7 +166,10 @@ Widget comanContainerTransferWithdrawDeposit(
         onPressed: () {
           switch (type) {
             case 1:
-              controller.amountTransfer();
+              showdialogDConfirmationTransactiondialog(
+                  controller, "Message", "Do you want confirm the Tr");
+              // showdialogDeleteAccount2();
+
               break;
             case 2:
               Routes.withdrawScreen();
@@ -272,6 +277,9 @@ Widget recentPurchase(WalletController controller) {
                                             fontSize:
                                                 TextSizeUtility.textSize12.sp),
                                   ),
+                                  SizedBox(
+                                    height: 7.h,
+                                  ),
                                   Text(
                                     "${data.usdAmount} MNT",
                                     style: StyleUtility
@@ -294,6 +302,9 @@ Widget recentPurchase(WalletController controller) {
                                             color: ColorUtility.color999999,
                                             fontSize:
                                                 TextSizeUtility.textSize12.sp),
+                                  ),
+                                  SizedBox(
+                                    height: 7.h,
                                   ),
                                   Text(
                                     data.txnType,
@@ -326,6 +337,9 @@ Widget recentPurchase(WalletController controller) {
                                             fontSize:
                                                 TextSizeUtility.textSize12.sp),
                                   ),
+                                  SizedBox(
+                                    height: 7.h,
+                                  ),
                                   Text(
                                     data.requestDate,
                                     style: StyleUtility
@@ -337,6 +351,11 @@ Widget recentPurchase(WalletController controller) {
                                   ),
                                 ],
                               ),
+                              // data.status.toLowerCase() == 'rejected'
+                              //     ||
+                              //             data.status.toLowerCase() == 'pending'
+                              //     ? Container()
+                              //     :
                               Column(
                                 crossAxisAlignment: CrossAxisAlignment.end,
                                 children: [
@@ -349,17 +368,59 @@ Widget recentPurchase(WalletController controller) {
                                             fontSize:
                                                 TextSizeUtility.textSize12.sp),
                                   ),
-                                  Text(
-                                    data.approvedDate,
-                                    style: StyleUtility
-                                        .soraRegular2F3034TextStyle
-                                        .copyWith(
-                                            color: ColorUtility.colorFBF8FF,
-                                            fontSize:
-                                                TextSizeUtility.textSize14.sp),
+                                  SizedBox(
+                                    height: 7.h,
                                   ),
+                                  data.status.toLowerCase() == 'rejected' ||
+                                          data.status.toLowerCase() == 'pending'
+                                      ? Text(
+                                          "",
+                                          style: StyleUtility
+                                              .soraRegular2F3034TextStyle
+                                              .copyWith(
+                                                  color:
+                                                      ColorUtility.colorFBF8FF,
+                                                  fontSize: TextSizeUtility
+                                                      .textSize14.sp),
+                                        )
+                                      : Text(
+                                          data.approvedDate,
+                                          style: StyleUtility
+                                              .soraRegular2F3034TextStyle
+                                              .copyWith(
+                                                  color:
+                                                      ColorUtility.colorFBF8FF,
+                                                  fontSize: TextSizeUtility
+                                                      .textSize14.sp),
+                                        )
                                 ],
                               )
+                              // Column(
+                              //   crossAxisAlignment: CrossAxisAlignment.end,
+                              //   children: [
+                              //     Text(
+                              //       "Approve date",
+                              //       style: StyleUtility
+                              //           .soraRegular2F3034TextStyle
+                              //           .copyWith(
+                              //               color: ColorUtility.color999999,
+                              //               fontSize:
+                              //                   TextSizeUtility.textSize12.sp),
+                              //     ),
+                              //     SizedBox(
+                              //       height: 7.h,
+                              //     ),
+                              //     Text(
+                              //       data.approvedDate,
+                              //       style: StyleUtility
+                              //           .soraRegular2F3034TextStyle
+                              //           .copyWith(
+                              //               color: ColorUtility.colorFBF8FF,
+                              //               fontSize:
+                              //                   TextSizeUtility.textSize14.sp),
+                              //     ),
+                              //   ],
+                              // )
                             ],
                           ),
                           Divider(
@@ -379,6 +440,9 @@ Widget recentPurchase(WalletController controller) {
                                             color: ColorUtility.color999999,
                                             fontSize:
                                                 TextSizeUtility.textSize12.sp),
+                                  ),
+                                  SizedBox(
+                                    height: 7.h,
                                   ),
                                   Text(
                                     data.status,
@@ -425,4 +489,64 @@ Widget recentPurchase(WalletController controller) {
                   }),
     ],
   );
+}
+
+Future<bool> showdialogDConfirmationTransactiondialog(
+    controller, String title, String text) async {
+  final showPopUp = await showDialog(
+    context: Get.context!,
+    builder: (BuildContext context) {
+      return AlertDialog(
+        backgroundColor: ColorUtility.bgColor,
+        titlePadding: EdgeInsets.all(22.h).copyWith(bottom: 5.h),
+        contentPadding: EdgeInsets.all(16.h),
+        shape: RoundedRectangleBorder(borderRadius: borderRadiuscircular(8.r)),
+        title: Text(
+          title,
+          style: StyleUtility.ts16white700SoroFBF8FF,
+        ),
+        content: SizedBox(
+          width: double.infinity,
+          child: Row(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            mainAxisAlignment: MainAxisAlignment.start,
+            children: [
+              Expanded(
+                child: Text(text,
+                    textAlign: TextAlign.center,
+                    style: StyleUtility.ts14white400Soro),
+              ),
+            ],
+          ),
+        ),
+        actionsAlignment: MainAxisAlignment.center,
+        actions: <Widget>[
+          Button(
+            onPressed: () {
+              controller.amountTransfer();
+              Navigator.of(context).pop(true);
+            },
+            buttonName: 'Confirm',
+            btnWidth: getWidth(0.23),
+            btnHeight: getHeight(0.045),
+            btnfontsize: 12.sp,
+            borderRadius: borderRadiuscircular(3.r),
+          ),
+          sizedboxWidth(10),
+          Button(
+            onPressed: () {
+              Navigator.of(context).pop(false);
+            },
+            buttonName: 'No',
+            btnWidth: getWidth(0.23),
+            btnHeight: getHeight(0.045),
+            btnfontsize: 12.sp,
+            borderRadius: borderRadiuscircular(3.r),
+          ),
+        ],
+      );
+    },
+  );
+
+  return showPopUp ?? false;
 }

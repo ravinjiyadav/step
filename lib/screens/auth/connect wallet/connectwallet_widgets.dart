@@ -35,7 +35,7 @@ mixin LoginScreenWidgets {
           height: 16.h,
         ),
         Text(
-          "Convert your steps into a currency to spend on products, offers and supporting charitable causes",
+          "Step into a Healthier and Wealthier lifestyle with Stepmint!",
           style: StyleUtility.soraRegularWhiteTextStyle.copyWith(
               fontSize: TextSizeUtility.textSize16.sp,
               color: ColorUtility.colorFFFFF.withOpacity(0.70)),

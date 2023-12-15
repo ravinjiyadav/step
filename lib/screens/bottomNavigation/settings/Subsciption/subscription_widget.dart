@@ -7,6 +7,7 @@ import 'package:step_app/networking/dio_api.dart';
 import 'package:step_app/utilities/color_utility.dart';
 import 'package:step_app/utilities/const_funtions.dart';
 import 'package:step_app/utilities/style_utility.dart';
+import 'package:step_app/widgets/buttons/custom_button.dart';
 import 'package:step_app/widgets/no_data_found.dart';
 
 Widget subscriptionWidget(List<MyplanSubscription> packageList) {
@@ -91,6 +92,12 @@ Widget subscriptionWidget(List<MyplanSubscription> packageList) {
                               commanDataContainerSubscription(
                                   "Per Month Reward",
                                   "${mySubscriptionModel.perMonthReward}%"),
+                              sizedboxheight(8.h),
+                              mySubscriptionModel.isminted == 0
+                                  ? CustomButton(
+                                      buttonText: "Claim", onTap: () {})
+                                  : CustomButton(
+                                      buttonText: "Claim", onTap: () {})
                             ],
                           ),
                         ],

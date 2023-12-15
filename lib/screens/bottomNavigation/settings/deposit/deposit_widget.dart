@@ -240,6 +240,9 @@ Widget depositHistory(DepositController controller) {
                                             fontSize:
                                                 TextSizeUtility.textSize12.sp),
                                   ),
+                                  SizedBox(
+                                    height: 7.h,
+                                  ),
                                   Text(
                                     "${data.amount} MNT",
                                     style: StyleUtility
@@ -263,16 +266,48 @@ Widget depositHistory(DepositController controller) {
                                             fontSize:
                                                 TextSizeUtility.textSize12.sp),
                                   ),
-                                  Text(
-                                    getFormattedText(data.txHash),
+                                  SizedBox(
+                                    height: 7.h,
+                                  ),
+                                  // Text(
+                                  //   getFormattedText(data.txHash),
 
-                                    // overflow: TextOverflow.ellipsis,
-                                    style: StyleUtility
-                                        .soraRegular2F3034TextStyle
-                                        .copyWith(
-                                            color: ColorUtility.colorFBF8FF,
-                                            fontSize:
-                                                TextSizeUtility.textSize14.sp),
+                                  //   // overflow: TextOverflow.ellipsis,
+                                  //   style: StyleUtility
+                                  //       .soraRegular2F3034TextStyle
+                                  //       .copyWith(
+                                  //           color: ColorUtility.colorFBF8FF,
+                                  //           fontSize:
+                                  //               TextSizeUtility.textSize14.sp),
+                                  // ),
+                                  Row(
+                                    children: [
+                                      Text(
+                                        getFormattedText(data.txHash),
+                                        style: StyleUtility
+                                            .soraRegular2F3034TextStyle
+                                            .copyWith(
+                                                color: ColorUtility.colorFBF8FF,
+                                                fontSize: TextSizeUtility
+                                                    .textSize14.sp),
+                                      ),
+                                      sizedboxWidth(3),
+                                      GestureDetector(
+                                          onTap: () async {
+                                            await Clipboard.setData(
+                                                ClipboardData(
+                                                    text: data.walletAddress));
+                                            showToast(
+                                                "Copied ${data.walletAddress}",
+                                                color: Colors.green);
+                                            // copied successfully
+                                          },
+                                          child: Icon(
+                                            Icons.copy,
+                                            size: 18.sp,
+                                            color: ColorUtility.colorFFFFF,
+                                          ))
+                                    ],
                                   ),
                                 ],
                               ),
@@ -320,6 +355,9 @@ Widget depositHistory(DepositController controller) {
                                             fontSize:
                                                 TextSizeUtility.textSize12.sp),
                                   ),
+                                  SizedBox(
+                                    height: 7.h,
+                                  ),
                                   Text(
                                     data.timestamp,
                                     style: StyleUtility
@@ -342,6 +380,9 @@ Widget depositHistory(DepositController controller) {
                                             color: ColorUtility.color999999,
                                             fontSize:
                                                 TextSizeUtility.textSize12.sp),
+                                  ),
+                                  SizedBox(
+                                    height: 7.h,
                                   ),
                                   Row(
                                     children: [
