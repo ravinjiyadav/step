@@ -1,8 +1,6 @@
 // ignore_for_file: avoid_print
-
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
-import 'package:image_picker/image_picker.dart';
 import 'package:path/path.dart';
 import 'package:step_app/models/user_profile_model.dart';
 import 'package:step_app/networking/network_calls.dart';
@@ -155,5 +153,3 @@ class EditProfileController extends GetxController {
     isLoading.value = false;
   }
 }
-
-

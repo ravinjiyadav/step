@@ -10,22 +10,6 @@ import 'package:step_app/utilities/style_utility.dart';
 import 'package:step_app/widgets/buttons/button.dart';
 
 class PermissionHandlerCustom {
-  requestCameraPermission() async {
-    // Request camera permission
-    var status = await Permission.camera.request();
-
-    // Check if permission is granted
-    if (status.isGranted) {
-      print("Camera permission granted");
-    } else if (status.isDenied) {
-      print("Camera permission denied");
-    } else if (status.isPermanentlyDenied) {
-      print("Camera permission permanently denied");
-      // Open app settings to enable permission manually
-      openAppSettings();
-    }
-  }
-
   static Future<bool> permissionCheck(Permission permissionCheck) async {
     var status = await permissionCheck.status;
 

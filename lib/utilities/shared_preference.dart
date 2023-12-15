@@ -1,5 +1,3 @@
-import 'dart:convert';
-
 import 'package:shared_preferences/shared_preferences.dart';
 
 class Preference {
@@ -40,12 +38,9 @@ class Preference {
     _pref?.setBool(_lastWalkSync, value);
   }
 
-
   bool getLastWalkSync() {
     return _pref?.getBool(_lastWalkSync) ?? true;
   }
-
-
 
   String getStartTime() {
     return _pref?.getString(_startTime) ?? "";
@@ -54,12 +49,6 @@ class Preference {
   static setStartTime(String value) async {
     _pref?.setString(_startTime, value);
   }
-
-
-
-
-
-
 
   clearSharedPreference() {
     _pref?.clear();

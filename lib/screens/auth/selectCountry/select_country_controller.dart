@@ -2,8 +2,6 @@ import 'package:get/get.dart';
 import 'package:step_app/models/country_model.dart';
 import 'package:step_app/networking/network_calls.dart';
 import 'package:step_app/networking/uitil_function.dart';
-import 'package:step_app/routes/app_routes.dart';
-import 'package:step_app/user_controller/user_controller.dart';
 import 'package:step_app/utilities/common_method.dart';
 
 class SelectCountryController extends GetxController {

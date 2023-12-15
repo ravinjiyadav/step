@@ -2,7 +2,6 @@
 import 'dart:convert';
 import 'package:get/get.dart';
 import 'package:shared_preferences/shared_preferences.dart';
-import 'package:step_app/networking/uitil_function.dart';
 import 'package:step_app/routes/app_routes.dart';
 import 'package:step_app/screens/bottomNavigation/dashboard/dashboard_screen.dart';
 import 'package:step_app/user_controller/user_model.dart';
@@ -18,7 +17,6 @@ class UserController extends GetxController {
 
     await Future.delayed(const Duration(milliseconds: 20));
     if (allreadyLogin) {
-      // timerAllCancel();
       await getUserData();
     } else {
       Routes.connectWalletScreen(); // login
@@ -51,10 +49,6 @@ class UserController extends GetxController {
 
   Future<void> userLogout(String msg,
       {isfcmApiRun = true, bool isTostShow = true}) async {
-    // if (isfcmApiRun) {
-    //   await NetworkCalls.updateFCMToken({"FCM_token": ''});
-    // }
-
     SharedPreferences pref = await SharedPreferences.getInstance();
     await pref.remove('userData');
 
@@ -67,13 +61,5 @@ class UserController extends GetxController {
     if (isTostShow) {
       CommonMethod.showSuccessToast(msg: msg, isSuccess: false);
     }
-
-    // final GoogleLoginController googleConroller =
-    //     Get.put(GoogleLoginController());
-    // await googleConroller.googleLogout();
-
-    //   await FirebaseAuth.instance
-    //       .signOut(); // firbase facebbok apple google logout
-    // }
   }
 }

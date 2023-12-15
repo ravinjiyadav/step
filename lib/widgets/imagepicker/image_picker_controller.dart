@@ -21,8 +21,6 @@ class ImagePickerController extends GetxController {
 
     int version = await deviceVersionAndroid();
 
-    // bool checkPermission = await PermissionHandlerCustom.permissionCheck(
-    //     selectCameraGallary == 1 ? Permission.camera : Permission.storage);
     bool checkPermission =
         await PermissionHandlerCustom.permissionCheck(selectCameraGallary == 1
             ? Permission.camera
