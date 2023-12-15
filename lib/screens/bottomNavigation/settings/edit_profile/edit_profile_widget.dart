@@ -92,7 +92,7 @@ Widget firstNameTextFieldEditProfile(EditProfileController controller) {
 Widget lastNameTextFieldEditProfile(EditProfileController controller) {
   return SimpleTextField(
       inputTextHeader: "Last Name",
-      validators: validateName,
+      // validators: validateName,
       controller: controller.lastNameController,
       hintText: "Enter Your Last Name");
 }

@@ -11,6 +11,7 @@ import 'package:step_app/utilities/const_funtions.dart';
 import 'package:step_app/utilities/image_utility.dart';
 import 'package:step_app/utilities/style_utility.dart';
 import 'package:step_app/utilities/text_size_utility.dart';
+import 'package:step_app/widgets/appbars/common_appbar.dart';
 import 'package:step_app/widgets/no_data_found.dart';
 import 'package:step_app/widgets/snakbar_toast.dart';
 
@@ -28,17 +29,8 @@ class _MatchingBonusScreenState extends State<MatchingBonusScreen> {
   Widget build(BuildContext context) {
     return Scaffold(
         backgroundColor: ColorUtility.bgColor,
-        appBar: AppBar(
-          iconTheme: const IconThemeData(color: ColorUtility.whiteColor),
-          elevation: 0,
-          backgroundColor: ColorUtility.bgColor,
-          centerTitle: false,
-          title: Text(
-            'Matching Bonus',
-            style: StyleUtility.headerTextStyle
-                .copyWith(fontSize: TextSizeUtility.textSize16.sp),
-          ),
-        ),
+        appBar: appbarOnlyTitleCenter("Matching Bonus",
+            centerTitle: false, isBackBtnShow: true),
         body: SafeArea(
             child: SingleChildScrollView(
                 child: Padding(

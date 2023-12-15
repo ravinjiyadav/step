@@ -16,7 +16,7 @@ import 'package:step_app/widgets/permission_handler/permission_handler.dart';
 class ImagePickerController extends GetxController {
   Future<String> getImageFromImagePicker(bool isProfile, RxBool isLoad) async {
     int selectCameraGallary = await showdialogImagePickerSelect();
-    print('selectCameraGallary1--->$selectCameraGallary');
+
     if (selectCameraGallary == 0) return '';
 
     int version = await deviceVersionAndroid();
@@ -131,7 +131,7 @@ Future<int> showdialogImagePickerSelect() async {
     builder: (context) {
       return AlertDialog(
         title: Text(
-          'Select Camera',
+          'Select Image',
           textAlign: TextAlign.center,
           style: StyleUtility.ts16white400SoroFBF8FF,
         ),
@@ -154,7 +154,7 @@ Future<int> showdialogImagePickerSelect() async {
                     Navigator.of(context).pop(2);
                   },
                   child: Text(
-                    'Gallary',
+                    'Gallery',
                     style: StyleUtility.ts14white400Soro,
                   )),
             ],

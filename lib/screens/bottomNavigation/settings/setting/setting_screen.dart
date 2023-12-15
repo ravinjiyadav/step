@@ -135,7 +135,7 @@ class _SettingScreenState extends State<SettingScreen> {
             ),
             SettingTileWidget(
               index: 16,
-              title: "Buy your fitness accessories",
+              title: "Buy Your Fitness Accessories",
               image: ImageUtility.buyFitnessAccessoriesIcon,
               onTap: () {
                 Routes.buyYourFitnessAccessories();
@@ -224,9 +224,8 @@ class _SettingScreenState extends State<SettingScreen> {
     );
   }
 
-  // deleteAccount
   Future<void> showDialogForLogout() async {
-    final showPopUp = await showDialog(
+    await showDialog(
       context: Get.context!,
       builder: (BuildContext context) {
         return AlertDialog(
@@ -235,12 +234,6 @@ class _SettingScreenState extends State<SettingScreen> {
           contentPadding: EdgeInsets.all(16.h),
           shape:
               RoundedRectangleBorder(borderRadius: borderRadiuscircular(8.r)),
-          // title: Center(
-          //   child: Text(
-          //     "Delete Account",
-          //     style: StyleUtility.ts16white700SoroFBF8FF,
-          //   ),
-          // ),
           content: SizedBox(
             width: double.infinity,
             child: Row(
@@ -349,10 +342,15 @@ class SettingTileWidget extends StatelessWidget {
                 ),
                 index == 1
                     ? Container()
-                    : Image.asset(
-                        ImageUtility.forwardIcon,
-                        width: 8.w,
+                    : Icon(
+                        Icons.arrow_forward_ios,
+                        color: Colors.white,
+                        size: 20.sp,
                       )
+                //  Image.asset(
+                //     ImageUtility.forwardIcon,
+                //     width: 8.w,
+                //   )
               ],
             ),
           ),

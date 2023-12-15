@@ -24,7 +24,6 @@ class _EditProfileScreenState extends State<EditProfileScreen> {
   Widget build(BuildContext context) {
     return Scaffold(
         backgroundColor: ColorUtility.bgColor,
-        // backgroundColor: ColorUtility.colorFFFFF,
         appBar: appbarOnlyTitleCenter("Edit Profile",
             centerTitle: false, isBackBtnShow: true),
         body: SafeArea(

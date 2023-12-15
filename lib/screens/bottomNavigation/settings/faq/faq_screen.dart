@@ -5,8 +5,7 @@ import 'package:step_app/screens/bottomNavigation/settings/faq/faq_controller.da
 import 'package:step_app/screens/bottomNavigation/settings/faq/faq_widget.dart';
 import 'package:step_app/utilities/color_utility.dart';
 import 'package:step_app/utilities/image_utility.dart';
-import 'package:step_app/utilities/style_utility.dart';
-import 'package:step_app/utilities/text_size_utility.dart';
+import 'package:step_app/widgets/appbars/common_appbar.dart';
 
 class FaqScreen extends StatelessWidget {
   FaqScreen({super.key});
@@ -15,17 +14,8 @@ class FaqScreen extends StatelessWidget {
   Widget build(BuildContext context) {
     return Scaffold(
         backgroundColor: ColorUtility.bgColor,
-        appBar: AppBar(
-          iconTheme: const IconThemeData(color: ColorUtility.whiteColor),
-          elevation: 0,
-          backgroundColor: ColorUtility.bgColor,
-          centerTitle: false,
-          title: Text(
-            'FAQs',
-            style: StyleUtility.headerTextStyle
-                .copyWith(fontSize: TextSizeUtility.textSize16.sp),
-          ),
-        ),
+        appBar: appbarOnlyTitleCenter("FAQs",
+            isBackBtnShow: true, centerTitle: false),
         body: SafeArea(
             child: Padding(
                 padding: EdgeInsets.symmetric(horizontal: 16.w),

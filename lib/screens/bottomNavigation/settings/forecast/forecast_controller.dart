@@ -20,7 +20,6 @@ class ForecastController extends GetxController {
     final Map res = await NetworkCalls.userforecast();
     if (res["success"]) {
       userforecastModel = UserforeCastModel.fromMap(res["data"] ?? {});
-      // userProfileData = UserProfileModel.fromMap(res["data"] ?? {});
     }
     this.userforecastModel.value = userforecastModel;
     isLoading.value = false;

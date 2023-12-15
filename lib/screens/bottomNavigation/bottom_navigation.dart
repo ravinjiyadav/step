@@ -13,14 +13,14 @@ class BottomNavigationScreen extends StatefulWidget {
   State<BottomNavigationScreen> createState() => _BottomNavigationScreenState();
 }
 
-class _BottomNavigationScreenState extends State<BottomNavigationScreen> with WidgetsBindingObserver{
+class _BottomNavigationScreenState extends State<BottomNavigationScreen>
+    with WidgetsBindingObserver {
   final BottomNavBarController controller = Get.find();
 
   @override
   void initState() {
-    // TODO: implement initState
     super.initState();
-    WidgetsBinding.instance!.addObserver(this);// for onResume
+    WidgetsBinding.instance.addObserver(this); // for onResume
   }
 
   @override
@@ -44,7 +44,8 @@ class _BottomNavigationScreenState extends State<BottomNavigationScreen> with Wi
     if (state == AppLifecycleState.resumed) {
       // Handle onResume event
       AppLogger.logD('App has resumed on bottom bar');
-      AppLogger.logD('App has resumed ${context.read<DashBoardScreenProvider>().totalSteps}');
+      AppLogger.logD(
+          'App has resumed ${context.read<DashBoardScreenProvider>().totalSteps}');
 
       context.read<DashBoardScreenProvider>().onResumeApp();
     }

@@ -4,6 +4,7 @@ import 'package:step_app/utilities/color_utility.dart';
 import 'package:step_app/utilities/image_utility.dart';
 import 'package:step_app/utilities/style_utility.dart';
 import 'package:step_app/utilities/text_size_utility.dart';
+import 'package:step_app/widgets/appbars/common_appbar.dart';
 
 class HowItWorkScreen extends StatefulWidget {
   const HowItWorkScreen({super.key});
@@ -22,17 +23,8 @@ class _HowItWorkScreenState extends State<HowItWorkScreen> {
   Widget build(BuildContext context) {
     return Scaffold(
       backgroundColor: ColorUtility.bgColor,
-      appBar: AppBar(
-        iconTheme: const IconThemeData(color: ColorUtility.whiteColor),
-        elevation: 0,
-        backgroundColor: ColorUtility.bgColor,
-        centerTitle: false,
-        title: Text(
-          'How Stepmint Works',
-          style: StyleUtility.headerTextStyle
-              .copyWith(fontSize: TextSizeUtility.textSize16.sp),
-        ),
-      ),
+      appBar: appbarOnlyTitleCenter("How Stepmint Works",
+          centerTitle: false, isBackBtnShow: true),
       body: SafeArea(
         child: SingleChildScrollView(
           child: Padding(
@@ -59,11 +51,6 @@ class _HowItWorkScreenState extends State<HowItWorkScreen> {
                       .copyWith(fontSize: TextSizeUtility.textSize16.sp),
                 ),
 
-
-
-
-
-
                 SizedBox(
                   height: 10.h,
                 ),
@@ -82,5 +69,3 @@ class _HowItWorkScreenState extends State<HowItWorkScreen> {
     );
   }
 }
-
-

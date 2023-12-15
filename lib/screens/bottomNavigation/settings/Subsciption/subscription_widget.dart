@@ -28,8 +28,7 @@ Widget subscriptionWidget(List<MyplanSubscription> packageList) {
                   crossAxisAlignment: WrapCrossAlignment.end,
                   children:
                       packageList.map((MyplanSubscription mySubscriptionModel) {
-                    var capacity1 =
-                        double.parse(mySubscriptionModel.capacity) ?? 0;
+                    var capacity1 = double.parse(mySubscriptionModel.capacity);
 
                     return Container(
                       width: getWidth(),

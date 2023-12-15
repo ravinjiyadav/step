@@ -11,35 +11,34 @@ class CommunityScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: appbarOnlyTitleCenterBackgroundColorBlack("Community",
-          isBackBtnShow: true),
+      appBar: appbarOnlyTitleCenter("Community",
+          isBackBtnShow: true, centerTitle: false),
       body: SafeArea(
           child: Center(
               child: Column(
         children: [
           sizedboxheight(25.h),
-          commanComingSoonWidgetData( "Community is",ImageUtility.comingSoon,ImageUtility.community),
+          commanComingSoonWidgetData(
+              "Community is", ImageUtility.comingSoon, ImageUtility.community),
         ],
       ))),
     );
   }
 }
 
-Widget commanComingSoonWidgetData(text,comingSoonImage,image) {
+Widget commanComingSoonWidgetData(text, comingSoonImage, image) {
   return Column(
     mainAxisAlignment: MainAxisAlignment.spaceBetween,
     crossAxisAlignment: CrossAxisAlignment.center,
     children: [
       Text(
-       text,
+        text,
         style: StyleUtility.ts24white400SoroFBF8FF,
       ),
       sizedboxheight(10.h),
-      SizedBox(
-          width: getWidth(0.6), child: Image.asset(comingSoonImage)),
+      SizedBox(width: getWidth(0.6), child: Image.asset(comingSoonImage)),
       sizedboxheight(20.h),
-      SizedBox(
-          height: getHeight(0.7), child: Image.asset(image)),
+      SizedBox(height: getHeight(0.7), child: Image.asset(image)),
     ],
   );
 }

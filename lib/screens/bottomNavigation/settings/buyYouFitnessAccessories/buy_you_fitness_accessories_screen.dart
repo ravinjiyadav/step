@@ -11,10 +11,8 @@ class BuyYouFitnessScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: appbarOnlyTitleCenterBackgroundColorBlack(
-          "Buy Your Fitness Accessories",
-          centerTitle: false,
-          isBackBtnShow: true),
+      appBar: appbarOnlyTitleCenter("Fitness Accessories",
+          isBackBtnShow: true, centerTitle: false),
       body: SafeArea(
           child: Center(
               child: Column(

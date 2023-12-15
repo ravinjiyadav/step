@@ -58,24 +58,33 @@ Widget leaderBoardList(LeaderBoardController controller) {
                                       border: borderCustom(),
                                       borderRadius: borderRadiuscircular(10.r),
                                     ),
-                                    child: cachedNetworkImageCustom(
-                                        leaderBoardModel.profilePic),
+                                    child: InkWell(
+                                      onTap: () {
+                                        print(
+                                            'aaaa--->${leaderBoardModel.profilePic}');
+                                      },
+                                      child: cachedNetworkImageCustom(
+                                          leaderBoardModel.profilePic),
+                                    ),
                                   ),
                                 ),
                                 sizedboxWidth(16.0),
-                                Column(
-                                  crossAxisAlignment: CrossAxisAlignment.start,
-                                  children: [
-                                    Text(
-                                      leaderBoardModel.name,
-                                      overflow: TextOverflow.ellipsis,
-                                      style: StyleUtility.headerTextStyle,
-                                    ),
-                                    Text(
-                                      "${leaderBoardModel.totalSteps} Steps",
-                                      style: StyleUtility.headerTextStyle,
-                                    ),
-                                  ],
+                                Expanded(
+                                  child: Column(
+                                    crossAxisAlignment:
+                                        CrossAxisAlignment.start,
+                                    children: [
+                                      Text(
+                                        leaderBoardModel.name,
+                                        overflow: TextOverflow.ellipsis,
+                                        style: StyleUtility.headerTextStyle,
+                                      ),
+                                      Text(
+                                        "${leaderBoardModel.totalSteps} Steps",
+                                        style: StyleUtility.headerTextStyle,
+                                      ),
+                                    ],
+                                  ),
                                 )
                               ],
                             ),

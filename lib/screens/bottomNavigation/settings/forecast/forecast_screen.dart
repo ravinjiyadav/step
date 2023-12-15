@@ -7,7 +7,6 @@ import 'package:step_app/utilities/color_utility.dart';
 import 'package:step_app/utilities/const_funtions.dart';
 import 'package:step_app/utilities/image_utility.dart';
 import 'package:step_app/utilities/style_utility.dart';
-import 'package:step_app/widgets/appbars/common_appbar.dart';
 import 'package:step_app/widgets/no_data_found.dart';
 
 class ForecastScreen extends StatelessWidget {
@@ -37,17 +36,27 @@ class ForecastScreen extends StatelessWidget {
               SizedBox(
                 height: 40.h,
               ),
-              InkWell(
-                onTap: () {
-                  Get.back();
-                },
-                child: Icon(
-                  Icons.arrow_back_ios,
-                  color: ColorUtility.whiteColor,
-                  size: 20.h,
-                ),
+              Row(
+                children: [
+                  InkWell(
+                    onTap: () {
+                      Get.back();
+                    },
+                    child: Icon(
+                      Icons.arrow_back_ios,
+                      color: ColorUtility.whiteColor,
+                      size: 20.h,
+                    ),
+                  ),
+                  sizedboxGetwidth(0.06),
+                  Text(
+                    'Forecast',
+                    style: StyleUtility.ts24white400SoroFBF8FF
+                        .copyWith(fontSize: 22.sp),
+                  )
+                ],
               ),
-              Spacer(),
+              const Spacer(),
               Center(
                 child: Column(
                   children: [

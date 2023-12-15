@@ -179,7 +179,7 @@ Future<bool> showdialogDeleteAccount2(String title, String text) async {
               Navigator.of(context).pop(true);
             },
             buttonName: 'Confirm',
-            btnWidth: getWidth(0.15),
+            btnWidth: getWidth(0.23),
             btnHeight: getHeight(0.045),
             btnfontsize: 12.sp,
             borderRadius: borderRadiuscircular(3.r),
@@ -190,7 +190,7 @@ Future<bool> showdialogDeleteAccount2(String title, String text) async {
               Navigator.of(context).pop(false);
             },
             buttonName: 'No',
-            btnWidth: getWidth(0.15),
+            btnWidth: getWidth(0.23),
             btnHeight: getHeight(0.045),
             btnfontsize: 12.sp,
             borderRadius: borderRadiuscircular(3.r),
@@ -204,7 +204,7 @@ Future<bool> showdialogDeleteAccount2(String title, String text) async {
 }
 
 // api error dialog
-showDialogExitAppForTime({required String title,required String description}) {
+showDialogExitAppForTime({required String title, required String description}) {
   return showDialog(
     barrierDismissible: false,
     context: Get.context!,
@@ -218,7 +218,7 @@ showDialogExitAppForTime({required String title,required String description}) {
           shape:
               RoundedRectangleBorder(borderRadius: borderRadiuscircular(8.r)),
           title: Text(
-           // "Device time not correct.",
+            // "Device time not correct.",
             title,
             style: StyleUtility.ts16white700SoroFBF8FF,
           ),
@@ -230,7 +230,7 @@ showDialogExitAppForTime({required String title,required String description}) {
               children: [
                 Expanded(
                   child: Text(
-                     // "Your device time is not correct please correct it.",
+                      // "Your device time is not correct please correct it.",
                       description,
                       textAlign: TextAlign.left,
                       style: StyleUtility.ts14white400Soro),

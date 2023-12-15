@@ -20,8 +20,6 @@ class ConnectWalletController extends GetxController {
       return;
     }
 
-    //
-    // connect wallet code----- production ----------
     isLoading.value = true;
     final CryptoController cryptoPaymentController = Get.find();
 

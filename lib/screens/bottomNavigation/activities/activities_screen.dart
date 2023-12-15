@@ -3,15 +3,10 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
-import 'package:provider/provider.dart';
 import 'package:screenshot/screenshot.dart';
 import 'package:step_app/screens/bottomNavigation/activities/activities_controller.dart';
 import 'package:step_app/screens/bottomNavigation/activities/activities_widget.dart';
-import 'package:step_app/screens/bottomNavigation/dashboard/dashboard_screen.dart';
-import 'package:step_app/screens/bottomNavigation/dashboard/dashboard_screen_provider.dart';
-import 'package:step_app/services/Navigation_service.dart';
 import 'package:step_app/utilities/const_funtions.dart';
-import 'package:step_app/utilities/image_utility.dart';
 import 'package:step_app/utilities/style_utility.dart';
 import 'package:step_app/widgets/no_data_found.dart';
 import 'package:step_app/widgets/screenshot/screenshot_controller.dart';
@@ -29,16 +24,13 @@ class _ActivitiesScreenState extends State<ActivitiesScreen> {
 
   @override
   void initState() {
-    // TODO: implement initState
     super.initState();
 
+    // print("Total steps is ${context.read<DashBoardScreenProvider>().totalSteps}");
 
-
-    print("Total steps is ${context.read<DashBoardScreenProvider>().totalSteps}");
-
-    print('Total step: ${NavigationService.navigatorKey.currentContext?.read<DashBoardScreenProvider>().totalSteps.toString()}');
-
+    // print('Total step: ${NavigationService.navigatorKey.currentContext?.read<DashBoardScreenProvider>().totalSteps.toString()}');
   }
+
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -59,14 +51,6 @@ class _ActivitiesScreenState extends State<ActivitiesScreen> {
               Icons.share,
               color: Colors.white60,
             ),
-            // child:
-            //  SizedBox(
-            //   width: 25.h,
-            //   height: 25.h,
-            //   child: Image.asset(
-            //     ImageUtility.s,
-            //   ),
-            // ),
           ),
           sizedboxWidth(20)
         ],
@@ -80,19 +64,22 @@ class _ActivitiesScreenState extends State<ActivitiesScreen> {
                   Screenshot(
                     controller: screenshotController.screenshotController,
                     child: SingleChildScrollView(
-                      child: Column(
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        children: [
-                          sizedboxheight(10.0),
-                          dailyStepsDetails(controller),
-                          sizedboxheight(20.0),
-                          tabRowactivity(controller),
-                          sizedboxheight(20.0),
-                          barChart(controller),
-                          // flchartBar()
-                          sizedboxheight(10.0),
-                          highestRecordList(controller)
-                        ],
+                      child: Container(
+                        color: Colors.black,
+                        child: Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            sizedboxheight(10.0),
+                            dailyStepsDetails(controller),
+                            sizedboxheight(20.0),
+                            tabRowactivity(controller),
+                            sizedboxheight(20.0),
+                            barChart(controller),
+                            // flchartBar()
+                            sizedboxheight(10.0),
+                            highestRecordList(controller)
+                          ],
+                        ),
                       ),
                     ),
                   ),

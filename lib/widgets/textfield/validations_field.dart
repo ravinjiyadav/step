@@ -13,16 +13,12 @@ String? validaterequired(value) {
 
 //  ------------------- signup ------------------------
 
-String? validaterequirednickname(value) {
-  if (value.isEmpty) {
-    return 'Nicknameisrequired'.tr;
-  }
-  return null;
-}
-
 String? validateName(value) {
-  if (value.length < 4) {
-    return 'Name required at least 4 Characters';
+  if (value.isEmpty) {
+    return 'Name is required'.tr;
+  }
+  if (value.length < 2) {
+    return 'Name required at least 2 characters';
   }
   return null;
 }
@@ -31,8 +27,8 @@ String? validateUserName(value) {
   if (value.isEmpty) {
     return 'User name is required'.tr;
   }
-  if (value.length < 4) {
-    return 'minimum 4 char required'.tr;
+  if (value.length < 3) {
+    return 'minimum 3 char required'.tr;
   }
   return null;
 }
@@ -79,7 +75,7 @@ String? validateEmail(value) {
       r'^(([^<>()[\]\\.,;:\s@\"]+(\.[^<>()[\]\\.,;:\s@\"]+)*)|(\".+\"))@((\[[0-9]{1,3}\.[0-9]{1,3}\.[0-9]{1,3}\.[0-9]{1,3}\])|(([a-zA-Z\-0-9]+\.)+[a-zA-Z]{2,}))$';
   RegExp regex = RegExp(pattern as String);
   if (value.isEmpty) {
-    return 'Required Email'.tr;
+    return 'Email is required'.tr;
   } else if (!regex.hasMatch(value)) {
     return 'Invalid Email'.tr;
   }
@@ -88,11 +84,25 @@ String? validateEmail(value) {
 
 String? validateMobile(value) {
   if (value.isEmpty) {
-    return 'Please Enter Phone Number';
+    return 'Phone number is required';
   } else if (value.length < 9) {
     return 'Mobile Number at least 9 char';
   } else if (value.length > 10) {
     return 'Mobile Number Invalid';
+  }
+  return null;
+}
+
+String? validateSubjectrequired(value) {
+  if (value.isEmpty) {
+    return 'Subject is required'.tr;
+  }
+  return null;
+}
+
+String? validateMessagerequired(value) {
+  if (value.isEmpty) {
+    return 'Message is required'.tr;
   }
   return null;
 }
@@ -194,7 +204,7 @@ String? validateAddressName(value) {
   if (value.isEmpty) {
     return 'Address Name is Required.';
   } else if (value.length < 3) {
-    return 'Address Name required at least 6 numbers';
+    return 'Address Name required at least 3 numbers';
   }
   return null;
 }

@@ -13,7 +13,6 @@ import 'package:step_app/utilities/text_size_utility.dart';
 import 'package:step_app/utilities/textfield.dart';
 import 'package:step_app/widgets/buttons/button.dart';
 import 'package:step_app/widgets/no_data_found.dart';
-import 'package:step_app/widgets/snakbar_toast.dart';
 import 'package:step_app/widgets/textfield/validations_field.dart';
 
 Widget withdrawContainer(WithdrawController controller) {
@@ -358,27 +357,32 @@ Widget withdrawHistory(List<WithdrawHistoryModel> dataList) {
                               ),
                             ],
                           ),
-                          Column(
-                            crossAxisAlignment: CrossAxisAlignment.end,
-                            children: [
-                              Text(
-                                "Approve date",
-                                style: StyleUtility.soraRegular2F3034TextStyle
-                                    .copyWith(
-                                        color: ColorUtility.color999999,
-                                        fontSize:
-                                            TextSizeUtility.textSize12.sp),
-                              ),
-                              Text(
-                                data.approvedDate,
-                                style: StyleUtility.soraRegular2F3034TextStyle
-                                    .copyWith(
-                                        color: ColorUtility.colorFBF8FF,
-                                        fontSize:
-                                            TextSizeUtility.textSize14.sp),
-                              ),
-                            ],
-                          )
+                          data.status.toLowerCase() == 'rejected' ||
+                                  data.status.toLowerCase() == 'pending'
+                              ? Container()
+                              : Column(
+                                  crossAxisAlignment: CrossAxisAlignment.end,
+                                  children: [
+                                    Text(
+                                      "Approve date",
+                                      style: StyleUtility
+                                          .soraRegular2F3034TextStyle
+                                          .copyWith(
+                                              color: ColorUtility.color999999,
+                                              fontSize: TextSizeUtility
+                                                  .textSize12.sp),
+                                    ),
+                                    Text(
+                                      data.approvedDate,
+                                      style: StyleUtility
+                                          .soraRegular2F3034TextStyle
+                                          .copyWith(
+                                              color: ColorUtility.colorFBF8FF,
+                                              fontSize: TextSizeUtility
+                                                  .textSize14.sp),
+                                    ),
+                                  ],
+                                )
                         ],
                       ),
                       Divider(

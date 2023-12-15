@@ -2,6 +2,7 @@
 import 'dart:convert';
 import 'package:get/get.dart';
 import 'package:shared_preferences/shared_preferences.dart';
+import 'package:step_app/networking/uitil_function.dart';
 import 'package:step_app/routes/app_routes.dart';
 import 'package:step_app/screens/bottomNavigation/dashboard/dashboard_screen.dart';
 import 'package:step_app/user_controller/user_model.dart';
@@ -39,15 +40,30 @@ class UserController extends GetxController {
     SharedPreferences pref = await SharedPreferences.getInstance();
     final String userDataString = pref.getString("userData") ?? "{}";
     final bool allreadyLogin = pref.getBool('allreadyLogin') ?? false;
-    final Map userData = jsonDecode(userDataString);
-    await setvalueInVariable(userData, allreadyLogin);
+    final Map userData1 = jsonDecode(userDataString);
+    await setvalueInVariable(userData1, allreadyLogin);
+    if (userData.value.countryId == -1 || userData.value.countryId == 0) {
+      Routes.selectCountryScreen();
+      return;
+    }
   }
 
   Future<void> setvalueInVariable(data, allreadyLogin) async {
     userData.value = UserModel.fromMap(data, allreadyLogin);
   }
 
-  Future<void> updateProfilPicData() async {}
+  Future<void> updateSelectedCountryData(int id) async {
+    SharedPreferences pref = await SharedPreferences.getInstance();
+    final String userDataString = pref.getString("userData") ?? "{}";
+    final bool allreadyLogin = pref.getBool('allreadyLogin') ?? false;
+    final Map userData1 = jsonDecode(userDataString);
+    print('run2--->$userData1');
+    userData1['country'] = apiPeramInt(id);
+    await setvalueInVariable(userData1, allreadyLogin);
+    print('run3--->${userData1['country']}');
+    print('run4--->${userData.value.countryId}');
+    Routes.bottomBarScreen();
+  }
 
   Future<void> userLogout(String msg,
       {isfcmApiRun = true, bool isTostShow = true}) async {
@@ -66,7 +82,6 @@ class UserController extends GetxController {
     Routes.connectWalletScreen(); // login
     if (isTostShow) {
       CommonMethod.showSuccessToast(msg: msg, isSuccess: false);
-
     }
 
     // final GoogleLoginController googleConroller =

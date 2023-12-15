@@ -21,15 +21,19 @@ class ScreenShotCaptureController extends GetxController {
 
   Future<void> screenShotCapture(RxBool isLoading) async {
     isLoading.value = true;
+    screenShotFile.value = File('');
+
     await screenshotController
         .capture(delay: const Duration(milliseconds: 50))
         .then((Uint8List? image) async {
       if (image != null) {
         final directory = await getApplicationDocumentsDirectory();
 
-        final File imageFile =
-            await File('${directory.path}/image.png').create();
+        final File imageFile = await File(
+                '${directory.path}/screenshot-${DateTime.now().microsecondsSinceEpoch}.png')
+            .create();
         await imageFile.writeAsBytes(image);
+
         screenShotFile.value = imageFile;
         Future.delayed(const Duration(milliseconds: 50));
         isLoading.value = false;

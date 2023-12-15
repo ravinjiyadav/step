@@ -2,7 +2,6 @@ import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
 import 'package:step_app/utilities/color_utility.dart';
-import 'package:step_app/utilities/const_funtions.dart';
 
 import '../../utilities/style_utility.dart';
 
@@ -25,7 +24,8 @@ AppBar appbarOnlyTitleCenter(String titleText,
           ),
     title: Text(
       titleText,
-      style: StyleUtility.soraRegularWhiteTextStyle,
+      // style: StyleUtility.soraRegularWhiteTextStyle,
+      style: StyleUtility.ts24white400SoroFBF8FF.copyWith(fontSize: 22.sp),
     ),
   );
 }

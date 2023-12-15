@@ -13,6 +13,7 @@ import 'package:step_app/utilities/text_size_utility.dart';
 import 'package:step_app/utilities/textfield.dart';
 import 'package:step_app/widgets/buttons/button.dart';
 import 'package:step_app/widgets/no_data_found.dart';
+import 'package:step_app/widgets/snakbar_toast.dart';
 import 'package:step_app/widgets/textfield/validations_field.dart';
 
 Widget depositContainer(DepositController controller) {
@@ -254,7 +255,7 @@ Widget depositHistory(DepositController controller) {
                                 crossAxisAlignment: CrossAxisAlignment.end,
                                 children: [
                                   Text(
-                                    "Has",
+                                    "Hash",
                                     style: StyleUtility
                                         .soraRegular2F3034TextStyle
                                         .copyWith(
@@ -342,14 +343,34 @@ Widget depositHistory(DepositController controller) {
                                             fontSize:
                                                 TextSizeUtility.textSize12.sp),
                                   ),
-                                  Text(
-                                    getFormattedText(data.walletAddress),
-                                    style: StyleUtility
-                                        .soraRegular2F3034TextStyle
-                                        .copyWith(
-                                            color: ColorUtility.colorFBF8FF,
-                                            fontSize:
-                                                TextSizeUtility.textSize14.sp),
+                                  Row(
+                                    children: [
+                                      Text(
+                                        getFormattedText(data.walletAddress),
+                                        style: StyleUtility
+                                            .soraRegular2F3034TextStyle
+                                            .copyWith(
+                                                color: ColorUtility.colorFBF8FF,
+                                                fontSize: TextSizeUtility
+                                                    .textSize14.sp),
+                                      ),
+                                      sizedboxWidth(3),
+                                      GestureDetector(
+                                          onTap: () async {
+                                            await Clipboard.setData(
+                                                ClipboardData(
+                                                    text: data.walletAddress));
+                                            showToast(
+                                                "Copied ${data.walletAddress}",
+                                                color: Colors.green);
+                                            // copied successfully
+                                          },
+                                          child: Icon(
+                                            Icons.copy,
+                                            size: 18.sp,
+                                            color: ColorUtility.colorFFFFF,
+                                          ))
+                                    ],
                                   ),
                                 ],
                               ),

@@ -11,8 +11,8 @@ class DoctorsPanelScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: appbarOnlyTitleCenterBackgroundColorBlack("Doctors Panel",
-          isBackBtnShow: true),
+      appBar: appbarOnlyTitleCenter("Doctors Panel",
+          isBackBtnShow: true, centerTitle: false),
       body: SafeArea(
           child: Center(
               child: Column(

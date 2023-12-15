@@ -1,7 +1,5 @@
 // ignore_for_file: prefer_const_constructors
-
 import 'package:get/get.dart';
-import 'package:provider/provider.dart';
 import 'package:step_app/bindings/bottom_nav_bar_binding.dart';
 import 'package:step_app/bindings/claim_reward_bindings.dart';
 import 'package:step_app/bindings/connectwallet_binding.dart';
@@ -34,7 +32,6 @@ import 'package:step_app/screens/bottomNavigation/settings/buyYouFitnessAccessor
 import 'package:step_app/screens/bottomNavigation/settings/community/community_screen.dart';
 import 'package:step_app/screens/bottomNavigation/settings/consultDietition/consult_dietition_screen.dart';
 import 'package:step_app/screens/bottomNavigation/settings/deposit/deposit_screen.dart';
-import 'package:step_app/screens/bottomNavigation/dashboard/dashboard_screen_provider.dart';
 import 'package:step_app/screens/bottomNavigation/settings/doctorsPanel/doctors_panel_screen.dart';
 import 'package:step_app/screens/bottomNavigation/settings/edit_profile/edit_profile_screen.dart';
 import 'package:step_app/screens/bottomNavigation/settings/faq/faq_screen.dart';

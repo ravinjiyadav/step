@@ -1,6 +1,4 @@
-import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter/widgets.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:step_app/screens/bottomNavigation/settings/community/community_screen.dart';
 import 'package:step_app/utilities/const_funtions.dart';
@@ -13,8 +11,8 @@ class ConsultDietitionScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: appbarOnlyTitleCenterBackgroundColorBlack("Consult Dietian",
-          isBackBtnShow: true),
+      appBar: appbarOnlyTitleCenter("Consult Dietitian",
+          isBackBtnShow: true, centerTitle: false),
       body: SafeArea(
           child: Center(
               child: Column(
@@ -25,6 +23,5 @@ class ConsultDietitionScreen extends StatelessWidget {
         ],
       ))),
     );
-   
   }
 }

@@ -24,7 +24,7 @@ class LeaderBoardModel {
   String get firstName => _firstName;
   String get lastName => _lastName;
   String get profilePic =>
-      _profilePic == "" ? "" : DioAPI.imageBaseURLMedia + _profilePic;
+      _profilePic == "" ? "" : DioAPI.imageBaseURLProfilePic + _profilePic;
   String get name => "$firstName $lastName";
   String get bnbAddress => _bnbAddress;
   String get totalSteps => _totalSteps;

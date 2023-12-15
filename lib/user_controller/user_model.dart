@@ -15,6 +15,7 @@ class UserModel {
     _email = apiPeramString(data['email']);
     _bnbAddress = apiPeramString(data['bnb_address']);
     _countryId = apiPeramInt(data['country']);
+
     _jwtToken = apiPeramString(data['authToken']);
     _allreadyLogin = allreadyLogin;
   }

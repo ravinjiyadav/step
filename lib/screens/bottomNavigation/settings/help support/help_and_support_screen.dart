@@ -10,6 +10,7 @@ import 'package:step_app/utilities/image_utility.dart';
 import 'package:step_app/utilities/style_utility.dart';
 import 'package:step_app/utilities/text_size_utility.dart';
 import 'package:step_app/utilities/textfield.dart';
+import 'package:step_app/widgets/appbars/common_appbar.dart';
 import 'package:step_app/widgets/buttons/custom_button.dart';
 import 'package:step_app/widgets/no_data_found.dart';
 import 'package:step_app/widgets/textfield/validations_field.dart';
@@ -28,17 +29,8 @@ class _HelpAndSupportScreenState extends State<HelpAndSupportScreen> {
   Widget build(BuildContext context) {
     return Scaffold(
         backgroundColor: ColorUtility.bgColor,
-        appBar: AppBar(
-          iconTheme: const IconThemeData(color: ColorUtility.whiteColor),
-          elevation: 0,
-          backgroundColor: ColorUtility.bgColor,
-          centerTitle: false,
-          title: Text(
-            'Contact',
-            style: StyleUtility.headerTextStyle
-                .copyWith(fontSize: TextSizeUtility.textSize16.sp),
-          ),
-        ),
+        appBar: appbarOnlyTitleCenter("Contact",
+            isBackBtnShow: true, centerTitle: false),
         body: SafeArea(
             child: Obx(() => controller.isLoading.value
                 ? circleProgressIndCustom()
@@ -62,7 +54,7 @@ class _HelpAndSupportScreenState extends State<HelpAndSupportScreen> {
                               Form(
                                 key: controller.contactUpformKey,
                                 child: Container(
-                                  height: 725.h,
+                                  // height: 725.h,
                                   width: getWidth(),
                                   padding:
                                       EdgeInsets.only(right: 8.0, left: 8.0),
@@ -91,7 +83,7 @@ class _HelpAndSupportScreenState extends State<HelpAndSupportScreen> {
                                       SimpleTextField(
                                         inputTextHeader: "Name",
                                         star: true,
-                                        validators: validaterequired,
+                                        validators: validateName,
                                         controller: controller.nameController,
                                         hintText: "Enter your full name",
                                       ),
@@ -122,7 +114,7 @@ class _HelpAndSupportScreenState extends State<HelpAndSupportScreen> {
                                       SimpleTextField(
                                           inputTextHeader: "Subject",
                                           star: true,
-                                          validators: validaterequired,
+                                          validators: validateSubjectrequired,
                                           controller:
                                               controller.subjectController,
                                           hintText: "Enter subject"),
@@ -158,6 +150,7 @@ class _HelpAndSupportScreenState extends State<HelpAndSupportScreen> {
                                                   ))
                                             ],
                                           ),
+                                          sizedboxheight(8),
                                           TextFormField(
                                             controller:
                                                 controller.messageController,
@@ -166,7 +159,7 @@ class _HelpAndSupportScreenState extends State<HelpAndSupportScreen> {
                                             style: StyleUtility.inputTextStyle,
                                             textAlignVertical:
                                                 TextAlignVertical.center,
-                                            validator: validaterequired,
+                                            validator: validateMessagerequired,
                                             decoration: InputDecoration(
                                               fillColor: Colors.transparent,
                                               hintStyle:
@@ -229,7 +222,7 @@ class _HelpAndSupportScreenState extends State<HelpAndSupportScreen> {
                                               ),
                                             ),
                                           ),
-                                          // sizedboxheight(10.h)
+                                          sizedboxheight(10.h)
                                         ],
                                       )),
                                       SizedBox(
