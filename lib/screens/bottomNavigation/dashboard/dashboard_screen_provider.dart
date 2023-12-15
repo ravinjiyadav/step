@@ -196,7 +196,6 @@ class DashBoardScreenProvider extends ChangeNotifier {
 
         walkId = startWalkModel?.data?.walkId ?? 0;
 
-
         onSuccess.call("");
 
         setDataAfterStartWalkSuccess(); // Set data like start timer,isWalking = true etc.
@@ -271,12 +270,11 @@ class DashBoardScreenProvider extends ChangeNotifier {
       showDialogExitAppForTime(
           title: "Device time not correct.",
           description: "Your device time is not correct please correct it.");
-    }else if (dashboardDataModel?.data?.timezone == false) {
+    } else if (dashboardDataModel?.data?.timezone == false) {
       clearDashBoardData();
       showDialogExitAppForTime(
           title: "Device country not correct.",
-          description:
-          "Your device country is not correct please correct it.");
+          description: "Your device country is not correct please correct it.");
     }
   }
 
@@ -546,8 +544,6 @@ class DashBoardScreenProvider extends ChangeNotifier {
 
       notifyListeners();
     });
-
-
   }
 
   void setHorizontalProgressData() {
@@ -608,18 +604,37 @@ class DashBoardScreenProvider extends ChangeNotifier {
     notifyListeners();
   }
 
+  // Future<bool> checkPermission() async {
+  //   PermissionStatus status = await Permission.activityRecognition.request();
+
+  //   if (status.isGranted) {
+  //     // Permission is already granted, proceed with using the pedometer
+  //     initPlatformState();
+
+  //     return true;
+  //   } else {
+  //     // Permission is not granted, request it
+  //     AppLogger.logD("Permission Denied");
+  //     return false;
+  //   }
+  // }
   Future<bool> checkPermission() async {
-    PermissionStatus status = await Permission.activityRecognition.request();
+    PermissionStatus checkStatus = await Permission.activityRecognition.status;
 
-    if (status.isGranted) {
-      // Permission is already granted, proceed with using the pedometer
-      initPlatformState();
-
+    if (checkStatus.isGranted) {
       return true;
     } else {
-      // Permission is not granted, request it
-      AppLogger.logD("Permission Denied");
-      return false;
+      PermissionStatus status = await Permission.activityRecognition.request();
+
+      if (status.isGranted) {
+        // Permission is already granted, proceed with using the pedometer
+        initPlatformState();
+        return true;
+      } else {
+        // Permission is not granted, request it
+        AppLogger.logD("Permission Denied");
+        return false;
+      }
     }
   }
 

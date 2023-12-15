@@ -1,6 +1,7 @@
 // ignore_for_file: empty_catches
 //  this is esp - mr mint app
 import 'package:dio/dio.dart';
+import 'package:new_version_plus/new_version_plus.dart';
 
 class DioAPI {
   static Dio? _dio;
@@ -15,7 +16,14 @@ class DioAPI {
   // -------------
   // static String iosBundleId = "espstepmint"; // this is for  premium dio server
   // static String androidBundleId =
-  //     "com.primium.stepmint"; // this is for  premium dio server
+  //     "com.primium.stepmint"; //1) this is for  premium dio server ,2) package name cheange kre
+
+  static NewVersionPlus newVersion = NewVersionPlus(
+      iOSId: iosBundleId,
+      androidId: androidBundleId,
+      // androidId: "com.espsofttech.stepmint",
+      // androidId: "com.centurycoin.cryptox",
+      androidPlayStoreCountry: "en_Gb");
   // =========================================
 
   //==================  abimanuu ====================

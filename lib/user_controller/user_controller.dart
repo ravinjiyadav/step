@@ -20,8 +20,6 @@ class UserController extends GetxController {
     if (allreadyLogin) {
       // timerAllCancel();
       await getUserData();
-
-      Routes.bottomBarScreen();
     } else {
       Routes.connectWalletScreen(); // login
     }
@@ -42,28 +40,14 @@ class UserController extends GetxController {
     final bool allreadyLogin = pref.getBool('allreadyLogin') ?? false;
     final Map userData1 = jsonDecode(userDataString);
     await setvalueInVariable(userData1, allreadyLogin);
-    if (userData.value.countryId == -1 || userData.value.countryId == 0) {
-      Routes.selectCountryScreen();
-      return;
-    }
+    Routes.bottomBarScreen();
   }
 
   Future<void> setvalueInVariable(data, allreadyLogin) async {
     userData.value = UserModel.fromMap(data, allreadyLogin);
   }
 
-  Future<void> updateSelectedCountryData(int id) async {
-    SharedPreferences pref = await SharedPreferences.getInstance();
-    final String userDataString = pref.getString("userData") ?? "{}";
-    final bool allreadyLogin = pref.getBool('allreadyLogin') ?? false;
-    final Map userData1 = jsonDecode(userDataString);
-    print('run2--->$userData1');
-    userData1['country'] = apiPeramInt(id);
-    await setvalueInVariable(userData1, allreadyLogin);
-    print('run3--->${userData1['country']}');
-    print('run4--->${userData.value.countryId}');
-    Routes.bottomBarScreen();
-  }
+  Future<void> updateSelectedCountryData() async {}
 
   Future<void> userLogout(String msg,
       {isfcmApiRun = true, bool isTostShow = true}) async {
