@@ -2,6 +2,7 @@
 import 'package:file_picker/file_picker.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_image_compress/flutter_image_compress.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
 import 'package:image_cropper/image_cropper.dart';
 import 'package:image_picker/image_picker.dart';
@@ -11,6 +12,7 @@ import 'package:permission_handler/permission_handler.dart';
 import 'package:step_app/utilities/color_utility.dart';
 import 'package:step_app/utilities/const_funtions.dart';
 import 'package:step_app/utilities/style_utility.dart';
+import 'package:step_app/widgets/buttons/custom_button.dart';
 import 'package:step_app/widgets/permission_handler/permission_handler.dart';
 
 class ImagePickerController extends GetxController {
@@ -129,7 +131,7 @@ Future<int> showdialogImagePickerSelect() async {
     builder: (context) {
       return AlertDialog(
         title: Text(
-          'Select Image',
+          'Select Photo',
           textAlign: TextAlign.center,
           style: StyleUtility.ts16white400SoroFBF8FF,
         ),
@@ -138,23 +140,39 @@ Future<int> showdialogImagePickerSelect() async {
           child: Column(
             mainAxisAlignment: MainAxisAlignment.center,
             children: [
-              TextButton(
-                  onPressed: () {
-                    Navigator.of(context).pop(1);
-                  },
-                  child: Text(
-                    'Camera',
-                    style: StyleUtility.ts14white400Soro,
-                  )),
-              sizedboxGetheight(0.01),
-              TextButton(
-                  onPressed: () {
-                    Navigator.of(context).pop(2);
-                  },
-                  child: Text(
-                    'Gallery',
-                    style: StyleUtility.ts14white400Soro,
-                  )),
+              CustomButton(
+                buttonText: "Camera",
+                width: getWidth(0.3),
+                height: 40.h,
+                onTap: () {
+                  Navigator.of(context).pop(1);
+                },
+              ),
+              // TextButton(
+              //     onPressed: () {
+              //       Navigator.of(context).pop(1);
+              //     },
+              //     child: Text(
+              //       'Camera',
+              //       style: StyleUtility.ts14white400Soro,
+              //     )),
+              sizedboxGetheight(0.025),
+              CustomButton(
+                buttonText: "Gallery",
+                width: getWidth(0.3),
+                height: 40.h,
+                onTap: () {
+                  Navigator.of(context).pop(2);
+                },
+              ),
+              // TextButton(
+              //     onPressed: () {
+              //       Navigator.of(context).pop(2);
+              //     },
+              //     child: Text(
+              //       'Gallery',
+              //       style: StyleUtility.ts14white400Soro,
+              //     )),
             ],
           ),
         ),

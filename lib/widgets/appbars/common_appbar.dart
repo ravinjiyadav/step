@@ -25,7 +25,7 @@ AppBar appbarOnlyTitleCenter(String titleText,
     title: Text(
       titleText,
       // style: StyleUtility.soraRegularWhiteTextStyle,
-      style: StyleUtility.ts24white400SoroFBF8FF.copyWith(fontSize: 22.sp),
+      style: StyleUtility.ts24white400SoroFBF8FF.copyWith(fontSize: 18.sp),
     ),
   );
 }

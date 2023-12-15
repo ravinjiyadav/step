@@ -4,6 +4,7 @@ import 'package:flutter/widgets.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:step_app/routes/app_routes.dart';
 import 'package:step_app/screens/auth/connect%20wallet/connectwallet_controller.dart';
+import 'package:step_app/utilities/color_utility.dart';
 import 'package:step_app/utilities/common_method.dart';
 import 'package:step_app/utilities/const_funtions.dart';
 import 'package:step_app/utilities/enum.dart';
@@ -35,8 +36,9 @@ mixin LoginScreenWidgets {
         ),
         Text(
           "Convert your steps into a currency to spend on products, offers and supporting charitable causes",
-          style: StyleUtility.soraRegularWhiteTextStyle
-              .copyWith(fontSize: TextSizeUtility.textSize16.sp),
+          style: StyleUtility.soraRegularWhiteTextStyle.copyWith(
+              fontSize: TextSizeUtility.textSize16.sp,
+              color: ColorUtility.colorFFFFF.withOpacity(0.70)),
           textAlign: TextAlign.center,
         ),
       ],

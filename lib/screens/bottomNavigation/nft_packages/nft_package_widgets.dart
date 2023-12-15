@@ -97,29 +97,21 @@ mixin NFTWidgets {
                                         fit: true)),
                                 sizedboxheight(20.0),
                                 Column(
+                                  crossAxisAlignment: CrossAxisAlignment.start,
                                   children: [
-                                    SizedBox(
-                                      width: getWidth(0.44),
-                                      child: Row(
-                                        mainAxisAlignment:
-                                            MainAxisAlignment.spaceBetween,
-                                        children: [
-                                          Expanded(
-                                            child: Text(
-                                              nftPackageModel.name,
-                                              style: StyleUtility
-                                                  .ts15white600SoroFBF8FF
-                                                  .copyWith(fontSize: 12.sp),
-                                            ),
-                                          ),
-                                          Text(
-                                            '\$${nftPackageModel.price}',
-                                            style: StyleUtility.ts14white400Soro
-                                                .copyWith(fontSize: 12.sp),
-                                          ),
-                                        ],
-                                      ),
+                                    Text(
+                                      nftPackageModel.name,
+                                      style: StyleUtility.ts15white600SoroFBF8FF
+                                          .copyWith(fontSize: 12.sp),
                                     ),
+                                    sizedboxheight(10.h),
+                                    titleValueRowWidget(
+                                        "Price", '\$${nftPackageModel.price}'),
+                                    // Text(
+                                    //   '\$${nftPackageModel.price}',
+                                    //   style: StyleUtility.ts14white400Soro
+                                    //       .copyWith(fontSize: 12.sp),
+                                    // ),
                                     sizedboxheight(10.h),
                                     titleValueRowWidget("Remaining NFT",
                                         nftPackageModel.remaining.toString()),
@@ -129,7 +121,7 @@ mixin NFTWidgets {
                                             ? "Expire"
                                             : "Validity",
                                         nftPackageModel.expireDate),
-                                    sizedboxGetheight(0.035),
+                                    sizedboxGetheight(0.03),
                                     CustomButton(
                                       buttonText: nftPackageModel.purchased
                                           ? "Subscribed"

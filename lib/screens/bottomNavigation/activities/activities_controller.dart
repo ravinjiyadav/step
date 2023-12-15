@@ -51,7 +51,6 @@ class ActivitiesController extends GetxController {
   @override
   void dispose() {
     super.dispose();
-
     activityWeekMonthModel.close();
     isLoading.close();
     isLoadingScreenShot.close();

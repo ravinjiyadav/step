@@ -5,16 +5,10 @@ import 'package:step_app/utilities/color_utility.dart';
 import 'package:step_app/utilities/text_size_utility.dart';
 
 class StyleUtility {
-  // static TextStyle buttonTextStyle = GoogleFonts.sora(
-  //     fontWeight: FontWeight.w400,
-  //     //  fontSize: TextSizeUtility.textSize18,
-  //     color: Colors.white);
-
   static TextStyle buttonTextStyle = GoogleFonts.sora(
       fontWeight: FontWeight.w400,
       fontSize: TextSizeUtility.textSize16.sp,
       color: Colors.white);
-
 
   static TextStyle inputTextStyle = GoogleFonts.sora(
       fontWeight: FontWeight.w400,
@@ -32,7 +26,7 @@ class StyleUtility {
     fontWeight: FontWeight.w400,
   );
 
-  static TextStyle  soraRegularWhiteTextStyle =
+  static TextStyle soraRegularWhiteTextStyle =
       GoogleFonts.sora(fontWeight: FontWeight.w400, color: Colors.white);
 
   static TextStyle soraBoldE8E8E8TextStyle = GoogleFonts.sora(
@@ -56,8 +50,6 @@ class StyleUtility {
       fontWeight: FontWeight.w600,
       fontSize: 24.sp,
       color: ColorUtility.colorFBF8FF);
-
-  //
 
   static TextStyle ts12white300Soro = GoogleFonts.sora(
       fontWeight: FontWeight.w300,

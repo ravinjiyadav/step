@@ -1,7 +1,6 @@
 // ignore_for_file: prefer_const_constructors, avoid_unnecessary_containers
 
 import 'dart:math';
-
 import 'package:fl_chart/fl_chart.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
@@ -113,7 +112,6 @@ rightTitles() {
 
   return SideTitles(
     showTitles: true,
-    // interval: 100,
     reservedSize: metaGreter ? getWidth(0.076) + 15 : getWidth(0.071) + 15,
     getTitlesWidget: (value, meta) {
       getMetaGreter(meta.max);
@@ -126,7 +124,7 @@ rightTitles() {
   );
 }
 
-List weekLetterList = ['M', 'T', 'W', 'T', 'F', 'S', 'S'];
+List weekLetterList = ['S', 'M', 'T', 'W', 'T', 'F', 'S'];
 List monthLetterList = [
   'J',
   'F',

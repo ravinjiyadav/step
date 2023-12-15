@@ -297,6 +297,9 @@ Widget withdrawHistory(List<WithdrawHistoryModel> dataList) {
                                         fontSize:
                                             TextSizeUtility.textSize12.sp),
                               ),
+                              SizedBox(
+                                height: 7.h,
+                              ),
                               Text(
                                 "${data.usdAmount} MNT",
                                 style: StyleUtility.soraRegular2F3034TextStyle
@@ -317,6 +320,9 @@ Widget withdrawHistory(List<WithdrawHistoryModel> dataList) {
                                         color: ColorUtility.color999999,
                                         fontSize:
                                             TextSizeUtility.textSize12.sp),
+                              ),
+                              SizedBox(
+                                height: 7.h,
                               ),
                               Text(
                                 data.status,
@@ -346,6 +352,9 @@ Widget withdrawHistory(List<WithdrawHistoryModel> dataList) {
                                         color: ColorUtility.color999999,
                                         fontSize:
                                             TextSizeUtility.textSize12.sp),
+                              ),
+                              SizedBox(
+                                height: 7.h,
                               ),
                               Text(
                                 data.time,
