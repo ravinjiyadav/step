@@ -2,6 +2,7 @@
 import 'dart:convert';
 import 'package:get/get.dart';
 import 'package:shared_preferences/shared_preferences.dart';
+import 'package:step_app/networking/uitil_function.dart';
 import 'package:step_app/routes/app_routes.dart';
 import 'package:step_app/screens/bottomNavigation/dashboard/dashboard_screen.dart';
 import 'package:step_app/user_controller/user_model.dart';
@@ -32,12 +33,25 @@ class UserController extends GetxController {
     await setvalueInVariable(data, true);
   }
 
+  // Future<void> getUserData() async {
+  //   SharedPreferences pref = await SharedPreferences.getInstance();
+  //   final String userDataString = pref.getString("userData") ?? "{}";
+  //   final bool allreadyLogin = pref.getBool('allreadyLogin') ?? false;
+  //   final Map userData1 = jsonDecode(userDataString);
+  //   await setvalueInVariable(userData1, allreadyLogin);
+  //   Routes.bottomBarScreen();
+  // }
+
   Future<void> getUserData() async {
     SharedPreferences pref = await SharedPreferences.getInstance();
     final String userDataString = pref.getString("userData") ?? "{}";
     final bool allreadyLogin = pref.getBool('allreadyLogin') ?? false;
     final Map userData1 = jsonDecode(userDataString);
     await setvalueInVariable(userData1, allreadyLogin);
+    if (userData.value.countryId == -1 || userData.value.countryId == 0) {
+      Routes.selectCountryScreen();
+      return;
+    }
     Routes.bottomBarScreen();
   }
 
@@ -45,7 +59,17 @@ class UserController extends GetxController {
     userData.value = UserModel.fromMap(data, allreadyLogin);
   }
 
-  Future<void> updateSelectedCountryData() async {}
+  Future<void> updateSelectedCountryData(int id) async {
+    SharedPreferences pref = await SharedPreferences.getInstance();
+    final String userDataString = pref.getString("userData") ?? "{}";
+    final bool allreadyLogin = pref.getBool('allreadyLogin') ?? false;
+    final Map userData1 = jsonDecode(userDataString);
+
+    userData1['country'] = apiPeramInt(id);
+    await setvalueInVariable(userData1, allreadyLogin);
+
+    Routes.bottomBarScreen();
+  }
 
   Future<void> userLogout(String msg,
       {isfcmApiRun = true, bool isTostShow = true}) async {
