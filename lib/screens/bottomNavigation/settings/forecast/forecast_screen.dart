@@ -61,12 +61,12 @@ class ForecastScreen extends StatelessWidget {
                 child: Column(
                   children: [
                     Text(
-                      "Lorem ipsum dolor sit amet consectetur.",
+                      "Weekly Wellness Forecast:",
                       style: StyleUtility.ts24white600SoroFBF8FF,
                     ),
                     sizedboxheight(10.h),
                     Text(
-                      "Lorem ipsum dolor sit amet consectetur. A in aliquet eget dui massa. ",
+                      "Get ready to conquer the week ahead! Set your sights higher and strive to exceed these goals.Let's make this week your healthiest yet!",
                       style: StyleUtility.ts16white400SoroFBF8FF
                           .copyWith(fontSize: 14.sp),
                     ),
