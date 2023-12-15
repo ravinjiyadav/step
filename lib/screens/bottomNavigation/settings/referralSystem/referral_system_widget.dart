@@ -157,19 +157,26 @@ Widget detailsContainerReferral(ReferralSystemController controller) {
             sizedboxheight(5),
             Row(
               mainAxisAlignment: MainAxisAlignment.spaceBetween,
+              crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Expanded(
-                    child: Text(
-                  "Email",
-                  style: StyleUtility.headerTextStyle.copyWith(
-                      fontSize: TextSizeUtility.textSize14.sp,
-                      color: ColorUtility.colorD0D0D0),
-                )),
-                Text(
-                  userController.userData.value.email,
-                  style: StyleUtility.headerTextStyle.copyWith(
-                      fontSize: TextSizeUtility.textSize14.sp,
-                      color: ColorUtility.colorD0D0D0),
+                  flex: 1,
+                  child: Text(
+                    "Email",
+                    style: StyleUtility.headerTextStyle.copyWith(
+                        fontSize: TextSizeUtility.textSize14.sp,
+                        color: ColorUtility.colorD0D0D0),
+                  ),
+                ),
+                Expanded(
+                  flex: 2,
+                  child: Text(
+                    userController.userData.value.email,
+                    textAlign: TextAlign.end,
+                    style: StyleUtility.headerTextStyle.copyWith(
+                        fontSize: TextSizeUtility.textSize14.sp,
+                        color: ColorUtility.colorD0D0D0),
+                  ),
                 )
               ],
             ),

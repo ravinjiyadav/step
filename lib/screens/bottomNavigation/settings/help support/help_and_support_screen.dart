@@ -102,9 +102,9 @@ class _HelpAndSupportScreenState extends State<HelpAndSupportScreen> {
                                       ),
                                       SimpleTextField(
                                           inputTextHeader: "Phone",
-                                          validators: validateMobile,
+                                          // validators: validateMobile,
                                           textInputType: TextInputType.number,
-                                          star: true,
+                                          // star: true,
                                           controller:
                                               controller.phoneController,
                                           hintText: "Enter Phone"),

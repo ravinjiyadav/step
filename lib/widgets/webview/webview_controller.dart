@@ -6,6 +6,7 @@ import 'package:step_app/widgets/no_data_found.dart';
 import 'package:webview_flutter/webview_flutter.dart';
 
 class WebViewScreenController extends GetxController {
+  RxBool isLoading = false.obs;
   final PageType pageType;
 
   WebViewScreenController({required this.pageType});
@@ -41,8 +42,11 @@ class WebViewScreenController extends GetxController {
       ..setNavigationDelegate(
         NavigationDelegate(
           onProgress: (int progress) {
-            // Update loading bar.
-            circleProgressIndCustom();
+            if (progress > 97) {
+              isLoading.value = false;
+            } else {
+              isLoading.value = true;
+            }
           },
           onPageStarted: (String url) {},
           onPageFinished: (String url) {},

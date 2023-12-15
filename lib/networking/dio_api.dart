@@ -77,11 +77,12 @@ class DioAPI {
 
   // for crypto
   static String encryptHashKey = "ASZFGKJKLASDHGHJ";
-  static int chainNo = 80001;
-
+  static String rpcURLMumbaiTestnet = 'https://bsc-dataseed1.binance.org/';
   static String projectIdWalletConnect =
       'dbfca88822ca2255baf49e5de703fef3'; // stepmint vk local
-  static String rpcURLMumbaiTestnet = 'https://rpc-mumbai.maticvigil.com/';
+  // static int chainNo = 1;
+  static int chainNo = 56;
+
   //
 
   static Dio? getDioInstance() {

@@ -12,7 +12,7 @@ class SettingController extends GetxController {
     if (result == false) return;
 
     bool result2 = await showdialogDeleteAccount2(
-        "Alert", "your data will not Recover in future?");
+        "Alert", "Yours data will not Recover in future?");
     if (result2 == false) return;
 
     isLoading.value = true;
