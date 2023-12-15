@@ -21,8 +21,6 @@ class DioAPI {
   static NewVersionPlus newVersion = NewVersionPlus(
       iOSId: iosBundleId,
       androidId: androidBundleId,
-      // androidId: "com.espsofttech.stepmint",
-      // androidId: "com.centurycoin.cryptox",
       androidPlayStoreCountry: "en_Gb");
   // =========================================
 
