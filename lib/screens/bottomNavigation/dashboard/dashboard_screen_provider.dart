@@ -82,8 +82,7 @@ class DashBoardScreenProvider extends ChangeNotifier {
       if (value.success == true) {
         dashboardDataModel = value;
 
-        oldCompleteSteps =
-            int.parse(dashboardDataModel?.data?.totalsteps ?? "0");
+        oldCompleteSteps = int.parse(dashboardDataModel?.data?.totalsteps ?? "0");
         totalSteps = int.parse(dashboardDataModel?.data?.totalsteps ?? "0");
 
         setWalkTime();
@@ -139,7 +138,7 @@ class DashBoardScreenProvider extends ChangeNotifier {
   }
 
   syncDataLogic() {
-    AppLogger.logD("syncDataLogic method call");
+    AppLogger.logD("syncDataLogic upload method call");
     AppLogger.logD("Start time ${Preference().getStartTime()}");
     if (Preference().getLastWalkSync() == false) {
       if (Preference().getStartTime() != "") {
@@ -162,6 +161,7 @@ class DashBoardScreenProvider extends ChangeNotifier {
     int prefTotalStep = Preference().getTotalStep();
 
     int prefWalkId = Preference().getWalkId();
+    AppLogger.logD("Steps from preference $prefTotalStep");
     AppLogger.logD("Walk id ${Preference().getWalkId()}");
     AppLogger.logD("Step id ${prefWalkId}");
 
@@ -174,6 +174,13 @@ class DashBoardScreenProvider extends ChangeNotifier {
     }).then((value) {
       if (value.success == true) {
         Preference.setLastWalkSync(true);
+
+        if(Preference().getTotalStep() > totalSteps){
+          totalSteps = Preference().getTotalStep();
+          oldCompleteSteps = totalSteps;
+        }
+        notifyListeners();
+
       } else {}
     }).onError((error, stackTrace) {
       AppLogger.logD("On Error onFailure call");
@@ -434,37 +441,6 @@ class DashBoardScreenProvider extends ChangeNotifier {
   void onResumeApp() {
     verifyTimeApi();
 
-    // if (isWalking == true) {
-    //   DateTime now = DateTime.now();
-    //
-    //   // Calculate the difference
-    //   Duration difference = now.difference(startTime!);
-    //
-    //   AppLogger.logD('Timer set walk is running');
-    //
-    //   int hour = difference.inHours;
-    //   int minutes = difference.inMinutes.remainder(60);
-    //   int second = difference.inSeconds.remainder(60);
-    //
-    //   int totalDiffMinutes = (hour * 60) + minutes;
-    //
-    //
-    //   walkHours =
-    //       (totalDiffMinutes) ~/ 60; // ~ is the integer division operator
-    //   walkMinutes = (totalDiffMinutes) % 60;
-    //   walkSeconds = second;
-    //
-    //   if (walkHours >= 6) {
-    //     // when time is grether like 7,8 hour then set automatic set 6 hour
-    //     walkHours = 6; // ~ is the integer division operator
-    //     walkMinutes = 0;
-    //     walkSeconds = 0;
-    //   }
-    //
-    //   notifyListeners();
-    //
-    //   AppLogger.logD("Total Minutes $totalMinutes");
-    // }
   }
 
   setWalkTimeOnResume() {
@@ -550,8 +526,8 @@ class DashBoardScreenProvider extends ChangeNotifier {
     //Formula for get
     //totalMinutes*100  /totalWalkMinutesForUser
 
-    AppLogger.logD("Walk Hour  $walkHours");
-    AppLogger.logD("WalkMinutes  $walkMinutes");
+  //  AppLogger.logD("Walk Hour  $walkHours");
+  //  AppLogger.logD("WalkMinutes  $walkMinutes");
 
     double percentageValue = ((walkHours * 60) + walkMinutes) *
         100 /
@@ -567,7 +543,7 @@ class DashBoardScreenProvider extends ChangeNotifier {
     } else {
       valueForHorizontalProgress = 1.0;
     }
-    AppLogger.logD("ValueForHorizontalProgress $valueForHorizontalProgress");
+  //  AppLogger.logD("ValueForHorizontalProgress $valueForHorizontalProgress");
     //  notifyListeners();
   }
 
@@ -582,7 +558,7 @@ class DashBoardScreenProvider extends ChangeNotifier {
     } else {
       valueForCircularProgress = 100.0;
     }
-    AppLogger.logD("ValueForCircularProgress $valueForCircularProgress");
+   // AppLogger.logD("ValueForCircularProgress $valueForCircularProgress");
     //notifyListeners();
   }
 
