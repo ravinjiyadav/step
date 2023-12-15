@@ -148,9 +148,8 @@ void onStart(ServiceInstance service) async {
     NavigationService.navigatorKey.currentContext
         ?.read<DashBoardScreenProvider>();
 
-    //  Provider.of<DashBoardScreenProvider>(context,listen: false);
-    //  print('Total step: ${NavigationService.navigatorKey.currentContext?.read<DashBoardScreenProvider>().totalSteps.toString()}');
-    print('FLUTTER BACKGROUND SERVICE: ${DateTime.now()}');
+    //imp for show currebt date time print
+  //  print('FLUTTER BACKGROUND SERVICE: ${DateTime.now()}');
 
     // test using external plugin
   });
