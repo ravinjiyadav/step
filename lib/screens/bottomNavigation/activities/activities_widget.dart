@@ -262,7 +262,7 @@ Widget highestRecordList(ActivitiesController controller) {
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Text(
-            "Highest Single-Week record",
+            "Highest Single month record",
             style: StyleUtility.ts12white400Soro
                 .copyWith(color: ColorUtility.color999999),
           ),

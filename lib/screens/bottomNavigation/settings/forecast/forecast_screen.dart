@@ -17,7 +17,8 @@ class ForecastScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: appbarOnlyTitleCenter("Forecast", isBackBtnShow: true),
+      appBar: appbarOnlyTitleCenter("Forecast",
+          isBackBtnShow: true, centerTitle: false),
       body: Container(
         width: getWidth(),
         height: double.infinity,

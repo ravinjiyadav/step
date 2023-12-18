@@ -106,10 +106,14 @@ Widget lastNameTextFieldEditProfile(EditProfileController controller) {
 
 Widget emailTextFieldEditProfile(EditProfileController controller) {
   return Obx(() => SimpleTextField(
-      enabled: controller.userProfileData.value.oldEmail == "" ? true : false,
+      enabled: controller.userProfileData.value.editEmailEnable,
       inputTextHeader: "Email",
       validators: validateEmail,
+      fillColor: controller.userProfileData.value.editEmailEnable
+          ? Colors.transparent
+          : Colors.grey.withOpacity(0.2),
       controller: controller.emailController,
+      inputTextStyle: StyleUtility.inputTextStyle.copyWith(color: Colors.grey),
       hintText: "Enter Your Email Address"));
 }
 

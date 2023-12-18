@@ -24,6 +24,6 @@ newVersionCheck() async {
       }
     }
   } catch (e) {
-    print('status---status catch--->$e');
+    // print('status---status catch--->$e');
   }
 }

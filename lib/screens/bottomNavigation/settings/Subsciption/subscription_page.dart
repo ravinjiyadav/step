@@ -12,14 +12,22 @@ class SubscriptionPage extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-        appBar: appbarOnlyTitleRightAction("Subscription",
+        appBar: appbarOnlyTitleCenter("Subscription",
             centerTitle: false, isBackBtnShow: true),
         body: Obx(
           () => controller.isLoading.value
               ? circleProgressIndCustom()
-              : Column(children: [
-                  subscriptionWidget(controller.myPlanSubscriptionModelList)
-                ]),
+              : Stack(
+                  children: [
+                    Column(children: [
+                      subscriptionWidget(
+                          controller, controller.myPlanSubscriptionModelList)
+                    ]),
+                    controller.isLoading1.value
+                        ? circleProgressIndCustomDialogBehv()
+                        : Container()
+                  ],
+                ),
         ));
   }
 }

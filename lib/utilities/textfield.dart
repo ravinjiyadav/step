@@ -23,6 +23,7 @@ class SimpleTextField extends StatelessWidget {
       this.suffixImage,
       this.inputTextHeader,
       this.hintStyle,
+      this.lableStyle,
       this.inputTextStyle,
       this.labelText,
       this.star,
@@ -41,6 +42,7 @@ class SimpleTextField extends StatelessWidget {
   final bool? readOnly;
   final String? inputTextHeader;
   final TextStyle? hintStyle;
+  final TextStyle? lableStyle;
   final bool? star;
   final fillColor;
   final TextStyle? inputTextStyle;
@@ -104,7 +106,7 @@ class SimpleTextField extends StatelessWidget {
                         hintStyle: hintStyle ?? StyleUtility.hintTextStyle,
                         hintText: hintText,
                         label: Text(hintText),
-                        labelStyle: StyleUtility.hintTextStyle,
+                        labelStyle: lableStyle ?? StyleUtility.hintTextStyle,
                         border: OutlineInputBorder(
                           borderRadius: BorderRadius.circular(4.r),
                           borderSide: BorderSide(
@@ -184,7 +186,7 @@ class SimpleTextField extends StatelessWidget {
                     hintStyle: hintStyle ?? StyleUtility.hintTextStyle,
                     hintText: hintText,
                     label: labelText ?? null,
-                    labelStyle: StyleUtility.hintTextStyle,
+                    labelStyle: lableStyle ?? StyleUtility.hintTextStyle,
                     border: OutlineInputBorder(
                       borderRadius: BorderRadius.circular(10.r),
                       borderSide: BorderSide(

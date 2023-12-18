@@ -24,7 +24,7 @@ Widget textNote() {
     child: Padding(
       padding: EdgeInsets.only(left: 20.w),
       child: Text(
-          "Note:Selecting the right country is essential : an incorrect choice might cause disruptions.",
+          "Selecting the right country is essential : an incorrect choice might cause disruptions.",
           style: StyleUtility.soraSemiBold2F3034TextStyle.copyWith(
               fontSize: TextSizeUtility.textSize14.sp, color: Colors.red)),
     ),

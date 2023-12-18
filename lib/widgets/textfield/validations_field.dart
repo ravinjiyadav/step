@@ -73,6 +73,7 @@ calculateAge(DateTime birthDate) {
 String? validateEmail(value) {
   Pattern pattern =
       r'^(([^<>()[\]\\.,;:\s@\"]+(\.[^<>()[\]\\.,;:\s@\"]+)*)|(\".+\"))@((\[[0-9]{1,3}\.[0-9]{1,3}\.[0-9]{1,3}\.[0-9]{1,3}\])|(([a-zA-Z\-0-9]+\.)+[a-zA-Z]{2,}))$';
+  // Pattern pattern = r'^/^\w+([\.-]?\w+)*@\w+([\.-]?\w+)*(\.\w{2,3})+$/';
   RegExp regex = RegExp(pattern as String);
   if (value.isEmpty) {
     return 'Email is required'.tr;

@@ -296,9 +296,8 @@ Widget depositHistory(DepositController controller) {
                                           onTap: () async {
                                             await Clipboard.setData(
                                                 ClipboardData(
-                                                    text: data.walletAddress));
-                                            showToast(
-                                                "Copied ${data.walletAddress}",
+                                                    text: data.txHash));
+                                            showToast("Copied ${data.txHash}",
                                                 color: Colors.green);
                                             // copied successfully
                                           },

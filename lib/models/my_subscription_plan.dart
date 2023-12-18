@@ -10,6 +10,7 @@ class MyplanSubscription {
   int _isminted = 0;
   int _packagePlanId = 0;
   String _uniqueId = '';
+  String _trxHash = '';
   String _priceUSD = "";
   String _priceMNT = '';
   String _capacity = '';
@@ -23,6 +24,7 @@ class MyplanSubscription {
     _name = apiPeramString(data['name']);
     _editionTypeId = apiPeramInt(data['editionTypeId']);
     _isminted = apiPeramInt(data['isminted']);
+    _trxHash = apiPeramString(data['trxHash']);
     _packagePlanId = apiPeramInt(data['packagePlanId']);
     _uniqueId = apiPeramString(data['uniqueId']);
     _priceUSD = apiPeramString(data['priceUSD']);
@@ -37,6 +39,7 @@ class MyplanSubscription {
   int get isminted => _isminted;
   String get image => _image;
   String get name => _name;
+  String get trxHash => _trxHash;
   String get priceUSD => _priceUSD;
   String get uniqueId => _uniqueId;
   String get priceMNT => _priceMNT;
