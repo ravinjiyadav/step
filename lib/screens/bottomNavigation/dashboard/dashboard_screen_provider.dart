@@ -360,6 +360,8 @@ class DashBoardScreenProvider extends ChangeNotifier {
     if (await checkPermission() == true) {
       // Start Api call and set timer and send walk data timer
 
+      initPlatformState();
+
       notifyListeners();
       startWalkApi(onFailure: (msg) {
         onFailure.call("");
