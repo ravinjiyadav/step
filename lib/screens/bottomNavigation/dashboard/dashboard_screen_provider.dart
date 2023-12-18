@@ -441,6 +441,7 @@ class DashBoardScreenProvider extends ChangeNotifier {
   }
 
   void onResumeApp() {
+    setWalkTimeOnResume();
     verifyTimeApi();
 
   }
@@ -448,6 +449,8 @@ class DashBoardScreenProvider extends ChangeNotifier {
   setWalkTimeOnResume() {
     if (isWalking == true) {
       DateTime now = DateTime.now();
+
+      AppLogger.logD("Current time is $now");
 
       // Calculate the difference
       Duration difference = now.difference(startTime!);
@@ -496,6 +499,9 @@ class DashBoardScreenProvider extends ChangeNotifier {
       AppLogger.logD(value);
       if (value.success == true) {
         verifyUserTimeModel = value;
+
+
+
         if (verifyUserTimeModel?.data?.epoch == false) {
           clearDashBoardData();
           showDialogExitAppForTime(
@@ -508,9 +514,10 @@ class DashBoardScreenProvider extends ChangeNotifier {
               title: "Device country not correct.",
               description:
                   "Your device country is not correct please correct it.");
-        } else {
-          setWalkTimeOnResume();
         }
+        // else {
+        //   setWalkTimeOnResume();
+        // }
 
         isLoading = false;
         notifyListeners();
