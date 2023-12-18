@@ -5,7 +5,6 @@ import 'package:step_app/utilities/style_utility.dart';
 import 'package:step_app/utilities/textfield.dart';
 import 'package:step_app/widgets/buttons/custom_button.dart';
 import 'package:step_app/widgets/textfield/validations_field.dart';
-import 'package:form_validation/form_validation.dart';
 
 Widget signupHeaderText() {
   return Text(
@@ -40,17 +39,7 @@ Widget emailTextFieldSignup(SignUpController controller) {
       inputTextHeader: "Email Address",
 
       // star: false,
-      // validators: validateEmail,
-      validators: (value) {
-        final validator = Validator(
-          validators: [const RequiredValidator(), const EmailValidator()],
-        );
-
-        return validator.validate(
-          label: 'Email',
-          value: value,
-        );
-      },
+      validators: validateEmail,
       controller: controller.emailController,
       // fillColor: Colors.white,
       hintText: "Enter Your Email Address");
