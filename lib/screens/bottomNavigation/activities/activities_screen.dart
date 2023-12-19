@@ -75,7 +75,6 @@ class _ActivitiesScreenState extends State<ActivitiesScreen> {
                             tabRowactivity(controller),
                             sizedboxheight(20.0),
                             barChart(controller),
-                            // flchartBar()
                             sizedboxheight(10.0),
                             highestRecordList(controller)
                           ],

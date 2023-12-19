@@ -236,6 +236,16 @@ String? validateAddressWallet(value) {
   return null;
 }
 
+String? validateWithdrawAmountrequired(value) {
+  if (value.isEmpty) {
+    return 'Required'.tr;
+  }
+  if (double.parse(value) < 20) {
+    return 'Minimum withdrawal limit is 20 MNT'.tr;
+  }
+  return null;
+}
+
 //  ------------------- credit card ------------------------
 
 // var maskFormatter = MaskTextInputFormatter(

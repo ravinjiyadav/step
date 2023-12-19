@@ -124,7 +124,7 @@ Widget amountField(WithdrawController controller) {
                 style: StyleUtility.inputTextStyle,
                 textAlignVertical: TextAlignVertical.center,
                 readOnly: false,
-                validator: validaterequired,
+                validator: validateWithdrawAmountrequired,
                 onChanged: (String val) {
                   controller.maxBtnClick(val);
                 },
