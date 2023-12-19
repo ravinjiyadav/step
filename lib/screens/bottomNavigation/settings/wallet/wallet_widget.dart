@@ -371,56 +371,21 @@ Widget recentPurchase(WalletController controller) {
                                   SizedBox(
                                     height: 7.h,
                                   ),
-                                  data.status.toLowerCase() == 'rejected' ||
-                                          data.status.toLowerCase() == 'pending'
-                                      ? Text(
-                                          "",
-                                          style: StyleUtility
-                                              .soraRegular2F3034TextStyle
-                                              .copyWith(
-                                                  color:
-                                                      ColorUtility.colorFBF8FF,
-                                                  fontSize: TextSizeUtility
-                                                      .textSize14.sp),
-                                        )
-                                      : Text(
-                                          data.approvedDate,
-                                          style: StyleUtility
-                                              .soraRegular2F3034TextStyle
-                                              .copyWith(
-                                                  color:
-                                                      ColorUtility.colorFBF8FF,
-                                                  fontSize: TextSizeUtility
-                                                      .textSize14.sp),
-                                        )
+                                  Text(
+                                    data.status.toLowerCase() == 'rejected' ||
+                                            data.status.toLowerCase() ==
+                                                'pending'
+                                        ? "NA"
+                                        : data.approvedDate,
+                                    style: StyleUtility
+                                        .soraRegular2F3034TextStyle
+                                        .copyWith(
+                                            color: ColorUtility.colorFBF8FF,
+                                            fontSize:
+                                                TextSizeUtility.textSize14.sp),
+                                  )
                                 ],
                               )
-                              // Column(
-                              //   crossAxisAlignment: CrossAxisAlignment.end,
-                              //   children: [
-                              //     Text(
-                              //       "Approve date",
-                              //       style: StyleUtility
-                              //           .soraRegular2F3034TextStyle
-                              //           .copyWith(
-                              //               color: ColorUtility.color999999,
-                              //               fontSize:
-                              //                   TextSizeUtility.textSize12.sp),
-                              //     ),
-                              //     SizedBox(
-                              //       height: 7.h,
-                              //     ),
-                              //     Text(
-                              //       data.approvedDate,
-                              //       style: StyleUtility
-                              //           .soraRegular2F3034TextStyle
-                              //           .copyWith(
-                              //               color: ColorUtility.colorFBF8FF,
-                              //               fontSize:
-                              //                   TextSizeUtility.textSize14.sp),
-                              //     ),
-                              //   ],
-                              // )
                             ],
                           ),
                           Divider(
