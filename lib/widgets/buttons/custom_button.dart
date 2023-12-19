@@ -51,7 +51,8 @@ class CustomButton extends StatelessWidget {
           onPressed: onTap,
           style: ElevatedButton.styleFrom(
             backgroundColor: Colors.transparent,
-            shadowColor: Colors.transparent,
+          //  shadowColor: Colors.transparent,
+            shadowColor: Colors.transparent.withOpacity(0.1),
             padding: const EdgeInsets.symmetric(horizontal: 8),
             shape:
                 RoundedRectangleBorder(borderRadius: BorderRadius.circular(8)),
