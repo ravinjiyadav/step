@@ -12,30 +12,18 @@ class ConnectWalletController extends GetxController {
   RxBool isLoading = false.obs;
   RxBool termCondCheckBox = true.obs;
 
+  // ------------ login btn ------
   Future<void> connectWalletBtnClick() async {
-    if (termCondCheckBox.value == false) {
-      CommonMethod.showSuccessToast(
-          msg: "Please Check Terms & Condition and Privacy Policy",
-          isSuccess: false);
+    bool isDisable = await checkTerCondition();
+    if (isDisable) {
       return;
     }
 
+    String? encryptHash = await encryptHashGetFromWallet();
+
+    if (encryptHash == null) return;
     isLoading.value = true;
-    final CryptoController cryptoPaymentController = Get.find();
-
-    String? metamaskAddress =
-        await cryptoPaymentController.metamaskConnect(isLoading);
-
-    if (metamaskAddress == null) {
-      CommonMethod.showSuccessToast(msg: "Please Re-connect", isSuccess: false);
-      isLoading.value = false;
-      return;
-    }
-
-    String encryptedHash =
-        encryptAESCryptoJS(metamaskAddress, DioAPI.encryptHashKey);
-    isLoading.value = true;
-    final Map<String, dynamic> rawData = {"hash": encryptedHash};
+    final Map<String, dynamic> rawData = {"hash": encryptHash};
 
     final Map res = await NetworkCalls.applogin(rawData);
 
@@ -57,6 +45,57 @@ class ConnectWalletController extends GetxController {
       showdialogApiError(res["msg"]);
     }
     isLoading.value = false;
+  }
+
+  Future<void> signuBtnClick() async {
+    bool isDisable = await checkTerCondition();
+    if (isDisable) {
+      return;
+    }
+
+    String? walletAddress =
+        await encryptHashGetFromWallet(walletAddressReturn: true);
+
+    if (walletAddress == null) return;
+    isLoading.value = true;
+    Routes.signUpSceen(walletAddress);
+    isLoading.value = false;
+  }
+
+  // wallet wonnect encrypt hash get
+  Future<String?> encryptHashGetFromWallet(
+      {bool walletAddressReturn = false}) async {
+    isLoading.value = true;
+    final CryptoController cryptoPaymentController = Get.find();
+
+    String? metamaskAddress =
+        await cryptoPaymentController.metamaskConnect(isLoading);
+
+    if (metamaskAddress == null) {
+      CommonMethod.showSuccessToast(msg: "Please Re-connect", isSuccess: false);
+      isLoading.value = false;
+      return null;
+    }
+
+    if (walletAddressReturn) {
+      isLoading.value = false;
+      return metamaskAddress;
+    }
+
+    String encryptedHash =
+        encryptAESCryptoJS(metamaskAddress, DioAPI.encryptHashKey);
+    isLoading.value = false;
+    return encryptedHash;
+  }
+
+  Future<bool> checkTerCondition() async {
+    if (termCondCheckBox.value == false) {
+      CommonMethod.showSuccessToast(
+          msg: "Please Check Terms & Condition and Privacy Policy",
+          isSuccess: false);
+      return true;
+    }
+    return false;
   }
 
   resetVariable() {

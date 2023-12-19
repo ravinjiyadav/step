@@ -152,7 +152,8 @@ Widget titleValueRowWidget(String title, String value,
             Expanded(
               child: Text(
                 value,
-                style: StyleUtility.ts14white400Soro,
+                style:
+                    StyleUtility.ts14white400Soro.copyWith(fontSize: 12.9.sp),
               ),
             ),
             isCopy
@@ -170,6 +171,25 @@ Widget titleValueRowWidget(String title, String value,
                 : Container()
           ],
         );
+}
+
+Widget noteTextWidget(String title, String value) {
+  return Row(
+    mainAxisAlignment: MainAxisAlignment.start,
+    crossAxisAlignment: CrossAxisAlignment.start,
+    children: [
+      Text(
+        "$title : ",
+        style: StyleUtility.ts14white400Soro,
+      ),
+      Expanded(
+        child: Text(
+          value,
+          style: StyleUtility.ts12white300Soro,
+        ),
+      ),
+    ],
+  );
 }
 
 String getFormattedText(String fullText) {

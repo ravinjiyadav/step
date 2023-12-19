@@ -266,8 +266,9 @@ class Routes {
     return await Get.toNamed(RouteName.selectCountryScreen);
   }
 
-  static Future<void> signUpSceen() async {
-    return await Get.toNamed(RouteName.signUpSceen);
+  static Future<void> signUpSceen(String walletAddress) async {
+    return await Get.toNamed(RouteName.signUpSceen,
+        arguments: {"walletAddress": walletAddress});
   }
 
   static Future<void> bottomBarScreen() async {

@@ -5,13 +5,24 @@ import 'package:get/get.dart';
 import 'package:step_app/networking/network_calls.dart';
 import 'package:step_app/networking/uitil_function.dart';
 import 'package:step_app/routes/app_routes.dart';
-import 'package:step_app/user_controller/crypto_controller.dart';
 import 'package:step_app/utilities/common_method.dart';
 import 'package:step_app/utilities/const_funtions.dart';
 
 class SignUpController extends GetxController {
-  RxBool isLoading = false.obs;
   RxString walletAddress = "".obs;
+  @override
+  void onInit() {
+    super.onInit();
+    walletAddress.value = Get.arguments["walletAddress"] ?? "";
+    print('walletAddress--->${walletAddress.value}');
+    if (walletAddress.value == "") {
+      Get.back();
+      return;
+    }
+  }
+
+  RxBool isLoading = false.obs;
+  // RxString walletAddress = "".obs;
 
   GlobalKey<FormState> signupformKey = GlobalKey();
   TextEditingController emailController = TextEditingController();
@@ -19,28 +30,32 @@ class SignUpController extends GetxController {
   TextEditingController cnfPasswordController = TextEditingController();
   TextEditingController referralIdController = TextEditingController();
 
-  Future<void> connectWalletBtnClick() async {
-    isLoading.value = true;
-    final CryptoController cryptoPaymentController = Get.find();
+  // Future<void> connectWalletBtnClick() async {
+  //   isLoading.value = true;
+  //   final CryptoController cryptoPaymentController = Get.find();
 
-    String? metamaskAddress =
-        await cryptoPaymentController.metamaskConnect(isLoading);
+  //   String? metamaskAddress =
+  //       await cryptoPaymentController.metamaskConnect(isLoading);
 
-    if (metamaskAddress == null) {
-      CommonMethod.showSuccessToast(msg: "Please Re-connect", isSuccess: false);
-      isLoading.value = false;
-      return;
-    }
+  //   if (metamaskAddress == null) {
+  //     CommonMethod.showSuccessToast(msg: "Please Re-connect", isSuccess: false);
+  //     isLoading.value = false;
+  //     return;
+  //   }
 
-    walletAddress.value = metamaskAddress;
-    isLoading.value = false;
-  }
+  //   walletAddress.value = metamaskAddress;
+  //   isLoading.value = false;
+  // }
 
   Future<void> signupBtnClick() async {
+    // if (walletAddress.value == "") {
+    //   CommonMethod.showSuccessToast(
+    //       msg: "Please Connect Metamask", isSuccess: false);
+    //   await connectWalletBtnClick();
+    //   return;
+    // }
     if (walletAddress.value == "") {
-      CommonMethod.showSuccessToast(
-          msg: "Please Connect Metamask", isSuccess: false);
-      await connectWalletBtnClick();
+      Get.back();
       return;
     }
 
@@ -51,6 +66,7 @@ class SignUpController extends GetxController {
     isLoading.value = true;
 
     final Map<String, dynamic> rawData = {
+      // "bnb_address": walletAddress.value,
       "bnb_address": walletAddress.value,
       "confirm_password": cnfPasswordController.text.trim(),
       "email": emailController.text.trim(),
@@ -88,6 +104,7 @@ class SignUpController extends GetxController {
     super.dispose();
     isLoading.close();
 
+    // walletAddress.close();
     walletAddress.close();
     emailController.dispose();
     passwordController.dispose();

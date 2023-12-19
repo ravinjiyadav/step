@@ -6,6 +6,7 @@ class ConnectWalletBinding implements Bindings {
   @override
   void dependencies() {
     Get.lazyPut(() => ConnectWalletController());
+
     Get.lazyPut(() => CryptoController());
   }
 }

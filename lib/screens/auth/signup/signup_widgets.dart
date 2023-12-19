@@ -1,13 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:get/get.dart';
 import 'package:step_app/screens/auth/signup/signup_controller.dart';
-import 'package:step_app/utilities/const_funtions.dart';
-import 'package:step_app/utilities/image_utility.dart';
 import 'package:step_app/utilities/style_utility.dart';
 import 'package:step_app/utilities/textfield.dart';
 import 'package:step_app/widgets/buttons/custom_button.dart';
-import 'package:step_app/widgets/testbutton.dart';
 import 'package:step_app/widgets/textfield/validations_field.dart';
 
 Widget signupHeaderText() {
@@ -18,25 +14,25 @@ Widget signupHeaderText() {
   );
 }
 
-Widget pleaseConnectWithMetamaskBtn(SignUpController controller) {
-  return Row(
-    mainAxisAlignment: MainAxisAlignment.center,
-    children: [
-      SizedBox(
-        width: 27.w,
-        height: 24.h,
-        child: Image.asset(ImageUtility.metamask),
-      ),
-      sizedboxWidth(5),
-      Obx(() => textButtonCustom(
-              controller.walletAddress.value != ""
-                  ? "Metamask Connected"
-                  : "Please Connect metamask", onPressed: () {
-            controller.connectWalletBtnClick();
-          }))
-    ],
-  );
-}
+// Widget pleaseConnectWithMetamaskBtn(SignUpController controller) {
+//   return Row(
+//     mainAxisAlignment: MainAxisAlignment.center,
+//     children: [
+//       SizedBox(
+//         width: 27.w,
+//         height: 24.h,
+//         child: Image.asset(ImageUtility.metamask),
+//       ),
+//       sizedboxWidth(5),
+//       Obx(() => textButtonCustom(
+//               controller.walletAddress.value != ""
+//                   ? "Metamask Connected"
+//                   : "Please Connect metamask", onPressed: () {
+//             controller.connectWalletBtnClick();
+//           }))
+//     ],
+//   );
+// }
 
 Widget emailTextFieldSignup(SignUpController controller) {
   return SimpleTextField(
@@ -84,7 +80,7 @@ Widget referralIdTextFieldSignUp(SignUpController controller) {
 
 Widget connectWalletBtnSignup(SignUpController controller) {
   return CustomButton(
-    buttonText: "Connect Wallet",
+    buttonText: "Register",
     onTap: () async {
       await controller.signupBtnClick();
     },

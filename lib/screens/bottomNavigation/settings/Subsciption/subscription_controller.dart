@@ -1,7 +1,10 @@
 import 'package:get/get.dart';
 import 'package:step_app/models/my_subscription_plan.dart';
 import 'package:step_app/models/my_transaction_history.dart';
+import 'package:step_app/networking/dio_api.dart';
 import 'package:step_app/networking/network_calls.dart';
+import 'package:step_app/user_controller/user_controller.dart';
+import 'package:step_app/utilities/const_funtions.dart';
 
 class SubscriptionController extends GetxController {
   RxBool isLoading = false.obs;
@@ -27,8 +30,6 @@ class SubscriptionController extends GetxController {
     List<MyTransactionHistory> myTransactionHistoryList = [];
 
     if (res["success"]) {
-      // withdrawStatisticsMap =
-      //     WithdrawStaticsModel.fromMap(res["data"]["statistics"][0] ?? {});
       final List data = res["data"]["myplan"] ?? [];
       final List data1 = res["data"]["history"] ?? [];
 
@@ -45,5 +46,27 @@ class SubscriptionController extends GetxController {
     this.myTransactionHistoryList.assignAll(myTransactionHistoryList);
 
     isLoading.value = false;
+  }
+
+  RxString finalSubscriptionUrl = ''.obs;
+  RxBool isLoading1 = false.obs;
+  Future<void> claimBtnClick(MyplanSubscription mySubscriptionModel) async {
+    isLoading1.value = true;
+    if (mySubscriptionModel.isminted == 0) {
+      final UserController userController = Get.find();
+      //    String subscriptionUrl =
+//          '${DioAPI.subsciptionClaimBaseUrlUnMinted}{"id":${userController.userData.value.userId},"email":"${userController.userData.value.email}","bnb_address":"${userController.userData.value.bnbAddress}","authtoken":"${userController.userData.value.jwtToken}"}&nftId=${mySubscriptionModel.uniqueId}';
+      String subscriptionUrl =
+          '${DioAPI.subsciptionClaimBaseUrlUnMinted}{"id":${userController.userData.value.userId},"email":"${userController.userData.value.email}","bnb_address":"${userController.userData.value.bnbAddress}","authtoken":"${userController.userData.value.jwtToken}"}&nftId=${mySubscriptionModel.uniqueId}';
+      finalSubscriptionUrl.value = subscriptionUrl;
+      await launchUrlMetamask(subscriptionUrl);
+    } else if (mySubscriptionModel.isminted == 1) {
+      String subscriptionUrl1 =
+          "${DioAPI.subsciptionClaimBaseUrlMinted}${mySubscriptionModel.trxHash}";
+
+      await launchUrlBrowser(subscriptionUrl1);
+    }
+    getReferralHistoryListApi();
+    isLoading1.value = false;
   }
 }

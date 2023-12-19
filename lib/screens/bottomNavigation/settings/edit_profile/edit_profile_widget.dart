@@ -106,10 +106,14 @@ Widget lastNameTextFieldEditProfile(EditProfileController controller) {
 
 Widget emailTextFieldEditProfile(EditProfileController controller) {
   return Obx(() => SimpleTextField(
-      enabled: controller.userProfileData.value.oldEmail == "" ? true : false,
+      enabled: controller.userProfileData.value.editEmailEnable,
       inputTextHeader: "Email",
       validators: validateEmail,
+      fillColor: controller.userProfileData.value.editEmailEnable
+          ? Colors.transparent
+          : Colors.grey.withOpacity(0.2),
       controller: controller.emailController,
+      inputTextStyle: StyleUtility.inputTextStyle.copyWith(color: Colors.grey),
       hintText: "Enter Your Email Address"));
 }
 
@@ -119,7 +123,7 @@ Widget bioTextFieldEditProfile(EditProfileController controller) {
     crossAxisAlignment: CrossAxisAlignment.start,
     children: [
       Text(
-        "Message",
+        "Bio",
         style: StyleUtility.soraRegularWhiteTextStyle.copyWith(
             fontSize: TextSizeUtility.textSize16.sp,
             fontWeight: FontWeight.w400),
@@ -135,7 +139,7 @@ Widget bioTextFieldEditProfile(EditProfileController controller) {
         decoration: InputDecoration(
           fillColor: Colors.transparent,
           hintStyle: StyleUtility.hintTextStyle,
-          hintText: "Enter Message",
+          hintText: "Enter Bio",
           border: OutlineInputBorder(
             borderRadius: BorderRadius.circular(4.r),
             borderSide: BorderSide(

@@ -167,7 +167,7 @@ Widget comanContainerTransferWithdrawDeposit(
           switch (type) {
             case 1:
               showdialogDConfirmationTransactiondialog(
-                  controller, "Message", "Do you want confirm the Tr");
+                  controller, "Message", "Do you want to confirm the Transfer");
               // showdialogDeleteAccount2();
 
               break;
@@ -492,7 +492,7 @@ Widget recentPurchase(WalletController controller) {
 }
 
 Future<bool> showdialogDConfirmationTransactiondialog(
-    controller, String title, String text) async {
+    WalletController controller, String title, String text) async {
   final showPopUp = await showDialog(
     context: Get.context!,
     builder: (BuildContext context) {

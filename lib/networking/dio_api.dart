@@ -31,7 +31,8 @@ class DioAPI {
   static String baseURL2 = "https://www.espsofttechnologies.com/api";
   static String imageBaseURLProfilePic =
       'https://espsofttechnologies.com/media/';
-  static String imageBaseURLNft = 'https://stepmint.io/media/nft/';
+  // static String imageBaseURLNft = 'https://stepmint.io/media/nft/';
+  static String imageBaseURLNft = 'https://stepmint.io/media/';
   static String imageBaseURLMedia = 'https://mrmint.io/media/';
 
   // -------------------- SERVER-2 ----For Publish ------------------ API URL
@@ -70,6 +71,12 @@ class DioAPI {
 
   static String depositeBaseUrl =
       "https://metamask.app.link/dapp/espsofttechnologies.com/stepmint/mntDespositFromMobile.html?data="; // redirect metamask browser
+
+  static String subsciptionClaimBaseUrlUnMinted =
+      "https://metamask.app.link/dapp/espsofttechnologies.com/stepmint/mintingDetail.html?data="; // redirect metamask browser
+
+  static String subsciptionClaimBaseUrlMinted =
+      "https://testnet.bscscan.com/tx/";
 
   static String deleteUserBaseUrl =
       "https://espsofttechnologies.com/stepmint/deleteAccount.html?data="; // redirect metamask browser

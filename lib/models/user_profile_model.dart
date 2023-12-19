@@ -41,6 +41,7 @@ class UserProfileModel {
   String get oldEmail => _oldEmail;
   String get bio => _bio;
   String get profilePicName => _profilePicName;
+  bool get editEmailEnable => oldEmail == "" ? true : false;
   num get block => _block;
   num get stage => _stage;
 }

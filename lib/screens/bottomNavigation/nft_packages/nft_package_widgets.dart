@@ -107,11 +107,6 @@ mixin NFTWidgets {
                                     sizedboxheight(10.h),
                                     titleValueRowWidget(
                                         "Price", '\$${nftPackageModel.price}'),
-                                    // Text(
-                                    //   '\$${nftPackageModel.price}',
-                                    //   style: StyleUtility.ts14white400Soro
-                                    //       .copyWith(fontSize: 12.sp),
-                                    // ),
                                     sizedboxheight(10.h),
                                     titleValueRowWidget("Remaining NFT",
                                         nftPackageModel.remaining.toString()),
@@ -128,7 +123,7 @@ mixin NFTWidgets {
                                           : "Buy",
                                       width: getWidth(0.38),
                                       height: 32.h,
-                                      fontsize: 16.sp,
+                                      fontsize: 14.sp,
                                       borderRadius: 4.r,
                                       onTap: () {
                                         Routes.nftDetailScreen(nftPackageModel);

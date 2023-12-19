@@ -49,8 +49,8 @@ class SignUpSceen extends StatelessWidget {
                       signupHeaderText(),
                       Column(
                         children: [
-                          sizedboxheight(12),
-                          pleaseConnectWithMetamaskBtn(controller),
+                          sizedboxheight(10),
+                          // pleaseConnectWithMetamaskBtn(controller),
                         ],
                       ),
                       Form(
@@ -58,7 +58,7 @@ class SignUpSceen extends StatelessWidget {
                           child: SingleChildScrollView(
                             child: Column(
                               children: [
-                                sizedboxheight(25),
+                                sizedboxheight(16),
                                 emailTextFieldSignup(controller),
                                 sizedboxheight(16),
                                 passwordTextFieldSignUp(controller),

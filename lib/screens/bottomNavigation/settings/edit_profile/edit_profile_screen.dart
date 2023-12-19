@@ -54,6 +54,13 @@ class _EditProfileScreenState extends State<EditProfileScreen> {
                                   sizedboxheight(10),
                                   emailTextFieldEditProfile(controller),
                                   sizedboxheight(10),
+                                  Obx(() => noteTextWidget(
+                                      'Note',
+                                      controller.userProfileData.value
+                                              .editEmailEnable
+                                          ? 'You have one chance to change or correct your email id.'
+                                          : "You Can not change your email id.")),
+                                  sizedboxheight(10),
                                   bioTextFieldEditProfile(controller),
                                 ],
                               ),
