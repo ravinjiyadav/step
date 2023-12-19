@@ -266,9 +266,9 @@ class Routes {
     return await Get.toNamed(RouteName.selectCountryScreen);
   }
 
-  static Future<void> signUpSceen(String encryptHash) async {
+  static Future<void> signUpSceen(String walletAddress) async {
     return await Get.toNamed(RouteName.signUpSceen,
-        arguments: {"encryptHash": encryptHash});
+        arguments: {"walletAddress": walletAddress});
   }
 
   static Future<void> bottomBarScreen() async {

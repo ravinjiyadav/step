@@ -53,6 +53,8 @@ class SubscriptionController extends GetxController {
     isLoading1.value = true;
     if (mySubscriptionModel.isminted == 0) {
       final UserController userController = Get.find();
+      //    String subscriptionUrl =
+//          '${DioAPI.subsciptionClaimBaseUrlUnMinted}{"id":${userController.userData.value.userId},"email":"${userController.userData.value.email}","bnb_address":"${userController.userData.value.bnbAddress}","authtoken":"${userController.userData.value.jwtToken}"}&nftId=${mySubscriptionModel.uniqueId}';
       String subscriptionUrl =
           '${DioAPI.subsciptionClaimBaseUrlUnMinted}{"id":${userController.userData.value.userId},"email":"${userController.userData.value.email}","bnb_address":"${userController.userData.value.bnbAddress}","authtoken":"${userController.userData.value.jwtToken}"}';
 
@@ -63,6 +65,7 @@ class SubscriptionController extends GetxController {
 
       await launchUrlBrowser(subscriptionUrl1);
     }
+    getReferralHistoryListApi();
     isLoading1.value = false;
   }
 }

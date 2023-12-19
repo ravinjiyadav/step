@@ -71,13 +71,29 @@ calculateAge(DateTime birthDate) {
 }
 
 String? validateEmail(value) {
-  Pattern pattern =
-      r'^(([^<>()[\]\\.,;:\s@\"]+(\.[^<>()[\]\\.,;:\s@\"]+)*)|(\".+\"))@((\[[0-9]{1,3}\.[0-9]{1,3}\.[0-9]{1,3}\.[0-9]{1,3}\])|(([a-zA-Z\-0-9]+\.)+[a-zA-Z]{2,}))$';
-  // Pattern pattern = r'^/^\w+([\.-]?\w+)*@\w+([\.-]?\w+)*(\.\w{2,3})+$/';
-  RegExp regex = RegExp(pattern as String);
   if (value.isEmpty) {
     return 'Email is required'.tr;
-  } else if (!regex.hasMatch(value)) {
+  }
+  Pattern pattern =
+      r'^(([^<>()[\]\\.,;:\s@\"]+(\.[^<>()[\]\\.,;:\s@\"]+)*)|(\".+\"))@((\[[0-9]{1,3}\.[0-9]{1,3}\.[0-9]{1,3}\.[0-9]{1,3}\])|(([a-zA-Z\-0-9]+\.)+[a-zA-Z]{2,}))$';
+
+  RegExp regex = RegExp(pattern as String);
+
+  if (!regex.hasMatch(value)) {
+    return 'Invalid Email'.tr;
+  }
+
+  String domainName = value.toString().substring(value.lastIndexOf(".") + 1);
+
+  if (domainName.length < 2) {
+    return 'Invalid Email'.tr;
+  }
+  String middleName1 =
+      value.toString().substring(value.lastIndexOf("@") + 1); // gmail.com
+
+  String middleName = middleName1.split('.').first;
+
+  if (middleName.length < 2) {
     return 'Invalid Email'.tr;
   }
   return null;

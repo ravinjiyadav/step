@@ -1,5 +1,6 @@
 import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get_state_manager/get_state_manager.dart';
 import 'package:step_app/models/my_subscription_plan.dart';
@@ -10,6 +11,7 @@ import 'package:step_app/utilities/const_funtions.dart';
 import 'package:step_app/utilities/style_utility.dart';
 import 'package:step_app/widgets/buttons/custom_button.dart';
 import 'package:step_app/widgets/no_data_found.dart';
+import 'package:step_app/widgets/snakbar_toast.dart';
 
 Widget subscriptionWidget(
     SubscriptionController controller, List<MyplanSubscription> packageList) {
@@ -94,13 +96,38 @@ Widget subscriptionWidget(
                               commanDataContainerSubscription(
                                   "Per Month Reward",
                                   "${mySubscriptionModel.perMonthReward}%"),
+                              mySubscriptionModel.isminted == 1
+                                  ? Column(
+                                      children: [
+                                        sizedboxheight(8.h),
+                                        commanDataContainerSubscription(
+                                          "NFT Number",
+                                          mySubscriptionModel.packagePlanId
+                                              .toString(),
+                                        ),
+                                        sizedboxheight(8.h),
+                                        commanDataContainerSubscription(
+                                            "Minting Status",
+                                            mySubscriptionModel.trxHash,
+                                            isCopy: true),
+                                        sizedboxheight(12.h),
+                                        noteSubscriptionText(
+                                            "Note",
+                                            "NFT minting takes a bit of time to show up in our system. Once it's done, use this Contract Address",
+                                            "0x8c5b729a01e4fF2Ec19B3C900b227e8885413921",
+                                            "to bring it in, and put your NFT Number i.e for this Nft its (3) into your Metamask wallet. Thanks for your patience!")
+                                      ],
+                                    )
+                                  : Container(),
                               sizedboxheight(8.h),
-                              CustomButton(
-                                  buttonText: "Claim",
-                                  onTap: () {
-                                    controller
-                                        .claimBtnClick(mySubscriptionModel);
-                                  })
+                              mySubscriptionModel.isminted == 0
+                                  ? CustomButton(
+                                      buttonText: "Claim",
+                                      onTap: () {
+                                        controller
+                                            .claimBtnClick(mySubscriptionModel);
+                                      })
+                                  : Container()
                             ],
                           ),
                         ],
@@ -112,7 +139,8 @@ Widget subscriptionWidget(
             )));
 }
 
-Widget commanDataContainerSubscription(firstText, secondText) {
+Widget commanDataContainerSubscription(String firstText, String secondText,
+    {bool isCopy = false}) {
   return Container(
     padding: EdgeInsets.all(14.w),
     decoration: BoxDecoration(
@@ -123,18 +151,83 @@ Widget commanDataContainerSubscription(firstText, secondText) {
     child: Row(
       mainAxisAlignment: MainAxisAlignment.spaceBetween,
       children: [
-        Expanded(
-            child: Text(
+        Text(
           firstText,
           style: StyleUtility.ts14white400Soro
               .copyWith(color: ColorUtility.colorDBDBDB),
-        )),
-        Text(
-          secondText,
-          style: StyleUtility.ts14white400Soro
-              .copyWith(color: ColorUtility.colorDBDBDB),
+        ),
+        Expanded(
+          child: Row(
+            mainAxisAlignment: MainAxisAlignment.end,
+            children: [
+              Text(
+                isCopy ? getFormattedText(secondText) : secondText,
+                style: StyleUtility.ts14white400Soro
+                    .copyWith(color: ColorUtility.colorDBDBDB),
+              ),
+              !isCopy
+                  ? Container()
+                  : Container(
+                      margin: EdgeInsets.only(left: 5.w),
+                      child: GestureDetector(
+                          onTap: () async {
+                            await Clipboard.setData(
+                                ClipboardData(text: secondText));
+                            showToast("Copied $secondText",
+                                color: Colors.green);
+                            // copied successfully
+                          },
+                          child: Icon(
+                            Icons.copy,
+                            size: 18.sp,
+                            color: ColorUtility.colorFFFFF,
+                          )),
+                    )
+            ],
+          ),
         ),
       ],
     ),
+  );
+}
+
+Widget noteSubscriptionText(
+    String title, String text1, String address, String text2) {
+  return Row(
+    mainAxisAlignment: MainAxisAlignment.start,
+    crossAxisAlignment: CrossAxisAlignment.start,
+    children: [
+      Text(
+        "$title : ",
+        style: StyleUtility.ts14white400Soro,
+      ),
+      Expanded(
+          child: RichText(
+        text: TextSpan(
+          style: StyleUtility.ts12white300Soro,
+          children: [
+            TextSpan(text: text1),
+            const TextSpan(text: " 0x8c....3921 "),
+            WidgetSpan(
+              child: InkWell(
+                onTap: () async {
+                  await Clipboard.setData(ClipboardData(text: address));
+                  showToast("Copied $address", color: Colors.green);
+                },
+                child: Padding(
+                  padding: const EdgeInsets.symmetric(horizontal: 2.0),
+                  child: Icon(
+                    Icons.copy,
+                    size: 16.sp,
+                    color: Colors.white,
+                  ),
+                ),
+              ),
+            ),
+            TextSpan(text: text2),
+          ],
+        ),
+      )),
+    ],
   );
 }

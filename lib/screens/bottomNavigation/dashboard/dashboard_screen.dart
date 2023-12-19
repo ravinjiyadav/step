@@ -336,7 +336,7 @@ class _DashBoardScreenState extends State<DashBoardScreen> {
                                                 setState(() {});
                                               } else {
                                                 showToast(
-                                                    "You can not start walk your time limit have fulled for today.");
+                                                    "Now, you can't begin the walk; the time is over for today.");
                                               }
                                             },
                                             buttonText: "Start")

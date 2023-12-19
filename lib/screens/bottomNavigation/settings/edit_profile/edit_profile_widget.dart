@@ -123,7 +123,7 @@ Widget bioTextFieldEditProfile(EditProfileController controller) {
     crossAxisAlignment: CrossAxisAlignment.start,
     children: [
       Text(
-        "Message",
+        "Bio",
         style: StyleUtility.soraRegularWhiteTextStyle.copyWith(
             fontSize: TextSizeUtility.textSize16.sp,
             fontWeight: FontWeight.w400),
@@ -139,7 +139,7 @@ Widget bioTextFieldEditProfile(EditProfileController controller) {
         decoration: InputDecoration(
           fillColor: Colors.transparent,
           hintStyle: StyleUtility.hintTextStyle,
-          hintText: "Enter Message",
+          hintText: "Enter Bio",
           border: OutlineInputBorder(
             borderRadius: BorderRadius.circular(4.r),
             borderSide: BorderSide(

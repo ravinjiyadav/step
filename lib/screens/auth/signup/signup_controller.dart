@@ -9,12 +9,13 @@ import 'package:step_app/utilities/common_method.dart';
 import 'package:step_app/utilities/const_funtions.dart';
 
 class SignUpController extends GetxController {
-  RxString metamaskEncryptHash = "".obs;
+  RxString walletAddress = "".obs;
   @override
   void onInit() {
     super.onInit();
-    metamaskEncryptHash.value = Get.arguments["encryptHash"] ?? "";
-    if (metamaskEncryptHash.value == "") {
+    walletAddress.value = Get.arguments["walletAddress"] ?? "";
+    print('walletAddress--->${walletAddress.value}');
+    if (walletAddress.value == "") {
       Get.back();
       return;
     }
@@ -53,7 +54,7 @@ class SignUpController extends GetxController {
     //   await connectWalletBtnClick();
     //   return;
     // }
-    if (metamaskEncryptHash.value == "") {
+    if (walletAddress.value == "") {
       Get.back();
       return;
     }
@@ -66,7 +67,7 @@ class SignUpController extends GetxController {
 
     final Map<String, dynamic> rawData = {
       // "bnb_address": walletAddress.value,
-      "bnb_address": metamaskEncryptHash.value,
+      "bnb_address": walletAddress.value,
       "confirm_password": cnfPasswordController.text.trim(),
       "email": emailController.text.trim(),
       "password": passwordController.text.trim(),
@@ -91,8 +92,7 @@ class SignUpController extends GetxController {
   resetVariable() {
     isLoading.value = false;
 
-    // walletAddress.value = "";
-    metamaskEncryptHash.value = "";
+    walletAddress.value = "";
     emailController.clear();
     passwordController.clear();
     cnfPasswordController.clear();
@@ -105,7 +105,7 @@ class SignUpController extends GetxController {
     isLoading.close();
 
     // walletAddress.close();
-    metamaskEncryptHash.close();
+    walletAddress.close();
     emailController.dispose();
     passwordController.dispose();
     cnfPasswordController.dispose();

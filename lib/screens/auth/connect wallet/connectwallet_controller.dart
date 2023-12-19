@@ -53,14 +53,18 @@ class ConnectWalletController extends GetxController {
       return;
     }
 
-    String? encryptHash = await encryptHashGetFromWallet();
+    String? walletAddress =
+        await encryptHashGetFromWallet(walletAddressReturn: true);
 
-    if (encryptHash == null) return;
-    Routes.signUpSceen(encryptHash);
+    if (walletAddress == null) return;
+    isLoading.value = true;
+    Routes.signUpSceen(walletAddress);
+    isLoading.value = false;
   }
 
   // wallet wonnect encrypt hash get
-  Future<String?> encryptHashGetFromWallet() async {
+  Future<String?> encryptHashGetFromWallet(
+      {bool walletAddressReturn = false}) async {
     isLoading.value = true;
     final CryptoController cryptoPaymentController = Get.find();
 
@@ -73,9 +77,13 @@ class ConnectWalletController extends GetxController {
       return null;
     }
 
+    if (walletAddressReturn) {
+      isLoading.value = false;
+      return metamaskAddress;
+    }
+
     String encryptedHash =
         encryptAESCryptoJS(metamaskAddress, DioAPI.encryptHashKey);
-
     isLoading.value = false;
     return encryptedHash;
   }
