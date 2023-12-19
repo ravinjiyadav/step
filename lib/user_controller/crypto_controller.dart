@@ -1,8 +1,14 @@
 // ignore_for_file: avoid_print
 
+import 'dart:io';
+import 'package:flutter/material.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
 import 'package:step_app/networking/dio_api.dart';
-import 'package:step_app/networking/uitil_function.dart';
+import 'package:step_app/utilities/color_utility.dart';
+import 'package:step_app/utilities/const_funtions.dart';
+import 'package:step_app/utilities/style_utility.dart';
+import 'package:step_app/widgets/buttons/button.dart';
 import 'package:url_launcher/url_launcher_string.dart';
 import 'package:walletconnect_flutter_v2/walletconnect_flutter_v2.dart';
 
@@ -51,8 +57,70 @@ class CryptoController extends GetxController {
       await launchUrlString(uri1.toString(),
           mode: LaunchMode.externalApplication);
     } catch (e) {
-      showdialogApiError(
-          'Please Make Sure Metamask or Trustwallet app downloaded in your phone.');
+      showDialogDownloadMetamask();
     }
   }
+}
+
+// download metamask dialog
+showDialogDownloadMetamask() {
+  return showDialog(
+    context: Get.context!,
+    builder: (BuildContext context) {
+      return AlertDialog(
+        backgroundColor: ColorUtility.bgColor,
+        titlePadding: EdgeInsets.all(22.h).copyWith(bottom: 5.h),
+        contentPadding: EdgeInsets.all(20.h),
+        shape: RoundedRectangleBorder(borderRadius: borderRadiuscircular(8.r)),
+        title: Text(
+          "Message",
+          textAlign: TextAlign.center,
+          style: StyleUtility.ts16white700SoroFBF8FF,
+        ),
+        content: SizedBox(
+          width: double.infinity,
+          child: RichText(
+            textAlign: TextAlign.center,
+            text: TextSpan(
+              text: "Please ensure that you have the",
+              style: StyleUtility.ts14white400Soro,
+              children: <TextSpan>[
+                TextSpan(
+                  text: " MetaMask or Trust Wallet ",
+                  style: StyleUtility.ts14white400Soro.copyWith(
+                    fontSize: 15.sp,
+                    fontWeight: FontWeight.w600,
+                  ),
+                ),
+                TextSpan(
+                  text: " app downloaded on your phone.",
+                  style: StyleUtility.ts14white400Soro,
+                ),
+              ],
+            ),
+          ),
+        ),
+        actionsAlignment: MainAxisAlignment.center,
+        actions: <Widget>[
+          Button(
+            onPressed: () {
+              Get.back();
+              if (Platform.isAndroid) {
+                launchUrlBrowser(
+                    "https://play.google.com/store/search?q=metamask&c=apps&hl=en-IN");
+              } else if (Platform.isIOS) {
+                launchUrlBrowser(
+                    "https://apps.apple.com/in/app/metamask-blockchain-wallet/id1438144202");
+              }
+            },
+            buttonName: 'Download Now',
+            btnWidth: getWidth(0.4),
+            btnHeight: getHeight(0.05),
+            btnfontsize: 12.sp,
+            borderRadius: borderRadiuscircular(3.r),
+          ),
+        ],
+      );
+    },
+  );
 }
