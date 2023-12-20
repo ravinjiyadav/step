@@ -91,11 +91,11 @@ Widget subscriptionWidget(
                                   "Validity", mySubscriptionModel.expiryDate),
                               sizedboxheight(8.h),
                               commanDataContainerSubscription("Per Day Reward",
-                                  "${mySubscriptionModel.rewardPercent}%"),
-                              sizedboxheight(8.h),
-                              commanDataContainerSubscription(
-                                  "Per Month Reward",
-                                  "${mySubscriptionModel.perMonthReward}%"),
+                                  "upto ${mySubscriptionModel.rewardPercent}%"),
+                              // sizedboxheight(8.h),
+                              // commanDataContainerSubscription(
+                              //     "Per Month Reward",
+                              //     "${mySubscriptionModel.perMonthReward}%"),
                               mySubscriptionModel.isminted == 1
                                   ? Column(
                                       children: [

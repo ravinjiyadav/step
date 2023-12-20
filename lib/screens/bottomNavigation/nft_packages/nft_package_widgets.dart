@@ -108,9 +108,9 @@ mixin NFTWidgets {
                                     titleValueRowWidget(
                                         "Price", '\$${nftPackageModel.price}'),
                                     sizedboxheight(10.h),
-                                    titleValueRowWidget("Remaining NFT",
-                                        nftPackageModel.remaining.toString()),
-                                    sizedboxheight(8.h),
+                                    // titleValueRowWidget("Remaining NFT",
+                                    //     nftPackageModel.remaining.toString()),
+                                    // sizedboxheight(8.h),
                                     titleValueRowWidget(
                                         nftPackageModel.purchased
                                             ? "Expire"

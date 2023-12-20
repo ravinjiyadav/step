@@ -1,6 +1,7 @@
 // Team List
 
 import 'package:step_app/networking/uitil_function.dart';
+import 'package:step_app/utilities/const_funtions.dart';
 
 class MatchingBonusTeamModel {
   int _id = 0;
@@ -85,8 +86,8 @@ class MatchingBonusHistoryModel {
   }
 
   int get userPlanId => _userPlanId;
-  String get amount => _amount;
-  String get usdAmount => _usdAmount;
+  String get amount => getDoubleFromString(_amount).toStringAsFixed(2);
+  String get usdAmount => getDoubleFromString(_usdAmount).toStringAsFixed(2);
   String get referralPercent => _referralPercent;
   String get description => _description;
   String get datetime => _datetime;

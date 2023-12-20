@@ -653,7 +653,7 @@ Widget bonusHistory(List<MatchingBonusHistoryModel> dataList) {
                       fontSize: TextSizeUtility.textSize12.sp),
                 ),
                 Text(
-                  "\$${data.usdAmount}~${data.amount}",
+                  "\$${data.usdAmount}~${data.amount}MNT",
                   style: StyleUtility.soraRegular2F3034TextStyle.copyWith(
                       color: ColorUtility.colorFBF8FF,
                       fontSize: TextSizeUtility.textSize14.sp),

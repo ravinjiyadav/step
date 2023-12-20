@@ -6,7 +6,7 @@ newVersionCheck() async {
   NewVersionPlus newVersion = DioAPI.newVersion;
   try {
     final status = await newVersion.getVersionStatus();
-    // print('status---status--->${status?.storeVersion}');
+    print('status---status--->${status?.storeVersion}');
     if (status != null) {
       if (status.canUpdate == true) {
         // if (status.localVersion != status.storeVersion) {
@@ -24,6 +24,6 @@ newVersionCheck() async {
       }
     }
   } catch (e) {
-    // print('status---status catch--->$e');
+    print('status---status catch--->$e');
   }
 }

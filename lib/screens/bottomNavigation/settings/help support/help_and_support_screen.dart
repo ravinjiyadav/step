@@ -29,7 +29,7 @@ class _HelpAndSupportScreenState extends State<HelpAndSupportScreen> {
   Widget build(BuildContext context) {
     return Scaffold(
         backgroundColor: ColorUtility.bgColor,
-        appBar: appbarOnlyTitleCenter("Contact",
+        appBar: appbarOnlyTitleCenter("Help & Support",
             isBackBtnShow: true, centerTitle: false),
         body: SafeArea(
             child: Obx(() => controller.isLoading.value
