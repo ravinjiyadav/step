@@ -209,7 +209,7 @@ class _DashBoardScreenState extends State<DashBoardScreen> {
                                                                     .totalSteps) >=
                                                             0
                                                         ? "${10000 - provider.totalSteps} Steps Left"
-                                                        : "Steps",
+                                                        : "0 Steps Left",
                                                     style: StyleUtility
                                                         .ts12white400Soro
                                                         .copyWith(
