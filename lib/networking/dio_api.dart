@@ -10,7 +10,6 @@
 
 // -----------------------------
 import 'package:dio/dio.dart';
-import 'package:new_version_plus/new_version_plus.dart';
 
 class DioAPI {
   static Dio? _dio;
@@ -42,7 +41,7 @@ class DioAPI {
   // static String iosBundleId = "espstepmint";
   // ---------------------
 
-  // static NewVersionPlus newVersion = NewVersionPlus(
+  // static NewVersionPlus newVersion = NewVersionPlus( // for library
   //     iOSId: iosBundleId,
   //     androidId: androidBundleId,
   //     androidPlayStoreCountry: "en_Gb");
