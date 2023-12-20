@@ -1,3 +1,5 @@
+import 'dart:io';
+
 import 'package:flutter/cupertino.dart';
 import 'dart:async';
 import 'package:flutter/material.dart';
@@ -357,10 +359,10 @@ class DashBoardScreenProvider extends ChangeNotifier {
     required ValueChanged<String> onSuccess,
     required ValueChanged<String> onFailure,
   }) async {
-    if (await checkPermission() == true) {
+ //   if (await checkPermission() == true) {
       // Start Api call and set timer and send walk data timer
 
-      initPlatformState();
+   //   initPlatformState();
 
       notifyListeners();
       startWalkApi(onFailure: (msg) {
@@ -368,10 +370,11 @@ class DashBoardScreenProvider extends ChangeNotifier {
       }, onSuccess: (msg) {
         onSuccess.call("");
       });
-    } else {
-      showToast(
-          "Go to Your App Setting and allow physical activity permission to start walk.");
-    } // check permission and start pedometer
+  //  }
+    // else {
+    //   showToast(
+    //       "Go to Your App Setting and allow physical activity permission to start walk.");
+    // } // check permission and start pedometer
   }
 
   setDataAfterStartWalkSuccess() async {
@@ -604,23 +607,31 @@ class DashBoardScreenProvider extends ChangeNotifier {
   //   }
   // }
   Future<bool> checkPermission() async {
-    PermissionStatus checkStatus = await Permission.activityRecognition.status;
 
-    if (checkStatus.isGranted) {
+if(Platform.isAndroid){
+  PermissionStatus checkStatus = await Permission.activityRecognition.status;
+  if (checkStatus.isGranted) {
+    return true;
+  } else {
+    PermissionStatus status = await Permission.activityRecognition.request();
+
+    if (status.isGranted) {
+      // Permission is already granted, proceed with using the pedometer
+      initPlatformState();
       return true;
     } else {
-      PermissionStatus status = await Permission.activityRecognition.request();
-
-      if (status.isGranted) {
-        // Permission is already granted, proceed with using the pedometer
-        initPlatformState();
-        return true;
-      } else {
-        // Permission is not granted, request it
-        AppLogger.logD("Permission Denied");
-        return false;
-      }
+      // Permission is not granted, request it
+      AppLogger.logD("Permission Denied");
+      return false;
     }
+  }
+}else{
+  //because in ios not use activityRecognition
+  return true;
+}
+
+
+
   }
 
   void initPlatformState() {

@@ -314,6 +314,8 @@ class _DashBoardScreenState extends State<DashBoardScreen> {
                                                 if (await provider
                                                         .checkPermission() ==
                                                     true) {
+
+                                                  provider.initPlatformState();
                                                   CommonMethod
                                                       .showLoadingDialog(
                                                           context);
