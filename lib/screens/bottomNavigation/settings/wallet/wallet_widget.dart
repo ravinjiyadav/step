@@ -293,9 +293,17 @@ Widget recentPurchase(WalletController controller) {
   return Column(
     crossAxisAlignment: CrossAxisAlignment.start,
     children: [
-      Text(
-        "Recent Withdraw/Deposit Request",
-        style: StyleUtility.ts16white400SoroFBF8FF,
+      Container(
+        padding: EdgeInsets.all(8.sp),
+        decoration: BoxDecoration(
+          gradient:
+              LinearGradient(colors: ColorUtility.borderButtonColor20opacity),
+          borderRadius: BorderRadius.circular(6.sp),
+        ),
+        child: Text(
+          "Wallet Transactions",
+          style: StyleUtility.ts16white400SoroFBF8FF,
+        ),
       ),
       // sizedboxheight(10),
       controller.isLoading.value

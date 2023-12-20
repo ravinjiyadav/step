@@ -260,7 +260,7 @@ Widget withdrawHistory(List<WithdrawHistoryModel> dataList) {
     crossAxisAlignment: CrossAxisAlignment.start,
     children: [
       Text(
-        "Wallet Transactions",
+        "Withdraw History",
         style: StyleUtility.ts16white400SoroFBF8FF,
       ),
       sizedboxheight(10),

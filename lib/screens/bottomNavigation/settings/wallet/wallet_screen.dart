@@ -89,7 +89,7 @@ class WalletScreen extends StatelessWidget {
                                   ],
                                 ),
                               ),
-                              sizedboxheight(15.h),
+                              sizedboxheight(25.h),
                               recentPurchase(controller)
                             ])))),
             Obx(() => controller.isLoadingTranfer.value

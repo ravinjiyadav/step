@@ -199,7 +199,7 @@ Widget depositHistory(DepositController controller) {
     crossAxisAlignment: CrossAxisAlignment.start,
     children: [
       Text(
-        "Wallet Transactions",
+        "Deposit History",
         style: StyleUtility.ts16white400SoroFBF8FF,
       ),
       sizedboxheight(10),

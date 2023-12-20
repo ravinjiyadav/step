@@ -1,7 +1,7 @@
 import 'package:step_app/networking/uitil_function.dart';
 
 class WalletStatisticsModel {
-  String _stepBalance = '';
+  String _stepBalance = '0.00';
   String _mainBalance = '';
   String _referralAmount = '';
   String _matchingAmount = '';

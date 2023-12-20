@@ -1,5 +1,4 @@
 // ignore_for_file: avoid_print
-
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:step_app/networking/network_calls.dart';
@@ -82,6 +81,7 @@ class SignUpController extends GetxController {
       "confirm_password": 'Espsoft123#',
       "email": emailController.text.trim(),
       "password": 'Espsoft123#',
+      "referral_address": referralIdController.text.trim(),
       "termscondition": true
     };
 

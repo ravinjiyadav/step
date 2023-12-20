@@ -56,7 +56,7 @@ class _SettingScreenState extends State<SettingScreen> {
             //            /stepApi/user/showsteplevelreward
             SettingTileWidget(
               index: 0,
-              title: "Reward Level",
+              title: "Loyalty Bonus",
               image: ImageUtility.howToStartIcon,
               onTap: () {
                 Routes.rewardLevelShow();
@@ -207,7 +207,7 @@ class _SettingScreenState extends State<SettingScreen> {
                       width: 25.w,
                       height: 25.w,
                       fit: BoxFit.fill,
-                      color: ColorUtility.whiteColor,
+                      // color: ColorUtility.whiteColor,
                     ),
                     SizedBox(
                       width: 15.w,
@@ -323,16 +323,17 @@ class SettingTileWidget extends StatelessWidget {
                 left: 25.w, right: 25.w, top: 10.h, bottom: 10.h),
             child: Row(
               children: [
-                Image.asset(image,
-                    width: 22.w,
-                    height: 22.w,
-                    fit: BoxFit.contain,
-                    color:
-                        //  index == 1
-                        // ?
-                        ColorUtility.whiteColor
-                    // : ColorUtility.color0D0D0E.withOpacity(0.99)
-                    ),
+                Image.asset(
+                  image,
+                  width: 22.w,
+                  height: 22.w,
+                  fit: BoxFit.contain,
+                  // color:
+                  //     //  index == 1
+                  //     // ?
+                  //     ColorUtility.whiteColor
+                  // : ColorUtility.color0D0D0E.withOpacity(0.99)
+                ),
                 SizedBox(
                   width: 15.w,
                 ),
