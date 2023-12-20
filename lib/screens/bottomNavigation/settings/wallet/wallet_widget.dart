@@ -118,6 +118,7 @@ Widget stepMintWallet(WalletController controller) {
     child: Padding(
       padding: const EdgeInsets.all(8.0),
       child: Row(
+        crossAxisAlignment: CrossAxisAlignment.start,
         mainAxisAlignment: MainAxisAlignment.spaceBetween,
         children: [
           Column(
@@ -213,52 +214,48 @@ Widget comanContainerTransferWithdrawDeposit(
 
 Widget comanContainerTransferBtn(
     buttonText, image, int type, WalletController controller) {
-  return Container(
-    height: 44.h,
-    // width: 115.w,
-    decoration: BoxDecoration(
-      gradient: LinearGradient(colors: ColorUtility.blueGradientColor),
-      borderRadius: BorderRadius.circular(8),
-    ),
-    child: ElevatedButton(
-        onPressed: () {
-          switch (type) {
-            case 1:
-              showdialogDConfirmationTransactiondialog(
-                  controller, "Message", "Do you want to confirm the Transfer");
-              // showdialogDeleteAccount2();
+  return Align(
+    // alignment: Alignment.topCenter,
+    child: Container(
+      height: 44.h,
+      // width: 115.w,
+      decoration: BoxDecoration(
+        gradient: LinearGradient(colors: ColorUtility.blueGradientColor),
+        borderRadius: BorderRadius.circular(8),
+      ),
+      child: ElevatedButton(
+          onPressed: () {
+            switch (type) {
+              case 1:
+                showdialogDConfirmationTransactiondialog(controller, "Message",
+                    "Do you want to confirm the Transfer");
 
-              break;
-            case 2:
-              Routes.withdrawScreen();
-              break;
-            case 3:
-              Routes.depositScreen();
-              break;
-            default:
-          }
-        },
-        style: ElevatedButton.styleFrom(
-          padding: EdgeInsets.symmetric(horizontal: 15.w),
-          backgroundColor: Colors.transparent,
-          shadowColor: const Color.fromARGB(0, 89, 51, 51),
-          shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(8)),
-        ),
-        child: Row(
-          children: [
-            SizedBox(
-              height: 22.h,
-              child: Image.asset(image),
-            ),
-            sizedboxWidth(3),
-            Text(
-              buttonText,
-              maxLines: 1,
-              style: StyleUtility.soraRegularWhiteTextStyle
-                  .copyWith(fontSize: TextSizeUtility.textSize14.sp),
-            ),
-          ],
-        )),
+                break;
+            }
+          },
+          style: ElevatedButton.styleFrom(
+            padding: EdgeInsets.symmetric(horizontal: 15.w),
+            backgroundColor: Colors.transparent,
+            shadowColor: const Color.fromARGB(0, 89, 51, 51),
+            shape:
+                RoundedRectangleBorder(borderRadius: BorderRadius.circular(8)),
+          ),
+          child: Row(
+            children: [
+              SizedBox(
+                height: 22.h,
+                child: Image.asset(image),
+              ),
+              sizedboxWidth(3),
+              Text(
+                buttonText,
+                maxLines: 1,
+                style: StyleUtility.soraRegularWhiteTextStyle
+                    .copyWith(fontSize: TextSizeUtility.textSize14.sp),
+              ),
+            ],
+          )),
+    ),
   );
 }
 
@@ -294,6 +291,7 @@ Widget recentPurchase(WalletController controller) {
     crossAxisAlignment: CrossAxisAlignment.start,
     children: [
       Container(
+        width: getWidth(),
         padding: EdgeInsets.all(8.sp),
         decoration: BoxDecoration(
           gradient:
@@ -302,6 +300,7 @@ Widget recentPurchase(WalletController controller) {
         ),
         child: Text(
           "Wallet Transactions",
+          textAlign: TextAlign.center,
           style: StyleUtility.ts16white400SoroFBF8FF,
         ),
       ),

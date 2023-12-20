@@ -33,7 +33,7 @@ class ConnectWalletScreen extends StatelessWidget with LoginScreenWidgets {
                   mainAxisAlignment: MainAxisAlignment.end,
                   children: [
                     logoContentLogin(),
-                    SizedBox(height: 100.h),
+                    SizedBox(height: 170.h),
                     walletSignupBtn(controller),
                     SizedBox(
                       height: 76.h,

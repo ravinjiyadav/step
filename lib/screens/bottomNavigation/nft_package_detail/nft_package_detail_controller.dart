@@ -1,15 +1,18 @@
 import 'package:get/get.dart';
 import 'package:step_app/models/nft_package_detail_model.dart';
 import 'package:step_app/models/nftpackage_model.dart';
+import 'package:step_app/networking/dio_api.dart';
 import 'package:step_app/networking/network_calls.dart';
 import 'package:step_app/networking/uitil_function.dart';
 import 'package:step_app/screens/bottomNavigation/nft_packages/nft_package_controller.dart';
 import 'package:step_app/user_controller/global_controller.dart';
+import 'package:step_app/user_controller/user_controller.dart';
 import 'package:step_app/utilities/common_method.dart';
 import 'package:step_app/utilities/const_funtions.dart';
 
 class NFTDetailController extends GetxController {
   RxBool isLoading = false.obs;
+  RxBool isLoading1 = false.obs;
   Rx<NftPackageModel> nftPackageModelCome = NftPackageModel().obs;
 
   @override
@@ -58,26 +61,61 @@ class NFTDetailController extends GetxController {
     bool result2 = await showdialogDeleteAccount2(
         "Message", "You want to buy this package.");
     if (result2 == false) return;
-    final GlobalController globalController = Get.find();
-    double mailBalance = await globalController.getUserBalance();
 
-    if (mailBalance < getDoubleFromString(packageData.value.price)) {
-      // low balance dialog deposit redirect
-      //
-      CommonMethod.showSuccessToast(
-          msg: "You have insufficient balance", isSuccess: false);
-      return;
-    }
-    isLoading.value = true;
-    final Map res =
-        await NetworkCalls.buyNftPackage(nftPackageModelCome.value.id);
-    if (res["success"]) {
-      CommonMethod.showSuccessToast(msg: res['msg']);
-      final NftPackagesController nftPackagesController = Get.find();
-      Get.back();
-      await nftPackagesController.refreshPage();
-    } else {
-      showdialogApiError(res['msg']);
-    }
+// ----- link ------
+    isLoading1.value = true;
+    final UserController userController = Get.find();
+    if (userController.userData.value.jwtToken == "") {}
+
+    String depositUrl =
+        '${DioAPI.buyNowNftBaseUrl}{"id":${userController.userData.value.userId},"email":"${userController.userData.value.email}","bnb_address":"${userController.userData.value.bnbAddress}","authToken":"${userController.userData.value.jwtToken}"}&nftDetailId=${nftPackageModelCome.value.id}';
+
+    launchUrlMetamask(depositUrl);
+    isLoading1.value = false;
+// -----  ------
   }
+//   Future<void> buyBtnClick() async {
+//     if (nftPackageModelCome.value.purchased) {
+//       CommonMethod.showSuccessToast(msg: "Already Purchased", isSuccess: false);
+//       return;
+//     }
+
+//     bool result2 = await showdialogDeleteAccount2(
+//         "Message", "You want to buy this package.");
+//     if (result2 == false) return;
+//     final GlobalController globalController = Get.find();
+//     double mailBalance = await globalController.getUserBalance();
+
+//     if (mailBalance < getDoubleFromString(packageData.value.price)) {
+//       // low balance dialog deposit redirect
+//       //
+//       CommonMethod.showSuccessToast(
+//           msg: "You have insufficient balance", isSuccess: false);
+//       return;
+//     }
+//     // isLoading.value = true;
+//     // final Map res =
+//     //     await NetworkCalls.buyNftPackage(nftPackageModelCome.value.id);
+//     // if (res["success"]) {
+//     //   CommonMethod.showSuccessToast(msg: res['msg']);
+//     //   final NftPackagesController nftPackagesController = Get.find();
+//     //   Get.back();
+//     //   await nftPackagesController.refreshPage();
+//     // } else {
+//     //   showdialogApiError(res['msg']);
+//     // }
+
+// // ----- link ------
+//     isLoading1.value = true;
+//     final UserController userController = Get.find();
+//     if (userController.userData.value.jwtToken == "") {}
+
+//     String depositUrl =
+//         '${DioAPI.buyNowNftBaseUrl}{"id":${userController.userData.value.userId},"email":"${userController.userData.value.email}","bnb_address":"${userController.userData.value.bnbAddress}","authToken":"${userController.userData.value.jwtToken}"}&nftDetailId=${nftPackageModelCome.value.id}';
+
+//     launchUrlMetamask(depositUrl);
+//     isLoading1.value = false;
+// // -----  ------
+//     // isLoading.value = false;
+//   }
 }

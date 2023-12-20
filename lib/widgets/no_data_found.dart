@@ -52,7 +52,7 @@ Widget circleProgressIndCustomDialogBehv(
 }
 
 Widget noDataFound(
-    {String text = 'No Data Available',
+    {String text = 'No Record found',
     double? topPadding,
     bool isTopPadding = false}) {
   return Center(

@@ -19,7 +19,7 @@ bottomNavBarPagewidget(BottomNavBarController controller) {
         // showUnselectedLabels: true,
         // showSelectedLabels: true,
         // selectedFontSize: 0,
-        unselectedFontSize: 13,
+        unselectedFontSize: 11,
         showUnselectedLabels: true,
         selectedLabelStyle:
             StyleUtility.bottomTabTextStyle.copyWith(fontSize: 12),
@@ -33,7 +33,7 @@ bottomNavBarPagewidget(BottomNavBarController controller) {
           bottomNavBarItem(
               controller.bottomNavBarCurrentIndex.value, 1, "Activity"),
           bottomNavBarItem(
-              controller.bottomNavBarCurrentIndex.value, 2, "Leaderboard"),
+              controller.bottomNavBarCurrentIndex.value, 2, "Leaders Board"),
           bottomNavBarItem(
               controller.bottomNavBarCurrentIndex.value, 3, "Package Plan")
         ]),

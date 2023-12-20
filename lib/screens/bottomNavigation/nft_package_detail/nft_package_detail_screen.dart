@@ -17,23 +17,30 @@ class NFTDetailScreen extends StatelessWidget {
       appBar: appbarOnlyTitleCenter("NFT Details",
           centerTitle: false, isBackBtnShow: true),
       body: SafeArea(
-          child: Obx(
-        () => controller.isLoading.value
-            ? circleProgressIndCustom()
-            : SingleChildScrollView(
-                child: Padding(
-                  padding: EdgeInsets.all(8.w),
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.center,
-                    children: [
-                      sizedboxheight(10.h),
-                      nftDetailData(controller),
-                      sizedboxheight(30.h),
-                      recentPurchase(controller.packageHistoryList)
-                    ],
+          child: Stack(
+        children: [
+          Obx(
+            () => controller.isLoading.value
+                ? circleProgressIndCustom()
+                : SingleChildScrollView(
+                    child: Padding(
+                      padding: EdgeInsets.all(8.w),
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.center,
+                        children: [
+                          sizedboxheight(10.h),
+                          nftDetailData(controller),
+                          sizedboxheight(30.h),
+                          recentPurchase(controller.packageHistoryList)
+                        ],
+                      ),
+                    ),
                   ),
-                ),
-              ),
+          ),
+          Obx(() => controller.isLoading1.value
+              ? circleProgressIndCustomDialogBehv()
+              : Container())
+        ],
       )),
     );
   }

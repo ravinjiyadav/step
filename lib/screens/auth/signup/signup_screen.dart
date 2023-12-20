@@ -47,18 +47,13 @@ class SignUpSceen extends StatelessWidget {
                     children: [
                       sizedboxheight(20),
                       signupHeaderText(),
-                      Column(
-                        children: [
-                          sizedboxheight(10),
-                          // pleaseConnectWithMetamaskBtn(controller),
-                        ],
-                      ),
+                      sizedboxheight(20),
+                      pleaseConnectWithMetamaskBtn(controller),
                       Form(
                           key: controller.signupformKey,
                           child: SingleChildScrollView(
                             child: Column(
                               children: [
-                                pleaseConnectWithMetamaskBtn(controller),
                                 sizedboxheight(20),
 
                                 emailTextFieldSignup(controller),

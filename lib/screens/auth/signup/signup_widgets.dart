@@ -40,19 +40,25 @@ Widget signupHeaderText() {
 //   );
 // }
 Widget pleaseConnectWithMetamaskBtn(SignUpController controller) {
-  return Row(
-    mainAxisAlignment: MainAxisAlignment.center,
-    children: [
-      SizedBox(
-        width: 27.w,
-        height: 24.h,
-        child: Image.asset(ImageUtility.metamask),
-      ),
-      sizedboxWidth(5),
-      textButtonCustom(" Disconnet Metamask ", onPressed: () {
-        Routes.connectWalletScreen();
-      })
-    ],
+  return Container(
+    margin: EdgeInsets.symmetric(horizontal: 20.w),
+    padding: EdgeInsets.symmetric(horizontal: 0, vertical: 5.h),
+    decoration: BoxDecoration(
+        border: borderCustom(), borderRadius: borderRadiuscircular(8.r)),
+    child: Row(
+      mainAxisAlignment: MainAxisAlignment.center,
+      children: [
+        SizedBox(
+          width: 27.w,
+          height: 24.h,
+          child: Image.asset(ImageUtility.metamask),
+        ),
+        sizedboxWidth(5),
+        textButtonCustom(" Disconnet Metamask ", onPressed: () {
+          Routes.connectWalletScreen();
+        })
+      ],
+    ),
   );
 }
 

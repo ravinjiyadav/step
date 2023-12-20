@@ -10,7 +10,7 @@ class RewardLevelScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: appbarOnlyTitleCenter('Loyalty Bonus',
+      appBar: appbarOnlyTitleCenter('Walkers Loyalty Program',
           isBackBtnShow: true, centerTitle: false),
       body: rewardLevelListview(controller),
     );

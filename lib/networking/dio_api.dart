@@ -96,6 +96,8 @@ class DioAPI {
 
   static String depositeBaseUrl =
       "https://metamask.app.link/dapp/espsofttechnologies.com/stepmint/mntDespositFromMobile.html?data="; // redirect metamask browser
+  static String buyNowNftBaseUrl =
+      "https://metamask.app.link/dapp/espsofttechnologies.com/stepmint/buyNow.html?data="; // redirect metamask browser
 
   static String subsciptionClaimBaseUrlUnMinted =
       "https://metamask.app.link/dapp/espsofttechnologies.com/stepmint/mintingDetail.html?data="; // redirect metamask browser

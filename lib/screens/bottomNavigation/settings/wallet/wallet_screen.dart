@@ -3,6 +3,7 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
 import 'package:step_app/screens/bottomNavigation/settings/wallet/wallet_controller.dart';
 import 'package:step_app/screens/bottomNavigation/settings/wallet/wallet_widget.dart';
+import 'package:step_app/utilities/color_utility.dart';
 import 'package:step_app/utilities/const_funtions.dart';
 import 'package:step_app/utilities/image_utility.dart';
 import 'package:step_app/utilities/style_utility.dart';
@@ -59,10 +60,18 @@ class WalletScreen extends StatelessWidget {
                                 ),
                               ),
                               sizedboxheight(24.h),
-                              Align(
-                                alignment: Alignment.centerLeft,
+                              Container(
+                                width: getWidth(),
+                                padding: EdgeInsets.all(8.sp),
+                                decoration: BoxDecoration(
+                                  gradient: LinearGradient(
+                                      colors: ColorUtility
+                                          .borderButtonColor20opacity),
+                                  borderRadius: BorderRadius.circular(6.sp),
+                                ),
                                 child: Text(
                                   "Statistics",
+                                  textAlign: TextAlign.center,
                                   style: StyleUtility.ts16white400SoroFBF8FF,
                                 ),
                               ),

@@ -56,8 +56,8 @@ class _SettingScreenState extends State<SettingScreen> {
             //            /stepApi/user/showsteplevelreward
             SettingTileWidget(
               index: 0,
-              title: "Loyalty Bonus",
-              image: ImageUtility.howToStartIcon,
+              title: "Walkers Loyalty Program",
+              image: ImageUtility.walkersLoyaltyProgram,
               onTap: () {
                 Routes.rewardLevelShow();
               },
