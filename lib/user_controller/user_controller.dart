@@ -64,6 +64,18 @@ class UserController extends GetxController {
     Routes.bottomBarScreen();
   }
 
+  Future<void> updateEmailUserData(String email) async {
+    print('run222');
+    SharedPreferences pref = await SharedPreferences.getInstance();
+    final String userDataString = pref.getString("userData") ?? "{}";
+
+    final Map userData1 = jsonDecode(userDataString);
+    print('run333');
+    userData1['email'] = email;
+
+    await setUserData(userData1);
+  }
+
   Future<void> userLogout(String msg,
       {isfcmApiRun = true, bool isTostShow = true}) async {
     SharedPreferences pref = await SharedPreferences.getInstance();

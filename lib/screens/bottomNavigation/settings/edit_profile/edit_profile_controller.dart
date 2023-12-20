@@ -48,10 +48,13 @@ class EditProfileController extends GetxController {
     isLoading.value = false;
   }
 
+  RxString oldEmail = ''.obs;
+
   initializeUserData() {
     firstNameController.text = userProfileData.value.firstName;
     lastNameController.text = userProfileData.value.lastName;
     emailController.text = userProfileData.value.email;
+    oldEmail.value = userProfileData.value.email;
     bioController.text = userProfileData.value.bio;
   }
 
@@ -78,23 +81,8 @@ class EditProfileController extends GetxController {
   Future<void> updateBtnClick() async {
     if (!profileformKey.currentState!.validate()) return;
 
-    // if (emailController.text == userProfileData.value.oldEmail) {
-    //   CommonMethod.showSuccessToast(msg: "you can update email only one time" , isSuccess: false);
-    // }
-
-    //    dio.MultipartFile? multipartFileProfilePic;
-    // if (selectImagePath.value != '') {
-    //   multipartFileProfilePic = await dio.MultipartFile.fromFile(
-    //     selectImagePath.value,
-    //     filename: basename(selectImagePath.value),
-    //   );
-    // }
-
     dio.MultipartFile? multipartFileProfilePic;
     if (selectImagePath.value != '') {
-      // XFile profileFile = XFile(selectImagePath.value);
-
-// pppppplatinx
       final mimeType =
           lookupMimeType(selectImagePath.value) ?? 'image/jpeg'; // 'image/jpeg'
       List mediaType = mimeType.split('/');
@@ -102,21 +90,6 @@ class EditProfileController extends GetxController {
           selectImagePath.value,
           filename: basename(selectImagePath.value),
           contentType: MediaType(mediaType[0], mediaType[1]));
-
-      // abimanu
-      //       String fileName = profileFile.path.split('/').last;
-      // String fileExtension = fileName.split('.').last; // Extract file extension
-      // multipartFileProfilePic = await dio.MultipartFile.fromFile(
-      //   selectImagePath.value,
-      //   filename: basename(selectImagePath.value),
-      //   contentType: MediaType('image', fileExtension), // Pass the content type
-      // );
-
-      // working without extension
-      // multipartFileProfilePic = await dio.MultipartFile.fromFile(
-      //   selectImagePath.value,
-      //   filename: basename(selectImagePath.value),
-      // );
     }
 
     isLoading.value = false;
@@ -124,10 +97,10 @@ class EditProfileController extends GetxController {
     final UserController userController = Get.find();
     final Map<String, dynamic> rawData = {
       "user_id": userController.userData.value.userId,
-      "first_name": firstNameController.text,
-      "last_name": lastNameController.text,
-      "email": emailController.text,
-      "bio": bioController.text,
+      "first_name": firstNameController.text.trim(),
+      "last_name": lastNameController.text.trim(),
+      "email": emailController.text.trim(),
+      "bio": bioController.text.trim(),
       "profile_pic": multipartFileProfilePic ?? "",
       "old_profile_pic": userProfileData.value.profilePicName,
       "whichquerytorun": emailController.text == userProfileData.value.email
@@ -145,8 +118,16 @@ class EditProfileController extends GetxController {
 
     if (res["success"]) {
       await CommonMethod.showSuccessToast(msg: res["msg"]);
-      refreshPage();
-      Routes.bottomBarScreen();
+      // await refreshPage();
+      print(
+          'email changed ---->${oldEmail.value != emailController.text.trim()}');
+      if (oldEmail.value != emailController.text.trim()) {
+        // means email changed
+        final UserController userController = Get.find();
+        userController.userLogout("Please Login Again!");
+      } else {
+        Routes.bottomBarScreen();
+      }
     } else {
       showdialogApiError(res["msg"]);
     }

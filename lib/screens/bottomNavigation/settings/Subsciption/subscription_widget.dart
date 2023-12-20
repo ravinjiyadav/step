@@ -15,128 +15,125 @@ import 'package:step_app/widgets/snakbar_toast.dart';
 
 Widget subscriptionWidget(
     SubscriptionController controller, List<MyplanSubscription> packageList) {
-  return Obx(() => Expanded(
-      child: packageList.isEmpty
-          ? noDataFound()
-          : SingleChildScrollView(
-              child: Container(
-                padding: EdgeInsets.all(6.w),
-                decoration: BoxDecoration(
-                  border: Border.all(
-                      color: ColorUtility.colorFFFFF.withOpacity(0.50),
-                      width: 0.2),
-                ),
-                child: Wrap(
-                  alignment: WrapAlignment.spaceBetween,
-                  runSpacing: 15.h,
-                  spacing: 10.w,
-                  crossAxisAlignment: WrapCrossAlignment.end,
-                  children:
-                      packageList.map((MyplanSubscription mySubscriptionModel) {
-                    var capacity1 = double.parse(mySubscriptionModel.capacity);
+  return Obx(() => packageList.isEmpty
+      ? noDataFound()
+      : SingleChildScrollView(
+          child: Container(
+            padding: EdgeInsets.all(6.w),
+            decoration: BoxDecoration(
+              border: Border.all(
+                  color: ColorUtility.colorFFFFF.withOpacity(0.50), width: 0.2),
+            ),
+            child: Wrap(
+              alignment: WrapAlignment.spaceBetween,
+              runSpacing: 15.h,
+              spacing: 10.w,
+              crossAxisAlignment: WrapCrossAlignment.end,
+              children:
+                  packageList.map((MyplanSubscription mySubscriptionModel) {
+                var capacity1 = double.parse(mySubscriptionModel.capacity);
 
-                    return Container(
-                      width: getWidth(),
-                      padding: EdgeInsets.all(8.w),
-                      decoration: BoxDecoration(
-                          color: ColorUtility.bgColor,
-                          border: Border.all(
-                              color: ColorUtility.colorFFFFF.withOpacity(0.10)),
-                          gradient: LinearGradient(
-                              colors: ColorUtility.borderButtonColor),
-                          borderRadius: borderRadiuscircular(8.r)),
-                      child: Column(
-                        mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                return Container(
+                  width: getWidth(),
+                  padding: EdgeInsets.all(8.w),
+                  decoration: BoxDecoration(
+                      color: ColorUtility.bgColor,
+                      border: Border.all(
+                          color: ColorUtility.colorFFFFF.withOpacity(0.10)),
+                      gradient: LinearGradient(
+                          colors: ColorUtility.borderButtonColor),
+                      borderRadius: borderRadiuscircular(8.r)),
+                  child: Column(
+                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                    children: [
+                      Container(
+                        width: getWidth(),
+                        height: 200.h,
+                        decoration: BoxDecoration(
+                            border: borderCustom(),
+                            gradient: LinearGradient(
+                                colors: ColorUtility.borderColor30opacity),
+                            borderRadius: borderRadiuscircular(6.r)),
+                        child: CachedNetworkImage(
+                            width: getWidth(0.443),
+                            height: getHeight(0.17),
+                            fit: BoxFit.contain,
+                            placeholder: (context, url) => const Center(
+                                child: CircularProgressIndicator()),
+                            errorWidget: (context, url, error) => const Icon(
+                                  Icons.error,
+                                  color: Colors.grey,
+                                  size: 40,
+                                ),
+                            imageUrl: DioAPI.imageBaseURLNft +
+                                mySubscriptionModel.image),
+                      ),
+                      sizedboxheight(20.0),
+                      Column(
                         children: [
-                          Container(
-                            width: getWidth(),
-                            height: 200.h,
-                            decoration: BoxDecoration(
-                                border: borderCustom(),
-                                gradient: LinearGradient(
-                                    colors: ColorUtility.borderColor30opacity),
-                                borderRadius: borderRadiuscircular(6.r)),
-                            child: CachedNetworkImage(
-                                width: getWidth(0.443),
-                                height: getHeight(0.17),
-                                fit: BoxFit.contain,
-                                placeholder: (context, url) => const Center(
-                                    child: CircularProgressIndicator()),
-                                errorWidget: (context, url, error) =>
-                                    const Icon(
-                                      Icons.error,
-                                      color: Colors.grey,
-                                      size: 40,
+                          commanDataContainerSubscription(
+                              mySubscriptionModel.name,
+                              '\$${mySubscriptionModel.priceUSD}'),
+                          sizedboxheight(8.h),
+                          commanDataContainerSubscription(
+                              "Unique NFT id", mySubscriptionModel.uniqueId),
+                          sizedboxheight(8.h),
+                          commanDataContainerSubscription(
+                              "price", "${mySubscriptionModel.priceMNT}MNT"),
+                          sizedboxheight(8.h),
+                          commanDataContainerSubscription('Capacity(Steps)',
+                              (capacity1.toInt()).toString()),
+                          sizedboxheight(8.h),
+                          commanDataContainerSubscription(
+                              "Validity", mySubscriptionModel.expiryDate),
+                          sizedboxheight(8.h),
+                          commanDataContainerSubscription("Per Day Reward",
+                              "upto ${mySubscriptionModel.rewardPercent}%"),
+                          // sizedboxheight(8.h),
+                          // commanDataContainerSubscription(
+                          //     "Per Month Reward",
+                          //     "${mySubscriptionModel.perMonthReward}%"),
+                          mySubscriptionModel.isminted == 1
+                              ? Column(
+                                  children: [
+                                    sizedboxheight(8.h),
+                                    commanDataContainerSubscription(
+                                      "NFT Number",
+                                      mySubscriptionModel.packagePlanId
+                                          .toString(),
                                     ),
-                                imageUrl: DioAPI.imageBaseURLNft +
-                                    mySubscriptionModel.image),
-                          ),
-                          sizedboxheight(20.0),
-                          Column(
-                            children: [
-                              commanDataContainerSubscription(
-                                  mySubscriptionModel.name,
-                                  '\$${mySubscriptionModel.priceUSD}'),
-                              sizedboxheight(8.h),
-                              commanDataContainerSubscription("Unique NFT id",
-                                  mySubscriptionModel.uniqueId),
-                              sizedboxheight(8.h),
-                              commanDataContainerSubscription("price",
-                                  "${mySubscriptionModel.priceMNT}MNT"),
-                              sizedboxheight(8.h),
-                              commanDataContainerSubscription('Capacity(Steps)',
-                                  (capacity1.toInt()).toString()),
-                              sizedboxheight(8.h),
-                              commanDataContainerSubscription(
-                                  "Validity", mySubscriptionModel.expiryDate),
-                              sizedboxheight(8.h),
-                              commanDataContainerSubscription("Per Day Reward",
-                                  "upto ${mySubscriptionModel.rewardPercent}%"),
-                              // sizedboxheight(8.h),
-                              // commanDataContainerSubscription(
-                              //     "Per Month Reward",
-                              //     "${mySubscriptionModel.perMonthReward}%"),
-                              mySubscriptionModel.isminted == 1
-                                  ? Column(
-                                      children: [
-                                        sizedboxheight(8.h),
-                                        commanDataContainerSubscription(
-                                          "NFT Number",
-                                          mySubscriptionModel.packagePlanId
-                                              .toString(),
-                                        ),
-                                        sizedboxheight(8.h),
-                                        commanDataContainerSubscription(
-                                            "Minting Status",
-                                            mySubscriptionModel.trxHash,
-                                            isCopy: true),
-                                        sizedboxheight(12.h),
-                                        noteSubscriptionText(
-                                            "Note",
-                                            "NFT minting takes a bit of time to show up in our system. Once it's done, use this Contract Address",
-                                            "0x8c5b729a01e4fF2Ec19B3C900b227e8885413921",
-                                            "to bring it in, and put your NFT Number i.e for this Nft its (3) into your Metamask wallet. Thanks for your patience!")
-                                      ],
-                                    )
-                                  : Container(),
-                              sizedboxheight(8.h),
-                              mySubscriptionModel.isminted == 0
-                                  ? CustomButton(
-                                      buttonText: "Claim",
-                                      onTap: () {
-                                        controller
-                                            .claimBtnClick(mySubscriptionModel);
-                                      })
-                                  : Container()
-                            ],
-                          ),
+                                    sizedboxheight(8.h),
+                                    commanDataContainerSubscription(
+                                        "Minting Status",
+                                        mySubscriptionModel.trxHash,
+                                        isCopy: true),
+                                    sizedboxheight(12.h),
+                                    noteSubscriptionText(
+                                        "Note",
+                                        "NFT minting takes a bit of time to show up in our system. Once it's done, use this Contract Address",
+                                        "0x8c5b729a01e4fF2Ec19B3C900b227e8885413921",
+                                        "to bring it in, and put your NFT Number i.e for this Nft its (3) into your Metamask wallet. Thanks for your patience!")
+                                  ],
+                                )
+                              : Container(),
+                          sizedboxheight(8.h),
+                          mySubscriptionModel.isminted == 0
+                              ? CustomButton(
+                                  buttonText: "Claim",
+                                  onTap: () {
+                                    controller
+                                        .claimBtnClick(mySubscriptionModel);
+                                  })
+                              : Container()
                         ],
                       ),
-                    );
-                  }).toList(),
-                ),
-              ),
-            )));
+                    ],
+                  ),
+                );
+              }).toList(),
+            ),
+          ),
+        ));
 }
 
 Widget commanDataContainerSubscription(String firstText, String secondText,

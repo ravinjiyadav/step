@@ -9,6 +9,7 @@ class ActivitiesController extends GetxController {
   Rx<ActivityTab> tabSelected = ActivityTab.week.obs;
 
   refreshPage() async {
+    print('run1a');
     await getActivityWeekMonthlyApi();
   }
 

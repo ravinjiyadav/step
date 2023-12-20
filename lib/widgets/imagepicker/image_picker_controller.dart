@@ -42,8 +42,8 @@ class ImagePickerController extends GetxController {
 
     await Future.delayed(const Duration(seconds: 2));
     if (pickedFile == null) {
-      Get.snackbar('Error'.tr, 'No image Clicked',
-          snackPosition: SnackPosition.BOTTOM);
+      // Get.snackbar('Error'.tr, 'No image Clicked',
+      //     snackPosition: SnackPosition.BOTTOM);
       isLoad.value = false;
       return '';
     }
@@ -94,7 +94,7 @@ class ImagePickerController extends GetxController {
 
     await Future.delayed(const Duration(seconds: 1));
     if (pickedFile == null) {
-      Get.snackbar('Error'.tr, 'No image Clicked');
+      // Get.snackbar('Error'.tr, 'No image Clicked');
       return '';
     }
     XFile? xFile = pickedFile;

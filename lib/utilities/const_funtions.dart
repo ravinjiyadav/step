@@ -181,7 +181,7 @@ Widget noteTextWidget(String title, String value) {
     children: [
       Text(
         "$title : ",
-        style: StyleUtility.ts14white400Soro,
+        style: StyleUtility.ts14white400Soro.copyWith(height: 0.9),
       ),
       Expanded(
         child: Text(

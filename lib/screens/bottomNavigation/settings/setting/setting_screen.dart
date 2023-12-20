@@ -53,14 +53,14 @@ class _SettingScreenState extends State<SettingScreen> {
                 Routes.howItWorkScreen();
               },
             ),
-            SettingTileWidget(
-              index: 4,
-              title: "Edit Profile",
-              image: ImageUtility.profileIcon,
-              onTap: () {
-                Routes.editProfileScreen();
-              },
-            ),
+            // SettingTileWidget(
+            //   index: 4,
+            //   title: "Edit Profile",
+            //   image: ImageUtility.profileIcon,
+            //   onTap: () {
+            //     Routes.editProfileScreen();
+            //   },
+            // ),
             SettingTileWidget(
               index: 2,
               title: "Wallet",
@@ -91,6 +91,22 @@ class _SettingScreenState extends State<SettingScreen> {
               image: ImageUtility.stepRewardIcon,
               onTap: () {
                 Routes.stepRewardHistory();
+              },
+            ),
+            SettingTileWidget(
+              index: 0,
+              title: "Walkers Loyalty Program",
+              image: ImageUtility.walkersLoyaltyProgram,
+              onTap: () {
+                Routes.rewardLevelShow();
+              },
+            ),
+            SettingTileWidget(
+              index: 18,
+              title: "Subscription",
+              image: ImageUtility.buyFitnessAccessoriesIcon,
+              onTap: () {
+                Routes.subscription();
               },
             ),
             SettingTileWidget(
@@ -131,22 +147,6 @@ class _SettingScreenState extends State<SettingScreen> {
               image: ImageUtility.buyFitnessAccessoriesIcon,
               onTap: () {
                 Routes.buyYourFitnessAccessories();
-              },
-            ),
-            SettingTileWidget(
-              index: 0,
-              title: "Walkers Loyalty Program",
-              image: ImageUtility.walkersLoyaltyProgram,
-              onTap: () {
-                Routes.rewardLevelShow();
-              },
-            ),
-            SettingTileWidget(
-              index: 18,
-              title: "Subscription",
-              image: ImageUtility.buyFitnessAccessoriesIcon,
-              onTap: () {
-                Routes.subscription();
               },
             ),
             SettingTileWidget(
