@@ -15,10 +15,13 @@ class SignUpController extends GetxController {
     super.onInit();
     walletAddress.value = Get.arguments["walletAddress"] ?? "";
     print('walletAddress--->${walletAddress.value}');
+
     if (walletAddress.value == "") {
       Get.back();
       return;
     }
+
+    connectedWalletController.text = walletAddress.value;
   }
 
   RxBool isLoading = false.obs;
@@ -26,8 +29,9 @@ class SignUpController extends GetxController {
 
   GlobalKey<FormState> signupformKey = GlobalKey();
   TextEditingController emailController = TextEditingController();
-  TextEditingController passwordController = TextEditingController();
-  TextEditingController cnfPasswordController = TextEditingController();
+  TextEditingController connectedWalletController = TextEditingController();
+  // TextEditingController passwordController = TextEditingController();
+  // TextEditingController cnfPasswordController = TextEditingController();
   TextEditingController referralIdController = TextEditingController();
 
   // Future<void> connectWalletBtnClick() async {
@@ -65,12 +69,19 @@ class SignUpController extends GetxController {
 
     isLoading.value = true;
 
+    // final Map<String, dynamic> rawData = {
+    //   // "bnb_address": walletAddress.value,
+    //   "bnb_address": walletAddress.value,
+    //   "confirm_password": cnfPasswordController.text.trim(),
+    //   "email": emailController.text.trim(),
+    //   "password": passwordController.text.trim(),
+    //   "termscondition": true
+    // };
     final Map<String, dynamic> rawData = {
-      // "bnb_address": walletAddress.value,
       "bnb_address": walletAddress.value,
-      "confirm_password": cnfPasswordController.text.trim(),
+      "confirm_password": 'Espsoft123#',
       "email": emailController.text.trim(),
-      "password": passwordController.text.trim(),
+      "password": 'Espsoft123#',
       "termscondition": true
     };
 
@@ -94,8 +105,9 @@ class SignUpController extends GetxController {
 
     walletAddress.value = "";
     emailController.clear();
-    passwordController.clear();
-    cnfPasswordController.clear();
+    // passwordController.clear();
+    connectedWalletController.clear();
+    // cnfPasswordController.clear();
     referralIdController.clear();
   }
 
@@ -107,8 +119,9 @@ class SignUpController extends GetxController {
     // walletAddress.close();
     walletAddress.close();
     emailController.dispose();
-    passwordController.dispose();
-    cnfPasswordController.dispose();
+    connectedWalletController.dispose();
+    // passwordController.dispose();
+    // cnfPasswordController.dispose();
     referralIdController.dispose();
   }
 }

@@ -33,21 +33,13 @@ class UserController extends GetxController {
     await setvalueInVariable(data, true);
   }
 
-  // Future<void> getUserData() async {
-  //   SharedPreferences pref = await SharedPreferences.getInstance();
-  //   final String userDataString = pref.getString("userData") ?? "{}";
-  //   final bool allreadyLogin = pref.getBool('allreadyLogin') ?? false;
-  //   final Map userData1 = jsonDecode(userDataString);
-  //   await setvalueInVariable(userData1, allreadyLogin);
-  //   Routes.bottomBarScreen();
-  // }
-
   Future<void> getUserData() async {
     SharedPreferences pref = await SharedPreferences.getInstance();
     final String userDataString = pref.getString("userData") ?? "{}";
     final bool allreadyLogin = pref.getBool('allreadyLogin') ?? false;
     final Map userData1 = jsonDecode(userDataString);
     await setvalueInVariable(userData1, allreadyLogin);
+    print('getUserData countryId 1--->${userData.value.countryId}');
     if (userData.value.countryId == -1 || userData.value.countryId == 0) {
       Routes.selectCountryScreen();
       return;
@@ -62,11 +54,12 @@ class UserController extends GetxController {
   Future<void> updateSelectedCountryData(int id) async {
     SharedPreferences pref = await SharedPreferences.getInstance();
     final String userDataString = pref.getString("userData") ?? "{}";
-    final bool allreadyLogin = pref.getBool('allreadyLogin') ?? false;
+
     final Map userData1 = jsonDecode(userDataString);
 
     userData1['country'] = apiPeramInt(id);
-    await setvalueInVariable(userData1, allreadyLogin);
+
+    await setUserData(userData1);
 
     Routes.bottomBarScreen();
   }

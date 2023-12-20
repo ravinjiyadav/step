@@ -181,6 +181,11 @@ class NetworkCalls {
     return await getRequest(path);
   }
 
+  static Future<Map> showsteplevelreward() async {
+    const String path = "/showsteplevelreward";
+    return await getRequest(path);
+  }
+
   static Future<Map> referralHistory() async {
     const String path = "/showreferralORmatchingbonushistory?type=1";
     return await getRequest(path);

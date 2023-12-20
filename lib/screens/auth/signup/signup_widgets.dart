@@ -1,16 +1,22 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:step_app/routes/app_routes.dart';
 import 'package:step_app/screens/auth/signup/signup_controller.dart';
+import 'package:step_app/utilities/const_funtions.dart';
+import 'package:step_app/utilities/image_utility.dart';
 import 'package:step_app/utilities/style_utility.dart';
 import 'package:step_app/utilities/textfield.dart';
 import 'package:step_app/widgets/buttons/custom_button.dart';
+import 'package:step_app/widgets/testbutton.dart';
 import 'package:step_app/widgets/textfield/validations_field.dart';
 
 Widget signupHeaderText() {
   return Text(
-    "Register With Us",
+    // "Register With Us",
+    "Please fill in the details below",
+    textAlign: TextAlign.center,
     style: StyleUtility.headerTextStyle
-        .copyWith(fontSize: 24.sp, fontWeight: FontWeight.w600),
+        .copyWith(fontSize: 20.sp, fontWeight: FontWeight.w600),
   );
 }
 
@@ -33,6 +39,22 @@ Widget signupHeaderText() {
 //     ],
 //   );
 // }
+Widget pleaseConnectWithMetamaskBtn(SignUpController controller) {
+  return Row(
+    mainAxisAlignment: MainAxisAlignment.center,
+    children: [
+      SizedBox(
+        width: 27.w,
+        height: 24.h,
+        child: Image.asset(ImageUtility.metamask),
+      ),
+      sizedboxWidth(5),
+      textButtonCustom(" Disconnet Metamask ", onPressed: () {
+        Routes.connectWalletScreen();
+      })
+    ],
+  );
+}
 
 Widget emailTextFieldSignup(SignUpController controller) {
   return SimpleTextField(
@@ -45,28 +67,40 @@ Widget emailTextFieldSignup(SignUpController controller) {
       hintText: "Enter Your Email Address");
 }
 
-Widget passwordTextFieldSignUp(SignUpController controller) {
+Widget connectedWalletTextFieldSignup(SignUpController controller) {
   return SimpleTextField(
-      inputTextHeader: "Password",
+      inputTextHeader: "Connected Wallet",
+
       // star: false,
-      validators: validatePassword,
-      controller: controller.passwordController,
+      // validators: validateEmail,
+      controller: controller.connectedWalletController,
       // fillColor: Colors.white,
-      hintText: "Enter Password");
+      readOnly: true,
+      hintText: "Wallet Address");
 }
 
-Widget cnfPasswordTextFieldSignUp(SignUpController controller) {
-  return SimpleTextField(
-      inputTextHeader: "Confirm Password",
-      // star: false,
-      validators: (val) {
-        return validateCnfPassword(controller.passwordController.text,
-            controller.cnfPasswordController.text);
-      },
-      controller: controller.cnfPasswordController,
-      // fillColor: Colors.white,
-      hintText: "Enter Confirm Password");
-}
+// Widget passwordTextFieldSignUp(SignUpController controller) {
+//   return SimpleTextField(
+//       inputTextHeader: "Password",
+//       // star: false,
+//       validators: validatePassword,
+//       controller: controller.passwordController,
+//       // fillColor: Colors.white,
+//       hintText: "Enter Password");
+// }
+
+// Widget cnfPasswordTextFieldSignUp(SignUpController controller) {
+//   return SimpleTextField(
+//       inputTextHeader: "Confirm Password",
+//       // star: false,
+//       validators: (val) {
+//         return validateCnfPassword(controller.passwordController.text,
+//             controller.cnfPasswordController.text);
+//       },
+//       controller: controller.cnfPasswordController,
+//       // fillColor: Colors.white,
+//       hintText: "Enter Confirm Password");
+// }
 
 Widget referralIdTextFieldSignUp(SignUpController controller) {
   return SimpleTextField(
@@ -80,7 +114,7 @@ Widget referralIdTextFieldSignUp(SignUpController controller) {
 
 Widget connectWalletBtnSignup(SignUpController controller) {
   return CustomButton(
-    buttonText: "Register",
+    buttonText: "Submit",
     onTap: () async {
       await controller.signupBtnClick();
     },

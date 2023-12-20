@@ -2,6 +2,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
+import 'package:step_app/routes/app_routes.dart';
 import 'package:step_app/screens/auth/connect%20wallet/connectwallet_controller.dart';
 import 'package:step_app/screens/auth/connect%20wallet/connectwallet_widgets.dart';
 import 'package:step_app/utilities/const_funtions.dart';
@@ -32,10 +33,10 @@ class ConnectWalletScreen extends StatelessWidget with LoginScreenWidgets {
                   mainAxisAlignment: MainAxisAlignment.end,
                   children: [
                     logoContentLogin(),
-                    SizedBox(height: 170.h),
+                    SizedBox(height: 100.h),
                     walletSignupBtn(controller),
                     SizedBox(
-                      height: 16.h,
+                      height: 76.h,
                     ),
                     checkboxTermsPolicyWidget(controller),
                     SizedBox(

@@ -37,18 +37,18 @@ class ReferralSystemScreen extends StatelessWidget {
                               sizedboxheight(15),
                               Column(
                                 children: [
-                                  rowGradientContainer(
-                                      "1", "Refer Your Friends"),
+                                  rowGradientContainer("1",
+                                      "Refer your friends to join Stepmint."),
                                   SizedBox(
                                     height: 8.h,
                                   ),
-                                  rowGradientContainer(
-                                      "2", "They Purchase Plan"),
+                                  rowGradientContainer("2",
+                                      "Guide them to purchase any suitable package."),
                                   SizedBox(
-                                   height: 8.h,
+                                    height: 8.h,
                                   ),
-                                  rowGradientContainer(
-                                      "3", "You Start Earning")
+                                  rowGradientContainer("3",
+                                      "Earn rewards for your successful referrals.")
                                 ],
                               ),
                               sizedboxheight(24),

@@ -44,29 +44,19 @@ class SplashScreenController extends GetxController {
       if (Platform.isAndroid) {
         if (newVersionModelData.value.androidVersion ==
             DioAPI.androidAppVersion) {
-          _redirect(3000);
+          _redirect(2000);
           return;
         } else {
-          print('run11111');
           await showdialogUpdateAppAvilable(
               "Update App",
               newVersionModelData.value.msg,
               newVersionModelData.value.androidAppLink);
         }
-        // if (DioAPI.appId == 1) {
-        //   // mr mint
-
-        // } else if (DioAPI.appId == 2) {
-        //   // premium future
-        // } else if (DioAPI.appId == 3) {
-        //   // shubham
-        // }
       } else {
         if (newVersionModelData.value.iosVersion == DioAPI.iosAppVersion) {
-          _redirect(3000);
+          _redirect(2000);
           return;
         } else {
-          print('run11111');
           await showdialogUpdateAppAvilable(
               "Update App",
               newVersionModelData.value.msg,

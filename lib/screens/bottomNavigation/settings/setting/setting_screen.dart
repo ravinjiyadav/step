@@ -53,6 +53,15 @@ class _SettingScreenState extends State<SettingScreen> {
                 Routes.howItWorkScreen();
               },
             ),
+            //            /stepApi/user/showsteplevelreward
+            SettingTileWidget(
+              index: 0,
+              title: "Reward Level",
+              image: ImageUtility.howToStartIcon,
+              onTap: () {
+                Routes.rewardLevelShow();
+              },
+            ),
             SettingTileWidget(
               index: 4,
               title: "Edit Profile",

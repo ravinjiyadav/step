@@ -91,6 +91,8 @@ class DioAPI {
 
   static String privacyPolicyUrl =
       "https://espsofttechnologies.com/stepmint/privacypolicy";
+  static String howItIsWorkUrl =
+      "https://espsofttechnologies.com/stepmint/stepmint_mobile";
 
   static String depositeBaseUrl =
       "https://metamask.app.link/dapp/espsofttechnologies.com/stepmint/mntDespositFromMobile.html?data="; // redirect metamask browser

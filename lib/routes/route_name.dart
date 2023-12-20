@@ -10,6 +10,7 @@ class RouteName {
   static const String settingScreen = "/settingScreen";
   // static const String termConditionScreen = "/termConditionScreen";
   static const String howItWorkScreen = "/howItWorkScreen";
+  static const String rewardLevelShow = "/rewardLevelShow";
   // static const String privacyPolicyScreen = "/PrivacyPolicyScreen";
   static const String referralSystemScreen = "/ReferralSystemScreen";
   static const String matchingBonusScreen = "/matchingBonusScreen";

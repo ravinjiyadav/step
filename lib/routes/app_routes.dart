@@ -12,6 +12,7 @@ import 'package:step_app/bindings/htmlview_binding.dart';
 import 'package:step_app/bindings/matching_bonous_binding.dart';
 import 'package:step_app/bindings/referral_system_bindings.dart';
 import 'package:step_app/bindings/nft_detail_binding.dart';
+import 'package:step_app/bindings/rewarl_level_binding.dart';
 import 'package:step_app/bindings/select_country_binding.dart';
 import 'package:step_app/bindings/setting_bindings.dart';
 import 'package:step_app/bindings/signup_binding.dart';
@@ -40,6 +41,7 @@ import 'package:step_app/screens/bottomNavigation/settings/help%20support/help_a
 import 'package:step_app/screens/bottomNavigation/settings/howItWork/how_it_work_screen.dart';
 import 'package:step_app/screens/bottomNavigation/settings/matching_bonus/matching_bonus_screen.dart';
 import 'package:step_app/screens/bottomNavigation/settings/referralSystem/referral_system_screen.dart';
+import 'package:step_app/screens/bottomNavigation/settings/reward%20level/reward_level_screen.dart';
 import 'package:step_app/screens/bottomNavigation/settings/setting/setting_screen.dart';
 import 'package:step_app/screens/auth/splash/splash_screen.dart';
 import 'package:step_app/routes/route_name.dart';
@@ -126,10 +128,17 @@ class Routes {
       showCupertinoParallax: true,
     ),
     GetPage(
-      name: RouteName.howItWorkScreen,
-      page: () => const HowItWorkScreen(),
+      name: RouteName.rewardLevelShow,
+      page: () => RewardLevelScreen(),
       popGesture: true,
-      // binding: LoginBinding(),
+      binding: RewardLevelBindings(),
+      showCupertinoParallax: true,
+    ),
+    GetPage(
+      name: RouteName.howItWorkScreen,
+      page: () => WebViewScreen(),
+      popGesture: true,
+      binding: WebViewBinding(PageType.howItIsWork),
       showCupertinoParallax: true,
     ),
     GetPage(
@@ -285,6 +294,10 @@ class Routes {
 
   static Future<void> howItWorkScreen() async {
     return await Get.toNamed(RouteName.howItWorkScreen);
+  }
+
+  static Future<void> rewardLevelShow() async {
+    return await Get.toNamed(RouteName.rewardLevelShow);
   }
 
   // static Future<void> privacyPolicyScreen() async {

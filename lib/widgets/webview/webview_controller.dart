@@ -30,6 +30,9 @@ class WebViewScreenController extends GetxController {
     } else if (pageType == PageType.privecyPolicyWebview) {
       appbarTitle.value = "Privacy Policy";
       webviewUrl = DioAPI.privacyPolicyUrl;
+    } else if (pageType == PageType.howItIsWork) {
+      appbarTitle.value = "How Stepmint Works";
+      webviewUrl = DioAPI.howItIsWorkUrl;
     } else {
       // default
       appbarTitle.value = "Privacy Policy";

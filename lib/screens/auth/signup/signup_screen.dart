@@ -58,15 +58,19 @@ class SignUpSceen extends StatelessWidget {
                           child: SingleChildScrollView(
                             child: Column(
                               children: [
-                                sizedboxheight(16),
+                                pleaseConnectWithMetamaskBtn(controller),
+                                sizedboxheight(20),
+
                                 emailTextFieldSignup(controller),
-                                sizedboxheight(16),
-                                passwordTextFieldSignUp(controller),
-                                sizedboxheight(16),
-                                cnfPasswordTextFieldSignUp(controller),
-                                sizedboxheight(16),
+                                // sizedboxheight(16),
+                                // passwordTextFieldSignUp(controller),
+                                // sizedboxheight(16),
+                                // cnfPasswordTextFieldSignUp(controller),
+                                sizedboxheight(22),
+                                connectedWalletTextFieldSignup(controller),
+                                sizedboxheight(22),
                                 referralIdTextFieldSignUp(controller),
-                                sizedboxheight(30),
+                                sizedboxheight(35),
                                 connectWalletBtnSignup(controller),
                                 sizedboxheight(20),
                               ],

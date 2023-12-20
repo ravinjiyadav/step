@@ -1,3 +1,4 @@
+import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:step_app/models/my_subscription_plan.dart';
 import 'package:step_app/models/my_transaction_history.dart';
@@ -54,12 +55,17 @@ class SubscriptionController extends GetxController {
     isLoading1.value = true;
     if (mySubscriptionModel.isminted == 0) {
       final UserController userController = Get.find();
-      //    String subscriptionUrl =
-//          '${DioAPI.subsciptionClaimBaseUrlUnMinted}{"id":${userController.userData.value.userId},"email":"${userController.userData.value.email}","bnb_address":"${userController.userData.value.bnbAddress}","authtoken":"${userController.userData.value.jwtToken}"}&nftId=${mySubscriptionModel.uniqueId}';
+
       String subscriptionUrl =
-          '${DioAPI.subsciptionClaimBaseUrlUnMinted}{"id":${userController.userData.value.userId},"email":"${userController.userData.value.email}","bnb_address":"${userController.userData.value.bnbAddress}","authtoken":"${userController.userData.value.jwtToken}"}&nftId=${mySubscriptionModel.uniqueId}';
+          '${DioAPI.subsciptionClaimBaseUrlUnMinted}{"id":${userController.userData.value.userId},"email":"${userController.userData.value.email}","bnb_address":"${userController.userData.value.bnbAddress}","authToken":"${userController.userData.value.jwtToken}"}&nftId=${mySubscriptionModel.uniqueId}';
       finalSubscriptionUrl.value = subscriptionUrl;
 
+      debugPrint(
+          'subscription link debug print--->${finalSubscriptionUrl.value}');
+
+      print('subscription link--->${finalSubscriptionUrl.value}');
+      // isLoading1.value = false;
+      // return;
       await launchUrlMetamask(subscriptionUrl);
     } else if (mySubscriptionModel.isminted == 1) {
       String subscriptionUrl1 =

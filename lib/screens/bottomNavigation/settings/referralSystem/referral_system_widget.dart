@@ -33,10 +33,12 @@ Widget rowGradientContainer(textnumber, text) {
       SizedBox(
         width: 5.w,
       ),
-      Text(
-        text,
-        style: StyleUtility.headerTextStyle
-            .copyWith(fontSize: TextSizeUtility.textSize14.sp),
+      Expanded(
+        child: Text(
+          text,
+          style: StyleUtility.headerTextStyle
+              .copyWith(fontSize: TextSizeUtility.textSize14.sp),
+        ),
       )
     ],
   );

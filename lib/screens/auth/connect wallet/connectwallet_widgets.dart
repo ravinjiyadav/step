@@ -53,16 +53,16 @@ mixin LoginScreenWidgets {
             await controller.connectWalletBtnClick();
           },
         ),
-        SizedBox(
-          height: 24.h,
-        ),
-        CustomButton(
-          onTap: () async {
-            await controller.signuBtnClick();
-          },
-          buttonText: "Sign up",
-          buttonType: ButtonType.borderType,
-        ),
+        // SizedBox(
+        //   height: 24.h,
+        // ),
+        // CustomButton(
+        //   onTap: () async {
+        //     await controller.signuBtnClick();
+        //   },
+        //   buttonText: "Sign up",
+        //   buttonType: ButtonType.borderType,
+        // ),
       ],
     );
   }
