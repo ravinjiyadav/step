@@ -86,7 +86,7 @@ class _DashBoardScreenState extends State<DashBoardScreen> {
                     builder: (context, provider, child) {
                   return provider.isLoading == true
                       ? Center(
-                          child: CircularProgressIndicator(),
+                          child: circleProgressIndCustom(),
                         )
                       : (provider.dashboardDataModel?.data?.isBlank ?? true)
                           ? noDataFound(text: 'No Data')
