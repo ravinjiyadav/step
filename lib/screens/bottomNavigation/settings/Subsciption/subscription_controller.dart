@@ -59,6 +59,7 @@ class SubscriptionController extends GetxController {
       String subscriptionUrl =
           '${DioAPI.subsciptionClaimBaseUrlUnMinted}{"id":${userController.userData.value.userId},"email":"${userController.userData.value.email}","bnb_address":"${userController.userData.value.bnbAddress}","authtoken":"${userController.userData.value.jwtToken}"}&nftId=${mySubscriptionModel.uniqueId}';
       finalSubscriptionUrl.value = subscriptionUrl;
+
       await launchUrlMetamask(subscriptionUrl);
     } else if (mySubscriptionModel.isminted == 1) {
       String subscriptionUrl1 =

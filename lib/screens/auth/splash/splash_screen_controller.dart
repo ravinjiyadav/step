@@ -17,14 +17,12 @@ import 'package:step_app/widgets/buttons/button.dart';
 import 'package:step_app/widgets/dialogs/update_app_avaliable_dialog.dart';
 
 class SplashScreenController extends GetxController {
-  // Timer? timer;
-
   @override
   void onInit() {
     super.onInit();
     WidgetsBinding.instance.addPostFrameCallback((_) {
       // newVersionCheck();
-      // stopApplicationInPremiumFutureAPP();
+
       newVersionCustomCheck();
     });
   }
@@ -35,17 +33,7 @@ class SplashScreenController extends GetxController {
   Future<void> newVersionCustomCheck() async {
     isLoading.value = true;
 
-    // final Map res = await NetworkCalls.newVersionCheck(DioAPI.appId);
-    final Map res = {
-      "success": true,
-      "msg": "This app is depricated, New version avialable Please download!",
-      "data": {
-        "android_version": 1,
-        "ios_version": 1,
-        "android_app_link": "httttp",
-        "ios_app_link": "httttp"
-      }
-    };
+    final Map res = await NetworkCalls.stopapplicationflag(DioAPI.appId);
 
     if (res["success"]) {
       print('run3');
@@ -73,10 +61,18 @@ class SplashScreenController extends GetxController {
         // } else if (DioAPI.appId == 3) {
         //   // shubham
         // }
-      } else {}
-    } else {
-      print('run4');
-      _redirect(3000);
+      } else {
+        if (newVersionModelData.value.iosVersion == DioAPI.iosAppVersion) {
+          _redirect(3000);
+          return;
+        } else {
+          print('run11111');
+          await showdialogUpdateAppAvilable(
+              "Update App",
+              newVersionModelData.value.msg,
+              newVersionModelData.value.iosAppLink);
+        }
+      }
     }
 
     isLoading.value = false;
@@ -103,35 +99,6 @@ class SplashScreenController extends GetxController {
         await userController.alreadyLoginCheck();
       },
     );
-  }
-
-  // ----- check stop api -----
-
-  Future<void> stopApplicationInPremiumFutureAPP() async {
-    showdialogUpdateAppAvilable("Update App", "abc", '2');
-    return;
-    if (DioAPI.androidBundleId != "com.primium.stepmint") {
-      _redirect(3000);
-
-      return;
-    }
-    print('run1');
-    isLoading.value = true;
-
-    final Map res = await NetworkCalls.stopapplicationflag();
-
-    // List<CountryModel> countryList = <CountryModel>[];
-
-    if (res["success"]) {
-      // final List data = res["data"] ?? [];
-
-      await showdialogCloseApplication(
-          "Alert", res['msg'] ?? "", res['data']['link'] ?? "");
-    } else {
-      _redirect(3000);
-    }
-
-    isLoading.value = false;
   }
 
   @override

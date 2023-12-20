@@ -23,26 +23,29 @@ class DioAPI {
   // ------1) for step mint ------
   static int appId = 1; // 1-> mr mint , 2 -> premium future , 3 --> subham app
   static int androidAppVersion = 1; //
-  static String androidBundleId = "com.espsofttech.stepmint";
-  static String iosBundleId = "espstepmint";
+  static int iosAppVersion = 1; //
+  // static String androidBundleId = "com.espsofttech.stepmint";
+  // static String iosBundleId = "espstepmint";
 
   // ------2) for primum app -----
   // static int appId = 2;
   // static int androidAppVersion = 1; //
+  // static int iosAppVersion = 1; //
   // static String androidBundleId = "com.primium.stepmint";
   // static String iosBundleId = "espstepmint";
 
   // ------3) for shubham app -----
   // static int appId = 3;
-  // static int androidAppVersion = 1; //
+  // static int androidAppVersion = 1; // 1 dal gya h
+  // static int iosAppVersion = 1; //
   // static String androidBundleId = "com.shubapp.stepmint";
   // static String iosBundleId = "espstepmint";
   // ---------------------
 
-  static NewVersionPlus newVersion = NewVersionPlus(
-      iOSId: iosBundleId,
-      androidId: androidBundleId,
-      androidPlayStoreCountry: "en_Gb");
+  // static NewVersionPlus newVersion = NewVersionPlus(
+  //     iOSId: iosBundleId,
+  //     androidId: androidBundleId,
+  //     androidPlayStoreCountry: "en_Gb");
   // =========================================
 
   //==================  abimanuu ====================

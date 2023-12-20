@@ -26,15 +26,15 @@ class SubscriptionPage extends StatelessWidget {
                     controller.isLoading1.value
                         ? circleProgressIndCustomDialogBehv()
                         : Container(),
-                    // ElevatedButton(
-                    //     onPressed: () async {
-                    //       await Clipboard.setData(ClipboardData(
-                    //           text: controller.finalSubscriptionUrl.value));
-                    //       showToast(
-                    //           "Copied ${controller.finalSubscriptionUrl.value}",
-                    //           color: Colors.green);
-                    //     },
-                    //     child: Text('test copy url'))
+                    ElevatedButton(
+                        onPressed: () async {
+                          await Clipboard.setData(ClipboardData(
+                              text: controller.finalSubscriptionUrl.value));
+                          showToast(
+                              "Copied ${controller.finalSubscriptionUrl.value}",
+                              color: Colors.green);
+                        },
+                        child: Text('test copy url'))
                   ],
                 ),
         ));

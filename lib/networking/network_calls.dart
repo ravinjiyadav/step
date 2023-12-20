@@ -329,13 +329,13 @@ class NetworkCalls {
         .then((value) => StopWalkModel.fromJson(value));
   }
 
-  static Future<Map> stopapplicationflag() async {
-    String path = "/stopapplicationflag";
-    return await getRequest(path);
-  }
+  // static Future<Map> stopapplicationflag() async {
+  //   String path = "/stopapplicationflag";
+  //   return await getRequest(path);
+  // }
 
-  static Future<Map> newVersionCheck(int appId) async {
-    String path = "/stopapplicationflag";
+  static Future<Map> stopapplicationflag(int appId) async {
+    String path = "/stopapplicationflag?id=$appId";
     return await getRequest(path);
   }
 
