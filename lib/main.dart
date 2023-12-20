@@ -14,6 +14,7 @@ import 'package:step_app/user_controller/global_controller.dart';
 import 'package:step_app/user_controller/user_controller.dart';
 import 'package:step_app/utilities/shared_preference.dart';
 
+
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
   await initializeService();
