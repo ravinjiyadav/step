@@ -53,15 +53,6 @@ class _SettingScreenState extends State<SettingScreen> {
                 Routes.howItWorkScreen();
               },
             ),
-            //            /stepApi/user/showsteplevelreward
-            SettingTileWidget(
-              index: 0,
-              title: "Walkers Loyalty Program",
-              image: ImageUtility.walkersLoyaltyProgram,
-              onTap: () {
-                Routes.rewardLevelShow();
-              },
-            ),
             SettingTileWidget(
               index: 4,
               title: "Edit Profile",
@@ -96,18 +87,10 @@ class _SettingScreenState extends State<SettingScreen> {
             ),
             SettingTileWidget(
               index: 11,
-              title: "Step Reward History",
+              title: "Step Reward",
               image: ImageUtility.stepRewardIcon,
               onTap: () {
                 Routes.stepRewardHistory();
-              },
-            ),
-            SettingTileWidget(
-              index: 18,
-              title: "Subscription",
-              image: ImageUtility.buyFitnessAccessoriesIcon,
-              onTap: () {
-                Routes.subscription();
               },
             ),
             SettingTileWidget(
@@ -148,6 +131,22 @@ class _SettingScreenState extends State<SettingScreen> {
               image: ImageUtility.buyFitnessAccessoriesIcon,
               onTap: () {
                 Routes.buyYourFitnessAccessories();
+              },
+            ),
+            SettingTileWidget(
+              index: 0,
+              title: "Walkers Loyalty Program",
+              image: ImageUtility.walkersLoyaltyProgram,
+              onTap: () {
+                Routes.rewardLevelShow();
+              },
+            ),
+            SettingTileWidget(
+              index: 18,
+              title: "Subscription",
+              image: ImageUtility.buyFitnessAccessoriesIcon,
+              onTap: () {
+                Routes.subscription();
               },
             ),
             SettingTileWidget(

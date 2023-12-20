@@ -10,6 +10,12 @@ AppBar appbarOnlyTitleCenter(String titleText,
   return AppBar(
     centerTitle: centerTitle,
     backgroundColor: Colors.transparent,
+    // flexibleSpace: Container(
+    //   decoration: BoxDecoration(
+    //     gradient:
+    //         LinearGradient(colors: ColorUtility.borderButtonColor20opacity),
+    //   ),
+    // ),
     leading: !isBackBtnShow
         ? Container()
         : InkWell(

@@ -38,7 +38,7 @@ class _ActivitiesScreenState extends State<ActivitiesScreen> {
         centerTitle: true,
         backgroundColor: Colors.transparent,
         title: Text(
-          "Your Activity",
+          "Activity",
           style: StyleUtility.soraRegularWhiteTextStyle,
         ),
         actions: [

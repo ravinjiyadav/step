@@ -16,6 +16,7 @@ import 'package:step_app/widgets/snakbar_toast.dart';
 
 Widget rowGradientContainer(textnumber, text) {
   return Row(
+    crossAxisAlignment: CrossAxisAlignment.start,
     children: [
       Container(
         height: 25.h,
@@ -388,6 +389,54 @@ Widget tabViewReferralHistoryWidget(List<ReferralHistoryModel> dataList) {
                     ),
                     Text(
                       data.datetime,
+                      style: StyleUtility.soraRegular2F3034TextStyle.copyWith(
+                          color: ColorUtility.colorFBF8FF,
+                          fontSize: TextSizeUtility.textSize14.sp),
+                    ),
+                  ],
+                )
+              ],
+            ),
+            SizedBox(
+              height: 7.h,
+            ),
+            Divider(
+              color: ColorUtility.color999999.withOpacity(0.20),
+            ),
+            Row(
+              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+              children: [
+                Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(
+                      "From",
+                      style: StyleUtility.soraRegular2F3034TextStyle.copyWith(
+                          color: ColorUtility.color999999,
+                          fontSize: TextSizeUtility.textSize12.sp),
+                    ),
+                    SizedBox(
+                      height: 7.h,
+                    ),
+                    Text(
+                      data.user,
+                      style: StyleUtility.soraRegular2F3034TextStyle.copyWith(
+                          color: ColorUtility.colorFBF8FF,
+                          fontSize: TextSizeUtility.textSize14.sp),
+                    ),
+                  ],
+                ),
+                Column(
+                  crossAxisAlignment: CrossAxisAlignment.end,
+                  children: [
+                    Text(
+                      "",
+                      style: StyleUtility.soraRegular2F3034TextStyle.copyWith(
+                          color: ColorUtility.color999999,
+                          fontSize: TextSizeUtility.textSize12.sp),
+                    ),
+                    Text(
+                      "",
                       style: StyleUtility.soraRegular2F3034TextStyle.copyWith(
                           color: ColorUtility.colorFBF8FF,
                           fontSize: TextSizeUtility.textSize14.sp),
