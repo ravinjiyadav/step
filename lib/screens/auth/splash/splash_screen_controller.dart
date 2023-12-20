@@ -39,7 +39,8 @@ class SplashScreenController extends GetxController {
       print('run3');
       final Map data = res["data"] ?? {};
 
-      newVersionModelData.value = NewVersionModel.fromMap(data, res['msg']);
+      newVersionModelData.value =
+          NewVersionModel.fromMap(data, res['msg'] ?? "");
 
       if (Platform.isAndroid) {
         if (newVersionModelData.value.androidVersion ==

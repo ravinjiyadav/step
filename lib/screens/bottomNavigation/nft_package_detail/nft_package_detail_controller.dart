@@ -4,8 +4,6 @@ import 'package:step_app/models/nftpackage_model.dart';
 import 'package:step_app/networking/dio_api.dart';
 import 'package:step_app/networking/network_calls.dart';
 import 'package:step_app/networking/uitil_function.dart';
-import 'package:step_app/screens/bottomNavigation/nft_packages/nft_package_controller.dart';
-import 'package:step_app/user_controller/global_controller.dart';
 import 'package:step_app/user_controller/user_controller.dart';
 import 'package:step_app/utilities/common_method.dart';
 import 'package:step_app/utilities/const_funtions.dart';

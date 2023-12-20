@@ -13,7 +13,6 @@ import 'package:step_app/networking/uitil_function.dart';
 import 'package:step_app/screens/bottomNavigation/dashboard/model/start_walk_model.dart';
 import 'package:step_app/screens/bottomNavigation/dashboard/model/verify_user_time_model.dart';
 import 'package:step_app/utilities/shared_preference.dart';
-import 'package:step_app/widgets/snakbar_toast.dart';
 import 'model/dashboard_data_model.dart';
 
 class DashBoardScreenProvider extends ChangeNotifier {
@@ -84,7 +83,8 @@ class DashBoardScreenProvider extends ChangeNotifier {
       if (value.success == true) {
         dashboardDataModel = value;
 
-        oldCompleteSteps = int.parse(dashboardDataModel?.data?.totalsteps ?? "0");
+        oldCompleteSteps =
+            int.parse(dashboardDataModel?.data?.totalsteps ?? "0");
         totalSteps = int.parse(dashboardDataModel?.data?.totalsteps ?? "0");
 
         setWalkTime();
@@ -177,12 +177,11 @@ class DashBoardScreenProvider extends ChangeNotifier {
       if (value.success == true) {
         Preference.setLastWalkSync(true);
 
-        if(Preference().getTotalStep() > totalSteps){
+        if (Preference().getTotalStep() > totalSteps) {
           totalSteps = Preference().getTotalStep();
           oldCompleteSteps = totalSteps;
         }
         notifyListeners();
-
       } else {}
     }).onError((error, stackTrace) {
       AppLogger.logD("On Error onFailure call");
@@ -359,18 +358,18 @@ class DashBoardScreenProvider extends ChangeNotifier {
     required ValueChanged<String> onSuccess,
     required ValueChanged<String> onFailure,
   }) async {
- //   if (await checkPermission() == true) {
-      // Start Api call and set timer and send walk data timer
+    //   if (await checkPermission() == true) {
+    // Start Api call and set timer and send walk data timer
 
-   //   initPlatformState();
+    //   initPlatformState();
 
-      notifyListeners();
-      startWalkApi(onFailure: (msg) {
-        onFailure.call("");
-      }, onSuccess: (msg) {
-        onSuccess.call("");
-      });
-  //  }
+    notifyListeners();
+    startWalkApi(onFailure: (msg) {
+      onFailure.call("");
+    }, onSuccess: (msg) {
+      onSuccess.call("");
+    });
+    //  }
     // else {
     //   showToast(
     //       "Go to Your App Setting and allow physical activity permission to start walk.");
@@ -446,7 +445,6 @@ class DashBoardScreenProvider extends ChangeNotifier {
   void onResumeApp() {
     setWalkTimeOnResume();
     verifyTimeApi();
-
   }
 
   setWalkTimeOnResume() {
@@ -503,8 +501,6 @@ class DashBoardScreenProvider extends ChangeNotifier {
       if (value.success == true) {
         verifyUserTimeModel = value;
 
-
-
         if (verifyUserTimeModel?.data?.epoch == false) {
           clearDashBoardData();
           showDialogExitAppForTime(
@@ -538,8 +534,8 @@ class DashBoardScreenProvider extends ChangeNotifier {
     //Formula for get
     //totalMinutes*100  /totalWalkMinutesForUser
 
-  //  AppLogger.logD("Walk Hour  $walkHours");
-  //  AppLogger.logD("WalkMinutes  $walkMinutes");
+    //  AppLogger.logD("Walk Hour  $walkHours");
+    //  AppLogger.logD("WalkMinutes  $walkMinutes");
 
     double percentageValue = ((walkHours * 60) + walkMinutes) *
         100 /
@@ -555,7 +551,7 @@ class DashBoardScreenProvider extends ChangeNotifier {
     } else {
       valueForHorizontalProgress = 1.0;
     }
-  //  AppLogger.logD("ValueForHorizontalProgress $valueForHorizontalProgress");
+    //  AppLogger.logD("ValueForHorizontalProgress $valueForHorizontalProgress");
     //  notifyListeners();
   }
 
@@ -570,7 +566,7 @@ class DashBoardScreenProvider extends ChangeNotifier {
     } else {
       valueForCircularProgress = 100.0;
     }
-   // AppLogger.logD("ValueForCircularProgress $valueForCircularProgress");
+    // AppLogger.logD("ValueForCircularProgress $valueForCircularProgress");
     //notifyListeners();
   }
 
@@ -607,31 +603,29 @@ class DashBoardScreenProvider extends ChangeNotifier {
   //   }
   // }
   Future<bool> checkPermission() async {
+    if (Platform.isAndroid) {
+      PermissionStatus checkStatus =
+          await Permission.activityRecognition.status;
+      if (checkStatus.isGranted) {
+        return true;
+      } else {
+        PermissionStatus status =
+            await Permission.activityRecognition.request();
 
-if(Platform.isAndroid){
-  PermissionStatus checkStatus = await Permission.activityRecognition.status;
-  if (checkStatus.isGranted) {
-    return true;
-  } else {
-    PermissionStatus status = await Permission.activityRecognition.request();
-
-    if (status.isGranted) {
-      // Permission is already granted, proceed with using the pedometer
-      initPlatformState();
-      return true;
+        if (status.isGranted) {
+          // Permission is already granted, proceed with using the pedometer
+          initPlatformState();
+          return true;
+        } else {
+          // Permission is not granted, request it
+          AppLogger.logD("Permission Denied");
+          return false;
+        }
+      }
     } else {
-      // Permission is not granted, request it
-      AppLogger.logD("Permission Denied");
-      return false;
+      //because in ios not use activityRecognition
+      return true;
     }
-  }
-}else{
-  //because in ios not use activityRecognition
-  return true;
-}
-
-
-
   }
 
   void initPlatformState() {

@@ -610,12 +610,13 @@ Widget tabViewReferralUserWidget(List<ReferralUserModel> dataList) {
                 SizedBox(
                   height: 7.h,
                 ),
-                Text(
-                  data.bnbAddress,
-                  style: StyleUtility.soraRegular2F3034TextStyle.copyWith(
-                      color: ColorUtility.colorFBF8FF,
-                      fontSize: TextSizeUtility.textSize12.sp),
-                ),
+                textValueOnlyForAddressCopyIconWidget(data.bnbAddress)
+                // Text(
+                //   data.bnbAddress,
+                //   style: StyleUtility.soraRegular2F3034TextStyle.copyWith(
+                //       color: ColorUtility.colorFBF8FF,
+                //       fontSize: TextSizeUtility.textSize12.sp),
+                // ),
               ],
             ),
             // Column(

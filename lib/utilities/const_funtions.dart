@@ -9,6 +9,7 @@ import 'package:get/get.dart';
 import 'package:step_app/networking/dio_api.dart';
 import 'package:step_app/utilities/color_utility.dart';
 import 'package:step_app/utilities/style_utility.dart';
+import 'package:step_app/utilities/text_size_utility.dart';
 import 'package:step_app/widgets/snakbar_toast.dart';
 import 'package:url_launcher/url_launcher_string.dart';
 import 'package:device_info_plus/device_info_plus.dart';
@@ -285,3 +286,56 @@ Widget appBarRow(titleText) {
 //         image: DecorationImage(image: AssetImage(ImageUtility.logo))),
 //   );
 // }
+
+Widget textValueOnlyForAddressCopyIconWidget(String address) {
+  return Row(
+    children: [
+      Text(
+        getFormattedText(address),
+        style: StyleUtility.soraRegular2F3034TextStyle.copyWith(
+            color: ColorUtility.colorFBF8FF,
+            fontSize: TextSizeUtility.textSize14.sp),
+      ),
+      sizedboxWidth(3),
+      GestureDetector(
+          onTap: () async {
+            await Clipboard.setData(ClipboardData(text: address));
+            showToast("Copied ${address}", color: Colors.green);
+            // copied successfully
+          },
+          child: Icon(
+            Icons.copy,
+            size: 18.sp,
+            color: ColorUtility.colorFFFFF,
+          ))
+    ],
+  );
+}
+
+Widget emailTextValueRowWidget(String email) {
+  return Row(
+    mainAxisAlignment: MainAxisAlignment.spaceBetween,
+    crossAxisAlignment: CrossAxisAlignment.start,
+    children: [
+      Expanded(
+        flex: 1,
+        child: Text(
+          "Email",
+          style: StyleUtility.headerTextStyle.copyWith(
+              fontSize: TextSizeUtility.textSize14.sp,
+              color: ColorUtility.colorD0D0D0),
+        ),
+      ),
+      Expanded(
+        flex: 2,
+        child: Text(
+          email,
+          textAlign: TextAlign.end,
+          style: StyleUtility.headerTextStyle.copyWith(
+              fontSize: TextSizeUtility.textSize14.sp,
+              color: ColorUtility.colorD0D0D0),
+        ),
+      )
+    ],
+  );
+}

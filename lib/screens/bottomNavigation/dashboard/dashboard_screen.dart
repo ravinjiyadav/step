@@ -18,7 +18,6 @@ import 'package:step_app/utilities/image_utility.dart';
 import 'package:step_app/utilities/style_utility.dart';
 import 'package:step_app/utilities/text_size_utility.dart';
 import 'package:step_app/widgets/buttons/custom_button.dart';
-import 'package:step_app/widgets/dialogs/update_app_avaliable_dialog.dart';
 import 'package:step_app/widgets/no_data_found.dart';
 import 'package:step_app/widgets/snakbar_toast.dart';
 
@@ -310,7 +309,6 @@ class _DashBoardScreenState extends State<DashBoardScreen> {
                                                 if (await provider
                                                         .checkPermission() ==
                                                     true) {
-
                                                   provider.initPlatformState();
                                                   CommonMethod
                                                       .showLoadingDialog(

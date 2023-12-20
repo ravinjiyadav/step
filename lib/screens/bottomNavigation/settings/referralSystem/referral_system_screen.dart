@@ -2,7 +2,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
-import 'package:step_app/routes/app_routes.dart';
 import 'package:step_app/screens/bottomNavigation/settings/referralSystem/referral_system_controller.dart';
 import 'package:step_app/screens/bottomNavigation/settings/referralSystem/referral_system_widget.dart';
 import 'package:step_app/utilities/color_utility.dart';
@@ -77,7 +76,7 @@ class ReferralSystemScreen extends StatelessWidget {
                                   1) ...{
                                 controller.isLoading.value
                                     ? circleProgressIndCustom(topPadding: 30.h)
-                                    : controller.referralHistoryList.isEmpty
+                                    : controller.referralUserList.isEmpty
                                         ? noDataFound(topPadding: 20.h)
                                         : tabViewReferralUserWidget(
                                             controller.referralUserList),

@@ -8,7 +8,6 @@ import 'package:step_app/bindings/edit_profile_binding.dart';
 import 'package:step_app/bindings/faq_binding.dart';
 import 'package:step_app/bindings/forecast_bindings.dart';
 import 'package:step_app/bindings/helpsupport_binding.dart';
-import 'package:step_app/bindings/htmlview_binding.dart';
 import 'package:step_app/bindings/matching_bonous_binding.dart';
 import 'package:step_app/bindings/referral_system_bindings.dart';
 import 'package:step_app/bindings/nft_detail_binding.dart';
@@ -38,7 +37,6 @@ import 'package:step_app/screens/bottomNavigation/settings/edit_profile/edit_pro
 import 'package:step_app/screens/bottomNavigation/settings/faq/faq_screen.dart';
 import 'package:step_app/screens/bottomNavigation/settings/forecast/forecast_screen.dart';
 import 'package:step_app/screens/bottomNavigation/settings/help%20support/help_and_support_screen.dart';
-import 'package:step_app/screens/bottomNavigation/settings/howItWork/how_it_work_screen.dart';
 import 'package:step_app/screens/bottomNavigation/settings/matching_bonus/matching_bonus_screen.dart';
 import 'package:step_app/screens/bottomNavigation/settings/referralSystem/referral_system_screen.dart';
 import 'package:step_app/screens/bottomNavigation/settings/reward%20level/reward_level_screen.dart';
@@ -50,7 +48,6 @@ import 'package:step_app/screens/bottomNavigation/settings/wallet/wallet_screen.
 import 'package:step_app/screens/bottomNavigation/settings/withdraw/withdraw_screen.dart';
 import 'package:step_app/screens/bottomNavigation/stepRewardHistory/step_reward_history_screen.dart';
 import 'package:step_app/utilities/enum.dart';
-import 'package:step_app/widgets/htmlview/htmlview_screen.dart';
 import 'package:step_app/widgets/webview/webview_screen.dart';
 
 class Routes {
