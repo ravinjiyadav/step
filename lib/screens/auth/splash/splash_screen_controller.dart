@@ -22,11 +22,11 @@ class SplashScreenController extends GetxController {
   @override
   void onInit() {
     super.onInit();
-
-    // newVersionCustomCheck();
-
-    // newVersionCheck();
-    stopApplicationInPremiumFutureAPP();
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      // newVersionCheck();
+      // stopApplicationInPremiumFutureAPP();
+      newVersionCustomCheck();
+    });
   }
 
   // ------------------- new version custom check -------
@@ -38,7 +38,7 @@ class SplashScreenController extends GetxController {
     // final Map res = await NetworkCalls.newVersionCheck(DioAPI.appId);
     final Map res = {
       "success": true,
-      "msg": "abc",
+      "msg": "This app is depricated, New version avialable Please download!",
       "data": {
         "android_version": 1,
         "ios_version": 1,
@@ -54,25 +54,25 @@ class SplashScreenController extends GetxController {
       newVersionModelData.value = NewVersionModel.fromMap(data, res['msg']);
 
       if (Platform.isAndroid) {
-        if (DioAPI.appId == 1) {
-          // mr mint
-
-          if (newVersionModelData.value.androidVersion ==
-              DioAPI.androidAppVersion) {
-            _redirect(3000);
-            return;
-          } else {
-            print('run11111');
-            await showdialogUpdateAppAvilable(
-                "Update App",
-                newVersionModelData.value.msg,
-                newVersionModelData.value.androidAppLink);
-          }
-        } else if (DioAPI.appId == 2) {
-          // premium future
-        } else if (DioAPI.appId == 3) {
-          // shubham
+        if (newVersionModelData.value.androidVersion ==
+            DioAPI.androidAppVersion) {
+          _redirect(3000);
+          return;
+        } else {
+          print('run11111');
+          await showdialogUpdateAppAvilable(
+              "Update App",
+              newVersionModelData.value.msg,
+              newVersionModelData.value.androidAppLink);
         }
+        // if (DioAPI.appId == 1) {
+        //   // mr mint
+
+        // } else if (DioAPI.appId == 2) {
+        //   // premium future
+        // } else if (DioAPI.appId == 3) {
+        //   // shubham
+        // }
       } else {}
     } else {
       print('run4');
