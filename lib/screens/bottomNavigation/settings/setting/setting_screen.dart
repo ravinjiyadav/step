@@ -28,7 +28,7 @@ class _SettingScreenState extends State<SettingScreen> {
     return Scaffold(
       // backgroundColor: ColorUtility.bgColor,
       backgroundColor: ColorUtility.color0D0D0E,
-      appBar: appbarOnlyTitleCenter("Menu",
+      appBar: appbarOnlyTitleCenter("Step Mint",
           centerTitle: false, isBackBtnShow: true),
       // AppBar(
       //   iconTheme: const IconThemeData(color: Colors.black),

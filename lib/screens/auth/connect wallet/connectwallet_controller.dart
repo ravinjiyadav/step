@@ -37,7 +37,8 @@ class ConnectWalletController extends GetxController {
         isLoading.value = false;
         return;
       }
-      CommonMethod.showSuccessToast(msg: res["msg"] ?? "");
+      // CommonMethod.showSuccessToast(msg: res["msg"] ?? "");
+      CommonMethod.showSuccessToast(msg: "Successfully logged in");
 
       Routes.bottomBarScreen();
       resetVariable();

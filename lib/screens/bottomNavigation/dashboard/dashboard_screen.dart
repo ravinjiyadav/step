@@ -18,6 +18,8 @@ import 'package:step_app/utilities/image_utility.dart';
 import 'package:step_app/utilities/style_utility.dart';
 import 'package:step_app/utilities/text_size_utility.dart';
 import 'package:step_app/widgets/buttons/custom_button.dart';
+import 'package:step_app/widgets/dialogs/update_app_avaliable_dialog.dart';
+import 'package:step_app/widgets/no_data_found.dart';
 import 'package:step_app/widgets/snakbar_toast.dart';
 
 DashBoardScreenProvider dashBoardScreenProviderGlobal =
@@ -87,13 +89,7 @@ class _DashBoardScreenState extends State<DashBoardScreen> {
                           child: CircularProgressIndicator(),
                         )
                       : (provider.dashboardDataModel?.data?.isBlank ?? true)
-                          ? Center(
-                              child: Text(
-                                "No Data Found",
-                                style: StyleUtility.ts14white400Soro
-                                    .copyWith(color: ColorUtility.colorE8E8E8),
-                              ),
-                            )
+                          ? noDataFound(text: 'No Data')
                           : Column(
                               children: [
                                 sizedboxheight(15),

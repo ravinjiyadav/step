@@ -135,13 +135,13 @@ String? validatePassword(value) {
     return "At least 1 small alphabet is required".tr;
   }
   if (!value.contains(RegExp(r"[A-Z]"))) {
-    return "At least 1 capitalal phabet is required".tr;
+    return "At least 1 capital alphabet is required".tr;
   }
   if (!value.contains(RegExp(r"[0-9]"))) {
     return "At least 1 numeric character is required".tr;
   }
   if (!value.contains(RegExp(r'[!@#$%^&*(),.?":{}|<>]'))) {
-    return "At least 1 Special character is required".tr;
+    return "At least 1 special character is required".tr;
   }
   return null;
 }

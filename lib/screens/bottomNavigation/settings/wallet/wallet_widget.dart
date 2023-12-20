@@ -117,36 +117,44 @@ Widget stepMintWallet(WalletController controller) {
             LinearGradient(colors: ColorUtility.borderButtonColor20opacity)),
     child: Padding(
       padding: const EdgeInsets.all(8.0),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
+      child: Row(
+        mainAxisAlignment: MainAxisAlignment.spaceBetween,
         children: [
-          sizedboxheight(10),
-          Text(
-            "StepMint Wallet",
-            style: StyleUtility.ts14white400Soro
-                .copyWith(color: ColorUtility.colorE8E8E8),
-          ),
-          sizedboxheight(10),
-          Row(
+          Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              SizedBox(
-                width: getWidth(0.07),
-                child: Image.asset(ImageUtility.coinIcon),
-              ),
-              sizedboxWidth(10),
+              sizedboxheight(10),
               Text(
-                controller.walletStatisticsMap.value.stepBalance,
-                style: StyleUtility.ts18white600SoroFBFBFF
-                    .copyWith(color: ColorUtility.colorFFFFF),
+                "Step Mint Wallet",
+                style: StyleUtility.ts16white400SoroFBF8FF,
               ),
-              Text(
-                " MNT",
-                style: StyleUtility.ts16white400SoroFBF8FF
-                    .copyWith(color: ColorUtility.colorFFFFF),
-              )
+              sizedboxheight(10),
+              Row(
+                children: [
+                  SizedBox(
+                    width: getWidth(0.07),
+                    child: Image.asset(ImageUtility.coinIcon),
+                  ),
+                  RichText(
+                      text: TextSpan(
+                    text:
+                        ' ${controller.walletStatisticsMap.value.stepBalance}',
+                    style: StyleUtility.ts24white600SoroFBF8FF,
+                    children: <TextSpan>[
+                      TextSpan(
+                          text: ' MNT',
+                          style: TextStyle(
+                              fontWeight: FontWeight.w300,
+                              fontSize: TextSizeUtility.textSize16)),
+                    ],
+                  )),
+                ],
+              ),
+              sizedboxheight(15),
             ],
           ),
-          sizedboxheight(15),
+          comanContainerTransferBtn(
+              "Transfer", ImageUtility.transferIcon, 1, controller),
         ],
       ),
     ),
@@ -189,6 +197,57 @@ Widget comanContainerTransferWithdrawDeposit(
           children: [
             SizedBox(
               height: 24.h,
+              child: Image.asset(image),
+            ),
+            sizedboxWidth(3),
+            Text(
+              buttonText,
+              maxLines: 1,
+              style: StyleUtility.soraRegularWhiteTextStyle
+                  .copyWith(fontSize: TextSizeUtility.textSize14.sp),
+            ),
+          ],
+        )),
+  );
+}
+
+Widget comanContainerTransferBtn(
+    buttonText, image, int type, WalletController controller) {
+  return Container(
+    height: 44.h,
+    // width: 115.w,
+    decoration: BoxDecoration(
+      gradient: LinearGradient(colors: ColorUtility.blueGradientColor),
+      borderRadius: BorderRadius.circular(8),
+    ),
+    child: ElevatedButton(
+        onPressed: () {
+          switch (type) {
+            case 1:
+              showdialogDConfirmationTransactiondialog(
+                  controller, "Message", "Do you want to confirm the Transfer");
+              // showdialogDeleteAccount2();
+
+              break;
+            case 2:
+              Routes.withdrawScreen();
+              break;
+            case 3:
+              Routes.depositScreen();
+              break;
+            default:
+          }
+        },
+        style: ElevatedButton.styleFrom(
+          padding: EdgeInsets.symmetric(horizontal: 15.w),
+          backgroundColor: Colors.transparent,
+          shadowColor: const Color.fromARGB(0, 89, 51, 51),
+          shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(8)),
+        ),
+        child: Row(
+          children: [
+            SizedBox(
+              height: 22.h,
               child: Image.asset(image),
             ),
             sizedboxWidth(3),

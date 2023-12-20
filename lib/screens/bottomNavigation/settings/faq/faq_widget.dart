@@ -50,8 +50,8 @@ Widget faqWidget(FaqController controller) {
                               title: Text(
                             data.answere,
                             style: StyleUtility.bottomTabTextStyle.copyWith(
-                                fontSize: TextSizeUtility.textSize14.sp,
-                                height: 1.5,
+                                fontSize: TextSizeUtility.textSize12.sp,
+                                // height: 1.5,
                                 color: ColorUtility.colorFFFFF),
                           )),
                         ],

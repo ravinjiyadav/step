@@ -34,19 +34,22 @@ class WalletScreen extends StatelessWidget {
                               SingleChildScrollView(
                                 scrollDirection: Axis.horizontal,
                                 child: Row(
+                                  mainAxisAlignment:
+                                      MainAxisAlignment.spaceEvenly,
                                   children: [
-                                    comanContainerTransferWithdrawDeposit(
-                                        "Transfer",
-                                        ImageUtility.transferIcon,
-                                        1,
-                                        controller),
-                                    sizedboxWidth(5),
+                                    // comanContainerTransferWithdrawDeposit(
+                                    //     "Transfer",
+                                    //     ImageUtility.transferIcon,
+                                    //     1,
+                                    //     controller),
+                                    // sizedboxWidth(5),
                                     comanContainerTransferWithdrawDeposit(
                                         "Withdraw",
                                         ImageUtility.withdraw,
                                         2,
                                         controller),
-                                    sizedboxWidth(5),
+                                    // sizedboxWidth(5),
+                                    sizedboxWidth(25),
                                     comanContainerTransferWithdrawDeposit(
                                         "Deposit",
                                         ImageUtility.depositIcon,

@@ -3,6 +3,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:step_app/utilities/const_funtions.dart';
+import 'package:step_app/utilities/image_utility.dart';
 import 'package:step_app/utilities/style_utility.dart';
 
 Widget circleProgressIndCustom(
@@ -58,9 +59,20 @@ Widget noDataFound(
     child: Padding(
       padding: EdgeInsets.only(
           top: topPadding ?? (isTopPadding ? getHeight(0.2) : 0)),
-      child: Text(
-        text,
-        style: StyleUtility.ts16white400SoroFBF8FF,
+      child: Column(
+        mainAxisAlignment: MainAxisAlignment.center,
+        children: [
+          SizedBox(
+            width: 100.h,
+            height: 100.h,
+            child: Image.asset(ImageUtility.noDataImage),
+          ),
+          sizedboxGetheight(0.01),
+          Text(
+            text,
+            style: StyleUtility.ts16white400SoroFBF8FF,
+          ),
+        ],
       ),
     ),
   );

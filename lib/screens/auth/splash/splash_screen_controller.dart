@@ -1,10 +1,12 @@
 // ignore_for_file: avoid_print
 
 import 'dart:async';
+import 'dart:io';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
+import 'package:step_app/models/version_check_model.dart';
 import 'package:step_app/networking/dio_api.dart';
 import 'package:step_app/networking/network_calls.dart';
 import 'package:step_app/user_controller/user_controller.dart';
@@ -12,21 +14,80 @@ import 'package:step_app/utilities/color_utility.dart';
 import 'package:step_app/utilities/const_funtions.dart';
 import 'package:step_app/utilities/style_utility.dart';
 import 'package:step_app/widgets/buttons/button.dart';
-import 'package:step_app/widgets/new_version_check.dart';
+import 'package:step_app/widgets/dialogs/update_app_avaliable_dialog.dart';
 
 class SplashScreenController extends GetxController {
-  Timer? timer;
+  // Timer? timer;
 
   @override
   void onInit() {
     super.onInit();
-    newVersionCheck();
+
+    // newVersionCustomCheck();
+
+    // newVersionCheck();
     stopApplicationInPremiumFutureAPP();
-    // _redirect(3000);
   }
 
+  // ------------------- new version custom check -------
+  RxBool isLoading = false.obs;
+  Rx<NewVersionModel> newVersionModelData = NewVersionModel().obs;
+  Future<void> newVersionCustomCheck() async {
+    isLoading.value = true;
+
+    // final Map res = await NetworkCalls.newVersionCheck(DioAPI.appId);
+    final Map res = {
+      "success": true,
+      "msg": "abc",
+      "data": {
+        "android_version": 1,
+        "ios_version": 1,
+        "android_app_link": "httttp",
+        "ios_app_link": "httttp"
+      }
+    };
+
+    if (res["success"]) {
+      print('run3');
+      final Map data = res["data"] ?? {};
+
+      newVersionModelData.value = NewVersionModel.fromMap(data, res['msg']);
+
+      if (Platform.isAndroid) {
+        if (DioAPI.appId == 1) {
+          // mr mint
+
+          if (newVersionModelData.value.androidVersion ==
+              DioAPI.androidAppVersion) {
+            _redirect(3000);
+            return;
+          } else {
+            print('run11111');
+            await showdialogUpdateAppAvilable(
+                "Update App",
+                newVersionModelData.value.msg,
+                newVersionModelData.value.androidAppLink);
+          }
+        } else if (DioAPI.appId == 2) {
+          // premium future
+        } else if (DioAPI.appId == 3) {
+          // shubham
+        }
+      } else {}
+    } else {
+      print('run4');
+      _redirect(3000);
+    }
+
+    isLoading.value = false;
+    print('run5');
+  }
+
+  // ----------------------------------------
+
   Future<void> _redirect(timemillisecond) async {
-    timer = Timer(
+    // timer = Timer(
+    Timer(
       Duration(milliseconds: timemillisecond),
       () async {
         await SystemChrome.setEnabledSystemUIMode(
@@ -46,14 +107,15 @@ class SplashScreenController extends GetxController {
 
   // ----- check stop api -----
 
-  RxBool isLoading = false.obs;
   Future<void> stopApplicationInPremiumFutureAPP() async {
+    showdialogUpdateAppAvilable("Update App", "abc", '2');
+    return;
     if (DioAPI.androidBundleId != "com.primium.stepmint") {
       _redirect(3000);
 
       return;
     }
-
+    print('run1');
     isLoading.value = true;
 
     final Map res = await NetworkCalls.stopapplicationflag();
@@ -75,7 +137,7 @@ class SplashScreenController extends GetxController {
   @override
   void onClose() {
     super.onClose();
-    timer?.cancel();
+    // timer?.cancel();
   }
 }
 

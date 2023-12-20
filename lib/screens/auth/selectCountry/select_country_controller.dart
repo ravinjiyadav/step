@@ -50,8 +50,6 @@ class SelectCountryController extends GetxController {
       CommonMethod.showSuccessToast(msg: res["msg"] ?? "");
       UserController userController = Get.find();
       userController.updateSelectedCountryData(selectedCountyId.value);
-
-      // Routes.bottomBarScreen();
     } else {
       showdialogApiError(res["msg"]);
     }
