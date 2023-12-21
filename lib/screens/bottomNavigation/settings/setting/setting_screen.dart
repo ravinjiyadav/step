@@ -47,7 +47,7 @@ class _SettingScreenState extends State<SettingScreen> {
           children: [
             SettingTileWidget(
               index: 0,
-              title: "How its Work",
+              title: "How it works",
               image: ImageUtility.howToStartIcon,
               onTap: () {
                 Routes.howItWorkScreen();
@@ -103,7 +103,7 @@ class _SettingScreenState extends State<SettingScreen> {
             ),
             SettingTileWidget(
               index: 18,
-              title: "Subscription",
+              title: "My Subscription",
               image: ImageUtility.buyFitnessAccessoriesIcon,
               onTap: () {
                 Routes.subscription();
@@ -189,40 +189,48 @@ class _SettingScreenState extends State<SettingScreen> {
                 controller.deleteAccountApi();
               },
             ),
-            InkWell(
+            SettingTileWidget(
+              index: 10,
+              title: "Logout",
+              image: ImageUtility.logOutIcon,
               onTap: () {
-                // final UserController userController = Get.find();
-                // userController.userLogout("Logout Successfull");
-
                 showDialogForLogout();
               },
-              child: Padding(
-                padding: EdgeInsets.only(
-                    left: 35.w, right: 25.w, top: 10.h, bottom: 10.h),
-                child: Row(
-                  children: [
-                    Image.asset(
-                      ImageUtility.logOutIcon,
-                      width: 25.w,
-                      height: 25.w,
-                      fit: BoxFit.fill,
-                      // color: ColorUtility.whiteColor,
-                    ),
-                    SizedBox(
-                      width: 15.w,
-                    ),
-                    Expanded(
-                      child: Text(
-                        "Logout",
-                        style: StyleUtility.soraRegular2F3034TextStyle.copyWith(
-                            fontSize: TextSizeUtility.textSize16.sp,
-                            color: ColorUtility.colorFC2E2E),
-                      ),
-                    ),
-                  ],
-                ),
-              ),
             ),
+            // InkWell(
+            //   onTap: () {
+            //     // final UserController userController = Get.find();
+            //     // userController.userLogout("Logout Successfull");
+
+            //     showDialogForLogout();
+            //   },
+            //   child: Padding(
+            //     padding: EdgeInsets.only(
+            //         left: 35.w, right: 25.w, top: 10.h, bottom: 10.h),
+            //     child: Row(
+            //       children: [
+            //         Image.asset(
+            //           ImageUtility.logOutIcon,
+            //           width: 25.w,
+            //           height: 25.w,
+            //           fit: BoxFit.fill,
+            //           // color: ColorUtility.whiteColor,
+            //         ),
+            //         SizedBox(
+            //           width: 15.w,
+            //         ),
+            //         Expanded(
+            //           child: Text(
+            //             "Logout",
+            //             style: StyleUtility.soraRegular2F3034TextStyle.copyWith(
+            //                 fontSize: TextSizeUtility.textSize16.sp,
+            //                 color: ColorUtility.colorFC2E2E),
+            //           ),
+            //         ),
+            //       ],
+            //     ),
+            //   ),
+            // ),
             SizedBox(
               height: 35.h,
             ),

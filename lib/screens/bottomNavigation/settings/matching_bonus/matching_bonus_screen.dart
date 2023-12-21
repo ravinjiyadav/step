@@ -186,26 +186,27 @@ class _MatchingBonusScreenState extends State<MatchingBonusScreen> {
                                     alignment: Alignment.center,
                                     decoration: BoxDecoration(
                                       borderRadius: BorderRadius.circular(4.0),
-                                      color: isSelect == 1
-                                          ? ColorUtility
-                                              .colorFBF8FF // Selected color
-                                          : ColorUtility.color999999
-                                              .withOpacity(
-                                                  0.10), // Non-selected color
+                                      gradient:
+                                          isSelect == 1 ? gradient : gradient1,
+                                      // color: isSelect == 1
+                                      //     ? ColorUtility
+                                      //         .colorFBF8FF // Selected color
+                                      //     : ColorUtility.color999999
+                                      //         .withOpacity(
+                                      //             0.10), // Non-selected color
                                     ),
                                     child: Text(
                                       "Team List",
-                                      style: isSelect == 1
-                                          ? StyleUtility
-                                              .soraRegularWhiteTextStyle
-                                              .copyWith(
-                                                  color: ColorUtility
-                                                      .color0D0D0E) // Selected text style
-                                          : StyleUtility
-                                              .soraRegularWhiteTextStyle
-                                              .copyWith(
-                                                  color: ColorUtility
-                                                      .colorDBDBDB), // Non-selected text style
+                                      style: StyleUtility
+                                          .soraRegularWhiteTextStyle
+                                          .copyWith(
+                                              fontSize: 14.sp,
+                                              fontWeight: FontWeight.w600,
+                                              color: isSelect == 1
+                                                  ? ColorUtility.whiteColor
+                                                  : ColorUtility.colorDBDBDB
+                                                      .withOpacity(
+                                                          0.9)), // Non-selected text style
                                     ),
                                   ),
                                 ),
@@ -226,26 +227,28 @@ class _MatchingBonusScreenState extends State<MatchingBonusScreen> {
                                     alignment: Alignment.center,
                                     decoration: BoxDecoration(
                                       borderRadius: BorderRadius.circular(4.0),
-                                      color: isSelect == 2
-                                          ? ColorUtility
-                                              .colorFBF8FF // Selected color
-                                          : ColorUtility.color999999
-                                              .withOpacity(
-                                                  0.10), // Non-selected color
+                                      gradient:
+                                          isSelect == 2 ? gradient : gradient1,
+                                      // color: isSelect == 2
+                                      //     ? ColorUtility
+                                      //         .colorFBF8FF // Selected color
+                                      //     : ColorUtility.color999999
+                                      //         .withOpacity(
+                                      //             0.10), // Non-selected color
                                     ),
                                     child: Text(
                                       "Nodes",
-                                      style: isSelect == 2
-                                          ? StyleUtility
-                                              .soraRegularWhiteTextStyle
-                                              .copyWith(
-                                                  color: ColorUtility
-                                                      .color0D0D0E) // Selected text style
-                                          : StyleUtility
-                                              .soraRegularWhiteTextStyle
-                                              .copyWith(
-                                                  color: ColorUtility
-                                                      .colorDBDBDB), // Non-selected text style
+                                      style: StyleUtility
+                                          .soraRegularWhiteTextStyle
+                                          .copyWith(
+                                              fontSize: 14.sp,
+                                              fontWeight: FontWeight.w600,
+                                              color: isSelect == 2
+                                                  ? ColorUtility.whiteColor
+                                                  : ColorUtility.colorDBDBDB
+                                                      .withOpacity(0.9)),
+
+                                      /// Non-selected text style
                                     ),
                                   ),
                                 ),
@@ -266,26 +269,28 @@ class _MatchingBonusScreenState extends State<MatchingBonusScreen> {
                                     alignment: Alignment.center,
                                     decoration: BoxDecoration(
                                       borderRadius: BorderRadius.circular(4.0),
-                                      color: isSelect == 3
-                                          ? ColorUtility
-                                              .colorFBF8FF // Selected color
-                                          : ColorUtility.color999999
-                                              .withOpacity(
-                                                  0.10), // Non-selected color
+                                      gradient:
+                                          isSelect == 3 ? gradient : gradient1,
+                                      // color: isSelect == 3
+                                      //     ? ColorUtility
+                                      //         .colorFBF8FF // Selected color
+                                      //     : ColorUtility.color999999
+                                      //         .withOpacity(
+                                      //             0.10), // Non-selected color
                                     ),
                                     child: Text(
                                       "Bonus History",
-                                      style: isSelect == 3
-                                          ? StyleUtility
-                                              .soraRegularWhiteTextStyle
-                                              .copyWith(
-                                                  color: ColorUtility
-                                                      .color0D0D0E) // Selected text style
-                                          : StyleUtility
-                                              .soraRegularWhiteTextStyle
-                                              .copyWith(
-                                                  color: ColorUtility
-                                                      .colorDBDBDB), // Non-selected text style
+
+                                      style: StyleUtility
+                                          .soraRegularWhiteTextStyle
+                                          .copyWith(
+                                              fontSize: 14.sp,
+                                              fontWeight: FontWeight.w600,
+                                              color: isSelect == 3
+                                                  ? ColorUtility.whiteColor
+                                                  : ColorUtility.colorDBDBDB
+                                                      .withOpacity(
+                                                          0.9)), // Non-selected text style
                                     ),
                                   ),
                                 ),

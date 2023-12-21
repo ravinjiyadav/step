@@ -66,3 +66,7 @@ class ColorUtility {
   static const Color colorFFFFF = Color(0xFFFFFFFF);
   static Color borderColor = Colors.grey.withOpacity(0.5);
 }
+
+Gradient gradient = LinearGradient(colors: ColorUtility.blueGradientColor);
+
+Gradient gradient1 = LinearGradient(colors: ColorUtility.borderButtonColor);

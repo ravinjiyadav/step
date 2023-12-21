@@ -86,19 +86,23 @@ Widget tabRowactivity(ActivitiesController controller) {
             alignment: Alignment.center,
             decoration: BoxDecoration(
               borderRadius: BorderRadius.circular(4.0),
-              color: controller.tabSelected.value == ActivityTab.week
-                  ? ColorUtility.colorFBF8FF // Selected color
-                  : ColorUtility.color999999
-                      .withOpacity(0.10), // Non-selected color
+              gradient: controller.tabSelected.value == ActivityTab.week
+                  ? gradient
+                  : gradient1,
+              // color: controller.tabSelected.value == ActivityTab.week
+              //     ? ColorUtility.colorFBF8FF // Selected color
+              //     : ColorUtility.color999999
+              //         .withOpacity(0.10), // Non-selected color
             ),
             child: Text(
               "Week",
-              style: controller.tabSelected.value == ActivityTab.week
-                  ? StyleUtility.soraRegularWhiteTextStyle.copyWith(
-                      color: ColorUtility.color0D0D0E) // Selected text style
-                  : StyleUtility.soraRegularWhiteTextStyle.copyWith(
-                      color:
-                          ColorUtility.colorDBDBDB), // Non-selected text style
+              style: StyleUtility.soraRegularWhiteTextStyle.copyWith(
+                  fontSize: 14.sp,
+                  fontWeight: FontWeight.w600,
+                  color: controller.tabSelected.value == ActivityTab.week
+                      ? ColorUtility.whiteColor
+                      : ColorUtility.colorDBDBDB
+                          .withOpacity(0.9)), // Non-selected text style
             ),
           ),
         ),
@@ -117,19 +121,24 @@ Widget tabRowactivity(ActivitiesController controller) {
             alignment: Alignment.center,
             decoration: BoxDecoration(
               borderRadius: BorderRadius.circular(4.0),
-              color: controller.tabSelected.value == ActivityTab.month
-                  ? ColorUtility.colorFBF8FF // Selected color
-                  : ColorUtility.color999999
-                      .withOpacity(0.10), // Non-selected color
+              gradient: controller.tabSelected.value == ActivityTab.month
+                  ? gradient
+                  : gradient1,
+              // color: controller.tabSelected.value == ActivityTab.month
+              //     ? ColorUtility.colorFBF8FF // Selected color
+              //     : ColorUtility.color999999
+              //         .withOpacity(0.10), // Non-selected color
             ),
             child: Text(
               "Month",
-              style: controller.tabSelected.value == ActivityTab.month
-                  ? StyleUtility.soraRegularWhiteTextStyle.copyWith(
-                      color: ColorUtility.color0D0D0E) // Selected text style
-                  : StyleUtility.soraRegularWhiteTextStyle.copyWith(
-                      color:
-                          ColorUtility.colorDBDBDB), // Non-selected text style
+
+              style: StyleUtility.soraRegularWhiteTextStyle.copyWith(
+                  fontSize: 14.sp,
+                  fontWeight: FontWeight.w600,
+                  color: controller.tabSelected.value == ActivityTab.month
+                      ? ColorUtility.whiteColor
+                      : ColorUtility.colorDBDBDB
+                          .withOpacity(0.9)), // Non-selected text style
             ),
           ),
         ),

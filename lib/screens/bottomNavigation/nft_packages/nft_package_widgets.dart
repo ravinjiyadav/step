@@ -30,18 +30,12 @@ mixin NFTWidgets {
     );
   }
 
-  Gradient gradient = LinearGradient(colors: ColorUtility.blueGradientColor);
-
-  Gradient gradient1 = LinearGradient(colors: ColorUtility.borderButtonColor);
-
   Widget tabWidgetNFT(
       NftPackagesController controller, int tabIndex, String title) {
     bool isCurrentTab = controller.tabCurrentIndex.value == tabIndex;
     return InkWell(
       onTap: () {
         controller.tabCurrentIndex.value = tabIndex;
-        // controller.getPriceprizeWinnerApi(
-        //     tabIndex, controller.filterCurrentBtnValue.value);
       },
       child: Container(
         width: getWidth(0.44),

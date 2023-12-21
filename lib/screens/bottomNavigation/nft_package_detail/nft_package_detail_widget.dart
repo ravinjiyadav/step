@@ -140,7 +140,7 @@ Widget recentPurchase(List<NftPackageHistoryModel> dataList) {
     crossAxisAlignment: CrossAxisAlignment.start,
     children: [
       Text(
-        "Recent Purchase",
+        "Purchase History",
         style: StyleUtility.ts16white400SoroFBF8FF,
       ),
       sizedboxheight(10.h),

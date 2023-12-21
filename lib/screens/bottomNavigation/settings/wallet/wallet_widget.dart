@@ -227,7 +227,7 @@ Widget comanContainerTransferBtn(
             switch (type) {
               case 1:
                 showdialogDConfirmationTransactiondialog(controller, "Message",
-                    "Do you want to confirm the Transfer");
+                    "Do you want to confirm the transfer?");
 
                 break;
             }
@@ -298,7 +298,7 @@ Widget recentPurchase(WalletController controller) {
           borderRadius: BorderRadius.circular(6.sp),
         ),
         child: Text(
-          "Wallet Transactions",
+          "Wallet History",
           textAlign: TextAlign.center,
           style: StyleUtility.ts16white400SoroFBF8FF,
         ),

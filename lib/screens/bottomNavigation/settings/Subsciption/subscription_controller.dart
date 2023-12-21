@@ -90,7 +90,7 @@ class SubscriptionController extends GetxController {
 
     if (mySubscriptionModel.mintClaimCondition == MintClaimCondition.mint0) {
       // btn name --- Claim / disable
-      CommonMethod.showSuccessToast(msg: "Disable", isSuccess: false);
+      CommonMethod.showSuccessToast(msg: "Coming Soon", isSuccess: false);
     } else if (mySubscriptionModel.mintClaimCondition ==
         MintClaimCondition.mint1claim0) {
       // btn name --- Claim /enable

@@ -216,6 +216,7 @@ Widget detailsContainerReferral(ReferralSystemController controller) {
 }
 
 // tab create
+
 Widget tabRowReferral(ReferralSystemController controller) {
   return Row(
     children: [
@@ -229,19 +230,22 @@ Widget tabRowReferral(ReferralSystemController controller) {
             alignment: Alignment.center,
             decoration: BoxDecoration(
               borderRadius: BorderRadius.circular(4.0),
-              color: controller.tabSelectedIndex.value == 0
-                  ? ColorUtility.colorFBF8FF // Selected color
-                  : ColorUtility.color999999
-                      .withOpacity(0.10), // Non-selected color
+              gradient:
+                  controller.tabSelectedIndex.value == 0 ? gradient : gradient1,
+              // color: controller.tabSelectedIndex.value == 0
+              //     ? ColorUtility.colorFBF8FF // Selected color
+              //     : ColorUtility.color999999
+              //         .withOpacity(0.10), // Non-selected color
             ),
             child: Text(
               "History",
-              style: controller.tabSelectedIndex.value == 0
-                  ? StyleUtility.soraRegularWhiteTextStyle.copyWith(
-                      color: ColorUtility.color0D0D0E) // Selected text style
-                  : StyleUtility.soraRegularWhiteTextStyle.copyWith(
-                      color:
-                          ColorUtility.colorDBDBDB), // Non-selected text style
+              style: StyleUtility.soraRegularWhiteTextStyle.copyWith(
+                  fontSize: 14.sp,
+                  fontWeight: FontWeight.w600,
+                  color: controller.tabSelectedIndex.value == 0
+                      ? ColorUtility.whiteColor
+                      : ColorUtility.colorDBDBDB
+                          .withOpacity(0.9)), // Non-selected text style
             ),
           ),
         ),
@@ -255,25 +259,27 @@ Widget tabRowReferral(ReferralSystemController controller) {
             controller.tabSelectedIndex.value = 1;
           },
           child: Container(
-            height: 32,
-            alignment: Alignment.center,
-            decoration: BoxDecoration(
-              borderRadius: BorderRadius.circular(4.0),
-              color: controller.tabSelectedIndex.value == 1
-                  ? ColorUtility.colorFBF8FF // Selected color
-                  : ColorUtility.color999999
-                      .withOpacity(0.10), // Non-selected color
-            ),
-            child: Text(
-              "Referral User List",
-              style: controller.tabSelectedIndex.value == 1
-                  ? StyleUtility.soraRegularWhiteTextStyle.copyWith(
-                      color: ColorUtility.color0D0D0E) // Selected text style
-                  : StyleUtility.soraRegularWhiteTextStyle.copyWith(
-                      color:
-                          ColorUtility.colorDBDBDB), // Non-selected text style
-            ),
-          ),
+              height: 32,
+              alignment: Alignment.center,
+              decoration: BoxDecoration(
+                borderRadius: BorderRadius.circular(4.0),
+                gradient: controller.tabSelectedIndex.value == 1
+                    ? gradient
+                    : gradient1,
+                // color: controller.tabSelectedIndex.value == 1
+                //     ? ColorUtility.colorFBF8FF // Selected color
+                //     : ColorUtility.color999999
+                //         .withOpacity(0.10), // Non-selected color
+              ),
+              child: Text(
+                "Referral User List",
+                style: StyleUtility.soraRegularWhiteTextStyle.copyWith(
+                    fontSize: 14.sp,
+                    fontWeight: FontWeight.w600,
+                    color: controller.tabSelectedIndex.value == 1
+                        ? ColorUtility.whiteColor
+                        : ColorUtility.colorDBDBDB.withOpacity(0.9)),
+              )),
         ),
       ),
     ],
