@@ -80,13 +80,19 @@ Widget subscriptionWidget(
                               "Unique NFT id", mySubscriptionModel.uniqueId),
                           sizedboxheight(8.h),
                           commanDataContainerSubscription(
-                              "price", "${mySubscriptionModel.priceMNT}MNT"),
+                              "Price", "${mySubscriptionModel.priceMNT} MNT"),
                           sizedboxheight(8.h),
                           commanDataContainerSubscription('Capacity(Steps)',
                               (capacity1.toInt()).toString()),
                           sizedboxheight(8.h),
                           commanDataContainerSubscription(
                               "Validity", mySubscriptionModel.expiryDate),
+                          sizedboxheight(8.h),
+                          commanDataContainerSubscription("NFT Number ",
+                              "${mySubscriptionModel.packagePlanId}"),
+                          sizedboxheight(8.h),
+                          commanDataContainerSubscription("Reward Earned",
+                              "${mySubscriptionModel.totalRewardEarnedOnNft} MNT"),
                           sizedboxheight(8.h),
                           commanDataContainerSubscription("Per Day Reward",
                               "upto ${mySubscriptionModel.rewardPercent}%"),
@@ -129,7 +135,8 @@ Widget subscriptionWidget(
                               }),
                           sizedboxheight(12.h),
                           CustomButton(
-                              buttonType: mySubscriptionModel.claimBtn2BtnType,
+                              // buttonType: mySubscriptionModel.claimBtn2BtnType,
+                              buttonType: ButtonType.disableType,
                               buttonText: mySubscriptionModel.claimBtn2BtnName,
                               onTap: () {
                                 controller.claimBtnClick(mySubscriptionModel);

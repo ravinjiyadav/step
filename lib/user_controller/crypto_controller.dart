@@ -44,10 +44,18 @@ class CryptoController extends GetxController {
     await launchMetamaskApp(uri1.toString());
 
     final SessionData session = await resp1.session.future;
+    // print('session check ------>$session');
 
-    if (session.namespaces['eip155']!.accounts.isNotEmpty) {
-      return session.namespaces['eip155']!.accounts[0].split(':')[2]; // address
+    if (resp1.session.isCompleted) {
+      final String walletAddress = NamespaceUtils.getAccount(
+        session.namespaces.values.first.accounts.first,
+      );
+      return walletAddress;
     }
+    // if (session.namespaces['eip155']!.accounts.isNotEmpty) {
+    //   return session.namespaces['eip155']!.accounts[0].split(':')[2]; // address
+    // }
+
     metamaskUri.value = '';
     return null;
   }
@@ -61,6 +69,26 @@ class CryptoController extends GetxController {
     }
   }
 }
+
+// if (resp.session.isCompleted) {
+//               final String walletAddress = NamespaceUtils.getAccount(
+//                 sessionData.namespaces.values.first.accounts.first,
+//               );
+
+// if (session.requiredNamespaces!['eip155']!.chains![0].split(':')[1] !=
+//     DioAPI.chainNo) {
+//   showdialogApiError('Error', 'Please connect with mumbai polygon!');
+//   metamaskUri.value = '';
+//   return '';
+// }
+// print(
+//     'length chani ===>${session.namespaces['eip155']!.accounts.length > 1}');
+// // if (session.requiredNamespaces!['eip155']!.chains!.length > 1) {
+// if (session.namespaces['eip155']!.accounts.length > 1) {
+//   showdialogApiError('Error', 'Please connect with mumbai polygon!');
+//   metamaskUri.value = '';
+//   return '';
+// }
 
 // download metamask dialog
 showDialogDownloadMetamask() {

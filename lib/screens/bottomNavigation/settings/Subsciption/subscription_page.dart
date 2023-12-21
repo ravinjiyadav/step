@@ -12,7 +12,7 @@ class SubscriptionPage extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-        appBar: appbarOnlyTitleCenter("Subscription",
+        appBar: appbarOnlyTitleCenter("My Subscription",
             centerTitle: false, isBackBtnShow: true),
         body: Obx(
           () => controller.isLoading.value

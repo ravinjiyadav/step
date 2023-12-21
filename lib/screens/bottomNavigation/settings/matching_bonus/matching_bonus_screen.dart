@@ -34,7 +34,7 @@ class _MatchingBonusScreenState extends State<MatchingBonusScreen> {
         body: SafeArea(
             child: SingleChildScrollView(
                 child: Padding(
-                    padding: EdgeInsets.symmetric(horizontal: 16.w),
+                    padding: EdgeInsets.symmetric(horizontal: 12.w),
                     child: Column(
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
@@ -200,7 +200,7 @@ class _MatchingBonusScreenState extends State<MatchingBonusScreen> {
                                       style: StyleUtility
                                           .soraRegularWhiteTextStyle
                                           .copyWith(
-                                              fontSize: 14.sp,
+                                              fontSize: 12.6.sp,
                                               fontWeight: FontWeight.w600,
                                               color: isSelect == 1
                                                   ? ColorUtility.whiteColor
@@ -212,7 +212,7 @@ class _MatchingBonusScreenState extends State<MatchingBonusScreen> {
                                 ),
                               ),
                               SizedBox(
-                                width: 10.w,
+                                width: 8.w,
                               ),
                               Expanded(
                                 child: GestureDetector(
@@ -241,7 +241,7 @@ class _MatchingBonusScreenState extends State<MatchingBonusScreen> {
                                       style: StyleUtility
                                           .soraRegularWhiteTextStyle
                                           .copyWith(
-                                              fontSize: 14.sp,
+                                              fontSize: 12.6.sp,
                                               fontWeight: FontWeight.w600,
                                               color: isSelect == 2
                                                   ? ColorUtility.whiteColor
@@ -254,7 +254,7 @@ class _MatchingBonusScreenState extends State<MatchingBonusScreen> {
                                 ),
                               ),
                               SizedBox(
-                                width: 10.w,
+                                width: 8.w,
                               ),
                               Expanded(
                                 child: GestureDetector(
@@ -284,7 +284,7 @@ class _MatchingBonusScreenState extends State<MatchingBonusScreen> {
                                       style: StyleUtility
                                           .soraRegularWhiteTextStyle
                                           .copyWith(
-                                              fontSize: 14.sp,
+                                              fontSize: 12.6.sp,
                                               fontWeight: FontWeight.w600,
                                               color: isSelect == 3
                                                   ? ColorUtility.whiteColor
@@ -338,83 +338,31 @@ Widget teamList(List<MatchingBonusTeamModel> dataList) {
         child: Column(
           mainAxisAlignment: MainAxisAlignment.spaceBetween,
           children: [
-            Row(
-              mainAxisAlignment: MainAxisAlignment.spaceBetween,
-              children: [
-                Text(
-                  "Email",
-                  style: StyleUtility.soraRegular2F3034TextStyle.copyWith(
-                      color: ColorUtility.color999999,
-                      fontSize: TextSizeUtility.textSize12.sp),
-                ),
-                Text(
-                  data.email,
-                  style: StyleUtility.soraRegular2F3034TextStyle.copyWith(
-                      color: ColorUtility.colorFBF8FF,
-                      fontSize: TextSizeUtility.textSize14.sp),
-                ),
-
-                // Expanded(
-                //   child: Column(
-                //     crossAxisAlignment: CrossAxisAlignment.start,
-                //     children: [
-                //       Text(
-                //         "Email",
-                //         style: StyleUtility.soraRegular2F3034TextStyle.copyWith(
-                //             color: ColorUtility.color999999,
-                //             fontSize: TextSizeUtility.textSize12.sp),
-                //       ),
-                //       Text(
-                //         data.email,
-                //         style: StyleUtility.soraRegular2F3034TextStyle.copyWith(
-                //             color: ColorUtility.colorFBF8FF,
-                //             fontSize: TextSizeUtility.textSize14.sp),
-                //       ),
-                //     ],
-                //   ),
-                // ),
-                // sizedboxWidth(10),
-                // Expanded(
-                //   child: Column(
-                //     crossAxisAlignment: CrossAxisAlignment.end,
-                //     children: [
-                //       Text(
-                //         "Referred By",
-                //         style: StyleUtility.soraRegular2F3034TextStyle.copyWith(
-                //             color: ColorUtility.color999999,
-                //             fontSize: TextSizeUtility.textSize12.sp),
-                //       ),
-                //       Text(
-                //         data.referredBy,
-                //         style: StyleUtility.soraRegular2F3034TextStyle.copyWith(
-                //             color: ColorUtility.colorFBF8FF,
-                //             fontSize: TextSizeUtility.textSize14.sp),
-                //       ),
-                //     ],
-                //   ),
-                // )
-              ],
+            emailTextValueRowWidget(
+              "Email",
+              data.email,
             ),
+            // Row(
+            //   mainAxisAlignment: MainAxisAlignment.spaceBetween,
+            //   children: [
+            //     Text(
+            //       "Email",
+            //       style: StyleUtility.soraRegular2F3034TextStyle.copyWith(
+            //           color: ColorUtility.color999999,
+            //           fontSize: TextSizeUtility.textSize12.sp),
+            //     ),
+            //     Text(
+            //       data.email,
+            //       style: StyleUtility.soraRegular2F3034TextStyle.copyWith(
+            //           color: ColorUtility.colorFBF8FF,
+            //           fontSize: TextSizeUtility.textSize14.sp),
+            //     ),
+            //   ],
+            // ),
             Divider(
               color: ColorUtility.color999999.withOpacity(0.20),
             ),
-            Row(
-              mainAxisAlignment: MainAxisAlignment.spaceBetween,
-              children: [
-                Text(
-                  "Referred By",
-                  style: StyleUtility.soraRegular2F3034TextStyle.copyWith(
-                      color: ColorUtility.color999999,
-                      fontSize: TextSizeUtility.textSize12.sp),
-                ),
-                Text(
-                  data.referredBy,
-                  style: StyleUtility.soraRegular2F3034TextStyle.copyWith(
-                      color: ColorUtility.colorFBF8FF,
-                      fontSize: TextSizeUtility.textSize14.sp),
-                ),
-              ],
-            ),
+            emailTextValueRowWidget("Referred By", data.referredBy),
             Divider(
               color: ColorUtility.color999999.withOpacity(0.20),
             ),

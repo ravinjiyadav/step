@@ -312,7 +312,7 @@ Widget textValueOnlyForAddressCopyIconWidget(String address) {
   );
 }
 
-Widget emailTextValueRowWidget(String email) {
+Widget emailTextValueRowWidget(String title, String email) {
   return Row(
     mainAxisAlignment: MainAxisAlignment.spaceBetween,
     crossAxisAlignment: CrossAxisAlignment.start,
@@ -320,10 +320,10 @@ Widget emailTextValueRowWidget(String email) {
       Expanded(
         flex: 1,
         child: Text(
-          "Email",
-          style: StyleUtility.headerTextStyle.copyWith(
-              fontSize: TextSizeUtility.textSize14.sp,
-              color: ColorUtility.colorD0D0D0),
+          title,
+          style: StyleUtility.soraRegular2F3034TextStyle.copyWith(
+              color: ColorUtility.color999999,
+              fontSize: TextSizeUtility.textSize12.sp),
         ),
       ),
       Expanded(
@@ -331,9 +331,9 @@ Widget emailTextValueRowWidget(String email) {
         child: Text(
           email,
           textAlign: TextAlign.end,
-          style: StyleUtility.headerTextStyle.copyWith(
-              fontSize: TextSizeUtility.textSize14.sp,
-              color: ColorUtility.colorD0D0D0),
+          style: StyleUtility.soraRegular2F3034TextStyle.copyWith(
+              color: ColorUtility.colorFBF8FF,
+              fontSize: TextSizeUtility.textSize14.sp),
         ),
       )
     ],

@@ -78,10 +78,10 @@ class MyplanSubscription {
   String get viewMinTrx1BtnName => getMintBtnName(mintClaimCondition);
 
   // ---------- claim btn 2 --------------------
-  ButtonType get claimBtn2BtnType =>
-      mintClaimCondition == MintClaimCondition.mint0
-          ? ButtonType.disableType
-          : ButtonType.enableType;
+  // ButtonType get claimBtn2BtnType =>
+  // // mintClaimCondition == MintClaimCondition.mint0
+  // // ? ButtonType.disableType
+  // // : ButtonType.enableType;
 
   String get claimBtn2BtnName => getClaimBtnName(mintClaimCondition);
 
@@ -106,9 +106,9 @@ String getMintBtnName(MintClaimCondition mintClaimCondition) {
   if (mintClaimCondition == MintClaimCondition.mint0) {
     return "Mint";
   } else if (mintClaimCondition == MintClaimCondition.mint1claim0) {
-    return "View Mint Trx";
+    return "Blockchain View";
   } else if (mintClaimCondition == MintClaimCondition.mint1claim1) {
-    return "View Mint Trx";
+    return "Blockchain View";
   } else {
     return "";
   }
@@ -117,15 +117,16 @@ String getMintBtnName(MintClaimCondition mintClaimCondition) {
 // claim btn
 
 String getClaimBtnName(MintClaimCondition mintClaimCondition) {
-  if (mintClaimCondition == MintClaimCondition.mint0) {
-    return "Claim";
-  } else if (mintClaimCondition == MintClaimCondition.mint1claim0) {
-    return "Claim";
-  } else if (mintClaimCondition == MintClaimCondition.mint1claim1) {
-    return "View Claim Trx";
-  } else {
-    return "";
-  }
+  return "Claim";
+  // if (mintClaimCondition == MintClaimCondition.mint0) {
+  //   return "Claim";
+  // } else if (mintClaimCondition == MintClaimCondition.mint1claim0) {
+  //   return "Claim";
+  // } else if (mintClaimCondition == MintClaimCondition.mint1claim1) {
+  //   return "View Claim Trx";
+  // } else {
+  //   return "";
+  // }
 }
 
 // class History {

@@ -1,4 +1,3 @@
-import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:step_app/models/my_subscription_plan.dart';
 import 'package:step_app/models/my_transaction_history.dart';
@@ -8,7 +7,6 @@ import 'package:step_app/user_controller/user_controller.dart';
 import 'package:step_app/utilities/common_method.dart';
 import 'package:step_app/utilities/const_funtions.dart';
 import 'package:step_app/utilities/enum.dart';
-import 'package:step_app/utilities/snakbar.dart';
 
 class SubscriptionController extends GetxController {
   RxBool isLoading = false.obs;
@@ -67,45 +65,39 @@ class SubscriptionController extends GetxController {
           '${DioAPI.subsciptionClaimBaseUrlUnMinted}{"id":${userController.userData.value.userId},"email":"${userController.userData.value.email}","bnb_address":"${userController.userData.value.bnbAddress}","authToken":"${userController.userData.value.jwtToken}"}&nftId=${mySubscriptionModel.uniqueId}';
 
       launchUrlMetamask(subscriptionUrl);
-    } else if (mySubscriptionModel.mintClaimCondition ==
-        MintClaimCondition.mint1claim0) {
-      // btn name --- View Mint Trx /enable
-
-      String subscriptionUrl =
-          '${DioAPI.subsciptionClaimBaseUrlUnMinted}{"id":${userController.userData.value.userId},"email":"${userController.userData.value.email}","bnb_address":"${userController.userData.value.bnbAddress}","authToken":"${userController.userData.value.jwtToken}"}&nftId=${mySubscriptionModel.uniqueId}';
-
-      launchUrlMetamask(subscriptionUrl);
-    } else if (mySubscriptionModel.mintClaimCondition ==
-        MintClaimCondition.mint1claim1) {
-      launchUrlMetamask(mySubscriptionModel.claimedTrxHash);
+    } else {
+      launchUrlMetamask(mySubscriptionModel.trxHash);
     }
+
     isLoading1.value = false;
   }
 
 // ------------- Claim Btn Click ---------------
   Future<void> claimBtnClick(MyplanSubscription mySubscriptionModel) async {
-    isLoading1.value = true;
+    CommonMethod.showSuccessToast(msg: "Coming Soon", isSuccess: false);
 
-    final UserController userController = Get.find();
+    // isLoading1.value = true;
 
-    if (mySubscriptionModel.mintClaimCondition == MintClaimCondition.mint0) {
-      // btn name --- Claim / disable
-      CommonMethod.showSuccessToast(msg: "Coming Soon", isSuccess: false);
-    } else if (mySubscriptionModel.mintClaimCondition ==
-        MintClaimCondition.mint1claim0) {
-      // btn name --- Claim /enable
+    // final UserController userController = Get.find();
 
-      String subscriptionUrl =
-          '${DioAPI.subsciptionClaimBaseUrlUnMinted}{"id":${userController.userData.value.userId},"email":"${userController.userData.value.email}","bnb_address":"${userController.userData.value.bnbAddress}","authToken":"${userController.userData.value.jwtToken}"}&nftId=${mySubscriptionModel.uniqueId}';
+    // if (mySubscriptionModel.mintClaimCondition == MintClaimCondition.mint0) {
+    //   // btn name --- Claim / disable
+    //   CommonMethod.showSuccessToast(msg: "Coming Soon", isSuccess: false);
+    // } else if (mySubscriptionModel.mintClaimCondition ==
+    //     MintClaimCondition.mint1claim0) {
+    //   // btn name --- Claim /enable
 
-      launchUrlMetamask(subscriptionUrl);
-    } else if (mySubscriptionModel.mintClaimCondition ==
-        MintClaimCondition.mint1claim1) {
-      // btn name --- View Claim Trx /enable
+    //   String subscriptionUrl =
+    //       '${DioAPI.subsciptionClaimBaseUrlUnMinted}{"id":${userController.userData.value.userId},"email":"${userController.userData.value.email}","bnb_address":"${userController.userData.value.bnbAddress}","authToken":"${userController.userData.value.jwtToken}"}&nftId=${mySubscriptionModel.uniqueId}';
 
-      launchUrlMetamask(mySubscriptionModel.claimedTrxHash);
-    }
-    isLoading1.value = false;
+    //   launchUrlMetamask(subscriptionUrl);
+    // } else if (mySubscriptionModel.mintClaimCondition ==
+    //     MintClaimCondition.mint1claim1) {
+    //   // btn name --- View Claim Trx /enable
+
+    //   launchUrlMetamask(mySubscriptionModel.claimedTrxHash);
+    // }
+    // isLoading1.value = false;
   }
 
   // Future<void> claimBtnClick(MyplanSubscription mySubscriptionModel) async {
