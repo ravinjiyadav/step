@@ -15,8 +15,6 @@ class DioAPI {
   static Dio? _dio;
   static Dio? _dio2;
 
-  // static int timerRunSecond = 8;
-
   // ==================== bundle id =============
 
   // ------1) for step mint ------
@@ -39,7 +37,7 @@ class DioAPI {
   // static int iosAppVersion = 1; //
   // static String androidBundleId = "com.shubapp.stepmint";
   // static String iosBundleId = "espstepmint";
-  // ---------------------
+  // ---------- ========= ------------ ============= ---------------------
 
   // static NewVersionPlus newVersion = NewVersionPlus( // for library
   //     iOSId: iosBundleId,
@@ -109,15 +107,13 @@ class DioAPI {
       "https://espsofttechnologies.com/stepmint/deleteAccount.html?data="; // redirect metamask browser
   //==================  abimanuu  end ----====================
 
-  // for crypto
+  // --------- for crypto ------------------------------
   static String encryptHashKey = "ASZFGKJKLASDHGHJ";
   static String rpcURLMumbaiTestnet = 'https://bsc-dataseed1.binance.org/';
   static String projectIdWalletConnect =
       'dbfca88822ca2255baf49e5de703fef3'; // stepmint vk local
-  // static int chainNo = 1;
   static int chainNo = 56;
-
-  //
+  // ---------------------------------------------------
 
   static Dio? getDioInstance() {
     try {

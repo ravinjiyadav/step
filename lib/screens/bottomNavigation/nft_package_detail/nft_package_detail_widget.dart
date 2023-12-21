@@ -134,7 +134,7 @@ Widget commanDataContainer(firstText, secondText) {
   );
 }
 
-////////////////////////////Recent purchase
+// Recent purchase
 Widget recentPurchase(List<NftPackageHistoryModel> dataList) {
   return Column(
     crossAxisAlignment: CrossAxisAlignment.start,
@@ -155,7 +155,7 @@ Widget recentPurchase(List<NftPackageHistoryModel> dataList) {
             return Container(
               // height: 208,
               padding: EdgeInsets.all(8.w),
-              margin: EdgeInsets.only(top: 20.0),
+              margin: EdgeInsets.only(bottom: 10.h),
               decoration: BoxDecoration(
                   border: Border.all(color: Colors.white.withOpacity(0.2)),
                   borderRadius: BorderRadius.circular(8.0),

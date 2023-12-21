@@ -124,7 +124,13 @@ Widget subscriptionWidget(
                                     controller
                                         .claimBtnClick(mySubscriptionModel);
                                   })
-                              : Container()
+                              : Container(),
+                          sizedboxheight(12.h),
+                          CustomButton(
+                              buttonText: "Claim",
+                              onTap: () {
+                                controller.claimBtnClick(mySubscriptionModel);
+                              })
                         ],
                       ),
                     ],

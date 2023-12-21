@@ -56,8 +56,8 @@ class NFTDetailController extends GetxController {
       return;
     }
 
-    bool result2 = await showdialogDeleteAccount2(
-        "Message", "You want to buy this package.");
+    bool result2 = await showdialogDeleteAccount2("confirmation",
+        "Are you ready to Confirm the subscription of this Plan!");
     if (result2 == false) return;
 
 // ----- link ------
@@ -79,7 +79,7 @@ class NFTDetailController extends GetxController {
 //     }
 
 //     bool result2 = await showdialogDeleteAccount2(
-//         "Message", "You want to buy this package.");
+//         "confirmation", "Are you ready to Confirm the subscription of this Plan!");
 //     if (result2 == false) return;
 //     final GlobalController globalController = Get.find();
 //     double mailBalance = await globalController.getUserBalance();

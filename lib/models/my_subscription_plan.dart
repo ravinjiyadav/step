@@ -50,47 +50,47 @@ class MyplanSubscription {
   String get expiryDate => _expiryDate;
 }
 
-class History {
-  int? userId;
-  int? packagePlanId;
-  String? priceUSD;
-  String? priceMNT;
-  String? datetime;
-  int? editionTypeId;
-  String? name;
-  String? image;
+// class History {
+//   int? userId;
+//   int? packagePlanId;
+//   String? priceUSD;
+//   String? priceMNT;
+//   String? datetime;
+//   int? editionTypeId;
+//   String? name;
+//   String? image;
 
-  History(
-      {this.userId,
-      this.packagePlanId,
-      this.priceUSD,
-      this.priceMNT,
-      this.datetime,
-      this.editionTypeId,
-      this.name,
-      this.image});
+//   History(
+//       {this.userId,
+//       this.packagePlanId,
+//       this.priceUSD,
+//       this.priceMNT,
+//       this.datetime,
+//       this.editionTypeId,
+//       this.name,
+//       this.image});
 
-  History.fromJson(Map<String, dynamic> json) {
-    userId = json['userId'];
-    packagePlanId = json['packagePlanId'];
-    priceUSD = json['priceUSD'];
-    priceMNT = json['priceMNT'];
-    datetime = json['datetime'];
-    editionTypeId = json['editionTypeId'];
-    name = json['name'];
-    image = json['image'];
-  }
+//   History.fromJson(Map<String, dynamic> json) {
+//     userId = json['userId'];
+//     packagePlanId = json['packagePlanId'];
+//     priceUSD = json['priceUSD'];
+//     priceMNT = json['priceMNT'];
+//     datetime = json['datetime'];
+//     editionTypeId = json['editionTypeId'];
+//     name = json['name'];
+//     image = json['image'];
+//   }
 
-  Map<String, dynamic> toJson() {
-    final Map<String, dynamic> data = new Map<String, dynamic>();
-    data['userId'] = this.userId;
-    data['packagePlanId'] = this.packagePlanId;
-    data['priceUSD'] = this.priceUSD;
-    data['priceMNT'] = this.priceMNT;
-    data['datetime'] = this.datetime;
-    data['editionTypeId'] = this.editionTypeId;
-    data['name'] = this.name;
-    data['image'] = this.image;
-    return data;
-  }
-}
+//   Map<String, dynamic> toJson() {
+//     final Map<String, dynamic> data = new Map<String, dynamic>();
+//     data['userId'] = this.userId;
+//     data['packagePlanId'] = this.packagePlanId;
+//     data['priceUSD'] = this.priceUSD;
+//     data['priceMNT'] = this.priceMNT;
+//     data['datetime'] = this.datetime;
+//     data['editionTypeId'] = this.editionTypeId;
+//     data['name'] = this.name;
+//     data['image'] = this.image;
+//     return data;
+//   }
+// }

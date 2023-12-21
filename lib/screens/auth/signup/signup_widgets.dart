@@ -54,7 +54,7 @@ Widget pleaseConnectWithMetamaskBtn(SignUpController controller) {
           child: Image.asset(ImageUtility.metamask),
         ),
         sizedboxWidth(5),
-        textButtonCustom(" Disconnet Metamask ", onPressed: () {
+        textButtonCustom(" Disconnect Wallet ", onPressed: () {
           Routes.connectWalletScreen();
         })
       ],

@@ -30,6 +30,10 @@ mixin NFTWidgets {
     );
   }
 
+  Gradient gradient = LinearGradient(colors: ColorUtility.blueGradientColor);
+
+  Gradient gradient1 = LinearGradient(colors: ColorUtility.borderButtonColor);
+
   Widget tabWidgetNFT(
       NftPackagesController controller, int tabIndex, String title) {
     bool isCurrentTab = controller.tabCurrentIndex.value == tabIndex;
@@ -42,16 +46,19 @@ mixin NFTWidgets {
       child: Container(
         width: getWidth(0.44),
         decoration: BoxDecoration(
+            gradient: isCurrentTab ? gradient : gradient1,
             color:
                 isCurrentTab ? ColorUtility.whiteColor : ColorUtility.bgColor,
             borderRadius: borderRadiuscircular(4.r)),
         child: Center(
           child: Text(
             title,
-            style: StyleUtility.ts14white400Soro.copyWith(
+            style: StyleUtility.soraRegularWhiteTextStyle.copyWith(
+                fontSize: 14.sp,
+                fontWeight: FontWeight.w600,
                 color: isCurrentTab
-                    ? ColorUtility.color0D0D0E
-                    : ColorUtility.colorDBDBDB),
+                    ? ColorUtility.whiteColor
+                    : ColorUtility.colorDBDBDB.withOpacity(0.9)),
           ),
         ),
       ),
