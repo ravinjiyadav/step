@@ -17,6 +17,7 @@ import 'package:step_app/utilities/const_funtions.dart';
 import 'package:step_app/utilities/image_utility.dart';
 import 'package:step_app/utilities/style_utility.dart';
 import 'package:step_app/utilities/text_size_utility.dart';
+import 'package:step_app/widgets/buttons/button.dart';
 import 'package:step_app/widgets/buttons/custom_button.dart';
 import 'package:step_app/widgets/no_data_found.dart';
 import 'package:step_app/widgets/snakbar_toast.dart';
@@ -299,42 +300,75 @@ class _DashBoardScreenState extends State<DashBoardScreen> {
                                             provider.startButtonShow == true
                                         ? CustomButton(
                                             onTap: () async {
-                                              //  if (provider.getTotalWalKedTime() < 360) {
-                                              if (provider
-                                                      .getTotalWalKedTime() <
-                                                  provider
-                                                      .totalWalkMinuteForUserAdminSide) {
-                                                // for 6 hour
+                                              startWalkConfirm(
+                                                  onYes: (value) async {
+                                                if (provider.getTotalWalKedTime() < provider.totalWalkMinuteForUserAdminSide) {
+                                                  // for 6 hour
 
-                                                if (await provider
-                                                        .checkPermission() ==
-                                                    true) {
-                                                  provider.initPlatformState();
-                                                  CommonMethod
-                                                      .showLoadingDialog(
-                                                          context);
-                                                  provider.onStartButtonClick(
-                                                      onSuccess: (msg) async {
-                                                    Navigator.pop(context);
+                                                  if (await provider.checkPermission() == true) {
+                                                    provider.initPlatformState();
+                                                    CommonMethod.showLoadingDialog(context);
 
-                                                    print(
-                                                        "Total step when call ${provider.totalSteps}");
+                                                    provider.onStartButtonClick(
+                                                        onSuccess: (msg) async {
+                                                      Navigator.pop(context);
 
-                                                    //Already add in provider
-                                                  }, onFailure: (msg) {
-                                                    Navigator.pop(context);
-                                                  });
+                                                      print(
+                                                          "Total step when call ${provider.totalSteps}");
+
+                                                      //Already add in provider
+                                                    }, onFailure: (msg) {
+                                                      Navigator.pop(context);
+                                                    });
+                                                  } else {
+                                                    showToast(
+                                                        "Go to Your App Setting and allow physical activity permission to start walk.");
+                                                  }
+
+                                                  setState(() {});
                                                 } else {
                                                   showToast(
-                                                      "Go to Your App Setting and allow physical activity permission to start walk.");
+                                                      "Now, you can't begin the walk; the time is over for today.");
                                                 }
-
-                                                setState(() {});
-                                              } else {
-                                                showToast(
-                                                    "Now, you can't begin the walk; the time is over for today.");
-                                              }
+                                              });
                                             },
+
+                                            // onTap: () async {
+                                            //   if (provider
+                                            //           .getTotalWalKedTime() <
+                                            //       provider
+                                            //           .totalWalkMinuteForUserAdminSide) {
+                                            //     // for 6 hour
+                                            //
+                                            //     if (await provider
+                                            //             .checkPermission() ==
+                                            //         true) {
+                                            //       provider.initPlatformState();
+                                            //       CommonMethod
+                                            //           .showLoadingDialog(
+                                            //               context);
+                                            //       provider.onStartButtonClick(
+                                            //           onSuccess: (msg) async {
+                                            //         Navigator.pop(context);
+                                            //
+                                            //         print(
+                                            //             "Total step when call ${provider.totalSteps}");
+                                            //
+                                            //         //Already add in provider
+                                            //       }, onFailure: (msg) {
+                                            //         Navigator.pop(context);
+                                            //       });
+                                            //     } else {
+                                            //       showToast(
+                                            //           "Go to Your App Setting and allow physical activity permission to start walk.");
+                                            //     }
+                                            //
+                                            //     setState(() {});
+                                            //   } else {
+                                            //     showToast(
+                                            //         "Now, you can't begin the walk; the time is over for today.");
+                                            //   }
+                                            // },
                                             buttonText: "Start")
                                         : const SizedBox(),
 
@@ -394,6 +428,60 @@ class _DashBoardScreenState extends State<DashBoardScreen> {
                 }),
               ),
             )));
+  }
+
+  Future<void> startWalkConfirm({required ValueChanged<String> onYes}) async {
+    await showDialog(
+      context: Get.context!,
+      builder: (BuildContext context) {
+        return AlertDialog(
+          backgroundColor: ColorUtility.bgColor,
+          titlePadding: EdgeInsets.all(22.h).copyWith(bottom: 5.h),
+          contentPadding: EdgeInsets.all(16.h),
+          shape:
+              RoundedRectangleBorder(borderRadius: borderRadiuscircular(8.r)),
+          content: SizedBox(
+            width: double.infinity,
+            child: Row(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              mainAxisAlignment: MainAxisAlignment.start,
+              children: [
+                Expanded(
+                  child: Text("Are you sure?",
+                      textAlign: TextAlign.center,
+                      style: StyleUtility.ts14white400Soro),
+                ),
+              ],
+            ),
+          ),
+          actionsAlignment: MainAxisAlignment.center,
+          actions: <Widget>[
+            Button(
+              onPressed: () {
+                Navigator.pop(context);
+                onYes.call("");
+              },
+              buttonName: 'Yes',
+              btnWidth: getWidth(0.23),
+              btnHeight: getHeight(0.045),
+              btnfontsize: 12.sp,
+              borderRadius: borderRadiuscircular(3.r),
+            ),
+            sizedboxWidth(10),
+            Button(
+              onPressed: () {
+                Navigator.pop(context);
+              },
+              buttonName: 'No',
+              btnWidth: getWidth(0.23),
+              btnHeight: getHeight(0.045),
+              btnfontsize: 12.sp,
+              borderRadius: borderRadiuscircular(3.r),
+            ),
+          ],
+        );
+      },
+    );
   }
 }
 
