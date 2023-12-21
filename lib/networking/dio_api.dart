@@ -15,19 +15,27 @@ class DioAPI {
   static Dio? _dio;
   static Dio? _dio2;
 
+  // --------- for crypto ------------------------------
+  static String encryptHashKey = "ASZFGKJKLASDHGHJ";
+  static String rpcURLMumbaiTestnet = 'https://bsc-dataseed1.binance.org/';
+  static String projectIdWalletConnect =
+      'dbfca88822ca2255baf49e5de703fef3'; // stepmint vk local
+  static int chainNo = 56;
+  // ---------------------------------------------------
+
   // ==================== bundle id =============
 
   // ------1) for step mint ------
-  static int appId = 1; // 1-> mr mint , 2 -> premium future , 3 --> subham app
-  static int androidAppVersion = 1; //
-  static int iosAppVersion = 1; //
+  // static int appId = 1; // 1-> mr mint , 2 -> premium future , 3 --> subham app
+  // static int androidAppVersion = 1; //
+  // static int iosAppVersion = 1; //
   // static String androidBundleId = "com.espsofttech.stepmint";
   // static String iosBundleId = "espstepmint";
 
   // ------2) for primum app -----
-  // static int appId = 2;
-  // static int androidAppVersion = 1; //
-  // static int iosAppVersion = 1; //
+  static int appId = 2;
+  static int androidAppVersion = 1; //
+  static int iosAppVersion = 1; //
   // static String androidBundleId = "com.primium.stepmint";
   // static String iosBundleId = "espstepmint";
 
@@ -56,6 +64,31 @@ class DioAPI {
   static String imageBaseURLNft = 'https://stepmint.io/media/';
   static String imageBaseURLMedia = 'https://mrmint.io/media/';
 
+  static String referralLinkBaseUrl =
+      "https://www.espsofttechnologies.com/stepmint/signup/";
+
+  static String termConditionUrl =
+      "https://espsofttechnologies.com/stepmint/termsandconditions";
+
+  static String privacyPolicyUrl =
+      "https://espsofttechnologies.com/stepmint/privacypolicy";
+  static String howItIsWorkUrl =
+      "https://espsofttechnologies.com/stepmint/stepmint_mobile";
+
+  static String depositeBaseUrl =
+      "https://metamask.app.link/dapp/espsofttechnologies.com/stepmint/mntDespositFromMobile.html?data="; // redirect metamask browser
+  static String buyNowNftBaseUrl =
+      "https://metamask.app.link/dapp/espsofttechnologies.com/stepmint/buyNow.html?data="; // redirect metamask browser
+
+  static String subsciptionClaimBaseUrlUnMinted =
+      "https://metamask.app.link/dapp/espsofttechnologies.com/stepmint/mintingDetail.html?data="; // redirect metamask browser
+
+  static String subsciptionClaimBaseUrlMinted =
+      "https://testnet.bscscan.com/tx/";
+
+  static String deleteUserBaseUrl =
+      "https://espsofttechnologies.com/stepmint/deleteAccount.html?data="; // redirect metamask browser
+
   // -------------------- SERVER-2 ----For Publish ------------------ API URL
 // static String baseURL ="https://www.espsofttechnologies.com/steptestapi/user";
 // static String baseURL2 = "https://www.espsofttechnologies.com/api";
@@ -81,39 +114,7 @@ class DioAPI {
 
 // testing server-=-----------------------------------------------------------
 
-  static String referralLinkBaseUrl =
-      "https://www.espsofttechnologies.com/stepmint/signup/";
-
-  static String termConditionUrl =
-      "https://espsofttechnologies.com/stepmint/termsandconditions";
-
-  static String privacyPolicyUrl =
-      "https://espsofttechnologies.com/stepmint/privacypolicy";
-  static String howItIsWorkUrl =
-      "https://espsofttechnologies.com/stepmint/stepmint_mobile";
-
-  static String depositeBaseUrl =
-      "https://metamask.app.link/dapp/espsofttechnologies.com/stepmint/mntDespositFromMobile.html?data="; // redirect metamask browser
-  static String buyNowNftBaseUrl =
-      "https://metamask.app.link/dapp/espsofttechnologies.com/stepmint/buyNow.html?data="; // redirect metamask browser
-
-  static String subsciptionClaimBaseUrlUnMinted =
-      "https://metamask.app.link/dapp/espsofttechnologies.com/stepmint/mintingDetail.html?data="; // redirect metamask browser
-
-  static String subsciptionClaimBaseUrlMinted =
-      "https://testnet.bscscan.com/tx/";
-
-  static String deleteUserBaseUrl =
-      "https://espsofttechnologies.com/stepmint/deleteAccount.html?data="; // redirect metamask browser
   //==================  abimanuu  end ----====================
-
-  // --------- for crypto ------------------------------
-  static String encryptHashKey = "ASZFGKJKLASDHGHJ";
-  static String rpcURLMumbaiTestnet = 'https://bsc-dataseed1.binance.org/';
-  static String projectIdWalletConnect =
-      'dbfca88822ca2255baf49e5de703fef3'; // stepmint vk local
-  static int chainNo = 56;
-  // ---------------------------------------------------
 
   static Dio? getDioInstance() {
     try {

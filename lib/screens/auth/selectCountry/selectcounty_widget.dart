@@ -25,8 +25,9 @@ Widget textNote() {
       padding: EdgeInsets.only(left: 20.w),
       child: Text(
           "Selecting the right country is essential : an incorrect choice might cause disruptions.",
-          style: StyleUtility.soraSemiBold2F3034TextStyle.copyWith(
-              fontSize: TextSizeUtility.textSize14.sp, color: Colors.red)),
+          style: StyleUtility.ts15white600SoroFBF8FF.copyWith(
+              fontSize: TextSizeUtility.textSize14.sp,
+              color: ColorUtility.colorD0D0D0)),
     ),
   );
 }

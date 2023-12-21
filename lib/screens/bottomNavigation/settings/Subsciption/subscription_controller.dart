@@ -5,7 +5,10 @@ import 'package:step_app/models/my_transaction_history.dart';
 import 'package:step_app/networking/dio_api.dart';
 import 'package:step_app/networking/network_calls.dart';
 import 'package:step_app/user_controller/user_controller.dart';
+import 'package:step_app/utilities/common_method.dart';
 import 'package:step_app/utilities/const_funtions.dart';
+import 'package:step_app/utilities/enum.dart';
+import 'package:step_app/utilities/snakbar.dart';
 
 class SubscriptionController extends GetxController {
   RxBool isLoading = false.obs;
@@ -16,7 +19,7 @@ class SubscriptionController extends GetxController {
     getReferralHistoryListApi();
   }
 
-  // history list
+  // ------------ user purchesh plan list --------------
   RxList<MyplanSubscription> myPlanSubscriptionModelList =
       <MyplanSubscription>[].obs;
   RxList<MyTransactionHistory> myTransactionHistoryList =
@@ -49,31 +52,89 @@ class SubscriptionController extends GetxController {
     isLoading.value = false;
   }
 
-  RxString finalSubscriptionUrl = ''.obs;
   RxBool isLoading1 = false.obs;
-  Future<void> claimBtnClick(MyplanSubscription mySubscriptionModel) async {
+
+  // ------------------- View Trx Btn ------------------
+  Future<void> viewMintTrxBtnClick(
+      MyplanSubscription mySubscriptionModel) async {
     isLoading1.value = true;
-    if (mySubscriptionModel.isminted == 0) {
-      final UserController userController = Get.find();
+
+    final UserController userController = Get.find();
+
+    if (mySubscriptionModel.mintClaimCondition == MintClaimCondition.mint0) {
+      // btn name --- mint / enable
+      String subscriptionUrl =
+          '${DioAPI.subsciptionClaimBaseUrlUnMinted}{"id":${userController.userData.value.userId},"email":"${userController.userData.value.email}","bnb_address":"${userController.userData.value.bnbAddress}","authToken":"${userController.userData.value.jwtToken}"}&nftId=${mySubscriptionModel.uniqueId}';
+
+      launchUrlMetamask(subscriptionUrl);
+    } else if (mySubscriptionModel.mintClaimCondition ==
+        MintClaimCondition.mint1claim0) {
+      // btn name --- View Mint Trx /enable
 
       String subscriptionUrl =
           '${DioAPI.subsciptionClaimBaseUrlUnMinted}{"id":${userController.userData.value.userId},"email":"${userController.userData.value.email}","bnb_address":"${userController.userData.value.bnbAddress}","authToken":"${userController.userData.value.jwtToken}"}&nftId=${mySubscriptionModel.uniqueId}';
-      finalSubscriptionUrl.value = subscriptionUrl;
 
-      debugPrint(
-          'subscription link debug print--->${finalSubscriptionUrl.value}');
-
-      print('subscription link--->${finalSubscriptionUrl.value}');
-      // isLoading1.value = false;
-      // return;
-      await launchUrlMetamask(subscriptionUrl);
-    } else if (mySubscriptionModel.isminted == 1) {
-      String subscriptionUrl1 =
-          "${DioAPI.subsciptionClaimBaseUrlMinted}${mySubscriptionModel.trxHash}";
-
-      await launchUrlBrowser(subscriptionUrl1);
+      launchUrlMetamask(subscriptionUrl);
+    } else if (mySubscriptionModel.mintClaimCondition ==
+        MintClaimCondition.mint1claim1) {
+      launchUrlMetamask(mySubscriptionModel.claimedTrxHash);
     }
-    getReferralHistoryListApi();
     isLoading1.value = false;
+  }
+
+// ------------- Claim Btn Click ---------------
+  Future<void> claimBtnClick(MyplanSubscription mySubscriptionModel) async {
+    isLoading1.value = true;
+
+    final UserController userController = Get.find();
+
+    if (mySubscriptionModel.mintClaimCondition == MintClaimCondition.mint0) {
+      // btn name --- Claim / disable
+      CommonMethod.showSuccessToast(msg: "Disable", isSuccess: false);
+    } else if (mySubscriptionModel.mintClaimCondition ==
+        MintClaimCondition.mint1claim0) {
+      // btn name --- Claim /enable
+
+      String subscriptionUrl =
+          '${DioAPI.subsciptionClaimBaseUrlUnMinted}{"id":${userController.userData.value.userId},"email":"${userController.userData.value.email}","bnb_address":"${userController.userData.value.bnbAddress}","authToken":"${userController.userData.value.jwtToken}"}&nftId=${mySubscriptionModel.uniqueId}';
+
+      launchUrlMetamask(subscriptionUrl);
+    } else if (mySubscriptionModel.mintClaimCondition ==
+        MintClaimCondition.mint1claim1) {
+      // btn name --- View Claim Trx /enable
+
+      launchUrlMetamask(mySubscriptionModel.claimedTrxHash);
+    }
+    isLoading1.value = false;
+  }
+
+  // Future<void> claimBtnClick(MyplanSubscription mySubscriptionModel) async {
+  //   isLoading1.value = true;
+  //   if (mySubscriptionModel.isminted == 0) {
+  //     final UserController userController = Get.find();
+
+  //     String subscriptionUrl =
+  //         '${DioAPI.subsciptionClaimBaseUrlUnMinted}{"id":${userController.userData.value.userId},"email":"${userController.userData.value.email}","bnb_address":"${userController.userData.value.bnbAddress}","authToken":"${userController.userData.value.jwtToken}"}&nftId=${mySubscriptionModel.uniqueId}';
+
+  //     await launchUrlMetamask(subscriptionUrl);
+  //   } else if (mySubscriptionModel.isminted == 1) {
+  //     String subscriptionUrl1 =
+  //         "${DioAPI.subsciptionClaimBaseUrlMinted}${mySubscriptionModel.trxHash}";
+
+  //     await launchUrlBrowser(subscriptionUrl1);
+  //   }
+  //   getReferralHistoryListApi();
+  //   isLoading1.value = false;
+  // }
+
+  // ------------------- View Trx Btn ------------------
+
+  @override
+  void dispose() {
+    super.dispose();
+    isLoading.close();
+    isLoading1.close();
+    myPlanSubscriptionModelList.close();
+    myTransactionHistoryList.close();
   }
 }

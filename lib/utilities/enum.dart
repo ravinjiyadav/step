@@ -1,5 +1,10 @@
-enum ButtonType { borderType }
+enum ButtonType { enableType, borderType, disableType }
 
 enum PageType { termcondWebview, privecyPolicyWebview, howItIsWork }
 
 enum ActivityTab { everyday, week, month }
+
+// claim btn enum
+enum ClaimBtnStatus { none, claimDisable, claimEnable, claimViewTrxEnable }
+
+enum MintClaimCondition { none, mint0, mint1claim0, mint1claim1 }

@@ -2,12 +2,14 @@
 
 import 'package:step_app/networking/uitil_function.dart';
 import 'package:step_app/utilities/const_funtions.dart';
+import 'package:step_app/utilities/enum.dart';
 
 class MyplanSubscription {
   String _image = "";
   String _name = "";
   int _editionTypeId = 0;
   int _isminted = 0;
+  int _isclaimed = 0;
   int _packagePlanId = 0;
   String _uniqueId = '';
   String _trxHash = '';
@@ -16,15 +18,18 @@ class MyplanSubscription {
   String _capacity = '';
   String _rewardPercent = '';
   String _expiryDate = '';
+  String _totalRewardEarnedOnNft = '';
+  String _nftAddress = '';
+  String _nftId = '';
+  String _claimedTrxHash = '';
 
   MyplanSubscription();
-
+// {  claimedTrxHash: null}
   MyplanSubscription.fromMap(Map data) {
     _image = apiPeramString(data['image']);
     _name = apiPeramString(data['name']);
     _editionTypeId = apiPeramInt(data['editionTypeId']);
-    _isminted = apiPeramInt(data['isminted']);
-    _trxHash = apiPeramString(data['trxHash']);
+
     _packagePlanId = apiPeramInt(data['packagePlanId']);
     _uniqueId = apiPeramString(data['uniqueId']);
     _priceUSD = apiPeramString(data['priceUSD']);
@@ -32,11 +37,22 @@ class MyplanSubscription {
     _capacity = apiPeramString(data['capacity']);
     _rewardPercent = apiPeramString(data['rewardPercent']);
     _expiryDate = apiPeramString(data['expiryDate']);
+    _isminted = apiPeramInt(data['isminted']);
+    _isclaimed = apiPeramInt(data['isclaimed']);
+    _trxHash = apiPeramString(data['trxHash']);
+    _claimedTrxHash = apiPeramString(data['claimedTrxHash']);
+
+    //
+    _totalRewardEarnedOnNft = apiPeramString(data['totalRewardEarnedOnNft']);
+    _nftAddress = apiPeramString(data['nftAddress']);
+    _nftId = apiPeramString(data['nftId']);
   }
 
   int get editionTypeId => _editionTypeId;
   int get packagePlanId => _packagePlanId;
   int get isminted => _isminted;
+  int get isClaimed => _isclaimed;
+
   String get image => _image;
   String get name => _name;
   String get trxHash => _trxHash;
@@ -48,6 +64,68 @@ class MyplanSubscription {
   String get perMonthReward =>
       (getDoubleFromString(_rewardPercent) * 31).toStringAsFixed(2);
   String get expiryDate => _expiryDate;
+  String get totalRewardEarnedOnNft => _totalRewardEarnedOnNft;
+  String get nftAddress => _nftAddress;
+  String get nftId => _nftId;
+  String get claimedTrxHash => _claimedTrxHash;
+
+  // --------------------------------------
+  MintClaimCondition get mintClaimCondition =>
+      getMintClaimCondition(isminted, isClaimed);
+
+  //------- mint btn 1  ------------------------
+  ButtonType get viewMinTrx1BtnType => ButtonType.enableType;
+  String get viewMinTrx1BtnName => getMintBtnName(mintClaimCondition);
+
+  // ---------- claim btn 2 --------------------
+  ButtonType get claimBtn2BtnType =>
+      mintClaimCondition == MintClaimCondition.mint0
+          ? ButtonType.disableType
+          : ButtonType.enableType;
+
+  String get claimBtn2BtnName => getClaimBtnName(mintClaimCondition);
+
+  // ------------------------------------------------
+}
+
+MintClaimCondition getMintClaimCondition(int isminted, int isClaimed) {
+  if (isminted == 0) {
+    return MintClaimCondition.mint0;
+  } else if (isminted == 1 && isClaimed == 0) {
+    return MintClaimCondition.mint1claim0;
+  } else if (isminted == 1 && isClaimed == 1) {
+    return MintClaimCondition.mint1claim1;
+  } else {
+    return MintClaimCondition.none;
+  }
+}
+
+// mint btn
+
+String getMintBtnName(MintClaimCondition mintClaimCondition) {
+  if (mintClaimCondition == MintClaimCondition.mint0) {
+    return "Mint";
+  } else if (mintClaimCondition == MintClaimCondition.mint1claim0) {
+    return "View Mint Trx";
+  } else if (mintClaimCondition == MintClaimCondition.mint1claim1) {
+    return "View Mint Trx";
+  } else {
+    return "";
+  }
+}
+
+// claim btn
+
+String getClaimBtnName(MintClaimCondition mintClaimCondition) {
+  if (mintClaimCondition == MintClaimCondition.mint0) {
+    return "Claim";
+  } else if (mintClaimCondition == MintClaimCondition.mint1claim0) {
+    return "Claim";
+  } else if (mintClaimCondition == MintClaimCondition.mint1claim1) {
+    return "View Claim Trx";
+  } else {
+    return "";
+  }
 }
 
 // class History {

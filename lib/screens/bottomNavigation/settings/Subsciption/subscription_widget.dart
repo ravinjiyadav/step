@@ -8,6 +8,7 @@ import 'package:step_app/networking/dio_api.dart';
 import 'package:step_app/screens/bottomNavigation/settings/Subsciption/subscription_controller.dart';
 import 'package:step_app/utilities/color_utility.dart';
 import 'package:step_app/utilities/const_funtions.dart';
+import 'package:step_app/utilities/enum.dart';
 import 'package:step_app/utilities/style_utility.dart';
 import 'package:step_app/widgets/buttons/custom_button.dart';
 import 'package:step_app/widgets/no_data_found.dart';
@@ -116,21 +117,39 @@ Widget subscriptionWidget(
                                   ],
                                 )
                               : Container(),
-                          sizedboxheight(8.h),
-                          mySubscriptionModel.isminted == 0
-                              ? CustomButton(
-                                  buttonText: "Claim",
-                                  onTap: () {
-                                    controller
-                                        .claimBtnClick(mySubscriptionModel);
-                                  })
-                              : Container(),
                           sizedboxheight(12.h),
                           CustomButton(
-                              buttonText: "Claim",
+                              buttonType:
+                                  mySubscriptionModel.viewMinTrx1BtnType,
+                              buttonText:
+                                  mySubscriptionModel.viewMinTrx1BtnName,
+                              onTap: () {
+                                controller
+                                    .viewMintTrxBtnClick(mySubscriptionModel);
+                              }),
+                          sizedboxheight(12.h),
+                          CustomButton(
+                              buttonType: mySubscriptionModel.claimBtn2BtnType,
+                              buttonText: mySubscriptionModel.claimBtn2BtnName,
                               onTap: () {
                                 controller.claimBtnClick(mySubscriptionModel);
                               })
+
+                          // CustomButton(
+                          //     buttonType: mySubscriptionModel.viewTrxBtnType,
+                          //     buttonText: "View Mint Trx",
+                          //     onTap: () {
+                          //       controller.claimBtnClick(mySubscriptionModel);
+                          //     }),
+                          // sizedboxheight(12.h),
+                          // mySubscriptionModel.isminted == 0
+                          //     ? CustomButton(
+                          //         buttonText: "Claim",
+                          //         onTap: () {
+                          //           controller
+                          //               .claimBtnClick(mySubscriptionModel);
+                          //         })
+                          //     : Container(),
                         ],
                       ),
                     ],
@@ -202,7 +221,7 @@ Widget noteSubscriptionText(
     children: [
       Text(
         "$title : ",
-        style: StyleUtility.ts14white400Soro,
+        style: StyleUtility.ts14white400Soro.copyWith(height: 0.9),
       ),
       Expanded(
           child: RichText(

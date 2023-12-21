@@ -154,10 +154,10 @@ Future<bool> showdialogDeleteAccount2(String title, String text) async {
         titlePadding: EdgeInsets.all(22.h).copyWith(bottom: 5.h),
         contentPadding: EdgeInsets.all(16.h),
         shape: RoundedRectangleBorder(borderRadius: borderRadiuscircular(8.r)),
-        title: Text(
-          title,
-          style: StyleUtility.ts16white700SoroFBF8FF,
-        ),
+        // title: Text(
+        //   title,
+        //   style: StyleUtility.ts16white700SoroFBF8FF,
+        // ),
         content: SizedBox(
           width: double.infinity,
           child: Row(
@@ -178,7 +178,7 @@ Future<bool> showdialogDeleteAccount2(String title, String text) async {
             onPressed: () {
               Navigator.of(context).pop(true);
             },
-            buttonName: 'Confirm',
+            buttonName: 'Yes',
             btnWidth: getWidth(0.23),
             btnHeight: getHeight(0.045),
             btnfontsize: 12.sp,

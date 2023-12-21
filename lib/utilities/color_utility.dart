@@ -20,6 +20,12 @@ class ColorUtility {
     ColorUtility.colorC8219C.withOpacity(0.5)
   ];
 
+  static List<Color> btnDisableGradient = [
+    ColorUtility.color53CFD2.withOpacity(0.4),
+    ColorUtility.color5C65E1.withOpacity(0.4),
+    ColorUtility.colorC8219C.withOpacity(0.4)
+  ];
+
   static List<Color> borderButtonColor = [
     ColorUtility.color53CFD2.withOpacity(0.10),
     ColorUtility.color5C65E1.withOpacity(0.10),
