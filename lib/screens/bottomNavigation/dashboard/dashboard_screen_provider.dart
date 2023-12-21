@@ -136,6 +136,11 @@ class DashBoardScreenProvider extends ChangeNotifier {
       //new code
       final service = FlutterBackgroundService();
       service.invoke("stopService");
+
+      //new start button
+      startButtonShow = true;
+     // notifyListeners();
+
     }
   }
 
