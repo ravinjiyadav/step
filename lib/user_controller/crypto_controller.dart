@@ -5,18 +5,25 @@ import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
 import 'package:step_app/networking/dio_api.dart';
+import 'package:step_app/user_controller/user_controller.dart';
 import 'package:step_app/utilities/color_utility.dart';
+import 'package:step_app/utilities/common_method.dart';
 import 'package:step_app/utilities/const_funtions.dart';
+import 'package:step_app/utilities/enum.dart';
 import 'package:step_app/utilities/style_utility.dart';
 import 'package:step_app/widgets/buttons/button.dart';
-import 'package:url_launcher/url_launcher_string.dart';
+import 'package:step_app/widgets/buttons/custom_button.dart';
+import 'package:url_launcher/url_launcher.dart';
 import 'package:walletconnect_flutter_v2/walletconnect_flutter_v2.dart';
 
 class CryptoController extends GetxController {
-  RxString metamaskUri = ''.obs;
-
   // metamask connect --- working
   Future<String?> metamaskConnect(RxBool isLoading) async {
+    // int meta1Trust2 = await showdialogSelectWalletType();
+    // if (meta1Trust2 == 0) {
+    //   return null;
+    // }
+    int meta1Trust2 = 1;
     Web3App wcClient = await Web3App.createInstance(
       relayUrl:
           'wss://relay.walletconnect.com', // The relay websocket URL, leave blank to use the default
@@ -38,38 +45,46 @@ class CryptoController extends GetxController {
     });
     Uri? uri1 = resp1.uri;
 
-    metamaskUri.value = resp1.uri.toString();
-
     isLoading.value = false;
-    await launchMetamaskApp(uri1.toString());
+
+    await launchMetamaskApp(uri1!, meta1Trust2);
 
     final SessionData session = await resp1.session.future;
-    // print('session check ------>$session');
 
     if (resp1.session.isCompleted) {
       final String walletAddress = NamespaceUtils.getAccount(
         session.namespaces.values.first.accounts.first,
       );
+
+      bool isMetmaskConnect = session.requiredNamespaces == null ? false : true;
+      final UserController userController = Get.find();
+      await userController.walletConnectSetectSet(isMetmaskConnect);
       return walletAddress;
     }
     // if (session.namespaces['eip155']!.accounts.isNotEmpty) {
     //   return session.namespaces['eip155']!.accounts[0].split(':')[2]; // address
     // }
+    CommonMethod.showSuccessToast(msg: "Please Re-connect", isSuccess: false);
 
-    metamaskUri.value = '';
     return null;
   }
 
-  Future<void> launchMetamaskApp(String uri1) async {
+  Future<void> launchMetamaskApp(Uri uri1, int meta1Trust2) async {
     try {
-      await launchUrlString(uri1.toString(),
-          mode: LaunchMode.externalApplication);
+      // String metamaskURL = "https://metamask.app.link/wc?uri=$uri1";
+      // print('metamaskURL--->$metamaskURL');
+
+      // await launchUrl(Uri.parse(metamaskURL),
+      //     mode: LaunchMode.externalNonBrowserApplication);
+
+      await launchUrl(uri1, mode: LaunchMode.externalNonBrowserApplication);
     } catch (e) {
       showDialogDownloadMetamask();
     }
   }
 }
-
+// String metamaskURL = "metamask://wc?uri=$uri1";
+// String trustWalletURL = "trust://wc?uri=$uri1";
 // if (resp.session.isCompleted) {
 //               final String walletAddress = NamespaceUtils.getAccount(
 //                 sessionData.namespaces.values.first.accounts.first,
@@ -152,3 +167,52 @@ showDialogDownloadMetamask() {
     },
   );
 }
+
+// choose metemask or trust wallet
+
+// String metamaskWalletType = "metamask://wc?uri=";
+// String trustWalletType = "trust://wc?uri=";
+// Future<int> showdialogSelectWalletType() async {
+//   final showPopUp = await showDialog(
+//     context: Get.context!,
+//     builder: (context) {
+//       return AlertDialog(
+//         shape: RoundedRectangleBorder(borderRadius: borderRadiuscircular(8.r)),
+//         title: Text(
+//           'Select Wallet',
+//           textAlign: TextAlign.center,
+//           style: StyleUtility.ts16white400SoroFBF8FF,
+//         ),
+//         content: SizedBox(
+//           height: getHeight(0.15),
+//           child: Column(
+//             mainAxisAlignment: MainAxisAlignment.center,
+//             children: [
+//               CustomButton(
+//                 buttonText: "Metamask",
+//                 buttonType: ButtonType.borderType,
+//                 width: getWidth(0.5),
+//                 height: 40.h,
+//                 onTap: () {
+//                   Navigator.of(context).pop(1);
+//                 },
+//               ),
+//               sizedboxGetheight(0.025),
+//               CustomButton(
+//                 buttonText: "Trust Wallet",
+//                 buttonType: ButtonType.borderType,
+//                 width: getWidth(0.5),
+//                 height: 40.h,
+//                 onTap: () async {
+//                   Navigator.of(context).pop(2);
+//                 },
+//               ),
+//             ],
+//           ),
+//         ),
+//         backgroundColor: ColorUtility.bgColor,
+//       );
+//     },
+//   );
+//   return showPopUp ?? 0;
+// }

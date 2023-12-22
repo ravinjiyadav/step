@@ -76,6 +76,17 @@ class UserController extends GetxController {
     await setUserData(userData1);
   }
 
+  Future<void> walletConnectSetectSet(bool isMetamaskCoonect) async {
+    SharedPreferences pref = await SharedPreferences.getInstance();
+    await pref.remove('isMetamaskConnect');
+    await pref.setBool('isMetamaskConnect', isMetamaskCoonect);
+  }
+
+  Future<bool> isMetamaskLoginGet(bool isMetamaskCoonect) async {
+    SharedPreferences pref = await SharedPreferences.getInstance();
+    return pref.getBool('isMetamaskConnect') ?? false;
+  }
+
   Future<void> userLogout(String msg,
       {isfcmApiRun = true, bool isTostShow = true}) async {
     SharedPreferences pref = await SharedPreferences.getInstance();
@@ -83,6 +94,7 @@ class UserController extends GetxController {
 
     await pref.remove('userData');
     await pref.remove('allreadyLogin');
+    await pref.remove('isMetamaskConnect');
     await pref.clear();
 
     dashBoardScreenProviderGlobal.clearDashBoardData();
