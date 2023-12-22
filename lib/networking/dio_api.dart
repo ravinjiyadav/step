@@ -55,9 +55,8 @@ class DioAPI {
 
   //==================  abimanuu ====================
   // ------------------ SERVER-1 ----- For testing  ----API url
+  static String baseURL = "https://www.espsofttechnologies.com";
 
-  static String baseURL = "https://www.espsofttechnologies.com/stepApi/user";
-  static String baseURL2 = "https://www.espsofttechnologies.com/api";
   static String imageBaseURLProfilePic =
       'https://espsofttechnologies.com/media/';
 
@@ -118,11 +117,13 @@ class DioAPI {
 
   //==================  abimanuu  end ----====================
 
+  static String baseURL1 = "$baseURL/stepApi/user";
+  static String baseURL2 = "$baseURL/api";
   static Dio? getDioInstance() {
     try {
       if (_dio == null) {
         _dio = Dio();
-        _dio!.options.baseUrl = baseURL;
+        _dio!.options.baseUrl = baseURL1;
       }
     } catch (err) {}
 

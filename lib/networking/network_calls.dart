@@ -69,16 +69,16 @@ class NetworkCalls {
         printDebugCustom(
             'get jwt token ==>${_userController.userData.value.jwtToken}');
         printDebugCustom(
-            'get api path ===> ${baseUrl == 1 ? DioAPI.baseURL : DioAPI.baseURL2}$path, peram ==>$queryParameter, response ===> ${response.data}');
+            'get api path ===> ${baseUrl == 1 ? DioAPI.baseURL1 : DioAPI.baseURL2}$path, peram ==>$queryParameter, response ===> ${response.data}');
       } else {
         printDebugCustom(
-            ' get api run in loop path ===> ${baseUrl == 1 ? DioAPI.baseURL : DioAPI.baseURL2}$path,');
+            ' get api run in loop path ===> ${baseUrl == 1 ? DioAPI.baseURL1 : DioAPI.baseURL2}$path,');
       }
 
       res = response.data;
     } catch (err) {
       printDebugCustom(
-          'eroor print ==> get api path ===> ${DioAPI.baseURL}$path, queryParameters ==>$queryParameter, err ==>${err.toString()}');
+          'eroor print ==> get api path ===> ${DioAPI.baseURL1}$path, queryParameters ==>$queryParameter, err ==>${err.toString()}');
       return res;
     }
 
@@ -124,10 +124,10 @@ class NetworkCalls {
         printDebugCustom(
             'post jwt token ==>${_userController.userData.value.jwtToken}');
         printDebugCustom(
-            'post api path ===> ${baseUrl == 1 ? DioAPI.baseURL : DioAPI.baseURL2}$path, peram ==> $perms, queryParam ==> $queryParam , response ===> ${response.data}');
+            'post api path ===> ${baseUrl == 1 ? DioAPI.baseURL1 : DioAPI.baseURL2}$path, peram ==> $perms, queryParam ==> $queryParam , response ===> ${response.data}');
       } else {
         printDebugCustom(
-            'post api run in loop path ===> ${baseUrl == 1 ? DioAPI.baseURL : DioAPI.baseURL2}$path,');
+            'post api run in loop path ===> ${baseUrl == 1 ? DioAPI.baseURL1 : DioAPI.baseURL2}$path,');
       }
 
       res = response.data;

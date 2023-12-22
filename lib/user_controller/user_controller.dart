@@ -82,7 +82,7 @@ class UserController extends GetxController {
     await pref.setBool('isMetamaskConnect', isMetamaskCoonect);
   }
 
-  Future<bool> isMetamaskLoginGet(bool isMetamaskCoonect) async {
+  Future<bool> isMetamaskLoginGet() async {
     SharedPreferences pref = await SharedPreferences.getInstance();
     return pref.getBool('isMetamaskConnect') ?? false;
   }

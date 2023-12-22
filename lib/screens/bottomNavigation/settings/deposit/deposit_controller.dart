@@ -51,7 +51,7 @@ class DepositController extends GetxController {
     isLoading1.value = true;
     final UserController userController = Get.find();
     if (userController.userData.value.jwtToken == "") {}
-
+    print('ismetalogin---->${await userController.isMetamaskLoginGet()}');
     String depositUrl =
         '${DioAPI.depositeBaseUrl}{"id":${userController.userData.value.userId},"email":"${userController.userData.value.email}","bnb_address":"${userController.userData.value.bnbAddress}","authtoken":"${userController.userData.value.jwtToken}"}';
 
