@@ -61,10 +61,23 @@ class SubscriptionController extends GetxController {
 
     if (mySubscriptionModel.mintClaimCondition == MintClaimCondition.mint0) {
       // btn name --- mint / enable
+
+// ---------
+      bool isMetamaskLogin = await userController.isMetamaskLoginGet();
+      String subscriptionRowPerm =
+          '{"id":${userController.userData.value.userId},"email":"${userController.userData.value.email}","bnb_address":"${userController.userData.value.bnbAddress}","authToken":"${userController.userData.value.jwtToken}"}&nftId=${mySubscriptionModel.uniqueId}';
+      String base64Encoded = base64StringEncode(subscriptionRowPerm);
+
       String subscriptionUrl =
-          '${DioAPI.subsciptionClaimBaseUrlUnMinted}{"id":${userController.userData.value.userId},"email":"${userController.userData.value.email}","bnb_address":"${userController.userData.value.bnbAddress}","authToken":"${userController.userData.value.jwtToken}"}&nftId=${mySubscriptionModel.uniqueId}';
+          '${isMetamaskLogin ? DioAPI.subsciptionClaimBaseUrlUnMintedMetamask : DioAPI.subsciptionClaimBaseUrlUnMintedTrustWallet}$base64Encoded';
 
       launchUrlMetamask(subscriptionUrl);
+// --------
+
+      // String subscriptionUrl =
+      //     '${DioAPI.subsciptionClaimBaseUrlUnMintedMetamask}{"id":${userController.userData.value.userId},"email":"${userController.userData.value.email}","bnb_address":"${userController.userData.value.bnbAddress}","authToken":"${userController.userData.value.jwtToken}"}&nftId=${mySubscriptionModel.uniqueId}';
+
+      // launchUrlMetamask(subscriptionUrl);
     } else {
       launchUrlMetamask(mySubscriptionModel.trxHash);
     }

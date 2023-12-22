@@ -63,14 +63,26 @@ class NFTDetailController extends GetxController {
 // ----- link ------
     isLoading1.value = true;
     final UserController userController = Get.find();
-    if (userController.userData.value.jwtToken == "") {}
 
-    String depositUrl =
-        '${DioAPI.buyNowNftBaseUrl}{"id":${userController.userData.value.userId},"email":"${userController.userData.value.email}","bnb_address":"${userController.userData.value.bnbAddress}","authToken":"${userController.userData.value.jwtToken}"}&nftDetailId=${nftPackageModelCome.value.id}';
+    bool isMetamaskLogin = await userController.isMetamaskLoginGet();
+    String buyRowPerm =
+        '{"id":${userController.userData.value.userId},"email":"${userController.userData.value.email}","bnb_address":"${userController.userData.value.bnbAddress}","authToken":"${userController.userData.value.jwtToken}"}&nftDetailId=${nftPackageModelCome.value.id}';
 
-    launchUrlMetamask(depositUrl);
+    // String depositUrl =
+    //     '${DioAPI.buyNowNftBaseUrlMetamask}';
+
+    String base64Encoded = base64StringEncode(buyRowPerm);
+    String buyUrl =
+        '${isMetamaskLogin ? DioAPI.buyNowNftBaseUrlMetamask : DioAPI.buyNowNftBaseUrlTrustWallet}$base64Encoded';
+
+    launchUrlMetamask(buyUrl);
     isLoading1.value = false;
 // -----  ------
+    // String depositUrl =
+    //     '${DioAPI.buyNowNftBaseUrlMetamask}{"id":${userController.userData.value.userId},"email":"${userController.userData.value.email}","bnb_address":"${userController.userData.value.bnbAddress}","authToken":"${userController.userData.value.jwtToken}"}&nftDetailId=${nftPackageModelCome.value.id}';
+
+    // launchUrlMetamask(depositUrl);
+    // isLoading1.value = false;
   }
 //   Future<void> buyBtnClick() async {
 //     if (nftPackageModelCome.value.purchased) {

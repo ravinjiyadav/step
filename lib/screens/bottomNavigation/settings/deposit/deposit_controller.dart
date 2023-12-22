@@ -1,3 +1,4 @@
+// ignore_for_file: avoid_print
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:step_app/models/deposit_model.dart';
@@ -51,12 +52,26 @@ class DepositController extends GetxController {
     isLoading1.value = true;
     final UserController userController = Get.find();
     if (userController.userData.value.jwtToken == "") {}
+    // ----------------------
     print('ismetalogin---->${await userController.isMetamaskLoginGet()}');
-    String depositUrl =
-        '${DioAPI.depositeBaseUrl}{"id":${userController.userData.value.userId},"email":"${userController.userData.value.email}","bnb_address":"${userController.userData.value.bnbAddress}","authtoken":"${userController.userData.value.jwtToken}"}';
+    bool isMetamaskLogin = await userController.isMetamaskLoginGet();
+    String depositRowPerm =
+        '{"id":${userController.userData.value.userId},"email":"${userController.userData.value.email}","bnb_address":"${userController.userData.value.bnbAddress}","authtoken":"${userController.userData.value.jwtToken}"}';
 
-    await launchUrlMetamask(depositUrl);
+    String base64Encoded = base64StringEncode(depositRowPerm);
+    String depositUrl =
+        '${isMetamaskLogin ? DioAPI.depositeBaseUrlMetamask : DioAPI.depositeBaseUrlTrustWallet}$base64Encoded';
+    print('depositUrl-->$depositUrl');
+
+    launchUrlMetamask(depositUrl);
     isLoading1.value = false;
+
+    // ----------------
+    // String depositUrl =
+    //     '${DioAPI.depositeBaseUrl}{"id":${userController.userData.value.userId},"email":"${userController.userData.value.email}","bnb_address":"${userController.userData.value.bnbAddress}","authtoken":"${userController.userData.value.jwtToken}"}';
+
+    // await launchUrlMetamask(depositUrl);
+    // isLoading1.value = false;
   }
 
   resetVariable() {

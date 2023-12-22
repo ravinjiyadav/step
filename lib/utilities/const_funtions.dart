@@ -1,3 +1,4 @@
+import 'dart:convert';
 import 'dart:io';
 
 import 'package:cached_network_image/cached_network_image.dart';
@@ -93,6 +94,16 @@ String hourMinReadFormate(int minutes) {
   } else {
     return '${dateTime.hour} hour ${dateTime.minute} minutes';
   }
+}
+
+String base64StringEncode(String str) {
+  var bytes = utf8.encode(str);
+  return base64.encode(bytes);
+}
+
+String base64StringDecode(String base64Str) {
+  var decodedBbytes = base64.decode(base64Str);
+  return utf8.decode(decodedBbytes);
 }
 
 Widget cachedNetworkImageCustom(String imgUrl,

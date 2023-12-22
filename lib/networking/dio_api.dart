@@ -74,19 +74,30 @@ class DioAPI {
   static String howItIsWorkUrl =
       "https://espsofttechnologies.com/stepmint/stepmint_mobile";
 
-  static String depositeBaseUrl =
-      "https://metamask.app.link/dapp/espsofttechnologies.com/stepmint/mntDespositFromMobile.html?data="; // redirect metamask browser
-  static String buyNowNftBaseUrl =
-      "https://metamask.app.link/dapp/espsofttechnologies.com/stepmint/buyNow.html?data="; // redirect metamask browser
-
-  static String subsciptionClaimBaseUrlUnMinted =
-      "https://metamask.app.link/dapp/espsofttechnologies.com/stepmint/mintingDetail.html?data="; // redirect metamask browser
-
   static String subsciptionClaimBaseUrlMinted =
       "https://testnet.bscscan.com/tx/";
 
   static String deleteUserBaseUrl =
       "https://espsofttechnologies.com/stepmint/deleteAccount.html?data="; // redirect metamask browser
+
+  //---------- metamask or trust wallet launch url ---------
+  static String depositeBaseUrlMetamask =
+      "https://metamask.app.link/dapp/espsofttechnologies.com/stepmint/mntDespositFromMobile.html?data="; // redirect metamask browser
+
+  static String depositeBaseUrlTrustWallet =
+      "https://link.trustwallet.com/open_url?url=https://espsofttechnologies.com/stepmint/mntDespositFromMobile.html?data="; // redirect metamask browser
+  // ----------
+
+  static String buyNowNftBaseUrlMetamask =
+      "https://metamask.app.link/dapp/espsofttechnologies.com/stepmint/buyNow.html?data="; // redirect metamask browser
+  static String buyNowNftBaseUrlTrustWallet =
+      "https://link.trustwallet.com/open_url?url=https://espsofttechnologies.com/stepmint/buyNow.html?data="; // redirect metamask browser
+
+// ----------------
+  static String subsciptionClaimBaseUrlUnMintedMetamask =
+      "https://metamask.app.link/dapp/espsofttechnologies.com/stepmint/mintingDetail.html?data="; // redirect metamask browser
+  static String subsciptionClaimBaseUrlUnMintedTrustWallet =
+      "https://link.trustwallet.com/open_url?url=https://espsofttechnologies.com/stepmint/mintingDetail.html?data="; // redirect metamask browser
 
   // static String imageBaseURLNft = 'https://stepmint.io/media/nft/';
 
