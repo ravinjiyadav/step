@@ -56,7 +56,7 @@ class DepositController extends GetxController {
     print('ismetalogin---->${await userController.isMetamaskLoginGet()}');
     bool isMetamaskLogin = await userController.isMetamaskLoginGet();
     String depositRowPerm =
-        '{"id":${userController.userData.value.userId},"email":"${userController.userData.value.email}","bnb_address":"${userController.userData.value.bnbAddress}","authtoken":"${userController.userData.value.jwtToken}"}';
+        '{"id":${userController.userData.value.userId},"email":"${userController.userData.value.email}","bnb_address":"${userController.userData.value.bnbAddress}","authToken":"${userController.userData.value.jwtToken}"}';
 
     String base64Encoded = base64StringEncode(depositRowPerm);
     String depositUrl =
