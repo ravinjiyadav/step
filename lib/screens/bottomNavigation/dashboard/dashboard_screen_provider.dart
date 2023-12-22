@@ -394,14 +394,15 @@ class DashBoardScreenProvider extends ChangeNotifier {
 
     //Added timer for send walk data
     apiTimerForSendWalkData =
-        Timer.periodic(const Duration(seconds: 10), (timer) {
+      //  Timer.periodic(const Duration(seconds: 10), (timer) {
+        Timer.periodic(const Duration(minutes: 5), (timer) {
       // Call your function here
       AppLogger.logD('Function called at ${DateTime.now()}');
 
       stopTime = DateTime.now();
 
       // stopWalkApi(stopTime, "timer");
-      stopWalkApi(stopTimeForApi: stopTime, from: "timer");
+       stopWalkApi(stopTimeForApi: stopTime, from: "timer");
     });
   }
 
