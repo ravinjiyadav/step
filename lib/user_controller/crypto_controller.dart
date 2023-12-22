@@ -14,6 +14,7 @@ import 'package:step_app/utilities/style_utility.dart';
 import 'package:step_app/widgets/buttons/button.dart';
 import 'package:step_app/widgets/buttons/custom_button.dart';
 import 'package:url_launcher/url_launcher.dart';
+import 'package:url_launcher/url_launcher_string.dart';
 import 'package:walletconnect_flutter_v2/walletconnect_flutter_v2.dart';
 
 class CryptoController extends GetxController {
@@ -47,7 +48,8 @@ class CryptoController extends GetxController {
 
     isLoading.value = false;
 
-    await launchMetamaskApp(uri1!, meta1Trust2);
+    // await launchMetamaskApp(uri1!, meta1Trust2);
+    await launchMetamaskApp(uri1.toString());
 
     final SessionData session = await resp1.session.future;
 
@@ -69,20 +71,30 @@ class CryptoController extends GetxController {
     return null;
   }
 
-  Future<void> launchMetamaskApp(Uri uri1, int meta1Trust2) async {
+  Future<void> launchMetamaskApp(String uri1) async {
     try {
-      // String metamaskURL = "https://metamask.app.link/wc?uri=$uri1";
-      // print('metamaskURL--->$metamaskURL');
-
-      // await launchUrl(Uri.parse(metamaskURL),
-      //     mode: LaunchMode.externalNonBrowserApplication);
-
-      await launchUrl(uri1, mode: LaunchMode.externalNonBrowserApplication);
+      await launchUrlString(uri1.toString(),
+          mode: LaunchMode.externalApplication);
     } catch (e) {
       showDialogDownloadMetamask();
     }
   }
 }
+
+// Future<void> launchMetamaskApp(Uri uri1, int meta1Trust2) async {
+//   try {
+//     // String metamaskURL = "https://metamask.app.link/wc?uri=$uri1";
+//     // print('metamaskURL--->$metamaskURL');
+
+//     // await launchUrl(Uri.parse(metamaskURL),
+//     //     mode: LaunchMode.externalNonBrowserApplication);
+
+//     await launchUrl(uri1, mode: LaunchMode.externalNonBrowserApplication);
+//   } catch (e) {
+//     showDialogDownloadMetamask();
+//   }
+// }
+// }
 // String metamaskURL = "metamask://wc?uri=$uri1";
 // String trustWalletURL = "trust://wc?uri=$uri1";
 // if (resp.session.isCompleted) {
