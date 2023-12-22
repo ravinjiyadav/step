@@ -144,13 +144,13 @@ void onStart(ServiceInstance service) async {
     }
 
     /// you can see this log in logcat
-    //  print('Total step: ${dashBoardScreenProviderGlobal.totalSteps.toString()}');
+    //  printDebugCustom('Total step: ${dashBoardScreenProviderGlobal.totalSteps.toString()}');
 
     NavigationService.navigatorKey.currentContext
         ?.read<DashBoardScreenProvider>();
 
     //imp for show currebt date time print
-  //  print('FLUTTER BACKGROUND SERVICE: ${DateTime.now()}');
+    //  printDebugCustom('FLUTTER BACKGROUND SERVICE: ${DateTime.now()}');
 
     // test using external plugin
   });

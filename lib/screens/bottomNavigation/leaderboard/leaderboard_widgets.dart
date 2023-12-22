@@ -58,14 +58,8 @@ Widget leaderBoardList(LeaderBoardController controller) {
                                       border: borderCustom(),
                                       borderRadius: borderRadiuscircular(10.r),
                                     ),
-                                    child: InkWell(
-                                      onTap: () {
-                                        print(
-                                            'aaaa--->${leaderBoardModel.profilePic}');
-                                      },
-                                      child: cachedNetworkImageCustom(
-                                          leaderBoardModel.profilePic),
-                                    ),
+                                    child: cachedNetworkImageCustom(
+                                        leaderBoardModel.profilePic),
                                   ),
                                 ),
                                 sizedboxWidth(16.0),

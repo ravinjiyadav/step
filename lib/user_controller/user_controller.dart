@@ -39,7 +39,7 @@ class UserController extends GetxController {
     final bool allreadyLogin = pref.getBool('allreadyLogin') ?? false;
     final Map userData1 = jsonDecode(userDataString);
     await setvalueInVariable(userData1, allreadyLogin);
-    print('getUserData countryId 1--->${userData.value.countryId}');
+    // printDebugCustom('getUserData countryId 1--->${userData.value.countryId}');
     if (userData.value.countryId == -1 || userData.value.countryId == 0) {
       Routes.selectCountryScreen();
       return;
@@ -65,12 +65,11 @@ class UserController extends GetxController {
   }
 
   Future<void> updateEmailUserData(String email) async {
-    print('run222');
     SharedPreferences pref = await SharedPreferences.getInstance();
     final String userDataString = pref.getString("userData") ?? "{}";
 
     final Map userData1 = jsonDecode(userDataString);
-    print('run333');
+
     userData1['email'] = email;
 
     await setUserData(userData1);

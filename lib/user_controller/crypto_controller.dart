@@ -84,7 +84,7 @@ class CryptoController extends GetxController {
 // Future<void> launchMetamaskApp(Uri uri1, int meta1Trust2) async {
 //   try {
 //     // String metamaskURL = "https://metamask.app.link/wc?uri=$uri1";
-//     // print('metamaskURL--->$metamaskURL');
+//     // printDebugCustom('metamaskURL--->$metamaskURL');
 
 //     // await launchUrl(Uri.parse(metamaskURL),
 //     //     mode: LaunchMode.externalNonBrowserApplication);
@@ -108,7 +108,7 @@ class CryptoController extends GetxController {
 //   metamaskUri.value = '';
 //   return '';
 // }
-// print(
+// printDebugCustom(
 //     'length chani ===>${session.namespaces['eip155']!.accounts.length > 1}');
 // // if (session.requiredNamespaces!['eip155']!.chains!.length > 1) {
 // if (session.namespaces['eip155']!.accounts.length > 1) {

@@ -115,16 +115,14 @@ rightTitles() {
     reservedSize: textLength < 5 ? getWidth(0.077) + 15 : getWidth(0.085) + 15,
     getTitlesWidget: (value, meta) {
       var formattedNumber = NumberFormat.compact().format(value.toInt());
-      print(
-          'formattedNumber--->$formattedNumber ,value->$value ,meta ->$meta ,,--->${meta.max == value && meta.max != meta.min}');
 
       // ganaretRightValueaList(value.toInt());
       // if (meta.max == value && meta.max != meta.min) {
       //   // max value
-      //   print('rightTileValueList-->$rightTileValueList');
+      //   printDebugCustom('rightTileValueList-->$rightTileValueList');
 
       //   rightTileValueList.sort((a, z) => z - a);
-      //   print(rightTileValueList.skip(1).first); // [10]
+      //   printDebugCustom(rightTileValueList.skip(1).first); // [10]
       //   secondValue = rightTileValueList.skip(1).first;
       // }
 
@@ -133,7 +131,6 @@ rightTitles() {
         double maxValue = value;
 
         interval1 = maxValue / 5;
-        print('max value--->$maxValue, interval1-->$interval1');
       }
 
       return Container(

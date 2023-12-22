@@ -41,8 +41,8 @@ class _DashBoardScreenState extends State<DashBoardScreen> {
     // TODO: implement initState
     super.initState();
 
-    print(
-        'User Image ${DioAPI.imageBaseURLProfilePic + editProfileController.userProfileData.value.profilePicName}');
+    // printDebugCustom(
+    //     'User Image ${DioAPI.imageBaseURLProfilePic + editProfileController.userProfileData.value.profilePicName}');
 
     context.read<DashBoardScreenProvider>().dashboardApiCallOrNot();
     dashBoardScreenProvider = context.read<DashBoardScreenProvider>();
@@ -55,16 +55,16 @@ class _DashBoardScreenState extends State<DashBoardScreen> {
     // DateTime dateTime = DateTime.now();
     // double time = dateTime.toUtc().millisecondsSinceEpoch / 1000;
     //
-    // print("timeZoneOffset ${dateTime.timeZoneOffset}");
-    // print("timeZoneOffset ${dateTime.timeZoneOffset.inMinutes}");
-    // print("time1 $time");
+    // printDebugCustom("timeZoneOffset ${dateTime.timeZoneOffset}");
+    // printDebugCustom("timeZoneOffset ${dateTime.timeZoneOffset.inMinutes}");
+    // printDebugCustom("time1 $time");
   }
 
   final EditProfileController editProfileController = Get.find();
 
   // void _getRecords() async {
   //   List<Map<String, dynamic>> records = await dbHelper.getRecords();
-  //   print('Records: $records');
+  //   printDebugCustom('Records: $records');
   // }
 
   @override
@@ -302,19 +302,27 @@ class _DashBoardScreenState extends State<DashBoardScreen> {
                                             onTap: () async {
                                               startWalkConfirm(
                                                   onYes: (value) async {
-                                                if (provider.getTotalWalKedTime() < provider.totalWalkMinuteForUserAdminSide) {
+                                                if (provider
+                                                        .getTotalWalKedTime() <
+                                                    provider
+                                                        .totalWalkMinuteForUserAdminSide) {
                                                   // for 6 hour
 
-                                                  if (await provider.checkPermission() == true) {
-                                                    provider.initPlatformState();
-                                                    CommonMethod.showLoadingDialog(context);
+                                                  if (await provider
+                                                          .checkPermission() ==
+                                                      true) {
+                                                    provider
+                                                        .initPlatformState();
+                                                    CommonMethod
+                                                        .showLoadingDialog(
+                                                            context);
 
                                                     provider.onStartButtonClick(
                                                         onSuccess: (msg) async {
                                                       Navigator.pop(context);
 
-                                                      print(
-                                                          "Total step when call ${provider.totalSteps}");
+                                                      // printDebugCustom(
+                                                      //     "Total step when call ${provider.totalSteps}");
 
                                                       //Already add in provider
                                                     }, onFailure: (msg) {
@@ -351,7 +359,7 @@ class _DashBoardScreenState extends State<DashBoardScreen> {
                                             //           onSuccess: (msg) async {
                                             //         Navigator.pop(context);
                                             //
-                                            //         print(
+                                            //         printDebugCustom(
                                             //             "Total step when call ${provider.totalSteps}");
                                             //
                                             //         //Already add in provider

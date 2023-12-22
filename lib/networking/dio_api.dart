@@ -84,20 +84,20 @@ class DioAPI {
   static String depositeBaseUrlMetamask =
       "https://metamask.app.link/dapp/espsofttechnologies.com/stepmint/mntDespositFromMobile.html?data="; // redirect metamask browser
 
-  static String depositeBaseUrlTrustWallet =
-      "https://link.trustwallet.com/open_url?url=https://espsofttechnologies.com/stepmint/mntDespositFromMobile.html?data="; // redirect metamask browser
+//  static String depositeBaseUrlTrustWallet =
+  //    "https://link.trustwallet.com/open_url?url=https://espsofttechnologies.com/stepmint/mntDespositFromMobile.html?data="; // redirect metamask browser
   // ----------
 
   static String buyNowNftBaseUrlMetamask =
       "https://metamask.app.link/dapp/espsofttechnologies.com/stepmint/buyNow.html?data="; // redirect metamask browser
-  static String buyNowNftBaseUrlTrustWallet =
-      "https://link.trustwallet.com/open_url?url=https://espsofttechnologies.com/stepmint/buyNow.html?data="; // redirect metamask browser
+  // static String buyNowNftBaseUrlTrustWallet =
+  //     "https://link.trustwallet.com/open_url?url=https://espsofttechnologies.com/stepmint/buyNow.html?data="; // redirect metamask browser
 
 // ----------------
   static String subsciptionClaimBaseUrlUnMintedMetamask =
       "https://metamask.app.link/dapp/espsofttechnologies.com/stepmint/mintingDetail.html?data="; // redirect metamask browser
-  static String subsciptionClaimBaseUrlUnMintedTrustWallet =
-      "https://link.trustwallet.com/open_url?url=https://espsofttechnologies.com/stepmint/mintingDetail.html?data="; // redirect metamask browser
+  // static String subsciptionClaimBaseUrlUnMintedTrustWallet =
+//      "https://link.trustwallet.com/open_url?url=https://espsofttechnologies.com/stepmint/mintingDetail.html?data="; // redirect metamask browser
 
   // static String imageBaseURLNft = 'https://stepmint.io/media/nft/';
 

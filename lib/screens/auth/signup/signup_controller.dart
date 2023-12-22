@@ -16,7 +16,6 @@ class SignUpController extends GetxController {
   void onInit() {
     super.onInit();
     walletAddress.value = Get.arguments["walletAddress"] ?? "";
-    print('walletAddress--->${walletAddress.value}');
 
     if (walletAddress.value == "") {
       Get.back();

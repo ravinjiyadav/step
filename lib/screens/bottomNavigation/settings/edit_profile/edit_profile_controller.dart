@@ -119,8 +119,7 @@ class EditProfileController extends GetxController {
     if (res["success"]) {
       await CommonMethod.showSuccessToast(msg: res["msg"]);
       // await refreshPage();
-      print(
-          'email changed ---->${oldEmail.value != emailController.text.trim()}');
+
       if (oldEmail.value != emailController.text.trim()) {
         // means email changed
         final UserController userController = Get.find();

@@ -63,14 +63,16 @@ class SubscriptionController extends GetxController {
       // btn name --- mint / enable
 
 // ---------
-      bool isMetamaskLogin = await userController.isMetamaskLoginGet();
+      // bool isMetamaskLogin = await userController.isMetamaskLoginGet();
       String subscriptionRowPerm =
           '{"id":${userController.userData.value.userId},"email":"${userController.userData.value.email}","bnb_address":"${userController.userData.value.bnbAddress}","authToken":"${userController.userData.value.jwtToken}"}&nftId=${mySubscriptionModel.uniqueId}';
       String base64Encoded = base64StringEncode(subscriptionRowPerm);
 
+      // String subscriptionUrl =
+      //     '${isMetamaskLogin ? DioAPI.subsciptionClaimBaseUrlUnMintedMetamask : DioAPI.subsciptionClaimBaseUrlUnMintedTrustWallet}$base64Encoded';
       String subscriptionUrl =
-          '${isMetamaskLogin ? DioAPI.subsciptionClaimBaseUrlUnMintedMetamask : DioAPI.subsciptionClaimBaseUrlUnMintedTrustWallet}$base64Encoded';
-      print('subscriptionUrl--->$subscriptionUrl');
+          '${DioAPI.subsciptionClaimBaseUrlUnMintedMetamask}$base64Encoded';
+      // printDebugCustom('subscriptionUrl--->$subscriptionUrl');
       launchUrlMetamask(subscriptionUrl);
 // --------
 

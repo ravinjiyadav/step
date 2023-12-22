@@ -26,9 +26,9 @@ class _ActivitiesScreenState extends State<ActivitiesScreen> {
   void initState() {
     super.initState();
 
-    // print("Total steps is ${context.read<DashBoardScreenProvider>().totalSteps}");
+    // printDebugCustom("Total steps is ${context.read<DashBoardScreenProvider>().totalSteps}");
 
-    // print('Total step: ${NavigationService.navigatorKey.currentContext?.read<DashBoardScreenProvider>().totalSteps.toString()}');
+    // printDebugCustom('Total step: ${NavigationService.navigatorKey.currentContext?.read<DashBoardScreenProvider>().totalSteps.toString()}');
   }
 
   @override

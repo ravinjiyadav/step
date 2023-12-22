@@ -20,7 +20,7 @@ class SettingController extends GetxController {
 // web view
     final UserController userController = Get.find();
     String deleteUrl =
-        '${DioAPI.deleteUserBaseUrl}{"id":${userController.userData.value.userId},"email":"${userController.userData.value.email}","bnb_address":"${userController.userData.value.bnbAddress}","authtoken":"${userController.userData.value.jwtToken}"}';
+        '${DioAPI.deleteUserBaseUrl}{"id":${userController.userData.value.userId},"email":"${userController.userData.value.email}","bnb_address":"${userController.userData.value.bnbAddress}","authToken":"${userController.userData.value.jwtToken}"}';
     isLoading.value = false;
     await launchUrlBrowser(deleteUrl);
 // -------------

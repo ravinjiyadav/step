@@ -77,12 +77,12 @@ Widget subscriptionWidget(
                               '\$${mySubscriptionModel.priceUSD}'),
                           sizedboxheight(8.h),
                           commanDataContainerSubscription(
-                              "Unique NFT id", mySubscriptionModel.uniqueId),
+                              "Unique NFT ID", mySubscriptionModel.uniqueId),
                           sizedboxheight(8.h),
                           commanDataContainerSubscription(
                               "Price", "${mySubscriptionModel.priceMNT} MNT"),
                           sizedboxheight(8.h),
-                          commanDataContainerSubscription('Capacity(Steps)',
+                          commanDataContainerSubscription('Capacity (Steps)',
                               (capacity1.toInt()).toString()),
                           sizedboxheight(8.h),
                           commanDataContainerSubscription(
@@ -105,21 +105,15 @@ Widget subscriptionWidget(
                                   children: [
                                     sizedboxheight(8.h),
                                     commanDataContainerSubscription(
-                                      "NFT Number",
-                                      mySubscriptionModel.packagePlanId
-                                          .toString(),
-                                    ),
-                                    sizedboxheight(8.h),
-                                    commanDataContainerSubscription(
                                         "Minting Status",
                                         mySubscriptionModel.trxHash,
                                         isCopy: true),
-                                    sizedboxheight(12.h),
-                                    noteSubscriptionText(
-                                        "Note",
-                                        "NFT minting takes a bit of time to show up in our system. Once it's done, use this Contract Address",
-                                        "0x8c5b729a01e4fF2Ec19B3C900b227e8885413921",
-                                        "to bring it in, and put your NFT Number i.e for this Nft its (3) into your Metamask wallet. Thanks for your patience!")
+                                    // sizedboxheight(12.h),
+                                    // noteSubscriptionText(
+                                    //     "Note",
+                                    //     "NFT minting takes a bit of time to show up in our system. Once it's done, use this Contract Address",
+                                    //     "0x8c5b729a01e4fF2Ec19B3C900b227e8885413921",
+                                    //     "to bring it in, and put your NFT Number i.e for this Nft its (3) into your Metamask wallet. Thanks for your patience!")
                                   ],
                                 )
                               : Container(),

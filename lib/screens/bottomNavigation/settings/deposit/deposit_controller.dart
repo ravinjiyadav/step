@@ -53,15 +53,16 @@ class DepositController extends GetxController {
     final UserController userController = Get.find();
     if (userController.userData.value.jwtToken == "") {}
     // ----------------------
-    print('ismetalogin---->${await userController.isMetamaskLoginGet()}');
-    bool isMetamaskLogin = await userController.isMetamaskLoginGet();
+
+    // bool isMetamaskLogin = await userController.isMetamaskLoginGet();
     String depositRowPerm =
         '{"id":${userController.userData.value.userId},"email":"${userController.userData.value.email}","bnb_address":"${userController.userData.value.bnbAddress}","authToken":"${userController.userData.value.jwtToken}"}';
 
     String base64Encoded = base64StringEncode(depositRowPerm);
-    String depositUrl =
-        '${isMetamaskLogin ? DioAPI.depositeBaseUrlMetamask : DioAPI.depositeBaseUrlTrustWallet}$base64Encoded';
-    print('depositUrl-->$depositUrl');
+    // String depositUrl =
+    //     '${isMetamaskLogin ? DioAPI.depositeBaseUrlMetamask : DioAPI.depositeBaseUrlTrustWallet}$base64Encoded';
+    String depositUrl = '${DioAPI.depositeBaseUrlMetamask}$base64Encoded';
+    // printDebugCustom('depositUrl-->$depositUrl');
 
     launchUrlMetamask(depositUrl);
     isLoading1.value = false;

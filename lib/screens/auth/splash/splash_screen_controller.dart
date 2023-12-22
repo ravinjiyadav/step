@@ -9,6 +9,7 @@ import 'package:get/get.dart';
 import 'package:step_app/models/version_check_model.dart';
 import 'package:step_app/networking/dio_api.dart';
 import 'package:step_app/networking/network_calls.dart';
+import 'package:step_app/networking/uitil_function.dart';
 import 'package:step_app/user_controller/user_controller.dart';
 import 'package:step_app/utilities/color_utility.dart';
 import 'package:step_app/utilities/const_funtions.dart';
@@ -36,7 +37,6 @@ class SplashScreenController extends GetxController {
     final Map res = await NetworkCalls.stopapplicationflag(DioAPI.appId);
 
     if (res["success"]) {
-      print('run3');
       final Map data = res["data"] ?? {};
 
       newVersionModelData.value =
@@ -64,10 +64,11 @@ class SplashScreenController extends GetxController {
               newVersionModelData.value.iosAppLink);
         }
       }
+    } else {
+      showdialogApiError("Server Error!");
     }
 
     isLoading.value = false;
-    print('run5');
   }
 
   // ----------------------------------------

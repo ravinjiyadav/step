@@ -64,7 +64,7 @@ class NFTDetailController extends GetxController {
     isLoading1.value = true;
     final UserController userController = Get.find();
 
-    bool isMetamaskLogin = await userController.isMetamaskLoginGet();
+    // bool isMetamaskLogin = await userController.isMetamaskLoginGet();
     String buyRowPerm =
         '{"id":${userController.userData.value.userId},"email":"${userController.userData.value.email}","bnb_address":"${userController.userData.value.bnbAddress}","authToken":"${userController.userData.value.jwtToken}"}&nftDetailId=${nftPackageModelCome.value.id}';
 
@@ -72,9 +72,10 @@ class NFTDetailController extends GetxController {
     //     '${DioAPI.buyNowNftBaseUrlMetamask}';
 
     String base64Encoded = base64StringEncode(buyRowPerm);
-    String buyUrl =
-        '${isMetamaskLogin ? DioAPI.buyNowNftBaseUrlMetamask : DioAPI.buyNowNftBaseUrlTrustWallet}$base64Encoded';
-    print('buyUrl--->$buyUrl');
+    // String buyUrl =
+    //     '${isMetamaskLogin ? DioAPI.buyNowNftBaseUrlMetamask : DioAPI.buyNowNftBaseUrlTrustWallet}$base64Encoded';
+    String buyUrl = '${DioAPI.buyNowNftBaseUrlMetamask}$base64Encoded';
+    // printDebugCustom('buyUrl--->$buyUrl');
     launchUrlMetamask(buyUrl);
     isLoading1.value = false;
 // -----  ------
