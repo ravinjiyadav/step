@@ -2,7 +2,7 @@
 //  this is esp - mr mint app
 
 //  new build -----
-// 1) package name change kr le
+// 1) package name change kr le---> 1) com.espsofttech.stepmint  2) com.primium.stepmint , 3) com.shubapp.stepmint
 // 2)  app id 1,2,3 change kr le
 // 3) api version id , yml version , lock file version 3 jagah change kr le
 //  4) androidBundleId , iosBundleId package mane change kr le dioapi file se
@@ -47,85 +47,71 @@ class DioAPI {
   // static String iosBundleId = "espstepmint";
   // ---------- ========= ------------ ============= ---------------------
 
-  // static NewVersionPlus newVersion = NewVersionPlus( // for library
-  //     iOSId: iosBundleId,
-  //     androidId: androidBundleId,
-  //     androidPlayStoreCountry: "en_Gb");
-  // =========================================
+  // ------------------ SERVER-1 ----- DEVELOPMENT SERVER -----------API URL
+  // static String baseURL = "https://www.espsofttechnologies.com";
 
-  //==================  abimanuu ====================
-  // ------------------ SERVER-1 ----- For testing  ----API url
-  static String baseURL = "https://www.espsofttechnologies.com";
+  // static String imageBaseURLProfilePic =
+  //     'https://espsofttechnologies.com/media/';
 
-  static String imageBaseURLProfilePic =
-      'https://espsofttechnologies.com/media/';
+  // static String imageBaseURLNft = 'https://stepmint.io/media/';
+  // static String imageBaseURLMedia = 'https://mrmint.io/media/';
+
+  // static String referralLinkBaseUrl =
+  //     "https://www.espsofttechnologies.com/stepmint/signup/";
+
+  // static String termConditionUrl =
+  //     "https://espsofttechnologies.com/stepmint/termsandconditions";
+
+  // static String privacyPolicyUrl =
+  //     "https://espsofttechnologies.com/stepmint/privacypolicy";
+  // static String howItIsWorkUrl =
+  //     "https://espsofttechnologies.com/stepmint/stepmint_mobile";
+
+  // static String subsciptionClaimBaseUrlMinted =
+  //     "https://testnet.bscscan.com/tx/";
+
+  // static String deleteUserBaseUrl =
+  //     "https://espsofttechnologies.com/stepmint/deleteAccount.html?data=";
+
+  // //---------- metamask or trust wallet launch url ---------
+  // static String depositeBaseUrlMetamask =
+  //     "https://metamask.app.link/dapp/espsofttechnologies.com/stepmint/mntDespositFromMobile.html?data=";
+
+  // static String buyNowNftBaseUrlMetamask =
+  //     "https://metamask.app.link/dapp/espsofttechnologies.com/stepmint/buyNow.html?data=";
+
+  // static String subsciptionClaimBaseUrlUnMintedMetamask =
+  //     "https://metamask.app.link/dapp/espsofttechnologies.com/stepmint/mintingDetail.html?data=";
+
+  // -------========------------- SERVER-2 ----For Publish ------------------ API URL
+  static String baseURL = "https://www.stepmint.io";
+  static String imageBaseURLProfilePic = 'https://mrmint.io/media/';
 
   static String imageBaseURLNft = 'https://stepmint.io/media/';
   static String imageBaseURLMedia = 'https://mrmint.io/media/';
 
-  static String referralLinkBaseUrl =
-      "https://www.espsofttechnologies.com/stepmint/signup/";
+  static String referralLinkBaseUrl = "https://www.stepmint.io/signup/";
 
-  static String termConditionUrl =
-      "https://espsofttechnologies.com/stepmint/termsandconditions";
+  static String termConditionUrl = "https://stepmint.io/termsandconditions";
 
-  static String privacyPolicyUrl =
-      "https://espsofttechnologies.com/stepmint/privacypolicy";
-  static String howItIsWorkUrl =
-      "https://espsofttechnologies.com/stepmint/stepmint_mobile";
+  static String privacyPolicyUrl = "https://stepmint.io/privacypolicy";
 
-  static String subsciptionClaimBaseUrlMinted =
-      "https://testnet.bscscan.com/tx/";
+  static String howItIsWorkUrl = "https://stepmint.io/stepmint_mobile";
+
+  static String subsciptionClaimBaseUrlMinted = "https://bscscan.com/tx/";
 
   static String deleteUserBaseUrl =
-      "https://espsofttechnologies.com/stepmint/deleteAccount.html?data="; // redirect metamask browser
+      "https://stepmint.io/deleteAccount.html?data=";
 
   //---------- metamask or trust wallet launch url ---------
   static String depositeBaseUrlMetamask =
-      "https://metamask.app.link/dapp/espsofttechnologies.com/stepmint/mntDespositFromMobile.html?data="; // redirect metamask browser
-
-//  static String depositeBaseUrlTrustWallet =
-  //    "https://link.trustwallet.com/open_url?url=https://espsofttechnologies.com/stepmint/mntDespositFromMobile.html?data="; // redirect metamask browser
-  // ----------
+      "https://metamask.app.link/dapp/stepmint.io/mntDespositFromMobile.html?data=";
 
   static String buyNowNftBaseUrlMetamask =
-      "https://metamask.app.link/dapp/espsofttechnologies.com/stepmint/buyNow.html?data="; // redirect metamask browser
-  // static String buyNowNftBaseUrlTrustWallet =
-  //     "https://link.trustwallet.com/open_url?url=https://espsofttechnologies.com/stepmint/buyNow.html?data="; // redirect metamask browser
+      "https://metamask.app.link/dapp/stepmint.io/buyNow.html?data=";
 
-// ----------------
   static String subsciptionClaimBaseUrlUnMintedMetamask =
-      "https://metamask.app.link/dapp/espsofttechnologies.com/stepmint/mintingDetail.html?data="; // redirect metamask browser
-  // static String subsciptionClaimBaseUrlUnMintedTrustWallet =
-//      "https://link.trustwallet.com/open_url?url=https://espsofttechnologies.com/stepmint/mintingDetail.html?data="; // redirect metamask browser
-
-  // static String imageBaseURLNft = 'https://stepmint.io/media/nft/';
-
-  // -------------------- SERVER-2 ----For Publish ------------------ API URL
-// static String baseURL ="https://www.espsofttechnologies.com/steptestapi/user";
-// static String baseURL2 = "https://www.espsofttechnologies.com/api";
-// static String imageBaseURLProfilePic = 'https://espsofttechnologies.com/media/';
-
-// live server=----------------------------------------------
-
-// static String baseURL = "";
-// static String baseURL2 = "";
-
-// static String imageBaseURLMedia = 'https://mrmint.io/media/'; //for profilepic
-// static String imageBaseURLNft = 'https://stepmint.io/media/nft/';
-
-// static String referralLinkBaseUrl ="";
-
-// static String termConditionUrl ="";
-
-// static String privacyPolicyUrl ="";
-
-// static String depositeBaseUrl =""; // redirect metamask browser
-
-// static String deleteUserBaseUrl =""; // redirect metamask browser
-
-// testing server-=-----------------------------------------------------------
-
+      "https://metamask.app.link/dapp/stepmint.io/mintingDetail.html?data=";
   //==================  abimanuu  end ----====================
 
   static String baseURL1 = "$baseURL/stepApi/user";
