@@ -1,9 +1,12 @@
 // ignore_for_file: avoid_print
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
+import 'package:step_app/networking/dio_api.dart';
 import 'package:step_app/networking/network_calls.dart';
 import 'package:step_app/networking/uitil_function.dart';
 import 'package:step_app/routes/app_routes.dart';
+import 'package:step_app/user_controller/encrypt_hash.dart';
+import 'package:step_app/user_controller/user_controller.dart';
 import 'package:step_app/utilities/common_method.dart';
 import 'package:step_app/utilities/const_funtions.dart';
 
@@ -91,11 +94,50 @@ class SignUpController extends GetxController {
 
     if (res["success"]) {
       CommonMethod.showSuccessToast(msg: res["msg"] ?? "");
-
-      resetVariable();
-      Routes.connectWalletScreen();
+//-- login
+      await loginDirct(walletAddress.value, res["msg"] ?? "");
+//
+      // resetVariable();
+      // Routes.connectWalletScreen();
     } else {
       showdialogApiError(res["msg"]);
+    }
+    isLoading.value = false;
+  }
+
+  // login
+
+  Future<void> loginDirct(String metamaskAddress, String msg) async {
+    //  ---- metamask ------
+    isLoading.value = true;
+
+    String encryptedHash =
+        encryptAESCryptoJS(metamaskAddress, DioAPI.encryptHashKey);
+
+    isLoading.value = true;
+    final Map<String, dynamic> rawData = {"hash": encryptedHash};
+
+    final Map res = await NetworkCalls.applogin(rawData);
+
+    if (res["success"]) {
+      final UserController userController = Get.find();
+      await userController.setUserData(res['data'] ?? {});
+
+      if (userController.userData.value.countryId == -1 ||
+          userController.userData.value.countryId == 0) {
+        Routes.selectCountryScreen();
+        isLoading.value = false;
+        return;
+      }
+
+      CommonMethod.showSuccessToast(msg: msg);
+
+      Routes.bottomBarScreen();
+      resetVariable();
+    } else {
+      // showdialogApiError(res["msg"]);
+      // user not register
+      Routes.signUpSceen(metamaskAddress);
     }
     isLoading.value = false;
   }

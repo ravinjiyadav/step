@@ -374,7 +374,7 @@ Widget tabViewReferralHistoryWidget(List<ReferralHistoryModel> dataList) {
                       height: 7.h,
                     ),
                     Text(
-                      "\$${data.amount}",
+                      "${data.amount} MNT",
                       style: StyleUtility.soraRegular2F3034TextStyle.copyWith(
                           color: ColorUtility.colorFBF8FF,
                           fontSize: TextSizeUtility.textSize14.sp),
