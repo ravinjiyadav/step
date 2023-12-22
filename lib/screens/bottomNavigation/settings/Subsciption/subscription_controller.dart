@@ -70,7 +70,7 @@ class SubscriptionController extends GetxController {
 
       String subscriptionUrl =
           '${isMetamaskLogin ? DioAPI.subsciptionClaimBaseUrlUnMintedMetamask : DioAPI.subsciptionClaimBaseUrlUnMintedTrustWallet}$base64Encoded';
-
+      print('subscriptionUrl--->$subscriptionUrl');
       launchUrlMetamask(subscriptionUrl);
 // --------
 

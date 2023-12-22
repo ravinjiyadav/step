@@ -74,7 +74,7 @@ class NFTDetailController extends GetxController {
     String base64Encoded = base64StringEncode(buyRowPerm);
     String buyUrl =
         '${isMetamaskLogin ? DioAPI.buyNowNftBaseUrlMetamask : DioAPI.buyNowNftBaseUrlTrustWallet}$base64Encoded';
-
+    print('buyUrl--->$buyUrl');
     launchUrlMetamask(buyUrl);
     isLoading1.value = false;
 // -----  ------
