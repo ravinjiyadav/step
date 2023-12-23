@@ -26,16 +26,16 @@ class DioAPI {
   // ==================== bundle id =============
 
   // ------1) for step mint ------
-  // static int appId = 1; // 1-> mr mint , 2 -> premium future , 3 --> subham app
-  // static int androidAppVersion = 1; //
-  // static int iosAppVersion = 1; //
+  static int appId = 1; // 1-> mr mint , 2 -> premium future , 3 --> subham app
+  static int androidAppVersion = 1; //
+  static int iosAppVersion = 1; //
   // static String androidBundleId = "com.espsofttech.stepmint";
   // static String iosBundleId = "espstepmint";
 
   // ------2) for primum app -----
-  static int appId = 2;
-  static int androidAppVersion = 1; //
-  static int iosAppVersion = 1; //
+  // static int appId = 2;
+  // static int androidAppVersion = 1; //
+  // static int iosAppVersion = 1; //
   // static String androidBundleId = "com.primium.stepmint";
   // static String iosBundleId = "mirmintstepmint";
 
