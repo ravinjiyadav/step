@@ -167,7 +167,10 @@ Widget comanContainerTransferWithdrawDeposit(
     height: 50.h,
     // width: 115.w,
     decoration: BoxDecoration(
-      gradient: LinearGradient(colors: ColorUtility.blueGradientColor),
+      gradient: LinearGradient(
+          colors: type == 3
+              ? ColorUtility.btnDisableGradient
+              : ColorUtility.blueGradientColor),
       borderRadius: BorderRadius.circular(8),
     ),
     child: ElevatedButton(
@@ -183,7 +186,7 @@ Widget comanContainerTransferWithdrawDeposit(
               Routes.withdrawScreen();
               break;
             case 3:
-              Routes.depositScreen();
+              // Routes.depositScreen();
               break;
             default:
           }

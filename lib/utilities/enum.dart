@@ -8,3 +8,9 @@ enum ActivityTab { everyday, week, month }
 enum ClaimBtnStatus { none, claimDisable, claimEnable, claimViewTrxEnable }
 
 enum MintClaimCondition { none, mint0, mint1claim0, mint1claim1 }
+
+enum DialogType {
+  none,
+  buyNowConfirm,
+  deleteAcountConf,
+}

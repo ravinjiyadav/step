@@ -86,8 +86,6 @@ class DioAPI {
   //     "https://metamask.app.link/dapp/espsofttechnologies.com/stepmint/mintingDetail.html?data=";
 
   // -------========------------- SERVER-2 ----For Publish ------------------ API URL
-  // https://www.mrmint.io/api/userRegister
-  // static String baseURL = "https://www.stepmint.io";
 
   static String baseURL1 = "https://stepmint.io/stepApi/user";
   static String baseURL2 = "https://mrmint.io/api";
@@ -121,8 +119,6 @@ class DioAPI {
       "https://metamask.app.link/dapp/stepmint.io/mintingDetail.html?data=";
   //==================  abimanuu  end ----====================
 
-  // static String baseURL1 = "$baseURL/stepApi/user";
-  // static String baseURL2 = "$baseURL/api";
   static Dio? getDioInstance() {
     try {
       if (_dio == null) {

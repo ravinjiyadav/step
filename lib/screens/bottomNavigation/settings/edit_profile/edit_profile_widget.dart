@@ -106,7 +106,10 @@ Widget emailTextFieldEditProfile(EditProfileController controller) {
           ? Colors.transparent
           : Colors.grey.withOpacity(0.2),
       controller: controller.emailController,
-      inputTextStyle: StyleUtility.inputTextStyle.copyWith(color: Colors.grey),
+      inputTextStyle: StyleUtility.inputTextStyle.copyWith(
+          color: controller.userProfileData.value.editEmailEnable
+              ? Colors.white
+              : Colors.grey),
       hintText: "Enter Your Email Address"));
 }
 

@@ -80,12 +80,12 @@ Widget nftDetailData(NFTDetailController controller) {
         sizedboxheight(8.h),
         commanDataContainer("Per Day Reward",
             "${controller.packageData.value.rewardPercentPhase1}%"),
-        sizedboxheight(8.h),
-        commanDataContainer("Per Month Reward",
-            "${controller.packageData.value.perMonthReward}%"),
-        sizedboxheight(8.h),
-        commanDataContainer(
-            "Total Supply", "${controller.packageData.value.quantity} NFTs"),
+        // sizedboxheight(8.h),
+        // commanDataContainer("Per Month Reward",
+        //     "${controller.packageData.value.perMonthReward}%"),
+        // sizedboxheight(8.h),
+        // commanDataContainer(
+        //     "Total Supply", "${controller.packageData.value.quantity} NFTs"),
         sizedboxheight(8.h),
         commanDataContainer("Sold", "${controller.packageData.value.sold} NFT"),
       ],

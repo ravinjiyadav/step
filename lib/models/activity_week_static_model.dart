@@ -49,7 +49,7 @@ class ActivityWeekMonthStaticModel {
 
   num get totalSteps => _totalSteps;
   String get stepsAvrage =>
-      (_totalSteps / stepsAvrageWeekMonthPerm(enableTab)).toStringAsFixed(2);
+      (_totalSteps / stepsAvrageWeekMonthPerm(enableTab)).toStringAsFixed(0);
   String get distanceAvrage =>
       ((_totalSteps / (stepsAvrageWeekMonthPerm(enableTab) * 1000)) * 0.75)
           .toStringAsFixed(2);
@@ -57,7 +57,7 @@ class ActivityWeekMonthStaticModel {
   String get hourFromMin => hourMinReadFormate(inMinutes);
 
   String get calloryBurn =>
-      "${(totalSteps * 0.02).toStringAsFixed(2)} to ${(totalSteps * 0.04).toStringAsFixed(2)}";
+      "${(totalSteps * 0.03).toStringAsFixed(2)} to ${(totalSteps * 0.04).toStringAsFixed(2)}";
 }
 
 class ActivityWeekMonthListModel {

@@ -17,7 +17,7 @@ Widget leaderBoardList(LeaderBoardController controller) {
       child: Obx(() => controller.isLoading.value
           ? circleProgressIndCustom()
           : controller.leaderboardList.isEmpty
-              ? noDataFound(text: 'No Data')
+              ? noDataFound()
               : ListView.builder(
                   itemCount: controller.leaderboardList.length,
                   shrinkWrap: true,

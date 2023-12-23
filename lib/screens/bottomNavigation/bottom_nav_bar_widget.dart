@@ -33,7 +33,7 @@ bottomNavBarPagewidget(BottomNavBarController controller) {
           bottomNavBarItem(
               controller.bottomNavBarCurrentIndex.value, 1, "Activity"),
           bottomNavBarItem(
-              controller.bottomNavBarCurrentIndex.value, 2, "Leaders Board"),
+              controller.bottomNavBarCurrentIndex.value, 2, "Leaderboard"),
           bottomNavBarItem(
               controller.bottomNavBarCurrentIndex.value, 3, "Subscriptions")
         ]),

@@ -8,10 +8,12 @@ import 'package:step_app/models/deposit_model.dart';
 import 'package:step_app/screens/bottomNavigation/settings/deposit/deposit_controller.dart';
 import 'package:step_app/utilities/color_utility.dart';
 import 'package:step_app/utilities/const_funtions.dart';
+import 'package:step_app/utilities/enum.dart';
 import 'package:step_app/utilities/style_utility.dart';
 import 'package:step_app/utilities/text_size_utility.dart';
 import 'package:step_app/utilities/textfield.dart';
 import 'package:step_app/widgets/buttons/button.dart';
+import 'package:step_app/widgets/buttons/custom_button.dart';
 import 'package:step_app/widgets/no_data_found.dart';
 import 'package:step_app/widgets/snakbar_toast.dart';
 import 'package:step_app/widgets/textfield/validations_field.dart';
@@ -185,12 +187,12 @@ Widget amountField(DepositController controller) {
 }
 
 Widget depositBtn(DepositController controller) {
-  return Button(
-    onPressed: () {
-      controller.depositBtnClick();
+  return CustomButton(
+    buttonText: "Deposit",
+    buttonType: ButtonType.disableType,
+    onTap: () {
+      // controller.depositBtnClick();
     },
-    buttonName: "Deposit",
-    borderRadius: BorderRadius.circular(8.0),
   );
 }
 

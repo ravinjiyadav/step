@@ -5,6 +5,7 @@ import 'package:get/get.dart';
 import 'package:intl/intl.dart';
 import 'package:step_app/utilities/color_utility.dart';
 import 'package:step_app/utilities/const_funtions.dart';
+import 'package:step_app/utilities/enum.dart';
 import 'package:step_app/utilities/style_utility.dart';
 import 'package:step_app/widgets/buttons/button.dart';
 
@@ -145,7 +146,8 @@ Future<bool> showdialogDeleteAccount() async {
 }
 
 // confimation dialog
-Future<bool> showdialogDeleteAccount2(String title, String text) async {
+Future<bool> showdialogDeleteAccount2(
+    String title, String text, DialogType dialogType) async {
   final showPopUp = await showDialog(
     context: Get.context!,
     builder: (BuildContext context) {
@@ -178,7 +180,8 @@ Future<bool> showdialogDeleteAccount2(String title, String text) async {
             onPressed: () {
               Navigator.of(context).pop(true);
             },
-            buttonName: 'Yes',
+            buttonName:
+                dialogType == DialogType.deleteAcountConf ? "Proceed " : 'Yes',
             btnWidth: getWidth(0.23),
             btnHeight: getHeight(0.045),
             btnfontsize: 12.sp,
@@ -189,7 +192,8 @@ Future<bool> showdialogDeleteAccount2(String title, String text) async {
             onPressed: () {
               Navigator.of(context).pop(false);
             },
-            buttonName: 'No',
+            buttonName:
+                dialogType == DialogType.deleteAcountConf ? "Cancel " : 'No',
             btnWidth: getWidth(0.23),
             btnHeight: getHeight(0.045),
             btnfontsize: 12.sp,

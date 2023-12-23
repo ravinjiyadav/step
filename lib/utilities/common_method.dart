@@ -22,8 +22,7 @@ class CommonMethod {
       context: ctx,
       builder: (BuildContext context) {
         return Dialog(
-          backgroundColor: Colors.transparent,
-
+            backgroundColor: Colors.transparent,
             child: SizedBox(
               width: MediaQuery.of(context).size.width * 0.70,
               height: MediaQuery.of(context).size.height * 0.2,
@@ -32,19 +31,16 @@ class CommonMethod {
                     mainAxisAlignment: MainAxisAlignment.center,
                     children: <Widget>[
                       CircularProgressIndicator(
-                        valueColor:
-                        AlwaysStoppedAnimation<Color>(ColorUtility.color5C65E1),
+                        valueColor: AlwaysStoppedAnimation<Color>(
+                            ColorUtility.color5C65E1),
                         strokeWidth: 2.0,
                       ),
-
                     ]),
               ),
             ));
       },
     );
   }
-
-
 }
 
 // import 'package:flutter/material.dart';

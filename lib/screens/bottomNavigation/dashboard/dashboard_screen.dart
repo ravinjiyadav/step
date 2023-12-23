@@ -89,7 +89,7 @@ class _DashBoardScreenState extends State<DashBoardScreen> {
                           child: circleProgressIndCustom(),
                         )
                       : (provider.dashboardDataModel?.data?.isBlank ?? true)
-                          ? noDataFound(text: 'No Data')
+                          ? noDataFound(text: 'No Data Found')
                           : Column(
                               children: [
                                 sizedboxheight(15),
