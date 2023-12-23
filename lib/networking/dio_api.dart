@@ -37,18 +37,18 @@ class DioAPI {
   static int androidAppVersion = 1; //
   static int iosAppVersion = 1; //
   // static String androidBundleId = "com.primium.stepmint";
-  // static String iosBundleId = "espstepmint";
+  // static String iosBundleId = "mirmintstepmint";
 
   // ------3) for shubham app -----
   // static int appId = 3;
   // static int androidAppVersion = 1; // 1 dal gya h
   // static int iosAppVersion = 1; //
   // static String androidBundleId = "com.shubapp.stepmint";
-  // static String iosBundleId = "espstepmint";
+  // static String iosBundleId = "mirmintiostepmint";
   // ---------- ========= ------------ ============= ---------------------
 
   // ------------------ SERVER-1 ----- DEVELOPMENT SERVER -----------API URL
-  static String baseURL = "https://www.espsofttechnologies.com";
+  // static String baseURL = "https://www.espsofttechnologies.com";
   // static String baseURL1 = "https://www.espsofttechnologies.com/stepApi/user";
   // static String baseURL2 = "https://www.espsofttechnologies.com/api";
 
