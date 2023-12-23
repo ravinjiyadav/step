@@ -82,7 +82,7 @@ mixin LoginScreenWidgets {
               ),
               children: <TextSpan>[
                 TextSpan(
-                  text: "Term of Use",
+                  text: "Terms & Conditions",
                   style: StyleUtility.soraRegularWhiteTextStyle.copyWith(
                     fontSize: TextSizeUtility.textSize13.sp,
                     decoration: TextDecoration.underline,
