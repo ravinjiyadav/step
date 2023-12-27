@@ -172,12 +172,13 @@ class DashBoardScreenProvider extends ChangeNotifier {
     AppLogger.logD("Walk id ${Preference().getWalkId()}");
     AppLogger.logD("Step id ${prefWalkId}");
 
-    String binaryString1 = (prefTotalStep * 18).toRadixString(2);
-    String binaryString2 = (prefTotalStep * 25).toRadixString(2);
+    // String binaryString1 = (prefTotalStep * 18).toRadixString(2);
+    // String binaryString2 = (prefTotalStep * 25).toRadixString(2);
 
     await NetworkCalls.syncStepApi({
       "id": prefWalkId,
-      "step_count": [binaryString1, binaryString2],
+    //  "step_count": [binaryString1, binaryString2],
+      "step_count2": prefTotalStep,
     }).then((value) {
       if (value.success == true) {
         Preference.setLastWalkSync(true);
@@ -236,15 +237,13 @@ class DashBoardScreenProvider extends ChangeNotifier {
 
     AppLogger.logD("Stop Api Call");
 
-    // String binaryString1 = (newWalkStep * 18).toRadixString(2);
-    // String binaryString2 = (newWalkStep * 25).toRadixString(2);
-
-    String binaryString1 = (totalSteps * 18).toRadixString(2);
-    String binaryString2 = (totalSteps * 25).toRadixString(2);
+    // String binaryString1 = (totalSteps * 18).toRadixString(2);
+    // String binaryString2 = (totalSteps * 25).toRadixString(2);
 
     await NetworkCalls.stopWalkApi({
       "id": walkId,
-      "step_count": [binaryString1, binaryString2],
+     // "step_count": [binaryString1, binaryString2],
+      "step_count2": totalSteps,
       "start": startTime.toString() ?? "",
       "stop": stopTimeForApi.toString() ?? ""
     }).then((value) {
@@ -363,22 +362,12 @@ class DashBoardScreenProvider extends ChangeNotifier {
     required ValueChanged<String> onSuccess,
     required ValueChanged<String> onFailure,
   }) async {
-    //   if (await checkPermission() == true) {
-    // Start Api call and set timer and send walk data timer
-
-    //   initPlatformState();
-
     notifyListeners();
     startWalkApi(onFailure: (msg) {
       onFailure.call("");
     }, onSuccess: (msg) {
       onSuccess.call("");
     });
-    //  }
-    // else {
-    //   showToast(
-    //       "Go to Your App Setting and allow physical activity permission to start walk.");
-    // } // check permission and start pedometer
   }
 
   setDataAfterStartWalkSuccess() async {
@@ -594,20 +583,7 @@ class DashBoardScreenProvider extends ChangeNotifier {
     notifyListeners();
   }
 
-  // Future<bool> checkPermission() async {
-  //   PermissionStatus status = await Permission.activityRecognition.request();
 
-  //   if (status.isGranted) {
-  //     // Permission is already granted, proceed with using the pedometer
-  //     initPlatformState();
-
-  //     return true;
-  //   } else {
-  //     // Permission is not granted, request it
-  //     AppLogger.logD("Permission Denied");
-  //     return false;
-  //   }
-  // }
   Future<bool> checkPermission() async {
     if (Platform.isAndroid) {
       PermissionStatus checkStatus =
@@ -620,7 +596,7 @@ class DashBoardScreenProvider extends ChangeNotifier {
 
         if (status.isGranted) {
           // Permission is already granted, proceed with using the pedometer
-          initPlatformState();
+         // initPlatformState();
           return true;
         } else {
           // Permission is not granted, request it
@@ -656,11 +632,6 @@ class DashBoardScreenProvider extends ChangeNotifier {
     apiTimerForSendWalkData?.cancel();
     isLoading = true;
 
-    //  DateTime? startTime;
-    //  DateTime? stopTime;
-    //  DashboardDataModel? dashboardDataModel;
-    // StartWalkModel? startWalkModel;
-
     startTime = null;
     stopTime = null;
 
@@ -684,22 +655,4 @@ class DashBoardScreenProvider extends ChangeNotifier {
     AppLogger.logD("Clear dashboard data");
   }
 
-// void _insertRecord() async {
-//   // AppLogger.logD("Walk id ${startWalkModel?.data?.walkId ?? 0}");
-//   AppLogger.logD("Walk id ${walkId ?? 0}");
-//   AppLogger.logD("New steps $newWalkStep");
-//   AppLogger.logD("totalSteps $totalSteps");
-//   AppLogger.logD("startTime $startTime");
-//
-//   Map<String, dynamic> record = {
-//     //  'id': startWalkModel?.data?.walkId,
-//     'id': walkId,
-//    // 'stepCount': newWalkStep,
-//     'stepCount': totalSteps,
-//     'startTime': startTime.toString(),
-//     'stopTime': stopTime.toString()
-//   };
-//   int id = await dbHelper.insertRecord(record);
-//   AppLogger.logD('Inserted record with id: $id');
-// }
 }
