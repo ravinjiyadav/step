@@ -344,6 +344,11 @@ class NetworkCalls {
     return await getRequest(path);
   }
 
+  static Future<Map> applicationstopflag(Map<String, dynamic> data) async {
+    const String path = "/applicationstopflag";
+    return await postRequest(path, perms: jsonEncode(data));
+  }
+
 // static Future<Map> updateUserProfile(Map<String, dynamic> data) async {
 //   const String path = "/UpdateUserProfile";
 //   return await postRequest(path, perms: FormData.fromMap(data));

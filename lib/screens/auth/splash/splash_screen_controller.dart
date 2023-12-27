@@ -30,39 +30,29 @@ class SplashScreenController extends GetxController {
 
   // ------------------- new version custom check -------
   RxBool isLoading = false.obs;
-  Rx<NewVersionModel> newVersionModelData = NewVersionModel().obs;
+  // Rx<NewVersionModel> newVersionModelData = NewVersionModel().obs;
   Future<void> newVersionCustomCheck() async {
     isLoading.value = true;
+    print('run1');
+    final Map<String, dynamic> rawData = Platform.isAndroid
+        ? {
+            "id": DioAPI.appId,
+            "android_version": DioAPI.androidAppVersion,
+          }
+        : {"id": DioAPI.appId, "ios_version": DioAPI.iosAppVersion};
 
-    final Map res = await NetworkCalls.stopapplicationflag(DioAPI.appId);
+    final Map res = await NetworkCalls.applicationstopflag(rawData);
 
     if (res["success"]) {
       final Map data = res["data"] ?? {};
 
-      newVersionModelData.value =
+      NewVersionModel newVersionModelData =
           NewVersionModel.fromMap(data, res['msg'] ?? "");
-
-      if (Platform.isAndroid) {
-        if (newVersionModelData.value.androidVersion ==
-            DioAPI.androidAppVersion) {
-          _redirect(2000);
-          return;
-        } else {
-          await showdialogUpdateAppAvilable(
-              "Update App",
-              newVersionModelData.value.msg,
-              newVersionModelData.value.androidAppLink);
-        }
+      if (newVersionModelData.approval) {
+        _redirect(2000);
       } else {
-        if (newVersionModelData.value.iosVersion == DioAPI.iosAppVersion) {
-          _redirect(2000);
-          return;
-        } else {
-          await showdialogUpdateAppAvilable(
-              "Update App",
-              newVersionModelData.value.msg,
-              newVersionModelData.value.iosAppLink);
-        }
+        await showdialogUpdateAppAvilable(
+            "Update App", newVersionModelData.msg, newVersionModelData.appLink);
       }
     } else {
       showdialogApiError("Server Error!");
@@ -70,6 +60,47 @@ class SplashScreenController extends GetxController {
 
     isLoading.value = false;
   }
+  // RxBool isLoading = false.obs;
+  // Rx<NewVersionModel> newVersionModelData = NewVersionModel().obs;
+  // Future<void> newVersionCustomCheck() async {
+  //   isLoading.value = true;
+
+  //   final Map res = await NetworkCalls.stopapplicationflag(DioAPI.appId);
+
+  //   if (res["success"]) {
+  //     final Map data = res["data"] ?? {};
+
+  //     newVersionModelData.value =
+  //         NewVersionModel.fromMap(data, res['msg'] ?? "");
+
+  //     if (Platform.isAndroid) {
+  //       if (newVersionModelData.value.androidVersion ==
+  //           DioAPI.androidAppVersion) {
+  //         _redirect(2000);
+  //         return;
+  //       } else {
+  //         await showdialogUpdateAppAvilable(
+  //             "Update App",
+  //             newVersionModelData.value.msg,
+  //             newVersionModelData.value.androidAppLink);
+  //       }
+  //     } else {
+  //       if (newVersionModelData.value.iosVersion == DioAPI.iosAppVersion) {
+  //         _redirect(2000);
+  //         return;
+  //       } else {
+  //         await showdialogUpdateAppAvilable(
+  //             "Update App",
+  //             newVersionModelData.value.msg,
+  //             newVersionModelData.value.iosAppLink);
+  //       }
+  //     }
+  //   } else {
+  //     showdialogApiError("Server Error!");
+  //   }
+
+  //   isLoading.value = false;
+  // }
 
   // ----------------------------------------
 

@@ -9,6 +9,10 @@ import 'package:step_app/utilities/enum.dart';
 import 'package:step_app/utilities/style_utility.dart';
 import 'package:step_app/widgets/buttons/button.dart';
 
+bool apiPeramBool(dynamic perm) {
+  return (bool.tryParse(perm.toString()) ?? false);
+}
+
 String apiPeramString(dynamic perm) {
   return (perm ?? '').toString();
 }
