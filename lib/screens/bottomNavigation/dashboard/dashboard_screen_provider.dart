@@ -4,6 +4,8 @@ import 'package:flutter/cupertino.dart';
 import 'dart:async';
 import 'package:flutter/material.dart';
 import 'package:flutter_background_service/flutter_background_service.dart';
+import 'package:get/get.dart';
+import 'package:intl/intl.dart';
 import 'package:pedometer/pedometer.dart';
 import 'package:permission_handler/permission_handler.dart';
 import 'package:step_app/helper/database_helper.dart';
@@ -12,6 +14,8 @@ import 'package:step_app/networking/network_calls.dart';
 import 'package:step_app/networking/uitil_function.dart';
 import 'package:step_app/screens/bottomNavigation/dashboard/model/start_walk_model.dart';
 import 'package:step_app/screens/bottomNavigation/dashboard/model/verify_user_time_model.dart';
+import 'package:step_app/user_controller/user_controller.dart';
+import 'package:step_app/utilities/common_method.dart';
 import 'package:step_app/utilities/shared_preference.dart';
 import 'model/dashboard_data_model.dart';
 
@@ -24,21 +28,20 @@ class DashBoardScreenProvider extends ChangeNotifier {
   String status = 'stopped';
 
   int totalSteps = 0;
-  int oldCompleteSteps = 0;
+//  int oldCompleteSteps = 0;
   int startStep = 0;
   int endStep = 0;
 
-  int newWalkStep = 0;
+ // int newWalkStep = 0;
 
   bool isWalking = false;
-  bool isGetInitialValue = false;
+  bool isGetStartStepValue = false;
 
   Timer? apiTimerForSendWalkData;
-
   bool isLoading = true;
-
   DateTime? startTime;
-  DateTime? stopTime;
+
+ // DateTime? stopTime;
 
   DashboardDataModel? dashboardDataModel;
   StartWalkModel? startWalkModel;
@@ -54,26 +57,143 @@ class DashBoardScreenProvider extends ChangeNotifier {
   double valueForHorizontalProgress = 0.0;
   double valueForCircularProgress = 0.0;
 
+
+  ///new
+  DatabaseHelper databaseHelper = DatabaseHelper();
+
+  static final UserController _userController = Get.find();
+
+   String? insertedId;
+   int? userId;
   DashBoardScreenProvider() {
     AppLogger.logD("Provider init called");
   }
 
   dashboardApiCallOrNot() {
+
+  userId =  _userController.userData.value.userId;
+
+  AppLogger.logD("User id $userId");
+  getRecord();
+
     if (isWalking == false) {
       dashboardGetDataApi();
     }
+
+  }
+
+  getRecord() async {
+
+    List<Map<String, dynamic>> getRecord = await databaseHelper.getRecordsForToday();
+    AppLogger.logD("==============");
+    AppLogger.logD("getRecord all for today  $getRecord");
+    AppLogger.logD("======================");
+    AppLogger.logD("getRecord length for today ${getRecord.length}");
+
+  }
+
+  Future<void> _insertRecord() async {
+
+   int epochTime =  CommonMethod.getEpochTime(DateTime.now());
+
+    String id = "$epochTime$userId";
+
+    String date = CommonMethod.getDateFromDateTimeNow(DateTime.now() );
+
+
+    Map<String, dynamic> record = {
+      'recordId': id,
+      'date': date,
+      'startSteps': startStep.toString(),
+      'endSteps': startStep.toString(),
+      'steps': "0"
+    };
+
+   try{
+     await databaseHelper.insertRecord(record);
+     insertedId = id;
+   }catch(e){
+     AppLogger.logD(e.toString());
+   }
+
+    AppLogger.logD("insertRecord id $insertedId");
+
+
+
+
+  }
+
+  Future<void> _updateRecord() async {
+   // endStep = 40;
+
+    List<Map<String, dynamic>> records = await databaseHelper.getRecordsForToday();
+    if (records.isNotEmpty) {
+
+      int stepDifference = endStep - startStep;
+
+      Map<String, dynamic> updatedValues = {
+        'endSteps': endStep.toString(),
+        'steps': stepDifference.toString()
+      };
+      AppLogger.logD("Update record query call");
+      AppLogger.logD("stepDifference ${stepDifference}");
+      AppLogger.logD("insertedId ${insertedId}");
+
+      await databaseHelper.updateRecord(insertedId ?? "0", updatedValues);
+    }
+  }
+
+  getTotalStepFromDb() async {
+
+    totalSteps = await databaseHelper.getTodayTotalStepSum();
+
+    AppLogger.logD("Total step for db $totalSteps");
+
+    List<Map<String, dynamic>> getRecord = await databaseHelper.getRecordsForToday();
+    List<Map<String, dynamic>> allgetRecord = await databaseHelper.getAllRecords();
+
+    // AppLogger.logD("GetRecord Today $getRecord");
+    // AppLogger.logD("getRecord All $allgetRecord");
+    notifyListeners();
+
+  }
+
+  String deviceName = "";
+
+  getDeviceName() async {
+
+   deviceName = await CommonMethod.getDeviceName();
+
+   AppLogger.logD("Device Name is $deviceName");
+
+
+  }
+
+
+  insertUpdateRecord() async {
+    if (insertedId == null) {
+      AppLogger.logD("Method Name Insert Record call");
+      await  _insertRecord();
+    } else {
+      AppLogger.logD("Method Name Update Record call");
+      await  _updateRecord();
+    }
+
+    getTotalStepFromDb();
   }
 
   Future<void> dashboardGetDataApi() async {
     dashboardDataModel = DashboardDataModel();
     isLoading = true;
-    AppLogger.logD("Dashboard Api is called");
 
+    AppLogger.logD("Dashboard Api is called");
     AppLogger.logD("Current Time millisecondsSinceEpoch");
 
     DateTime dateTime = DateTime.now();
 
-    double time = dateTime.toUtc().millisecondsSinceEpoch / 1000;
+    double time = dateTime
+        .toUtc()
+        .millisecondsSinceEpoch / 1000;
     int epochTime = time.toInt();
 
     await NetworkCalls.dashboardDataApi(queryParameter: {
@@ -83,15 +203,16 @@ class DashBoardScreenProvider extends ChangeNotifier {
       if (value.success == true) {
         dashboardDataModel = value;
 
-        oldCompleteSteps =
-            int.parse(dashboardDataModel?.data?.totalsteps ?? "0");
-        totalSteps = int.parse(dashboardDataModel?.data?.totalsteps ?? "0");
+        // oldCompleteSteps =
+        //     int.parse(dashboardDataModel?.data?.totalsteps ?? "0");
+      //  totalSteps = int.parse(dashboardDataModel?.data?.totalsteps ?? "0");
 
         setWalkTime();
 
         checkEpochTime();
 
         newDashboardLogic();
+
       } else {
         showdialogApiError(value.msg ?? "");
       }
@@ -113,11 +234,10 @@ class DashBoardScreenProvider extends ChangeNotifier {
       initPlatformState();
       startButtonShow = false;
       startTime = DateTime.parse(dashboardDataModel?.data?.startTime ?? "");
-
       walkId = dashboardDataModel?.data?.walkId ?? 0;
 
       int totalDurationFromApi =
-          int.parse(dashboardDataModel?.data?.totalDuration ?? "0");
+      int.parse(dashboardDataModel?.data?.totalDuration ?? "0");
 
       if (totalDurationFromApi < 360) {
         //Then Automatic Walk start
@@ -129,8 +249,12 @@ class DashBoardScreenProvider extends ChangeNotifier {
         final service = FlutterBackgroundService();
         service.invoke("stopService");
 
+
+        sendDataAfter6HourApi();
+
+
         //sync data logic
-        syncDataLogic();
+      //  syncDataLogic();
       }
     } else {
       //new code
@@ -139,61 +263,9 @@ class DashBoardScreenProvider extends ChangeNotifier {
 
       //new start button
       startButtonShow = true;
-     // notifyListeners();
+      // notifyListeners();
 
     }
-  }
-
-  syncDataLogic() {
-    AppLogger.logD("syncDataLogic upload method call");
-    AppLogger.logD("Start time ${Preference().getStartTime()}");
-    if (Preference().getLastWalkSync() == false) {
-      if (Preference().getStartTime() != "") {
-        DateTime givenTime = DateTime.parse(Preference().getStartTime());
-        DateTime now = DateTime.now();
-
-        bool isToday = givenTime.year == now.year &&
-            givenTime.month == now.month &&
-            givenTime.day == now.day;
-
-        if (isToday == true) {
-          AppLogger.logD("syncDataLogic Api Call");
-          syncWalkDataApi();
-        }
-      }
-    }
-  }
-
-  syncWalkDataApi() async {
-    int prefTotalStep = Preference().getTotalStep();
-
-    int prefWalkId = Preference().getWalkId();
-    AppLogger.logD("Steps from preference $prefTotalStep");
-    AppLogger.logD("Walk id ${Preference().getWalkId()}");
-    AppLogger.logD("Step id ${prefWalkId}");
-
-    // String binaryString1 = (prefTotalStep * 18).toRadixString(2);
-    // String binaryString2 = (prefTotalStep * 25).toRadixString(2);
-
-    await NetworkCalls.syncStepApi({
-      "id": prefWalkId,
-    //  "step_count": [binaryString1, binaryString2],
-      "step_count2": prefTotalStep,
-    }).then((value) {
-      if (value.success == true) {
-        Preference.setLastWalkSync(true);
-
-        if (Preference().getTotalStep() > totalSteps) {
-          totalSteps = Preference().getTotalStep();
-          oldCompleteSteps = totalSteps;
-        }
-        notifyListeners();
-      } else {}
-    }).onError((error, stackTrace) {
-      AppLogger.logD("On Error onFailure call");
-    });
-
-    notifyListeners();
   }
 
   Future<void> startWalkApi({
@@ -202,7 +274,8 @@ class DashBoardScreenProvider extends ChangeNotifier {
   }) async {
     startWalkModel = StartWalkModel();
     startTime = DateTime.now();
-    newWalkStep = 0;
+
+   // newWalkStep = 0;
 
     await NetworkCalls.startWalkApi().then((value) {
       if (value.success == true) {
@@ -224,33 +297,43 @@ class DashBoardScreenProvider extends ChangeNotifier {
     notifyListeners();
   }
 
-  stopWalkApi({
-    required DateTime? stopTimeForApi,
+  updateWalkApi({
     required String? from,
     ValueChanged<String>? onFailure,
   }) async {
     AppLogger.logD("Walk id $walkId");
-    AppLogger.logD("New steps $newWalkStep");
     AppLogger.logD("Total steps $totalSteps");
-    AppLogger.logD("startTime $startTime");
-    AppLogger.logD("stopTime $stopTimeForApi");
 
-    AppLogger.logD("Stop Api Call");
+
+    AppLogger.logD("Update walk Api Call");
 
     // String binaryString1 = (totalSteps * 18).toRadixString(2);
     // String binaryString2 = (totalSteps * 25).toRadixString(2);
 
-    await NetworkCalls.stopWalkApi({
-      "id": walkId,
-     // "step_count": [binaryString1, binaryString2],
-      "step_count2": totalSteps,
-      "start": startTime.toString() ?? "",
-      "stop": stopTimeForApi.toString() ?? ""
+    // await NetworkCalls.stopWalkApi({
+    //   "id": walkId,
+    //   // "step_count": [binaryString1, binaryString2],
+    //   "step_count2": totalSteps,
+    //   "start": startTime.toString(),
+    //   "stop": stopTimeForApi.toString()
+    // })
+
+
+    List<Map<String, dynamic>> getRecord = await databaseHelper.getRecordsForToday();
+
+    await NetworkCalls.updatestepcount({
+        "walkId": walkId,
+        "deviceName": deviceName,
+        "totalSteps": totalSteps,
+        "logs": getRecord
     }).then((value) {
+
+      AppLogger.logD("Response update walk api == ");
+      AppLogger.logD(value.toJson());
       if (value.success == true) {
-        Preference.setLastWalkSync(true);
+      //  Preference.setLastWalkSync(true);
       } else {
-        insertStepDataIntoPref();
+       // insertStepDataIntoPref();
         onFailure?.call("");
         if (from == "StopButtonClick") {
           showdialogApiError(value.msg ?? "");
@@ -259,7 +342,7 @@ class DashBoardScreenProvider extends ChangeNotifier {
         }
       }
     }).onError((error, stackTrace) {
-      insertStepDataIntoPref();
+    //  insertStepDataIntoPref();
 
       AppLogger.logD("On Error onFailure call");
       onFailure?.call("");
@@ -268,13 +351,40 @@ class DashBoardScreenProvider extends ChangeNotifier {
     notifyListeners();
   }
 
-  insertStepDataIntoPref() {
-    AppLogger.logD("Insert last step data");
-    Preference.setLastWalkSync(false);
-    Preference.seWalkId(walkId);
-    Preference.setTotalStep(totalSteps);
-    Preference.setStartTime(startTime.toString());
+
+  sendDataAfter6HourApi() async {
+    AppLogger.logD("Walk id $walkId");
+    AppLogger.logD("Total steps $totalSteps");
+
+
+    AppLogger.logD("Stop Api Call");
+
+
+    List<Map<String, dynamic>> getRecord = await databaseHelper.getRecordsForToday();
+
+    await NetworkCalls.syncfinalstepcount({
+      "walkId": walkId,
+      "deviceName": deviceName,
+      "totalSteps": totalSteps,
+      "logs": getRecord
+    }).then((value) {
+      AppLogger.logD("Response syncFinalStepCount Api == ");
+      AppLogger.logD(value.toJson());
+      if (value.success == true) {
+
+      } else {
+
+      }
+    }).onError((error, stackTrace) {
+
+      AppLogger.logD("On Error onFailure call");
+
+    });
+
+    notifyListeners();
   }
+
+
 
   checkEpochTime() {
     if (dashboardDataModel?.data?.epoch == false) {
@@ -294,7 +404,7 @@ class DashBoardScreenProvider extends ChangeNotifier {
     totalMinutes = int.parse(dashboardDataModel?.data?.totalDuration ?? "0");
 
     int totalDurationFromApi =
-        int.parse(dashboardDataModel?.data?.totalDuration ?? "0");
+    int.parse(dashboardDataModel?.data?.totalDuration ?? "0");
     if (totalDurationFromApi < 360) {
       //Timer start from api time and send api call timer set
       walkHours =
@@ -371,69 +481,69 @@ class DashBoardScreenProvider extends ChangeNotifier {
   }
 
   setDataAfterStartWalkSuccess() async {
+    // set walking
+    isWalking = true;
+    isGetStartStepValue = false; // For get default pedometer and stop condition value
+    insertedId = null; // for 12pm app not close and start walk create new insert id for next day
+
     final service = FlutterBackgroundService();
     service.startService(); // start send data services
 
     startWalkTimer(); // For show time on dashboard screen
 
-    // set walking
-    isWalking = true;
-    isGetInitialValue =
-        false; // For get default pedometer and stop condition value
-
     //Added timer for send walk data
     apiTimerForSendWalkData =
-      //  Timer.periodic(const Duration(seconds: 10), (timer) {
-        Timer.periodic(const Duration(minutes: 5), (timer) {
+      Timer.periodic(const Duration(seconds: 10), (timer) {
+  //  Timer.periodic(const Duration(minutes: 5), (timer) {
       // Call your function here
       AppLogger.logD('Function called at ${DateTime.now()}');
 
-      stopTime = DateTime.now();
+    //  stopTime = DateTime.now();
 
-      // stopWalkApi(stopTime, "timer");
-       stopWalkApi(stopTimeForApi: stopTime, from: "timer");
+      updateWalkApi(from: "timer");
     });
   }
 
   onStopButtonClick() {
     apiTimerForSendWalkData?.cancel();
     isWalking = false;
-    oldCompleteSteps = totalSteps;
+  //  oldCompleteSteps = totalSteps;
     walkTimer?.cancel(); //Stop walk timer
 
     ///set Total minutes for onResume logic
     totalMinutes = (walkHours * 60) + walkMinutes;
 
-    stopTime = DateTime.now();
+  //  stopTime = DateTime.now();
 
     //  stopWalkApi(stopTime, "StopButtonClick");
-    stopWalkApi(
-        stopTimeForApi: stopTime,
+    updateWalkApi(
         from: "StopButtonClick",
         onFailure: (msg) {
-          //Store Value in Local Db
 
-          // AppLogger.logD("Stored Value in local Db call");
-          // _insertRecord();
         });
   }
 
   void onStepCount(StepCount event) {
     AppLogger.logD(event);
 
+    AppLogger.logD("On Step count");
+
     if (isWalking == true) {
-      if (isGetInitialValue == false) {
+      if (isGetStartStepValue == false) {
         startStep = event.steps;
-        isGetInitialValue = true;
+        isGetStartStepValue = true;
       }
+
       endStep = event.steps;
-      newWalkStep = endStep - startStep;
-      totalSteps = oldCompleteSteps + newWalkStep;
+
+      insertUpdateRecord();
       notifyListeners();
       AppLogger.logD("Start value $startStep");
       AppLogger.logD("End value $endStep");
-      AppLogger.logD("CalculatedStep $newWalkStep");
+    //  AppLogger.logD("CalculatedStep $newWalkStep");
+      AppLogger.logD("Pedometer Steps ${event.steps}");
     }
+
     notifyListeners();
   }
 
@@ -479,7 +589,9 @@ class DashBoardScreenProvider extends ChangeNotifier {
 
   Future<void> verifyTimeApi() async {
     DateTime dateTime = DateTime.now();
-    double epochTime = dateTime.toUtc().millisecondsSinceEpoch / 1000;
+    double epochTime = dateTime
+        .toUtc()
+        .millisecondsSinceEpoch / 1000;
 
     AppLogger.logD("timeZoneOffset ${dateTime.timeZoneOffset.inMinutes}");
     AppLogger.logD("time1 $epochTime");
@@ -490,7 +602,7 @@ class DashBoardScreenProvider extends ChangeNotifier {
     VerifyUserTimeModel? verifyUserTimeModel;
 
     await NetworkCalls.verifyTimeApi(
-            {"timezone": dateTime.timeZoneOffset.inMinutes, "epoch": epochTime})
+        {"timezone": dateTime.timeZoneOffset.inMinutes, "epoch": epochTime})
         .then((value) {
       AppLogger.logD(value);
       if (value.success == true) {
@@ -501,13 +613,13 @@ class DashBoardScreenProvider extends ChangeNotifier {
           showDialogExitAppForTime(
               title: "Device time not correct.",
               description:
-                  "Your device time is not correct please correct it.");
+              "Your device time is not correct please correct it.");
         } else if (verifyUserTimeModel?.data?.timezone == false) {
           clearDashBoardData();
           showDialogExitAppForTime(
               title: "Device country not correct.",
               description:
-                  "Your device country is not correct please correct it.");
+              "Your device country is not correct please correct it.");
         }
         // else {
         //   setWalkTimeOnResume();
@@ -587,16 +699,16 @@ class DashBoardScreenProvider extends ChangeNotifier {
   Future<bool> checkPermission() async {
     if (Platform.isAndroid) {
       PermissionStatus checkStatus =
-          await Permission.activityRecognition.status;
+      await Permission.activityRecognition.status;
       if (checkStatus.isGranted) {
         return true;
       } else {
         PermissionStatus status =
-            await Permission.activityRecognition.request();
+        await Permission.activityRecognition.request();
 
         if (status.isGranted) {
           // Permission is already granted, proceed with using the pedometer
-         // initPlatformState();
+           initPlatformState();
           return true;
         } else {
           // Permission is not granted, request it
@@ -611,6 +723,8 @@ class DashBoardScreenProvider extends ChangeNotifier {
   }
 
   void initPlatformState() {
+    AppLogger.logD("Pedometer init");
+
     _pedestrianStatusStream = Pedometer.pedestrianStatusStream;
     _pedestrianStatusStream
         .listen(onPedestrianStatusChanged)
@@ -623,17 +737,17 @@ class DashBoardScreenProvider extends ChangeNotifier {
 
   void clearDashBoardData() {
     totalSteps = 0;
-    oldCompleteSteps = 0;
+  //  oldCompleteSteps = 0;
     startStep = 0;
     endStep = 0;
-    newWalkStep = 0;
+  //  newWalkStep = 0;
     isWalking = false;
-    isGetInitialValue = false;
+    isGetStartStepValue = false;
     apiTimerForSendWalkData?.cancel();
     isLoading = true;
 
     startTime = null;
-    stopTime = null;
+  //  stopTime = null;
 
     dashboardDataModel = DashboardDataModel();
     startWalkModel = StartWalkModel();
@@ -649,10 +763,14 @@ class DashBoardScreenProvider extends ChangeNotifier {
     valueForHorizontalProgress = 0.0;
     valueForCircularProgress = 0.0;
 
+    insertedId = null;
+
     final service = FlutterBackgroundService();
     service.invoke("stopService");
 
     AppLogger.logD("Clear dashboard data");
+
+
   }
 
 }

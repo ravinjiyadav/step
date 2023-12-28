@@ -33,7 +33,6 @@ class DashBoardScreen extends StatefulWidget {
 }
 
 class _DashBoardScreenState extends State<DashBoardScreen> {
-  DashBoardScreenProvider dashBoardScreenProvider = DashBoardScreenProvider();
   final dbHelper = DatabaseHelper();
 
   @override
@@ -41,31 +40,19 @@ class _DashBoardScreenState extends State<DashBoardScreen> {
     // TODO: implement initState
     super.initState();
 
-    // printDebugCustom(
-    //     'User Image ${DioAPI.imageBaseURLProfilePic + editProfileController.userProfileData.value.profilePicName}');
-
     context.read<DashBoardScreenProvider>().dashboardApiCallOrNot();
-    dashBoardScreenProvider = context.read<DashBoardScreenProvider>();
+    context.read<DashBoardScreenProvider>().getTotalStepFromDb();
+    context.read<DashBoardScreenProvider>().getDeviceName();
     dashBoardScreenProviderGlobal = context.read<DashBoardScreenProvider>();
-
-    dashBoardScreenProvider.syncDataLogic();
 
     AppLogger.logD("Current Time millisecondsSinceEpoch");
 
-    // DateTime dateTime = DateTime.now();
-    // double time = dateTime.toUtc().millisecondsSinceEpoch / 1000;
-    //
-    // printDebugCustom("timeZoneOffset ${dateTime.timeZoneOffset}");
-    // printDebugCustom("timeZoneOffset ${dateTime.timeZoneOffset.inMinutes}");
-    // printDebugCustom("time1 $time");
+
+
+
   }
 
   final EditProfileController editProfileController = Get.find();
-
-  // void _getRecords() async {
-  //   List<Map<String, dynamic>> records = await dbHelper.getRecords();
-  //   printDebugCustom('Records: $records');
-  // }
 
   @override
   Widget build(BuildContext context) {
@@ -185,7 +172,9 @@ class _DashBoardScreenState extends State<DashBoardScreen> {
                                                 children: [
                                                   Text(
                                                     // "6,050",
+                                                    provider.totalSteps > 10000 ? "10000" :
                                                     "${provider.totalSteps}",
+                                                   // "${provider.totalSteps}",
                                                     style: StyleUtility
                                                         .ts24white600SoroFBF8FF
                                                         .copyWith(
@@ -313,9 +302,8 @@ class _DashBoardScreenState extends State<DashBoardScreen> {
                                                       true) {
                                                     provider
                                                         .initPlatformState();
-                                                    CommonMethod
-                                                        .showLoadingDialog(
-                                                            context);
+
+                                                    CommonMethod.showLoadingDialog(context);
 
                                                     provider.onStartButtonClick(
                                                         onSuccess: (msg) async {
