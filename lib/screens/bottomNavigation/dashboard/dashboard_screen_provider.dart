@@ -300,24 +300,7 @@ class DashBoardScreenProvider extends ChangeNotifier {
     required String? from,
     ValueChanged<String>? onFailure,
   }) async {
-    AppLogger.logD("Walk id $walkId");
-    AppLogger.logD("Total steps $totalSteps");
-
-
     AppLogger.logD("Update walk Api Call");
-
-    // String binaryString1 = (totalSteps * 18).toRadixString(2);
-    // String binaryString2 = (totalSteps * 25).toRadixString(2);
-
-    // await NetworkCalls.stopWalkApi({
-    //   "id": walkId,
-    //   // "step_count": [binaryString1, binaryString2],
-    //   "step_count2": totalSteps,
-    //   "start": startTime.toString(),
-    //   "stop": stopTimeForApi.toString()
-    // })
-
-
     List<Map<String, dynamic>> getRecord = await databaseHelper.getRecordsForToday();
 
     await NetworkCalls.updatestepcount({
@@ -351,13 +334,13 @@ class DashBoardScreenProvider extends ChangeNotifier {
   }
 
 
-  sendDataAfter6HourApi() async {
+  sendDataAfter6HourApi({
+    ValueChanged<String>? onSuccess,
+    ValueChanged<String>? onFailure,
+}) async {
     AppLogger.logD("Walk id $walkId");
     AppLogger.logD("Total steps $totalSteps");
-
-
     AppLogger.logD("Stop Api Call");
-
 
     List<Map<String, dynamic>> getRecord = await databaseHelper.getRecordsForToday();
 
@@ -370,19 +353,19 @@ class DashBoardScreenProvider extends ChangeNotifier {
       AppLogger.logD("Response syncFinalStepCount Api == ");
       AppLogger.logD(value.toJson());
       if (value.success == true) {
-
+        onSuccess?.call(value.msg ?? "");
       } else {
-
+        onFailure?.call(value.msg ?? "");
       }
     }).onError((error, stackTrace) {
 
+      onFailure?.call(error.toString());
       AppLogger.logD("On Error onFailure call");
 
     });
 
     notifyListeners();
   }
-
 
 
   checkEpochTime() {
@@ -455,6 +438,9 @@ class DashBoardScreenProvider extends ChangeNotifier {
       if (now.hour == midnight.hour &&
           now.minute == midnight.minute &&
           now.second == midnight.second) {
+
+        walkId = 0; // for mot sync data after 12 PM on logout button click
+
         onStopButtonClick();
         AppLogger.logD("Midnight api call");
         final service = FlutterBackgroundService();
@@ -493,12 +479,9 @@ class DashBoardScreenProvider extends ChangeNotifier {
     //Added timer for send walk data
     apiTimerForSendWalkData =
     //  Timer.periodic(const Duration(seconds: 10), (timer) {
-   // Timer.periodic(const Duration(minutes: 5), (timer) {
-    Timer.periodic(const Duration(minutes: 2), (timer) {
+    Timer.periodic(const Duration(minutes: 5), (timer) {
       // Call your function here
       AppLogger.logD('Function called at ${DateTime.now()}');
-
-    //  stopTime = DateTime.now();
 
       updateWalkApi(from: "timer");
     });
@@ -507,15 +490,12 @@ class DashBoardScreenProvider extends ChangeNotifier {
   onStopButtonClick() {
     apiTimerForSendWalkData?.cancel();
     isWalking = false;
-  //  oldCompleteSteps = totalSteps;
+
     walkTimer?.cancel(); //Stop walk timer
 
     ///set Total minutes for onResume logic
     totalMinutes = (walkHours * 60) + walkMinutes;
 
-  //  stopTime = DateTime.now();
-
-    //  stopWalkApi(stopTime, "StopButtonClick");
     updateWalkApi(
         from: "StopButtonClick",
         onFailure: (msg) {

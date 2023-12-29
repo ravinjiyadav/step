@@ -4,9 +4,11 @@ import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
 import 'package:step_app/routes/app_routes.dart';
+import 'package:step_app/screens/bottomNavigation/dashboard/dashboard_screen.dart';
 import 'package:step_app/screens/bottomNavigation/settings/setting/setting_controller.dart';
 import 'package:step_app/user_controller/user_controller.dart';
 import 'package:step_app/utilities/color_utility.dart';
+import 'package:step_app/utilities/common_method.dart';
 import 'package:step_app/utilities/const_funtions.dart';
 import 'package:step_app/utilities/image_utility.dart';
 import 'package:step_app/utilities/style_utility.dart';
@@ -194,7 +196,34 @@ class _SettingScreenState extends State<SettingScreen> {
               title: "Logout",
               image: ImageUtility.logOutIcon,
               onTap: () {
-                showDialogForLogout();
+
+                if(dashBoardScreenProviderGlobal.walkId != 0){
+                  CommonMethod.showLoadingDialog(context,
+                  text: "Syncing...please wait.");
+                  dashBoardScreenProviderGlobal.sendDataAfter6HourApi(
+                      onFailure: (msg){
+                        Navigator.pop(context);
+                         CommonMethod.showSuccessToast(msg: msg,isSuccess: false);
+                      },
+                      onSuccess: (msg){
+                        Navigator.pop(context);
+                        showDialogForLogout();
+                      }
+                  );
+
+
+                }else{
+
+                  showDialogForLogout();
+                }
+
+
+
+                ///old logout dialog
+             //   showDialogForLogout();
+
+
+
               },
             ),
             // InkWell(
@@ -270,7 +299,7 @@ class _SettingScreenState extends State<SettingScreen> {
               onPressed: () {
                 Navigator.pop(context);
                 final UserController userController = Get.find();
-                userController.userLogout("Logout Successfull");
+                userController.userLogout("Logout Successful",isTostShow: false);
               },
               buttonName: 'Yes',
               btnWidth: getWidth(0.15),
