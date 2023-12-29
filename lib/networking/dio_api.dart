@@ -41,13 +41,13 @@ class DioAPI {
 
   // ------3) for shubham app -----
   static int appId = 3;
-  static int androidAppVersion = 3; // 1 dal gya h , 2 dal gya h
-  static int iosAppVersion = 2; // 1 dal gya h
+  static int androidAppVersion = 4; // 3 dal gya h
+  static int iosAppVersion = 2; // 2 dal gya h
   // static String androidBundleId = "com.shubapp.stepmint";
   // static String iosBundleId = "mirmintiostepmint";
   // ---------- ========= ------------ ============= ---------------------
 
- // ------------------ SERVER-1 ----- DEVELOPMENT SERVER -----------API URL
+  // ------------------ SERVER-1 ----- DEVELOPMENT SERVER -----------API URL
 
   // static String baseURL1 = "https://www.espsofttechnologies.com/stepApi/user";
   // static String baseURL2 = "https://www.espsofttechnologies.com/api";
