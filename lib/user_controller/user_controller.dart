@@ -2,6 +2,7 @@
 import 'dart:convert';
 import 'package:get/get.dart';
 import 'package:shared_preferences/shared_preferences.dart';
+import 'package:step_app/helper/database_helper.dart';
 import 'package:step_app/networking/uitil_function.dart';
 import 'package:step_app/routes/app_routes.dart';
 import 'package:step_app/screens/bottomNavigation/dashboard/dashboard_screen.dart';
@@ -97,9 +98,16 @@ class UserController extends GetxController {
     await pref.clear();
 
     dashBoardScreenProviderGlobal.clearDashBoardData();
+
+    DatabaseHelper databaseHelper = DatabaseHelper();
+    await databaseHelper.deleteAllRecords();
+
+
     Routes.connectWalletScreen(); // login
     if (isTostShow) {
       CommonMethod.showSuccessToast(msg: msg, isSuccess: false);
     }
   }
+
+
 }
