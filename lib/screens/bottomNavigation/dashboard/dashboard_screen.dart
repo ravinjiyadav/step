@@ -36,7 +36,6 @@ class _DashBoardScreenState extends State<DashBoardScreen> {
   final dbHelper = DatabaseHelper();
 
 
-
   @override
   void initState() {
     // TODO: implement initState
