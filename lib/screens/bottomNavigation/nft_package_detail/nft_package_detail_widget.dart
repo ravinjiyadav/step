@@ -69,7 +69,7 @@ Widget nftDetailData(NFTDetailController controller) {
                 ? "Basic NFT"
                 : "Limited Edition NFT"),
         sizedboxheight(8),
-        commanDataContainer("Subscription Period\n(Starts after App launch)",
+        commanDataContainer("Subscription Period",
             controller.packageData.value.userPlanExpiryDate),
         sizedboxheight(8),
         commanDataContainer(

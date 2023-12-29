@@ -147,6 +147,8 @@ Widget tabRowactivity(ActivitiesController controller) {
 }
 
 Widget barChart(ActivitiesController controller) {
+  String dailyMonthly =
+      controller.tabSelected.value == ActivityTab.month ? "Monthly" : "Daily";
   return Container(
       width: getWidth(),
       // height: getHeight(0.5),
@@ -165,10 +167,10 @@ Widget barChart(ActivitiesController controller) {
           Row(
             mainAxisAlignment: MainAxisAlignment.spaceEvenly,
             children: [
-              dailyStepsChartDetails("Avg Daily Steps",
+              dailyStepsChartDetails("Avg $dailyMonthly Steps",
                   controller.activityWeekMonthModel.value.stepsAvrage, "Steps"),
               dailyStepsChartDetails(
-                  "Avg Daily Distance",
+                  "Avg $dailyMonthly Distance",
                   "~${controller.activityWeekMonthModel.value.distanceAvrage}",
                   "KM"),
               dailyStepsChartDetails(
