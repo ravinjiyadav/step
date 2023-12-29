@@ -8,7 +8,7 @@ import 'package:step_app/utilities/common_method.dart';
 class SelectCountryController extends GetxController {
   RxBool isLoading = false.obs;
 
-  RxInt selectedCountyId = 0.obs;
+  RxInt selectedCountyId = 77.obs; // india
 
   @override
   void onInit() {
@@ -38,11 +38,11 @@ class SelectCountryController extends GetxController {
   }
 
   Future<void> continueBtnClick() async {
-    if (selectedCountyId.value == 0) {
-      CommonMethod.showSuccessToast(
-          msg: "Please Select Country", isSuccess: false);
-      return;
-    }
+    // if (selectedCountyId.value == 0) {
+    //   CommonMethod.showSuccessToast(
+    //       msg: "Please Select Country", isSuccess: false);
+    //   return;
+    // }
 
     final Map res = await NetworkCalls.updatecountry(selectedCountyId.value);
 
