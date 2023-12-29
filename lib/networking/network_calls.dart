@@ -112,6 +112,8 @@ class NetworkCalls {
       final Dio? dio =
           baseUrl == 1 ? DioAPI.getDioInstance() : DioAPI.getDioInstance2();
       await Future.delayed(Duration(milliseconds: 50));
+
+
       final Response response = await dio!.post(
         path,
         data: perms,
@@ -328,17 +330,39 @@ class NetworkCalls {
     return getRequest(path).then((value) => StartWalkModel.fromJson(value));
   }
 
-  static Future<StopWalkModel> stopWalkApi(Map<String, dynamic> data) {
-    String path = "/stopstepcount";
+  // static Future<StopWalkModel> stopWalkApi(Map<String, dynamic> data) {
+  //   String path = "/stopstepcount";
+  //   return postRequest(path, perms: jsonEncode(data))
+  //       .then((value) => StopWalkModel.fromJson(value));
+  // }
+
+
+  static Future<StopWalkModel> updatestepcount(Map<String, dynamic> data) {
+    String path = "/updatestepcount";
     return postRequest(path, perms: jsonEncode(data))
         .then((value) => StopWalkModel.fromJson(value));
   }
 
-  static Future<StopWalkModel> syncStepApi(Map<String, dynamic> data) {
-    String path = "/lastdaysyncstepcount";
+  static Future<StopWalkModel> syncfinalstepcount(Map<String, dynamic> data) {
+    String path = "/syncfinalstepcount";
     return postRequest(path, perms: jsonEncode(data))
         .then((value) => StopWalkModel.fromJson(value));
   }
+
+
+
+  // static Future<StopWalkModel> syncStepApi(Map<String, dynamic> data) {
+  //   String path = "/lastdaysyncstepcount";
+  //   return postRequest(path, perms: jsonEncode(data))
+  //       .then((value) => StopWalkModel.fromJson(value));
+  // }
+
+
+
+
+
+
+
 
   // static Future<Map> stopapplicationflag() async {
   //   String path = "/stopapplicationflag";

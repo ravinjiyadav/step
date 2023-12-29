@@ -1,4 +1,5 @@
 import 'package:get/get.dart';
+import 'package:step_app/helper/database_helper.dart';
 import 'package:step_app/networking/dio_api.dart';
 import 'package:step_app/networking/network_calls.dart';
 import 'package:step_app/networking/uitil_function.dart';
@@ -43,6 +44,12 @@ class ConnectWalletController extends GetxController {
       final UserController userController = Get.find();
       await userController.setUserData(res['data'] ?? {});
 
+
+      var records = res["data"]["logs"];
+      DatabaseHelper databaseHelper = DatabaseHelper();
+
+      await databaseHelper.insertAllRecordsOnLogin(records);
+
       if (userController.userData.value.countryId == -1 ||
           userController.userData.value.countryId == 0) {
         Routes.selectCountryScreen();
@@ -58,7 +65,10 @@ class ConnectWalletController extends GetxController {
       // showdialogApiError(res["msg"]);
       // user not register
 
-      if (res["status"] ?? 1 == 401) {
+
+      print("response $res");
+     // if (res["status"] ?? 1 == 401) {
+      if ((res["status"] ?? 1) == 401) {
         Routes.signUpSceen(metamaskAddress);
       } else {
         showdialogApiError(res["msg"] ?? "");

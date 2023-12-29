@@ -26,29 +26,29 @@ class Preference {
     return _pref?.getInt(_walkId) ?? 0;
   }
 
-  static setTotalStep(int value) async {
-    _pref?.setInt(_totalStep, value);
-  }
+  // static setTotalStep(int value) async {
+  //   _pref?.setInt(_totalStep, value);
+  // }
+  //
+  // int getTotalStep() {
+  //   return _pref?.getInt(_totalStep) ?? 0;
+  // }
 
-  int getTotalStep() {
-    return _pref?.getInt(_totalStep) ?? 0;
-  }
+  // static setLastWalkSync(bool value) async {
+  //   _pref?.setBool(_lastWalkSync, value);
+  // }
+  //
+  // bool getLastWalkSync() {
+  //   return _pref?.getBool(_lastWalkSync) ?? true;
+  // }
 
-  static setLastWalkSync(bool value) async {
-    _pref?.setBool(_lastWalkSync, value);
-  }
-
-  bool getLastWalkSync() {
-    return _pref?.getBool(_lastWalkSync) ?? true;
-  }
-
-  String getStartTime() {
-    return _pref?.getString(_startTime) ?? "";
-  }
-
-  static setStartTime(String value) async {
-    _pref?.setString(_startTime, value);
-  }
+  // String getStartTime() {
+  //   return _pref?.getString(_startTime) ?? "";
+  // }
+  //
+  // static setStartTime(String value) async {
+  //   _pref?.setString(_startTime, value);
+  // }
 
   clearSharedPreference() {
     _pref?.clear();
