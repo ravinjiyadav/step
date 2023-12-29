@@ -101,7 +101,10 @@ class NetworkCalls {
           await connectivityPlusController.checkInternetConnection();
 
       if (internetConnected == false) {
-        return res;
+        return {
+          "success": false,
+          "msg": "Please Check your internet, try again later!!!",
+        };
       }
       final Dio? dio =
           baseUrl == 1 ? DioAPI.getDioInstance() : DioAPI.getDioInstance2();
