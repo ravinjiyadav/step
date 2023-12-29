@@ -35,6 +35,8 @@ class DashBoardScreen extends StatefulWidget {
 class _DashBoardScreenState extends State<DashBoardScreen> {
   final dbHelper = DatabaseHelper();
 
+
+
   @override
   void initState() {
     // TODO: implement initState
@@ -44,9 +46,6 @@ class _DashBoardScreenState extends State<DashBoardScreen> {
     context.read<DashBoardScreenProvider>().getTotalStepFromDb();
     context.read<DashBoardScreenProvider>().getDeviceName();
     dashBoardScreenProviderGlobal = context.read<DashBoardScreenProvider>();
-
-    AppLogger.logD("Current Time millisecondsSinceEpoch");
-
 
 
 
@@ -126,9 +125,6 @@ class _DashBoardScreenState extends State<DashBoardScreen> {
                                     child: Column(
                                   mainAxisAlignment: MainAxisAlignment.center,
                                   children: [
-                                    // SizedBox(
-                                    //   height: 34.h,
-                                    // ),
                                     Container(
                                       height: 227.sp,
                                       width: 227.sp,
@@ -173,15 +169,18 @@ class _DashBoardScreenState extends State<DashBoardScreen> {
                                                   Text(
                                                     // "6,050",
                                                     provider.totalSteps > 10000 ? "10000" :
-                                                    "${provider.totalSteps}",
-                                                   // "${provider.totalSteps}",
+                                                    provider.totalSteps < 0 ? "0":
+                                                        "${provider.totalSteps}",
+
                                                     style: StyleUtility
                                                         .ts24white600SoroFBF8FF
                                                         .copyWith(
                                                             color: ColorUtility
                                                                 .color0D0D0E),
                                                   ),
+
                                                   sizedboxheight(5),
+
                                                   Text(
                                                     // "/10,000",
                                                     "/${provider.dashboardDataModel?.data?.maxSteps ?? "10000"}",
@@ -191,10 +190,10 @@ class _DashBoardScreenState extends State<DashBoardScreen> {
                                                             color: ColorUtility
                                                                 .color2F3034),
                                                   ),
+
                                                   sizedboxheight(10),
                                                   Text(
-                                                    (10000 -
-                                                                provider
+                                                    (10000 - provider
                                                                     .totalSteps) >=
                                                             0
                                                         ? "${10000 - provider.totalSteps} Steps Left"

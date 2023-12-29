@@ -146,7 +146,6 @@ class DashBoardScreenProvider extends ChangeNotifier {
   getTotalStepFromDb() async {
 
     totalSteps = await databaseHelper.getTodayTotalStepSum();
-
     AppLogger.logD("Total step for db $totalSteps");
 
     List<Map<String, dynamic>> getRecord = await databaseHelper.getRecordsForToday();
@@ -493,8 +492,9 @@ class DashBoardScreenProvider extends ChangeNotifier {
 
     //Added timer for send walk data
     apiTimerForSendWalkData =
-      Timer.periodic(const Duration(seconds: 10), (timer) {
-  //  Timer.periodic(const Duration(minutes: 5), (timer) {
+    //  Timer.periodic(const Duration(seconds: 10), (timer) {
+   // Timer.periodic(const Duration(minutes: 5), (timer) {
+    Timer.periodic(const Duration(minutes: 2), (timer) {
       // Call your function here
       AppLogger.logD('Function called at ${DateTime.now()}');
 
