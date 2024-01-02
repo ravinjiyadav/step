@@ -21,10 +21,10 @@ class PermissionHandlerCustom {
       if (reqStatus.isGranted) {
         return true;
       } else if (reqStatus.isDenied) {
-        await showdialogOpenSetting();
+        await showdialogOpenSetting(permissionCheck);
         return false;
       } else {
-        await showdialogOpenSetting();
+        await showdialogOpenSetting(permissionCheck);
         return false;
       }
     }
@@ -32,7 +32,7 @@ class PermissionHandlerCustom {
 }
 
 //  open setting dialog
-Future<bool> showdialogOpenSetting() async {
+Future<bool> showdialogOpenSetting(Permission permissionCheck) async {
   final showPopUp = await showDialog(
     context: Get.context!,
     builder: (BuildContext context) {
@@ -53,7 +53,7 @@ Future<bool> showdialogOpenSetting() async {
             children: [
               Expanded(
                 child: Text(
-                    "We need to access camera and storage permission. Please allow manually",
+                    "We need to access ${getPermissionName(permissionCheck)} permission. Please allow manually",
                     textAlign: TextAlign.center,
                     style: StyleUtility.ts14white400Soro),
               ),
@@ -90,4 +90,18 @@ Future<bool> showdialogOpenSetting() async {
   );
 
   return showPopUp ?? false;
+}
+
+String getPermissionName(Permission permissionCheck) {
+  switch (permissionCheck) {
+    case Permission.camera:
+      return "Camera";
+    case Permission.photos:
+      return "Photos";
+    case Permission.storage:
+      return "Storage";
+    case Permission.videos:
+      return "Video";
+  }
+  return "";
 }

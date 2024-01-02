@@ -50,6 +50,8 @@ Future<dio.MultipartFile?> getMultiPartFile(String imagePath) async {
         filename: basename(imagePath),
         contentType: MediaType(mediaType[0], mediaType[1]));
   }
+  printDebugCustom(
+      'multipartFileProfilePic filename-->${multipartFileProfilePic?.filename}');
   return multipartFileProfilePic;
 }
 

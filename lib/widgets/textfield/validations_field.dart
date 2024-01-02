@@ -117,6 +117,13 @@ String? validateSubjectrequired(value) {
   return null;
 }
 
+String? validateDeviceNameRequired(value) {
+  if (value.isEmpty) {
+    return 'Device name is required'.tr;
+  }
+  return null;
+}
+
 String? validateMessagerequired(value) {
   if (value.isEmpty) {
     return 'Message is required'.tr;
