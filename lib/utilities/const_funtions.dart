@@ -66,7 +66,7 @@ String getHourFromMinute(double min) {
 
 printDebugCustom(dynamic text) {
   if (kDebugMode) {
-    // print(text.toString());
+    print(text.toString());
   }
 }
 
@@ -243,6 +243,25 @@ Future<int> deviceVersionAndroid() async {
   } else {
     return 0;
   }
+}
+
+Future<String> deviceNameGet() async {
+  String deviceName = "";
+  DeviceInfoPlugin deviceInfo = DeviceInfoPlugin();
+  if (Platform.isAndroid) {
+    // Android-specific code
+
+    AndroidDeviceInfo androidInfo = await deviceInfo.androidInfo;
+    deviceName = androidInfo.model;
+    printDebugCustom('Running on ${androidInfo.model}'); // e.g. "Moto G (4)"
+  } else if (Platform.isIOS) {
+    IosDeviceInfo iosInfo = await deviceInfo.iosInfo;
+    deviceName = iosInfo.utsname.machine;
+    printDebugCustom('Running on ${iosInfo.utsname.machine}'); // e.g. "iPod7,1"
+    // iOS-specific code
+  }
+
+  return deviceName;
 }
 
 Widget textWidgetWithPlusIcon(String text) {

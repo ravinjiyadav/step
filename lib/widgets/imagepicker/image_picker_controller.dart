@@ -91,24 +91,47 @@ class ImagePickerController extends GetxController {
 
   // ----- image pick full size
   Future<String> getFullImageFromImagePicker(
-      ImageSource imageSource, bool isProfile) async {
+      bool isProfile, RxBool isLoad) async {
+    int selectCameraGallary = await showdialogImagePickerSelect();
+
+    if (selectCameraGallary == 0) return '';
+
+    int version = await deviceVersionAndroid();
+
+    bool checkPermission =
+        await PermissionHandlerCustom.permissionCheck(selectCameraGallary == 1
+            ? Permission.camera
+            : version >= 33
+                ? Permission.photos
+                : Permission.storage);
+
+    if (checkPermission == false) return '';
+
+    isLoad.value = true;
     await Future.delayed(const Duration(milliseconds: 300));
-    final pickedFile = await ImagePicker()
-        .pickImage(source: imageSource, maxWidth: 1440, imageQuality: 70);
+
+    final pickedFile = await ImagePicker().pickImage(
+        source:
+            selectCameraGallary == 1 ? ImageSource.camera : ImageSource.gallery,
+        imageQuality: 100);
 
     await Future.delayed(const Duration(seconds: 1));
     if (pickedFile == null) {
-      // Get.snackbar('Error'.tr, 'No image Clicked');
+      // Get.snackbar('Error'.tr, 'No image Clicked',
+      //     snackPosition: SnackPosition.BOTTOM);
+      isLoad.value = false;
       return '';
     }
-    XFile? xFile = pickedFile;
 
-    xFile = await compressImage(xFile.path, 35);
+    await Future.delayed(const Duration(milliseconds: 300));
+    XFile? xFile = await compressImage(pickedFile.path, 35);
+
     if (xFile == null) {
+      isLoad.value = false;
       return '';
     }
     await Future.delayed(const Duration(milliseconds: 300));
-
+    isLoad.value = false;
     return xFile.path;
   }
 
@@ -124,7 +147,7 @@ class ImagePickerController extends GetxController {
         await PermissionHandlerCustom.permissionCheck(selectCameraGallary == 1
             ? Permission.camera
             : version >= 33
-                ? Permission.photos
+                ? Permission.videos
                 : Permission.storage);
 
     if (checkPermission == false) return '';
@@ -161,6 +184,8 @@ class ImagePickerController extends GetxController {
     await Future.delayed(const Duration(milliseconds: 300));
     isLoad.value = false;
     return mediaInfo.file?.path ?? "";
+    // isLoad.value = false;
+    // return pickedFile.path;
   }
 
   // -----  file upload from gallary --- USING FILE PICKER PACKAGE
@@ -177,6 +202,31 @@ class ImagePickerController extends GetxController {
       fileNameFront.value = pickedfile.name;
       fileExtensionFront.value = pickedfile.extension.toString();
     }
+  }
+
+  // ----- video file upload from gallary --- USING FILE PICKER PACKAGE
+  Future<String> videofilepickersubmit(RxBool isLoad) async {
+    int version = await deviceVersionAndroid();
+    bool checkPermission = await PermissionHandlerCustom.permissionCheck(
+        version >= 33 ? Permission.photos : Permission.storage);
+    if (checkPermission == false) return '';
+    isLoad.value = true;
+    FilePickerResult? result = await FilePicker.platform.pickFiles(
+      type: FileType.video,
+      // allowedExtensions: ['png', 'jpg', 'pdf', 'jpeg']
+    );
+    if (result == null) {
+      isLoad.value = false;
+      return '';
+    }
+
+    PlatformFile pickedfile = result.files.first;
+
+    // fileNameFront.value = pickedfile.name;
+    // fileExtensionFront.value = pickedfile.extension.toString();
+
+    isLoad.value = false;
+    return pickedfile.path ?? "";
   }
 }
 

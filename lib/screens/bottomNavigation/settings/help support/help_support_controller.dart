@@ -54,8 +54,7 @@ class HelpSupportController extends GetxController {
     if (!contactUpformKey.currentState!.validate()) return;
     var imagePart = await getMultiPartFile(imagePath.value) ?? "";
     var videoPart = await getMultiPartFile(videoPath.value) ?? "";
-    dio.MultipartFile? imagemmmmm = await getMultiPartFile(imagePath.value);
-    print('imagemmmmm?.filename--->${imagemmmmm?.filename}');
+
     isLoading.value = true;
     await removeFocusTwo();
     final Map<String, dynamic> rawData = {
