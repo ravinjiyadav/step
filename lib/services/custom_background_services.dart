@@ -50,7 +50,6 @@ Future<void> initializeService() async {
       //  onStart:  (service) => onStart(service, provider),
 
       // auto start service
-    //  autoStart: true,
       autoStart: false,
       isForegroundMode: true,
 
