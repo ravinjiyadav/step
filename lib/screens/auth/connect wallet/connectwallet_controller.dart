@@ -44,7 +44,6 @@ class ConnectWalletController extends GetxController {
       final UserController userController = Get.find();
       await userController.setUserData(res['data'] ?? {});
 
-
       var records = res["data"]["logs"];
       DatabaseHelper databaseHelper = DatabaseHelper();
 
@@ -62,12 +61,8 @@ class ConnectWalletController extends GetxController {
       Routes.bottomBarScreen();
       resetVariable();
     } else {
-      // showdialogApiError(res["msg"]);
       // user not register
 
-
-      print("response $res");
-     // if (res["status"] ?? 1 == 401) {
       if ((res["status"] ?? 1) == 401) {
         Routes.signUpSceen(metamaskAddress);
       } else {
@@ -76,47 +71,6 @@ class ConnectWalletController extends GetxController {
     }
     isLoading.value = false;
   }
-
-  // Future<void> signuBtnClick() async {
-  //   bool isDisable = await checkTerCondition();
-  //   if (isDisable) {
-  //     return;
-  //   }
-
-  //   String? walletAddress =
-  //       await encryptHashGetFromWallet(walletAddressReturn: true);
-
-  //   if (walletAddress == null) return;
-  //   isLoading.value = true;
-  //   Routes.signUpSceen(walletAddress);
-  //   isLoading.value = false;
-  // }
-
-  // wallet wonnect encrypt hash get
-  // Future<String?> encryptHashGetFromWallet(
-  //     {bool walletAddressReturn = false}) async {
-  //   isLoading.value = true;
-  //   final CryptoController cryptoPaymentController = Get.find();
-
-  //   String? metamaskAddress =
-  //       await cryptoPaymentController.metamaskConnect(isLoading);
-
-  //   if (metamaskAddress == null) {
-  //     CommonMethod.showSuccessToast(msg: "Please Re-connect", isSuccess: false);
-  //     isLoading.value = false;
-  //     return null;
-  //   }
-
-  //   if (walletAddressReturn) {
-  //     isLoading.value = false;
-  //     return metamaskAddress;
-  //   }
-
-  //   String encryptedHash =
-  //       encryptAESCryptoJS(metamaskAddress, DioAPI.encryptHashKey);
-  //   isLoading.value = false;
-  //   return encryptedHash;
-  // }
 
   Future<bool> checkTerCondition() async {
     if (termCondCheckBox.value == false) {

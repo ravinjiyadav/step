@@ -8,6 +8,10 @@ import 'package:step_app/utilities/const_funtions.dart';
 import 'package:step_app/utilities/enum.dart';
 import 'package:step_app/utilities/style_utility.dart';
 import 'package:step_app/widgets/buttons/button.dart';
+import 'package:dio/dio.dart' as dio;
+import 'package:mime/mime.dart';
+import 'package:http_parser/http_parser.dart';
+import 'package:path/path.dart';
 
 bool apiPeramBool(dynamic perm) {
   return (bool.tryParse(perm.toString()) ?? false);
@@ -35,6 +39,18 @@ String dateTimeFormatedDMMHHMMAm(dynamic datetime) {
 
   // return DateFormat('d MMM, hh:mm a').format(dateCome); //25 May, 10:04 AM
   return DateFormat('d MMM yyyy').format(dateCome); //25 May, 10:04 AM
+}
+
+Future<dio.MultipartFile?> getMultiPartFile(String imagePath) async {
+  dio.MultipartFile? multipartFileProfilePic;
+  if (imagePath != '') {
+    final mimeType = lookupMimeType(imagePath) ?? 'image/jpeg'; // 'image/jpeg'
+    List mediaType = mimeType.split('/');
+    multipartFileProfilePic = await dio.MultipartFile.fromFile(imagePath,
+        filename: basename(imagePath),
+        contentType: MediaType(mediaType[0], mediaType[1]));
+  }
+  return multipartFileProfilePic;
 }
 
 // api error dialog

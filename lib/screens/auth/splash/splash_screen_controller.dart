@@ -25,10 +25,10 @@ class SplashScreenController extends GetxController {
 
   // ------------------- new version custom check -------
   RxBool isLoading = false.obs;
-  // Rx<NewVersionModel> newVersionModelData = NewVersionModel().obs;
+
   Future<void> newVersionCustomCheck() async {
     isLoading.value = true;
-    print('run1');
+
     final Map<String, dynamic> rawData = Platform.isAndroid
         ? {
             "id": DioAPI.appId,
@@ -50,7 +50,6 @@ class SplashScreenController extends GetxController {
             "Update App", newVersionModelData.msg, newVersionModelData.appLink);
       }
     } else {
-      // showdialogApiError("Please Check your Internet or Try again Letter!");
       showdialogApiError(res['msg'] ?? "");
     }
 

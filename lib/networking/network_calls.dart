@@ -113,7 +113,6 @@ class NetworkCalls {
           baseUrl == 1 ? DioAPI.getDioInstance() : DioAPI.getDioInstance2();
       await Future.delayed(Duration(milliseconds: 50));
 
-
       final Response response = await dio!.post(
         path,
         data: perms,
@@ -279,7 +278,7 @@ class NetworkCalls {
 
   static Future<Map> contactus(Map<String, dynamic> data) async {
     const String path = "/contactus";
-    return await postRequest(path, perms: jsonEncode(data));
+    return await postRequest(path, perms: FormData.fromMap(data));
   }
 
   static Future<Map> userRegister(Map<String, dynamic> data) async {
@@ -336,7 +335,6 @@ class NetworkCalls {
   //       .then((value) => StopWalkModel.fromJson(value));
   // }
 
-
   static Future<StopWalkModel> updatestepcount(Map<String, dynamic> data) {
     String path = "/updatestepcount";
     return postRequest(path, perms: jsonEncode(data))
@@ -349,20 +347,11 @@ class NetworkCalls {
         .then((value) => StopWalkModel.fromJson(value));
   }
 
-
-
   // static Future<StopWalkModel> syncStepApi(Map<String, dynamic> data) {
   //   String path = "/lastdaysyncstepcount";
   //   return postRequest(path, perms: jsonEncode(data))
   //       .then((value) => StopWalkModel.fromJson(value));
   // }
-
-
-
-
-
-
-
 
   // static Future<Map> stopapplicationflag() async {
   //   String path = "/stopapplicationflag";
