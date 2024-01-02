@@ -38,12 +38,12 @@ Widget emailTextFieldWidget(HelpSupportController controller) {
 
 Widget phoneTextFieldWidget(HelpSupportController controller) {
   return SimpleTextField(
-      inputTextHeader: "Phone",
+      inputTextHeader: "Phone no.",
       // validators: validateMobile,
       textInputType: TextInputType.number,
       // star: true,
       controller: controller.phoneController,
-      hintText: "Enter Phone");
+      hintText: "Enter Phone no.");
 }
 
 Widget subjectTextFieldWidget(HelpSupportController controller) {
@@ -135,7 +135,7 @@ Widget messageBoxTextField(HelpSupportController controller) {
 
 Widget sendBtnHelp(HelpSupportController controller) {
   return CustomButton(
-    buttonText: "Send",
+    buttonText: "Submit",
     onTap: () {
       controller.sendBtnClick();
     },
@@ -147,11 +147,13 @@ Widget imageUploadHelpWidget(HelpSupportController controller) {
     children: [
       Row(
         children: [
-          Text(
-            "Image",
-            style: StyleUtility.soraRegularWhiteTextStyle.copyWith(
-                fontSize: TextSizeUtility.textSize16.sp,
-                fontWeight: FontWeight.w400),
+          Expanded(
+            child: Text(
+              "Please upload a screenshot for reference",
+              style: StyleUtility.soraRegularWhiteTextStyle.copyWith(
+                  fontSize: TextSizeUtility.textSize16.sp,
+                  fontWeight: FontWeight.w400),
+            ),
           ),
           // Text("*",
           //     style: StyleUtility.soraRegularWhiteTextStyle.copyWith(
@@ -205,6 +207,13 @@ Widget imageUploadHelpWidget(HelpSupportController controller) {
                             height: 40.h,
                             child: Image.asset(ImageUtility.uploadIcon),
                           ),
+                          // Container(
+                          //   padding: EdgeInsets.symmetric(horizontal: 20.w),
+                          //   child: Text(
+                          //       'Please upload a screenshot to help us better assist you',
+                          //       textAlign: TextAlign.center,
+                          //       style: StyleUtility.ts12white300Soro),
+                          // ),
                           Text('upload',
                               style: StyleUtility.inputTextStyle
                                   .copyWith(color: ColorUtility.colorFFFFF)),
@@ -222,11 +231,13 @@ Widget videoUploadHelpWidget(HelpSupportController controller) {
     children: [
       Row(
         children: [
-          Text(
-            "Video",
-            style: StyleUtility.soraRegularWhiteTextStyle.copyWith(
-                fontSize: TextSizeUtility.textSize16.sp,
-                fontWeight: FontWeight.w400),
+          Expanded(
+            child: Text(
+              "Please upload a video for reference",
+              style: StyleUtility.soraRegularWhiteTextStyle.copyWith(
+                  fontSize: TextSizeUtility.textSize16.sp,
+                  fontWeight: FontWeight.w400),
+            ),
           ),
           // Text("*",
           //     style: StyleUtility.soraRegularWhiteTextStyle.copyWith(
@@ -286,6 +297,13 @@ Widget videoUploadHelpWidget(HelpSupportController controller) {
                               height: 40.h,
                               child: Image.asset(ImageUtility.uploadIcon),
                             ),
+                            // Container(
+                            //   padding: EdgeInsets.symmetric(horizontal: 20.w),
+                            //   child: Text(
+                            //       'Please upload a video to help us better assist you ',
+                            //       textAlign: TextAlign.center,
+                            //       style: StyleUtility.ts12white300Soro),
+                            // ),
                             Text('upload',
                                 style: StyleUtility.inputTextStyle
                                     .copyWith(color: ColorUtility.colorFFFFF)),
