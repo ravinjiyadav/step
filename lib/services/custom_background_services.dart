@@ -50,7 +50,8 @@ Future<void> initializeService() async {
       //  onStart:  (service) => onStart(service, provider),
 
       // auto start service
-      autoStart: true,
+    //  autoStart: true,
+      autoStart: false,
       isForegroundMode: true,
 
       notificationChannelId: 'my_foreground',
@@ -71,7 +72,7 @@ Future<void> initializeService() async {
     ),
   );
 
-  service.startService();
+ //// we can start service here  using service.startService(); but we will start when walk is running
 }
 
 // to ensure this is executed

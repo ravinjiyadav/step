@@ -131,15 +131,26 @@ class DashBoardScreenProvider extends ChangeNotifier {
 
       int stepDifference = endStep - startStep;
 
-      Map<String, dynamic> updatedValues = {
-        'endSteps': endStep.toString(),
-        'steps': stepDifference.toString()
-      };
-      AppLogger.logD("Update record query call");
-      AppLogger.logD("stepDifference ${stepDifference}");
-      AppLogger.logD("insertedId ${insertedId}");
+      if(stepDifference >= 0){
+        Map<String, dynamic> updatedValues = {
+          'endSteps': endStep.toString(),
+          'steps': stepDifference.toString()
+        };
+        AppLogger.logD("Update record query call");
+        AppLogger.logD("stepDifference ${stepDifference}");
+        AppLogger.logD("insertedId ${insertedId}");
 
-      await databaseHelper.updateRecord(insertedId ?? "0", updatedValues);
+        await databaseHelper.updateRecord(insertedId ?? "0", updatedValues);
+      }else{
+
+        // here we are adding new walk in db and here is walk starting from end step.So startStep = endStep
+        //And insertedId set null for insert new record
+        startStep = endStep;
+        insertedId = null;
+        insertUpdateRecord();
+      }
+
+
     }
   }
 
