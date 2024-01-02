@@ -213,10 +213,6 @@ class DashBoardScreenProvider extends ChangeNotifier {
       if (value.success == true) {
         dashboardDataModel = value;
 
-        // oldCompleteSteps =
-        //     int.parse(dashboardDataModel?.data?.totalsteps ?? "0");
-      //  totalSteps = int.parse(dashboardDataModel?.data?.totalsteps ?? "0");
-
         setWalkTime();
 
         checkEpochTime();
