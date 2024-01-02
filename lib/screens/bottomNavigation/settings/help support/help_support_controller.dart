@@ -1,9 +1,12 @@
 // ignore_for_file: avoid_print
 
+import 'dart:io';
+import 'package:dio/dio.dart' as dio;
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:step_app/networking/network_calls.dart';
 import 'package:step_app/networking/uitil_function.dart';
+import 'package:step_app/routes/app_routes.dart';
 import 'package:step_app/utilities/common_method.dart';
 import 'package:step_app/utilities/const_funtions.dart';
 import 'package:step_app/widgets/imagepicker/image_picker_controller.dart';
@@ -18,6 +21,7 @@ class HelpSupportController extends GetxController {
   TextEditingController phoneController = TextEditingController();
   TextEditingController emailController = TextEditingController();
   TextEditingController subjectController = TextEditingController();
+  TextEditingController deviceNameController = TextEditingController();
   TextEditingController messageController = TextEditingController();
 
 //  ---  image pic ------
@@ -26,7 +30,7 @@ class HelpSupportController extends GetxController {
   Future<void> imagePickOnClick() async {
     final ImagePickerController imagepickerController = Get.find();
 
-    imagePath.value = await imagepickerController.getImageFromImagePicker(
+    imagePath.value = await imagepickerController.getFullImageFromImagePicker(
         true, isLoadingImage);
 
     isLoadingImage.value = false;
@@ -38,15 +42,20 @@ class HelpSupportController extends GetxController {
   Future<void> videoOnClick() async {
     final ImagePickerController imagepickerController = Get.find();
 
-    videoPath.value = await imagepickerController.getVedioFromImagePicker(
-        true, isLoadingVideo);
+    // videoPath.value = await imagepickerController.getVedioFromImagePicker(
+    //     true, isLoadingVideo);
+    videoPath.value =
+        await imagepickerController.videofilepickersubmit(isLoadingVideo);
 
     isLoadingVideo.value = false;
   }
 
   Future<void> sendBtnClick() async {
     if (!contactUpformKey.currentState!.validate()) return;
-
+    var imagePart = await getMultiPartFile(imagePath.value) ?? "";
+    var videoPart = await getMultiPartFile(videoPath.value) ?? "";
+    dio.MultipartFile? imagemmmmm = await getMultiPartFile(imagePath.value);
+    print('imagemmmmm?.filename--->${imagemmmmm?.filename}');
     isLoading.value = true;
     await removeFocusTwo();
     final Map<String, dynamic> rawData = {
@@ -55,9 +64,12 @@ class HelpSupportController extends GetxController {
       "phone": phoneController.text.trim(),
       "subject": subjectController.text.trim(),
       "text": messageController.text.trim(),
-      "image": await getMultiPartFile(imagePath.value) ?? "",
-      "video": await getMultiPartFile(videoPath.value) ?? ""
+      "image": imagePart,
+      "video": videoPart,
+      "mobile_type": Platform.isAndroid ? 'android' : "ios",
+      "mobile_detail": deviceNameController.text.trim(),
     };
+    printDebugCustom('rawData-->$rawData');
 
     final Map res = await NetworkCalls.contactus(rawData);
 
@@ -65,6 +77,7 @@ class HelpSupportController extends GetxController {
       CommonMethod.showSuccessToast(msg: res["msg"] ?? "");
 
       resetVariable();
+      Routes.bottomBarScreen();
     } else {
       showdialogApiError(res["msg"]);
     }
@@ -80,6 +93,7 @@ class HelpSupportController extends GetxController {
     nameController.clear();
     emailController.clear();
     subjectController.clear();
+    deviceNameController.clear();
     messageController.clear();
     phoneController.clear();
   }
@@ -95,6 +109,7 @@ class HelpSupportController extends GetxController {
     nameController.dispose();
     emailController.dispose();
     subjectController.dispose();
+    deviceNameController.dispose();
     messageController.dispose();
     phoneController.dispose();
   }

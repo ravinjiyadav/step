@@ -55,6 +55,15 @@ Widget subjectTextFieldWidget(HelpSupportController controller) {
       hintText: "Enter subject");
 }
 
+Widget deviceNameTextFieldWidget(HelpSupportController controller) {
+  return SimpleTextField(
+      inputTextHeader: "Device Name",
+      star: true,
+      validators: validateDeviceNameRequired,
+      controller: controller.deviceNameController,
+      hintText: "Enter Device Name");
+}
+
 Widget messageBoxTextField(HelpSupportController controller) {
   return SizedBox(
       child: Column(
