@@ -2,7 +2,7 @@
 //  this is esp - mr mint app
 
 //  new build -----
-// 1) package name change kr le---> 1) com.espsofttech.stepmint  2) com.primium.stepmint , 3) com.shubapp.stepmint
+// 1) package name change kr le---> 1) com.espsofttech.stepmint   3) com.shubapp.stepmint
 // 2)  app id 1,2,3 change kr le
 // 3) api version id , yml version , lock file version 3 jagah change kr le
 //  4) androidBundleId , iosBundleId package mane change kr le dioapi file se
@@ -26,18 +26,11 @@ class DioAPI {
   // ==================== bundle id =============
 
   // ------1) for step mint ------
-  // static int appId = 1; // 1-> mr mint , 2 -> premium future , 3 --> subham app
+  // static int appId = 1; // 1-> mr mint , 3 --> subham app
   // static int androidAppVersion = 1; //
   // static int iosAppVersion = 1; //
   // static String androidBundleId = "com.espsofttech.stepmint";
   // static String iosBundleId = "espstepmint";
-
-  // ------2) for primum app -----
-  // static int appId = 2;
-  // static int androidAppVersion = 1; //
-  // static int iosAppVersion = 1; //
-  // static String androidBundleId = "com.primium.stepmint";
-  // static String iosBundleId = "mirmintstepmint";
 
   // ------3) for shubham app -----
   static int appId = 3;
