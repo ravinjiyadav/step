@@ -1,5 +1,7 @@
 // ignore_for_file: avoid_print
 
+import 'dart:io';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
@@ -11,6 +13,8 @@ import 'package:step_app/widgets/buttons/button.dart';
 
 class PermissionHandlerCustom {
   static Future<bool> permissionCheck(Permission permissionCheck) async {
+
+    if (Platform.isIOS && permissionCheck == Permission.camera) return true;
     var status = await permissionCheck.status;
 
     if (status.isGranted) {
