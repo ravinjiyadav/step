@@ -14,7 +14,7 @@ import 'package:step_app/utilities/const_funtions.dart';
 import 'package:step_app/utilities/style_utility.dart';
 import 'package:step_app/widgets/buttons/custom_button.dart';
 import 'package:step_app/widgets/permission_handler/permission_handler.dart';
-import 'package:video_compress_plus/video_compress_plus.dart';
+// import 'package:video_compress_plus/video_compress_plus.dart';
 
 class ImagePickerController extends GetxController {
   // image pic from image picker
@@ -136,57 +136,57 @@ class ImagePickerController extends GetxController {
   }
 
   // ----- video pick from image picker
-  Future<String> getVedioFromImagePicker(bool isProfile, RxBool isLoad) async {
-    int selectCameraGallary = await showdialogImagePickerSelect(title: 'Video');
+  // Future<String> getVedioFromImagePicker(bool isProfile, RxBool isLoad) async {
+  //   int selectCameraGallary = await showdialogImagePickerSelect(title: 'Video');
 
-    if (selectCameraGallary == 0) return '';
+  //   if (selectCameraGallary == 0) return '';
 
-    int version = await deviceVersionAndroid();
+  //   int version = await deviceVersionAndroid();
 
-    bool checkPermission =
-        await PermissionHandlerCustom.permissionCheck(selectCameraGallary == 1
-            ? Permission.camera
-            : version >= 33
-                ? Permission.videos
-                : Permission.storage);
+  //   bool checkPermission =
+  //       await PermissionHandlerCustom.permissionCheck(selectCameraGallary == 1
+  //           ? Permission.camera
+  //           : version >= 33
+  //               ? Permission.videos
+  //               : Permission.storage);
 
-    if (checkPermission == false) return '';
+  //   if (checkPermission == false) return '';
 
-    isLoad.value = true;
-    await Future.delayed(const Duration(milliseconds: 300));
+  //   isLoad.value = true;
+  //   await Future.delayed(const Duration(milliseconds: 300));
 
-    final pickedFile = await ImagePicker().pickVideo(
-      source:
-          selectCameraGallary == 1 ? ImageSource.camera : ImageSource.gallery,
-    );
+  //   final pickedFile = await ImagePicker().pickVideo(
+  //     source:
+  //         selectCameraGallary == 1 ? ImageSource.camera : ImageSource.gallery,
+  //   );
 
-    await Future.delayed(const Duration(seconds: 1));
-    if (pickedFile == null) {
-      // Get.snackbar('Error'.tr, 'No image Clicked',
-      //     snackPosition: SnackPosition.BOTTOM);
-      isLoad.value = false;
-      return '';
-    }
+  //   await Future.delayed(const Duration(seconds: 1));
+  //   if (pickedFile == null) {
+  //     // Get.snackbar('Error'.tr, 'No image Clicked',
+  //     //     snackPosition: SnackPosition.BOTTOM);
+  //     isLoad.value = false;
+  //     return '';
+  //   }
 
-    await Future.delayed(const Duration(milliseconds: 300));
+  //   await Future.delayed(const Duration(milliseconds: 300));
 
-    MediaInfo? mediaInfo = await VideoCompress.compressVideo(
-      pickedFile.path,
-      quality: VideoQuality.DefaultQuality,
-      deleteOrigin: false, // It's false by default
-    );
+  //   MediaInfo? mediaInfo = await VideoCompress.compressVideo(
+  //     pickedFile.path,
+  //     quality: VideoQuality.DefaultQuality,
+  //     deleteOrigin: false, // It's false by default
+  //   );
 
-    if (mediaInfo == null) {
-      isLoad.value = false;
-      return '';
-    }
+  //   if (mediaInfo == null) {
+  //     isLoad.value = false;
+  //     return '';
+  //   }
 
-    await Future.delayed(const Duration(milliseconds: 300));
-    isLoad.value = false;
-    return mediaInfo.file?.path ?? "";
-    // isLoad.value = false;
-    // return pickedFile.path;
-  }
+  //   await Future.delayed(const Duration(milliseconds: 300));
+  //   isLoad.value = false;
+  //   return mediaInfo.file?.path ?? "";
+  //   // isLoad.value = false;
+  //   // return pickedFile.path;
+  // }
 
   // -----  file upload from gallary --- USING FILE PICKER PACKAGE
   filepickersubmit(RxString filepathFront, RxString fileNameFront,
