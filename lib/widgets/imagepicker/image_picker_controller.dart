@@ -1,4 +1,6 @@
 // ignore_for_file: depend_on_referenced_packages, avoid_print
+import 'dart:io';
+
 import 'package:file_picker/file_picker.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_image_compress/flutter_image_compress.dart';
@@ -11,10 +13,11 @@ import 'package:path_provider/path_provider.dart';
 import 'package:permission_handler/permission_handler.dart';
 import 'package:step_app/utilities/color_utility.dart';
 import 'package:step_app/utilities/const_funtions.dart';
+import 'package:step_app/utilities/snakbar.dart';
 import 'package:step_app/utilities/style_utility.dart';
 import 'package:step_app/widgets/buttons/custom_button.dart';
 import 'package:step_app/widgets/permission_handler/permission_handler.dart';
-// import 'package:video_compress_plus/video_compress_plus.dart';
+
 
 class ImagePickerController extends GetxController {
   // image pic from image picker
@@ -64,6 +67,7 @@ class ImagePickerController extends GetxController {
     }
     await Future.delayed(const Duration(milliseconds: 300));
     isLoad.value = false;
+    // printDebugCustom('image size BEFORE compresse ===>${File(pickedFile.path).lengthSync() / 1024} kb , AFTER compresse ===>${file.lengthSync() / 1024} kb');
     return xFile.path;
   }
 
@@ -89,7 +93,7 @@ class ImagePickerController extends GetxController {
     return result;
   }
 
-  // ----- image pick full size
+  // ----- image pick full size without crop
   Future<String> getFullImageFromImagePicker(
       bool isProfile, RxBool isLoad) async {
     int selectCameraGallary = await showdialogImagePickerSelect();
@@ -205,7 +209,8 @@ class ImagePickerController extends GetxController {
   }
 
   // ----- video file upload from gallary --- USING FILE PICKER PACKAGE
-  Future<String> videofilepickersubmit(RxBool isLoad) async {
+  Future<String> videofilepickersubmit(RxBool isLoad,
+      {double filesizeCheckInMB = 0.0}) async {
     int version = await deviceVersionAndroid();
     bool checkPermission = await PermissionHandlerCustom.permissionCheck(
         version >= 33 ? Permission.photos : Permission.storage);
@@ -221,13 +226,36 @@ class ImagePickerController extends GetxController {
     }
 
     PlatformFile pickedfile = result.files.first;
+    if (pickedfile.path == null) {
+      isLoad.value = false;
+      return '';
+    }
+
+    double fileSizeInMb = getFileSizeInMB(pickedfile.path!);
+
+    if (filesizeCheckInMB != 0.0 && fileSizeInMb > filesizeCheckInMB) {
+      showSnakBarBottomCustomRed('File Size must be less then 5 MB');
+      isLoad.value = false;
+      return '';
+    }
 
     // fileNameFront.value = pickedfile.name;
     // fileExtensionFront.value = pickedfile.extension.toString();
+    //    printDebugCustom('image size BEFORE compresse ===>${File(pickedFile.path).lengthSync() / 1024} kb , AFTER compresse ===>${file.lengthSync() / 1024} kb');
 
     isLoad.value = false;
     return pickedfile.path ?? "";
   }
+}
+
+double getFileSizeInMB(String path) {
+  final file = File(path);
+  int sizeInBytes = file.lengthSync();
+  double sizeInMb = sizeInBytes / (1024 * 1024);
+  return sizeInMb;
+  // if (sizeInMb > 10) {
+  //   // This file is Longer the
+  // }
 }
 
 Future<int> showdialogImagePickerSelect({String title = 'Photo'}) async {

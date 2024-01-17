@@ -131,6 +131,20 @@ String? validateMessagerequired(value) {
   return null;
 }
 
+String? validateTitlerequired(value) {
+  if (value.isEmpty) {
+    return 'Title is required'.tr;
+  }
+  return null;
+}
+
+String? validateQueryrequired(value) {
+  if (value.isEmpty) {
+    return 'Description is required'.tr;
+  }
+  return null;
+}
+
 String? validatePassword(value) {
   if (value.isEmpty) {
     return "Required Password".tr;
@@ -245,7 +259,7 @@ String? validateAddressWallet(value) {
 
 String? validateWithdrawAmountrequired(value) {
   if (value.isEmpty) {
-    return 'Required'.tr;
+    return 'Amount is required'.tr;
   }
   if (double.parse(value) < 20) {
     return 'Minimum withdrawal limit is 20 MNT'.tr;

@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:step_app/screens/bottomNavigation/bottom_nav_controller.dart';
 import 'package:step_app/utilities/color_utility.dart';
 import 'package:step_app/utilities/image_utility.dart';
@@ -19,7 +20,7 @@ bottomNavBarPagewidget(BottomNavBarController controller) {
         // showUnselectedLabels: true,
         // showSelectedLabels: true,
         // selectedFontSize: 0,
-        unselectedFontSize: 11,
+        unselectedFontSize: 12,
         showUnselectedLabels: true,
         selectedLabelStyle:
             StyleUtility.bottomTabTextStyle.copyWith(fontSize: 12),
@@ -43,13 +44,15 @@ bottomNavBarPagewidget(BottomNavBarController controller) {
 BottomNavigationBarItem bottomNavBarItem(
     int currentIndex, int itemIndex, String lable) {
   return BottomNavigationBarItem(
-      icon: Padding(
-        padding: const EdgeInsets.all(5),
+      icon: Container(
+        margin: EdgeInsets.symmetric(vertical: 5.h),
+        width: 22.h,
+        height: 22.h,
         child: Image.asset(
           currentIndex == itemIndex
               ? getBottomNavSelectedItemImage(itemIndex)
               : getBottomNavUnSelectedItemImage(itemIndex),
-          width: 22,
+          fit: BoxFit.contain,
         ),
       ),
       label: lable);

@@ -65,8 +65,13 @@ class ColorUtility {
   static const Color color0D0D0E = Color(0xFF0D0D0E);
   static const Color colorFFFFF = Color(0xFFFFFFFF);
   static Color borderColor = Colors.grey.withOpacity(0.5);
+
+  static Shader linearGradientText = const LinearGradient(
+    colors: <Color>[Color(0xFF53CFD2), Color(0xFF5C65E1), Color(0xFFC8219C)],
+  ).createShader(const Rect.fromLTWH(10.0, 0.0, 200.0, 80.0));
 }
 
-Gradient gradient = LinearGradient(colors: ColorUtility.blueGradientColor);
+Gradient gradient =
+    const LinearGradient(colors: ColorUtility.blueGradientColor);
 
 Gradient gradient1 = LinearGradient(colors: ColorUtility.borderButtonColor);

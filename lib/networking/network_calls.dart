@@ -226,6 +226,11 @@ class NetworkCalls {
     return await getRequest(path);
   }
 
+  static Future<Map> getlistofusertickets() async {
+    const String path = "/getlistofusertickets";
+    return await getRequest(path);
+  }
+
   static Future<Map> steprewardhistory() async {
     const String path = "/steprewardhistory";
     return await getRequest(path);
@@ -278,6 +283,21 @@ class NetworkCalls {
 
   static Future<Map> contactus(Map<String, dynamic> data) async {
     const String path = "/contactus";
+    return await postRequest(path, perms: FormData.fromMap(data));
+  }
+
+  static Future<Map> getchatofusertickets(Map<String, dynamic> data) async {
+    const String path = "/getchatofusertickets";
+    return await postRequest(path, perms: jsonEncode(data));
+  }
+
+  static Future<Map> userreplyonticket(Map<String, dynamic> data) async {
+    const String path = "/userreplyonticket";
+    return await postRequest(path, perms: jsonEncode(data));
+  }
+
+  static Future<Map> generatenewticket(Map<String, dynamic> data) async {
+    const String path = "/generatenewticket";
     return await postRequest(path, perms: FormData.fromMap(data));
   }
 

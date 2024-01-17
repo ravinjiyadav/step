@@ -1,3 +1,5 @@
+// ignore_for_file: prefer_const_literals_to_create_immutables, prefer_const_constructors
+
 import 'dart:convert';
 import 'dart:io';
 
@@ -9,6 +11,7 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
 import 'package:step_app/networking/dio_api.dart';
 import 'package:step_app/utilities/color_utility.dart';
+import 'package:step_app/utilities/graident_text.dart';
 import 'package:step_app/utilities/style_utility.dart';
 import 'package:step_app/utilities/text_size_utility.dart';
 import 'package:step_app/widgets/snakbar_toast.dart';
@@ -24,27 +27,19 @@ double getHeight([double size = 1.0]) {
 }
 
 Widget sizedboxGetwidth([double width = 0.1]) {
-  return SizedBox(
-    width: Get.width * width,
-  );
+  return SizedBox(width: Get.width * width);
 }
 
 Widget sizedboxGetheight([double height = 0.1]) {
-  return SizedBox(
-    height: Get.height * height,
-  );
+  return SizedBox(height: Get.height * height);
 }
 
 Widget sizedboxheight(double height) {
-  return SizedBox(
-    height: height.h,
-  );
+  return SizedBox(height: height.h);
 }
 
 Widget sizedboxWidth(double width) {
-  return SizedBox(
-    width: width.w,
-  );
+  return SizedBox(width: width.w);
 }
 
 double getDoubleFromString(String data) {
@@ -75,7 +70,13 @@ DecorationImage decorationAssetImage(String assetPath) {
 }
 
 removeFocusTwo({BuildContext? context}) {
-  FocusScope.of(context ?? Get.context!).requestFocus(FocusNode());
+  if (Platform.isAndroid) {
+    FocusScope.of(context ?? Get.context!).requestFocus(FocusNode());
+  } else {
+    FocusManager.instance.primaryFocus?.unfocus();
+  }
+
+  // FocusManager.instance.primaryFocus?.unfocus();
 }
 
 String hourMinReadFormate1(int minutes) {
@@ -113,9 +114,14 @@ Widget cachedNetworkImageCustom(String imgUrl,
   return imgUrl == '' ||
           imgUrl == 'null' ||
           imgUrl == DioAPI.imageBaseURLMedia ||
+          imgUrl == DioAPI.imageBaseURLProfilePic ||
           imgUrl == DioAPI.imageBaseURLNft
       ? errorImgUrl == ''
-          ? Icon(errorIcon)
+          ? Icon(
+              errorIcon,
+              size: 17.sp,
+              color: Colors.white,
+            )
           : Image.asset(
               errorImgUrl,
               fit: BoxFit.contain,
@@ -214,6 +220,47 @@ String getFormattedText(String fullText) {
   }
 }
 
+Widget getAddreeLast4digitWidget(String fullText) {
+  String address = "";
+  if (fullText.length >= 8) {
+    String firstFour = fullText.substring(0, 4);
+    String lastFour = fullText.substring(fullText.length - 4);
+    address = "$firstFour...$lastFour";
+  }
+  return Row(
+    children: [
+      GradientText(
+        address,
+        style: StyleUtility.ts14white400Soro,
+        gradient: LinearGradient(colors: [
+          Color(0xFF53CFD2),
+          Color(0xFFC8219C),
+          Color(0xFF5C65E1),
+        ]),
+      ),
+      sizedboxWidth(3),
+      GestureDetector(
+          onTap: () async {
+            await Clipboard.setData(ClipboardData(text: fullText));
+            showToast("Copied $fullText", color: Colors.green);
+          },
+          child: Icon(
+            Icons.copy,
+            size: 18.sp,
+            color: ColorUtility.color5C65E1,
+          ))
+    ],
+  );
+}
+
+// String getAddreeLast4digit(String fullText) {
+//   if (fullText.length >= 8) {
+//     String lastFour = fullText.substring(fullText.length - 4);
+//     return lastFour;
+//   }
+//   return 'xxxx';
+// }
+
 Future<void> launchUrlMetamask(String url) async {
   try {
     if (await launchUrlString(url, mode: LaunchMode.externalApplication)) {
@@ -241,6 +288,8 @@ Future<int> deviceVersionAndroid() async {
     final androidInfo = await deviceInfoPlugin.androidInfo;
     return androidInfo.version.sdkInt;
   } else {
+    IosDeviceInfo iosInfo = await DeviceInfoPlugin().iosInfo;
+    String version = iosInfo.systemVersion; // 13.1
     return 0;
   }
 }

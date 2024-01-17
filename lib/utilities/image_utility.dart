@@ -77,6 +77,7 @@ class ImageUtility {
   static const String consultDietitianIcon =
       'assets/icons/consult_dietitian_icon.png';
   static const String doctorsPanelIcon = 'assets/icons/doctors_panel_icon.png';
+  static const String mysubscriptionIcon = 'assets/icons/mysubscription.png';
   static const String buyFitnessAccessoriesIcon =
       'assets/icons/buy_fitness_accessories.png';
   static const String communityIcon = 'assets/icons/community_icon.png';
@@ -88,6 +89,7 @@ class ImageUtility {
   static const String transferIcon = 'assets/icons/transfer_icon.png';
   static const String depositIcon = 'assets/icons/deposit_icon.png';
   static const String coinIcon = 'assets/icons/coin_icon.png';
+  static const String sendIcon = 'assets/icons/chat_send.png';
   static const String howToStartIcon = 'assets/icons/how_to_start_icon.png';
   static const String walkersLoyaltyProgram =
       'assets/icons/walkersLoyaltyProgram.png';

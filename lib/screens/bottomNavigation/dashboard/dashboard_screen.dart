@@ -10,6 +10,7 @@ import 'package:step_app/networking/dio_api.dart';
 import 'package:step_app/screens/bottomNavigation/dashboard/dashboard_screen_provider.dart';
 import 'package:step_app/routes/app_routes.dart';
 import 'package:step_app/screens/bottomNavigation/settings/edit_profile/edit_profile_controller.dart';
+import 'package:step_app/user_controller/user_controller.dart';
 import 'package:step_app/utilities/circular_progress_bar.dart';
 import 'package:step_app/utilities/color_utility.dart';
 import 'package:step_app/utilities/common_method.dart';
@@ -35,7 +36,6 @@ class DashBoardScreen extends StatefulWidget {
 class _DashBoardScreenState extends State<DashBoardScreen> {
   final dbHelper = DatabaseHelper();
 
-
   @override
   void initState() {
     // TODO: implement initState
@@ -45,12 +45,10 @@ class _DashBoardScreenState extends State<DashBoardScreen> {
     context.read<DashBoardScreenProvider>().getTotalStepFromDb();
     context.read<DashBoardScreenProvider>().getDeviceName();
     dashBoardScreenProviderGlobal = context.read<DashBoardScreenProvider>();
-
-
-
   }
 
   final EditProfileController editProfileController = Get.find();
+  final UserController userController = Get.find();
 
   @override
   Widget build(BuildContext context) {
@@ -95,27 +93,43 @@ class _DashBoardScreenState extends State<DashBoardScreen> {
                                       ),
                                     ),
                                     Obx(
-                                      () => Container(
-                                        width: 35.h,
-                                        height: 35.h,
-
-                                        // height: 35.h,
-                                        child: ClipRRect(
-                                          borderRadius:
-                                              borderRadiuscircular(20.h),
-                                          child: InkWell(
-                                            onTap: () {
-                                              Routes.editProfileScreen();
-                                            },
-                                            child: cachedNetworkImageCustom(
-                                                DioAPI.imageBaseURLProfilePic +
-                                                    editProfileController
-                                                        .userProfileData
-                                                        .value
-                                                        .profilePicName,
-                                                errorIcon: Icons.person),
+                                      () => Row(
+                                        children: [
+                                          // Text(
+                                          //   'Login : ',
+                                          //   style:
+                                          //       StyleUtility.ts12white300Soro,
+                                          // ),
+                                          getAddreeLast4digitWidget(
+                                              userController
+                                                  .userData.value.bnbAddress),
+                                          sizedboxWidth(15),
+                                          Container(
+                                            width: 36.h,
+                                            height: 36.h,
+                                            decoration: BoxDecoration(
+                                                border: borderCustom(),
+                                                borderRadius:
+                                                    borderRadiuscircular(18.h)),
+                                            // height: 35.h,
+                                            child: ClipRRect(
+                                              borderRadius:
+                                                  borderRadiuscircular(20.h),
+                                              child: InkWell(
+                                                onTap: () {
+                                                  Routes.editProfileScreen();
+                                                },
+                                                child: cachedNetworkImageCustom(
+                                                    DioAPI.imageBaseURLProfilePic +
+                                                        editProfileController
+                                                            .userProfileData
+                                                            .value
+                                                            .profilePicName,
+                                                    errorIcon: Icons.person),
+                                              ),
+                                            ),
                                           ),
-                                        ),
+                                        ],
                                       ),
                                     )
                                   ],
@@ -167,9 +181,12 @@ class _DashBoardScreenState extends State<DashBoardScreen> {
                                                 children: [
                                                   Text(
                                                     // "6,050",
-                                                    provider.totalSteps > 10000 ? "10000" :
-                                                    provider.totalSteps < 0 ? "0":
-                                                        "${provider.totalSteps}",
+                                                    provider.totalSteps > 10000
+                                                        ? "10000"
+                                                        : provider.totalSteps <
+                                                                0
+                                                            ? "0"
+                                                            : "${provider.totalSteps}",
 
                                                     style: StyleUtility
                                                         .ts24white600SoroFBF8FF
@@ -177,9 +194,7 @@ class _DashBoardScreenState extends State<DashBoardScreen> {
                                                             color: ColorUtility
                                                                 .color0D0D0E),
                                                   ),
-
                                                   sizedboxheight(5),
-
                                                   Text(
                                                     // "/10,000",
                                                     "/${provider.dashboardDataModel?.data?.maxSteps ?? "10000"}",
@@ -189,10 +204,10 @@ class _DashBoardScreenState extends State<DashBoardScreen> {
                                                             color: ColorUtility
                                                                 .color2F3034),
                                                   ),
-
                                                   sizedboxheight(10),
                                                   Text(
-                                                    (10000 - provider
+                                                    (10000 -
+                                                                provider
                                                                     .totalSteps) >=
                                                             0
                                                         ? "${10000 - provider.totalSteps} Steps Left"
@@ -301,7 +316,9 @@ class _DashBoardScreenState extends State<DashBoardScreen> {
                                                     provider
                                                         .initPlatformState();
 
-                                                    CommonMethod.showLoadingDialog(context);
+                                                    CommonMethod
+                                                        .showLoadingDialog(
+                                                            context);
 
                                                     provider.onStartButtonClick(
                                                         onSuccess: (msg) async {

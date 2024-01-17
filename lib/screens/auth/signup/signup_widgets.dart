@@ -106,7 +106,7 @@ Widget connectedWalletTextFieldSignup(SignUpController controller) {
 //       controller: controller.cnfPasswordController,
 //       // fillColor: Colors.white,
 //       hintText: "Enter Confirm Password");
-// }
+// }///
 
 Widget referralIdTextFieldSignUp(SignUpController controller) {
   return SimpleTextField(

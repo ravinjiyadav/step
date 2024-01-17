@@ -64,6 +64,7 @@ class WithdrawController extends GetxController {
 
   Future<void> withdrawBtnClick() async {
     if (!formKey.currentState!.validate()) return;
+    removeFocusTwo();
 
     if (getDoubleFromString(amountcontroller.text) >
         getDoubleFromString(withdrawStatisticsMap.value.mainBalance)) {

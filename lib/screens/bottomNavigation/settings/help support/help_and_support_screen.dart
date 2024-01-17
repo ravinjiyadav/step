@@ -6,7 +6,6 @@ import 'package:get/get.dart';
 import 'package:step_app/screens/bottomNavigation/settings/help%20support/help_and_support_widgets.dart';
 import 'package:step_app/screens/bottomNavigation/settings/help%20support/help_support_controller.dart';
 import 'package:step_app/utilities/color_utility.dart';
-import 'package:step_app/utilities/common_method.dart';
 import 'package:step_app/utilities/const_funtions.dart';
 import 'package:step_app/utilities/image_utility.dart';
 import 'package:step_app/utilities/style_utility.dart';

@@ -1,6 +1,7 @@
 // ignore_for_file: prefer_const_constructors
 import 'package:get/get.dart';
 import 'package:step_app/bindings/bottom_nav_bar_binding.dart';
+import 'package:step_app/bindings/chat_bindings.dart';
 import 'package:step_app/bindings/claim_reward_bindings.dart';
 import 'package:step_app/bindings/connectwallet_binding.dart';
 import 'package:step_app/bindings/deposit_bindings.dart';
@@ -18,6 +19,7 @@ import 'package:step_app/bindings/signup_binding.dart';
 import 'package:step_app/bindings/splash_binding.dart';
 import 'package:step_app/bindings/step_reward_history_bindings.dart';
 import 'package:step_app/bindings/subscription_bindings.dart';
+import 'package:step_app/bindings/ticket_raise_bindings.dart';
 import 'package:step_app/bindings/wallet_binding.dart';
 import 'package:step_app/bindings/webview_buinding.dart';
 import 'package:step_app/bindings/withdraw_bindings.dart';
@@ -44,10 +46,14 @@ import 'package:step_app/screens/bottomNavigation/settings/setting/setting_scree
 import 'package:step_app/screens/auth/splash/splash_screen.dart';
 import 'package:step_app/routes/route_name.dart';
 import 'package:step_app/screens/bottomNavigation/nft_package_detail/nft_package_detail_screen.dart';
+import 'package:step_app/screens/bottomNavigation/settings/ticket_raise/chat/chat_screen.dart';
+import 'package:step_app/screens/bottomNavigation/settings/ticket_raise/ticket_raise_screen.dart';
 import 'package:step_app/screens/bottomNavigation/settings/wallet/wallet_screen.dart';
 import 'package:step_app/screens/bottomNavigation/settings/withdraw/withdraw_screen.dart';
 import 'package:step_app/screens/bottomNavigation/stepRewardHistory/step_reward_history_screen.dart';
 import 'package:step_app/utilities/enum.dart';
+import 'package:step_app/widgets/imagepicker/image_viewer_screen.dart';
+import 'package:step_app/widgets/imagepicker/video_viewer_screen.dart';
 import 'package:step_app/widgets/webview/webview_screen.dart';
 
 class Routes {
@@ -257,7 +263,29 @@ class Routes {
       name: RouteName.buyYourFitnessAccessories,
       page: () => BuyYouFitnessScreen(),
       popGesture: true,
-    )
+    ),
+    GetPage(
+      name: RouteName.ticketRaiseScreen,
+      page: () => TicketRaiseScreen(),
+      binding: TicketRaiseBindings(),
+      popGesture: true,
+    ),
+    GetPage(
+      name: RouteName.imageViewerScreen,
+      page: () => ImageViewerScreen(),
+      popGesture: true,
+    ),
+    GetPage(
+      name: RouteName.videoViewerScreen,
+      page: () => VideoViewerPlayerScreen(),
+      popGesture: true,
+    ),
+    GetPage(
+      name: RouteName.chatScreen,
+      page: () => ChatScreen(),
+      binding: ChatBindings(),
+      popGesture: true,
+    ),
   ];
 
   static Future<void> splashScreen() async {
@@ -313,9 +341,9 @@ class Routes {
     return await Get.toNamed(RouteName.editProfileScreen);
   }
 
-  static Future<void> helpAndSupportScreen() async {
-    return await Get.toNamed(RouteName.helpAndSupportScreen);
-  }
+  // static Future<void> helpAndSupportScreen() async {
+  //   return await Get.toNamed(RouteName.helpAndSupportScreen);
+  // }
 
   // static Future<void> htmViewScreen() async {
   //   return await Get.toNamed(RouteName.htmViewScreen);
@@ -380,5 +408,25 @@ class Routes {
 
   static Future<void> community() async {
     return await Get.toNamed(RouteName.community);
+  }
+
+  static Future<void> ticketRaiseScreen() async {
+    return await Get.toNamed(RouteName.ticketRaiseScreen);
+  }
+
+  static Future<void> imageViewerScreen(String imageUrl) async {
+    return await Get.toNamed(RouteName.imageViewerScreen, arguments: imageUrl);
+  }
+
+  static Future<void> videoViewerScreen(String videoUrl) async {
+    return await Get.toNamed(RouteName.videoViewerScreen, arguments: videoUrl);
+  }
+
+  static Future<void> chatScreen(
+      num ticketNumber, bool isChatSupportClosed) async {
+    return await Get.toNamed(RouteName.chatScreen, arguments: {
+      "ticketNumber": ticketNumber,
+      "isChatSupportClosed": isChatSupportClosed
+    });
   }
 }

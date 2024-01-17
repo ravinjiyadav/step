@@ -73,8 +73,13 @@ class CryptoController extends GetxController {
 
   Future<void> launchMetamaskApp(String uri1) async {
     try {
-      await launchUrlString(uri1.toString(),
+      var res = await launchUrlString(uri1.toString(),
           mode: LaunchMode.externalApplication);
+
+      if (Platform.isIOS == true && res == false) {
+        showDialogDownloadMetamask();
+      }
+      printDebugCustom(res);
     } catch (e) {
       showDialogDownloadMetamask();
     }

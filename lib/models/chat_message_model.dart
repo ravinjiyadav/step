@@ -1,0 +1,35 @@
+import 'package:step_app/networking/uitil_function.dart';
+
+class ChatMessageModel {
+  num _ticketId = -1;
+  num _sender = 0;
+  num _receiver = 0;
+  String _message = '';
+  String _datetime = '';
+  num _userId = 0;
+
+  ChatMessageModel();
+
+  ChatMessageModel.fromMap(Map data, int userId) {
+    _ticketId = apiPeramNumber(data['ticket_id']);
+    _sender = apiPeramNumber(data['sender']);
+    _receiver = apiPeramNumber(data['receiver']);
+    _message = apiPeramString(data['message']);
+    _datetime = getDateWithSplitChat(data['timestamp']);
+    _userId = apiPeramNumber(userId);
+  }
+
+  num get ticketId => _ticketId;
+  num get sender => _sender;
+  num get userId => _userId;
+  num get receiver => _receiver;
+  String get message => _message;
+  String get datetime => _datetime;
+
+  bool get me => userId == sender;
+}
+
+String getDateWithSplitChat(String dateTime) {
+  List splitDate = dateTime.split(' ');
+  return '${splitDate[0]} | ${splitDate[1]}';
+}

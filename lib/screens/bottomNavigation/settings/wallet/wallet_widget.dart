@@ -153,7 +153,7 @@ Widget stepMintWallet(WalletController controller) {
               sizedboxheight(15),
             ],
           ),
-          comanContainerTransferBtn(
+          transferBtnWidget(
               "Transfer", ImageUtility.transferIcon, 1, controller),
         ],
       ),
@@ -214,52 +214,76 @@ Widget comanContainerTransferWithdrawDeposit(
   );
 }
 
-Widget comanContainerTransferBtn(
+Widget transferBtnWidget(
     buttonText, image, int type, WalletController controller) {
   return Align(
     // alignment: Alignment.topCenter,
     child: Container(
-      height: 44.h,
-      // width: 115.w,
-      decoration: BoxDecoration(
-        gradient: LinearGradient(colors: ColorUtility.blueGradientColor),
-        borderRadius: BorderRadius.circular(8),
-      ),
-      child: ElevatedButton(
-          onPressed: () {
-            switch (type) {
-              case 1:
-                showdialogDConfirmationTransactiondialog(controller, "Message",
-                    "Do you want to confirm the transfer?");
-
-                break;
-            }
+        height: 44.h,
+        // width: 115.w,
+        decoration: BoxDecoration(
+          gradient: LinearGradient(colors: ColorUtility.blueGradientColor),
+          borderRadius: BorderRadius.circular(8),
+        ),
+        child: GestureDetector(
+          onTap: () {
+            showdialogDConfirmationTransactiondialog(
+                controller, "Message", "Do you want to confirm the transfer?");
           },
-          style: ElevatedButton.styleFrom(
+          child: Padding(
             padding: EdgeInsets.symmetric(horizontal: 15.w),
-            backgroundColor: Colors.transparent,
-            shadowColor: const Color.fromARGB(0, 89, 51, 51),
-            shape:
-                RoundedRectangleBorder(borderRadius: BorderRadius.circular(8)),
+            child: Row(
+              children: [
+                SizedBox(
+                  height: 22.h,
+                  child: Image.asset(image),
+                ),
+                sizedboxWidth(3),
+                Text(
+                  buttonText,
+                  maxLines: 1,
+                  style: StyleUtility.soraRegularWhiteTextStyle
+                      .copyWith(fontSize: TextSizeUtility.textSize14.sp),
+                ),
+              ],
+            ),
           ),
-          child: Row(
-            children: [
-              SizedBox(
-                height: 22.h,
-                child: Image.asset(image),
-              ),
-              sizedboxWidth(3),
-              Text(
-                buttonText,
-                maxLines: 1,
-                style: StyleUtility.soraRegularWhiteTextStyle
-                    .copyWith(fontSize: TextSizeUtility.textSize14.sp),
-              ),
-            ],
-          )),
-    ),
+        )),
   );
 }
+
+// ElevatedButton(
+//     onPressed: () {
+//       switch (type) {
+//         case 1:
+//           showdialogDConfirmationTransactiondialog(controller, "Message",
+//               "Do you want to confirm the transfer?");
+
+//           break;
+//       }
+//     },
+//     style: ElevatedButton.styleFrom(
+//       padding: EdgeInsets.symmetric(horizontal: 15.w),
+//       backgroundColor: Colors.transparent,
+//       shadowColor: const Color.fromARGB(0, 89, 51, 51),
+//       shape:
+//           RoundedRectangleBorder(borderRadius: BorderRadius.circular(8)),
+//     ),
+//     child: Row(
+//       children: [
+//         SizedBox(
+//           height: 22.h,
+//           child: Image.asset(image),
+//         ),
+//         sizedboxWidth(3),
+//         Text(
+//           buttonText,
+//           maxLines: 1,
+//           style: StyleUtility.soraRegularWhiteTextStyle
+//               .copyWith(fontSize: TextSizeUtility.textSize14.sp),
+//         ),
+//       ],
+//     )),
 
 Widget statics(text, buttonText, index) {
   return Container(

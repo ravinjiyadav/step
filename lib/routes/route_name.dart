@@ -29,6 +29,10 @@ class RouteName {
   static const String doctorsPanel = "/DoctorsPanel";
   static const String consultDietition = "/ConsultDietitian";
   static const String buyYourFitnessAccessories = "/BuyYourFitnessAccessories";
+  static const String ticketRaiseScreen = "/TicketRaiseScreen";
+  static const String imageViewerScreen = "/imageViewer";
+  static const String videoViewerScreen = "/videoViewer";
+  static const String chatScreen = "/chatScreen";
 
   // widgets
 

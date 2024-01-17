@@ -106,7 +106,7 @@ class _SettingScreenState extends State<SettingScreen> {
             SettingTileWidget(
               index: 18,
               title: "My Subscription",
-              image: ImageUtility.buyFitnessAccessoriesIcon,
+              image: ImageUtility.mysubscriptionIcon,
               onTap: () {
                 Routes.subscription();
               },
@@ -156,9 +156,18 @@ class _SettingScreenState extends State<SettingScreen> {
               title: "Help & Support",
               image: ImageUtility.helpSupportIcon,
               onTap: () {
-                Routes.helpAndSupportScreen();
+                // Routes.helpAndSupportScreen();
+                Routes.ticketRaiseScreen();
               },
             ),
+            // SettingTileWidget(
+            //   index: 6,
+            //   title: "Ticket Raised",
+            //   image: ImageUtility.helpSupportIcon,
+            //   onTap: () {
+            //     Routes.ticketRaiseScreen();
+            //   },
+            // ),
             SettingTileWidget(
               index: 7,
               title: "Terms & Conditions",
@@ -196,34 +205,23 @@ class _SettingScreenState extends State<SettingScreen> {
               title: "Logout",
               image: ImageUtility.logOutIcon,
               onTap: () {
-
-                if(dashBoardScreenProviderGlobal.walkId != 0){
+                if (dashBoardScreenProviderGlobal.walkId != 0) {
                   CommonMethod.showLoadingDialog(context,
-                  text: "Syncing...please wait.");
+                      text: "Syncing...please wait.");
                   dashBoardScreenProviderGlobal.sendDataAfter6HourApi(
-                      onFailure: (msg){
-                        Navigator.pop(context);
-                         CommonMethod.showSuccessToast(msg: msg,isSuccess: false);
-                      },
-                      onSuccess: (msg){
-                        Navigator.pop(context);
-                        showDialogForLogout();
-                      }
-                  );
-
-
-                }else{
-
+                      onFailure: (msg) {
+                    Navigator.pop(context);
+                    CommonMethod.showSuccessToast(msg: msg, isSuccess: false);
+                  }, onSuccess: (msg) {
+                    Navigator.pop(context);
+                    showDialogForLogout();
+                  });
+                } else {
                   showDialogForLogout();
                 }
 
-
-
                 ///old logout dialog
-             //   showDialogForLogout();
-
-
-
+                //   showDialogForLogout();
               },
             ),
             // InkWell(
@@ -299,7 +297,8 @@ class _SettingScreenState extends State<SettingScreen> {
               onPressed: () {
                 Navigator.pop(context);
                 final UserController userController = Get.find();
-                userController.userLogout("Logout Successful",isTostShow: false);
+                userController.userLogout("Logout Successful",
+                    isTostShow: false);
               },
               buttonName: 'Yes',
               btnWidth: getWidth(0.15),
@@ -359,16 +358,19 @@ class SettingTileWidget extends StatelessWidget {
                 left: 25.w, right: 25.w, top: 10.h, bottom: 10.h),
             child: Row(
               children: [
-                Image.asset(
-                  image,
+                Container(
                   width: 22.w,
                   height: 22.w,
-                  fit: BoxFit.contain,
-                  // color:
-                  //     //  index == 1
-                  //     // ?
-                  //     ColorUtility.whiteColor
-                  // : ColorUtility.color0D0D0E.withOpacity(0.99)
+                  child: Image.asset(
+                    image,
+
+                    fit: BoxFit.contain,
+                    // color:
+                    //     //  index == 1
+                    //     // ?
+                    //     ColorUtility.whiteColor
+                    // : ColorUtility.color0D0D0E.withOpacity(0.99)
+                  ),
                 ),
                 SizedBox(
                   width: 15.w,

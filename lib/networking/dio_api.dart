@@ -26,16 +26,16 @@ class DioAPI {
   // ==================== bundle id =============
 
   // ------1) for step mint ------
-  // static int appId = 1; // 1-> mr mint , 3 --> subham app
-  // static int androidAppVersion = 1; //
-  // static int iosAppVersion = 1; //
+  static int appId = 1; //
+  static int androidAppVersion = 6; //
+  static int iosAppVersion = 4; //
   // static String androidBundleId = "com.espsofttech.stepmint";
   // static String iosBundleId = "espstepmint";
 
   // ------3) for shubham app -----
-  static int appId = 3;
-  static int androidAppVersion = 5; // 4 dal gya h
-  static int iosAppVersion = 3; // 2 dal gya h
+  // static int appId = 3;
+  // static int androidAppVersion = 5; // 4 dal gya h
+  // static int iosAppVersion = 3; // 2 dal gya h
   // static String androidBundleId = "com.shubapp.stepmint";
   // static String iosBundleId = "mirmintiostepmint";
   // ---------- ========= ------------ ============= ---------------------
@@ -50,6 +50,8 @@ class DioAPI {
 
   // static String imageBaseURLNft = 'https://stepmint.io/media/';
   // static String imageBaseURLMedia = 'https://mrmint.io/media/';
+  // static String imageBaseURLContactUs =
+  //     'https://espsofttechnologies.com/mediacontactus/';
 
   // static String referralLinkBaseUrl =
   //     "https://www.espsofttechnologies.com/stepmint/signup/";
@@ -87,6 +89,7 @@ class DioAPI {
 
   static String imageBaseURLNft = 'https://stepmint.io/media/';
   static String imageBaseURLMedia = 'https://mrmint.io/media/';
+  static String imageBaseURLContactUs = 'https://stepmint.io/mediacontactus/';
 
   static String referralLinkBaseUrl = "https://www.stepmint.io/signup/";
 
