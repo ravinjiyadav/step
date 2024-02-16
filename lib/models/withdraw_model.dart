@@ -1,4 +1,5 @@
 import 'package:step_app/networking/uitil_function.dart';
+import 'package:step_app/utilities/const_funtions.dart';
 
 class WithdrawStaticsModel {
   int _isActive = -1;
@@ -22,7 +23,8 @@ class WithdrawStaticsModel {
 
   String get miningRewardMinMntWithdraw => _miningRewardMinMntWithdraw;
   int get mntWithdrawPermitted => _mntWithdrawPermitted;
-  String get mainBalance => _mainBalance;
+  String get mainBalance =>
+      getDoubleFromString(_mainBalance).toStringAsFixed(2);
 
   String get mntWithdrawalFeePercent => _mntWithdrawalFeePercent;
 }

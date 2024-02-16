@@ -22,7 +22,6 @@ Widget mainWalletContainer(WalletController controller) {
   return Container(
     width: getWidth(),
     padding: EdgeInsets.all(8.w),
-    height: 195.h,
     decoration: BoxDecoration(
         borderRadius: BorderRadius.circular(8.0),
         image: DecorationImage(
@@ -37,7 +36,9 @@ Widget mainWalletContainer(WalletController controller) {
           Padding(
             padding: const EdgeInsets.all(8.0),
             child: Text(
-              "Main Wallet",
+              // "Main Wallet",
+              // "Step Mint Wallet",
+              "Step Wallet",
               style: StyleUtility.ts16white400SoroFBF8FF,
             ),
           ),
@@ -49,7 +50,9 @@ Widget mainWalletContainer(WalletController controller) {
               ),
               RichText(
                   text: TextSpan(
-                text: ' ${controller.walletStatisticsMap.value.mainBalance}',
+                // text: ' ${controller.walletStatisticsMap.value.mainBalance}',
+                text: ' ${controller.walletStatisticsMap.value.stepBalance}',
+
                 style: StyleUtility.ts24white600SoroFBF8FF,
                 children: <TextSpan>[
                   TextSpan(
@@ -67,7 +70,9 @@ Widget mainWalletContainer(WalletController controller) {
               children: [
                 Expanded(
                   child: Text(
-                    userController.userData.value.bnbAddress,
+                    // userController.userData.value.bnbAddress,
+                    getFormattedText(userController.userData.value.bnbAddress),
+
                     style: StyleUtility.ts14white400Soro.copyWith(),
                   ),
                 ),
@@ -100,6 +105,15 @@ Widget mainWalletContainer(WalletController controller) {
               ],
             ),
           ),
+          sizedboxheight(10),
+          Row(
+            mainAxisAlignment: MainAxisAlignment.start,
+            children: [
+              transferBtnWidget(
+                  "Withdraw", ImageUtility.withdraw, 2, controller),
+            ],
+          ),
+          sizedboxheight(10),
         ],
       ),
     ),
@@ -125,7 +139,8 @@ Widget stepMintWallet(WalletController controller) {
             children: [
               sizedboxheight(10),
               Text(
-                "Step Mint Wallet",
+                // "Step Mint Wallet",
+                "Main Wallet",
                 style: StyleUtility.ts16white400SoroFBF8FF,
               ),
               sizedboxheight(10),
@@ -138,7 +153,8 @@ Widget stepMintWallet(WalletController controller) {
                   RichText(
                       text: TextSpan(
                     text:
-                        ' ${controller.walletStatisticsMap.value.stepBalance}',
+                        // ' ${controller.walletStatisticsMap.value.stepBalance}',
+                        ' ${controller.walletStatisticsMap.value.mainBalance}',
                     style: StyleUtility.ts24white600SoroFBF8FF,
                     children: <TextSpan>[
                       TextSpan(
@@ -153,8 +169,8 @@ Widget stepMintWallet(WalletController controller) {
               sizedboxheight(15),
             ],
           ),
-          transferBtnWidget(
-              "Transfer", ImageUtility.transferIcon, 1, controller),
+          // transferBtnWidget(
+          //     "Transfer", ImageUtility.transferIcon, 1, controller),
         ],
       ),
     ),
@@ -179,7 +195,6 @@ Widget comanContainerTransferWithdrawDeposit(
             case 1:
               showdialogDConfirmationTransactiondialog(
                   controller, "Message", "Do you want to confirm the Transfer");
-              // showdialogDeleteAccount2();
 
               break;
             case 2:
@@ -221,14 +236,27 @@ Widget transferBtnWidget(
     child: Container(
         height: 44.h,
         // width: 115.w,
+
         decoration: BoxDecoration(
           gradient: LinearGradient(colors: ColorUtility.blueGradientColor),
           borderRadius: BorderRadius.circular(8),
         ),
         child: GestureDetector(
           onTap: () {
-            showdialogDConfirmationTransactiondialog(
-                controller, "Message", "Do you want to confirm the transfer?");
+            switch (type) {
+              case 1:
+                showdialogDConfirmationTransactiondialog(controller, "Message",
+                    "Do you want to confirm the transfer?");
+
+                break;
+              case 2:
+                Routes.withdrawScreen();
+                break;
+              case 3:
+                // Routes.depositScreen();
+                break;
+              default:
+            }
           },
           child: Padding(
             padding: EdgeInsets.symmetric(horizontal: 15.w),
@@ -238,7 +266,7 @@ Widget transferBtnWidget(
                   height: 22.h,
                   child: Image.asset(image),
                 ),
-                sizedboxWidth(3),
+                sizedboxWidth(5),
                 Text(
                   buttonText,
                   maxLines: 1,

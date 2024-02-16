@@ -27,7 +27,7 @@ class DioAPI {
 
   // ------1) for step mint ------
   static int appId = 1; //
-  static int androidAppVersion = 6; //
+  static int androidAppVersion = 6; //6 dala hua h
   static int iosAppVersion = 4; //
   // static String androidBundleId = "com.espsofttech.stepmint";
   // static String iosBundleId = "espstepmint";

@@ -31,8 +31,9 @@ class WalletScreen extends StatelessWidget {
                               mainWalletContainer(controller),
                               sizedboxheight(24.h),
                               stepMintWallet(controller),
-                              sizedboxheight(24.h),
-                              SingleChildScrollView(
+                              // sizedboxheight(24.h),
+                              sizedboxheight(4.h),
+                              const SingleChildScrollView(
                                 scrollDirection: Axis.horizontal,
                                 child: Row(
                                   mainAxisAlignment:
@@ -44,18 +45,18 @@ class WalletScreen extends StatelessWidget {
                                     //     1,
                                     //     controller),
                                     // sizedboxWidth(5),
-                                    comanContainerTransferWithdrawDeposit(
-                                        "Withdraw",
-                                        ImageUtility.withdraw,
-                                        2,
-                                        controller),
+                                    // comanContainerTransferWithdrawDeposit(
+                                    //     "Withdraw",
+                                    //     ImageUtility.withdraw,
+                                    //     2,
+                                    //     controller),
                                     // sizedboxWidth(5),
-                                    sizedboxWidth(25),
-                                    comanContainerTransferWithdrawDeposit(
-                                        "Deposit",
-                                        ImageUtility.depositIcon,
-                                        3,
-                                        controller),
+                                    // sizedboxWidth(25),
+                                    // comanContainerTransferWithdrawDeposit(
+                                    //     "Deposit",
+                                    //     ImageUtility.depositIcon,
+                                    //     3,
+                                    //     controller),
                                   ],
                                 ),
                               ),

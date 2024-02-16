@@ -48,7 +48,7 @@ double getDoubleFromString(String data) {
 
 num getPercentRemaingAmount(num amount, num persentFees) {
   return getDoubleFromString(
-      ((amount * (100 - persentFees)) / 100).toStringAsFixed(4));
+      ((amount * (100 - persentFees)) / 100).toStringAsFixed(2));
 }
 
 BorderRadius borderRadiuscircular(var radius) {
