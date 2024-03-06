@@ -231,53 +231,45 @@ Widget comanContainerTransferWithdrawDeposit(
 
 Widget transferBtnWidget(
     buttonText, image, int type, WalletController controller) {
-  return Align(
-    // alignment: Alignment.topCenter,
-    child: Container(
-        height: 44.h,
-        // width: 115.w,
+  return Container(
+      height: 44.h,
+      decoration: BoxDecoration(
+        gradient: LinearGradient(colors: ColorUtility.blueGradientColor),
+        borderRadius: BorderRadius.circular(8),
+      ),
+      child: MaterialButton(
+        onPressed: () {
+          switch (type) {
+            case 1:
+              showdialogDConfirmationTransactiondialog(controller, "Message",
+                  "Do you want to confirm the transfer?");
 
-        decoration: BoxDecoration(
-          gradient: LinearGradient(colors: ColorUtility.blueGradientColor),
-          borderRadius: BorderRadius.circular(8),
-        ),
-        child: GestureDetector(
-          onTap: () {
-            switch (type) {
-              case 1:
-                showdialogDConfirmationTransactiondialog(controller, "Message",
-                    "Do you want to confirm the transfer?");
-
-                break;
-              case 2:
-                Routes.withdrawScreen();
-                break;
-              case 3:
-                // Routes.depositScreen();
-                break;
-              default:
-            }
-          },
-          child: Padding(
-            padding: EdgeInsets.symmetric(horizontal: 15.w),
-            child: Row(
-              children: [
-                SizedBox(
-                  height: 22.h,
-                  child: Image.asset(image),
-                ),
-                sizedboxWidth(5),
-                Text(
-                  buttonText,
-                  maxLines: 1,
-                  style: StyleUtility.soraRegularWhiteTextStyle
-                      .copyWith(fontSize: TextSizeUtility.textSize14.sp),
-                ),
-              ],
+              break;
+            case 2:
+              Routes.withdrawScreen();
+              break;
+            case 3:
+              // Routes.depositScreen();
+              break;
+            default:
+          }
+        },
+        child: Row(
+          children: [
+            SizedBox(
+              height: 22.h,
+              child: Image.asset(image),
             ),
-          ),
-        )),
-  );
+            sizedboxWidth(5),
+            Text(
+              buttonText,
+              maxLines: 1,
+              style: StyleUtility.soraRegularWhiteTextStyle
+                  .copyWith(fontSize: TextSizeUtility.textSize14.sp),
+            ),
+          ],
+        ),
+      ));
 }
 
 // ElevatedButton(
