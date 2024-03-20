@@ -6,6 +6,7 @@ class WithdrawStaticsModel {
   String _miningRewardMinMntWithdraw = '';
   int _mntWithdrawPermitted = -1;
   String _mainBalance = '';
+  String _stepBalance = '';
   String _mntWithdrawalFeePercent = '';
 
   WithdrawStaticsModel();
@@ -16,6 +17,7 @@ class WithdrawStaticsModel {
         apiPeramString(data['mining_reward_min__mnt_withdraw']);
     _mntWithdrawPermitted = apiPeramInt(data["mnt_withdraw_permitted"]);
     _mainBalance = apiPeramString(data['main_balance']);
+    _stepBalance = apiPeramString(data['step_balance']);
     _mntWithdrawalFeePercent =
         apiPeramString(data['mnt_withdrawal_fee_percent']);
   }
@@ -25,6 +27,8 @@ class WithdrawStaticsModel {
   int get mntWithdrawPermitted => _mntWithdrawPermitted;
   String get mainBalance =>
       getDoubleFromString(_mainBalance).toStringAsFixed(2);
+  String get stepBalance =>
+      getDoubleFromString(_stepBalance).toStringAsFixed(2);
 
   String get mntWithdrawalFeePercent => _mntWithdrawalFeePercent;
 }
@@ -37,6 +41,7 @@ class WithdrawHistoryModel {
   String _requestDate = '';
   String _status = '';
   String _approvedDate = '';
+  String _withdrawType = '';
 
   WithdrawHistoryModel();
 
@@ -48,6 +53,7 @@ class WithdrawHistoryModel {
     _requestDate = apiPeramString(data['requestDate']);
     _status = apiPeramString(data['status']);
     _approvedDate = apiPeramString(data['approvedDate']);
+    _withdrawType = apiPeramString(data['withdraw_type']);
   }
   int get id => _id;
   int get userId => _userId;
@@ -56,4 +62,5 @@ class WithdrawHistoryModel {
   String get requestDate => _requestDate;
   String get status => _status;
   String get approvedDate => _approvedDate;
+  String get withdrawType => _withdrawType;
 }

@@ -536,7 +536,7 @@ Widget recentPurchase(WalletController controller) {
                                 crossAxisAlignment: CrossAxisAlignment.end,
                                 children: [
                                   Text(
-                                    "",
+                                    "Withdraw Type",
                                     style: StyleUtility
                                         .soraRegular2F3034TextStyle
                                         .copyWith(
@@ -545,7 +545,7 @@ Widget recentPurchase(WalletController controller) {
                                                 TextSizeUtility.textSize12.sp),
                                   ),
                                   Text(
-                                    "",
+                                    data.withdrawType,
                                     style: StyleUtility
                                         .soraRegular2F3034TextStyle
                                         .copyWith(

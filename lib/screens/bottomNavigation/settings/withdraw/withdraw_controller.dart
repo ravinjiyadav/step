@@ -3,9 +3,11 @@ import 'package:get/get.dart';
 import 'package:step_app/models/withdraw_model.dart';
 import 'package:step_app/networking/network_calls.dart';
 import 'package:step_app/networking/uitil_function.dart';
+import 'package:step_app/screens/bottomNavigation/settings/wallet/wallet_controller.dart';
 import 'package:step_app/user_controller/user_controller.dart';
 import 'package:step_app/utilities/common_method.dart';
 import 'package:step_app/utilities/const_funtions.dart';
+import '../../../../models/dropdown_model.dart';
 
 class WithdrawController extends GetxController {
   RxBool isLoading = false.obs;
@@ -19,13 +21,37 @@ class WithdrawController extends GetxController {
 
     withdrawAddressController.text = userController.userData.value.bnbAddress;
 
-    getWithdrawStaticAndHistoryApi();
+    refreshPage();
   }
 
-  refreshPage() {
-    getWithdrawStaticAndHistoryApi();
+  refreshPage() async {
+    await getDropdownWalletList();
+    await getWithdrawStaticAndHistoryApi();
+    getAvalibleBalance();
   }
 
+  // dropdown wallet type
+  RxList<DropdownModel> dropdownWallatTypeList = <DropdownModel>[].obs;
+  Rx<DropdownModel> dropdownWalletTypeSelect = DropdownModel().obs;
+
+  getDropdownWalletList() {
+    List walletTypeList = [
+      // {"name": "-- Select Wallet --", "value": ""},
+      {"name": "Main Wallet", "value": "1"},
+      {"name": "StepMint Wallet", "value": "2"},
+    ];
+
+    List<DropdownModel> dropdownWallatTypeList = <DropdownModel>[];
+    for (Map wallet in walletTypeList) {
+      dropdownWallatTypeList.add(
+          DropdownModel.fromMap(wallet["name"] ?? "", wallet["value"] ?? ""));
+    }
+    this.dropdownWallatTypeList.assignAll(dropdownWallatTypeList);
+
+    dropdownWalletTypeSelect.value = this.dropdownWallatTypeList.first;
+  }
+
+// --------------------- history get---------
   Rx<WithdrawStaticsModel> withdrawStatisticsMap = WithdrawStaticsModel().obs;
   RxList<WithdrawHistoryModel> withdrawHistoryList =
       <WithdrawHistoryModel>[].obs;
@@ -41,6 +67,7 @@ class WithdrawController extends GetxController {
       withdrawStatisticsMap =
           WithdrawStaticsModel.fromMap(res["data"]["statistics"][0] ?? {});
       final List data = res["data"]["History"] ?? [];
+
       for (Map d in data) {
         withdrawHistoryList.add(WithdrawHistoryModel.fromMap(d));
       }
@@ -52,9 +79,25 @@ class WithdrawController extends GetxController {
     isLoading.value = false;
   }
 
-  maxBtnClick(String value) {
-    // amountcontroller.text = withdrawStatisticsMap.value.mainBalance;
+// -------------------------------------------------------
+  dropdownToggel() {
+    resetVariable();
+    getAvalibleBalance();
+  }
 
+  RxString balanceAvaliable = ''.obs;
+
+  String getAvalibleBalance() {
+    if (dropdownWalletTypeSelect.value.value == '1') {
+      balanceAvaliable.value = withdrawStatisticsMap.value.mainBalance;
+    } else {
+      balanceAvaliable.value = withdrawStatisticsMap.value.stepBalance;
+    }
+    printDebugCustom('getAvalibleBalance-->${balanceAvaliable.value}');
+    return balanceAvaliable.value;
+  }
+
+  maxBtnClick(String value) {
     recievedAmount.value =
         getPercentRemaingAmount(getDoubleFromString(value), 3);
   }
@@ -64,10 +107,16 @@ class WithdrawController extends GetxController {
 
   Future<void> withdrawBtnClick() async {
     if (!formKey.currentState!.validate()) return;
+
+    if (dropdownWalletTypeSelect.value.value == '') {
+      CommonMethod.showSuccessToast(
+          msg: "Please Select Wallet", isSuccess: false);
+      return;
+    }
     removeFocusTwo();
 
     if (getDoubleFromString(amountcontroller.text) >
-        getDoubleFromString(withdrawStatisticsMap.value.mainBalance)) {
+        getDoubleFromString(balanceAvaliable.value)) {
       CommonMethod.showSuccessToast(
           msg: "withdraw amount should be less then available balance",
           isSuccess: false);
@@ -77,7 +126,9 @@ class WithdrawController extends GetxController {
     isWithdrawLoading.value = true;
     final Map<String, dynamic> rawData = {"usd_amount": amountcontroller.text};
 
-    final Map res = await NetworkCalls.addWithdrawRequest(rawData);
+    final Map res = dropdownWalletTypeSelect.value.value == '1'
+        ? await NetworkCalls.addmainwalletwithdrawrequest(rawData)
+        : await NetworkCalls.addWithdrawRequest(rawData);
 
     if (res["success"]) {
       CommonMethod.showSuccessToast(msg: res["msg"] ?? "");
@@ -85,6 +136,9 @@ class WithdrawController extends GetxController {
       resetVariable();
 
       refreshPage();
+
+      final WalletController walletController = Get.find();
+      walletController.refreshPage();
     } else {
       showdialogApiError(res["msg"]);
     }
@@ -93,9 +147,10 @@ class WithdrawController extends GetxController {
 
   resetVariable() {
     isLoading.value = false;
-    // withdrawAddressController.clear();
+
     amountcontroller.clear();
     recievedAmount.value = 0;
+    balanceAvaliable.value = "";
   }
 
   @override

@@ -9,15 +9,11 @@ import 'package:step_app/utilities/image_utility.dart';
 import 'package:step_app/widgets/appbars/common_appbar.dart';
 import 'package:step_app/widgets/no_data_found.dart';
 
-class WithdrawScreen extends StatefulWidget {
-  const WithdrawScreen({super.key});
+class WithdrawScreen extends StatelessWidget {
+  WithdrawScreen({super.key});
 
-  @override
-  State<WithdrawScreen> createState() => _WithdrawScreenState();
-}
-
-class _WithdrawScreenState extends State<WithdrawScreen> {
   final WithdrawController controller = Get.find();
+
   @override
   Widget build(BuildContext context) {
     return GestureDetector(

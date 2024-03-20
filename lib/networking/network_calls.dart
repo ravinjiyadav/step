@@ -311,6 +311,12 @@ class NetworkCalls {
     return await postRequest(path, perms: jsonEncode(data));
   }
 
+  static Future<Map> addmainwalletwithdrawrequest(
+      Map<String, dynamic> data) async {
+    const String path = "/addmainwalletwithdrawrequest";
+    return await postRequest(path, perms: jsonEncode(data));
+  }
+
   static Future<Map> updatecountry(int countryId) async {
     String path = "/updatecountry?id=$countryId";
     return await getRequest(path);

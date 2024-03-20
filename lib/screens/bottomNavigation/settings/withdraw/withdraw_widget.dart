@@ -1,5 +1,6 @@
 // ignore_for_file: prefer_const_constructors
 
+import 'package:dropdown_button2/dropdown_button2.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
@@ -14,6 +15,8 @@ import 'package:step_app/utilities/textfield.dart';
 import 'package:step_app/widgets/buttons/button.dart';
 import 'package:step_app/widgets/no_data_found.dart';
 import 'package:step_app/widgets/textfield/validations_field.dart';
+
+import '../../../../models/dropdown_model.dart';
 
 Widget withdrawContainer(WithdrawController controller) {
   return Form(
@@ -38,6 +41,8 @@ Widget withdrawContainer(WithdrawController controller) {
                 .copyWith(color: ColorUtility.color999999),
           ),
           sizedboxheight(25),
+          dropdownWalletTypeWithdraw(controller),
+          sizedboxheight(25),
           withdrawAddress(controller),
           sizedboxheight(25),
           amountField(controller),
@@ -55,6 +60,145 @@ Widget withdrawContainer(WithdrawController controller) {
           textNote()
         ])),
   );
+}
+
+// Widget dropdownWalletTypeWithdraw(WithdrawController controller) {
+//   return Obx(() => SizedBox(
+//         child: Column(
+//           mainAxisAlignment: MainAxisAlignment.start,
+//           crossAxisAlignment: CrossAxisAlignment.start,
+//           children: [
+//             Text(
+//               "Wallet Type",
+//               style: StyleUtility.soraRegularWhiteTextStyle.copyWith(
+//                   fontSize: TextSizeUtility.textSize16.sp,
+//                   fontWeight: FontWeight.w400),
+//             ),
+//             sizedboxheight(5),
+//             Container(
+//               width: getWidth(),
+//               height: 48,
+//               padding: EdgeInsets.only(left: 10.w),
+//               decoration: BoxDecoration(
+//                   border: borderCustom(
+//                       color: ColorUtility.colorFBF8FF.withOpacity(0.30),
+//                       width: 1),
+//                   borderRadius: BorderRadius.circular(8.r)),
+//               child: Center(
+//                 child: DropdownButton(
+//                   // isDense: true,
+//                   isExpanded: true,
+//                   dropdownColor: ColorUtility.color0D0D0E,
+//                   itemHeight: 50,
+//                   iconEnabledColor: ColorUtility.colorFBF8FF,
+//                   // menuMaxHeight: getHeight(0.5),
+//                   underline: Container(height: 0, color: Colors.transparent),
+//                   borderRadius: borderRadiuscircular(8.r),
+//                   elevation: 0,
+//                   padding: EdgeInsets.only(
+//                     right: 8.w,
+//                   ),
+//                   value: controller.dropdownWalletTypeSelect.value,
+//                   icon: const Icon(Icons.keyboard_arrow_down),
+//                   items: controller.dropdownWallatTypeList
+//                       .map((DropdownModel dropdownModel) {
+//                     return DropdownMenuItem(
+//                         value: dropdownModel,
+//                         child: Text(
+//                           dropdownModel.name,
+//                           // overflow: TextOverflow.ellipsis,
+//                           style: StyleUtility.soraRegularWhiteTextStyle
+//                               .copyWith(
+//                                   fontSize: TextSizeUtility.textSize16.sp,
+//                                   fontWeight: FontWeight.w400),
+//                         ));
+//                   }).toList(),
+//                   onChanged: (dropdownModel) {
+//                     if (dropdownModel == null) return;
+//                     controller.dropdownWalletTypeSelect.value = dropdownModel;
+
+//                     controller.dropdownToggel();
+//                   },
+//                 ),
+//               ),
+//             ),
+//           ],
+//         ),
+//       ));
+// }
+Widget dropdownWalletTypeWithdraw(WithdrawController controller) {
+  return Obx(() => SizedBox(
+        child: Column(
+          mainAxisAlignment: MainAxisAlignment.start,
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Text(
+              "Wallet Type",
+              style: StyleUtility.soraRegularWhiteTextStyle.copyWith(
+                  fontSize: TextSizeUtility.textSize16.sp,
+                  fontWeight: FontWeight.w400),
+            ),
+            sizedboxheight(5),
+            Container(
+              width: getWidth(),
+              height: 48,
+              decoration: BoxDecoration(
+                  border: borderCustom(
+                      color: ColorUtility.colorFBF8FF.withOpacity(0.30),
+                      width: 1),
+                  borderRadius: BorderRadius.circular(4.r)),
+              child: Center(
+                child: DropdownButton2(
+                  // isDense: true,
+                  isExpanded: true,
+                  buttonStyleData: ButtonStyleData(
+                      padding: EdgeInsets.only(left: 0.w, right: 8.w)),
+                  alignment: AlignmentDirectional.centerStart,
+                  barrierColor: ColorUtility.color0D0D0E.withOpacity(0.1),
+                  // dropdownColor: ColorUtility.color0D0D0E,
+                  // itemHeight: 50,
+                  // iconEnabledColor: ColorUtility.colorFBF8FF,
+                  // menuMaxHeight: getHeight(0.5),
+                  iconStyleData: IconStyleData(
+                      icon: Icon(Icons.keyboard_arrow_down_outlined),
+                      iconEnabledColor: Colors.white),
+                  underline: Container(height: 0, color: Colors.transparent),
+                  // borderRadius: borderRadiuscircular(8.r),
+                  // elevation: 0,
+                  // padding: EdgeInsets.only(
+                  //   right: 8.w,
+                  // ),
+                  value: controller.dropdownWalletTypeSelect.value,
+                  // icon: const Icon(Icons.keyboard_arrow_down),
+                  dropdownStyleData: DropdownStyleData(
+                      elevation: 0,
+                      decoration:
+                          BoxDecoration(color: ColorUtility.color0D0D0E)),
+                  items: controller.dropdownWallatTypeList
+                      .map((DropdownModel dropdownModel) {
+                    return DropdownMenuItem(
+                        value: dropdownModel,
+                        child: Text(
+                          dropdownModel.name,
+                          // overflow: TextOverflow.ellipsis,
+                          style: StyleUtility.soraRegularWhiteTextStyle
+                              .copyWith(
+                                  fontSize: TextSizeUtility.textSize16.sp,
+                                  fontWeight: FontWeight.w400),
+                        ));
+                  }).toList(),
+                  onChanged: (dropdownModel) {
+                    if (dropdownModel == null) return;
+                    controller.dropdownWalletTypeSelect.value = dropdownModel;
+
+                    controller.dropdownToggel();
+                  },
+                ),
+              ),
+            ),
+          ],
+        ),
+      ));
 }
 
 Widget withdrawAddress(WithdrawController controller) {
@@ -99,11 +243,12 @@ Widget amountField(WithdrawController controller) {
         children: [
           Text(
             "Amount",
-            style: StyleUtility.ts14white400Soro
-                .copyWith(color: ColorUtility.colorE8E8E8),
+            style: StyleUtility.soraRegularWhiteTextStyle.copyWith(
+                fontSize: TextSizeUtility.textSize16.sp,
+                fontWeight: FontWeight.w400),
           ),
           Text(
-            "Balance: ${controller.withdrawStatisticsMap.value.mainBalance} MNT",
+            "Balance: ${controller.balanceAvaliable.value} MNT",
             style: StyleUtility.ts14white400Soro
                 .copyWith(color: ColorUtility.colorE8E8E8),
           ),
@@ -147,7 +292,7 @@ Widget amountField(WithdrawController controller) {
                   suffixIcon: InkWell(
                     onTap: () {
                       controller.amountcontroller.text =
-                          controller.withdrawStatisticsMap.value.mainBalance;
+                          controller.getAvalibleBalance();
                       controller.maxBtnClick(controller.amountcontroller.text);
                     },
                     child: Container(
@@ -255,6 +400,7 @@ Widget textNote() {
   );
 }
 
+// history
 Widget withdrawHistory(List<WithdrawHistoryModel> dataList) {
   return Column(
     crossAxisAlignment: CrossAxisAlignment.start,
@@ -399,6 +545,35 @@ Widget withdrawHistory(List<WithdrawHistoryModel> dataList) {
                       ),
                       Divider(
                         color: ColorUtility.color999999.withOpacity(0.20),
+                      ),
+                      Row(
+                        mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                        children: [
+                          Column(
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            children: [
+                              Text(
+                                "Withdraw Type",
+                                style: StyleUtility.soraRegular2F3034TextStyle
+                                    .copyWith(
+                                        color: ColorUtility.color999999,
+                                        fontSize:
+                                            TextSizeUtility.textSize12.sp),
+                              ),
+                              SizedBox(
+                                height: 7.h,
+                              ),
+                              Text(
+                                data.withdrawType,
+                                style: StyleUtility.soraRegular2F3034TextStyle
+                                    .copyWith(
+                                        color: ColorUtility.colorFBF8FF,
+                                        fontSize:
+                                            TextSizeUtility.textSize14.sp),
+                              ),
+                            ],
+                          ),
+                        ],
                       ),
                     ],
                   ),
