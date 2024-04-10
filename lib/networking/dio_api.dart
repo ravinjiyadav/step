@@ -2,10 +2,10 @@
 //  this is esp - mr mint app
 
 //  new build -----
-// 1) package name change kr le---> 1) com.espsofttech.stepmint   3) com.shubapp.stepmint
-// 2)  app id 1,2,3 change kr le
-// 3) api version id , yml version , lock file version 3 jagah change kr le
-//  4) androidBundleId , iosBundleId package mane change kr le dioapi file se
+
+// 3) ymal version , lock file version 2 jagah change kr le
+// 2),androidAppVersion ,iosAppVersion -- api se allow kr le
+
 // 5) live ke url check kr le
 
 // -----------------------------
@@ -29,12 +29,12 @@ class DioAPI {
   static int appId = 1; //
 
 // live
-  // static int androidAppVersion = 10; //date -10-4-24
-  // static int iosAppVersion = 10; //date -10-4-24
+  static int androidAppVersion = 10; //date -10-4-24
+  static int iosAppVersion = 10; //date -10-4-24
 // dev
 
-  static int androidAppVersion = 6; //6 dala hua h
-  static int iosAppVersion = 4; //
+  // static int androidAppVersion = 6; //6 dala hua h
+  // static int iosAppVersion = 4; //
 
   // static String androidBundleId = "com.espsofttech.stepmint";
   // static String iosBundleId = "espstepmint";
