@@ -553,7 +553,7 @@ Widget withdrawHistory(List<WithdrawHistoryModel> dataList) {
                             crossAxisAlignment: CrossAxisAlignment.start,
                             children: [
                               Text(
-                                "Withdraw Type",
+                                "Wallet Type",
                                 style: StyleUtility.soraRegular2F3034TextStyle
                                     .copyWith(
                                         color: ColorUtility.color999999,

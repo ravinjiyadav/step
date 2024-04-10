@@ -27,9 +27,9 @@ class WalletScreen extends StatelessWidget {
                             crossAxisAlignment: CrossAxisAlignment.center,
                             children: [
                               sizedboxheight(10),
-                              mainWalletContainer(controller),
-                              sizedboxheight(24.h),
-                              stepMintWallet(controller),
+                              stepmintBalanceWalletContainer(controller),
+
+                              mainBalanceWalletContainer(controller),
                               // sizedboxheight(24.h),
                               sizedboxheight(4.h),
                               const SingleChildScrollView(

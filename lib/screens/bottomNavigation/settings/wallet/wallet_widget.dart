@@ -5,6 +5,7 @@ import 'package:flutter/services.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
 import 'package:step_app/models/wallet_deposit_withdraw_history_model.dart';
+import 'package:step_app/networking/uitil_function.dart';
 import 'package:step_app/routes/app_routes.dart';
 import 'package:step_app/screens/bottomNavigation/settings/wallet/wallet_controller.dart';
 import 'package:step_app/user_controller/user_controller.dart';
@@ -17,7 +18,7 @@ import 'package:step_app/utilities/text_size_utility.dart';
 import 'package:step_app/widgets/buttons/button.dart';
 import 'package:step_app/widgets/no_data_found.dart';
 
-Widget mainWalletContainer(WalletController controller) {
+Widget stepmintBalanceWalletContainer(WalletController controller) {
   final UserController userController = Get.find();
   return Container(
     width: getWidth(),
@@ -37,8 +38,8 @@ Widget mainWalletContainer(WalletController controller) {
             padding: const EdgeInsets.all(8.0),
             child: Text(
               // "Main Wallet",
-              // "Step Mint Wallet",
-              "Step Wallet",
+              "Stepmint Wallet",
+              // "Step Wallet",
               style: StyleUtility.ts16white400SoroFBF8FF,
             ),
           ),
@@ -120,61 +121,63 @@ Widget mainWalletContainer(WalletController controller) {
   );
 }
 
-Widget stepMintWallet(WalletController controller) {
-  return Container(
-    padding: EdgeInsets.all(8.w),
-    width: getWidth(),
-    decoration: BoxDecoration(
-        borderRadius: BorderRadius.circular(8.r),
-        gradient:
-            LinearGradient(colors: ColorUtility.borderButtonColor20opacity)),
-    child: Padding(
-      padding: const EdgeInsets.all(8.0),
-      child: Row(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        mainAxisAlignment: MainAxisAlignment.spaceBetween,
-        children: [
-          Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              sizedboxheight(10),
-              Text(
-                // "Step Mint Wallet",
-                "Main Wallet",
-                style: StyleUtility.ts16white400SoroFBF8FF,
+Widget mainBalanceWalletContainer(WalletController controller) {
+  return Obx(
+      () => apiPeramNumber(controller.walletStatisticsMap.value.mainBalance) > 0
+          ? Container(
+              margin: EdgeInsets.only(top: 24.h),
+              padding: EdgeInsets.all(8.w),
+              width: getWidth(),
+              decoration: BoxDecoration(
+                  borderRadius: BorderRadius.circular(8.r),
+                  gradient: LinearGradient(
+                      colors: ColorUtility.borderButtonColor20opacity)),
+              child: Padding(
+                padding: const EdgeInsets.all(8.0),
+                child: Row(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                  children: [
+                    Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        sizedboxheight(10),
+                        Text(
+                          "Main Wallet",
+                          style: StyleUtility.ts16white400SoroFBF8FF,
+                        ),
+                        sizedboxheight(10),
+                        Row(
+                          children: [
+                            SizedBox(
+                              width: getWidth(0.07),
+                              child: Image.asset(ImageUtility.coinIcon),
+                            ),
+                            RichText(
+                                text: TextSpan(
+                              text:
+                                  ' ${controller.walletStatisticsMap.value.mainBalance}',
+                              style: StyleUtility.ts24white600SoroFBF8FF,
+                              children: <TextSpan>[
+                                TextSpan(
+                                    text: ' MNT',
+                                    style: TextStyle(
+                                        fontWeight: FontWeight.w300,
+                                        fontSize: TextSizeUtility.textSize16)),
+                              ],
+                            )),
+                          ],
+                        ),
+                        sizedboxheight(15),
+                      ],
+                    ),
+                    // transferBtnWidget(
+                    //     "Transfer", ImageUtility.transferIcon, 1, controller),
+                  ],
+                ),
               ),
-              sizedboxheight(10),
-              Row(
-                children: [
-                  SizedBox(
-                    width: getWidth(0.07),
-                    child: Image.asset(ImageUtility.coinIcon),
-                  ),
-                  RichText(
-                      text: TextSpan(
-                    text:
-                        // ' ${controller.walletStatisticsMap.value.stepBalance}',
-                        ' ${controller.walletStatisticsMap.value.mainBalance}',
-                    style: StyleUtility.ts24white600SoroFBF8FF,
-                    children: <TextSpan>[
-                      TextSpan(
-                          text: ' MNT',
-                          style: TextStyle(
-                              fontWeight: FontWeight.w300,
-                              fontSize: TextSizeUtility.textSize16)),
-                    ],
-                  )),
-                ],
-              ),
-              sizedboxheight(15),
-            ],
-          ),
-          // transferBtnWidget(
-          //     "Transfer", ImageUtility.transferIcon, 1, controller),
-        ],
-      ),
-    ),
-  );
+            )
+          : Container());
 }
 
 Widget comanContainerTransferWithdrawDeposit(
@@ -536,7 +539,7 @@ Widget recentPurchase(WalletController controller) {
                                 crossAxisAlignment: CrossAxisAlignment.end,
                                 children: [
                                   Text(
-                                    "Withdraw Type",
+                                    "Wallet Type",
                                     style: StyleUtility
                                         .soraRegular2F3034TextStyle
                                         .copyWith(

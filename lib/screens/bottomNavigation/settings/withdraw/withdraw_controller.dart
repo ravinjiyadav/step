@@ -25,8 +25,9 @@ class WithdrawController extends GetxController {
   }
 
   refreshPage() async {
-    await getDropdownWalletList();
     await getWithdrawStaticAndHistoryApi();
+
+    await getDropdownWalletList();
     getAvalibleBalance();
   }
 
@@ -35,11 +36,18 @@ class WithdrawController extends GetxController {
   Rx<DropdownModel> dropdownWalletTypeSelect = DropdownModel().obs;
 
   getDropdownWalletList() {
-    List walletTypeList = [
-      // {"name": "-- Select Wallet --", "value": ""},
-      {"name": "Main Wallet", "value": "1"},
-      {"name": "StepMint Wallet", "value": "2"},
-    ];
+    List walletTypeList =
+        apiPeramNumber(withdrawStatisticsMap.value.mainBalance) > 0
+            ? [
+                {"name": "Main Wallet", "value": "1"},
+                {"name": "Stepmint Wallet", "value": "2"},
+              ]
+            : [
+                {"name": "Stepmint Wallet", "value": "2"},
+              ];
+
+    printDebugCustom(
+        'mainBalance-->${apiPeramNumber(withdrawStatisticsMap.value.mainBalance)} , type list--->$walletTypeList');
 
     List<DropdownModel> dropdownWallatTypeList = <DropdownModel>[];
     for (Map wallet in walletTypeList) {
@@ -118,13 +126,15 @@ class WithdrawController extends GetxController {
     if (getDoubleFromString(amountcontroller.text) >
         getDoubleFromString(balanceAvaliable.value)) {
       CommonMethod.showSuccessToast(
-          msg: "withdraw amount should be less then available balance",
-          isSuccess: false);
+          msg: "Insufficient funds in your Wallet", isSuccess: false);
       return;
     }
 
     isWithdrawLoading.value = true;
-    final Map<String, dynamic> rawData = {"usd_amount": amountcontroller.text};
+    final Map<String, dynamic> rawData = {
+      "usd_amount": amountcontroller.text,
+      "unhold": true
+    };
 
     final Map res = dropdownWalletTypeSelect.value.value == '1'
         ? await NetworkCalls.addmainwalletwithdrawrequest(rawData)
