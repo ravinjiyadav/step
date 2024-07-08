@@ -2,7 +2,6 @@
 import 'package:get/get.dart';
 import 'package:step_app/bindings/bottom_nav_bar_binding.dart';
 import 'package:step_app/bindings/chat_bindings.dart';
-import 'package:step_app/bindings/claim_reward_bindings.dart';
 import 'package:step_app/bindings/connectwallet_binding.dart';
 import 'package:step_app/bindings/deposit_bindings.dart';
 import 'package:step_app/bindings/edit_profile_binding.dart';
@@ -28,7 +27,6 @@ import 'package:step_app/screens/auth/selectCountry/select_country_screen.dart';
 import 'package:step_app/screens/auth/signup_android_users/signup_screen.dart';
 import 'package:step_app/screens/bottomNavigation/bottom_navigation.dart';
 import 'package:step_app/screens/auth/connect%20wallet/connectwallet_screen.dart';
-import 'package:step_app/screens/bottomNavigation/claim_reward/claim_reward_screen.dart';
 import 'package:step_app/screens/bottomNavigation/settings/Subsciption/subscription_page.dart';
 import 'package:step_app/screens/bottomNavigation/settings/buyYouFitnessAccessories/buy_you_fitness_accessories_screen.dart';
 import 'package:step_app/screens/bottomNavigation/settings/community/community_screen.dart';
@@ -50,7 +48,6 @@ import 'package:step_app/screens/bottomNavigation/settings/ticket_raise/chat/cha
 import 'package:step_app/screens/bottomNavigation/settings/ticket_raise/ticket_raise_screen.dart';
 import 'package:step_app/screens/bottomNavigation/settings/wallet/wallet_screen.dart';
 import 'package:step_app/screens/bottomNavigation/settings/withdraw/withdraw_screen.dart';
-import 'package:step_app/screens/bottomNavigation/stepRewardHistory/step_reward_history_screen.dart';
 import 'package:step_app/utilities/enum.dart';
 import 'package:step_app/widgets/imagepicker/image_viewer_screen.dart';
 import 'package:step_app/widgets/imagepicker/video_viewer_screen.dart';
@@ -60,6 +57,7 @@ import '../bindings/login_ios_bindings.dart';
 import '../bindings/singup_ios_bindings.dart';
 import '../screens/auth/login_signup_ios_users/login_ios/login_ios_screen.dart';
 import '../screens/auth/login_signup_ios_users/signup_ios/signup_ios_screen.dart';
+import '../screens/bottomNavigation/stepRewardHistory/step_reward_history_screen.dart';
 
 class Routes {
   static final List<GetPage<dynamic>> getPages = [
@@ -212,13 +210,13 @@ class Routes {
       binding: WalletBinding(),
       showCupertinoParallax: true,
     ),
-    GetPage(
-      name: RouteName.claimRewardScreen,
-      page: () => ClaimRewardScreen(),
-      popGesture: true,
-      binding: ClaimRewardBindings(),
-      showCupertinoParallax: true,
-    ),
+    // GetPage(
+    //   name: RouteName.claimRewardScreen,
+    //   page: () => ClaimRewardScreen(),
+    //   popGesture: true,
+    //   binding: ClaimRewardBindings(),
+    //   showCupertinoParallax: true,
+    // ),
     GetPage(
       name: RouteName.stepRewardHistory,
       page: () => StepRewardHistoryScreen(),
@@ -403,9 +401,9 @@ class Routes {
     return await Get.toNamed(RouteName.withdrawScreen);
   }
 
-  static Future<void> claimRewardScreen() async {
-    return await Get.toNamed(RouteName.claimRewardScreen);
-  }
+  // static Future<void> claimRewardScreen() async {
+  //   return await Get.toNamed(RouteName.claimRewardScreen);
+  // }
 
   static Future<void> stepRewardHistory() async {
     return await Get.toNamed(RouteName.stepRewardHistory);
