@@ -25,7 +25,7 @@ import 'package:step_app/bindings/webview_buinding.dart';
 import 'package:step_app/bindings/withdraw_bindings.dart';
 import 'package:step_app/models/nftpackage_model.dart';
 import 'package:step_app/screens/auth/selectCountry/select_country_screen.dart';
-import 'package:step_app/screens/auth/signup/signup_screen.dart';
+import 'package:step_app/screens/auth/signup_android_users/signup_screen.dart';
 import 'package:step_app/screens/bottomNavigation/bottom_navigation.dart';
 import 'package:step_app/screens/auth/connect%20wallet/connectwallet_screen.dart';
 import 'package:step_app/screens/bottomNavigation/claim_reward/claim_reward_screen.dart';
@@ -58,8 +58,8 @@ import 'package:step_app/widgets/webview/webview_screen.dart';
 
 import '../bindings/login_ios_bindings.dart';
 import '../bindings/singup_ios_bindings.dart';
-import '../screens/auth/ios_login_signup_screen/login_ios/login_ios_screen.dart';
-import '../screens/auth/ios_login_signup_screen/signup_ios/signup_ios_screen.dart';
+import '../screens/auth/login_signup_ios_users/login_ios/login_ios_screen.dart';
+import '../screens/auth/login_signup_ios_users/signup_ios/signup_ios_screen.dart';
 
 class Routes {
   static final List<GetPage<dynamic>> getPages = [

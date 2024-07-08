@@ -1,8 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
-import 'package:step_app/screens/auth/signup/signup_controller.dart';
-import 'package:step_app/screens/auth/signup/signup_widgets.dart';
+import 'package:step_app/screens/auth/signup_android_users/signup_controller.dart';
+import 'package:step_app/screens/auth/signup_android_users/signup_widgets.dart';
 import 'package:step_app/utilities/color_utility.dart';
 import 'package:step_app/utilities/const_funtions.dart';
 import 'package:step_app/utilities/image_utility.dart';

@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
-import 'package:step_app/screens/auth/ios_login_signup_screen/signup_ios/signup_ios_controller.dart';
+import 'package:step_app/screens/auth/login_signup_ios_users/signup_ios/signup_ios_controller.dart';
 import 'package:step_app/utilities/const_funtions.dart';
 import 'package:step_app/utilities/image_utility.dart';
 import 'package:step_app/utilities/text_size_utility.dart';
