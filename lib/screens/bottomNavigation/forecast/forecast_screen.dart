@@ -1,3 +1,5 @@
+// ignore_for_file: must_be_immutable
+
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
@@ -11,13 +13,13 @@ import 'package:step_app/widgets/appbars/common_appbar.dart';
 import 'package:step_app/widgets/no_data_found.dart';
 
 class ForecastScreen extends StatelessWidget {
-  ForecastScreen({super.key});
-
+  ForecastScreen({super.key, this.isComeFromBottomNavBar = false});
+  bool isComeFromBottomNavBar;
   final ForecastController controller = Get.find();
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: deviceTypeIsIos()
+      appBar: isComeFromBottomNavBar
           ? appbarOnlyTitleCenter("Forecast")
           : appbarOnlyTitleCenter("Forecast",
               isBackBtnShow: true, centerTitle: false),
