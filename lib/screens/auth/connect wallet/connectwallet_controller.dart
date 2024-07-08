@@ -13,8 +13,18 @@ class ConnectWalletController extends GetxController {
   RxBool isLoading = false.obs;
   RxBool termCondCheckBox = true.obs;
 
-  // ------------ login btn ------
-  Future<void> connectWalletBtnClick() async {
+  // 1. For ios user -- login btn
+
+  Future<void> loginIosBtnClick() async {
+    bool isDisable = await checkTerCondition();
+    if (isDisable) {
+      return;
+    }
+    Routes.loginIosScreen();
+  }
+
+  // 2. For android user -- connect wallet btn ------
+  Future<void> connectWalletAndroidBtnClick() async {
     bool isDisable = await checkTerCondition();
     if (isDisable) {
       return;

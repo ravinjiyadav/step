@@ -1,17 +1,15 @@
 class RouteName {
   // screens
-
-  // -- auth
   static const String splashScreen = "/";
   static const String connectWalletScreen = "/connectWalletScreen";
+  static const String loginIosScreen = "/loginIosScreen";
+  static const String signUpIosScreen = "/signUpIosScreen";
   static const String selectCountryScreen = "/SelectCountryScreen";
-  static const String signUpSceen = "/SignUpSceen";
+  static const String signUpAndroidScreen = "/signUpAndroidScreen";
   static const String bottomBarScreen = "/bottomBarScreen";
   static const String settingScreen = "/settingScreen";
-  // static const String termConditionScreen = "/termConditionScreen";
   static const String howItWorkScreen = "/howItWorkScreen";
   static const String rewardLevelShow = "/rewardLevelShow";
-  // static const String privacyPolicyScreen = "/PrivacyPolicyScreen";
   static const String referralSystemScreen = "/ReferralSystemScreen";
   static const String matchingBonusScreen = "/matchingBonusScreen";
   static const String editProfileScreen = "/editProfileScreen";

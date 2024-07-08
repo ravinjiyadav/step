@@ -47,21 +47,15 @@ mixin LoginScreenWidgets {
     return Column(
       children: [
         CustomButton(
-          buttonText: "Connect Wallet",
+          buttonText: deviceTypeIsIos() ? "LOGIN" : "Connect Wallet",
           onTap: () async {
-            await controller.connectWalletBtnClick();
+            if (deviceTypeIsIos()) {
+              await controller.loginIosBtnClick();
+            } else {
+              await controller.connectWalletAndroidBtnClick();
+            }
           },
         ),
-        // SizedBox(
-        //   height: 24.h,
-        // ),
-        // CustomButton(
-        //   onTap: () async {
-        //     await controller.signuBtnClick();
-        //   },
-        //   buttonText: "Sign up",
-        //   buttonType: ButtonType.borderType,
-        // ),
       ],
     );
   }

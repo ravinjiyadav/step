@@ -13,14 +13,14 @@ class SimpleTextField extends StatelessWidget {
       required this.controller,
       required this.hintText,
       this.textInputType,
-      this.passwordObscure,
+      this.obscureTextPass,
       this.onPrefixIconTap,
       this.maxLine,
       this.inputFormatter,
       this.enabled,
       this.readOnly,
       this.fillColor,
-      this.suffixImage,
+      this.suffixImageShow,
       this.inputTextHeader,
       this.hintStyle,
       this.lableStyle,
@@ -33,11 +33,11 @@ class SimpleTextField extends StatelessWidget {
   final TextEditingController controller;
   final String hintText;
   final TextInputType? textInputType;
-  final bool? passwordObscure;
+  final bool? obscureTextPass;
   final int? maxLine;
   final List<TextInputFormatter>? inputFormatter;
   final VoidCallback? onPrefixIconTap;
-  final String? suffixImage;
+  final bool? suffixImageShow;
   final bool? enabled;
   final bool? readOnly;
   final String? inputTextHeader;
@@ -84,7 +84,7 @@ class SimpleTextField extends StatelessWidget {
                     // height: 44,
                     alignment: Alignment.center,
                     child: TextFormField(
-                      obscureText: passwordObscure ?? false,
+                      obscureText: obscureTextPass ?? false,
                       controller: controller,
                       textAlign: TextAlign.start,
                       readOnly: readOnly ?? false,
@@ -143,23 +143,35 @@ class SimpleTextField extends StatelessWidget {
                             color: ColorUtility.color999999,
                           ),
                         ),
-                        suffixIcon: suffixImage != null
-                            ? SizedBox(
-                                height: 55.sp,
-                                child: Padding(
-                                  padding:
-                                      EdgeInsets.symmetric(vertical: 20.sp),
-                                  child: InkWell(
-                                    onTap: onPrefixIconTap,
-                                    child: Image.asset(
-                                      suffixImage!,
-                                      height: 5.h,
-                                      // color: Colors.blue,
-                                    ),
-                                  ),
-                                ),
-                              )
-                            : null,
+                        suffixIcon: obscureTextPass == null ||
+                                suffixImageShow == null ||
+                                suffixImageShow == false
+                            ? null
+                            : InkWell(
+                                onTap: onPrefixIconTap,
+                                child: Icon(
+                                  obscureTextPass == false
+                                      ? Icons.visibility_outlined
+                                      : Icons.visibility_off_outlined,
+                                  color: Colors.white,
+                                )),
+                        // suffixIcon: suffixImage != null
+                        //     ? SizedBox(
+                        //         height: 55.sp,
+                        //         child: Padding(
+                        //           padding:
+                        //               EdgeInsets.symmetric(vertical: 20.sp),
+                        //           child: InkWell(
+                        //             onTap: onPrefixIconTap,
+                        //             child: Image.asset(
+                        //               suffixImage!,
+                        //               height: 5.h,
+                        //               // color: Colors.blue,
+                        //             ),
+                        //           ),
+                        //         ),
+                        //       )
+                        //     : null,
                         focusColor: Colors.white,
                       ),
                     ),
@@ -169,7 +181,7 @@ class SimpleTextField extends StatelessWidget {
             : Container(
                 // height: 55.sp,
                 child: TextFormField(
-                  obscureText: passwordObscure ?? false,
+                  obscureText: obscureTextPass ?? false,
                   controller: controller,
                   textAlign: TextAlign.start,
                   keyboardType: textInputType ?? TextInputType.text,
@@ -223,22 +235,34 @@ class SimpleTextField extends StatelessWidget {
                         color: ColorUtility.color999999,
                       ),
                     ),
-                    suffixIcon: suffixImage != null
-                        ? SizedBox(
-                            height: 55.sp,
-                            child: Padding(
-                              padding: EdgeInsets.symmetric(vertical: 20.sp),
-                              child: InkWell(
-                                onTap: onPrefixIconTap,
-                                child: Image.asset(
-                                  suffixImage!,
-                                  height: 5.h,
-                                  // color: Colors.blue,
-                                ),
-                              ),
-                            ),
-                          )
-                        : const SizedBox(),
+                    suffixIcon: obscureTextPass == null ||
+                            suffixImageShow == null ||
+                            suffixImageShow == false
+                        ? null
+                        : InkWell(
+                            onTap: onPrefixIconTap,
+                            child: Icon(
+                              obscureTextPass == false
+                                  ? Icons.visibility_off_outlined
+                                  : Icons.visibility_outlined,
+                              color: Colors.white,
+                            )),
+                    // suffixIcon: suffixImageShow != null
+                    //     ? SizedBox(
+                    //         height: 55.sp,
+                    //         child: Padding(
+                    //           padding: EdgeInsets.symmetric(vertical: 20.sp),
+                    //           child: InkWell(
+                    //             onTap: onPrefixIconTap,
+                    //             child: Image.asset(
+                    //               suffixImageShow!,
+                    //               height: 5.h,
+                    //               // color: Colors.blue,
+                    //             ),
+                    //           ),
+                    //         ),
+                    //       )
+                    //     : const SizedBox(),
                     focusColor: Colors.white,
                   ),
                 ),

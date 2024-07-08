@@ -56,6 +56,11 @@ import 'package:step_app/widgets/imagepicker/image_viewer_screen.dart';
 import 'package:step_app/widgets/imagepicker/video_viewer_screen.dart';
 import 'package:step_app/widgets/webview/webview_screen.dart';
 
+import '../bindings/login_ios_bindings.dart';
+import '../bindings/singup_ios_bindings.dart';
+import '../screens/auth/ios_login_signup_screen/login_ios/login_ios_screen.dart';
+import '../screens/auth/ios_login_signup_screen/signup_ios/signup_ios_screen.dart';
+
 class Routes {
   static final List<GetPage<dynamic>> getPages = [
     GetPage(
@@ -80,7 +85,7 @@ class Routes {
       showCupertinoParallax: true,
     ),
     GetPage(
-      name: RouteName.signUpSceen,
+      name: RouteName.signUpAndroidScreen,
       page: () => SignUpSceen(),
       popGesture: true,
       binding: SignUpBinding(),
@@ -286,6 +291,18 @@ class Routes {
       binding: ChatBindings(),
       popGesture: true,
     ),
+    GetPage(
+      name: RouteName.loginIosScreen,
+      page: () => LoginIosScreen(),
+      binding: LoginIosBinding(),
+      popGesture: true,
+    ),
+    GetPage(
+      name: RouteName.signUpIosScreen,
+      page: () => SignUpIosScreen(),
+      binding: SignupIosBinding(),
+      popGesture: true,
+    ),
   ];
 
   static Future<void> splashScreen() async {
@@ -296,12 +313,20 @@ class Routes {
     return await Get.offAllNamed(RouteName.connectWalletScreen);
   }
 
+  static Future<void> loginIosScreen() async {
+    return await Get.toNamed(RouteName.loginIosScreen);
+  }
+
+  static Future<void> signUpIosScreen() async {
+    return await Get.toNamed(RouteName.signUpIosScreen);
+  }
+
   static Future<void> selectCountryScreen() async {
     return await Get.toNamed(RouteName.selectCountryScreen);
   }
 
   static Future<void> signUpSceen(String walletAddress) async {
-    return await Get.toNamed(RouteName.signUpSceen,
+    return await Get.toNamed(RouteName.signUpAndroidScreen,
         arguments: {"walletAddress": walletAddress});
   }
 

@@ -306,6 +306,11 @@ class NetworkCalls {
     return await postRequest(path, perms: jsonEncode(data), baseUrl: 2);
   }
 
+  static Future<Map> apploginwithemail(Map<String, dynamic> data) async {
+    const String path = "/apploginwithemail";
+    return await postRequest(path, perms: jsonEncode(data));
+  }
+
   static Future<Map> addWithdrawRequest(Map<String, dynamic> data) async {
     const String path = "/addWithdrawRequest";
     return await postRequest(path, perms: jsonEncode(data));
