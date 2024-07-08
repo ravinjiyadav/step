@@ -42,6 +42,13 @@ Widget sizedboxWidth(double width) {
   return SizedBox(width: width.w);
 }
 
+double heightwithoutAppbar(context) {
+  return MediaQuery.of(context).size.height -
+      AppBar().preferredSize.height -
+      MediaQuery.of(context).padding.top -
+      MediaQuery.of(context).padding.bottom;
+}
+
 double getDoubleFromString(String data) {
   return (double.tryParse(data) ?? int.tryParse(data) ?? 0).toDouble();
 }
@@ -283,8 +290,8 @@ Future<void> launchUrlBrowser(String url) async {
 
 /// device info
 bool deviceTypeIsIos() {
-  // if (kDebugMode) return true;
   return Platform.isAndroid ? false : true;
+  // return true;
 }
 
 Future<int> deviceVersionAndroid() async {

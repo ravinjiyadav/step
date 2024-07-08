@@ -13,7 +13,7 @@ import 'package:step_app/bindings/referral_system_bindings.dart';
 import 'package:step_app/bindings/nft_detail_binding.dart';
 import 'package:step_app/bindings/rewarl_level_binding.dart';
 import 'package:step_app/bindings/select_country_binding.dart';
-import 'package:step_app/bindings/setting_bindings.dart';
+import 'package:step_app/bindings/drawer_menu_bindings.dart';
 import 'package:step_app/bindings/signup_binding.dart';
 import 'package:step_app/bindings/splash_binding.dart';
 import 'package:step_app/bindings/step_reward_history_bindings.dart';
