@@ -1,11 +1,9 @@
 import 'package:get/get.dart';
-import 'package:step_app/screens/bottomNavigation/settings/setting/setting_controller.dart';
+import 'package:step_app/screens/drawer_menu/drawer_menu_screen/drawer_menu_controller.dart';
 
-class SettingBindings implements Bindings{
+class DrawerMenuBindings implements Bindings {
   @override
   void dependencies() {
-Get.lazyPut(() => SettingController());
-
+    Get.lazyPut(() => DrawerMenuController());
   }
-
 }

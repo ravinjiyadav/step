@@ -1,0 +1,174 @@
+import 'dart:io';
+import 'package:flutter/material.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:get/get.dart';
+import 'package:step_app/networking/dio_api.dart';
+import 'package:step_app/screens/drawer_menu/edit_profile/edit_profile_controller.dart';
+import 'package:step_app/utilities/color_utility.dart';
+import 'package:step_app/utilities/const_funtions.dart';
+import 'package:step_app/utilities/image_utility.dart';
+import 'package:step_app/utilities/style_utility.dart';
+import 'package:step_app/utilities/text_size_utility.dart';
+import 'package:step_app/utilities/textfield.dart';
+import 'package:step_app/widgets/no_data_found.dart';
+import 'package:step_app/widgets/textfield/validations_field.dart';
+
+Widget profileContainer(EditProfileController controller) {
+  return Column(
+    children: [
+      sizedboxheight(10),
+      Center(
+        child: Container(
+            width: 135,
+            height: 135,
+            decoration: BoxDecoration(
+                border: borderCustom(),
+                borderRadius: borderRadiuscircular(135 / 2)),
+            child: InkWell(
+              splashColor: Colors.transparent,
+              onTap: () {
+                controller.profilePictureOnClick();
+              },
+              child: Stack(children: [
+                Container(
+                    width: 135,
+                    height: 135,
+                    decoration: BoxDecoration(
+                        border: borderCustom(),
+                        borderRadius: borderRadiuscircular(135 / 2)),
+                    child: ClipOval(
+                        child: Obx(() => controller.isLoading.value
+                            ? circleProgressIndCustom()
+                            : controller.selectImagePath.value == "" &&
+                                    controller.userProfileData.value
+                                            .profilePicName ==
+                                        ""
+                                ? Icon(
+                                    Icons.person_2_outlined,
+                                    color: Colors.grey,
+                                    size: getHeight(0.05),
+                                  )
+                                : controller.selectImagePath.value == ""
+                                    ? cachedNetworkImageCustom(
+                                        DioAPI.imageBaseURLProfilePic +
+                                            controller.userProfileData.value
+                                                .profilePicName)
+                                    : Image.file(File(
+                                        controller.selectImagePath.value))))),
+                Positioned(
+                  right: 0,
+                  bottom: 25,
+                  child: Container(
+                    width: 25,
+                    height: 25,
+                    decoration: BoxDecoration(
+                        gradient: LinearGradient(
+                            colors: ColorUtility.borderButtonColor),
+                        borderRadius: BorderRadius.circular(8.0)),
+                    child: Image.asset(ImageUtility.camera),
+                  ),
+                ),
+              ]),
+            )),
+      ),
+      sizedboxheight(10),
+      Obx(() => Text(
+            controller.userProfileData.value.name,
+            style:
+                StyleUtility.ts16white600SoroFBFBFF.copyWith(fontSize: 20.sp),
+          ))
+    ],
+  );
+}
+
+Widget firstNameTextFieldEditProfile(EditProfileController controller) {
+  return SimpleTextField(
+      inputTextHeader: "First Name",
+      validators: validateName,
+      controller: controller.firstNameController,
+      hintText: "Enter Your First Name");
+}
+
+Widget lastNameTextFieldEditProfile(EditProfileController controller) {
+  return SimpleTextField(
+      inputTextHeader: "Last Name",
+      // validators: validateName,
+      controller: controller.lastNameController,
+      hintText: "Enter Your Last Name");
+}
+
+Widget emailTextFieldEditProfile(EditProfileController controller) {
+  return Obx(() => SimpleTextField(
+      enabled: controller.userProfileData.value.editEmailEnable,
+      inputTextHeader: "Email",
+      validators: validateEmail,
+      fillColor: controller.userProfileData.value.editEmailEnable
+          ? Colors.transparent
+          : Colors.grey.withOpacity(0.2),
+      controller: controller.emailController,
+      inputTextStyle: StyleUtility.inputTextStyle.copyWith(
+          color: controller.userProfileData.value.editEmailEnable
+              ? Colors.white
+              : Colors.grey),
+      hintText: "Enter Your Email Address"));
+}
+
+Widget bioTextFieldEditProfile(EditProfileController controller) {
+  return SizedBox(
+      child: Column(
+    crossAxisAlignment: CrossAxisAlignment.start,
+    children: [
+      Text(
+        "Bio",
+        style: StyleUtility.soraRegularWhiteTextStyle.copyWith(
+            fontSize: TextSizeUtility.textSize16.sp,
+            fontWeight: FontWeight.w400),
+      ),
+      sizedboxheight(10),
+      TextFormField(
+        controller: controller.bioController,
+        textAlign: TextAlign.start,
+        maxLines: 6,
+        style: StyleUtility.inputTextStyle,
+        textAlignVertical: TextAlignVertical.center,
+        // validator: validaterequired,
+        decoration: InputDecoration(
+          fillColor: Colors.transparent,
+          hintStyle: StyleUtility.hintTextStyle,
+          hintText: "Enter Bio",
+          border: OutlineInputBorder(
+            borderRadius: BorderRadius.circular(4.r),
+            borderSide: BorderSide(
+                color: ColorUtility.colorFBF8FF.withOpacity(0.30), width: 1),
+          ),
+          disabledBorder: OutlineInputBorder(
+            borderRadius: BorderRadius.circular(10.r),
+            borderSide: BorderSide(
+                color: ColorUtility.colorFBF8FF.withOpacity(0.30), width: 1),
+          ),
+          enabledBorder: OutlineInputBorder(
+            borderRadius: BorderRadius.circular(4.r),
+            borderSide: BorderSide(
+                color: ColorUtility.colorFBF8FF.withOpacity(0.30), width: 1),
+          ),
+          focusedBorder: OutlineInputBorder(
+            borderRadius: BorderRadius.circular(4.r),
+            borderSide: BorderSide(
+                color: ColorUtility.colorFBF8FF.withOpacity(0.30), width: 1),
+          ),
+          focusedErrorBorder: OutlineInputBorder(
+            borderRadius: BorderRadius.circular(4.r),
+            borderSide: BorderSide(
+                color: ColorUtility.colorFBF8FF.withOpacity(0.30), width: 1),
+          ),
+          errorBorder: OutlineInputBorder(
+            borderRadius: BorderRadius.circular(4.r),
+            borderSide: const BorderSide(
+              color: ColorUtility.color999999,
+            ),
+          ),
+        ),
+      ),
+    ],
+  ));
+}

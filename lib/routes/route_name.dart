@@ -7,7 +7,7 @@ class RouteName {
   static const String selectCountryScreen = "/SelectCountryScreen";
   static const String signUpAndroidScreen = "/signUpAndroidScreen";
   static const String bottomBarScreen = "/bottomBarScreen";
-  static const String settingScreen = "/settingScreen";
+  static const String drawerMenuScreen = "/drawerMenuScreen";
   static const String howItWorkScreen = "/howItWorkScreen";
   static const String rewardLevelShow = "/rewardLevelShow";
   static const String referralSystemScreen = "/ReferralSystemScreen";

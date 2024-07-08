@@ -9,7 +9,7 @@ import 'package:step_app/logger/app_logger.dart';
 import 'package:step_app/networking/dio_api.dart';
 import 'package:step_app/screens/bottomNavigation/dashboard/dashboard_screen_provider.dart';
 import 'package:step_app/routes/app_routes.dart';
-import 'package:step_app/screens/bottomNavigation/settings/edit_profile/edit_profile_controller.dart';
+import 'package:step_app/screens/drawer_menu/edit_profile/edit_profile_controller.dart';
 import 'package:step_app/user_controller/user_controller.dart';
 import 'package:step_app/utilities/circular_progress_bar.dart';
 import 'package:step_app/utilities/color_utility.dart';
@@ -82,7 +82,7 @@ class _DashBoardScreenState extends State<DashBoardScreen> {
                                   children: [
                                     InkWell(
                                       onTap: () {
-                                        Routes.settingScreen();
+                                        Routes.drawerMenuScreen();
                                       },
                                       child: SizedBox(
                                         width: 28.w,

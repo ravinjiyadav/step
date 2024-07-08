@@ -27,27 +27,27 @@ import 'package:step_app/screens/auth/selectCountry/select_country_screen.dart';
 import 'package:step_app/screens/auth/signup_android_users/signup_screen.dart';
 import 'package:step_app/screens/bottomNavigation/bottom_navigation.dart';
 import 'package:step_app/screens/auth/connect%20wallet/connectwallet_screen.dart';
-import 'package:step_app/screens/bottomNavigation/settings/Subsciption/subscription_page.dart';
-import 'package:step_app/screens/bottomNavigation/settings/buyYouFitnessAccessories/buy_you_fitness_accessories_screen.dart';
-import 'package:step_app/screens/bottomNavigation/settings/community/community_screen.dart';
-import 'package:step_app/screens/bottomNavigation/settings/consultDietition/consult_dietition_screen.dart';
-import 'package:step_app/screens/bottomNavigation/settings/deposit/deposit_screen.dart';
-import 'package:step_app/screens/bottomNavigation/settings/doctorsPanel/doctors_panel_screen.dart';
-import 'package:step_app/screens/bottomNavigation/settings/edit_profile/edit_profile_screen.dart';
-import 'package:step_app/screens/bottomNavigation/settings/faq/faq_screen.dart';
+import 'package:step_app/screens/drawer_menu/Subsciption/subscription_page.dart';
+import 'package:step_app/screens/drawer_menu/buyYouFitnessAccessories/buy_you_fitness_accessories_screen.dart';
+import 'package:step_app/screens/drawer_menu/community/community_screen.dart';
+import 'package:step_app/screens/drawer_menu/consultDietition/consult_dietition_screen.dart';
+import 'package:step_app/screens/drawer_menu/deposit/deposit_screen.dart';
+import 'package:step_app/screens/drawer_menu/doctorsPanel/doctors_panel_screen.dart';
+import 'package:step_app/screens/drawer_menu/edit_profile/edit_profile_screen.dart';
+import 'package:step_app/screens/drawer_menu/faq/faq_screen.dart';
 import 'package:step_app/screens/bottomNavigation/forecast/forecast_screen.dart';
-import 'package:step_app/screens/bottomNavigation/settings/help%20support/help_and_support_screen.dart';
-import 'package:step_app/screens/bottomNavigation/settings/matching_bonus/matching_bonus_screen.dart';
-import 'package:step_app/screens/bottomNavigation/settings/referralSystem/referral_system_screen.dart';
-import 'package:step_app/screens/bottomNavigation/settings/reward%20level/reward_level_screen.dart';
-import 'package:step_app/screens/bottomNavigation/settings/setting/setting_screen.dart';
+import 'package:step_app/screens/drawer_menu/help%20support/help_and_support_screen.dart';
+import 'package:step_app/screens/drawer_menu/matching_bonus/matching_bonus_screen.dart';
+import 'package:step_app/screens/drawer_menu/referralSystem/referral_system_screen.dart';
+import 'package:step_app/screens/drawer_menu/reward%20level/reward_level_screen.dart';
+import 'package:step_app/screens/drawer_menu/drawer_menu_screen/drawer_menu_screen.dart';
 import 'package:step_app/screens/auth/splash/splash_screen.dart';
 import 'package:step_app/routes/route_name.dart';
 import 'package:step_app/screens/bottomNavigation/nft_package_detail/nft_package_detail_screen.dart';
-import 'package:step_app/screens/bottomNavigation/settings/ticket_raise/chat/chat_screen.dart';
-import 'package:step_app/screens/bottomNavigation/settings/ticket_raise/ticket_raise_screen.dart';
-import 'package:step_app/screens/bottomNavigation/settings/wallet/wallet_screen.dart';
-import 'package:step_app/screens/bottomNavigation/settings/withdraw/withdraw_screen.dart';
+import 'package:step_app/screens/drawer_menu/ticket_raise/chat/chat_screen.dart';
+import 'package:step_app/screens/drawer_menu/ticket_raise/ticket_raise_screen.dart';
+import 'package:step_app/screens/drawer_menu/wallet/wallet_screen.dart';
+import 'package:step_app/screens/drawer_menu/withdraw/withdraw_screen.dart';
 import 'package:step_app/utilities/enum.dart';
 import 'package:step_app/widgets/imagepicker/image_viewer_screen.dart';
 import 'package:step_app/widgets/imagepicker/video_viewer_screen.dart';
@@ -57,7 +57,7 @@ import '../bindings/login_ios_bindings.dart';
 import '../bindings/singup_ios_bindings.dart';
 import '../screens/auth/login_signup_ios_users/login_ios/login_ios_screen.dart';
 import '../screens/auth/login_signup_ios_users/signup_ios/signup_ios_screen.dart';
-import '../screens/bottomNavigation/settings/stepRewardHistory/step_reward_history_screen.dart';
+import '../screens/drawer_menu/stepRewardHistory/step_reward_history_screen.dart';
 
 class Routes {
   static final List<GetPage<dynamic>> getPages = [
@@ -99,10 +99,10 @@ class Routes {
         transition: Transition.leftToRight),
 
     GetPage(
-        name: RouteName.settingScreen,
-        page: () => const SettingScreen(),
+        name: RouteName.drawerMenuScreen,
+        page: () => DrawerMenuScreen(),
         popGesture: true,
-        binding: SettingBindings(),
+        binding: DrawerMenuBindings(),
         showCupertinoParallax: true,
         transition: Transition.leftToRight),
     // GetPage(
@@ -332,8 +332,8 @@ class Routes {
     return await Get.offAllNamed(RouteName.bottomBarScreen);
   }
 
-  static Future<void> settingScreen() async {
-    return await Get.toNamed(RouteName.settingScreen);
+  static Future<void> drawerMenuScreen() async {
+    return await Get.toNamed(RouteName.drawerMenuScreen);
   }
 
   // static Future<void> termConditionScreen() async {

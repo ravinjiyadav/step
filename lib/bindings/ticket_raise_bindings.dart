@@ -1,5 +1,5 @@
 import 'package:get/get.dart';
-import 'package:step_app/screens/bottomNavigation/settings/ticket_raise/ticket_raise_controller.dart';
+import 'package:step_app/screens/drawer_menu/ticket_raise/ticket_raise_controller.dart';
 import 'package:step_app/widgets/imagepicker/image_picker_controller.dart';
 
 class TicketRaiseBindings extends Bindings {
