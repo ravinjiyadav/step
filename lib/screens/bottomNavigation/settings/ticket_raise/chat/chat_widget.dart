@@ -1,5 +1,6 @@
 // ignore_for_file: prefer_const_constructors, avoid_print, prefer_const_literals_to_create_immutables
 import 'package:flutter/material.dart';
+import 'package:flutter_linkify/flutter_linkify.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
 import 'package:step_app/models/chat_message_model.dart';
@@ -7,6 +8,7 @@ import 'package:step_app/screens/bottomNavigation/settings/ticket_raise/chat/cha
 import 'package:step_app/utilities/color_utility.dart';
 import 'package:step_app/utilities/const_funtions.dart';
 import 'package:step_app/utilities/style_utility.dart';
+import 'package:url_launcher/url_launcher.dart';
 
 Widget messageViewBox(
     ChatController controller, RxList<ChatMessageModel> messageList) {
@@ -44,9 +46,55 @@ Widget messageViewBox(
                               ]),
                       ),
                       padding: EdgeInsets.all(10),
-                      child: Text(
-                        message.message,
-                        style: TextStyle(fontSize: 15),
+                      // child: SelectableText(
+                      //   message.message,
+                      //   style: TextStyle(fontSize: 15),
+                      // )),
+                      child: Theme(
+                        data: ThemeData(
+                            textSelectionTheme: const TextSelectionThemeData(
+                          selectionColor: Colors.blueAccent,
+                          // selectionHandleColor: Colors.black,
+                        )),
+                        child: SelectableLinkify(
+                          contextMenuBuilder: (context, editableTextState) {
+                            return AdaptiveTextSelectionToolbar.buttonItems(
+                              anchors: editableTextState.contextMenuAnchors,
+                              buttonItems: <ContextMenuButtonItem>[
+                                ContextMenuButtonItem(
+                                  onPressed: () {
+                                    editableTextState.copySelection(
+                                        SelectionChangedCause.toolbar);
+                                  },
+                                  type: ContextMenuButtonType.copy,
+                                ),
+                                ContextMenuButtonItem(
+                                  onPressed: () {
+                                    editableTextState.selectAll(
+                                        SelectionChangedCause.toolbar);
+                                  },
+                                  type: ContextMenuButtonType.selectAll,
+                                ),
+                              ],
+                            );
+                          },
+                          onOpen: (LinkableElement link) async {
+                            if (!await launchUrl(Uri.parse(link.url))) {
+                              throw Exception('Could not launch ${link.url}');
+                            }
+                          },
+                          text: message.message,
+                          style: TextStyle(
+                            fontSize: 15,
+                          ),
+                          linkStyle: TextStyle(
+                              fontSize: 15.sp,
+                              fontWeight: FontWeight.w500,
+                              decoration: TextDecoration.underline,
+                              decorationColor: Colors.blueAccent,
+                              decorationThickness: 1.5.sp),
+                          options: LinkifyOptions(humanize: false),
+                        ),
                       )),
                   sizedboxheight(5.0),
                   Text(

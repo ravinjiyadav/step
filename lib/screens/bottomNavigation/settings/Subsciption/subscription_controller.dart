@@ -89,7 +89,7 @@ class SubscriptionController extends GetxController {
 
 // ------------- Claim Btn Click ---------------
   Future<void> claimBtnClick(MyplanSubscription mySubscriptionModel) async {
-    CommonMethod.showSuccessToast(msg: "Coming Soon", isSuccess: false);
+    CommonMethod.showSuccessToast(msg: "Coming Soon", isSuccess: true);
 
     // isLoading1.value = true;
 

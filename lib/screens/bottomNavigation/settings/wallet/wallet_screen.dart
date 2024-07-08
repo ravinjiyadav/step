@@ -86,12 +86,18 @@ class WalletScreen extends StatelessWidget {
                                         1),
                                     sizedboxWidth(5),
                                     statics(
-                                        "\$${controller.walletStatisticsMap.value.referralAmount}",
+                                        deviceTypeIsIos()
+                                            ? controller.walletStatisticsMap
+                                                .value.referralAmount
+                                            : "\$${controller.walletStatisticsMap.value.referralAmount}",
                                         "Referral Earning",
                                         2),
                                     sizedboxWidth(5),
                                     statics(
-                                        "\$${controller.walletStatisticsMap.value.matchingAmount}",
+                                        deviceTypeIsIos()
+                                            ? controller.walletStatisticsMap
+                                                .value.matchingAmount
+                                            : "\$${controller.walletStatisticsMap.value.matchingAmount}",
                                         "Total Matching\nBonus",
                                         3),
                                     sizedboxWidth(5),

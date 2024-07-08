@@ -282,6 +282,11 @@ Future<void> launchUrlBrowser(String url) async {
 }
 
 /// device info
+bool deviceTypeIsIos() {
+  // if (kDebugMode) return true;
+  return Platform.isAndroid ? false : true;
+}
+
 Future<int> deviceVersionAndroid() async {
   if (Platform.isAndroid) {
     DeviceInfoPlugin deviceInfoPlugin = DeviceInfoPlugin();
