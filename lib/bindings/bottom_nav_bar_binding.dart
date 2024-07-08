@@ -7,6 +7,8 @@ import 'package:step_app/screens/bottomNavigation/nft_packages/nft_package_contr
 import 'package:step_app/screens/bottomNavigation/settings/edit_profile/edit_profile_controller.dart';
 import 'package:step_app/widgets/screenshot/screenshot_controller.dart';
 
+import '../screens/bottomNavigation/forecast/forecast_controller.dart';
+
 class BottomNavBarBindings implements Bindings {
   @override
   void dependencies() {
@@ -16,6 +18,7 @@ class BottomNavBarBindings implements Bindings {
     Get.lazyPut(() => ScreenShotCaptureController());
     Get.lazyPut(() => LeaderBoardController());
     Get.lazyPut(() => NftPackagesController());
+    Get.lazyPut(() => ForecastController());
     Get.lazyPut(() => EditProfileController());
   }
 }

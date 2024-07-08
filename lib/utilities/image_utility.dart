@@ -56,6 +56,8 @@ class ImageUtility {
       'assets/icons/unselect_nft_package_icon.png';
   static const String selectNftPackageIcon =
       'assets/icons/select_nft_package_icon.png';
+  static const String b4ss = 'assets/icons/b4ss.png';
+  static const String b4us = 'assets/icons/b4us.png';
   static const String forwardIcon = 'assets/icons/forward_icon.png';
   static const String walletIcon = 'assets/icons/wallet_icon.png';
   static const String referIcon = 'assets/icons/refer_icon.png';

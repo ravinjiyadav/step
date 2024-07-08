@@ -7,7 +7,11 @@ import 'package:step_app/screens/bottomNavigation/leaderboard/leaderboard_contro
 import 'package:step_app/screens/bottomNavigation/leaderboard/leaderboard_screen.dart';
 import 'package:step_app/screens/bottomNavigation/nft_packages/nft_package_controller.dart';
 import 'package:step_app/screens/bottomNavigation/nft_packages/nft_packages_screen.dart';
+import 'package:step_app/utilities/const_funtions.dart';
 import 'package:step_app/widgets/dialogs.dart';
+
+import 'forecast/forecast_controller.dart';
+import 'forecast/forecast_screen.dart';
 
 class BottomNavBarController extends GetxController {
   RxInt bottomNavBarCurrentIndex = 0.obs;
@@ -16,7 +20,9 @@ class BottomNavBarController extends GetxController {
     DashBoardScreen(),
     ActivitiesScreen(),
     LeaderBoardScreen(),
-    NftPackagesScreen()
+    deviceTypeIsIos()
+        ? ForecastScreen()
+        : NftPackagesScreen() //  ios -- android
   ].obs;
 
   onitemtap(index) {
@@ -37,8 +43,13 @@ class BottomNavBarController extends GetxController {
       final LeaderBoardController leaderBoardController = Get.find();
       await leaderBoardController.refreshPage();
     } else if (bottomNavBarCurrentIndex.value == 3) {
-      final NftPackagesController nftPackagesController = Get.find();
-      await nftPackagesController.refreshPage();
+      if (deviceTypeIsIos()) {
+        final ForecastController forecastController = Get.find();
+        await forecastController.userforecast();
+      } else {
+        final NftPackagesController nftPackagesController = Get.find();
+        await nftPackagesController.refreshPage();
+      }
     }
   }
 

@@ -1,8 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
-import 'package:step_app/screens/bottomNavigation/settings/forecast/forecast_controller.dart';
-import 'package:step_app/screens/bottomNavigation/settings/forecast/forecast_widget.dart';
+import 'package:step_app/screens/bottomNavigation/forecast/forecast_controller.dart';
+import 'package:step_app/screens/bottomNavigation/forecast/forecast_widget.dart';
 import 'package:step_app/utilities/color_utility.dart';
 import 'package:step_app/utilities/const_funtions.dart';
 import 'package:step_app/utilities/image_utility.dart';
@@ -17,8 +17,10 @@ class ForecastScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: appbarOnlyTitleCenter("Forecast",
-          isBackBtnShow: true, centerTitle: false),
+      appBar: deviceTypeIsIos()
+          ? appbarOnlyTitleCenter("Forecast")
+          : appbarOnlyTitleCenter("Forecast",
+              isBackBtnShow: true, centerTitle: false),
       body: Container(
         width: getWidth(),
         height: double.infinity,

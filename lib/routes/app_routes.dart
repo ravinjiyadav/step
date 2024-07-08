@@ -35,7 +35,7 @@ import 'package:step_app/screens/bottomNavigation/settings/deposit/deposit_scree
 import 'package:step_app/screens/bottomNavigation/settings/doctorsPanel/doctors_panel_screen.dart';
 import 'package:step_app/screens/bottomNavigation/settings/edit_profile/edit_profile_screen.dart';
 import 'package:step_app/screens/bottomNavigation/settings/faq/faq_screen.dart';
-import 'package:step_app/screens/bottomNavigation/settings/forecast/forecast_screen.dart';
+import 'package:step_app/screens/bottomNavigation/forecast/forecast_screen.dart';
 import 'package:step_app/screens/bottomNavigation/settings/help%20support/help_and_support_screen.dart';
 import 'package:step_app/screens/bottomNavigation/settings/matching_bonus/matching_bonus_screen.dart';
 import 'package:step_app/screens/bottomNavigation/settings/referralSystem/referral_system_screen.dart';
