@@ -57,7 +57,7 @@ import '../bindings/login_ios_bindings.dart';
 import '../bindings/singup_ios_bindings.dart';
 import '../screens/auth/login_signup_ios_users/login_ios/login_ios_screen.dart';
 import '../screens/auth/login_signup_ios_users/signup_ios/signup_ios_screen.dart';
-import '../screens/bottomNavigation/stepRewardHistory/step_reward_history_screen.dart';
+import '../screens/bottomNavigation/settings/stepRewardHistory/step_reward_history_screen.dart';
 
 class Routes {
   static final List<GetPage<dynamic>> getPages = [

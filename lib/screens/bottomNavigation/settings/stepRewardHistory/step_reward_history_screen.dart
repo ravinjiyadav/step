@@ -2,8 +2,8 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
-import 'package:step_app/screens/bottomNavigation/stepRewardHistory/step_reward_history_controller.dart';
-import 'package:step_app/screens/bottomNavigation/stepRewardHistory/step_reward_history_widget.dart';
+import 'package:step_app/screens/bottomNavigation/settings/stepRewardHistory/step_reward_history_controller.dart';
+import 'package:step_app/screens/bottomNavigation/settings/stepRewardHistory/step_reward_history_widget.dart';
 import 'package:step_app/widgets/appbars/common_appbar.dart';
 
 class StepRewardHistoryScreen extends StatelessWidget {
