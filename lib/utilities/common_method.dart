@@ -2,10 +2,17 @@ import 'dart:io';
 
 import 'package:device_info_plus/device_info_plus.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:fluttertoast/fluttertoast.dart';
+import 'package:get/get.dart';
 import 'package:intl/intl.dart';
 import 'package:step_app/utilities/color_utility.dart';
 import 'package:step_app/utilities/const_funtions.dart';
+
+import '../screens/bottomNavigation/dashboard/dashboard_screen.dart';
+import '../user_controller/user_controller.dart';
+import '../widgets/buttons/button.dart';
+import 'style_utility.dart';
 
 class CommonMethod {
   static showSuccessToast({required String msg, bool isSuccess = true}) {
@@ -93,6 +100,88 @@ class CommonMethod {
     }
 
     return deviceName;
+  }
+
+  static logoutApp(BuildContext context,
+      {bool isLogoutDialogShow = true}) async {
+    if (dashBoardScreenProviderGlobal.walkId != 0) {
+      CommonMethod.showLoadingDialog(context, text: "Syncing...please wait.");
+      dashBoardScreenProviderGlobal.sendDataAfter6HourApi(onFailure: (msg) {
+        Navigator.pop(context);
+        CommonMethod.showSuccessToast(msg: msg, isSuccess: false);
+      }, onSuccess: (msg) {
+        Navigator.pop(context);
+        if (isLogoutDialogShow) {
+          _showDialogForLogout();
+        } else {
+          final UserController userController = Get.find();
+          userController.userLogout("", isTostShow: false);
+        }
+      });
+    } else {
+      if (isLogoutDialogShow) {
+        _showDialogForLogout();
+      } else {
+        final UserController userController = Get.find();
+        userController.userLogout("", isTostShow: false);
+      }
+    }
+  }
+
+  static Future<void> _showDialogForLogout() async {
+    await showDialog(
+      context: Get.context!,
+      builder: (BuildContext context) {
+        return AlertDialog(
+          backgroundColor: ColorUtility.bgColor,
+          titlePadding: EdgeInsets.all(22.h).copyWith(bottom: 5.h),
+          contentPadding: EdgeInsets.all(16.h),
+          shape:
+              RoundedRectangleBorder(borderRadius: borderRadiuscircular(8.r)),
+          content: SizedBox(
+            width: double.infinity,
+            child: Row(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              mainAxisAlignment: MainAxisAlignment.start,
+              children: [
+                Expanded(
+                  child: Text("Are you sure \n you want to logout?",
+                      textAlign: TextAlign.center,
+                      style: StyleUtility.ts14white400Soro),
+                ),
+              ],
+            ),
+          ),
+          actionsAlignment: MainAxisAlignment.center,
+          actions: <Widget>[
+            Button(
+              onPressed: () {
+                Navigator.pop(context);
+                final UserController userController = Get.find();
+                userController.userLogout("Logout Successful",
+                    isTostShow: false);
+              },
+              buttonName: 'Yes',
+              btnWidth: getWidth(0.15),
+              btnHeight: getHeight(0.045),
+              btnfontsize: 12.sp,
+              borderRadius: borderRadiuscircular(3.r),
+            ),
+            sizedboxWidth(10),
+            Button(
+              onPressed: () {
+                Navigator.pop(context);
+              },
+              buttonName: 'No',
+              btnWidth: getWidth(0.15),
+              btnHeight: getHeight(0.045),
+              btnfontsize: 12.sp,
+              borderRadius: borderRadiuscircular(3.r),
+            ),
+          ],
+        );
+      },
+    );
   }
 }
 

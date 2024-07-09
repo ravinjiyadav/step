@@ -109,4 +109,5 @@ class ImageUtility {
   static const String stepRewardIcon = 'assets/icons/step_reward_icon.png';
   static const String screenshotIcon = 'assets/icons/screenshot.jpg';
   static const String uploadIcon = 'assets/icons/upload.png';
+  static const String changePasswordIcon = 'assets/icons/ChangePassword.png';
 }

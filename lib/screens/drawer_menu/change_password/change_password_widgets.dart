@@ -1,0 +1,60 @@
+import 'package:flutter/material.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:get/get.dart';
+import '../../../../utilities/style_utility.dart';
+import '../../../../utilities/textfield.dart';
+import '../../../../widgets/buttons/custom_button.dart';
+import '../../../../widgets/textfield/validations_field.dart';
+import 'change_password_controller.dart';
+
+Widget loginHeaderTextChangePassword() {
+  return Text(
+    "Change Your Password",
+    textAlign: TextAlign.center,
+    style: StyleUtility.headerTextStyle
+        .copyWith(fontSize: 20.sp, fontWeight: FontWeight.w600),
+  );
+}
+
+Widget passwordTextFieldChangePassword(ChangePasswordController controller) {
+  return Obx(() => SimpleTextField(
+        inputTextHeader: "Password",
+        validators: validatePassword,
+        controller: controller.passwordController,
+        hintText: "Enter Password",
+        suffixImageShow: true,
+        obscureTextPass: controller.obscureTextPass1.value,
+        onPrefixIconTap: () {
+          controller.obscureTextPass1.value =
+              !controller.obscureTextPass1.value;
+        },
+      ));
+}
+
+Widget cnfPasswordTextFieldChangePassword(ChangePasswordController controller) {
+  return Obx(() => SimpleTextField(
+        inputTextHeader: "Confirm Password",
+        validators: (val) {
+          return validateCnfPassword(controller.passwordController.text,
+              controller.cnfPasswordController.text);
+        },
+        controller: controller.cnfPasswordController,
+        hintText: "Enter Confirm Password",
+        suffixImageShow: true,
+        obscureTextPass: controller.obscureTextPass2.value,
+        onPrefixIconTap: () {
+          controller.obscureTextPass2.value =
+              !controller.obscureTextPass2.value;
+        },
+      ));
+}
+
+Widget connectWalletBtnChangePassword(
+    BuildContext context, ChangePasswordController controller) {
+  return CustomButton(
+    buttonText: "Submit",
+    onTap: () async {
+      await controller.changePasswordBtnClick(context);
+    },
+  );
+}

@@ -53,10 +53,12 @@ import 'package:step_app/widgets/imagepicker/image_viewer_screen.dart';
 import 'package:step_app/widgets/imagepicker/video_viewer_screen.dart';
 import 'package:step_app/widgets/webview/webview_screen.dart';
 
+import '../bindings/change_password_bindings.dart';
 import '../bindings/login_ios_bindings.dart';
 import '../bindings/singup_ios_bindings.dart';
 import '../screens/auth/login_signup_ios_users/login_ios/login_ios_screen.dart';
 import '../screens/auth/login_signup_ios_users/signup_ios/signup_ios_screen.dart';
+import '../screens/drawer_menu/change_password/change_password_screen.dart';
 import '../screens/drawer_menu/stepRewardHistory/step_reward_history_screen.dart';
 
 class Routes {
@@ -301,6 +303,12 @@ class Routes {
       binding: SignupIosBinding(),
       popGesture: true,
     ),
+    GetPage(
+      name: RouteName.changePasswordScreen,
+      page: () => ChangePasswordScreen(),
+      binding: ChangePasswordBindings(),
+      popGesture: true,
+    ),
   ];
 
   static Future<void> splashScreen() async {
@@ -326,6 +334,10 @@ class Routes {
   static Future<void> signUpSceen(String walletAddress) async {
     return await Get.toNamed(RouteName.signUpAndroidScreen,
         arguments: {"walletAddress": walletAddress});
+  }
+
+  static Future<void> changePasswordScreen() async {
+    return await Get.toNamed(RouteName.changePasswordScreen);
   }
 
   static Future<void> bottomBarScreen() async {
