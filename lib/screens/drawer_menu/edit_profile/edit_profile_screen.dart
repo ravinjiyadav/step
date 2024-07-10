@@ -22,58 +22,63 @@ class _EditProfileScreenState extends State<EditProfileScreen> {
 
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
-        backgroundColor: ColorUtility.bgColor,
-        appBar: appbarOnlyTitleCenter("Edit Profile",
-            centerTitle: false, isBackBtnShow: true),
-        body: SafeArea(
-            child: SingleChildScrollView(
-                child: Padding(
-                    padding: EdgeInsets.symmetric(horizontal: 16.w),
-                    child: Column(
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        children: [
-                          profileContainer(controller),
-                          sizedboxheight(16),
-                          Form(
-                            key: controller.profileformKey,
-                            child: Container(
-                              width: getWidth(),
-                              padding: EdgeInsets.symmetric(
-                                  horizontal: 16.w, vertical: 16.h),
-                              decoration: BoxDecoration(
-                                  borderRadius: BorderRadius.circular(16.r),
-                                  image: decorationAssetImage(
-                                      ImageUtility.signupBg)),
-                              child: Column(
-                                children: [
-                                  sizedboxheight(5),
-                                  firstNameTextFieldEditProfile(controller),
-                                  sizedboxheight(10),
-                                  lastNameTextFieldEditProfile(controller),
-                                  sizedboxheight(10),
-                                  emailTextFieldEditProfile(controller),
-                                  sizedboxheight(10),
-                                  Obx(() => noteTextWidget(
-                                      'Note',
-                                      controller.userProfileData.value
-                                              .editEmailEnable
-                                          ? 'You have one chance to change or correct your email id.'
-                                          : "You Can not change your email id.")),
-                                  sizedboxheight(10),
-                                  bioTextFieldEditProfile(controller),
-                                ],
+    return GestureDetector(
+      onTap: () {
+        removeFocusTwo();
+      },
+      child: Scaffold(
+          backgroundColor: ColorUtility.bgColor,
+          appBar: appbarOnlyTitleCenter("Edit Profile",
+              centerTitle: false, isBackBtnShow: true),
+          body: SafeArea(
+              child: SingleChildScrollView(
+                  child: Padding(
+                      padding: EdgeInsets.symmetric(horizontal: 16.w),
+                      child: Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            profileContainer(controller),
+                            sizedboxheight(16),
+                            Form(
+                              key: controller.profileformKey,
+                              child: Container(
+                                width: getWidth(),
+                                padding: EdgeInsets.symmetric(
+                                    horizontal: 16.w, vertical: 16.h),
+                                decoration: BoxDecoration(
+                                    borderRadius: BorderRadius.circular(16.r),
+                                    image: decorationAssetImage(
+                                        ImageUtility.signupBg)),
+                                child: Column(
+                                  children: [
+                                    sizedboxheight(5),
+                                    firstNameTextFieldEditProfile(controller),
+                                    sizedboxheight(10),
+                                    lastNameTextFieldEditProfile(controller),
+                                    sizedboxheight(10),
+                                    emailTextFieldEditProfile(controller),
+                                    sizedboxheight(10),
+                                    Obx(() => noteTextWidget(
+                                        'Note',
+                                        controller.userProfileData.value
+                                                .editEmailEnable
+                                            ? 'You have one chance to change or correct your email id.'
+                                            : "You Can not change your email id.")),
+                                    sizedboxheight(10),
+                                    bioTextFieldEditProfile(controller),
+                                  ],
+                                ),
                               ),
                             ),
-                          ),
-                          sizedboxheight(16),
-                          CustomButton(
-                            buttonText: "Update",
-                            onTap: () {
-                              controller.updateBtnClick();
-                            },
-                          ),
-                          sizedboxheight(16),
-                        ])))));
+                            sizedboxheight(16),
+                            CustomButton(
+                              buttonText: "Update",
+                              onTap: () {
+                                controller.updateBtnClick();
+                              },
+                            ),
+                            sizedboxheight(16),
+                          ]))))),
+    );
   }
 }

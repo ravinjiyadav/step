@@ -17,7 +17,6 @@ import 'package:step_app/widgets/textfield/validations_field.dart';
 
 Widget generateTicketFormWidget(TicketRaiseController controller) {
   return SingleChildScrollView(
-    keyboardDismissBehavior: ScrollViewKeyboardDismissBehavior.onDrag,
     child: Container(
       width: getWidth(),
       padding: EdgeInsets.only(right: 8.0, left: 8.0),

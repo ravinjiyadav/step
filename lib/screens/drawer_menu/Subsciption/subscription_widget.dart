@@ -74,7 +74,9 @@ Widget subscriptionWidget(
                         children: [
                           commanDataContainerSubscription(
                               mySubscriptionModel.name,
-                              '\$${mySubscriptionModel.priceUSD}'),
+                              deviceTypeIsIos()
+                                  ? mySubscriptionModel.priceUSD
+                                  : '\$${mySubscriptionModel.priceUSD}'),
                           sizedboxheight(8.h),
                           commanDataContainerSubscription(
                               "Unique NFT ID", mySubscriptionModel.uniqueId),
@@ -118,16 +120,20 @@ Widget subscriptionWidget(
                                 )
                               : Container(),
                           sizedboxheight(12.h),
-                          CustomButton(
-                              buttonType:
-                                  mySubscriptionModel.viewMinTrx1BtnType,
-                              buttonText:
-                                  mySubscriptionModel.viewMinTrx1BtnName,
-                              onTap: () {
-                                controller
-                                    .viewMintTrxBtnClick(mySubscriptionModel);
-                              }),
-                          sizedboxheight(12.h),
+                          deviceTypeIsIos()
+                              ? Container()
+                              : CustomButton(
+                                  buttonType:
+                                      mySubscriptionModel.viewMinTrx1BtnType,
+                                  buttonText:
+                                      mySubscriptionModel.viewMinTrx1BtnName,
+                                  onTap: () {
+                                    controller.viewMintTrxBtnClick(
+                                        mySubscriptionModel);
+                                  }),
+                          deviceTypeIsIos()
+                              ? Container()
+                              : sizedboxheight(12.h),
                           CustomButton(
                               // buttonType: mySubscriptionModel.claimBtn2BtnType,
                               buttonType: ButtonType.disableType,

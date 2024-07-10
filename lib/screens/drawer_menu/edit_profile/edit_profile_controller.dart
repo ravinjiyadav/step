@@ -71,8 +71,12 @@ class EditProfileController extends GetxController {
   Future<void> profilePictureOnClick() async {
     final ImagePickerController imagepickerController = Get.find();
 
-    selectImagePath.value =
+    String selectImagePathString =
         await imagepickerController.getImageFromImagePicker(true, isLoading);
+
+    if (selectImagePathString != '') {
+      selectImagePath.value = selectImagePathString;
+    }
 
     isLoading.value = false;
   }

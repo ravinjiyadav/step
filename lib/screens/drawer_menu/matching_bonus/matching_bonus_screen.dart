@@ -119,7 +119,9 @@ class _MatchingBonusScreenState extends State<MatchingBonusScreen> {
                                                     .textSize14.sp),
                                       ),
                                       Obx(() => Text(
-                                            "\$${controller.teamPurchase.value}",
+                                            deviceTypeIsIos()
+                                                ? controller.teamPurchase.value
+                                                : "\$${controller.teamPurchase.value}",
                                             style: StyleUtility
                                                 .soraRegularWhiteTextStyle
                                                 .copyWith(
@@ -154,7 +156,9 @@ class _MatchingBonusScreenState extends State<MatchingBonusScreen> {
                                                     .textSize14.sp),
                                       ),
                                       Obx(() => Text(
-                                            "\$${controller.teamIncome.value}",
+                                            deviceTypeIsIos()
+                                                ? "${controller.teamIncome.value}"
+                                                : "\$${controller.teamIncome.value}",
                                             style: StyleUtility
                                                 .soraRegularWhiteTextStyle
                                                 .copyWith(
@@ -480,7 +484,9 @@ Widget nodes(List<MatchingBonusNodeModel> dataList) {
                             fontSize: TextSizeUtility.textSize12.sp),
                       ),
                       Text(
-                        "\$${data.totalBusiness}",
+                        deviceTypeIsIos()
+                            ? "${data.totalBusiness}"
+                            : "\$${data.totalBusiness}",
                         style: StyleUtility.soraRegular2F3034TextStyle.copyWith(
                             color: ColorUtility.colorFBF8FF,
                             fontSize: TextSizeUtility.textSize14.sp),
@@ -499,7 +505,9 @@ Widget nodes(List<MatchingBonusNodeModel> dataList) {
                             fontSize: TextSizeUtility.textSize12.sp),
                       ),
                       Text(
-                        "\$${data.remainingBalance}",
+                        deviceTypeIsIos()
+                            ? "${data.remainingBalance}"
+                            : "\$${data.remainingBalance}",
                         style: StyleUtility.soraRegular2F3034TextStyle.copyWith(
                             color: ColorUtility.colorFBF8FF,
                             fontSize: TextSizeUtility.textSize14.sp),
@@ -606,7 +614,9 @@ Widget bonusHistory(List<MatchingBonusHistoryModel> dataList) {
                       fontSize: TextSizeUtility.textSize12.sp),
                 ),
                 Text(
-                  "\$${data.usdAmount}~${data.amount}MNT",
+                  deviceTypeIsIos()
+                      ? "${data.usdAmount}~${data.amount}MNT"
+                      : "\$${data.usdAmount}~${data.amount}MNT",
                   style: StyleUtility.soraRegular2F3034TextStyle.copyWith(
                       color: ColorUtility.colorFBF8FF,
                       fontSize: TextSizeUtility.textSize14.sp),

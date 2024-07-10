@@ -14,73 +14,78 @@ class SignUpSceen extends StatelessWidget {
   final SignUpController controller = Get.find();
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
-      appBar: AppBar(
-        backgroundColor: Colors.transparent,
-        leading: InkWell(
-          onTap: () {
-            Get.back();
-          },
-          child: Icon(
-            Icons.arrow_back_ios,
-            size: 20.h,
-            color: ColorUtility.whiteColor,
-          ),
-        ),
-      ),
-      body: Stack(
-        children: [
-          SingleChildScrollView(
-            child: Column(
-              children: [
-                sizedboxGetheight(0.05),
-                Container(
-                  margin: EdgeInsets.symmetric(
-                      horizontal: TextSizeUtility.scafoldPadding),
-                  width: getWidth(),
-                  padding: EdgeInsets.symmetric(horizontal: 16.w),
-                  decoration: BoxDecoration(
-                      borderRadius: BorderRadius.circular(16.r),
-                      image: decorationAssetImage(ImageUtility.signupBg)),
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.center,
-                    children: [
-                      sizedboxheight(20),
-                      signupHeaderText(),
-                      sizedboxheight(20),
-                      pleaseConnectWithMetamaskBtn(controller),
-                      Form(
-                          key: controller.signupformKey,
-                          child: SingleChildScrollView(
-                            child: Column(
-                              children: [
-                                sizedboxheight(20),
-
-                                emailTextFieldSignup(controller),
-                                // sizedboxheight(16),
-                                // passwordTextFieldSignUp(controller),
-                                // sizedboxheight(16),
-                                // cnfPasswordTextFieldSignUp(controller),
-                                sizedboxheight(22),
-                                connectedWalletTextFieldSignup(controller),
-                                sizedboxheight(22),
-                                referralIdTextFieldSignUp(controller),
-                                sizedboxheight(35),
-                                connectWalletBtnSignup(controller),
-                                sizedboxheight(20),
-                              ],
-                            ),
-                          ))
-                    ],
-                  ),
-                )
-              ],
+    return GestureDetector(
+      onTap: () {
+        removeFocusTwo();
+      },
+      child: Scaffold(
+        appBar: AppBar(
+          backgroundColor: Colors.transparent,
+          leading: InkWell(
+            onTap: () {
+              Get.back();
+            },
+            child: Icon(
+              Icons.arrow_back_ios,
+              size: 20.h,
+              color: ColorUtility.whiteColor,
             ),
           ),
-          Obx(() => controller.isLoading.value
-              ? circleProgressIndCustomDialogBehv()
-              : Container())
-        ],
+        ),
+        body: Stack(
+          children: [
+            SingleChildScrollView(
+              child: Column(
+                children: [
+                  sizedboxGetheight(0.05),
+                  Container(
+                    margin: EdgeInsets.symmetric(
+                        horizontal: TextSizeUtility.scafoldPadding),
+                    width: getWidth(),
+                    padding: EdgeInsets.symmetric(horizontal: 16.w),
+                    decoration: BoxDecoration(
+                        borderRadius: BorderRadius.circular(16.r),
+                        image: decorationAssetImage(ImageUtility.signupBg)),
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.center,
+                      children: [
+                        sizedboxheight(20),
+                        signupHeaderText(),
+                        sizedboxheight(20),
+                        pleaseConnectWithMetamaskBtn(controller),
+                        Form(
+                            key: controller.signupformKey,
+                            child: SingleChildScrollView(
+                              child: Column(
+                                children: [
+                                  sizedboxheight(20),
+
+                                  emailTextFieldSignup(controller),
+                                  // sizedboxheight(16),
+                                  // passwordTextFieldSignUp(controller),
+                                  // sizedboxheight(16),
+                                  // cnfPasswordTextFieldSignUp(controller),
+                                  sizedboxheight(22),
+                                  connectedWalletTextFieldSignup(controller),
+                                  sizedboxheight(22),
+                                  referralIdTextFieldSignUp(controller),
+                                  sizedboxheight(35),
+                                  connectWalletBtnSignup(controller),
+                                  sizedboxheight(20),
+                                ],
+                              ),
+                            ))
+                      ],
+                    ),
+                  )
+                ],
+              ),
+            ),
+            Obx(() => controller.isLoading.value
+                ? circleProgressIndCustomDialogBehv()
+                : Container())
+          ],
+        ),
       ),
     );
   }

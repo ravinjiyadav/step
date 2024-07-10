@@ -8,6 +8,8 @@ import 'package:step_app/utilities/image_utility.dart';
 import 'package:step_app/widgets/appbars/common_appbar.dart';
 import 'package:step_app/widgets/no_data_found.dart';
 
+import '../../../utilities/const_funtions.dart';
+
 class DepositScreen extends StatelessWidget {
   DepositScreen({super.key});
 
@@ -15,40 +17,45 @@ class DepositScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
-        backgroundColor: ColorUtility.bgColor,
-        appBar: appbarOnlyTitleCenter("Deposit",
-            centerTitle: false, isBackBtnShow: true),
-        body: SafeArea(
-            child: Stack(
-          children: [
-            SingleChildScrollView(
-                child: Padding(
-                    padding: EdgeInsets.symmetric(horizontal: 16.w),
-                    child: Column(
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        children: [
-                          SizedBox(
-                            height: 10.h,
-                          ),
-                          Container(
-                            alignment: Alignment.center,
-                            child: Image.asset(ImageUtility.depositImage,
-                                width: MediaQuery.of(context).size.width),
-                          ),
-                          SizedBox(
-                            height: 24.h,
-                          ),
-                          depositContainer(controller),
-                          SizedBox(
-                            height: 24.h,
-                          ),
-                          depositHistory(controller)
-                        ]))),
-            Obx(() => controller.isLoading1.value
-                ? circleProgressIndCustomDialogBehv()
-                : Container())
-          ],
-        )));
+    return GestureDetector(
+      onTap: () {
+        removeFocusTwo();
+      },
+      child: Scaffold(
+          backgroundColor: ColorUtility.bgColor,
+          appBar: appbarOnlyTitleCenter("Deposit",
+              centerTitle: false, isBackBtnShow: true),
+          body: SafeArea(
+              child: Stack(
+            children: [
+              SingleChildScrollView(
+                  child: Padding(
+                      padding: EdgeInsets.symmetric(horizontal: 16.w),
+                      child: Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            SizedBox(
+                              height: 10.h,
+                            ),
+                            Container(
+                              alignment: Alignment.center,
+                              child: Image.asset(ImageUtility.depositImage,
+                                  width: MediaQuery.of(context).size.width),
+                            ),
+                            SizedBox(
+                              height: 24.h,
+                            ),
+                            depositContainer(controller),
+                            SizedBox(
+                              height: 24.h,
+                            ),
+                            depositHistory(controller)
+                          ]))),
+              Obx(() => controller.isLoading1.value
+                  ? circleProgressIndCustomDialogBehv()
+                  : Container())
+            ],
+          ))),
+    );
   }
 }

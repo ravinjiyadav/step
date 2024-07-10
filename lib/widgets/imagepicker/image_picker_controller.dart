@@ -6,7 +6,6 @@ import 'package:flutter/material.dart';
 import 'package:flutter_image_compress/flutter_image_compress.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
-import 'package:image_cropper/image_cropper.dart';
 import 'package:image_picker/image_picker.dart';
 import 'package:path/path.dart' as p;
 import 'package:path_provider/path_provider.dart';
@@ -17,7 +16,6 @@ import 'package:step_app/utilities/snakbar.dart';
 import 'package:step_app/utilities/style_utility.dart';
 import 'package:step_app/widgets/buttons/custom_button.dart';
 import 'package:step_app/widgets/permission_handler/permission_handler.dart';
-
 
 class ImagePickerController extends GetxController {
   // image pic from image picker
@@ -37,49 +35,98 @@ class ImagePickerController extends GetxController {
 
     if (checkPermission == false) return '';
 
-    isLoad.value = true;
-    await Future.delayed(const Duration(milliseconds: 300));
+    await Future.delayed(const Duration(milliseconds: 200));
 
     final pickedFile = await ImagePicker().pickImage(
         source:
             selectCameraGallary == 1 ? ImageSource.camera : ImageSource.gallery,
         imageQuality: 100);
 
-    await Future.delayed(const Duration(seconds: 1));
+    await Future.delayed(const Duration(milliseconds: 200));
     if (pickedFile == null) {
-      // Get.snackbar('Error'.tr, 'No image Clicked',
-      //     snackPosition: SnackPosition.BOTTOM);
       isLoad.value = false;
       return '';
     }
-    await Future.delayed(const Duration(milliseconds: 300));
-    XFile? xFile = await cropImage(pickedFile, isProfile);
-    if (xFile == null) {
+    isLoad.value = true;
+    await Future.delayed(const Duration(milliseconds: 100));
+    double fileSizeInMb = getFileSizeInMB(pickedFile.path);
+    if (fileSizeInMb > 8) {
+      showSnakBarBottomCustomRed('File Size must be less then 8 MB');
       isLoad.value = false;
       return '';
     }
-    await Future.delayed(const Duration(milliseconds: 300));
-    xFile = await compressImage(xFile.path, 35);
+    await Future.delayed(const Duration(milliseconds: 100));
+
+    XFile? xFile = await compressImage(pickedFile.path, 35);
 
     if (xFile == null) {
       isLoad.value = false;
       return '';
     }
-    await Future.delayed(const Duration(milliseconds: 300));
+    await Future.delayed(const Duration(milliseconds: 100));
     isLoad.value = false;
     // printDebugCustom('image size BEFORE compresse ===>${File(pickedFile.path).lengthSync() / 1024} kb , AFTER compresse ===>${file.lengthSync() / 1024} kb');
     return xFile.path;
   }
+  // Future<String> getImageFromImagePicker(bool isProfile, RxBool isLoad) async {
+  //   int selectCameraGallary = await showdialogImagePickerSelect();
+
+  //   if (selectCameraGallary == 0) return '';
+
+  //   int version = await deviceVersionAndroid();
+
+  //   bool checkPermission =
+  //       await PermissionHandlerCustom.permissionCheck(selectCameraGallary == 1
+  //           ? Permission.camera
+  //           : version >= 33
+  //               ? Permission.photos
+  //               : Permission.storage);
+
+  //   if (checkPermission == false) return '';
+
+  //   isLoad.value = true;
+  //   await Future.delayed(const Duration(milliseconds: 300));
+
+  //   final pickedFile = await ImagePicker().pickImage(
+  //       source:
+  //           selectCameraGallary == 1 ? ImageSource.camera : ImageSource.gallery,
+  //       imageQuality: 100);
+
+  //   await Future.delayed(const Duration(seconds: 1));
+  //   if (pickedFile == null) {
+  //     // Get.snackbar('Error'.tr, 'No image Clicked',
+  //     //     snackPosition: SnackPosition.BOTTOM);
+  //     isLoad.value = false;
+  //     return '';
+  //   }
+  //   await Future.delayed(const Duration(milliseconds: 300));
+  //   XFile? xFile = await cropImage(pickedFile, isProfile);
+  //   if (xFile == null) {
+  //     isLoad.value = false;
+  //     return '';
+  //   }
+  //   await Future.delayed(const Duration(milliseconds: 300));
+  //   xFile = await compressImage(xFile.path, 35);
+
+  //   if (xFile == null) {
+  //     isLoad.value = false;
+  //     return '';
+  //   }
+  //   await Future.delayed(const Duration(milliseconds: 300));
+  //   isLoad.value = false;
+  //   // printDebugCustom('image size BEFORE compresse ===>${File(pickedFile.path).lengthSync() / 1024} kb , AFTER compresse ===>${file.lengthSync() / 1024} kb');
+  //   return xFile.path;
+  // }
 
 // ------ croper -----
-  static Future<XFile?> cropImage(XFile file, isProfile) async {
-    final CroppedFile? croppedImage = await ImageCropper().cropImage(
-        sourcePath: file.path,
-        aspectRatio: CropAspectRatio(
-            ratioX: isProfile ? 1 : 3, ratioY: isProfile ? 1 : 2));
-    if (croppedImage == null) return null;
-    return XFile(croppedImage.path);
-  }
+  // static Future<XFile?> cropImage(XFile file, isProfile) async {
+  //   final CroppedFile? croppedImage = await ImageCropper().cropImage(
+  //       sourcePath: file.path,
+  //       aspectRatio: CropAspectRatio(
+  //           ratioX: isProfile ? 1 : 3, ratioY: isProfile ? 1 : 2));
+  //   if (croppedImage == null) return null;
+  //   return XFile(croppedImage.path);
+  // }
 
 // -------- compresser --------
   Future<XFile?> compressImage(String path, int quality) async {
@@ -111,7 +158,6 @@ class ImagePickerController extends GetxController {
 
     if (checkPermission == false) return '';
 
-    isLoad.value = true;
     await Future.delayed(const Duration(milliseconds: 300));
 
     final pickedFile = await ImagePicker().pickImage(
@@ -127,14 +173,22 @@ class ImagePickerController extends GetxController {
       return '';
     }
 
-    await Future.delayed(const Duration(milliseconds: 300));
+    await Future.delayed(const Duration(milliseconds: 100));
+    isLoad.value = true;
+    double fileSizeInMb = getFileSizeInMB(pickedFile.path);
+    if (fileSizeInMb > 8) {
+      showSnakBarBottomCustomRed('File Size must be less then 8 MB');
+      isLoad.value = false;
+      return '';
+    }
+    isLoad.value = true;
     XFile? xFile = await compressImage(pickedFile.path, 35);
 
     if (xFile == null) {
       isLoad.value = false;
       return '';
     }
-    await Future.delayed(const Duration(milliseconds: 300));
+    await Future.delayed(const Duration(milliseconds: 200));
     isLoad.value = false;
     return xFile.path;
   }

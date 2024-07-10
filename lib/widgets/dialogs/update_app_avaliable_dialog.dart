@@ -1,3 +1,5 @@
+import 'dart:io';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
@@ -43,18 +45,20 @@ Future<bool> showdialogUpdateAppAvilable(
             ),
             actionsAlignment: MainAxisAlignment.center,
             actions: <Widget>[
-              Button(
-                onPressed: () async {
-                  // Navigator.of(context).pop(true);
-                  printDebugCustom('app link--->$link');
-                  await launchUrlBrowser(link);
-                },
-                buttonName: 'Confirm',
-                btnWidth: getWidth(0.4),
-                btnHeight: getHeight(0.045),
-                btnfontsize: 12.sp,
-                borderRadius: borderRadiuscircular(3.r),
-              ),
+              Platform.isAndroid == false
+                  ? Container()
+                  : Button(
+                      onPressed: () async {
+                        // Navigator.of(context).pop(true);
+                        printDebugCustom('app link--->$link');
+                        await launchUrlBrowser(link);
+                      },
+                      buttonName: 'Confirm',
+                      btnWidth: getWidth(0.4),
+                      btnHeight: getHeight(0.045),
+                      btnfontsize: 12.sp,
+                      borderRadius: borderRadiuscircular(3.r),
+                    ),
               // sizedboxWidth(10),
               // Button(
               //   onPressed: () {
