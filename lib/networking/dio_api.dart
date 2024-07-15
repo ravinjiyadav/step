@@ -18,21 +18,16 @@ class DioAPI {
   // ------1) for step mint ------
   static int appId = 1; //
 
-// live
-  static int androidAppVersion = 10; //date -10-4-24
-  static int iosAppVersion = 10; //date -10-4-24
-// dev
-
-  // static int androidAppVersion = 6; //6 dala hua h
-  // static int iosAppVersion = 4; //
-
   // static String androidBundleId = "com.espsofttech.stepmint";
   // static String iosBundleId = "espstepmint";
 
   // ---------- ========= ------------ ============= ---------------------
 
   // ------------------ SERVER-1 ----- DEVELOPMENT SERVER -----------API URL
-
+// dev
+  static int androidAppVersion = 6; //6 dala hua h
+  static int iosAppVersion = 4; //
+  //----------
   static String baseURL1 = "https://www.espsofttechnologies.com/stepApi/user";
   static String baseURL2 = "https://www.espsofttechnologies.com/api";
 
@@ -72,7 +67,10 @@ class DioAPI {
       "https://metamask.app.link/dapp/espsofttechnologies.com/stepmint/mintingDetail.html?data=";
 
   // -------========------------- SERVER-2 ----For Publish ------------------ API URL
-
+// live
+  // static int androidAppVersion = 10; //date -10-4-24
+  // static int iosAppVersion = 10; //date -10-4-24
+  // // -------------
   // static String baseURL1 = "https://stepmint.io/stepApi/user";
   // static String baseURL2 = "https://mrmint.io/api";
 
