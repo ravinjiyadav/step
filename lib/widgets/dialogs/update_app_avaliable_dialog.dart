@@ -1,5 +1,3 @@
-import 'dart:io';
-
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
@@ -45,7 +43,7 @@ Future<bool> showdialogUpdateAppAvilable(
             ),
             actionsAlignment: MainAxisAlignment.center,
             actions: <Widget>[
-              Platform.isAndroid == false
+              deviceTypeIsIos()
                   ? Container()
                   : Button(
                       onPressed: () async {

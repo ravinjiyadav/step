@@ -89,9 +89,9 @@ Widget messageViewBox(
                           ),
                           linkStyle: TextStyle(
                               fontSize: 15.sp,
-                              fontWeight: FontWeight.w500,
+                              color: Colors.white,
                               decoration: TextDecoration.underline,
-                              decorationColor: Colors.blueAccent,
+                              decorationColor: Colors.white,
                               decorationThickness: 1.5.sp),
                           options: LinkifyOptions(humanize: false),
                         ),

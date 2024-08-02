@@ -1,17 +1,17 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
-import 'package:step_app/screens/auth/signup_android_users/signup_controller.dart';
-import 'package:step_app/screens/auth/signup_android_users/signup_widgets.dart';
+import 'package:step_app/screens/auth/login_signup_android_user/signup_android/signup_android_controller.dart';
+import 'package:step_app/screens/auth/login_signup_android_user/signup_android/signup_android_widgets.dart';
 import 'package:step_app/utilities/color_utility.dart';
 import 'package:step_app/utilities/const_funtions.dart';
 import 'package:step_app/utilities/image_utility.dart';
 import 'package:step_app/utilities/text_size_utility.dart';
 import 'package:step_app/widgets/no_data_found.dart';
 
-class SignUpSceen extends StatelessWidget {
-  SignUpSceen({Key? key}) : super(key: key);
-  final SignUpController controller = Get.find();
+class SignUpAndroidScreen extends StatelessWidget {
+  SignUpAndroidScreen({Key? key}) : super(key: key);
+  final SignUpAndoridController controller = Get.find();
   @override
   Widget build(BuildContext context) {
     return GestureDetector(

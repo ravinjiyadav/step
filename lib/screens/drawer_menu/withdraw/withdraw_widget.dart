@@ -291,6 +291,11 @@ Widget amountField(WithdrawController controller) {
 
                   suffixIcon: InkWell(
                     onTap: () {
+                      if (getDoubleFromString(
+                              controller.getAvalibleBalance()) <=
+                          0) {
+                        return;
+                      }
                       controller.amountcontroller.text =
                           controller.getAvalibleBalance();
                       controller.maxBtnClick(controller.amountcontroller.text);

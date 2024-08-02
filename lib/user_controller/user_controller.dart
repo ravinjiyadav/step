@@ -21,7 +21,7 @@ class UserController extends GetxController {
     if (allreadyLogin) {
       await getUserData();
     } else {
-      Routes.connectWalletScreen(); // login
+      Routes.loginAndroidScreen(); // login
     }
   }
 
@@ -102,12 +102,9 @@ class UserController extends GetxController {
     DatabaseHelper databaseHelper = DatabaseHelper();
     await databaseHelper.deleteAllRecords();
 
-
-    Routes.connectWalletScreen(); // login
+    Routes.loginAndroidScreen(); // login
     if (isTostShow) {
       CommonMethod.showSuccessToast(msg: msg, isSuccess: false);
     }
   }
-
-
 }

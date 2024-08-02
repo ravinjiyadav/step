@@ -10,7 +10,7 @@ import 'package:step_app/user_controller/user_controller.dart';
 import 'package:step_app/utilities/common_method.dart';
 import 'package:step_app/utilities/const_funtions.dart';
 
-class SignUpController extends GetxController {
+class SignUpAndoridController extends GetxController {
   RxString walletAddress = "".obs;
   @override
   void onInit() {
@@ -136,7 +136,7 @@ class SignUpController extends GetxController {
     } else {
       // showdialogApiError(res["msg"]);
       // user not register
-      Routes.signUpSceen(metamaskAddress);
+      Routes.signUpAndroidScreen(metamaskAddress);
     }
     isLoading.value = false;
   }

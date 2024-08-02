@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:step_app/routes/app_routes.dart';
-import 'package:step_app/screens/auth/signup_android_users/signup_controller.dart';
+import 'package:step_app/screens/auth/login_signup_android_user/signup_android/signup_android_controller.dart';
 import 'package:step_app/utilities/const_funtions.dart';
 import 'package:step_app/utilities/image_utility.dart';
 import 'package:step_app/utilities/style_utility.dart';
@@ -39,7 +39,7 @@ Widget signupHeaderText() {
 //     ],
 //   );
 // }
-Widget pleaseConnectWithMetamaskBtn(SignUpController controller) {
+Widget pleaseConnectWithMetamaskBtn(SignUpAndoridController controller) {
   return Container(
     margin: EdgeInsets.symmetric(horizontal: 20.w),
     padding: EdgeInsets.symmetric(horizontal: 0, vertical: 5.h),
@@ -55,14 +55,14 @@ Widget pleaseConnectWithMetamaskBtn(SignUpController controller) {
         ),
         sizedboxWidth(5),
         textButtonCustom(" Disconnect Wallet ", onPressed: () {
-          Routes.connectWalletScreen();
+          Routes.loginAndroidScreen();
         })
       ],
     ),
   );
 }
 
-Widget emailTextFieldSignup(SignUpController controller) {
+Widget emailTextFieldSignup(SignUpAndoridController controller) {
   return SimpleTextField(
       inputTextHeader: "Email Address",
 
@@ -73,7 +73,7 @@ Widget emailTextFieldSignup(SignUpController controller) {
       hintText: "Enter Your Email Address");
 }
 
-Widget connectedWalletTextFieldSignup(SignUpController controller) {
+Widget connectedWalletTextFieldSignup(SignUpAndoridController controller) {
   return SimpleTextField(
       inputTextHeader: "Connected Wallet",
 
@@ -108,7 +108,7 @@ Widget connectedWalletTextFieldSignup(SignUpController controller) {
 //       hintText: "Enter Confirm Password");
 // }///
 
-Widget referralIdTextFieldSignUp(SignUpController controller) {
+Widget referralIdTextFieldSignUp(SignUpAndoridController controller) {
   return SimpleTextField(
       inputTextHeader: "Referral Id(Optional)",
       // star: false,
@@ -118,7 +118,7 @@ Widget referralIdTextFieldSignUp(SignUpController controller) {
       hintText: "Eg. 0x0000000000");
 }
 
-Widget connectWalletBtnSignup(SignUpController controller) {
+Widget connectWalletBtnSignup(SignUpAndoridController controller) {
   return CustomButton(
     buttonText: "Submit",
     onTap: () async {

@@ -180,3 +180,22 @@ String? restrictSpecialChar(value) {
   }
   return null;
 }
+
+String? validateMobile(value) {
+  if (value.isEmpty) {
+    return 'Mobile number is required';
+  }
+  // else if (value.length < 9) {
+  //   return 'Mobile Number at least 9 char';
+  // } else if (value.length > 10) {
+  //   return 'Mobile Number Invalid';
+  // }
+  return null;
+}
+
+String? validateAddressName(value) {
+  if (value.isEmpty) {
+    return 'Address is Required.';
+  }
+  return null;
+}

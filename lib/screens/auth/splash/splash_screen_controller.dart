@@ -12,6 +12,8 @@ import 'package:step_app/networking/uitil_function.dart';
 import 'package:step_app/user_controller/user_controller.dart';
 import 'package:step_app/widgets/dialogs/update_app_avaliable_dialog.dart';
 
+import '../../../utilities/const_funtions.dart';
+
 class SplashScreenController extends GetxController {
   @override
   void onInit() {
@@ -29,12 +31,12 @@ class SplashScreenController extends GetxController {
   Future<void> newVersionCustomCheck() async {
     isLoading.value = true;
 
-    final Map<String, dynamic> rawData = Platform.isAndroid
-        ? {
+    final Map<String, dynamic> rawData = deviceTypeIsIos()
+        ? {"id": DioAPI.appId, "ios_version": DioAPI.iosAppVersion}
+        : {
             "id": DioAPI.appId,
             "android_version": DioAPI.androidAppVersion,
-          }
-        : {"id": DioAPI.appId, "ios_version": DioAPI.iosAppVersion};
+          };
 
     final Map res = await NetworkCalls.applicationstopflag(rawData);
 

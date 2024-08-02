@@ -1,6 +1,4 @@
 // ignore_for_file: avoid_print
-
-import 'dart:io';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:step_app/networking/network_calls.dart';
@@ -64,7 +62,7 @@ class HelpSupportController extends GetxController {
       "text": messageController.text.trim(),
       "image": imagePart,
       "video": videoPart,
-      "mobile_type": Platform.isAndroid ? 'android' : "ios",
+      "mobile_type": deviceTypeIsIos() ? "ios" : 'android',
       "mobile_detail": deviceNameController.text.trim(),
     };
     printDebugCustom('rawData-->$rawData');

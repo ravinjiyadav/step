@@ -2,16 +2,16 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
-import 'package:step_app/screens/auth/connect%20wallet/connectwallet_controller.dart';
-import 'package:step_app/screens/auth/connect%20wallet/connectwallet_widgets.dart';
+import 'package:step_app/screens/auth/login_signup_android_user/login_android/login_android_controller.dart';
+import 'package:step_app/screens/auth/login_signup_android_user/login_android/login_android_widgets.dart';
 import 'package:step_app/utilities/const_funtions.dart';
 import 'package:step_app/utilities/image_utility.dart';
 import 'package:step_app/widgets/no_data_found.dart';
 
-class ConnectWalletScreen extends StatelessWidget with LoginScreenWidgets {
-  ConnectWalletScreen({super.key});
+class LoginAndroidScreen extends StatelessWidget with LoginScreenWidgets {
+  LoginAndroidScreen({super.key});
 
-  final ConnectWalletController controller = Get.find();
+  final LoginAndroidController controller = Get.find();
 
   @override
   Widget build(BuildContext context) {

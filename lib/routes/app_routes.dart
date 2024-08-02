@@ -2,7 +2,7 @@
 import 'package:get/get.dart';
 import 'package:step_app/bindings/bottom_nav_bar_binding.dart';
 import 'package:step_app/bindings/chat_bindings.dart';
-import 'package:step_app/bindings/connectwallet_binding.dart';
+import 'package:step_app/bindings/login_android_binding.dart';
 import 'package:step_app/bindings/deposit_bindings.dart';
 import 'package:step_app/bindings/edit_profile_binding.dart';
 import 'package:step_app/bindings/faq_binding.dart';
@@ -14,7 +14,6 @@ import 'package:step_app/bindings/nft_detail_binding.dart';
 import 'package:step_app/bindings/rewarl_level_binding.dart';
 import 'package:step_app/bindings/select_country_binding.dart';
 import 'package:step_app/bindings/drawer_menu_bindings.dart';
-import 'package:step_app/bindings/signup_binding.dart';
 import 'package:step_app/bindings/splash_binding.dart';
 import 'package:step_app/bindings/step_reward_history_bindings.dart';
 import 'package:step_app/bindings/subscription_bindings.dart';
@@ -24,9 +23,9 @@ import 'package:step_app/bindings/webview_buinding.dart';
 import 'package:step_app/bindings/withdraw_bindings.dart';
 import 'package:step_app/models/nftpackage_model.dart';
 import 'package:step_app/screens/auth/selectCountry/select_country_screen.dart';
-import 'package:step_app/screens/auth/signup_android_users/signup_screen.dart';
+import 'package:step_app/screens/auth/login_signup_android_user/signup_android/signup_android_screen.dart';
 import 'package:step_app/screens/bottomNavigation/bottom_navigation.dart';
-import 'package:step_app/screens/auth/connect%20wallet/connectwallet_screen.dart';
+import 'package:step_app/screens/auth/login_signup_android_user/login_android/login_android_screen.dart';
 import 'package:step_app/screens/drawer_menu/Subsciption/subscription_page.dart';
 import 'package:step_app/screens/drawer_menu/buyYouFitnessAccessories/buy_you_fitness_accessories_screen.dart';
 import 'package:step_app/screens/drawer_menu/community/community_screen.dart';
@@ -52,9 +51,9 @@ import 'package:step_app/utilities/enum.dart';
 import 'package:step_app/widgets/imagepicker/image_viewer_screen.dart';
 import 'package:step_app/widgets/imagepicker/video_viewer_screen.dart';
 import 'package:step_app/widgets/webview/webview_screen.dart';
-
 import '../bindings/change_password_bindings.dart';
 import '../bindings/login_ios_bindings.dart';
+import '../bindings/signup_android_binding.dart';
 import '../bindings/singup_ios_bindings.dart';
 import '../screens/auth/login_signup_ios_users/login_ios/login_ios_screen.dart';
 import '../screens/auth/login_signup_ios_users/signup_ios/signup_ios_screen.dart';
@@ -71,11 +70,30 @@ class Routes {
       showCupertinoParallax: true,
     ),
     GetPage(
-      name: RouteName.connectWalletScreen,
-      page: () => ConnectWalletScreen(),
+      name: RouteName.loginAndroidScreen,
+      page: () => LoginAndroidScreen(),
       popGesture: true,
-      binding: ConnectWalletBinding(),
+      binding: LoginAndroidBinding(),
       showCupertinoParallax: true,
+    ),
+    GetPage(
+      name: RouteName.signUpAndroidScreen,
+      page: () => SignUpAndroidScreen(),
+      popGesture: true,
+      binding: SignUpAndroidBinding(),
+      showCupertinoParallax: true,
+    ),
+    GetPage(
+      name: RouteName.loginIosScreen,
+      page: () => LoginIosScreen(),
+      binding: LoginIosBinding(),
+      popGesture: true,
+    ),
+    GetPage(
+      name: RouteName.signUpIosScreen,
+      page: () => SignUpIosScreen(),
+      binding: SignupIosBinding(),
+      popGesture: true,
     ),
     GetPage(
       name: RouteName.selectCountryScreen,
@@ -84,14 +102,6 @@ class Routes {
       binding: SelectCountryBinding(),
       showCupertinoParallax: true,
     ),
-    GetPage(
-      name: RouteName.signUpAndroidScreen,
-      page: () => SignUpSceen(),
-      popGesture: true,
-      binding: SignUpBinding(),
-      showCupertinoParallax: true,
-    ),
-
     GetPage(
         name: RouteName.bottomBarScreen,
         page: () => const BottomNavigationScreen(),
@@ -291,18 +301,7 @@ class Routes {
       binding: ChatBindings(),
       popGesture: true,
     ),
-    GetPage(
-      name: RouteName.loginIosScreen,
-      page: () => LoginIosScreen(),
-      binding: LoginIosBinding(),
-      popGesture: true,
-    ),
-    GetPage(
-      name: RouteName.signUpIosScreen,
-      page: () => SignUpIosScreen(),
-      binding: SignupIosBinding(),
-      popGesture: true,
-    ),
+
     GetPage(
       name: RouteName.changePasswordScreen,
       page: () => ChangePasswordScreen(),
@@ -315,8 +314,13 @@ class Routes {
     return await Get.toNamed(RouteName.splashScreen);
   }
 
-  static Future<void> connectWalletScreen() async {
-    return await Get.offAllNamed(RouteName.connectWalletScreen);
+  static Future<void> loginAndroidScreen() async {
+    return await Get.offAllNamed(RouteName.loginAndroidScreen);
+  }
+
+  static Future<void> signUpAndroidScreen(String walletAddress) async {
+    return await Get.toNamed(RouteName.signUpAndroidScreen,
+        arguments: {"walletAddress": walletAddress});
   }
 
   static Future<void> loginIosScreen() async {
@@ -329,11 +333,6 @@ class Routes {
 
   static Future<void> selectCountryScreen() async {
     return await Get.toNamed(RouteName.selectCountryScreen);
-  }
-
-  static Future<void> signUpSceen(String walletAddress) async {
-    return await Get.toNamed(RouteName.signUpAndroidScreen,
-        arguments: {"walletAddress": walletAddress});
   }
 
   static Future<void> changePasswordScreen() async {

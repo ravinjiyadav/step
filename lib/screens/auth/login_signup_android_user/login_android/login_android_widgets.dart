@@ -3,7 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter/widgets.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:step_app/routes/app_routes.dart';
-import 'package:step_app/screens/auth/connect%20wallet/connectwallet_controller.dart';
+import 'package:step_app/screens/auth/login_signup_android_user/login_android/login_android_controller.dart';
 import 'package:step_app/utilities/color_utility.dart';
 import 'package:step_app/utilities/const_funtions.dart';
 import 'package:step_app/utilities/image_utility.dart';
@@ -43,7 +43,7 @@ mixin LoginScreenWidgets {
     );
   }
 
-  Widget walletSignupBtn(ConnectWalletController controller) {
+  Widget walletSignupBtn(LoginAndroidController controller) {
     return Column(
       children: [
         CustomButton(
@@ -60,7 +60,7 @@ mixin LoginScreenWidgets {
     );
   }
 
-  Widget checkboxTermsPolicyWidget(ConnectWalletController controller) {
+  Widget checkboxTermsPolicyWidget(LoginAndroidController controller) {
     return Row(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [

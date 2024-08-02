@@ -22,6 +22,7 @@ class SimpleTextField extends StatelessWidget {
       this.fillColor,
       this.suffixImageShow,
       this.inputTextHeader,
+      this.inputTextHeaderStyle,
       this.hintStyle,
       this.lableStyle,
       this.inputTextStyle,
@@ -41,6 +42,7 @@ class SimpleTextField extends StatelessWidget {
   final bool? enabled;
   final bool? readOnly;
   final String? inputTextHeader;
+  final TextStyle? inputTextHeaderStyle;
   final TextStyle? hintStyle;
   final TextStyle? lableStyle;
   final bool? star;
@@ -62,9 +64,10 @@ class SimpleTextField extends StatelessWidget {
                     children: [
                       Text(
                         inputTextHeader ?? "",
-                        style: StyleUtility.soraRegularWhiteTextStyle.copyWith(
-                            fontSize: TextSizeUtility.textSize16.sp,
-                            fontWeight: FontWeight.w400),
+                        style: inputTextHeaderStyle ??
+                            StyleUtility.soraRegularWhiteTextStyle.copyWith(
+                                fontSize: TextSizeUtility.textSize16.sp,
+                                fontWeight: FontWeight.w400),
                       ),
                       star == true
                           ? Text("*",

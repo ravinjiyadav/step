@@ -9,7 +9,7 @@ import 'package:step_app/user_controller/encrypt_hash.dart';
 import 'package:step_app/user_controller/user_controller.dart';
 import 'package:step_app/utilities/common_method.dart';
 
-class ConnectWalletController extends GetxController {
+class LoginAndroidController extends GetxController {
   RxBool isLoading = false.obs;
   RxBool termCondCheckBox = true.obs;
 
@@ -74,7 +74,7 @@ class ConnectWalletController extends GetxController {
       // user not register
 
       if ((res["status"] ?? 1) == 401) {
-        Routes.signUpSceen(metamaskAddress);
+        Routes.signUpAndroidScreen(metamaskAddress);
       } else {
         showdialogApiError(res["msg"] ?? "");
       }

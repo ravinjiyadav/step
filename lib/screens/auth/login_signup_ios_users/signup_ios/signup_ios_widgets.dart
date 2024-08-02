@@ -74,7 +74,7 @@ Widget pleaseConnectWithMetamaskBtn(SignUpIosController controller) {
         ),
         sizedboxWidth(5),
         textButtonCustom(" Disconnect Wallet ", onPressed: () {
-          Routes.connectWalletScreen();
+          Routes.loginAndroidScreen();
         })
       ],
     ),

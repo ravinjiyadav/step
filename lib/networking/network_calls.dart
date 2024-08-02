@@ -145,6 +145,63 @@ class NetworkCalls {
     return res;
   }
 
+  static Future<dynamic> putRequest(String path,
+      {Map<String, dynamic>? queryParam,
+      dynamic perms,
+      CancelToken? cancelToken,
+      bool isPrint = true,
+      int baseUrl = 1}) async {
+    Map res = {
+      "success": false,
+      "msg": "Something went wrong, please try again later!!!",
+    };
+
+    try {
+      bool internetConnected =
+          await connectivityPlusController.checkInternetConnection();
+
+      if (internetConnected == false) {
+        return {
+          "success": false,
+          "msg": "Please check your internet connection and try again later.",
+        };
+      }
+      final Dio? dio =
+          baseUrl == 1 ? DioAPI.getDioInstance() : DioAPI.getDioInstance2();
+      await Future.delayed(Duration(milliseconds: 50));
+
+      final Response response = await dio!.put(
+        path,
+        data: perms,
+        options: Options(
+          headers: {"authorization": _userController.userData.value.jwtToken},
+          responseType: ResponseType.json,
+          validateStatus: (int? status) {
+            return true;
+          },
+        ),
+        cancelToken: cancelToken,
+      );
+
+      if (isPrint) {
+        await isSesssionExpired(response);
+        printDebugCustom(
+            'put jwt token ==>${_userController.userData.value.jwtToken}');
+        printDebugCustom(
+            'put api path ===> ${baseUrl == 1 ? DioAPI.baseURL1 : DioAPI.baseURL2}$path, peram ==> $perms, queryParam ==> $queryParam , response ===> ${response.data}');
+      } else {
+        printDebugCustom(
+            'put api run in loop path ===> ${baseUrl == 1 ? DioAPI.baseURL1 : DioAPI.baseURL2}$path,');
+      }
+
+      res = response.data;
+    } catch (err) {
+      return res;
+    }
+
+    return res;
+  }
+
 // api call
 
   static Future<Map> privacyPolicy() async {
@@ -176,6 +233,26 @@ class NetworkCalls {
   static Future<Map> getleaderboard() async {
     const String path = "/getleaderboard";
     return await getRequest(path);
+  }
+
+  static Future<Map> getOtp() async {
+    const String path = "/getOtp";
+    return await getRequest(path);
+  }
+
+  static Future<Map> ldpOneUpdate(Map<String, dynamic> data) async {
+    const String path = "/ldpUpdate";
+    return await putRequest(path, perms: jsonEncode(data));
+  }
+
+  static Future<Map> getLdp2Users() async {
+    const String path = "/getLdp2Users";
+    return await getRequest(path);
+  }
+
+  static Future<Map> ldpTwoUpdate(Map<String, dynamic> data) async {
+    const String path = "/ldp2Update";
+    return await putRequest(path, perms: jsonEncode(data));
   }
 
   static Future<Map> referraluserlist() async {

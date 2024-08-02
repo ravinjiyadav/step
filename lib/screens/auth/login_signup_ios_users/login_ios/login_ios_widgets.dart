@@ -12,7 +12,7 @@ import '../../../../widgets/buttons/button.dart';
 import '../../../../widgets/buttons/custom_button.dart';
 import '../../../../widgets/no_data_found.dart';
 import '../../../../widgets/textfield/validations_field.dart';
-import '../../connect wallet/connectwallet_controller.dart';
+import '../../login_signup_android_user/login_android/login_android_controller.dart';
 import 'login_ios_controller.dart';
 
 Widget loginHeaderText() {
@@ -127,7 +127,7 @@ Widget forgotpasswordBtn() {
 
 //   User not login dialog
 Future<bool> showdialogForgotPassword() async {
-  final ConnectWalletController connectWalletController = Get.find();
+  final LoginAndroidController loginAndroidController = Get.find();
   final showPopUp = await showDialog(
     context: Get.context!,
     barrierDismissible: false,
@@ -188,15 +188,8 @@ Future<bool> showdialogForgotPassword() async {
                 actions: <Widget>[
                   Button(
                     onPressed: () async {
-                      // Get.back();
-
-                      final ConnectWalletController connectWalletController =
-                          Get.find();
-
-                      await connectWalletController
+                      await loginAndroidController
                           .connectWalletAndroidBtnClick();
-
-                      // Routes.connectWalletScreenBack();
                     },
                     buttonName: 'Connect Wallet',
                     btnWidth: getWidth(0.37),
@@ -206,7 +199,7 @@ Future<bool> showdialogForgotPassword() async {
                   ),
                 ],
               ),
-              Obx(() => connectWalletController.isLoading.value
+              Obx(() => loginAndroidController.isLoading.value
                   ? circleProgressIndCustomDialogBehv()
                   : Container())
             ],
