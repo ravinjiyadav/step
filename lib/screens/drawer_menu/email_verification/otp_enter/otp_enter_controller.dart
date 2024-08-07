@@ -2,7 +2,6 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import '../../../../networking/network_calls.dart';
 import '../../../../networking/uitil_function.dart';
-import '../../../../routes/app_routes.dart';
 import '../../../../utilities/common_method.dart';
 import '../../../../utilities/const_funtions.dart';
 
@@ -39,7 +38,23 @@ class OtpEnterForEmailVerifyController extends GetxController {
 
     if (res["success"]) {
       CommonMethod.showSuccessToast(msg: res["msg"]);
-      Get.back();
+      // --------- do logout or update email and jwt token in local storage---
+
+      await CommonMethod.logoutApp(Get.context!, isLogoutDialogShow: false);
+
+      // GlobalController globalController = Get.find();
+      // bool isUserDataUpdated =
+      //     await globalController.reLoginForUpdateUserData();
+      // printDebugCustom('isUserDataUpdated-->$isUserDataUpdated');
+      // if (isUserDataUpdated == true) {
+      //   Get.back();
+      // } else {
+      //   // means email changed
+      //   final UserController userController = Get.find();
+      //   userController.userLogout("Please Login Again!");
+      // }
+
+      // ---------------------------------------------------------------------
     } else {
       showdialogApiError(res["msg"]);
     }
