@@ -126,8 +126,10 @@ class EditProfileController extends GetxController {
 
       if (oldEmail.value != emailController.text.trim()) {
         // means email changed
-        final UserController userController = Get.find();
-        userController.userLogout("Please Login Again!");
+        // final UserController userController = Get.find();
+        // userController.userLogout("Please Login Again!");
+
+        await CommonMethod.logoutApp(Get.context!, isLogoutDialogShow: false);
       } else {
         Routes.bottomBarScreen();
       }

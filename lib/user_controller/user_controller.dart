@@ -65,16 +65,18 @@ class UserController extends GetxController {
     Routes.bottomBarScreen();
   }
 
-  Future<void> updateEmailUserData(String email) async {
-    SharedPreferences pref = await SharedPreferences.getInstance();
-    final String userDataString = pref.getString("userData") ?? "{}";
+  // Future<void> updateEmailAndJwtTokenUserData(
+  //     String email, String jwtToken) async {
+  //   SharedPreferences pref = await SharedPreferences.getInstance();
+  //   final String userDataString = pref.getString("userData") ?? "{}";
 
-    final Map userData1 = jsonDecode(userDataString);
+  //   final Map userData1 = jsonDecode(userDataString);
 
-    userData1['email'] = email;
+  //   userData1['email'] = email;
+  //   userData1['authToken'] = jwtToken;
 
-    await setUserData(userData1);
-  }
+  //   await setUserData(userData1);
+  // }
 
   Future<void> walletConnectSetectSet(bool isMetamaskCoonect) async {
     SharedPreferences pref = await SharedPreferences.getInstance();
