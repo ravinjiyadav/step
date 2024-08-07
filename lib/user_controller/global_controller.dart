@@ -1,10 +1,5 @@
 import 'package:get/get.dart';
 
-import '../networking/dio_api.dart';
-import '../networking/network_calls.dart';
-import 'encrypt_hash.dart';
-import 'user_controller.dart';
-
 class GlobalController extends GetxController {
   // Future<double> getUserBalance() async {
   //   final Map res = await NetworkCalls.userprofile();

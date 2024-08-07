@@ -3,11 +3,13 @@ import 'package:get/get.dart';
 import 'package:step_app/models/withdraw_model.dart';
 import 'package:step_app/networking/network_calls.dart';
 import 'package:step_app/networking/uitil_function.dart';
+import 'package:step_app/routes/app_routes.dart';
 import 'package:step_app/screens/drawer_menu/wallet/wallet_controller.dart';
 import 'package:step_app/user_controller/user_controller.dart';
 import 'package:step_app/utilities/common_method.dart';
 import 'package:step_app/utilities/const_funtions.dart';
 import '../../../models/dropdown_model.dart';
+import '../email_verification/email_not_verified_dialog.dart';
 
 class WithdrawController extends GetxController {
   RxBool isLoading = false.obs;
@@ -105,11 +107,13 @@ class WithdrawController extends GetxController {
     return balanceAvaliable.value;
   }
 
+// --------- MAX BUTTON CLICK ---------------
   maxBtnClick(String value) {
     recievedAmount.value =
         getPercentRemaingAmount(getDoubleFromString(value), 3);
   }
 
+// --------- WITHDRAW BUTTON CLICK ---------------
   TextEditingController withdrawAddressController = TextEditingController();
   TextEditingController amountcontroller = TextEditingController();
 
@@ -129,6 +133,19 @@ class WithdrawController extends GetxController {
           msg: "Insufficient funds in your Wallet", isSuccess: false);
       return;
     }
+
+    // ---- check is verify email -----------
+    bool checkIsEmailVerifed = await checkIsEmailVerify();
+    printDebugCustom('checkIsEmailVerifed-->$checkIsEmailVerifed');
+    if (checkIsEmailVerifed == false) {
+      bool emailVerifyProcessStartNow = await showdialogEmailNotVerified();
+
+      if (emailVerifyProcessStartNow == true) {
+        Routes.emailEnterForVerifyScreen();
+      }
+      return;
+    }
+    // ------------------------------------------
 
     isWithdrawLoading.value = true;
     final Map<String, dynamic> rawData = {
@@ -153,6 +170,22 @@ class WithdrawController extends GetxController {
       showdialogApiError(res["msg"]);
     }
     isWithdrawLoading.value = false;
+  }
+
+  // --------------- CHECK IS EMAIL VERIFY API ---------
+  Future<bool> checkIsEmailVerify() async {
+    isWithdrawLoading.value = true;
+    final Map<String, dynamic> rawData = {};
+    final Map res = await NetworkCalls.getEmailVerifyStatus(rawData);
+    isWithdrawLoading.value = false;
+    if (res["success"]) {
+      Map data = res["data"] ?? {};
+      int isEmailVerify = data["is_email_verify"] ?? 0;
+      printDebugCustom('isEmailVerify-->$isEmailVerify');
+      return isEmailVerify == 1 ? true : false;
+    }
+    return false;
+    // return false;
   }
 
   resetVariable() {

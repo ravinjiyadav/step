@@ -68,7 +68,7 @@ String getHourFromMinute(double min) {
 
 printDebugCustom(dynamic text) {
   if (kDebugMode) {
-    // print(text.toString());
+    //  print("printVk --> $text");
   }
 }
 
