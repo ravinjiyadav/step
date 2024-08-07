@@ -23,7 +23,7 @@ class DioAPI {
   static int androidAppVersion = 12; //11-20july2024, 10 - date -10-4-24
   static int iosAppVersion = 12; //11-20july2024, 10 - date -10-4-24
 
-  static EnumCurrentServer currentServer = EnumCurrentServer.testingNoSqlNew;
+  static EnumCurrentServer currentServer = EnumCurrentServer.testing;
 
   // -------------------------- SERVER URLS GET ----------------------------
   static String baseURL1 = ServerUrls.getApiBaseUrl1();
