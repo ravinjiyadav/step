@@ -1,0 +1,68 @@
+import 'package:flutter/material.dart';
+import 'package:get/get.dart';
+import '../../../../networking/network_calls.dart';
+import '../../../../networking/uitil_function.dart';
+import '../../../../routes/app_routes.dart';
+import '../../../../utilities/common_method.dart';
+import '../../../../utilities/const_funtions.dart';
+
+class OtpEnterForEmailVerifyController extends GetxController {
+  RxBool isLoading = false.obs;
+  RxString emailEnterByUser = "".obs;
+
+  // ----------- 2. OTP Enter Page ------------
+  RxBool isLoadingStack = false.obs;
+  TextEditingController otpController = TextEditingController();
+
+  @override
+  void onInit() {
+    super.onInit();
+    emailEnterByUser.value = Get.arguments["emailEnter"] ?? "";
+  }
+
+  Future<void> verifyOtpBtnClick() async {
+    if (otpController.text.trim().length != 4) {
+      showdialogApiError("Please fill otp");
+      return;
+    }
+
+    await removeFocusTwo();
+
+    isLoading.value = true;
+
+    final Map<String, dynamic> rawData = {
+      "email": emailEnterByUser.value,
+      "otp": otpController.text.trim(),
+    };
+
+    final Map res = await NetworkCalls.verifyEmailAndOtp(rawData);
+
+    if (res["success"]) {
+      CommonMethod.showSuccessToast(msg: res["msg"]);
+      Get.back();
+    } else {
+      showdialogApiError(res["msg"]);
+    }
+    isLoading.value = false;
+  }
+
+  // --------------- RESEND OTP ---------------------
+  Future<void> reSendOtpBtnClick() async {
+    await removeFocusTwo();
+
+    isLoadingStack.value = true;
+
+    final Map<String, dynamic> rawData = {
+      "email": emailEnterByUser.value,
+    };
+
+    final Map res = await NetworkCalls.sendEmailOtp(rawData);
+
+    if (res["success"]) {
+      CommonMethod.showSuccessToast(msg: "OTP Resent");
+    } else {
+      showdialogApiError(res["msg"]);
+    }
+    isLoadingStack.value = false;
+  }
+}

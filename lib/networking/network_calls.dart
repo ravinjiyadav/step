@@ -481,6 +481,21 @@ class NetworkCalls {
     return await postRequest(path, perms: jsonEncode(data));
   }
 
+  static Future<Map> getEmailVerifyStatus(Map<String, dynamic> data) async {
+    const String path = "/verifyEmailStatus";
+    return await postRequest(path, perms: jsonEncode(data));
+  }
+
+  static Future<Map> sendEmailOtp(Map<String, dynamic> data) async {
+    const String path = "/sendEmailOtp";
+    return await postRequest(path, perms: jsonEncode(data));
+  }
+
+  static Future<Map> verifyEmailAndOtp(Map<String, dynamic> data) async {
+    const String path = "/verifyEmailAndOtp";
+    return await postRequest(path, perms: jsonEncode(data));
+  }
+
 // static Future<Map> updateUserProfile(Map<String, dynamic> data) async {
 //   const String path = "/UpdateUserProfile";
 //   return await postRequest(path, perms: FormData.fromMap(data));

@@ -52,12 +52,15 @@ import 'package:step_app/widgets/imagepicker/image_viewer_screen.dart';
 import 'package:step_app/widgets/imagepicker/video_viewer_screen.dart';
 import 'package:step_app/widgets/webview/webview_screen.dart';
 import '../bindings/change_password_bindings.dart';
+import '../bindings/email_verification_bindings.dart';
 import '../bindings/login_ios_bindings.dart';
 import '../bindings/signup_android_binding.dart';
 import '../bindings/singup_ios_bindings.dart';
 import '../screens/auth/login_signup_ios_users/login_ios/login_ios_screen.dart';
 import '../screens/auth/login_signup_ios_users/signup_ios/signup_ios_screen.dart';
 import '../screens/drawer_menu/change_password/change_password_screen.dart';
+import '../screens/drawer_menu/email_verification/email_enter/email_enter_screen.dart';
+import '../screens/drawer_menu/email_verification/otp_enter/otp_enter_screen.dart';
 import '../screens/drawer_menu/stepRewardHistory/step_reward_history_screen.dart';
 
 class Routes {
@@ -308,6 +311,18 @@ class Routes {
       binding: ChangePasswordBindings(),
       popGesture: true,
     ),
+    GetPage(
+      name: RouteName.emailEnterForVerifyScreen,
+      page: () => EmailEnterForVerifyScreen(),
+      binding: EmailEnterForVerifyBindings(),
+      popGesture: true,
+    ),
+    GetPage(
+      name: RouteName.otpEnterForVerifyScreen,
+      page: () => OtpEnterForVerifyScreen(),
+      binding: OtpEnterForVerifyBindings(),
+      popGesture: true,
+    ),
   ];
 
   static Future<void> splashScreen() async {
@@ -462,5 +477,14 @@ class Routes {
       "ticketNumber": ticketNumber,
       "isChatSupportClosed": isChatSupportClosed
     });
+  }
+
+  static Future<void> emailEnterForVerifyScreen() async {
+    return await Get.toNamed(RouteName.emailEnterForVerifyScreen);
+  }
+
+  static Future<void> otpEnterForVerifyScreen(String emailEnter) async {
+    return await Get.offNamed(RouteName.otpEnterForVerifyScreen,
+        arguments: {"emailEnter": emailEnter});
   }
 }
