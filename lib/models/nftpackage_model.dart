@@ -14,8 +14,8 @@ class NftPackageModel {
   NftPackageModel();
 
   NftPackageModel.fromMap(Map data) {
-    _id = apiPeramInt(data['id']);
-    _editionTypeId = apiPeramInt(data['editionTypeId']);
+    _id = apiPeramIntId(data['id']);
+    _editionTypeId = apiPeramIntId(data['editionTypeId']);
     _name = apiPeramString(data['name']);
     _image = apiPeramString(data['image']);
     _price = apiPeramString(data['price']);

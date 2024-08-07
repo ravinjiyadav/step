@@ -11,10 +11,10 @@ class UserModel {
   UserModel();
 
   UserModel.fromMap(Map data, bool allreadyLogin) {
-    _userId = apiPeramInt(data['id']);
+    _userId = apiPeramIntId(data['id']);
     _email = apiPeramString(data['email']);
     _bnbAddress = apiPeramString(data['bnb_address']);
-    _countryId = apiPeramInt(data['country']);
+    _countryId = apiPeramIntId(data['country']);
 
     _jwtToken = apiPeramString(data['authToken']);
     _allreadyLogin = allreadyLogin;

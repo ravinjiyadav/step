@@ -15,8 +15,8 @@ class TicketRaisedHistoryModel {
 
   TicketRaisedHistoryModel();
   TicketRaisedHistoryModel.fromMap(Map data) {
-    _id = apiPeramInt(data['id']);
-    _userId = apiPeramInt(data['user_id']);
+    _id = apiPeramIntId(data['id']);
+    _userId = apiPeramIntId(data['user_id']);
     _ticketNumber = apiPeramNumber(data['ticket_number']);
     _title = apiPeramString(data['title']);
     _description = apiPeramString(data['description']);

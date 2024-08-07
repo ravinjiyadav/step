@@ -15,9 +15,9 @@ class WalletHistoryDepoWithModel {
   WalletHistoryDepoWithModel();
 
   WalletHistoryDepoWithModel.fromMap(Map data) {
-    _id = apiPeramInt(data['id']);
+    _id = apiPeramIntId(data['id']);
     _txnType = apiPeramString(data['txnType']);
-    _userId = apiPeramInt(data['user_id']);
+    _userId = apiPeramIntId(data['user_id']);
 
     _usdAmount = apiPeramString(data['usd_amount']);
     _time = apiPeramString(data['time']);

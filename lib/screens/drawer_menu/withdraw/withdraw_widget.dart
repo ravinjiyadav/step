@@ -17,6 +17,7 @@ import 'package:step_app/widgets/no_data_found.dart';
 import 'package:step_app/widgets/textfield/validations_field.dart';
 
 import '../../../models/dropdown_model.dart';
+import '../../../networking/uitil_function.dart';
 
 Widget withdrawContainer(WithdrawController controller) {
   return Form(
@@ -291,8 +292,7 @@ Widget amountField(WithdrawController controller) {
 
                   suffixIcon: InkWell(
                     onTap: () {
-                      if (getDoubleFromString(
-                              controller.getAvalibleBalance()) <=
+                      if (apiPeramDouble(controller.getAvalibleBalance()) <=
                           0) {
                         return;
                       }

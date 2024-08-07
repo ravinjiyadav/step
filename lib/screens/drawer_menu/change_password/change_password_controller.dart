@@ -3,9 +3,9 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import '../../../../networking/network_calls.dart';
-import '../../../../networking/uitil_function.dart';
 import '../../../../utilities/common_method.dart';
 import '../../../../utilities/const_funtions.dart';
+import '../../../networking/common_show_dialogs.dart';
 
 class ChangePasswordController extends GetxController {
   RxBool isLoading = false.obs;

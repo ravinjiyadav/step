@@ -1,10 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:step_app/utilities/common_method.dart';
-
 import '../../../../helper/database_helper.dart';
+import '../../../../networking/common_show_dialogs.dart';
 import '../../../../networking/network_calls.dart';
-import '../../../../networking/uitil_function.dart';
 import '../../../../routes/app_routes.dart';
 import '../../../../user_controller/user_controller.dart';
 import '../../../../utilities/const_funtions.dart';

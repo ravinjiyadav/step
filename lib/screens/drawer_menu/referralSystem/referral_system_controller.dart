@@ -5,7 +5,7 @@ import 'package:step_app/networking/dio_api.dart';
 import 'package:step_app/networking/network_calls.dart';
 import 'package:step_app/user_controller/user_controller.dart';
 import 'package:share_plus/share_plus.dart';
-import 'package:step_app/utilities/const_funtions.dart';
+import '../../../networking/uitil_function.dart';
 
 class ReferralSystemController extends GetxController {
   RxBool isLoading = false.obs;
@@ -48,7 +48,7 @@ class ReferralSystemController extends GetxController {
             ReferralHistoryModel.fromMap(d);
         referralHistoryList.add(referralHistoryModel);
         totalIncome =
-            totalIncome + getDoubleFromString(referralHistoryModel.usdAmount);
+            totalIncome + apiPeramDouble(referralHistoryModel.usdAmount);
       }
     }
 

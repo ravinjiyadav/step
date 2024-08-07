@@ -19,7 +19,7 @@ Widget generateTicketFormWidget(TicketRaiseController controller) {
   return SingleChildScrollView(
     child: Container(
       width: getWidth(),
-      padding: EdgeInsets.only(right: 8.0, left: 8.0),
+      padding: const EdgeInsets.only(right: 8.0, left: 8.0),
       decoration: BoxDecoration(
           borderRadius: BorderRadius.circular(8.0),
           gradient: LinearGradient(colors: ColorUtility.borderButtonColor)),
@@ -107,7 +107,7 @@ Widget imageUploadTicketWidget(TicketRaiseController controller) {
                               onTap: () {
                                 controller.imagePath.value = '';
                               },
-                              child: Icon(
+                              child: const Icon(
                                 Icons.cancel,
                                 color: Colors.white,
                               ),
@@ -158,7 +158,7 @@ Widget videoUploadTicketWidget(TicketRaiseController controller) {
       sizedboxheight(10),
       Container(
         // height: 48,
-        padding: EdgeInsets.all(8.0),
+        padding: const EdgeInsets.all(8.0),
         decoration: BoxDecoration(
             borderRadius: BorderRadius.circular(4.0),
             border: Border.all(color: Colors.white, width: 0.25)),

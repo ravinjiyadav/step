@@ -1,9 +1,10 @@
+// ignore_for_file: prefer_collection_literals, unnecessary_new, unnecessary_this
+
 class StopWalkModel {
   bool? success;
   int? status;
   String? msg;
   int? epoch;
-
 
   StopWalkModel({this.success, this.status, this.msg, this.epoch});
 
@@ -12,7 +13,6 @@ class StopWalkModel {
     status = json['status'];
     msg = json['msg'];
     epoch = json['epoch'];
-
   }
 
   Map<String, dynamic> toJson() {

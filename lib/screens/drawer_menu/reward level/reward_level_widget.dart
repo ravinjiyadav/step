@@ -18,7 +18,7 @@ Widget rewardLevelListview(RewardlevelController controller) {
               itemBuilder: (context, i) {
                 RewardLevelModel data = controller.rewardLevelList[i];
                 return Container(
-                  padding: EdgeInsets.all(8.0),
+                  padding: const EdgeInsets.all(8.0),
                   margin: EdgeInsets.only(top: 10.0, left: 16.w, right: 16.w),
                   decoration: BoxDecoration(
                       border: Border.all(color: Colors.white.withOpacity(0.2)),

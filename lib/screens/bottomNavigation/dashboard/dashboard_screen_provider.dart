@@ -5,18 +5,16 @@ import 'dart:async';
 import 'package:flutter/material.dart';
 import 'package:flutter_background_service/flutter_background_service.dart';
 import 'package:get/get.dart';
-import 'package:intl/intl.dart';
 import 'package:pedometer/pedometer.dart';
 import 'package:permission_handler/permission_handler.dart';
 import 'package:step_app/helper/database_helper.dart';
 import 'package:step_app/logger/app_logger.dart';
 import 'package:step_app/networking/network_calls.dart';
-import 'package:step_app/networking/uitil_function.dart';
 import 'package:step_app/screens/bottomNavigation/dashboard/model/start_walk_model.dart';
 import 'package:step_app/screens/bottomNavigation/dashboard/model/verify_user_time_model.dart';
 import 'package:step_app/user_controller/user_controller.dart';
 import 'package:step_app/utilities/common_method.dart';
-import 'package:step_app/utilities/shared_preference.dart';
+import '../../../networking/common_show_dialogs.dart';
 import 'model/dashboard_data_model.dart';
 
 class DashBoardScreenProvider extends ChangeNotifier {
@@ -120,8 +118,8 @@ class DashBoardScreenProvider extends ChangeNotifier {
           'steps': stepDifference.toString()
         };
         AppLogger.logD("Update record query call");
-        AppLogger.logD("stepDifference ${stepDifference}");
-        AppLogger.logD("insertedId ${insertedId}");
+        AppLogger.logD("stepDifference $stepDifference");
+        AppLogger.logD("insertedId $insertedId");
 
         await databaseHelper.updateRecord(insertedId ?? "0", updatedValues);
       } else {
@@ -138,10 +136,10 @@ class DashBoardScreenProvider extends ChangeNotifier {
     totalSteps = await databaseHelper.getTodayTotalStepSum();
     AppLogger.logD("Total step for db $totalSteps");
 
-    List<Map<String, dynamic>> getRecord =
-        await databaseHelper.getRecordsForToday();
-    List<Map<String, dynamic>> allgetRecord =
-        await databaseHelper.getAllRecords();
+    // List<Map<String, dynamic>> getRecord =
+    //     await databaseHelper.getRecordsForToday();
+    // List<Map<String, dynamic>> allgetRecord =
+    //     await databaseHelper.getAllRecords();
 
     // AppLogger.logD("GetRecord Today $getRecord");
     // AppLogger.logD("getRecord All $allgetRecord");
@@ -385,7 +383,7 @@ class DashBoardScreenProvider extends ChangeNotifier {
   }
 
   void startWalkTimer() {
-    walkTimer = Timer.periodic(Duration(seconds: 1), (Timer timer) {
+    walkTimer = Timer.periodic(const Duration(seconds: 1), (Timer timer) {
       if (walkSeconds == 59) {
         walkSeconds = 0;
         if (walkMinutes == 59) {

@@ -1,16 +1,15 @@
 // ignore_for_file: unused_field
 
 import 'package:step_app/networking/uitil_function.dart';
-import 'package:step_app/utilities/const_funtions.dart';
 import 'package:step_app/utilities/enum.dart';
 
 class MyplanSubscription {
   String _image = "";
   String _name = "";
-  int _editionTypeId = 0;
+  int _editionTypeId = -1;
   int _isminted = 0;
   int _isclaimed = 0;
-  int _packagePlanId = 0;
+  int _packagePlanId = -1;
   String _uniqueId = '';
   String _trxHash = '';
   String _priceUSD = "";
@@ -28,9 +27,9 @@ class MyplanSubscription {
   MyplanSubscription.fromMap(Map data) {
     _image = apiPeramString(data['image']);
     _name = apiPeramString(data['name']);
-    _editionTypeId = apiPeramInt(data['editionTypeId']);
+    _editionTypeId = apiPeramIntId(data['editionTypeId']);
 
-    _packagePlanId = apiPeramInt(data['packagePlanId']);
+    _packagePlanId = apiPeramIntId(data['packagePlanId']);
     _uniqueId = apiPeramString(data['uniqueId']);
     _priceUSD = apiPeramString(data['priceUSD']);
     _priceMNT = apiPeramString(data['priceMNT']);
@@ -62,7 +61,7 @@ class MyplanSubscription {
   String get capacity => _capacity;
   String get rewardPercent => _rewardPercent;
   String get perMonthReward =>
-      (getDoubleFromString(_rewardPercent) * 31).toStringAsFixed(2);
+      (apiPeramDouble(_rewardPercent) * 31).toStringAsFixed(2);
   String get expiryDate => _expiryDate;
   String get totalRewardEarnedOnNft => _totalRewardEarnedOnNft;
   String get nftAddress => _nftAddress;

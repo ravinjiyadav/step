@@ -15,8 +15,8 @@ class LdpQualifierModel {
   LdpQualifierModel();
 
   LdpQualifierModel.fromMap(Map data) {
-    _id = apiPeramInt(data['id']);
-    _ldpId = apiPeramInt(data['ldpId']);
+    _id = apiPeramIntId(data['id']);
+    _ldpId = apiPeramIntId(data['ldpId']);
     _isAttending = apiPeramNumber(data['isAttending']);
     _otp = apiPeramNumber(data['otp']);
     _mobile = apiPeramString(data['mobile']);

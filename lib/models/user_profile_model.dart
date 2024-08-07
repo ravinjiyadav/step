@@ -19,7 +19,7 @@ class UserProfileModel {
   UserProfileModel.fromMap(Map data) {
     _mainBalance = apiPeramNumber(data['main_balance']);
 
-    _userId = apiPeramInt(data['id']);
+    _userId = apiPeramIntId(data['id']);
     _bnbAddress = apiPeramString(data['bnb_address']);
     _firstName = apiPeramString(data['first_name']);
     _lastName = apiPeramString(data['last_name']);

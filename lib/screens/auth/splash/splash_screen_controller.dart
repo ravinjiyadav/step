@@ -1,17 +1,15 @@
 // ignore_for_file: avoid_print
 
 import 'dart:async';
-import 'dart:io';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:get/get.dart';
 import 'package:step_app/models/version_check_model.dart';
 import 'package:step_app/networking/dio_api.dart';
 import 'package:step_app/networking/network_calls.dart';
-import 'package:step_app/networking/uitil_function.dart';
 import 'package:step_app/user_controller/user_controller.dart';
 import 'package:step_app/widgets/dialogs/update_app_avaliable_dialog.dart';
-
+import '../../../networking/common_show_dialogs.dart';
 import '../../../utilities/const_funtions.dart';
 
 class SplashScreenController extends GetxController {
@@ -61,7 +59,6 @@ class SplashScreenController extends GetxController {
   // ----------------------------------------
 
   Future<void> _redirect(timemillisecond) async {
-    // timer = Timer(
     Timer(
       Duration(milliseconds: timemillisecond),
       () async {
@@ -78,11 +75,5 @@ class SplashScreenController extends GetxController {
         await userController.alreadyLoginCheck();
       },
     );
-  }
-
-  @override
-  void onClose() {
-    super.onClose();
-    // timer?.cancel();
   }
 }

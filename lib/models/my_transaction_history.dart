@@ -1,21 +1,21 @@
 import 'package:step_app/networking/uitil_function.dart';
 
 class MyTransactionHistory {
-  int _userId = 0;
-  int _packagePlanId = 0;
+  int _userId = -1;
+  int _packagePlanId = -1;
   String _priceUSD = '';
   String _priceMNT = '';
   String _dateTime = '';
-  int _editionTypeId = 0;
+  int _editionTypeId = -1;
   String _name = '';
   String _image = '';
 
   MyTransactionHistory();
 
   MyTransactionHistory.fromMap(Map data) {
-    _userId = apiPeramInt(data['userId']);
-    _packagePlanId = apiPeramInt(data['packagePlanId']);
-    _editionTypeId = apiPeramInt(data['editionTypeId']);
+    _userId = apiPeramIntId(data['userId']);
+    _packagePlanId = apiPeramIntId(data['packagePlanId']);
+    _editionTypeId = apiPeramIntId(data['editionTypeId']);
     _priceUSD = apiPeramString(data['priceUSD']);
     _priceMNT = apiPeramString(data['priceMNT']);
     _dateTime = apiPeramString(data['datetime']);

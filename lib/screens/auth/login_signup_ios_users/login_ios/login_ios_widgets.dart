@@ -52,9 +52,6 @@ Widget passwordTextFieldLoginEmail(LoginIosController controller) {
         obscureTextPass: controller.obscureTextPass.value,
         onPrefixIconTap: () {
           controller.obscureTextPass.value = !controller.obscureTextPass.value;
-
-          print(
-              'controller.passwordController-->${controller.passwordController.text}');
         },
 // inputFormatter: [
 //         FilteringTextInputFormatter.deny(RegExp(r'/[`*":\\{}]/')),

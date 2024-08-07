@@ -14,9 +14,9 @@ class Preference {
   }
 
   static const String _walkId = "walkId";
-  static const String _totalStep = "_totalStep";
-  static const String _lastWalkSync = "lastWalkSync";
-  static const String _startTime = "_startTime";
+  // static const String _totalStep = "_totalStep";
+  // static const String _lastWalkSync = "lastWalkSync";
+  // static const String _startTime = "_startTime";
 
   static seWalkId(int value) async {
     _pref?.setInt(_walkId, value);

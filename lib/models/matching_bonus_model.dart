@@ -1,10 +1,9 @@
 // Team List
 
 import 'package:step_app/networking/uitil_function.dart';
-import 'package:step_app/utilities/const_funtions.dart';
 
 class MatchingBonusTeamModel {
-  int _id = 0;
+  int _id = -1;
   String _email = '';
   String _createdAt = '';
   String _referredBy = '';
@@ -12,7 +11,7 @@ class MatchingBonusTeamModel {
   MatchingBonusTeamModel();
 
   MatchingBonusTeamModel.fromMap(Map data) {
-    _id = apiPeramInt(data['id']);
+    _id = apiPeramIntId(data['id']);
     _email = apiPeramString(data['email']);
     _createdAt = apiPeramString(data['created_at']);
     _referredBy = apiPeramString(data['referred_by']);
@@ -27,7 +26,7 @@ class MatchingBonusTeamModel {
 // node list
 
 class MatchingBonusNodeModel {
-  int _id = 0;
+  int _id = -1;
   String _email = '';
   String _createdAt = '';
   String _bnbAddress = '';
@@ -39,7 +38,7 @@ class MatchingBonusNodeModel {
   MatchingBonusNodeModel();
 
   MatchingBonusNodeModel.fromMap(Map data) {
-    _id = apiPeramInt(data['id']);
+    _id = apiPeramIntId(data['id']);
     _email = apiPeramString(data['email']);
     _createdAt = apiPeramString(data['created_at']);
     _bnbAddress = apiPeramString(data['bnb_address']);
@@ -86,8 +85,8 @@ class MatchingBonusHistoryModel {
   }
 
   int get userPlanId => _userPlanId;
-  String get amount => getDoubleFromString(_amount).toStringAsFixed(2);
-  String get usdAmount => getDoubleFromString(_usdAmount).toStringAsFixed(2);
+  String get amount => apiPeramDouble(_amount).toStringAsFixed(2);
+  String get usdAmount => apiPeramDouble(_usdAmount).toStringAsFixed(2);
   String get referralPercent => _referralPercent;
   String get description => _description;
   String get datetime => _datetime;

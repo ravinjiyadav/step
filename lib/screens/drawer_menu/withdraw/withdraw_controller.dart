@@ -9,6 +9,7 @@ import 'package:step_app/user_controller/user_controller.dart';
 import 'package:step_app/utilities/common_method.dart';
 import 'package:step_app/utilities/const_funtions.dart';
 import '../../../models/dropdown_model.dart';
+import '../../../networking/common_show_dialogs.dart';
 import '../email_verification/email_not_verified_dialog.dart';
 
 class WithdrawController extends GetxController {
@@ -109,8 +110,7 @@ class WithdrawController extends GetxController {
 
 // --------- MAX BUTTON CLICK ---------------
   maxBtnClick(String value) {
-    recievedAmount.value =
-        getPercentRemaingAmount(getDoubleFromString(value), 3);
+    recievedAmount.value = getPercentRemaingAmount(apiPeramDouble(value), 3);
   }
 
 // --------- WITHDRAW BUTTON CLICK ---------------
@@ -127,8 +127,8 @@ class WithdrawController extends GetxController {
     }
     removeFocusTwo();
 
-    if (getDoubleFromString(amountcontroller.text) >
-        getDoubleFromString(balanceAvaliable.value)) {
+    if (apiPeramDouble(amountcontroller.text) >
+        apiPeramDouble(balanceAvaliable.value)) {
       CommonMethod.showSuccessToast(
           msg: "Insufficient funds in your Wallet", isSuccess: false);
       return;

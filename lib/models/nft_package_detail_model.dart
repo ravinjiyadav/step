@@ -1,6 +1,5 @@
 import 'package:step_app/networking/dio_api.dart';
 import 'package:step_app/networking/uitil_function.dart';
-import 'package:step_app/utilities/const_funtions.dart';
 
 class NftPackageDetailModel {
   num _livePrice = 0;
@@ -26,8 +25,8 @@ class NftPackageDetailModel {
   NftPackageDetailModel.fromMap(Map data) {
     _livePrice = apiPeramNumber(data['live_price']);
 
-    _id = apiPeramInt(data['id']);
-    _editionTypeId = apiPeramInt(data['editionTypeId']);
+    _id = apiPeramIntId(data['id']);
+    _editionTypeId = apiPeramIntId(data['editionTypeId']);
     _name = apiPeramString(data['name']);
     _image = apiPeramString(data['image']);
     _capacity = apiPeramString(data['capacity']);
@@ -51,16 +50,16 @@ class NftPackageDetailModel {
 
   String get name => _name;
   String get image => _image == "" ? "" : DioAPI.imageBaseURLNft + _image;
-  String get capacity => getDoubleFromString(_capacity).toInt().toString();
+  String get capacity => apiPeramDouble(_capacity).toInt().toString();
   String get price => _price;
   String get priceEquivalntMnt =>
-      (getDoubleFromString(_price) / livePrice).toStringAsFixed(2);
+      (apiPeramDouble(_price) / livePrice).toStringAsFixed(2);
   String get phase1EndDate => _phase1EndDate;
   String get phase2EndDate => _phase2EndDate;
   // String get rewardPercent => _rewardPercent;
   String get rewardPercentPhase1 => _rewardPercentPhase1;
   String get perMonthReward =>
-      (getDoubleFromString(_rewardPercentPhase1) * 31).toStringAsFixed(2);
+      (apiPeramDouble(_rewardPercentPhase1) * 31).toStringAsFixed(2);
   // String get rewardPercentPhase2 => _rewardPercentPhase2;
 
   num get quantity => _quantity;
@@ -88,12 +87,12 @@ class NftPackageHistoryModel {
 
   NftPackageHistoryModel.fromMap(Map data) {
     _purchaseBy = apiPeramString(data['purchase_by']);
-    _editionTypeId = apiPeramInt(data['editionTypeId']);
+    _editionTypeId = apiPeramIntId(data['editionTypeId']);
     _name = apiPeramString(data['name']);
 
     _image = apiPeramString(data['image']);
-    _userId = apiPeramInt(data['userId']);
-    _packagePlanId = apiPeramInt(data['packagePlanId']);
+    _userId = apiPeramIntId(data['userId']);
+    _packagePlanId = apiPeramIntId(data['packagePlanId']);
 
     _uniqueId = apiPeramString(data['uniqueId']);
     _priceUSD = apiPeramString(data['priceUSD']);

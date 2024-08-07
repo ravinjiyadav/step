@@ -58,7 +58,7 @@ class UserController extends GetxController {
 
     final Map userData1 = jsonDecode(userDataString);
 
-    userData1['country'] = apiPeramInt(id);
+    userData1['country'] = apiPeramIntId(id);
 
     await setUserData(userData1);
 

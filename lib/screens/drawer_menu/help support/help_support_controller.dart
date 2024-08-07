@@ -8,6 +8,8 @@ import 'package:step_app/utilities/common_method.dart';
 import 'package:step_app/utilities/const_funtions.dart';
 import 'package:step_app/widgets/imagepicker/image_picker_controller.dart';
 
+import '../../../networking/common_show_dialogs.dart';
+
 class HelpSupportController extends GetxController {
   RxBool isLoading = false.obs;
   RxBool isLoadingImage = false.obs;

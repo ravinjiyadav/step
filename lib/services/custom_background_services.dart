@@ -1,3 +1,5 @@
+// ignore_for_file: unused_local_variable
+
 import 'dart:async';
 import 'dart:io';
 import 'dart:ui';
@@ -71,7 +73,7 @@ Future<void> initializeService() async {
     ),
   );
 
- //// we can start service here  using service.startService(); but we will start when walk is running
+  //// we can start service here  using service.startService(); but we will start when walk is running
 }
 
 // to ensure this is executed

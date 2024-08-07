@@ -1,10 +1,9 @@
 import 'package:step_app/networking/uitil_function.dart';
-import 'package:step_app/utilities/const_funtions.dart';
 
 class WithdrawStaticsModel {
-  int _isActive = -1;
+  int _isActive = 0;
   String _miningRewardMinMntWithdraw = '';
-  int _mntWithdrawPermitted = -1;
+  int _mntWithdrawPermitted = 0;
   String _mainBalance = '';
   String _stepBalance = '';
   String _mntWithdrawalFeePercent = '';
@@ -25,10 +24,8 @@ class WithdrawStaticsModel {
 
   String get miningRewardMinMntWithdraw => _miningRewardMinMntWithdraw;
   int get mntWithdrawPermitted => _mntWithdrawPermitted;
-  String get mainBalance =>
-      getDoubleFromString(_mainBalance).toStringAsFixed(2);
-  String get stepBalance =>
-      getDoubleFromString(_stepBalance).toStringAsFixed(2);
+  String get mainBalance => apiPeramDouble(_mainBalance).toStringAsFixed(2);
+  String get stepBalance => apiPeramDouble(_stepBalance).toStringAsFixed(2);
 
   String get mntWithdrawalFeePercent => _mntWithdrawalFeePercent;
 }
@@ -46,8 +43,8 @@ class WithdrawHistoryModel {
   WithdrawHistoryModel();
 
   WithdrawHistoryModel.fromMap(Map data) {
-    _id = apiPeramInt(data["id"]);
-    _userId = apiPeramInt(data["user_id"]);
+    _id = apiPeramIntId(data["id"]);
+    _userId = apiPeramIntId(data["user_id"]);
     _usdAmount = apiPeramString(data['usd_amount']);
     _time = dateTimeFormatedDMMHHMMAm(data['time']);
     _requestDate = apiPeramString(data['requestDate']);

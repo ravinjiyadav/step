@@ -49,26 +49,13 @@ double heightwithoutAppbar(context) {
       MediaQuery.of(context).padding.bottom;
 }
 
-double getDoubleFromString(String data) {
-  return (double.tryParse(data) ?? int.tryParse(data) ?? 0).toDouble();
-}
-
-num getPercentRemaingAmount(num amount, num persentFees) {
-  return getDoubleFromString(
-      ((amount * (100 - persentFees)) / 100).toStringAsFixed(2));
-}
-
 BorderRadius borderRadiuscircular(var radius) {
   return BorderRadius.circular(double.parse(radius.toString()));
 }
 
-String getHourFromMinute(double min) {
-  return (min / 60).toStringAsFixed(2);
-}
-
 printDebugCustom(dynamic text) {
   if (kDebugMode) {
-    //  print("printVk --> $text");
+    print("printVk --> $text");
   }
 }
 
@@ -290,8 +277,8 @@ Future<void> launchUrlBrowser(String url) async {
 
 /// device info
 bool deviceTypeIsIos() {
-  return Platform.isAndroid ? false : true;
-  // return true;
+  // return Platform.isAndroid ? false : true;
+  return true;
 }
 
 Future<int> deviceVersionAndroid() async {
@@ -300,8 +287,8 @@ Future<int> deviceVersionAndroid() async {
     final androidInfo = await deviceInfoPlugin.androidInfo;
     return androidInfo.version.sdkInt;
   } else {
-    IosDeviceInfo iosInfo = await DeviceInfoPlugin().iosInfo;
-    String version = iosInfo.systemVersion; // 13.1
+    // IosDeviceInfo iosInfo = await DeviceInfoPlugin().iosInfo;
+    // String version = iosInfo.systemVersion; // 13.1
     return 0;
   }
 }
@@ -391,7 +378,7 @@ Widget textValueOnlyForAddressCopyIconWidget(String address) {
       GestureDetector(
           onTap: () async {
             await Clipboard.setData(ClipboardData(text: address));
-            showToast("Copied ${address}", color: Colors.green);
+            showToast("Copied $address", color: Colors.green);
             // copied successfully
           },
           child: Icon(

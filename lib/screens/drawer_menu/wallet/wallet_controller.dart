@@ -2,8 +2,8 @@ import 'package:get/get.dart';
 import 'package:step_app/models/wallet_deposit_withdraw_history_model.dart';
 import 'package:step_app/models/wallet_statistics_model.dart';
 import 'package:step_app/networking/network_calls.dart';
-import 'package:step_app/networking/uitil_function.dart';
 import 'package:step_app/utilities/common_method.dart';
+import '../../../networking/common_show_dialogs.dart';
 
 class WalletController extends GetxController {
   String text = "0x54fee345d9d0c10b946101f758e6e3c6c4a";

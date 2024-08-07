@@ -1,7 +1,7 @@
 import 'package:step_app/networking/uitil_function.dart';
 
 class ReferralHistoryModel {
-  int _userPlanId = 0;
+  int _userPlanId = -1;
   String _amount = '';
   String _usdAmount = '';
   String _referralPercent = '';
@@ -13,7 +13,7 @@ class ReferralHistoryModel {
   ReferralHistoryModel();
 
   ReferralHistoryModel.fromMap(Map data) {
-    _userPlanId = apiPeramInt(data['userPlanId']);
+    _userPlanId = apiPeramIntId(data['userPlanId']);
     _amount = apiPeramString(data['amount']);
     _usdAmount = apiPeramString(data['usdAmount']);
     _referralPercent = apiPeramString(data['referralPercent']);
@@ -34,7 +34,7 @@ class ReferralHistoryModel {
 }
 
 class ReferralUserModel {
-  int _userId = 0;
+  int _userId = -1;
   String _email = '';
   String _bnbAddress = '';
   String _joiningDate = '';
@@ -44,7 +44,7 @@ class ReferralUserModel {
   ReferralUserModel();
 
   ReferralUserModel.fromMap(Map data) {
-    _userId = apiPeramInt(data['userId']);
+    _userId = apiPeramIntId(data['userId']);
     _email = apiPeramString(data['email']);
     _bnbAddress = apiPeramString(data['bnb_address']);
     _joiningDate = apiPeramString(data['joiningDate']);

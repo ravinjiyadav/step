@@ -4,7 +4,6 @@ import 'package:get/get.dart';
 import 'package:path/path.dart';
 import 'package:step_app/models/user_profile_model.dart';
 import 'package:step_app/networking/network_calls.dart';
-import 'package:step_app/networking/uitil_function.dart';
 import 'package:step_app/routes/app_routes.dart';
 import 'package:step_app/user_controller/user_controller.dart';
 import 'package:step_app/utilities/common_method.dart';
@@ -13,6 +12,8 @@ import 'package:step_app/widgets/imagepicker/image_picker_controller.dart';
 import 'package:dio/dio.dart' as dio;
 import 'package:mime/mime.dart';
 import 'package:http_parser/http_parser.dart';
+
+import '../../../networking/common_show_dialogs.dart';
 
 class EditProfileController extends GetxController {
   RxBool isLoading = false.obs;

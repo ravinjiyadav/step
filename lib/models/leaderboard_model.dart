@@ -2,7 +2,7 @@ import 'package:step_app/networking/dio_api.dart';
 import 'package:step_app/networking/uitil_function.dart';
 
 class LeaderBoardModel {
-  int _userId = 0;
+  int _userId = -1;
   String _firstName = '';
   String _lastName = '';
   String _profilePic = '';
@@ -12,7 +12,7 @@ class LeaderBoardModel {
   LeaderBoardModel();
 
   LeaderBoardModel.fromMap(Map data) {
-    _userId = apiPeramInt(data['user_id']);
+    _userId = apiPeramIntId(data['user_id']);
     _firstName = apiPeramString(data['first_name']);
     _lastName = apiPeramString(data['last_name']);
     _profilePic = apiPeramString(data['profile_pic']);

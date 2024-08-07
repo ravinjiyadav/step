@@ -1,7 +1,7 @@
 import 'package:get/get.dart';
 import 'package:step_app/models/matching_bonus_model.dart';
 import 'package:step_app/networking/network_calls.dart';
-import 'package:step_app/utilities/const_funtions.dart';
+import 'package:step_app/networking/uitil_function.dart';
 
 class MatchingBonusController extends GetxController {
   RxBool isLoading = false.obs;
@@ -69,8 +69,8 @@ class MatchingBonusController extends GetxController {
         MatchingBonusHistoryModel matchingBonusHistoryModel =
             MatchingBonusHistoryModel.fromMap(d);
         bonusHistoryList.add(matchingBonusHistoryModel);
-        totalIncome = totalIncome +
-            getDoubleFromString(matchingBonusHistoryModel.usdAmount);
+        totalIncome =
+            totalIncome + apiPeramDouble(matchingBonusHistoryModel.usdAmount);
       }
     }
 

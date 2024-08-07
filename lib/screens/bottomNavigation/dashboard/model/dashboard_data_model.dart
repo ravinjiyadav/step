@@ -1,3 +1,5 @@
+// ignore_for_file: unnecessary_this, prefer_collection_literals, unnecessary_new
+
 class DashboardDataModel {
   bool? success;
   int? status;
@@ -44,12 +46,12 @@ class Data {
       {this.walkId,
       this.startTime,
       this.totalsteps,
-        this.totalDuration,
-        this.claimed,
-        this.epoch,
-        this.timezone,
-        this.maxSteps,
-        this.maxDuration});
+      this.totalDuration,
+      this.claimed,
+      this.epoch,
+      this.timezone,
+      this.maxSteps,
+      this.maxDuration});
 
   Data.fromJson(Map<String, dynamic> json) {
     walkId = json['walkId'];

@@ -2,12 +2,13 @@ import 'package:get/get.dart';
 import 'package:step_app/helper/database_helper.dart';
 import 'package:step_app/networking/dio_api.dart';
 import 'package:step_app/networking/network_calls.dart';
-import 'package:step_app/networking/uitil_function.dart';
 import 'package:step_app/routes/app_routes.dart';
 import 'package:step_app/user_controller/crypto_controller.dart';
 import 'package:step_app/user_controller/encrypt_hash.dart';
 import 'package:step_app/user_controller/user_controller.dart';
 import 'package:step_app/utilities/common_method.dart';
+
+import '../../../../networking/common_show_dialogs.dart';
 
 class LoginAndroidController extends GetxController {
   RxBool isLoading = false.obs;
