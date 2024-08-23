@@ -236,7 +236,8 @@ class NetworkCalls {
   }
 
   static Future<Map> getOtp() async {
-    const String path = "/getOtp";
+   // const String path = "/getOtp";
+    const String path = "/checkLDP1";
     return await getRequest(path);
   }
 
@@ -246,7 +247,8 @@ class NetworkCalls {
   }
 
   static Future<Map> getLdp2Users() async {
-    const String path = "/getLdp2Users";
+  //  const String path = "/getLdp2Users";
+    const String path = "/checkLDP2";
     return await getRequest(path);
   }
 

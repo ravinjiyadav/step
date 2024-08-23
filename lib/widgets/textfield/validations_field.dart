@@ -190,6 +190,9 @@ String? validateMobile(value) {
   // } else if (value.length > 10) {
   //   return 'Mobile Number Invalid';
   // }
+  else if (value.length < 7) {
+    return 'Invalid Mobile Number.';
+  }
   return null;
 }
 
