@@ -14,3 +14,8 @@ enum DialogType {
   buyNowConfirm,
   deleteAcountConf,
 }
+
+enum LDPType {
+  ldp1,
+  ldp2,
+}

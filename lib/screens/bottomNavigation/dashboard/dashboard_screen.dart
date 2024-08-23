@@ -46,6 +46,13 @@ class _DashBoardScreenState extends State<DashBoardScreen> {
     context.read<DashBoardScreenProvider>().getTotalStepFromDb();
     context.read<DashBoardScreenProvider>().getDeviceName();
     dashBoardScreenProviderGlobal = context.read<DashBoardScreenProvider>();
+
+    // for ldp
+
+    dashboardController.getLdpOneQualifireDataApi();
+    dashboardController.getLdpTwoQualifireDataApi();
+
+
   }
 
   final EditProfileController editProfileController = Get.find();
@@ -86,7 +93,12 @@ class _DashBoardScreenState extends State<DashBoardScreen> {
                                 children: [
                                   InkWell(
                                     onTap: () {
-                                      Routes.drawerMenuScreen();
+                                      Routes.drawerMenuScreen().then((value) {
+
+                                        dashboardController.getLdpOneQualifireDataApi();
+                                        dashboardController.getLdpTwoQualifireDataApi();
+
+                                      });
                                     },
                                     child: SizedBox(
                                       width: 28.w,
@@ -104,34 +116,38 @@ class _DashBoardScreenState extends State<DashBoardScreen> {
                                         //   style:
                                         //       StyleUtility.ts12white300Soro,
                                         // ),
-                                        dashboardController
-                                                    .ldpOneQualifyUserModel
-                                                    .value
-                                                    .qrCodeBtnEnable ||
-                                                dashboardController
-                                                    .ldpTwoQualifyUserModel
-                                                    .value
-                                                    .qrCodeBtnEnable
-                                            ? Button(
-                                                onPressed: () {
-                                                  showdialogLdpQrCodeView(
-                                                      dashboardController
-                                                          .ldpOneQualifyUserModel
-                                                          .value
-                                                          .qrCode,
-                                                      dashboardController
-                                                          .ldpTwoQualifyUserModel
-                                                          .value
-                                                          .qrCode);
-                                                },
-                                                buttonName: 'Get QR Code',
-                                                btnWidth: 105.w,
-                                                btnHeight: 35.h,
-                                                btnfontsize: 11.5.sp,
-                                                borderRadius:
-                                                    borderRadiuscircular(10.r),
-                                              )
-                                            : Container(),
+
+                                        // dashboardController
+                                        //             .ldpOneQualifyUserModel
+                                        //             .value
+                                        //             .qrCodeBtnEnable ||
+                                        //         dashboardController
+                                        //             .ldpTwoQualifyUserModel
+                                        //             .value
+                                        //             .qrCodeBtnEnable
+                                        //     ? Button(
+                                        //         onPressed: () {
+                                        //           showdialogLdpQrCodeView(
+                                        //               dashboardController
+                                        //                   .ldpOneQualifyUserModel
+                                        //                   .value
+                                        //                   .qrCode,
+                                        //               dashboardController
+                                        //                   .ldpTwoQualifyUserModel
+                                        //                   .value
+                                        //                   .qrCode);
+                                        //         },
+                                        //         buttonName: 'Get QR Code',
+                                        //         btnWidth: 105.w,
+                                        //         btnHeight: 35.h,
+                                        //         btnfontsize: 11.5.sp,
+                                        //         borderRadius:
+                                        //             borderRadiuscircular(10.r),
+                                        //       )
+                                        //     : Container(),
+
+
+
                                         sizedboxWidth(15),
                                         getAddreeLast4digitWidget(userController
                                             .userData.value.bnbAddress),
@@ -166,6 +182,71 @@ class _DashBoardScreenState extends State<DashBoardScreen> {
                                   )
                                 ],
                               ),
+
+                              GetBuilder<DashboardController>(builder: (controller){
+                                return  Column(
+                                  children: [
+                                    //LDP 1
+                                    dashboardController.ldpOneQualifyUserModel.value.congratulationDialogAccess ||  dashboardController.ldpTwoQualifyUserModel.value.congratulationDialogAccess ?
+                                    Container(
+                                        margin: EdgeInsets.only(top: 5.sp),
+                                        child:
+                                        // Text(
+                                        //   // dashboardController
+                                        //   //     .ldpOneQualifyUserModel
+                                        //   //     .value
+                                        //   //     .paymentEnableMeansSecondQualifire
+                                        //   //     ? "You are Re-Qualified for the LDP-1 programme."
+                                        //   //     : "You are Qualified for the LDP-1 programme.",
+                                        //
+                                        //   "Congratulations! You are qualified for LDP program.",
+                                        //
+                                        //   style: StyleUtility.inputTextStyle
+                                        //       .copyWith(color: Colors.white,
+                                        //       fontSize: TextSizeUtility.textSize14.sp),
+                                        //   textAlign: TextAlign.center,
+                                        // ),
+
+                                        ShaderMask(
+                                          blendMode: BlendMode.srcIn,
+                                          shaderCallback: (bounds) => gradient.createShader(
+                                            Rect.fromLTWH(0, 0, bounds.width, bounds.height),
+                                          ),
+                                          child: Text("Congratulations! You are qualified for LDP program.", style: StyleUtility.inputTextStyle
+                                              .copyWith(color: Colors.white,
+                                              fontSize: TextSizeUtility.textSize14.sp),
+                                              textAlign: TextAlign.center),
+                                        )
+                                    ):SizedBox(),
+
+
+                                    // //LDP 2
+                                    // dashboardController.ldpTwoQualifyUserModel.value.congratulationDialogAccess  ?
+                                    // Container(
+                                    //   margin: EdgeInsets.only(top: 5.sp),
+                                    //   child: Text(
+                                    //     dashboardController
+                                    //         .ldpTwoQualifyUserModel
+                                    //         .value
+                                    //         .paymentEnableMeansSecondQualifire
+                                    //         ? "You are Re-Qualified for the LDP-2 programme."
+                                    //         : "You are Qualified for the LDP-2 programme.",
+                                    //     style: StyleUtility.inputTextStyle
+                                    //         .copyWith(color: Colors.white,
+                                    //         fontSize: TextSizeUtility.textSize14.sp),
+                                    //   ),
+                                    // ):SizedBox(),
+
+
+
+
+                                  ],
+                                );
+                              }),
+
+
+
+
                               Expanded(
                                   child: Column(
                                 mainAxisAlignment: MainAxisAlignment.center,

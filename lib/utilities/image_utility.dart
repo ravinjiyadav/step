@@ -93,6 +93,7 @@ class ImageUtility {
   static const String coinIcon = 'assets/icons/coin_icon.png';
   static const String sendIcon = 'assets/icons/chat_send.png';
   static const String howToStartIcon = 'assets/icons/how_to_start_icon.png';
+  static const String eventsIcon = 'assets/icons/events_icon.png';
   static const String walkersLoyaltyProgram =
       'assets/icons/walkersLoyaltyProgram.png';
   static const String averageAppUsage = 'assets/icons/average_app_usage.png';

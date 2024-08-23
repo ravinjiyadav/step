@@ -26,6 +26,16 @@ class DrawerMenuScreen extends StatelessWidget {
       body: SingleChildScrollView(
         child: Column(
           children: [
+
+            DrawerTileWidget(
+              title: "Events",
+              image: ImageUtility.eventsIcon,
+              onTap: () {
+                Routes.eventScreen();
+              },
+            ),
+
+
             DrawerTileWidget(
               title: "How it works",
               image: ImageUtility.howToStartIcon,

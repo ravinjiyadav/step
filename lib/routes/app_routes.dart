@@ -2,6 +2,7 @@
 import 'package:get/get.dart';
 import 'package:step_app/bindings/bottom_nav_bar_binding.dart';
 import 'package:step_app/bindings/chat_bindings.dart';
+import 'package:step_app/bindings/event_binding.dart';
 import 'package:step_app/bindings/login_android_binding.dart';
 import 'package:step_app/bindings/deposit_bindings.dart';
 import 'package:step_app/bindings/edit_profile_binding.dart';
@@ -33,6 +34,7 @@ import 'package:step_app/screens/drawer_menu/consultDietition/consult_dietition_
 import 'package:step_app/screens/drawer_menu/deposit/deposit_screen.dart';
 import 'package:step_app/screens/drawer_menu/doctorsPanel/doctors_panel_screen.dart';
 import 'package:step_app/screens/drawer_menu/edit_profile/edit_profile_screen.dart';
+import 'package:step_app/screens/drawer_menu/event/event_screen.dart';
 import 'package:step_app/screens/drawer_menu/faq/faq_screen.dart';
 import 'package:step_app/screens/bottomNavigation/forecast/forecast_screen.dart';
 import 'package:step_app/screens/drawer_menu/help%20support/help_and_support_screen.dart';
@@ -160,6 +162,13 @@ class Routes {
       page: () => WebViewScreen(),
       popGesture: true,
       binding: WebViewBinding(PageType.howItIsWork),
+      showCupertinoParallax: true,
+    ),
+    GetPage(
+      name: RouteName.eventScreen,
+      page: () => EventScreen(),
+      popGesture: true,
+      binding: EventBinding(),
       showCupertinoParallax: true,
     ),
     GetPage(
@@ -349,6 +358,11 @@ class Routes {
   static Future<void> selectCountryScreen() async {
     return await Get.toNamed(RouteName.selectCountryScreen);
   }
+
+  static Future<void> eventScreen() async {
+    return await Get.toNamed(RouteName.eventScreen);
+  }
+
 
   static Future<void> changePasswordScreen() async {
     return await Get.toNamed(RouteName.changePasswordScreen);
