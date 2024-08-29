@@ -135,16 +135,16 @@ class WithdrawController extends GetxController {
     }
 
     // ---- check is verify email -----------
-    bool checkIsEmailVerifed = await checkIsEmailVerify();
-    printDebugCustom('checkIsEmailVerifed-->$checkIsEmailVerifed');
-    if (checkIsEmailVerifed == false) {
-      bool emailVerifyProcessStartNow = await showdialogEmailNotVerified();
-
-      if (emailVerifyProcessStartNow == true) {
-        Routes.emailEnterForVerifyScreen();
-      }
-      return;
-    }
+    // bool checkIsEmailVerifed = await checkIsEmailVerify();
+    // printDebugCustom('checkIsEmailVerifed-->$checkIsEmailVerifed');
+    // if (checkIsEmailVerifed == false) {
+    //   bool emailVerifyProcessStartNow = await showdialogEmailNotVerified();
+    //
+    //   if (emailVerifyProcessStartNow == true) {
+    //     Routes.emailEnterForVerifyScreen();
+    //   }
+    //   return;
+    // }
     // ------------------------------------------
 
     isWithdrawLoading.value = true;
