@@ -106,13 +106,19 @@ class DashBoardScreenProvider extends ChangeNotifier {
     AppLogger.logD("insertRecord id $insertedId");
   }
 
+  int? a;
   Future<void> _updateRecord() async {
     List<Map<String, dynamic>> records =
         await databaseHelper.getRecordsForToday();
     if (records.isNotEmpty) {
+      AppLogger.logD("Record isr $records");
+
       int stepDifference = endStep - startStep;
 
-      if (stepDifference >= 0) {
+      int oldStepDifference =  int.parse(records[records.length-1]["steps"] ?? "0");
+
+    //  if (stepDifference >= 0) {
+      if (stepDifference >= 0  && stepDifference >= oldStepDifference) {
         Map<String, dynamic> updatedValues = {
           'endSteps': endStep.toString(),
           'steps': stepDifference.toString()
@@ -203,7 +209,6 @@ class DashBoardScreenProvider extends ChangeNotifier {
       }
     }).onError((error, stackTrace) {
       isLoading = false;
-
       notifyListeners();
     });
 

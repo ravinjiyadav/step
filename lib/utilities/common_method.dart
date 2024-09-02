@@ -19,7 +19,7 @@ class CommonMethod {
     Fluttertoast.cancel();
     Fluttertoast.showToast(
         msg: msg,
-        toastLength: Toast.LENGTH_SHORT,
+        toastLength: Toast.LENGTH_LONG,
         gravity: ToastGravity.CENTER,
         timeInSecForIosWeb: 1,
         backgroundColor: isSuccess ? Colors.green : Colors.red,

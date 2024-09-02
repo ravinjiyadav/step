@@ -82,9 +82,11 @@ class DioAPI {
       'https://stepsmints.espsofttechnologies.com/media/';
 
   static String imageBaseURLNft =
-      'https://stepsmints.espsofttechnologies.com/media/';
+      'https://stepmint.io/media/';
+
   static String imageBaseURLMedia =
       'https://stepsmints.espsofttechnologies.com/media/';
+
   static String imageBaseURLContactUs =
       'https://stepsmints.espsofttechnologies.com/mediacontactus/';
 
