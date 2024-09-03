@@ -42,7 +42,8 @@ Widget withdrawContainer(WithdrawController controller) {
                 .copyWith(color: ColorUtility.color999999),
           ),
           sizedboxheight(25),
-          dropdownWalletTypeWithdraw(controller),
+         // dropdownWalletTypeWithdraw(controller),
+          walletType(controller),
           sizedboxheight(25),
           withdrawAddress(controller),
           sizedboxheight(25),
@@ -63,70 +64,6 @@ Widget withdrawContainer(WithdrawController controller) {
   );
 }
 
-// Widget dropdownWalletTypeWithdraw(WithdrawController controller) {
-//   return Obx(() => SizedBox(
-//         child: Column(
-//           mainAxisAlignment: MainAxisAlignment.start,
-//           crossAxisAlignment: CrossAxisAlignment.start,
-//           children: [
-//             Text(
-//               "Wallet Type",
-//               style: StyleUtility.soraRegularWhiteTextStyle.copyWith(
-//                   fontSize: TextSizeUtility.textSize16.sp,
-//                   fontWeight: FontWeight.w400),
-//             ),
-//             sizedboxheight(5),
-//             Container(
-//               width: getWidth(),
-//               height: 48,
-//               padding: EdgeInsets.only(left: 10.w),
-//               decoration: BoxDecoration(
-//                   border: borderCustom(
-//                       color: ColorUtility.colorFBF8FF.withOpacity(0.30),
-//                       width: 1),
-//                   borderRadius: BorderRadius.circular(8.r)),
-//               child: Center(
-//                 child: DropdownButton(
-//                   // isDense: true,
-//                   isExpanded: true,
-//                   dropdownColor: ColorUtility.color0D0D0E,
-//                   itemHeight: 50,
-//                   iconEnabledColor: ColorUtility.colorFBF8FF,
-//                   // menuMaxHeight: getHeight(0.5),
-//                   underline: Container(height: 0, color: Colors.transparent),
-//                   borderRadius: borderRadiuscircular(8.r),
-//                   elevation: 0,
-//                   padding: EdgeInsets.only(
-//                     right: 8.w,
-//                   ),
-//                   value: controller.dropdownWalletTypeSelect.value,
-//                   icon: const Icon(Icons.keyboard_arrow_down),
-//                   items: controller.dropdownWallatTypeList
-//                       .map((DropdownModel dropdownModel) {
-//                     return DropdownMenuItem(
-//                         value: dropdownModel,
-//                         child: Text(
-//                           dropdownModel.name,
-//                           // overflow: TextOverflow.ellipsis,
-//                           style: StyleUtility.soraRegularWhiteTextStyle
-//                               .copyWith(
-//                                   fontSize: TextSizeUtility.textSize16.sp,
-//                                   fontWeight: FontWeight.w400),
-//                         ));
-//                   }).toList(),
-//                   onChanged: (dropdownModel) {
-//                     if (dropdownModel == null) return;
-//                     controller.dropdownWalletTypeSelect.value = dropdownModel;
-
-//                     controller.dropdownToggel();
-//                   },
-//                 ),
-//               ),
-//             ),
-//           ],
-//         ),
-//       ));
-// }
 Widget dropdownWalletTypeWithdraw(WithdrawController controller) {
   return Obx(() => SizedBox(
         child: Column(
@@ -200,6 +137,25 @@ Widget dropdownWalletTypeWithdraw(WithdrawController controller) {
           ],
         ),
       ));
+}
+
+
+Widget walletType(WithdrawController controller) {
+  return Column(
+    crossAxisAlignment: CrossAxisAlignment.end,
+    children: [
+
+      SimpleTextField(
+        controller: controller.walletTypeController,
+        readOnly: true,
+
+        hintText: '',
+        inputTextHeader: "Wallet Type",
+
+      ),
+      sizedboxheight(5),
+    ],
+  );
 }
 
 Widget withdrawAddress(WithdrawController controller) {

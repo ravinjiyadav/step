@@ -18,11 +18,13 @@ class WithdrawController extends GetxController {
   RxnNum recievedAmount = RxnNum(0);
   GlobalKey<FormState> formKey = GlobalKey();
   final UserController userController = Get.find();
+
   @override
   void onInit() {
     super.onInit();
 
     withdrawAddressController.text = userController.userData.value.bnbAddress;
+    walletTypeController.text = "Stepmint Wallet";
 
     refreshPage();
   }
@@ -66,6 +68,7 @@ class WithdrawController extends GetxController {
   Rx<WithdrawStaticsModel> withdrawStatisticsMap = WithdrawStaticsModel().obs;
   RxList<WithdrawHistoryModel> withdrawHistoryList =
       <WithdrawHistoryModel>[].obs;
+
   Future<void> getWithdrawStaticAndHistoryApi() async {
     isLoading.value = true;
 
@@ -116,15 +119,18 @@ class WithdrawController extends GetxController {
 // --------- WITHDRAW BUTTON CLICK ---------------
   TextEditingController withdrawAddressController = TextEditingController();
   TextEditingController amountcontroller = TextEditingController();
+  TextEditingController walletTypeController = TextEditingController();
 
   Future<void> withdrawBtnClick() async {
     if (!formKey.currentState!.validate()) return;
 
-    if (dropdownWalletTypeSelect.value.value == '') {
-      CommonMethod.showSuccessToast(
-          msg: "Please Select Wallet", isSuccess: false);
-      return;
-    }
+    // if (dropdownWalletTypeSelect.value.value == '') {
+    //   CommonMethod.showSuccessToast(
+    //       msg: "Please Select Wallet", isSuccess: false);
+    //   return;
+    // }
+    //dropdown remove
+
     removeFocusTwo();
 
     if (apiPeramDouble(amountcontroller.text) >
@@ -153,9 +159,11 @@ class WithdrawController extends GetxController {
       "unhold": true
     };
 
-    final Map res = dropdownWalletTypeSelect.value.value == '1'
-        ? await NetworkCalls.addmainwalletwithdrawrequest(rawData)
-        : await NetworkCalls.addWithdrawRequest(rawData);
+    // final Map res = dropdownWalletTypeSelect.value.value == '1'
+    //     ? await NetworkCalls.addmainwalletwithdrawrequest(rawData)
+    //     : await NetworkCalls.addWithdrawRequest(rawData);
+
+    final Map res = await NetworkCalls.addWithdrawRequest(rawData);
 
     if (res["success"]) {
       CommonMethod.showSuccessToast(msg: res["msg"] ?? "");
