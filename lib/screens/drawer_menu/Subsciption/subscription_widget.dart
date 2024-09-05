@@ -1,8 +1,10 @@
 import 'package:cached_network_image/cached_network_image.dart';
+import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get_state_manager/get_state_manager.dart';
+import 'package:step_app/logger/app_logger.dart';
 import 'package:step_app/models/my_subscription_plan.dart';
 import 'package:step_app/networking/dio_api.dart';
 import 'package:step_app/screens/drawer_menu/Subsciption/subscription_controller.dart';
@@ -17,7 +19,53 @@ import 'package:step_app/widgets/snakbar_toast.dart';
 Widget subscriptionWidget(
     SubscriptionController controller, List<MyplanSubscription> packageList) {
   return Obx(() => packageList.isEmpty
-      ? noDataFound()
+      ? Column(
+          crossAxisAlignment: CrossAxisAlignment.center,
+          mainAxisAlignment: MainAxisAlignment.center,
+          children: [
+            noDataFound(),
+            deviceTypeIsIos()
+                ? Padding(
+                    padding: EdgeInsets.only(left: 5.w, right: 5.w, top: 10.h),
+                    child: RichText(
+                        textAlign: TextAlign.center,
+                        text: TextSpan(
+                          text:
+                              'To purchase any subscription package, simply visit',
+                          style: StyleUtility.ts16white400SoroFBF8FF.copyWith(
+                            fontSize: 16.sp,
+                          ),
+                          children: <TextSpan>[
+                            TextSpan(
+                              text: ' Stepmint.io ',
+                              style:
+                                  StyleUtility.ts16white400SoroFBF8FF.copyWith(
+                                color: ColorUtility.color5C65E1,
+                                fontSize: 16.sp,
+                              ),
+                              recognizer: TapGestureRecognizer()
+                                ..onTap = () async {
+                                  AppLogger.logD("Tapped");
+                                  await Clipboard.setData(
+                                      ClipboardData(text: "StepMint.io"));
+                                  showToast("Copied StepMint.io",
+                                      color: Colors.green);
+                                },
+                            ),
+                            TextSpan(
+                              text: 'and make your selection.',
+                              style:
+                                  StyleUtility.ts16white400SoroFBF8FF.copyWith(
+                                fontSize: 16.sp,
+                              ),
+                            ),
+                          ],
+                        )),
+
+                  )
+                : const SizedBox(),
+          ],
+        )
       : SingleChildScrollView(
           child: Container(
             padding: EdgeInsets.all(6.w),
