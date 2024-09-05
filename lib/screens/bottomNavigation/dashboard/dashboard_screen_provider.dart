@@ -425,6 +425,18 @@ class DashBoardScreenProvider extends ChangeNotifier {
         service.invoke("stopService");
       }
 
+      DateTime twoMinutesBeforeMidnight = midnight.subtract(Duration(minutes: 2));
+// Check if the current time is two minutes before midnight
+      if (now.hour == twoMinutesBeforeMidnight.hour &&
+          now.minute == twoMinutesBeforeMidnight.minute &&
+          now.second == twoMinutesBeforeMidnight.second) {
+        AppLogger.logD("Before 2 mnt call");
+        updateWalkApi(from: "timer"); // update data api call
+      }
+
+
+
+
       setHorizontalProgressData();
       setCircularProgressData();
       notifyListeners();
