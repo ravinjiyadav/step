@@ -23,8 +23,11 @@ class DioAPI {
 // live
 //   static int androidAppVersion = 12; //10 - date -10-4-24
 //   static int iosAppVersion = 12; //10 - date -10-4-24
-  static int androidAppVersion = 13; //22 aug 2024
-  static int iosAppVersion = 13; // 22 aug 2024
+//   static int androidAppVersion = 13; //22 aug 2024
+//   static int iosAppVersion = 13; // 22 aug 2024
+
+  static int androidAppVersion = 14; //5 sept 2024
+  static int iosAppVersion = 14; // 5 sept 2024
 
   // ------------------ SERVER-1 ----- DEVELOPMENT SERVER -----------API URL
 

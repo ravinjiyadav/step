@@ -75,3 +75,59 @@ Future<bool> showdialogUpdateAppAvilable(
 
   return showPopUp ?? false;
 }
+
+
+Future<bool> showDialogMaintenance(
+    String msg,VoidCallback onTap) async {
+  final showPopUp = await showDialog(
+    barrierDismissible: false,
+    context: Get.context!,
+    builder: (BuildContext context) {
+      return WillPopScope(
+          onWillPop: () {
+            return Future(() => false);
+          },
+          child: AlertDialog(
+            backgroundColor: ColorUtility.bgColor.withOpacity(0.1),
+            titlePadding: EdgeInsets.all(22.h).copyWith(bottom: 5.h),
+            contentPadding: EdgeInsets.all(16.h),
+            shape:
+            RoundedRectangleBorder(borderRadius: borderRadiuscircular(8.r)),
+            title: Text(
+              "Alert",
+              style: StyleUtility.ts16white700SoroFBF8FF,
+            ),
+            content: SizedBox(
+              width: double.infinity,
+              child: Row(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                mainAxisAlignment: MainAxisAlignment.start,
+                children: [
+                  Expanded(
+                    child: Text(msg,
+                        textAlign: TextAlign.center,
+                        style: StyleUtility.ts14white400Soro),
+                  ),
+                ],
+              ),
+            ),
+            actionsAlignment: MainAxisAlignment.center,
+            actions: <Widget>[
+              Button(
+                onPressed: () async {
+                  Navigator.pop(context);
+                  onTap();
+                },
+                buttonName: 'Ok',
+                btnWidth: getWidth(0.4),
+                btnHeight: getHeight(0.045),
+                btnfontsize: 12.sp,
+                borderRadius: borderRadiuscircular(3.r),
+              ),
+            ],
+          ));
+    },
+  );
+
+  return showPopUp ?? false;
+}
