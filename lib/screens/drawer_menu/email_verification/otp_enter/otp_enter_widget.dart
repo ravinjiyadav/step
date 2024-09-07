@@ -13,7 +13,7 @@ Widget enterOtpPinCodeFiledWidget(OtpEnterForEmailVerifyController controller) {
   return Pinput(
     controller: controller.otpController,
     length: 4,
-    animationDuration: const Duration(seconds: 1),
+   // animationDuration: const Duration(seconds: 1),
     // focusNode: controller.focusNode,
     // listenForMultipleSmsOnAndroid: true,
     defaultPinTheme: defaultPinTheme,

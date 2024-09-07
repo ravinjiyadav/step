@@ -40,7 +40,9 @@ class OtpEnterForEmailVerifyController extends GetxController {
       CommonMethod.showSuccessToast(msg: res["msg"]);
       // --------- do logout or update email and jwt token in local storage---
 
-      await CommonMethod.logoutApp(Get.context!, isLogoutDialogShow: false);
+      Navigator.pop(Get.context!,true);
+
+     // await CommonMethod.logoutApp(Get.context!, isLogoutDialogShow: false);
 
       // GlobalController globalController = Get.find();
       // bool isUserDataUpdated =

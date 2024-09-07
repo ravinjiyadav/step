@@ -86,7 +86,8 @@ Widget firstNameTextFieldEditProfile(EditProfileController controller) {
       inputTextHeader: "First Name",
       validators: validateName,
       controller: controller.firstNameController,
-      hintText: "Enter Your First Name");
+     // hintText: "Enter Your First Name");
+      hintText: "Enter Your First Name ");
 }
 
 Widget lastNameTextFieldEditProfile(EditProfileController controller) {
@@ -97,21 +98,42 @@ Widget lastNameTextFieldEditProfile(EditProfileController controller) {
       hintText: "Enter Your Last Name");
 }
 
+// Widget emailTextFieldEditProfile(EditProfileController controller) {
+//   return Obx(() => SimpleTextField(
+//       enabled: controller.userProfileData.value.editEmailEnable,
+//       inputTextHeader: "Email",
+//       validators: validateEmail,
+//       fillColor: controller.userProfileData.value.editEmailEnable
+//           ? Colors.transparent
+//           : Colors.grey.withOpacity(0.2),
+//       controller: controller.emailController,
+//       inputTextStyle: StyleUtility.inputTextStyle.copyWith(
+//           color: controller.userProfileData.value.editEmailEnable
+//               ? Colors.white
+//               : Colors.grey),
+//       hintText: "Enter Your Email Address"));
+// }
+
 Widget emailTextFieldEditProfile(EditProfileController controller) {
-  return Obx(() => SimpleTextField(
-      enabled: controller.userProfileData.value.editEmailEnable,
+  return Obx(() => ProfileEmailTextField(
+    //  enabled: controller.userProfileData.value.isEmailVerify,
+      enabled: controller.userProfileData.value.isEmailVerify ? false :true,
       inputTextHeader: "Email",
       validators: validateEmail,
-      fillColor: controller.userProfileData.value.editEmailEnable
+      fillColor: controller.userProfileData.value.isEmailVerify == false
           ? Colors.transparent
           : Colors.grey.withOpacity(0.2),
       controller: controller.emailController,
       inputTextStyle: StyleUtility.inputTextStyle.copyWith(
-          color: controller.userProfileData.value.editEmailEnable
+          color: controller.userProfileData.value.isEmailVerify == false
               ? Colors.white
               : Colors.grey),
+     // suffixImageShow: true,
+      suffixImageShow: controller.userProfileData.value.isEmailVerify,
       hintText: "Enter Your Email Address"));
 }
+
+
 
 Widget bioTextFieldEditProfile(EditProfileController controller) {
   return SizedBox(

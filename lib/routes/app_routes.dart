@@ -497,8 +497,9 @@ class Routes {
     return await Get.toNamed(RouteName.emailEnterForVerifyScreen);
   }
 
-  static Future<void> otpEnterForVerifyScreen(String emailEnter) async {
-    return await Get.offNamed(RouteName.otpEnterForVerifyScreen,
+  static Future<dynamic> otpEnterForVerifyScreen(String emailEnter) async {
+   // return await Get.offNamed(RouteName.otpEnterForVerifyScreen,
+    return await Get.toNamed(RouteName.otpEnterForVerifyScreen,
         arguments: {"emailEnter": emailEnter});
   }
 }

@@ -1,4 +1,5 @@
 // ignore_for_file: avoid_print
+import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
@@ -7,8 +8,11 @@ import 'package:step_app/screens/drawer_menu/edit_profile/edit_profile_widget.da
 import 'package:step_app/utilities/color_utility.dart';
 import 'package:step_app/utilities/const_funtions.dart';
 import 'package:step_app/utilities/image_utility.dart';
+import 'package:step_app/utilities/style_utility.dart';
+import 'package:step_app/utilities/text_size_utility.dart';
 import 'package:step_app/widgets/appbars/common_appbar.dart';
 import 'package:step_app/widgets/buttons/custom_button.dart';
+import 'package:step_app/widgets/no_data_found.dart';
 
 class EditProfileScreen extends StatefulWidget {
   const EditProfileScreen({super.key});
@@ -21,6 +25,11 @@ class _EditProfileScreenState extends State<EditProfileScreen> {
   final EditProfileController controller = Get.find();
 
   @override
+  void initState() {
+    super.initState();
+    controller.getUserProfileDataApi();
+  }
+  @override
   Widget build(BuildContext context) {
     return GestureDetector(
       onTap: () {
@@ -30,7 +39,11 @@ class _EditProfileScreenState extends State<EditProfileScreen> {
           backgroundColor: ColorUtility.bgColor,
           appBar: appbarOnlyTitleCenter("Edit Profile",
               centerTitle: false, isBackBtnShow: true),
-          body: SafeArea(
+          body: Obx(() => controller.isLoadingPage.value ?
+          Center(child: circleProgressIndCustom(),):
+
+
+          SafeArea(
               child: SingleChildScrollView(
                   child: Padding(
                       padding: EdgeInsets.symmetric(horizontal: 16.w),
@@ -56,14 +69,49 @@ class _EditProfileScreenState extends State<EditProfileScreen> {
                                     sizedboxheight(10),
                                     lastNameTextFieldEditProfile(controller),
                                     sizedboxheight(10),
-                                    emailTextFieldEditProfile(controller),
+                                    Form(
+                                        key: controller.emailFormKey,
+                                        child: emailTextFieldEditProfile(controller)),
                                     sizedboxheight(10),
-                                    Obx(() => noteTextWidget(
-                                        'Note',
-                                        controller.userProfileData.value
-                                                .editEmailEnable
-                                            ? 'You have one chance to change or correct your email id.'
-                                            : "You Can not change your email id.")),
+
+                                    // Obx(() => noteTextWidget(
+                                    //     'Note',
+                                    //     controller.userProfileData.value
+                                    //             .editEmailEnable
+                                    //         ? 'You have one chance to change or correct your email id.'
+                                    //         : "You Can not change your email id.")),
+
+                                    controller.userProfileData.value
+                                                .isEmailVerify? SizedBox():
+                                    Container(
+                                      alignment: Alignment.centerRight,
+                                      child: Container(
+                                          height: 44.h,
+                                          decoration: BoxDecoration(
+                                            gradient: const LinearGradient(colors: ColorUtility.blueGradientColor),
+                                            borderRadius: BorderRadius.circular(8),
+                                          ),
+                                          child: MaterialButton(
+                                            onPressed: () {
+                                              controller.getOtpBtnClick();
+
+                                            },
+                                            child: Padding(
+                                              padding: EdgeInsets.symmetric(horizontal: 10.w),
+                                              child: Text(
+                                                "Get OTP",
+                                                maxLines: 1,
+                                                style: StyleUtility.soraRegularWhiteTextStyle
+                                                    .copyWith(fontSize: TextSizeUtility.textSize14.sp),
+                                              ),
+                                            ),
+                                          )),
+                                    ),
+
+
+
+
+
                                     sizedboxheight(10),
                                     bioTextFieldEditProfile(controller),
                                   ],
@@ -78,7 +126,7 @@ class _EditProfileScreenState extends State<EditProfileScreen> {
                               },
                             ),
                             sizedboxheight(16),
-                          ]))))),
+                          ]))))),)
     );
   }
 }

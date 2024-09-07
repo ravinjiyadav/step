@@ -25,14 +25,14 @@ class EditProfileController extends GetxController {
     getUserProfileDataApi();
   }
 
-  refreshPage() {
-    getUserProfileDataApi();
-  }
-
   Rx<UserProfileModel> userProfileData = UserProfileModel().obs;
 
+  RxBool isLoadingPage = false.obs;
+
   Future<void> getUserProfileDataApi() async {
-    isLoading.value = true;
+    isLoadingPage.value = true;
+
+    // await Future.delayed(Duration(seconds: 4));
     final UserController userController = Get.find();
 
     final Map res = await NetworkCalls.getUserProfileforstepmint(
@@ -46,7 +46,7 @@ class EditProfileController extends GetxController {
 
     this.userProfileData.value = userProfileData;
     initializeUserData();
-    isLoading.value = false;
+    isLoadingPage.value = false;
   }
 
   RxString oldEmail = ''.obs;
@@ -104,7 +104,7 @@ class EditProfileController extends GetxController {
       "user_id": userController.userData.value.userId,
       "first_name": firstNameController.text.trim(),
       "last_name": lastNameController.text.trim(),
-      "email": emailController.text.trim(),
+     // "email": emailController.text.trim(),
       "bio": bioController.text.trim(),
       "profile_pic": multipartFileProfilePic ?? "",
       "old_profile_pic": userProfileData.value.profilePicName,
@@ -125,18 +125,52 @@ class EditProfileController extends GetxController {
       await CommonMethod.showSuccessToast(msg: res["msg"]);
       // await refreshPage();
 
-      if (oldEmail.value != emailController.text.trim()) {
-        // means email changed
-        // final UserController userController = Get.find();
-        // userController.userLogout("Please Login Again!");
+      // if (oldEmail.value != emailController.text.trim()) {
+      //   // means email changed
+      //   // final UserController userController = Get.find();
+      //   // userController.userLogout("Please Login Again!");
+      //
+      //   await CommonMethod.logoutApp(Get.context!, isLogoutDialogShow: false);
+      // } else {
+      //   Routes.bottomBarScreen();
+      // }
 
-        await CommonMethod.logoutApp(Get.context!, isLogoutDialogShow: false);
-      } else {
-        Routes.bottomBarScreen();
-      }
+      Routes.bottomBarScreen();
     } else {
       showdialogApiError(res["msg"]);
     }
     isLoading.value = false;
+  }
+
+  GlobalKey<FormState> emailFormKey = GlobalKey();
+
+  RxBool getOtpLoading = false.obs;
+
+  Future<void> getOtpBtnClick() async {
+
+    await removeFocusTwo();
+
+    if (!emailFormKey.currentState!.validate()) return;
+    getOtpLoading.value = true;
+
+    final Map<String, dynamic> rawData = {
+      "email": emailController.text.trim(),
+    };
+
+    final Map res = await NetworkCalls.sendEmailOtp(rawData);
+
+    if (res["success"]) {
+      CommonMethod.showSuccessToast(msg: res["msg"]);
+      Routes.otpEnterForVerifyScreen(emailController.text.trim()).then((value){
+        if(value == true){
+          getUserProfileDataApi();
+        }
+      });
+      // CommonMethod.showSuccessToast(msg: "Check your inbox for the OTP");
+    } else {
+      showdialogApiError(res["msg"]);
+    }
+
+    getOtpLoading.value = false;
   }
 }
