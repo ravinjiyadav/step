@@ -65,7 +65,8 @@ class DrawerMenuScreen extends StatelessWidget {
               },
             ),
             DrawerTileWidget(
-              title: "Matching Bonus",
+            //  title: "Matching Bonus",
+              title: "Community Rewards",
               image: ImageUtility.matchingBonusIcon,
               onTap: () {
                 Routes.matchingBonusScreen();

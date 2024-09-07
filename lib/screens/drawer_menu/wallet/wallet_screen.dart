@@ -98,7 +98,8 @@ class WalletScreen extends StatelessWidget {
                                             ? controller.walletStatisticsMap
                                                 .value.matchingAmount
                                             : "\$${controller.walletStatisticsMap.value.matchingAmount}",
-                                        "Total Matching\nBonus",
+                                       // "Total Matching\nBonus",
+                                        "Total Community\nRewards",
                                         3),
                                     sizedboxWidth(5),
                                   ],

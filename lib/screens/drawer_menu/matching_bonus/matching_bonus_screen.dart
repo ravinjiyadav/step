@@ -29,7 +29,8 @@ class _MatchingBonusScreenState extends State<MatchingBonusScreen> {
   Widget build(BuildContext context) {
     return Scaffold(
         backgroundColor: ColorUtility.bgColor,
-        appBar: appbarOnlyTitleCenter("Matching Bonus",
+       // appBar: appbarOnlyTitleCenter("Matching Bonus",
+        appBar: appbarOnlyTitleCenter("Community Rewards",
             centerTitle: false, isBackBtnShow: true),
         body: SafeArea(
             child: SingleChildScrollView(
@@ -586,7 +587,8 @@ Widget bonusHistory(List<MatchingBonusHistoryModel> dataList) {
                   crossAxisAlignment: CrossAxisAlignment.end,
                   children: [
                     Text(
-                      "Matching Bonus Percent",
+                    //  "Matching Bonus Percent",
+                      "Community Rewards Percent",
                       style: StyleUtility.soraRegular2F3034TextStyle.copyWith(
                           color: ColorUtility.color999999,
                           fontSize: TextSizeUtility.textSize12.sp),
