@@ -8,6 +8,7 @@ import 'package:get/get.dart';
 import 'package:intl/intl.dart';
 import 'package:step_app/utilities/color_utility.dart';
 import 'package:step_app/utilities/const_funtions.dart';
+import 'package:step_app/utilities/image_utility.dart';
 
 import '../screens/bottomNavigation/dashboard/dashboard_screen.dart';
 import '../user_controller/user_controller.dart';
@@ -183,6 +184,28 @@ class CommonMethod {
       },
     );
   }
+
+  static hideKeyBoard(BuildContext context) {
+    FocusScope.of(context).unfocus();
+  }
+
+  static showErrorSnackBar(BuildContext context, String message) {
+    ScaffoldMessenger.of(context).clearSnackBars();
+    return ScaffoldMessenger.of(context).showSnackBar(SnackBar(
+      duration: const Duration(seconds: 3),
+      backgroundColor: Colors.red,
+      content: Text(
+        message,
+      ),
+    ));
+  }
+
+
+}
+BoxDecoration commonDecorationImageBg() {
+  return const BoxDecoration(
+      image: DecorationImage(
+          image: AssetImage(ImageUtility.signUplatestBg), fit: BoxFit.cover));
 }
 
 // import 'package:flutter/material.dart';

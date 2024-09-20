@@ -84,4 +84,18 @@ class StyleUtility {
       fontWeight: FontWeight.w400,
       fontSize: 24.sp,
       color: ColorUtility.colorFBF8FF);
+
+  // phase 2 styles
+
+  static TextStyle ts14gery400Soro99999 = GoogleFonts.sora(
+      fontWeight: FontWeight.w400,
+      fontSize: 14.sp,
+      color: ColorUtility.color999999);
+
+  static TextStyle ts14white400SoroFBF8FF = GoogleFonts.sora(
+      fontWeight: FontWeight.w400,
+      fontSize: 14.sp,
+      color: ColorUtility.colorFBF8FF);
+
+
 }

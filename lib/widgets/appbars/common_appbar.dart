@@ -59,3 +59,21 @@ AppBar appbarOnlyTitleCenterBackgroundColorBlack(String titleText,
     ),
   );
 }
+
+AppBar onlyBackBtnappbar() {
+  return AppBar(
+    backgroundColor: Colors.transparent,
+    leading: InkWell(
+      onTap: () {
+        Get.back();
+      },
+      child: Icon(
+        Icons.arrow_back_ios,
+        color: ColorUtility.whiteColor,
+        size: 20.h,
+      ),
+    ),
+  );
+}
+
+

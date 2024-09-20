@@ -9,12 +9,14 @@ import 'package:step_app/bindings/edit_profile_binding.dart';
 import 'package:step_app/bindings/faq_binding.dart';
 import 'package:step_app/bindings/forecast_bindings.dart';
 import 'package:step_app/bindings/helpsupport_binding.dart';
+import 'package:step_app/bindings/login_binding.dart';
 import 'package:step_app/bindings/matching_bonous_binding.dart';
 import 'package:step_app/bindings/referral_system_bindings.dart';
 import 'package:step_app/bindings/nft_detail_binding.dart';
 import 'package:step_app/bindings/rewarl_level_binding.dart';
 import 'package:step_app/bindings/select_country_binding.dart';
 import 'package:step_app/bindings/drawer_menu_bindings.dart';
+import 'package:step_app/bindings/signup_binding.dart';
 import 'package:step_app/bindings/splash_binding.dart';
 import 'package:step_app/bindings/step_reward_history_bindings.dart';
 import 'package:step_app/bindings/subscription_bindings.dart';
@@ -23,8 +25,10 @@ import 'package:step_app/bindings/wallet_binding.dart';
 import 'package:step_app/bindings/webview_buinding.dart';
 import 'package:step_app/bindings/withdraw_bindings.dart';
 import 'package:step_app/models/nftpackage_model.dart';
+import 'package:step_app/screens/auth/login/login_screen.dart';
 import 'package:step_app/screens/auth/selectCountry/select_country_screen.dart';
 import 'package:step_app/screens/auth/login_signup_android_user/signup_android/signup_android_screen.dart';
+import 'package:step_app/screens/auth/signup/screens/signup_email_screen.dart';
 import 'package:step_app/screens/bottomNavigation/bottom_navigation.dart';
 import 'package:step_app/screens/auth/login_signup_android_user/login_android/login_android_screen.dart';
 import 'package:step_app/screens/drawer_menu/Subsciption/subscription_page.dart';
@@ -332,6 +336,22 @@ class Routes {
       binding: OtpEnterForVerifyBindings(),
       popGesture: true,
     ),
+
+    // phase 2
+    GetPage(
+      name: RouteName.loginScreen,
+      page: () => LoginScreen(),
+      popGesture: true,
+      binding: LoginBinding(),
+      showCupertinoParallax: true,
+    ),
+    GetPage(
+      name: RouteName.signupEmailScreen,
+      page: () => SignupEmailScreen(),
+      popGesture: true,
+      binding: SignupBinding(),
+      showCupertinoParallax: true,
+    ),
   ];
 
   static Future<void> splashScreen() async {
@@ -362,7 +382,6 @@ class Routes {
   static Future<void> eventScreen() async {
     return await Get.toNamed(RouteName.eventScreen);
   }
-
 
   static Future<void> changePasswordScreen() async {
     return await Get.toNamed(RouteName.changePasswordScreen);
@@ -498,8 +517,22 @@ class Routes {
   }
 
   static Future<dynamic> otpEnterForVerifyScreen(String emailEnter) async {
-   // return await Get.offNamed(RouteName.otpEnterForVerifyScreen,
+    // return await Get.offNamed(RouteName.otpEnterForVerifyScreen,
     return await Get.toNamed(RouteName.otpEnterForVerifyScreen,
         arguments: {"emailEnter": emailEnter});
+  }
+
+  //phase 2
+
+  static Future<dynamic> loginScreen() async {
+    return await Get.toNamed(
+      RouteName.loginScreen,
+    );
+  }
+
+  static Future<dynamic> signupEmailScreen() async {
+    return await Get.toNamed(
+      RouteName.signupEmailScreen,
+    );
   }
 }

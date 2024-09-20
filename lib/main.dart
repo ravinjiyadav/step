@@ -8,6 +8,7 @@ import 'package:step_app/networking/connectivity_plus/connectivity_plus_controll
 import 'package:step_app/routes/app_routes.dart';
 import 'package:step_app/routes/route_name.dart';
 import 'package:provider/provider.dart';
+import 'package:step_app/screens/auth/authSelection/auth_selection%20_screen.dart';
 import 'package:step_app/screens/bottomNavigation/dashboard/dashboard_screen_provider.dart';
 import 'package:step_app/background_services/navigation_service.dart';
 import 'package:step_app/background_services/custom_background_services.dart';
@@ -88,9 +89,8 @@ class _MyAppState extends State<MyApp> {
               //     backgroundColor: colorTransparent,
               //     centerTitle: true),
             ),
-            // initialRoute: RouteName.bottomBarScreen,
-            // initialRoute: RouteName.forecast,
-            initialRoute: RouteName.splashScreen,
+            home: AuthSelectionScreen(),
+           // initialRoute: RouteName.splashScreen,
             popGesture: true,
             defaultTransition: Transition.cupertino,
             transitionDuration: const Duration(milliseconds: 450),

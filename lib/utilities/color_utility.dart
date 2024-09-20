@@ -64,6 +64,19 @@ class ColorUtility {
   static const Color colorD0D0D0 = Color(0xFFD0D0D0);
   static const Color color0D0D0E = Color(0xFF0D0D0E);
   static const Color colorFFFFF = Color(0xFFFFFFFF);
+
+  //phase 2 color
+
+  static const Color color56E3FF = Color(0xFF56E3FF);
+  static const Color color202020 = Color(0xFF202020);
+  static const Color colorC80000 = Color(0xFFC80000);
+  static const Color color737373 = Color(0xFF737373);
+  static const Color color646466 = Color(0xFF646466);
+
+
+
+
+
   static Color borderColor = Colors.grey.withOpacity(0.5);
 
   static Shader linearGradientText = const LinearGradient(
