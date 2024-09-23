@@ -28,7 +28,11 @@ import 'package:step_app/models/nftpackage_model.dart';
 import 'package:step_app/screens/auth/login/login_screen.dart';
 import 'package:step_app/screens/auth/selectCountry/select_country_screen.dart';
 import 'package:step_app/screens/auth/login_signup_android_user/signup_android/signup_android_screen.dart';
+import 'package:step_app/screens/auth/signup/screens/sign_up_screen.dart';
+import 'package:step_app/screens/auth/signup/screens/signup_email_otp_screen.dart';
 import 'package:step_app/screens/auth/signup/screens/signup_email_screen.dart';
+import 'package:step_app/screens/auth/signup/screens/signup_mobile_otp_screen.dart';
+import 'package:step_app/screens/auth/signup/screens/signup_mobile_screen.dart';
 import 'package:step_app/screens/bottomNavigation/bottom_navigation.dart';
 import 'package:step_app/screens/auth/login_signup_android_user/login_android/login_android_screen.dart';
 import 'package:step_app/screens/drawer_menu/Subsciption/subscription_page.dart';
@@ -352,6 +356,30 @@ class Routes {
       binding: SignupBinding(),
       showCupertinoParallax: true,
     ),
+    GetPage(
+      name: RouteName.signupEmailOTPScreen,
+      page: () => SignupEmailOTPScreen(),
+      binding: SignupBinding(),
+      popGesture: true,
+    ),
+    GetPage(
+      name: RouteName.signupMobileFieldScreen,
+      page: () => SignupMobileFieldScreen(),
+      binding: SignupBinding(),
+      popGesture: true,
+    ),
+    GetPage(
+      name: RouteName.signupMobileFieldOTPScreen,
+      page: () => SignupMobileFieldOTPScreen(),
+      binding: SignupBinding(),
+      popGesture: true,
+    ),
+    GetPage(
+      name: RouteName.signUpScreen,
+      page: () => SignUpScreen(),
+      binding: SignupBinding(),
+      popGesture: true,
+    ),
   ];
 
   static Future<void> splashScreen() async {
@@ -534,5 +562,21 @@ class Routes {
     return await Get.toNamed(
       RouteName.signupEmailScreen,
     );
+  }
+
+  static Future<void> signupEmailOTPScreen() async {
+    return await Get.toNamed(RouteName.signupEmailOTPScreen);
+  }
+
+  static Future<void> signupMobileFieldScreen() async {
+    return await Get.toNamed(RouteName.signupMobileFieldScreen);
+  }
+
+  static Future<void> signupMobileFieldOTPScreen() async {
+    return await Get.toNamed(RouteName.signupMobileFieldOTPScreen);
+  }
+
+  static Future<void> signUpScreen() async {
+    return await Get.toNamed(RouteName.signUpScreen);
   }
 }

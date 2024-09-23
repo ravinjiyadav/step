@@ -6,7 +6,6 @@ import 'package:get/get.dart';
 import 'package:permission_handler/permission_handler.dart';
 import 'package:step_app/networking/connectivity_plus/connectivity_plus_controller.dart';
 import 'package:step_app/routes/app_routes.dart';
-import 'package:step_app/routes/route_name.dart';
 import 'package:provider/provider.dart';
 import 'package:step_app/screens/auth/authSelection/auth_selection%20_screen.dart';
 import 'package:step_app/screens/bottomNavigation/dashboard/dashboard_screen_provider.dart';
@@ -90,7 +89,7 @@ class _MyAppState extends State<MyApp> {
               //     centerTitle: true),
             ),
             home: AuthSelectionScreen(),
-           // initialRoute: RouteName.splashScreen,
+            // initialRoute: RouteName.splashScreen,
             popGesture: true,
             defaultTransition: Transition.cupertino,
             transitionDuration: const Duration(milliseconds: 450),

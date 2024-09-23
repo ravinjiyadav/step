@@ -84,6 +84,19 @@ dependencies:
   pinput: ^5.0.0
   otp_timer_button: ^1.1.1
   http_parser: ^4.0.2
+  slide_countdown: ^1.6.1
+  flutter_carousel_widget: ^2.3.0
+  flutter_rating_bar: ^4.0.1
+  rich_readmore: ^1.1.1
+  simple_gradient_text: ^1.3.0
+  animated_rating_stars: ^1.0.1
+  flutter_xlider: ^3.5.0
+  # google_fonts: ^5.1.0
+  dotted_dashed_line: ^0.0.3
+  intl_phone_field: ^3.2.0
+  tabbar_gradient_indicator: ^1.0.1
+  circle_flags: ^5.0.0
+  flutter_image_stack: ^0.0.7
 #  wakelock: ^0.4.0
 
 

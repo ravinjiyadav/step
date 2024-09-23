@@ -12,7 +12,6 @@ import 'package:step_app/widgets/appbars/common_appbar.dart';
 import 'package:step_app/widgets/buttons/custom_button.dart';
 import 'package:step_app/widgets/textfield/blacktextfield.dart';
 import 'package:step_app/widgets/textfield/validations_field.dart';
-
 import 'login_controller.dart';
 
 class LoginScreen extends StatelessWidget {
@@ -136,7 +135,7 @@ class LoginScreen extends StatelessWidget {
                         height: 48.h,
                         onTap: () async {
                           if (controller.formKey.currentState!.validate()) {
-                            Routes.bottomBarScreen();
+                            // Routes.bottomBarScreen();
                             controller.emailController.text == "";
                             CommonMethod.hideKeyBoard(Get.context!);
                           } else {

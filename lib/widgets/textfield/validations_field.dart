@@ -202,3 +202,17 @@ String? validateAddressName(value) {
   }
   return null;
 }
+
+String? validateFirstName(value) {
+  if (value.isEmpty) {
+    return 'First Name is Required.';
+  }
+  return null;
+}
+
+String? validateLastName(value) {
+  if (value.isEmpty) {
+    return 'Last Name is Required.';
+  }
+  return null;
+}

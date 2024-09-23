@@ -119,7 +119,7 @@ class SignupEmailScreen extends StatelessWidget {
                                             if (controller
                                                 .emailformKey.currentState!
                                                 .validate()) {
-                                              // Routes.signupEmailOTPScreen();
+                                              Routes.signupEmailOTPScreen();
                                               controller.emailController.text ==
                                                   "";
                                               CommonMethod.hideKeyBoard(
