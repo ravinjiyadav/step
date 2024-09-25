@@ -1,14 +1,16 @@
 // ignore_for_file: avoid_print
-
 import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
+import 'package:qr_code_scanner/qr_code_scanner.dart';
 import 'package:step_app/routes/app_routes.dart';
 import 'package:step_app/screens/auth/signup/controller/sign_up_controller_resigned.dart';
+import 'package:step_app/screens/auth/signup/screens/signu_up_qr_code.dart';
 import 'package:step_app/utilities/color_utility.dart';
 import 'package:step_app/utilities/common_method.dart';
 import 'package:step_app/utilities/const_funtions.dart';
+import 'package:step_app/utilities/graident_text.dart';
 import 'package:step_app/utilities/image_utility.dart';
 import 'package:step_app/utilities/style_utility.dart';
 import 'package:step_app/utilities/text_size_utility.dart';
@@ -18,9 +20,15 @@ import 'package:step_app/widgets/buttons/custom_button.dart';
 import 'package:step_app/widgets/textfield/blacktextfield.dart';
 import 'package:step_app/widgets/textfield/validations_field.dart';
 
-class SignUpScreen extends StatelessWidget {
+class SignUpScreen extends StatefulWidget {
   const SignUpScreen({super.key});
 
+  @override
+  State<SignUpScreen> createState() => _SignUpScreenState();
+}
+
+class _SignUpScreenState extends State<SignUpScreen> {
+  String? code;
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -158,6 +166,21 @@ class SignUpScreen extends StatelessWidget {
                             fillColor: ColorUtility.color202020,
                             borderRadius: BorderRadius.circular(5.r),
                           ),
+                          sizedboxheight(6.h),
+                          Align(
+                            alignment: Alignment.centerRight,
+                            child: InkWell(
+                              onTap: () async {
+                                // Get.to(QrCodeSignUp());
+                                await showQrCodeBotton(controller);
+                              },
+                              child: const GradientText(
+                                "Scan",
+                                gradient: LinearGradient(
+                                    colors: ColorUtility.blueGradientColor),
+                              ),
+                            ),
+                          ),
                         ],
                       ),
                       sizedboxheight(30.h),
@@ -263,4 +286,50 @@ Future<bool> showDialogForWithoutReferral(context) async {
   );
 
   return showPopUp ?? false;
+}
+
+showQrCodeBotton(SignUpController signupcontroller) {
+  final GlobalKey qrKey = GlobalKey(debugLabel: 'QR');
+  // final SignUpController signupcontroller = Get.find();
+  return showModalBottomSheet(
+      context: Get.context!,
+      isDismissible: true,
+      isScrollControlled: true,
+      enableDrag: true,
+      builder: (BuildContext context) {
+        return Container(
+            height: 400.h,
+            decoration: BoxDecoration(
+                color: ColorUtility.color0D0D0E,
+                borderRadius: BorderRadius.only(
+                    topLeft: Radius.circular(20.w),
+                    topRight: Radius.circular(20.w))),
+            padding: EdgeInsets.symmetric(horizontal: 16.w),
+            child:
+                Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+              sizedboxheight(16.h),
+              Expanded(
+                flex: 2,
+                child: QRView(
+                    key: qrKey,
+                    onQRViewCreated: (create) async {
+                      signupcontroller.onQRViewCreated(create);
+                      // Get.back();
+                    }),
+              ),
+              Expanded(
+                flex: 1,
+                child: Obx(() {
+                  return Center(
+                    child: Text(
+                      signupcontroller.qrCode.value.isEmpty
+                          ? 'Scan a QR code'
+                          : 'QR Code: ${signupcontroller.qrCode.value}',
+                      style: StyleUtility.ts14white400Soro,
+                    ),
+                  );
+                }),
+              ),
+            ]));
+      });
 }

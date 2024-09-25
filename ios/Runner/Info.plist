@@ -67,6 +67,10 @@
 		<string>UIInterfaceOrientationLandscapeRight</string>
 	</array>
 	<key>NSMicrophoneUsageDescription</key>
-    <string>We need access to the microphone to record audio for [provide a brief and clear explanation].</string>
+        <string>We need access to the microphone to record audio for [provide a brief and clear explanation].</string>
+	<key>io.flutter.embedded_views_preview</key>
+    <true/>
+    <key>NSCameraUsageDescription</key>
+        <string>This app needs camera access to scan QR codes</string>
 </dict>
 </plist>

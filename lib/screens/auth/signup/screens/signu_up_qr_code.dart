@@ -1,0 +1,51 @@
+import 'dart:io';
+
+import 'package:flutter/material.dart';
+import 'package:get/get.dart';
+import 'package:qr_code_scanner/qr_code_scanner.dart';
+import 'package:step_app/screens/auth/signup/controller/sign_up_controller_resigned.dart';
+import 'package:step_app/utilities/style_utility.dart';
+import 'package:step_app/widgets/appbars/common_appbar.dart';
+
+class QrCodeSignUp extends StatefulWidget {
+  const QrCodeSignUp({super.key});
+
+  @override
+  State<QrCodeSignUp> createState() => _QrCodeSignUpState();
+}
+
+class _QrCodeSignUpState extends State<QrCodeSignUp> {
+  final GlobalKey qrKey = GlobalKey(debugLabel: 'QR');
+  final SignUpController signupcontroller = Get.find();
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      appBar: appbarOnlyTitleCenter("", isBackBtnShow: true),
+      body: Column(
+        children: [
+          Expanded(
+            flex: 2,
+            child: QRView(
+              key: qrKey,
+              onQRViewCreated: signupcontroller.onQRViewCreated,
+            ),
+          ),
+          Expanded(
+            flex: 1,
+            child: Obx(() {
+              return Center(
+                child: Text(
+                  signupcontroller.qrCode.value.isEmpty
+                      ? 'Scan a QR code'
+                      : 'QR Code: ${signupcontroller.qrCode.value}',
+                  style: StyleUtility.ts14white400Soro,
+                ),
+              );
+            }),
+          ),
+        ],
+      ),
+    );
+  }
+}

@@ -82,7 +82,7 @@ class LoginScreen extends StatelessWidget {
                           ),
                           InkWell(
                             onTap: () {
-                              // Routes.signUpScreenResigned();
+                              Routes.signupEmailScreen();
                             },
                             child: Text("Sign Up",
                                 style: StyleUtility.ts14gery400Soro99999
