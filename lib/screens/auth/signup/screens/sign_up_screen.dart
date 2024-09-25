@@ -13,6 +13,7 @@ import 'package:step_app/utilities/image_utility.dart';
 import 'package:step_app/utilities/style_utility.dart';
 import 'package:step_app/utilities/text_size_utility.dart';
 import 'package:step_app/widgets/appbars/common_appbar.dart';
+import 'package:step_app/widgets/buttons/button.dart';
 import 'package:step_app/widgets/buttons/custom_button.dart';
 import 'package:step_app/widgets/textfield/blacktextfield.dart';
 import 'package:step_app/widgets/textfield/validations_field.dart';
@@ -198,10 +199,68 @@ Widget signupBtn(SignUpController controller) {
     buttonText: "Continue",
     onTap: () {
       if (controller.formKey.currentState!.validate()) {
+        if (controller.referralController.text.isEmpty) {
+          showDialogForWithoutReferral(Get.context);
+        }
         CommonMethod.hideKeyBoard(Get.context!);
       } else {
         CommonMethod.hideKeyBoard(Get.context!);
       }
     },
   );
+}
+
+Future<bool> showDialogForWithoutReferral(context) async {
+  final showPopUp = await showDialog(
+    context: Get.context!,
+    builder: (BuildContext context) {
+      return AlertDialog(
+        backgroundColor: ColorUtility.bgColor,
+        titlePadding: EdgeInsets.all(22.h).copyWith(bottom: 5.h),
+        contentPadding: EdgeInsets.all(16.h),
+        shape: RoundedRectangleBorder(borderRadius: borderRadiuscircular(8.r)),
+        content: SizedBox(
+          width: double.infinity,
+          child: Row(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            mainAxisAlignment: MainAxisAlignment.start,
+            children: [
+              Expanded(
+                child: Text(
+                    "Are you sure you want to register without referral?",
+                    textAlign: TextAlign.center,
+                    style: StyleUtility.ts14white400Soro),
+              ),
+            ],
+          ),
+        ),
+        actionsAlignment: MainAxisAlignment.center,
+        actions: <Widget>[
+          Button(
+            onPressed: () {
+              Navigator.of(context).pop(true);
+            },
+            buttonName: 'Proceed',
+            btnWidth: getWidth(0.23),
+            btnHeight: getHeight(0.045),
+            btnfontsize: 12.sp,
+            borderRadius: borderRadiuscircular(3.r),
+          ),
+          sizedboxWidth(10),
+          Button(
+            onPressed: () {
+              Navigator.of(context).pop(false);
+            },
+            buttonName: "Cancel ",
+            btnWidth: getWidth(0.23),
+            btnHeight: getHeight(0.045),
+            btnfontsize: 12.sp,
+            borderRadius: borderRadiuscircular(3.r),
+          ),
+        ],
+      );
+    },
+  );
+
+  return showPopUp ?? false;
 }
