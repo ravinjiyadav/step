@@ -577,6 +577,6 @@ class Routes {
   }
 
   static Future<void> signUpScreen() async {
-    return await Get.toNamed(RouteName.signUpScreen);
+    return await Get.offAndToNamed(RouteName.signUpScreen);
   }
 }
