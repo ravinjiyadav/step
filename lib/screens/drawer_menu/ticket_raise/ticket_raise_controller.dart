@@ -16,6 +16,7 @@ class TicketRaiseController extends GetxController {
 
   // ------------- Tab ---------
   RxInt tabCurrentIndex = 0.obs;
+
   // -------------- get ticket api -------------
   @override
   void onInit() {
@@ -29,6 +30,7 @@ class TicketRaiseController extends GetxController {
 
   RxList<TicketRaisedHistoryModel> ticketRaisedHistoryList =
       <TicketRaisedHistoryModel>[].obs;
+
   Future<void> getTicketRaisedHistoryApi() async {
     isLoading.value = true;
 
@@ -44,6 +46,21 @@ class TicketRaiseController extends GetxController {
     }
 
     this.ticketRaisedHistoryList.assignAll(ticketRaisedHistoryList);
+
+    isLoading.value = false;
+  }
+
+  Future<void> closeTicketApi(num ticketId) async {
+    isLoading.value = true;
+    Map request = {"ticket_id": ticketId};
+
+    final Map res = await NetworkCalls.closeTickets(request);
+
+    if (res["success"]) {
+      CommonMethod.showSuccessToast(msg: res["msg"] ?? "", isSuccess: true);
+    } else {
+      CommonMethod.showErrorSnackBar(Get.context!, res["msg"] ?? "");
+    }
 
     isLoading.value = false;
   }

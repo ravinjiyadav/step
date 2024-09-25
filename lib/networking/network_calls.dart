@@ -309,6 +309,10 @@ class NetworkCalls {
     const String path = "/getlistofusertickets";
     return await getRequest(path);
   }
+  static Future<Map> closeTickets(Map request) async {
+    const String path = "/closeticketstatus";
+    return await postRequest(path,perms: request);
+  }
 
   static Future<Map> steprewardhistory() async {
     const String path = "/steprewardhistory";

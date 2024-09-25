@@ -201,6 +201,7 @@ class CommonMethod {
   }
 
 
+
 }
 BoxDecoration commonDecorationImageBg() {
   return const BoxDecoration(

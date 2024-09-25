@@ -52,7 +52,10 @@ Widget ticketRaisedHistoryWidget(TicketRaiseController controller) {
                   rowTitleValueDividerWidget(
                       "Description", data.description, "", ""),
                   rowTitleValueDividerWidget("Date", data.dateTime, "", ""),
-                  chatSupportBtn(controller, data)
+                  chatSupportBtn(controller, data),
+                  data.isChatSupportClosed
+                      ? SizedBox()
+                      : closeTicketBtn(controller, data)
                 ],
               ),
             );
@@ -241,6 +244,49 @@ Widget chatSupportBtn(
             //             ..shader = ColorUtility.linearGradientText,
             //           fontSize: TextSizeUtility.textSize18.sp),
             // ),
+          ],
+        ),
+      ),
+      Divider(
+        color: ColorUtility.color999999.withOpacity(0.20),
+      ),
+    ],
+  );
+}
+
+// chat support btn
+Widget closeTicketBtn(
+    TicketRaiseController controller, TicketRaisedHistoryModel data) {
+  return Column(
+    children: [
+      TextButton(
+        onPressed: () async {
+          //  await Routes.chatScreen(data.ticketNumber, data.isChatSupportClosed);
+          await controller.closeTicketApi(data.ticketNumber);
+          controller.refreshPage();
+        },
+        style: TextButton.styleFrom(
+            padding: EdgeInsets.zero,
+            minimumSize: const Size(50, 30),
+            tapTargetSize: MaterialTapTargetSize.shrinkWrap,
+            alignment: Alignment.centerLeft),
+        child: Row(
+          mainAxisAlignment: MainAxisAlignment.center,
+          children: [
+            // badgeIconChatWidget(),
+            Icon(Icons.close, size: 23.sp),
+            sizedboxWidth(7),
+
+            GradientText(
+              'Close Ticket',
+              style: StyleUtility.soraRegular2F3034TextStyle
+                  .copyWith(fontSize: 17.sp),
+              gradient: const LinearGradient(colors: [
+                Color(0xFF53CFD2),
+                Color(0xFFC8219C),
+                Color(0xFF5C65E1),
+              ]),
+            ),
           ],
         ),
       ),
