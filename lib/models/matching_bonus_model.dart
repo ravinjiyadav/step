@@ -67,6 +67,7 @@ class MatchingBonusHistoryModel {
   String _usdAmount = '';
   String _referralPercent = '';
   String _description = '';
+  int? _packageplanid;
   String _datetime = '';
   String _name = '';
   String _user = '';
@@ -79,6 +80,7 @@ class MatchingBonusHistoryModel {
     _usdAmount = apiPeramString(data['usdAmount']);
     _referralPercent = apiPeramString(data['referralPercent']);
     _description = apiPeramString(data['description']);
+    _packageplanid = apiPeramInt(data['packageplanid']);
     _datetime = apiPeramString(data['datetime']);
     _name = apiPeramString(data['name']);
     _user = apiPeramString(data['user']);
@@ -89,6 +91,7 @@ class MatchingBonusHistoryModel {
   String get usdAmount => apiPeramDouble(_usdAmount).toStringAsFixed(2);
   String get referralPercent => _referralPercent;
   String get description => _description;
+  int? get packageplanid => _packageplanid;
   String get datetime => _datetime;
   String get name => _name;
   String get user => _user;

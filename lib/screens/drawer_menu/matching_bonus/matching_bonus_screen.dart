@@ -1,5 +1,6 @@
 // ignore_for_file: prefer_const_constructors, avoid_print
 
+import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
@@ -569,14 +570,26 @@ Widget bonusHistory(List<MatchingBonusHistoryModel> dataList) {
                 Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
+                    // Text(
+                    //   "Name",
+                    //   style: StyleUtility.soraRegular2F3034TextStyle.copyWith(
+                    //       color: ColorUtility.color999999,
+                    //       fontSize: TextSizeUtility.textSize12.sp),
+                    // ),
+                    // Text(
+                    //   data.name,
+                    //   style: StyleUtility.soraRegular2F3034TextStyle.copyWith(
+                    //       color: ColorUtility.colorFBF8FF,
+                    //       fontSize: TextSizeUtility.textSize14.sp),
+                    // ),
                     Text(
-                      "Name",
+                      "NFT Id",
                       style: StyleUtility.soraRegular2F3034TextStyle.copyWith(
                           color: ColorUtility.color999999,
                           fontSize: TextSizeUtility.textSize12.sp),
                     ),
                     Text(
-                      data.name,
+                      "${data.packageplanid ?? ""}",
                       style: StyleUtility.soraRegular2F3034TextStyle.copyWith(
                           color: ColorUtility.colorFBF8FF,
                           fontSize: TextSizeUtility.textSize14.sp),
@@ -662,6 +675,35 @@ Widget bonusHistory(List<MatchingBonusHistoryModel> dataList) {
                 ),
               ],
             ),
+
+            Divider(
+              color: ColorUtility.color999999.withOpacity(0.20),
+            ),
+            Row(
+              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(
+                  "Email",
+                  style: StyleUtility.soraRegular2F3034TextStyle.copyWith(
+                      color: ColorUtility.color999999,
+                      fontSize: TextSizeUtility.textSize12.sp),
+                ),
+                SizedBox(
+                  width: 20.w,
+                ),
+                Expanded(
+                  child: Text(
+                    data.user,
+                    style: StyleUtility.soraRegular2F3034TextStyle.copyWith(
+                        color: ColorUtility.colorFBF8FF,
+                        fontSize: TextSizeUtility.textSize14.sp),
+                    textAlign: TextAlign.right,
+                  ),
+                ),
+              ],
+            ),
+
           ],
         ),
       );
