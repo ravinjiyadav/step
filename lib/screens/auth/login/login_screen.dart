@@ -135,7 +135,7 @@ class LoginScreen extends StatelessWidget {
                         height: 48.h,
                         onTap: () async {
                           if (controller.formKey.currentState!.validate()) {
-                            // Routes.bottomBarScreen();
+                            Routes.bottomBarScreen();
                             controller.emailController.text == "";
                             CommonMethod.hideKeyBoard(Get.context!);
                           } else {

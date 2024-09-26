@@ -29,6 +29,7 @@ import 'package:step_app/screens/auth/login/login_screen.dart';
 import 'package:step_app/screens/auth/selectCountry/select_country_screen.dart';
 import 'package:step_app/screens/auth/login_signup_android_user/signup_android/signup_android_screen.dart';
 import 'package:step_app/screens/auth/signup/screens/sign_up_screen.dart';
+import 'package:step_app/screens/auth/signup/screens/signu_up_qr_code.dart';
 import 'package:step_app/screens/auth/signup/screens/signup_email_otp_screen.dart';
 import 'package:step_app/screens/auth/signup/screens/signup_email_screen.dart';
 import 'package:step_app/screens/auth/signup/screens/signup_mobile_otp_screen.dart';
@@ -380,6 +381,12 @@ class Routes {
       binding: SignupBinding(),
       popGesture: true,
     ),
+    GetPage(
+      name: RouteName.signupQrCodeScreen,
+      page: () => QrCodeSignUp(),
+      binding: SignupBinding(),
+      popGesture: true,
+    ),
   ];
 
   static Future<void> splashScreen() async {
@@ -577,6 +584,13 @@ class Routes {
   }
 
   static Future<void> signUpScreen() async {
-    return await Get.offAndToNamed(RouteName.signUpScreen);
+    return await Get.toNamed(
+      RouteName.signUpScreen,
+    );
+  }
+
+  static Future<void> signupQrCodeScreen() async {
+    return await Get.toNamed(RouteName.signupQrCodeScreen,
+        preventDuplicates: false);
   }
 }

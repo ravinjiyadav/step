@@ -111,8 +111,9 @@ class ImageUtility {
   static const String screenshotIcon = 'assets/icons/screenshot.jpg';
   static const String uploadIcon = 'assets/icons/upload.png';
   static const String changePasswordIcon = 'assets/icons/ChangePassword.png';
-
+  static const String scanIcon = 'assets/icons/scan_icon.png';
 
   // phase 2 images
   static const String signUplatestBg = 'assets/images/sign_up_bg.png';
+  // static const String signUplatestBg = 'assets/images/sign_up_bg.png';
 }

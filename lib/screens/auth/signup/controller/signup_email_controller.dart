@@ -9,7 +9,6 @@ class SignupEmailController extends GetxController {
   int secondsRemainingEmail = 60;
   bool enableResendEmail = false;
 
-  final GlobalKey<FormState> formKey = GlobalKey<FormState>();
   final GlobalKey<FormState> emailformKey = GlobalKey<FormState>();
   final TextEditingController emailController = TextEditingController();
 

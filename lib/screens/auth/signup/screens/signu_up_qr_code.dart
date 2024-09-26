@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:qr_code_scanner/qr_code_scanner.dart';
+import 'package:step_app/routes/app_routes.dart';
 import 'package:step_app/screens/auth/signup/controller/sign_up_controller_resigned.dart';
 import 'package:step_app/utilities/style_utility.dart';
 import 'package:step_app/widgets/appbars/common_appbar.dart';
@@ -14,12 +15,26 @@ class QrCodeSignUp extends StatefulWidget {
 
 class _QrCodeSignUpState extends State<QrCodeSignUp> {
   final GlobalKey qrKey = GlobalKey(debugLabel: 'QR');
+
   final SignUpController signupcontroller = Get.find();
 
   @override
+  void dispose() {
+    signupcontroller.controller?.dispose();
+    super.dispose();
+  }
+
+  @override
   Widget build(BuildContext context) {
+    print("QrCodeSignUp is being built");
     return Scaffold(
-      appBar: appbarOnlyTitleCenter("", isBackBtnShow: true),
+      appBar: onlyBackBtnWithRoutAppbar(
+        "Scan QR code",
+        () {
+          Routes.signUpScreen();
+        },
+        isBackBtnShow: true,
+      ),
       body: Column(
         children: [
           Expanded(
@@ -27,6 +42,13 @@ class _QrCodeSignUpState extends State<QrCodeSignUp> {
             child: QRView(
               key: qrKey,
               onQRViewCreated: signupcontroller.onQRViewCreated,
+              overlay: QrScannerOverlayShape(
+                borderColor: Colors.red,
+                borderRadius: 10,
+                borderLength: 30,
+                borderWidth: 10,
+                // cutOutSize: scanArea
+              ),
             ),
           ),
           Expanded(

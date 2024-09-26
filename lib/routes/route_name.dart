@@ -41,15 +41,17 @@ class RouteName {
   static const String htmViewScreen = "/htmViewScreen";
   static const String termConditionWebViewScreen =
       "/webViewScreen-termCondition";
-  static const String privacyPolicyWebViewScreen = "/webViewScreenPrivacyPolicy";
+  static const String privacyPolicyWebViewScreen =
+      "/webViewScreenPrivacyPolicy";
 
   // phase 2
   static const String loginScreen = "/LoginScreen";
   static const String signupEmailScreen = "/SignupEmailScreen";
   static const String signUpScreen = "/SignUpScreen";
   static const String otpScreen = "/OtpScreen";
-    static const String signupEmailOTPScreen = "/SignupEmailOTPScreen";
+  static const String signupEmailOTPScreen = "/SignupEmailOTPScreen";
   static const String signupMobileFieldScreen = "/SignupMobileFieldScreen";
   static const String signupMobileFieldOTPScreen =
       "/SignupMobileFieldOTPScreen";
+  static const String signupQrCodeScreen = "/SignupQrCodeScreen";
 }
