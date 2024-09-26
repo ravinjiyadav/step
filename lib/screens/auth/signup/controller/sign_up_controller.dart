@@ -7,8 +7,6 @@ class SignUpController extends GetxController {
   bool obscureTextPass = true;
   bool obscureTextConfirmPass = true;
 
-  GlobalKey<FormState> formKey = GlobalKey<FormState>();
-
   var qrCode = ''.obs; // Observable for the scanned QR code
   QRViewController? controller;
 

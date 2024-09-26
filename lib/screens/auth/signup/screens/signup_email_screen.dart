@@ -4,7 +4,7 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
 import 'package:qr_code_scanner/qr_code_scanner.dart';
 import 'package:step_app/routes/app_routes.dart';
-import 'package:step_app/screens/auth/signup/controller/sign_up_controller_resigned.dart';
+import 'package:step_app/screens/auth/signup/controller/sign_up_controller.dart';
 import 'package:step_app/screens/auth/signup/controller/signup_email_controller.dart';
 import 'package:step_app/utilities/color_utility.dart';
 import 'package:step_app/utilities/common_method.dart';

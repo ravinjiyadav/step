@@ -4,8 +4,9 @@ import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
 import 'package:qr_code_scanner/qr_code_scanner.dart';
+import 'package:step_app/logger/app_logger.dart';
 import 'package:step_app/routes/app_routes.dart';
-import 'package:step_app/screens/auth/signup/controller/sign_up_controller_resigned.dart';
+import 'package:step_app/screens/auth/signup/controller/sign_up_controller.dart';
 import 'package:step_app/utilities/color_utility.dart';
 import 'package:step_app/utilities/common_method.dart';
 import 'package:step_app/utilities/const_funtions.dart';
@@ -26,9 +27,13 @@ class SignUpScreen extends StatefulWidget {
 }
 
 class _SignUpScreenState extends State<SignUpScreen> {
+  final SignUpController controller = Get.find();
+  final formKey = GlobalKey<FormState>();
+
   // String? code;
   @override
   Widget build(BuildContext context) {
+    AppLogger.logD("Signup Called");
     return Scaffold(
         body: Container(
       width: getWidth(),
@@ -37,18 +42,12 @@ class _SignUpScreenState extends State<SignUpScreen> {
       child: SafeArea(
         child: SingleChildScrollView(
             child: GetBuilder<SignUpController>(
-          builder: (controller) => Form(
-            key: controller.formKey,
+          key: UniqueKey(),
+          builder: (_) => Form(
+            key: formKey,
             child: Column(
               children: [
-                // onlyBackBtnappbar(),
-                onlyBackBtnWithRoutAppbar(
-                  "",
-                  () {
-                    Routes.signupMobileFieldOTPScreen();
-                  },
-                  isBackBtnShow: true,
-                ),
+                onlyBackBtnappbar(),
                 Padding(
                   padding: const EdgeInsets.symmetric(horizontal: 16.0),
                   child: Column(
@@ -199,7 +198,7 @@ class _SignUpScreenState extends State<SignUpScreen> {
                         ),
                       ),
                       sizedboxheight(15.h),
-                      signupBtn(controller)
+                      signupBtn(controller, formKey)
                     ],
                   ),
                 ),
@@ -212,11 +211,11 @@ class _SignUpScreenState extends State<SignUpScreen> {
   }
 }
 
-Widget signupBtn(SignUpController controller) {
+Widget signupBtn(SignUpController controller, formKey) {
   return CustomButton(
     buttonText: "Continue",
     onTap: () {
-      if (controller.formKey.currentState!.validate()) {
+      if (formKey.currentState!.validate()) {
         if (controller.referralController.text.isEmpty) {
           showDialogForWithoutReferral(Get.context);
         }

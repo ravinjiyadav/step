@@ -590,7 +590,8 @@ class Routes {
   }
 
   static Future<void> signupQrCodeScreen() async {
-    return await Get.toNamed(RouteName.signupQrCodeScreen,
-        preventDuplicates: false);
+    return await Get.toNamed(
+      RouteName.signupQrCodeScreen,
+    );
   }
 }

@@ -76,7 +76,7 @@ AppBar onlyBackBtnappbar() {
   );
 }
 
-AppBar onlyBackBtnWithRoutAppbar(String titleText, onTap,
+AppBar onlyBackBtnWithRouteappbar(String titleText, onTap,
     {bool centerTitle = true, bool isBackBtnShow = false}) {
   return AppBar(
     centerTitle: centerTitle,
