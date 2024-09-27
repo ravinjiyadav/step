@@ -6,6 +6,7 @@ class ChatMessageModel {
   num _receiver = 0;
   String _message = '';
   String _datetime = '';
+  String _file = '';
   num _userId = 0;
 
   ChatMessageModel();
@@ -16,6 +17,7 @@ class ChatMessageModel {
     _receiver = apiPeramNumber(data['receiver']);
     _message = apiPeramString(data['message']);
     _datetime = getDateWithSplitChat(data['timestamp']);
+    _file = apiPeramString(data['file']);
     _userId = apiPeramNumber(userId);
   }
 
@@ -25,6 +27,7 @@ class ChatMessageModel {
   num get receiver => _receiver;
   String get message => _message;
   String get datetime => _datetime;
+  String get file => _file;
 
   bool get me => userId == sender;
 }

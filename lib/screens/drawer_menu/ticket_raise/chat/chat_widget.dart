@@ -1,4 +1,5 @@
 // ignore_for_file: prefer_const_constructors, avoid_print, prefer_const_literals_to_create_immutables
+import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_linkify/flutter_linkify.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
@@ -7,6 +8,7 @@ import 'package:step_app/models/chat_message_model.dart';
 import 'package:step_app/screens/drawer_menu/ticket_raise/chat/chat_controller.dart';
 import 'package:step_app/utilities/color_utility.dart';
 import 'package:step_app/utilities/const_funtions.dart';
+import 'package:step_app/utilities/image_utility.dart';
 import 'package:step_app/utilities/style_utility.dart';
 import 'package:url_launcher/url_launcher.dart';
 
@@ -31,6 +33,27 @@ Widget messageViewBox(
                     ? CrossAxisAlignment.end
                     : CrossAxisAlignment.start),
                 children: [
+                  // message.me == false
+                  //     ? Container(
+                  //         constraints: BoxConstraints(maxWidth: getWidth(0.8)),
+                  //         margin: EdgeInsets.only(
+                  //           bottom: 10.h,
+                  //         ),
+                  //         child:
+                  //             Image.asset(ImageUtility.walkersLoyaltyProgram))
+                  //     : SizedBox(),
+
+                  message.me == false && message.file != ""
+                      ? Container(
+                          constraints: BoxConstraints(maxWidth: getWidth(0.8)),
+                          margin: EdgeInsets.only(
+                            bottom: 10.h,
+                          ),
+                          decoration: BoxDecoration(
+                              borderRadius: borderRadiuscircular(6.r)),
+                          child:
+                              cachedNetworkImageCustom(message.file, fit: true))
+                      : SizedBox(),
                   Container(
                       constraints: BoxConstraints(maxWidth: getWidth(0.8)),
                       decoration: BoxDecoration(
