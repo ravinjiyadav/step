@@ -104,8 +104,7 @@ class EditProfileController extends GetxController {
       "user_id": userController.userData.value.userId,
       "first_name": firstNameController.text.trim(),
       "last_name": lastNameController.text.trim(),
-     // "email": emailController.text.trim(),
-      "bio": bioController.text.trim(),
+     // "bio": bioController.text.trim(),
       "profile_pic": multipartFileProfilePic ?? "",
       "old_profile_pic": userProfileData.value.profilePicName,
       "whichquerytorun": emailController.text == userProfileData.value.email

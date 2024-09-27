@@ -133,64 +133,64 @@ Widget emailTextFieldEditProfile(EditProfileController controller) {
       hintText: "Enter Your Email Address"));
 }
 
-
-
-Widget bioTextFieldEditProfile(EditProfileController controller) {
-  return SizedBox(
-      child: Column(
-    crossAxisAlignment: CrossAxisAlignment.start,
-    children: [
-      Text(
-        "Bio",
-        style: StyleUtility.soraRegularWhiteTextStyle.copyWith(
-            fontSize: TextSizeUtility.textSize16.sp,
-            fontWeight: FontWeight.w400),
-      ),
-      sizedboxheight(10),
-      TextFormField(
-        controller: controller.bioController,
-        textAlign: TextAlign.start,
-        maxLines: 6,
-        style: StyleUtility.inputTextStyle,
-        textAlignVertical: TextAlignVertical.center,
-        // validator: validaterequired,
-        decoration: InputDecoration(
-          fillColor: Colors.transparent,
-          hintStyle: StyleUtility.hintTextStyle,
-          hintText: "Enter Bio",
-          border: OutlineInputBorder(
-            borderRadius: BorderRadius.circular(4.r),
-            borderSide: BorderSide(
-                color: ColorUtility.colorFBF8FF.withOpacity(0.30), width: 1),
-          ),
-          disabledBorder: OutlineInputBorder(
-            borderRadius: BorderRadius.circular(10.r),
-            borderSide: BorderSide(
-                color: ColorUtility.colorFBF8FF.withOpacity(0.30), width: 1),
-          ),
-          enabledBorder: OutlineInputBorder(
-            borderRadius: BorderRadius.circular(4.r),
-            borderSide: BorderSide(
-                color: ColorUtility.colorFBF8FF.withOpacity(0.30), width: 1),
-          ),
-          focusedBorder: OutlineInputBorder(
-            borderRadius: BorderRadius.circular(4.r),
-            borderSide: BorderSide(
-                color: ColorUtility.colorFBF8FF.withOpacity(0.30), width: 1),
-          ),
-          focusedErrorBorder: OutlineInputBorder(
-            borderRadius: BorderRadius.circular(4.r),
-            borderSide: BorderSide(
-                color: ColorUtility.colorFBF8FF.withOpacity(0.30), width: 1),
-          ),
-          errorBorder: OutlineInputBorder(
-            borderRadius: BorderRadius.circular(4.r),
-            borderSide: const BorderSide(
-              color: ColorUtility.color999999,
-            ),
-          ),
-        ),
-      ),
-    ],
-  ));
-}
+//
+//
+// Widget bioTextFieldEditProfile(EditProfileController controller) {
+//   return SizedBox(
+//       child: Column(
+//     crossAxisAlignment: CrossAxisAlignment.start,
+//     children: [
+//       Text(
+//         "Bio",
+//         style: StyleUtility.soraRegularWhiteTextStyle.copyWith(
+//             fontSize: TextSizeUtility.textSize16.sp,
+//             fontWeight: FontWeight.w400),
+//       ),
+//       sizedboxheight(10),
+//       TextFormField(
+//         controller: controller.bioController,
+//         textAlign: TextAlign.start,
+//         maxLines: 6,
+//         style: StyleUtility.inputTextStyle,
+//         textAlignVertical: TextAlignVertical.center,
+//         // validator: validaterequired,
+//         decoration: InputDecoration(
+//           fillColor: Colors.transparent,
+//           hintStyle: StyleUtility.hintTextStyle,
+//           hintText: "Enter Bio",
+//           border: OutlineInputBorder(
+//             borderRadius: BorderRadius.circular(4.r),
+//             borderSide: BorderSide(
+//                 color: ColorUtility.colorFBF8FF.withOpacity(0.30), width: 1),
+//           ),
+//           disabledBorder: OutlineInputBorder(
+//             borderRadius: BorderRadius.circular(10.r),
+//             borderSide: BorderSide(
+//                 color: ColorUtility.colorFBF8FF.withOpacity(0.30), width: 1),
+//           ),
+//           enabledBorder: OutlineInputBorder(
+//             borderRadius: BorderRadius.circular(4.r),
+//             borderSide: BorderSide(
+//                 color: ColorUtility.colorFBF8FF.withOpacity(0.30), width: 1),
+//           ),
+//           focusedBorder: OutlineInputBorder(
+//             borderRadius: BorderRadius.circular(4.r),
+//             borderSide: BorderSide(
+//                 color: ColorUtility.colorFBF8FF.withOpacity(0.30), width: 1),
+//           ),
+//           focusedErrorBorder: OutlineInputBorder(
+//             borderRadius: BorderRadius.circular(4.r),
+//             borderSide: BorderSide(
+//                 color: ColorUtility.colorFBF8FF.withOpacity(0.30), width: 1),
+//           ),
+//           errorBorder: OutlineInputBorder(
+//             borderRadius: BorderRadius.circular(4.r),
+//             borderSide: const BorderSide(
+//               color: ColorUtility.color999999,
+//             ),
+//           ),
+//         ),
+//       ),
+//     ],
+//   ));
+// }

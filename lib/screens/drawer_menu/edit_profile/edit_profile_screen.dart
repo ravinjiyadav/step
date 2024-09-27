@@ -112,8 +112,8 @@ class _EditProfileScreenState extends State<EditProfileScreen> {
 
 
 
-                                    sizedboxheight(10),
-                                    bioTextFieldEditProfile(controller),
+                                    // sizedboxheight(10),
+                                    // bioTextFieldEditProfile(controller),
                                   ],
                                 ),
                               ),
