@@ -44,20 +44,37 @@ class SplashScreenController extends GetxController {
       NewVersionModel newVersionModelData =
           NewVersionModel.fromMap(data, res['msg'] ?? "");
 
-      if (newVersionModelData.showMaintenancePopup && newVersionModelData.isAppInMaintenance ) {
-        showDialogMaintenance(newVersionModelData.maintenanceMsg, () {
-        });
-      }else if(newVersionModelData.showMaintenancePopup){
-        showDialogMaintenance(newVersionModelData.maintenanceMsg, () {
-          _redirect(2000);
-        });
-      }
-      else if (newVersionModelData.approval) {
-        _redirect(2000);
-      }
-      else {
+      //   if (newVersionModelData.showMaintenancePopup && newVersionModelData.isAppInMaintenance ) {
+      //     showDialogMaintenance(newVersionModelData.maintenanceMsg, () {
+      //     });
+      //   }else if(newVersionModelData.showMaintenancePopup){
+      //     showDialogMaintenance(newVersionModelData.maintenanceMsg, () {
+      //       _redirect(2000);
+      //     });
+      //   }
+      //   else if (newVersionModelData.approval) {
+      //     _redirect(2000);
+      //   }
+      //   else {
+      //     await showdialogUpdateAppAvilable(
+      //         "Update App", newVersionModelData.msg, newVersionModelData.appLink);
+      //   }
+      // } else {
+      //   showdialogApiError(res['msg'] ?? "");
+      // }
+
+      if (!newVersionModelData.approval) {
         await showdialogUpdateAppAvilable(
             "Update App", newVersionModelData.msg, newVersionModelData.appLink);
+      } else if (newVersionModelData.showMaintenancePopup &&
+          newVersionModelData.isAppInMaintenance) {
+        showDialogMaintenance(newVersionModelData.maintenanceTitle,newVersionModelData.maintenanceMsg, () {});
+      } else if (newVersionModelData.showMaintenancePopup) {
+        showDialogMaintenance(newVersionModelData.maintenanceTitle,newVersionModelData.maintenanceMsg, () {
+          _redirect(2000);
+        });
+      } else {
+        _redirect(2000);
       }
     } else {
       showdialogApiError(res['msg'] ?? "");

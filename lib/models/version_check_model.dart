@@ -26,6 +26,7 @@ class NewVersionModel {
   bool _showMaintenancePopup = false;
   bool _isAppInMaintenance = false;
   String _maintenanceMsg = '';
+  String _maintenanceTitle = '';
 
   NewVersionModel();
 
@@ -37,6 +38,7 @@ class NewVersionModel {
     _showMaintenancePopup = apiPeramBool(data['showMaintenancePopup']);
     _isAppInMaintenance = apiPeramBool(data['isAppInMaintenance']);
     _maintenanceMsg = apiPeramString(data['maintenanceMsg']);
+    _maintenanceTitle = apiPeramString(data['maintenanceTitle']);
      // _showMaintenancePopup = true;
      // _isAppInMaintenance = false;
      // _maintenanceMsg = "Currently Over app in maintenance you can not use it from date to toDate";
@@ -52,6 +54,7 @@ class NewVersionModel {
   bool get isAppInMaintenance => _isAppInMaintenance;
 
   String get maintenanceMsg => _maintenanceMsg;
+  String get maintenanceTitle => _maintenanceTitle;
 }
 
 

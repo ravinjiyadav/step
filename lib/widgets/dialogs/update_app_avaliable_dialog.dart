@@ -5,6 +5,7 @@ import 'package:step_app/utilities/color_utility.dart';
 import 'package:step_app/utilities/const_funtions.dart';
 import 'package:step_app/utilities/style_utility.dart';
 import 'package:step_app/widgets/buttons/button.dart';
+import 'package:step_app/widgets/custom_html_widget.dart';
 
 // update avilabe dilaog
 Future<bool> showdialogUpdateAppAvilable(
@@ -75,57 +76,121 @@ Future<bool> showdialogUpdateAppAvilable(
 
   return showPopUp ?? false;
 }
-
+//
+// Future<bool> showDialogMaintenanceOld(String msg, VoidCallback onTap) async {
+//   final showPopUp = await showDialog(
+//     barrierDismissible: false,
+//     context: Get.context!,
+//     builder: (BuildContext context) {
+//       return WillPopScope(
+//           onWillPop: () {
+//             return Future(() => false);
+//           },
+//           child: AlertDialog(
+//             backgroundColor: ColorUtility.bgColor.withOpacity(0.1),
+//             titlePadding: EdgeInsets.all(22.h).copyWith(bottom: 5.h),
+//             contentPadding: EdgeInsets.all(16.h),
+//             shape:
+//             RoundedRectangleBorder(borderRadius: borderRadiuscircular(8.r)),
+//             title: Text(
+//               "Alert",
+//               style: StyleUtility.ts16white700SoroFBF8FF,
+//             ),
+//             content: SizedBox(
+//               width: double.infinity,
+//               child: Row(
+//                 crossAxisAlignment: CrossAxisAlignment.start,
+//                 mainAxisAlignment: MainAxisAlignment.start,
+//                 children: [
+//                   Expanded(
+//                     child: Text(msg,
+//                         textAlign: TextAlign.center,
+//                         style: StyleUtility.ts14white400Soro),
+//                   ),
+//                 ],
+//               ),
+//             ),
+//             actionsAlignment: MainAxisAlignment.center,
+//             actions: <Widget>[
+//               Button(
+//                 onPressed: () async {
+//                   Navigator.pop(context);
+//                   onTap();
+//                 },
+//                 buttonName: 'Ok',
+//                 btnWidth: getWidth(0.4),
+//                 btnHeight: getHeight(0.045),
+//                 btnfontsize: 12.sp,
+//                 borderRadius: borderRadiuscircular(3.r),
+//               ),
+//             ],
+//           ));
+//     },
+//   );
+//
+//   return showPopUp ?? false;
+// }
 
 Future<bool> showDialogMaintenance(
-    String msg,VoidCallback onTap) async {
+    String title, String desc, VoidCallback onTap) async {
   final showPopUp = await showDialog(
     barrierDismissible: false,
     context: Get.context!,
     builder: (BuildContext context) {
       return WillPopScope(
-          onWillPop: () {
-            return Future(() => false);
-          },
-          child: AlertDialog(
-            backgroundColor: ColorUtility.bgColor.withOpacity(0.1),
-            titlePadding: EdgeInsets.all(22.h).copyWith(bottom: 5.h),
-            contentPadding: EdgeInsets.all(16.h),
-            shape:
-            RoundedRectangleBorder(borderRadius: borderRadiuscircular(8.r)),
-            title: Text(
-              "Alert",
-              style: StyleUtility.ts16white700SoroFBF8FF,
+        onWillPop: () async => false,
+        child: Dialog(
+          backgroundColor: ColorUtility.bgColor.withOpacity(0.1),
+          shape:
+              RoundedRectangleBorder(borderRadius: borderRadiuscircular(8.r)),
+          child: Container(
+            padding: EdgeInsets.all(16.h),
+            decoration: BoxDecoration(
+              color: ColorUtility.bgColor.withOpacity(0.1),
+              // Adjust background color
+              borderRadius: BorderRadius.circular(8.r),
             ),
-            content: SizedBox(
-              width: double.infinity,
-              child: Row(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                mainAxisAlignment: MainAxisAlignment.start,
+            child: SingleChildScrollView(
+              child: Column(
+                mainAxisSize: MainAxisSize.min,
+                // Makes the dialog adapt to content size
                 children: [
-                  Expanded(
-                    child: Text(msg,
-                        textAlign: TextAlign.center,
-                        style: StyleUtility.ts14white400Soro),
+                  // title
+                  CustomHtmlWidget(
+                    data: title,
+                  ),
+
+                  // Description
+                  CustomHtmlWidget(
+                    data: desc,
+                  ),
+
+                  SizedBox(height: 16.h),
+                  // Spacing before the action buttons
+
+                  // Action buttons
+                  Row(
+                    mainAxisAlignment: MainAxisAlignment.center,
+                    children: [
+                      Button(
+                        onPressed: () {
+                          Navigator.pop(context);
+                          onTap();
+                        },
+                        buttonName: 'Ok',
+                        btnWidth: getWidth(0.4),
+                        btnHeight: getHeight(0.045),
+                        btnfontsize: 12.sp,
+                        borderRadius: borderRadiuscircular(3.r),
+                      ),
+                    ],
                   ),
                 ],
               ),
             ),
-            actionsAlignment: MainAxisAlignment.center,
-            actions: <Widget>[
-              Button(
-                onPressed: () async {
-                  Navigator.pop(context);
-                  onTap();
-                },
-                buttonName: 'Ok',
-                btnWidth: getWidth(0.4),
-                btnHeight: getHeight(0.045),
-                btnfontsize: 12.sp,
-                borderRadius: borderRadiuscircular(3.r),
-              ),
-            ],
-          ));
+          ),
+        ),
+      );
     },
   );
 

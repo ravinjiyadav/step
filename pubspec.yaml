@@ -98,6 +98,7 @@ dependencies:
   circle_flags: ^5.0.0
   flutter_image_stack: ^0.0.7
   qr_code_scanner: ^1.0.1
+  flutter_html: ^3.0.0-beta.2
 #  wakelock: ^0.4.0
 
 
