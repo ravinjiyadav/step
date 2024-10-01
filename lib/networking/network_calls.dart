@@ -544,14 +544,8 @@ class NetworkCalls {
 //   return await postRequest(path, perms: jsonEncode(data));
 // }
 
-  ///New signup flow API
-
   static Future<dynamic> forgotPasswordApi(Map<String, dynamic> data) async {
     String path = "/v2/forgotPassword";
-    return
-        // postRequest(path, perms: jsonEncode(data))
-        //   .then((value) => StopWalkModel.fromJson(value));
-
-        await postRequest(path, perms: jsonEncode(data));
+    return await postRequest(path, perms: jsonEncode(data));
   }
 }
