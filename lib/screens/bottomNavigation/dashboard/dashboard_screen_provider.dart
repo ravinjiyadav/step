@@ -115,10 +115,11 @@ class DashBoardScreenProvider extends ChangeNotifier {
 
       int stepDifference = endStep - startStep;
 
-      int oldStepDifference =  int.parse(records[records.length-1]["steps"] ?? "0");
+      int oldStepDifference =
+          int.parse(records[records.length - 1]["steps"] ?? "0");
 
-    //  if (stepDifference >= 0) {
-      if (stepDifference >= 0  && stepDifference >= oldStepDifference) {
+      //  if (stepDifference >= 0) {
+      if (stepDifference >= 0 && stepDifference >= oldStepDifference) {
         Map<String, dynamic> updatedValues = {
           'endSteps': endStep.toString(),
           'steps': stepDifference.toString()
@@ -425,7 +426,8 @@ class DashBoardScreenProvider extends ChangeNotifier {
         service.invoke("stopService");
       }
 
-      DateTime twoMinutesBeforeMidnight = midnight.subtract(Duration(minutes: 2));
+      DateTime twoMinutesBeforeMidnight =
+          midnight.subtract(Duration(minutes: 2));
 // Check if the current time is two minutes before midnight
       if (now.hour == twoMinutesBeforeMidnight.hour &&
           now.minute == twoMinutesBeforeMidnight.minute &&
@@ -433,9 +435,6 @@ class DashBoardScreenProvider extends ChangeNotifier {
         AppLogger.logD("Before 2 mnt call");
         updateWalkApi(from: "timer"); // update data api call
       }
-
-
-
 
       setHorizontalProgressData();
       setCircularProgressData();

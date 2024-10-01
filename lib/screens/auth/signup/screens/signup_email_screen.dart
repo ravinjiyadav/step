@@ -13,6 +13,7 @@ import 'package:step_app/utilities/image_utility.dart';
 import 'package:step_app/utilities/style_utility.dart';
 import 'package:step_app/widgets/appbars/common_appbar.dart';
 import 'package:step_app/widgets/buttons/custom_button.dart';
+import 'package:step_app/widgets/snakbar_toast.dart';
 import 'package:step_app/widgets/textfield/blacktextfield.dart';
 import 'package:step_app/widgets/textfield/validations_field.dart';
 
@@ -73,6 +74,7 @@ class SignupEmailScreen extends StatelessWidget {
                                     BlacktextField(
                                       controller: controller.emailController,
                                       validator: validateEmail,
+                                      textInputType: TextInputType.emailAddress,
                                       title: "Email Address",
                                       hintText: "Enter your email address",
                                       validators: validateEmail,
@@ -117,15 +119,14 @@ class SignupEmailScreen extends StatelessWidget {
                                         alignment: Alignment.bottomCenter,
                                         child: CustomButton(
                                           buttonText: "Continue",
+                                          isLoading: controller.isLoading,
                                           onTap: () {
                                             if (controller
                                                 .emailformKey.currentState!
                                                 .validate()) {
-                                              Routes.signupEmailOTPScreen();
-                                              controller.emailController.text ==
-                                                  "";
                                               CommonMethod.hideKeyBoard(
                                                   Get.context!);
+                                              controller.signupEmailBtnClick();
                                             } else {
                                               CommonMethod.hideKeyBoard(
                                                   Get.context!);

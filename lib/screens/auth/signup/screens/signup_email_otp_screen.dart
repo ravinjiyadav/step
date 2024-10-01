@@ -58,6 +58,7 @@ class _SignupEmailOTPScreenState extends State<SignupEmailOTPScreen> {
     );
 
     return Scaffold(
+        backgroundColor: ColorUtility.bgColor,
         body: Container(
             width: getWidth(),
             height: getHeight(),
@@ -110,7 +111,8 @@ class _SignupEmailOTPScreenState extends State<SignupEmailOTPScreen> {
                                                             .color646466),
                                               ),
                                               TextSpan(
-                                                  text: "ansh****l@mail.com",
+                                                  text:
+                                                      "${controller.emailController.text}",
                                                   style: StyleUtility
                                                       .ts16white400SoroFBF8FF)
                                             ]),
@@ -185,7 +187,7 @@ class _SignupEmailOTPScreenState extends State<SignupEmailOTPScreen> {
                                         ),
                                       ]),
                                     ),
-                                    sizedboxGetheight(0.22),
+                                    sizedboxGetheight(0.20),
                                     Column(
                                       children: [
                                         RichText(
@@ -219,12 +221,13 @@ class _SignupEmailOTPScreenState extends State<SignupEmailOTPScreen> {
                                           alignment: Alignment.bottomCenter,
                                           child: CustomButton(
                                             buttonText: "Continue",
+                                            isLoading: controller.isLoading,
                                             onTap: () {
                                               if (controler.emailOTPController
                                                       .length ==
                                                   6) {
-                                                Routes
-                                                    .signupMobileFieldScreen();
+                                                controller
+                                                    .signupEmailOTPVerifyBtnClick();
                                               } else {
                                                 CommonMethod.showErrorSnackBar(
                                                     Get.context!,

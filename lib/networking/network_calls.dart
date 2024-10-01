@@ -3,6 +3,7 @@ import 'dart:convert';
 import 'package:dio/dio.dart';
 import 'package:get/instance_manager.dart';
 import 'package:step_app/networking/connectivity_plus/connectivity_plus_controller.dart';
+import 'package:step_app/screens/auth/signup/model/signup_email_model.dart';
 import 'package:step_app/screens/bottomNavigation/dashboard/model/dashboard_data_model.dart';
 import 'package:step_app/screens/bottomNavigation/dashboard/model/start_walk_model.dart';
 import 'package:step_app/screens/bottomNavigation/dashboard/model/stop_walk_model.dart';
@@ -236,7 +237,7 @@ class NetworkCalls {
   }
 
   static Future<Map> getOtp() async {
-   // const String path = "/getOtp";
+    // const String path = "/getOtp";
     const String path = "/checkLDP1";
     return await getRequest(path);
   }
@@ -247,7 +248,7 @@ class NetworkCalls {
   }
 
   static Future<Map> getLdp2Users() async {
-  //  const String path = "/getLdp2Users";
+    //  const String path = "/getLdp2Users";
     const String path = "/checkLDP2";
     return await getRequest(path);
   }
@@ -309,9 +310,10 @@ class NetworkCalls {
     const String path = "/getlistofusertickets";
     return await getRequest(path);
   }
+
   static Future<Map> closeTickets(Map request) async {
     const String path = "/closeticketstatus";
-    return await postRequest(path,perms: request);
+    return await postRequest(path, perms: request);
   }
 
   static Future<Map> steprewardhistory() async {
@@ -502,44 +504,19 @@ class NetworkCalls {
     return await postRequest(path, perms: jsonEncode(data));
   }
 
-// static Future<Map> updateUserProfile(Map<String, dynamic> data) async {
-//   const String path = "/UpdateUserProfile";
-//   return await postRequest(path, perms: FormData.fromMap(data));
-// }
+////////////////////////
 
-// static Future<Map> orderExchBook(
-//     Map<String, dynamic> data, bool isPrint) async {
-//   const String path = "/orderExchBook";
-//   return await postRequest(path, perms: jsonEncode(data), isPrint: isPrint);
-// }
+  //phase 2
 
-// static Future<Map> updateFCMToken(Map<String, dynamic> data) async {
-//   const String path = "/updateFCMToken";
-//   return await postRequest(path, perms: jsonEncode(data));
-// }
+  static Future<Map> generateEmailRegistrationOtp(
+      Map<dynamic, dynamic> data) async {
+    const String path = "/v2/generateEmailRegistrationOtp";
+    return await postRequest(path, perms: jsonEncode(data), baseUrl: 2);
+  }
 
-// static Future<Map> getAllOrderList(bool isPrint) async {
-//   const String path = "/getAllOrderList";
-//   return await getRequest(path, isPrint: isPrint);
-// }
-
-// static Future<Map> referralSignUpBonusHistory() async {
-//   const String path = "/referralSignUpBonusHistory";
-//   return await getRequest(path);
-// }
-
-// static Future<Map> marketplaceCategory(String pathcome) async {
-//   String path = pathcome;
-//   return await getRequest(path);
-// }
-
-// static Future<Map> updateProfile(Map<String, dynamic> data) async {
-//   const String path = "/updateProfile";
-//   return await postRequest(path, perms: FormData.fromMap(data));
-// }
-
-// static Future<Map> submitUpiWithdrawRequest(Map<String, dynamic> data) async {
-//   const String path = "/submitUpiWithdrawRequest";
-//   return await postRequest(path, perms: jsonEncode(data));
-// }
+  static Future<Map<String, dynamic>> verifyEmailRegistrationOtp(
+      Map<String, dynamic> data) async {
+    const String path = "/v2/verifyEmailRegistrationOtp";
+    return await postRequest(path, perms: jsonEncode(data), baseUrl: 2);
+  }
 }

@@ -5,6 +5,7 @@ import 'package:get/get.dart';
 import 'package:step_app/widgets/snakbar_toast.dart';
 
 class SignupMobileController extends GetxController {
+  bool isLoading = false;
   var phoneNumber = ''.obs;
   var countryCode = '+91'.obs;
 

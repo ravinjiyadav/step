@@ -3,11 +3,13 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:step_app/utilities/color_utility.dart';
+import 'package:step_app/utilities/const_funtions.dart';
 import 'package:step_app/utilities/enum.dart';
 import 'package:step_app/utilities/style_utility.dart';
 
 class CustomButton extends StatelessWidget {
   final String buttonText;
+  final bool isLoading;
   String? icon;
   double? width;
   double? height;
@@ -27,6 +29,7 @@ class CustomButton extends StatelessWidget {
       this.fontsize,
       this.borderRadius,
       this.buttonType,
+      this.isLoading = false,
       this.textStyle})
       : super(key: key);
 
@@ -59,12 +62,35 @@ class CustomButton extends StatelessWidget {
             shape:
                 RoundedRectangleBorder(borderRadius: BorderRadius.circular(8)),
           ),
-          child: Text(
-            buttonText,
-            maxLines: 1,
-            style: StyleUtility.soraRegularWhiteTextStyle.copyWith(
-                fontSize: fontsize ?? 16.sp, fontWeight: FontWeight.w600),
-          )),
+          child: isLoading
+              ? Row(
+                  mainAxisAlignment: MainAxisAlignment.center,
+                  children: [
+                    Center(
+                      child: SizedBox(
+                        width: 15.w,
+                        height: 15.h,
+                        child: const CircularProgressIndicator(
+                          color: Colors.white,
+                        ),
+                      ),
+                    ),
+                    sizedboxWidth(20.w),
+                    Text(
+                      buttonText,
+                      maxLines: 1,
+                      style: StyleUtility.soraRegularWhiteTextStyle.copyWith(
+                          fontSize: fontsize ?? 16.sp,
+                          fontWeight: FontWeight.w600),
+                    )
+                  ],
+                )
+              : Text(
+                  buttonText,
+                  maxLines: 1,
+                  style: StyleUtility.soraRegularWhiteTextStyle.copyWith(
+                      fontSize: fontsize ?? 16.sp, fontWeight: FontWeight.w600),
+                )),
     );
   }
 }
