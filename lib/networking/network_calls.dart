@@ -236,7 +236,7 @@ class NetworkCalls {
   }
 
   static Future<Map> getOtp() async {
-   // const String path = "/getOtp";
+    // const String path = "/getOtp";
     const String path = "/checkLDP1";
     return await getRequest(path);
   }
@@ -247,7 +247,7 @@ class NetworkCalls {
   }
 
   static Future<Map> getLdp2Users() async {
-  //  const String path = "/getLdp2Users";
+    //  const String path = "/getLdp2Users";
     const String path = "/checkLDP2";
     return await getRequest(path);
   }
@@ -309,9 +309,10 @@ class NetworkCalls {
     const String path = "/getlistofusertickets";
     return await getRequest(path);
   }
+
   static Future<Map> closeTickets(Map request) async {
     const String path = "/closeticketstatus";
-    return await postRequest(path,perms: request);
+    return await postRequest(path, perms: request);
   }
 
   static Future<Map> steprewardhistory() async {
@@ -542,4 +543,15 @@ class NetworkCalls {
 //   const String path = "/submitUpiWithdrawRequest";
 //   return await postRequest(path, perms: jsonEncode(data));
 // }
+
+  ///New signup flow API
+
+  static Future<dynamic> forgotPasswordApi(Map<String, dynamic> data) async {
+    String path = "/v2/forgotPassword";
+    return
+        // postRequest(path, perms: jsonEncode(data))
+        //   .then((value) => StopWalkModel.fromJson(value));
+
+        await postRequest(path, perms: jsonEncode(data));
+  }
 }

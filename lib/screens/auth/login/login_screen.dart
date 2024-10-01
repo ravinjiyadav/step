@@ -128,7 +128,29 @@ class LoginScreen extends StatelessWidget {
                         borderRadius: BorderRadius.circular(5.r),
                       ),
                       SizedBox(
-                        height: 30.h,
+                        height: 20.h,
+                      ),
+                      Align(
+                        alignment: Alignment.topRight,
+                        child: TextButton(
+                            onPressed: () {
+                              Routes.forgotPasswordScreen();
+                            },
+                            style: TextButton.styleFrom(
+                                padding:
+                                    const EdgeInsets.symmetric(horizontal: 0),
+                                minimumSize: Size(50.w, 30.h),
+                                tapTargetSize: MaterialTapTargetSize.shrinkWrap,
+                                alignment: Alignment.centerLeft),
+                            child: Text(
+                              'Forgot Password?',
+                              style: StyleUtility.ts14white400Soro.copyWith(
+                                  // color: ColorUtility.color5C65E1,
+                                  ),
+                            )),
+                      ),
+                      SizedBox(
+                        height: 20.h,
                       ),
                       CustomButton(
                         buttonText: "Continue",

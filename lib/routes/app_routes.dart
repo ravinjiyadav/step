@@ -3,6 +3,7 @@ import 'package:get/get.dart';
 import 'package:step_app/bindings/bottom_nav_bar_binding.dart';
 import 'package:step_app/bindings/chat_bindings.dart';
 import 'package:step_app/bindings/event_binding.dart';
+import 'package:step_app/bindings/forgot_password_binding.dart';
 import 'package:step_app/bindings/login_android_binding.dart';
 import 'package:step_app/bindings/deposit_bindings.dart';
 import 'package:step_app/bindings/edit_profile_binding.dart';
@@ -25,6 +26,7 @@ import 'package:step_app/bindings/wallet_binding.dart';
 import 'package:step_app/bindings/webview_buinding.dart';
 import 'package:step_app/bindings/withdraw_bindings.dart';
 import 'package:step_app/models/nftpackage_model.dart';
+import 'package:step_app/screens/auth/forgot_password/forgot_password_screen.dart';
 import 'package:step_app/screens/auth/login/login_screen.dart';
 import 'package:step_app/screens/auth/selectCountry/select_country_screen.dart';
 import 'package:step_app/screens/auth/login_signup_android_user/signup_android/signup_android_screen.dart';
@@ -350,6 +352,15 @@ class Routes {
       binding: LoginBinding(),
       showCupertinoParallax: true,
     ),
+
+    GetPage(
+      name: RouteName.forgotPasswordScreen,
+      page: () => ForgotPasswordScreen(),
+      popGesture: true,
+      binding: ForgotPasswordBinding(),
+      showCupertinoParallax: true,
+    ),
+
     GetPage(
       name: RouteName.signupEmailScreen,
       page: () => SignupEmailScreen(),
@@ -564,6 +575,13 @@ class Routes {
       RouteName.loginScreen,
     );
   }
+
+  static Future<dynamic> forgotPasswordScreen() async {
+    return await Get.toNamed(
+      RouteName.forgotPasswordScreen,
+    );
+  }
+
 
   static Future<dynamic> signupEmailScreen() async {
     return await Get.toNamed(

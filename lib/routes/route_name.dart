@@ -46,6 +46,7 @@ class RouteName {
 
   // phase 2
   static const String loginScreen = "/LoginScreen";
+  static const String forgotPasswordScreen = "/forgotPasswordScreen";
   static const String signupEmailScreen = "/SignupEmailScreen";
   static const String signUpScreen = "/SignUpScreen";
   static const String otpScreen = "/OtpScreen";
