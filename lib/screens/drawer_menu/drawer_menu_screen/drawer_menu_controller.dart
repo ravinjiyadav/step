@@ -1,4 +1,5 @@
 import 'package:get/get.dart';
+import 'package:in_app_review/in_app_review.dart';
 import 'package:step_app/networking/dio_api.dart';
 import 'package:step_app/user_controller/user_controller.dart';
 import 'package:step_app/utilities/const_funtions.dart';
@@ -7,6 +8,10 @@ import '../../../networking/common_show_dialogs.dart';
 
 class DrawerMenuController extends GetxController {
   RxBool isLoading = false.obs;
+
+  final String _appStoreId = '6473780792';
+
+  final InAppReview _inAppReview = InAppReview.instance;
 
   Future<void> deleteAccountApi() async {
     bool result = await showdialogDeleteAccount();
@@ -39,4 +44,7 @@ class DrawerMenuController extends GetxController {
     // }
     isLoading.value = false;
   }
+
+  Future<void> openStoreListing() =>
+      _inAppReview.openStoreListing(appStoreId: _appStoreId);
 }

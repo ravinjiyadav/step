@@ -26,6 +26,14 @@ class DrawerMenuScreen extends StatelessWidget {
       body: SingleChildScrollView(
         child: Column(
           children: [
+            //tempr
+            // DrawerTileWidget(
+            //   title: "Rate App",
+            //   image: ImageUtility.eventsIcon,
+            //   onTap: () {
+            //     controller.openStoreListing();
+            //   },
+            // ),
 
             DrawerTileWidget(
               title: "Events",
@@ -34,7 +42,6 @@ class DrawerMenuScreen extends StatelessWidget {
                 Routes.eventScreen();
               },
             ),
-
 
             DrawerTileWidget(
               title: "How it works",
@@ -65,7 +72,7 @@ class DrawerMenuScreen extends StatelessWidget {
               },
             ),
             DrawerTileWidget(
-            //  title: "Matching Bonus",
+              //  title: "Matching Bonus",
               title: "Community Rewards",
               image: ImageUtility.matchingBonusIcon,
               onTap: () {

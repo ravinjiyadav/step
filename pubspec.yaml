@@ -99,6 +99,7 @@ dependencies:
   flutter_image_stack: ^0.0.7
   qr_code_scanner: ^1.0.1
   flutter_html: ^3.0.0-beta.2
+  in_app_review: ^2.0.9
 #  wakelock: ^0.4.0
 
 
