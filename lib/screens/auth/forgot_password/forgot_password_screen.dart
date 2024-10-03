@@ -7,6 +7,7 @@ import 'package:step_app/utilities/common_method.dart';
 import 'package:step_app/utilities/const_funtions.dart';
 import 'package:step_app/utilities/image_utility.dart';
 import 'package:step_app/utilities/style_utility.dart';
+import 'package:step_app/utilities/text_size_utility.dart';
 import 'package:step_app/widgets/appbars/common_appbar.dart';
 import 'package:step_app/widgets/buttons/custom_button.dart';
 import 'package:step_app/widgets/textfield/blacktextfield.dart';
@@ -50,14 +51,34 @@ class ForgotPasswordScreen extends StatelessWidget {
                                       width: 95.w,
                                       fit: BoxFit.fill,
                                     ),
-                                    sizedboxheight(50.h),
+
+                                    SizedBox(
+                                      height: 4.h,
+                                    ),
+                                    Padding(
+                                      padding:
+                                          EdgeInsets.symmetric(horizontal: 8.w),
+                                      child: Text(
+                                        "Step into a Healthier and Wealthier lifestyle with Stepmint!",
+                                        style: StyleUtility
+                                            .soraRegularWhiteTextStyle
+                                            .copyWith(
+                                                fontSize: TextSizeUtility
+                                                    .textSize16.sp,
+                                                color: ColorUtility.colorFFFFF
+                                                    .withOpacity(0.70)),
+                                        textAlign: TextAlign.center,
+                                      ),
+                                    ),
+
+                                    SizedBox(height: 24.h),
                                     Text(
                                       "Forgot Password",
                                       style:
                                           StyleUtility.ts24white600SoroFBF8FF,
                                     ),
                                     SizedBox(
-                                      height: 25.h,
+                                      height: 55.h,
                                     ),
 
                                     BlacktextField(
@@ -82,16 +103,18 @@ class ForgotPasswordScreen extends StatelessWidget {
                       padding: EdgeInsets.symmetric(
                           horizontal: 16.w, vertical: 20.h),
                       // Adjust the padding as needed
-                      child: CustomButton(
-                        buttonText: "Continue",
-                        onTap: () {
-                          CommonMethod.hideKeyBoard(Get.context!);
-                          if (controller.formKey.currentState!.validate()) {
-                            controller.btnClick();
-                            // Form is valid
-                          }
-                        },
-                      )),
+                      child: Obx(() => CustomButton(
+                            isLoading: controller.isLoading.value,
+                            // isLoading: true,
+                            buttonText: "Continue",
+                            onTap: () {
+                              CommonMethod.hideKeyBoard(Get.context!);
+                              if (controller.formKey.currentState!.validate()) {
+                                controller.btnClick();
+                                // Form is valid
+                              }
+                            },
+                          ))),
                 ],
               ))),
         ));

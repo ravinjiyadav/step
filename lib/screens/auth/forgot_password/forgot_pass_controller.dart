@@ -10,15 +10,13 @@ class ForgotPasswordController extends GetxController {
   GlobalKey<FormState> formKey = GlobalKey();
   TextEditingController emailController = TextEditingController();
 
-  RxBool getOtpLoading = false.obs;
-
   Future<void> btnClick() async {
     await removeFocusTwo();
 
     final Map<String, dynamic> rawData = {
       "contact": emailController.text.trim(),
     };
-    getOtpLoading.value = true;
+    isLoading.value = true;
     final Map res = await NetworkCalls.forgotPasswordApi(rawData);
 
     if (res["success"]) {
@@ -27,6 +25,6 @@ class ForgotPasswordController extends GetxController {
       showdialogApiError(res["msg"]);
     }
 
-    getOtpLoading.value = false;
+    isLoading.value = false;
   }
 }

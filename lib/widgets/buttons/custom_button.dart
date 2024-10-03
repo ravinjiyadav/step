@@ -53,7 +53,7 @@ class CustomButton extends StatelessWidget {
             : null,
       ),
       child: ElevatedButton(
-          onPressed: onTap,
+          onPressed: isLoading ? null : onTap,
           style: ElevatedButton.styleFrom(
             backgroundColor: Colors.transparent,
             // shadowColor: Colors.transparent,
