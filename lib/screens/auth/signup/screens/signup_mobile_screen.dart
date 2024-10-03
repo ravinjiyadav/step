@@ -180,9 +180,13 @@ class _SignupMobileFieldScreenState extends State<SignupMobileFieldScreen> {
                                           dropdownIconPosition:
                                               IconPosition.trailing,
                                           dropdownTextStyle: StyleUtility
-                                              .ts12white400SoroFBF8FF,
+                                              .ts14white400SoroFBF8FF
+                                              .copyWith(
+                                                  fontSize: TextSizeUtility
+                                                      .textSize16.sp),
                                           onChanged: (phone) {
-                                            print(phone.completeNumber);
+                                            AppLogger.logD(
+                                                phone.completeNumber);
 
                                             AppLogger.logD(
                                                 "${controller.countryCode.value} ${controller.phoneNumber.value}");
@@ -221,6 +225,7 @@ class _SignupMobileFieldScreenState extends State<SignupMobileFieldScreen> {
                                     alignment: Alignment.bottomCenter,
                                     child: CustomButton(
                                       buttonText: "Continue",
+                                      isLoading: controller.isLoading,
                                       onTap: () {
                                         if (controller.phoneNumberController
                                                 .text.length <
@@ -232,7 +237,7 @@ class _SignupMobileFieldScreenState extends State<SignupMobileFieldScreen> {
                                           CommonMethod.hideKeyBoard(
                                               Get.context!);
                                         } else {
-                                          Routes.signupMobileFieldOTPScreen();
+                                          controller.phoneBtnClick();
                                           CommonMethod.hideKeyBoard(
                                               Get.context!);
                                         }

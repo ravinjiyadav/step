@@ -90,7 +90,7 @@ class _MyAppState extends State<MyApp> {
               //     centerTitle: true),
             ),
             home: AuthSelectionScreen(),
-          //  initialRoute: RouteName.splashScreen,
+            initialRoute: RouteName.splashScreen,
             popGesture: true,
             defaultTransition: Transition.cupertino,
             transitionDuration: const Duration(milliseconds: 450),

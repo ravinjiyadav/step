@@ -508,15 +508,31 @@ class NetworkCalls {
 
   //phase 2
 
-  static Future<Map> generateEmailRegistrationOtp(
-      Map<dynamic, dynamic> data) async {
+  static Future<Map> signUpEmailVerifyApi(Map<dynamic, dynamic> data) async {
     const String path = "/v2/generateEmailRegistrationOtp";
     return await postRequest(path, perms: jsonEncode(data), baseUrl: 2);
   }
 
-  static Future<Map<String, dynamic>> verifyEmailRegistrationOtp(
+  static Future<Map<String, dynamic>> signUpEmailOtpVerifyAPi(
       Map<String, dynamic> data) async {
     const String path = "/v2/verifyEmailRegistrationOtp";
     return await postRequest(path, perms: jsonEncode(data), baseUrl: 2);
+  }
+
+  static Future<dynamic> forgotPasswordApi(Map<String, dynamic> data) async {
+    String path = "/v2/forgotPassword";
+    return await postRequest(path, perms: jsonEncode(data));
+  }
+
+  static Future<dynamic> signUpPhoneNumberVerifyApi(
+      Map<String, dynamic> data) async {
+    String path = "/v2/generatePhoneRegistrationOtp";
+    return await postRequest(path, perms: jsonEncode(data));
+  }
+
+  static Future<dynamic> signUpPhoneNumberOTPVerifyApi(
+      Map<String, dynamic> data) async {
+    String path = "/v2/verifyPhoneRegistrationOtp";
+    return await postRequest(path, perms: jsonEncode(data));
   }
 }
