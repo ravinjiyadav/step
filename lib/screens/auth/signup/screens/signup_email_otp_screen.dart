@@ -190,30 +190,30 @@ class _SignupEmailOTPScreenState extends State<SignupEmailOTPScreen> {
                                     sizedboxGetheight(0.20),
                                     Column(
                                       children: [
-                                        RichText(
-                                          text: TextSpan(
-                                            text: 'Already have an account? ',
-                                            style: StyleUtility
-                                                .ts14gery400Soro99999,
-                                            children: <TextSpan>[
-                                              TextSpan(
-                                                  text: 'Login',
-                                                  recognizer:
-                                                      TapGestureRecognizer()
-                                                        ..onTap = () {
-                                                          Routes.loginScreen();
-                                                        },
-                                                  style: const TextStyle(
-                                                      color: ColorUtility
-                                                          .color56E3FF,
-                                                      decoration: TextDecoration
-                                                          .underline,
-                                                      decorationColor:
-                                                          ColorUtility
-                                                              .color56E3FF)),
-                                            ],
-                                          ),
-                                        ),
+                                        // RichText(
+                                        //   text: TextSpan(
+                                        //     text: 'Already have an account? ',
+                                        //     style: StyleUtility
+                                        //         .ts14gery400Soro99999,
+                                        //     children: <TextSpan>[
+                                        //       TextSpan(
+                                        //           text: 'Login',
+                                        //           recognizer:
+                                        //               TapGestureRecognizer()
+                                        //                 ..onTap = () {
+                                        //                   Routes.loginScreen();
+                                        //                 },
+                                        //           style: const TextStyle(
+                                        //               color: ColorUtility
+                                        //                   .color56E3FF,
+                                        //               decoration: TextDecoration
+                                        //                   .underline,
+                                        //               decorationColor:
+                                        //                   ColorUtility
+                                        //                       .color56E3FF)),
+                                        //     ],
+                                        //   ),
+                                        // ),
                                         SizedBox(
                                           height: 15.h,
                                         ),

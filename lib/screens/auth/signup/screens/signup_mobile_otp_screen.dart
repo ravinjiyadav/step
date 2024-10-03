@@ -112,28 +112,10 @@ class _SignupMobileFieldOTPScreenState
                                                             .color646466),
                                               ),
                                               TextSpan(
-                                                  text: " +9101774280874 ",
+                                                  text:
+                                                      " ${controller.countryCode}${controller.phoneNumberController.text}",
                                                   style: StyleUtility
                                                       .ts16white400SoroFBF8FF),
-                                              WidgetSpan(
-                                                child: ShaderMask(
-                                                  shaderCallback:
-                                                      (Rect bounds) {
-                                                    return const LinearGradient(
-                                                            colors: ColorUtility
-                                                                .blueGradientColor)
-                                                        .createShader(bounds);
-                                                  },
-                                                  child: InkWell(
-                                                    onTap: () {},
-                                                    child: Text('Edit number',
-                                                        textAlign:
-                                                            TextAlign.end,
-                                                        style: StyleUtility
-                                                            .ts16white400SoroFBF8FF),
-                                                  ),
-                                                ),
-                                              )
                                             ]),
                                             textAlign: TextAlign.center,
                                           ),
@@ -210,41 +192,44 @@ class _SignupMobileFieldOTPScreenState
                                     sizedboxGetheight(0.20),
                                     Column(
                                       children: [
-                                        RichText(
-                                          text: TextSpan(
-                                            text: 'Already have an account? ',
-                                            style: StyleUtility
-                                                .ts14gery400Soro99999,
-                                            children: <TextSpan>[
-                                              TextSpan(
-                                                  text: 'Login',
-                                                  recognizer:
-                                                      TapGestureRecognizer()
-                                                        ..onTap = () {
-                                                          Routes.loginScreen();
-                                                        },
-                                                  style: const TextStyle(
-                                                      color: ColorUtility
-                                                          .color56E3FF,
-                                                      decoration: TextDecoration
-                                                          .underline,
-                                                      decorationColor:
-                                                          ColorUtility
-                                                              .color56E3FF)),
-                                            ],
-                                          ),
-                                        ),
+                                        // RichText(
+                                        //   text: TextSpan(
+                                        //     text: 'Already have an account? ',
+                                        //     style: StyleUtility
+                                        //         .ts14gery400Soro99999,
+                                        //     children: <TextSpan>[
+                                        //       TextSpan(
+                                        //           text: 'Login',
+                                        //           recognizer:
+                                        //               TapGestureRecognizer()
+                                        //                 ..onTap = () {
+                                        //                   Routes.loginScreen();
+                                        //                 },
+                                        //           style: const TextStyle(
+                                        //               color: ColorUtility
+                                        //                   .color56E3FF,
+                                        //               decoration: TextDecoration
+                                        //                   .underline,
+                                        //               decorationColor:
+                                        //                   ColorUtility
+                                        //                       .color56E3FF)),
+                                        //     ],
+                                        //   ),
+                                        // ),
                                         SizedBox(
                                           height: 15.h,
                                         ),
                                         Align(
                                           alignment: Alignment.bottomCenter,
                                           child: CustomButton(
+                                            isLoading: controller.isLoading,
                                             buttonText: "Continue",
                                             onTap: () {
                                               if (controler.mobileOTPController
                                                       .length ==
                                                   6) {
+                                                controller
+                                                    .signupEmailOTPVerifyBtnClick();
                                                 Routes.signUpScreen();
                                                 CommonMethod.hideKeyBoard(
                                                     Get.context!);

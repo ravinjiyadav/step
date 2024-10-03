@@ -24,7 +24,7 @@ class SignupEmailController extends GetxController {
     secondsRemainingEmail = 60;
     enableResendEmail = false;
     update();
-    resendOTP();
+    resendEmailOTP();
   }
 
   @override
@@ -76,19 +76,20 @@ class SignupEmailController extends GetxController {
     await removeFocusTwo();
     isLoading = true;
     update();
+
     final Map<String, dynamic> rawData = {
       "token": emailDataModel.value.data![0].token,
       "otp": emailOTPController.text.trim()
     };
-    printDebugCustom('signup raw data==>$rawData');
     final Map<String, dynamic> res =
         await NetworkCalls.signUpEmailOtpVerifyAPi(rawData);
+
     if (res["success"] == true) {
       emailOTPDataModel.value = SignupEmailOTPModel.fromJson(res);
       update();
       CommonMethod.showSuccessToast(msg: res["msg"] ?? "");
       Routes.signupMobileFieldScreen();
-      emailOTPController.text == '';
+      emailOTPController.text = '';
     } else {
       showdialogApiError(res["msg"]);
     }
@@ -96,7 +97,8 @@ class SignupEmailController extends GetxController {
     update();
   }
 
-  Future<void> resendOTP() async {
+/////////////////////////Resend OTP
+  Future<void> resendEmailOTP() async {
     await removeFocusTwo();
     final Map<String, dynamic> rawData = {
       "email": emailController.text.trim(),

@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
 import 'package:intl_phone_field/intl_phone_field.dart';
+import 'package:intl_phone_field/phone_number.dart';
 import 'package:step_app/logger/app_logger.dart';
 import 'package:step_app/routes/app_routes.dart';
 import 'package:step_app/screens/auth/signup/controller/signup_mobile_controller.dart';
@@ -184,12 +185,15 @@ class _SignupMobileFieldScreenState extends State<SignupMobileFieldScreen> {
                                               .copyWith(
                                                   fontSize: TextSizeUtility
                                                       .textSize16.sp),
-                                          onChanged: (phone) {
+                                          onChanged: (PhoneNumber value) {
                                             AppLogger.logD(
-                                                phone.completeNumber);
-
+                                                value.completeNumber);
+                                            controller.countryCode =
+                                                value.countryCode;
+                                            // controller.countryIsoCode = value.countryISOCode;
                                             AppLogger.logD(
-                                                "${controller.countryCode.value} ${controller.phoneNumber.value}");
+                                                "controller.countryCode.value ${controller.countryCode}");
+                                            controller.update();
                                           },
                                           flagsButtonPadding:
                                               EdgeInsets.only(left: 5.h),
@@ -198,26 +202,26 @@ class _SignupMobileFieldScreenState extends State<SignupMobileFieldScreen> {
                                     ]),
                                 sizedboxGetheight(0.25),
                                 Column(children: [
-                                  RichText(
-                                    text: TextSpan(
-                                      text: 'Already have an account? ',
-                                      style: StyleUtility.ts14gery400Soro99999,
-                                      children: <TextSpan>[
-                                        TextSpan(
-                                            text: 'Login',
-                                            recognizer: TapGestureRecognizer()
-                                              ..onTap = () {
-                                                Routes.loginScreen();
-                                              },
-                                            style: const TextStyle(
-                                                color: ColorUtility.color56E3FF,
-                                                decoration:
-                                                    TextDecoration.underline,
-                                                decorationColor:
-                                                    ColorUtility.color56E3FF)),
-                                      ],
-                                    ),
-                                  ),
+                                  // RichText(
+                                  //   text: TextSpan(
+                                  //     text: 'Already have an account? ',
+                                  //     style: StyleUtility.ts14gery400Soro99999,
+                                  //     children: <TextSpan>[
+                                  //       TextSpan(
+                                  //           text: 'Login',
+                                  //           recognizer: TapGestureRecognizer()
+                                  //             ..onTap = () {
+                                  //               Routes.loginScreen();
+                                  //             },
+                                  //           style: const TextStyle(
+                                  //               color: ColorUtility.color56E3FF,
+                                  //               decoration:
+                                  //                   TextDecoration.underline,
+                                  //               decorationColor:
+                                  //                   ColorUtility.color56E3FF)),
+                                  //     ],
+                                  //   ),
+                                  // ),
                                   SizedBox(
                                     height: 15.h,
                                   ),

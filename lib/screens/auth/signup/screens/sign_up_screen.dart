@@ -178,25 +178,25 @@ class _SignUpScreenState extends State<SignUpScreen> {
                         ],
                       ),
                       sizedboxheight(30.h),
-                      RichText(
-                        text: TextSpan(
-                          text: 'Already have an account? ',
-                          style: StyleUtility.ts14gery400Soro99999,
-                          children: <TextSpan>[
-                            TextSpan(
-                                text: 'Login',
-                                recognizer: TapGestureRecognizer()
-                                  ..onTap = () {
-                                    print('Tap Here onTap');
-                                    Routes.loginScreen();
-                                  },
-                                style: const TextStyle(
-                                    color: ColorUtility.color56E3FF,
-                                    decoration: TextDecoration.underline,
-                                    decorationColor: ColorUtility.color56E3FF)),
-                          ],
-                        ),
-                      ),
+                      // RichText(
+                      //   text: TextSpan(
+                      //     text: 'Already have an account? ',
+                      //     style: StyleUtility.ts14gery400Soro99999,
+                      //     children: <TextSpan>[
+                      //       TextSpan(
+                      //           text: 'Login',
+                      //           recognizer: TapGestureRecognizer()
+                      //             ..onTap = () {
+                      //               print('Tap Here onTap');
+                      //               Routes.loginScreen();
+                      //             },
+                      //           style: const TextStyle(
+                      //               color: ColorUtility.color56E3FF,
+                      //               decoration: TextDecoration.underline,
+                      //               decorationColor: ColorUtility.color56E3FF)),
+                      //     ],
+                      //   ),
+                      // ),
                       sizedboxheight(15.h),
                       signupBtn(controller, formKey)
                     ],
@@ -217,7 +217,7 @@ Widget signupBtn(SignUpController controller, formKey) {
     onTap: () {
       if (formKey.currentState!.validate()) {
         if (controller.referralController.text.isEmpty) {
-          showDialogForWithoutReferral(Get.context);
+          showDialogForWithoutReferral(Get.context, controller);
         }
         CommonMethod.hideKeyBoard(Get.context!);
       } else {
@@ -227,7 +227,8 @@ Widget signupBtn(SignUpController controller, formKey) {
   );
 }
 
-Future<bool> showDialogForWithoutReferral(context) async {
+Future<bool> showDialogForWithoutReferral(
+    context, SignUpController controller) async {
   final showPopUp = await showDialog(
     context: Get.context!,
     builder: (BuildContext context) {
@@ -255,8 +256,10 @@ Future<bool> showDialogForWithoutReferral(context) async {
         actions: <Widget>[
           Button(
             onPressed: () {
-              Navigator.of(context).pop(true);
+              // Navigator.of(context).pop(true);
+              controller.signupBtnClick();
             },
+            isLoading: controller.isLoading,
             buttonName: 'Proceed',
             btnWidth: getWidth(0.23),
             btnHeight: getHeight(0.045),

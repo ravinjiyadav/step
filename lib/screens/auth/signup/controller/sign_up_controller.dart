@@ -1,16 +1,20 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:qr_code_scanner/qr_code_scanner.dart';
+import 'package:step_app/networking/common_show_dialogs.dart';
+import 'package:step_app/networking/network_calls.dart';
 import 'package:step_app/routes/app_routes.dart';
+import 'package:step_app/screens/auth/signup/controller/signup_mobile_controller.dart';
+import 'package:step_app/utilities/common_method.dart';
+import 'package:step_app/utilities/const_funtions.dart';
 
 class SignUpController extends GetxController {
   bool obscureTextPass = true;
   bool obscureTextConfirmPass = true;
+  bool isLoading = false;
 
   var qrCode = ''.obs; // Observable for the scanned QR code
   QRViewController? controller;
-
-///////////////////////////////////Email Field Screen With OTP param
 
   final TextEditingController firstNameController = TextEditingController();
   final TextEditingController lastNameController = TextEditingController();
@@ -34,5 +38,37 @@ class SignUpController extends GetxController {
         Routes.signUpScreen();
       }
     });
+  }
+
+  final SignupMobileController mobileController = Get.find();
+
+//////////////////Signup Api
+  Future<void> signupBtnClick() async {
+    isLoading = true;
+    update();
+    await removeFocusTwo();
+
+    final Map<String, dynamic> rawData = {
+      "token": mobileController.mobileOTPDataModel.value.data![0].token,
+      "firstName": firstNameController.text.trim(),
+      "lastName": lastNameController.text.trim(),
+      "referralAddress": referralController.text.trim(),
+      "password": passwordController.text.trim(),
+      "confirmPassword": confirmPasswordController.text.trim(),
+    };
+
+    printDebugCustom('signup raw data==>$rawData');
+    final Map res = await NetworkCalls.signupApi(rawData);
+
+    if (res["success"]) {
+      // emailDataModel.value = SignupEmailModel.fromJson(res);
+      update();
+      CommonMethod.showSuccessToast(msg: res["msg"] ?? "");
+      Routes.loginScreen();
+    } else {
+      showdialogApiError(res["msg"]);
+      update();
+    }
+    isLoading = false;
   }
 }

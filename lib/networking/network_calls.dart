@@ -540,4 +540,9 @@ class NetworkCalls {
     const String path = "/v2/applogin";
     return await postRequest(path, perms: jsonEncode(data));
   }
+
+  static Future<Map> signupApi(Map<String, dynamic> data) async {
+    const String path = "/v2/userRegister";
+    return await postRequest(path, perms: jsonEncode(data));
+  }
 }
