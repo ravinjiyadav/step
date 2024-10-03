@@ -158,15 +158,19 @@ class LoginScreen extends StatelessWidget {
                           SizedBox(
                             height: 20.h,
                           ),
-                          CustomButton(
-                            buttonText: "Login",
-                            height: 48.h,
-                            onTap: () async {
-                              CommonMethod.hideKeyBoard(Get.context!);
-                              if (controller.formKey.currentState!.validate()) {
-                                controller.loginBtnClick();
-                              }
-                            },
+                          Obx(
+                            () => CustomButton(
+                              isLoading: controller.isLoading.value,
+                              buttonText: "Login",
+                              height: 48.h,
+                              onTap: () async {
+                                CommonMethod.hideKeyBoard(Get.context!);
+                                if (controller.formKey.currentState!
+                                    .validate()) {
+                                  controller.loginBtnClick();
+                                }
+                              },
+                            ),
                           ),
                           deviceTypeIsIos()
                               ? const SizedBox()

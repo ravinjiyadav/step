@@ -29,6 +29,9 @@ class StyleUtility {
   static TextStyle soraRegularWhiteTextStyle =
       GoogleFonts.sora(fontWeight: FontWeight.w400, color: Colors.white);
 
+  static TextStyle soraSemiBoldWhiteTextStyle =
+  GoogleFonts.sora(fontWeight: FontWeight.w600, color: Colors.white);
+
   static TextStyle soraBoldE8E8E8TextStyle = GoogleFonts.sora(
       fontWeight: FontWeight.w700, color: ColorUtility.colorE8E8E8);
 
