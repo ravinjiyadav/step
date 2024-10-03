@@ -214,10 +214,13 @@ class _SignUpScreenState extends State<SignUpScreen> {
 Widget signupBtn(SignUpController controller, formKey) {
   return CustomButton(
     buttonText: "Continue",
+    isLoading: controller.isLoading,
     onTap: () {
       if (formKey.currentState!.validate()) {
         if (controller.referralController.text.isEmpty) {
-          showDialogForWithoutReferral(Get.context, controller);
+          showDialogForWithoutReferral(controller);
+        } else if (controller.referralController.text.isNotEmpty) {
+          controller.signupBtnClick();
         }
         CommonMethod.hideKeyBoard(Get.context!);
       } else {
@@ -227,8 +230,7 @@ Widget signupBtn(SignUpController controller, formKey) {
   );
 }
 
-Future<bool> showDialogForWithoutReferral(
-    context, SignUpController controller) async {
+Future<bool> showDialogForWithoutReferral(SignUpController controller) async {
   final showPopUp = await showDialog(
     context: Get.context!,
     builder: (BuildContext context) {
@@ -259,7 +261,6 @@ Future<bool> showDialogForWithoutReferral(
               // Navigator.of(context).pop(true);
               controller.signupBtnClick();
             },
-            isLoading: controller.isLoading,
             buttonName: 'Proceed',
             btnWidth: getWidth(0.23),
             btnHeight: getHeight(0.045),
