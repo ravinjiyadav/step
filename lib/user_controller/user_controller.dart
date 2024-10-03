@@ -5,6 +5,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 import 'package:step_app/helper/database_helper.dart';
 import 'package:step_app/networking/uitil_function.dart';
 import 'package:step_app/routes/app_routes.dart';
+import 'package:step_app/routes/route_name.dart';
 import 'package:step_app/screens/bottomNavigation/dashboard/dashboard_screen.dart';
 import 'package:step_app/user_controller/user_model.dart';
 import 'package:step_app/utilities/common_method.dart';
@@ -21,7 +22,11 @@ class UserController extends GetxController {
     if (allreadyLogin) {
       await getUserData();
     } else {
-      Routes.loginAndroidScreen(); // login
+      // Routes.loginAndroidScreen(); // login
+      //p2
+      Get.offNamed(
+        RouteName.loginScreen,
+      );
     }
   }
 
@@ -104,7 +109,8 @@ class UserController extends GetxController {
     DatabaseHelper databaseHelper = DatabaseHelper();
     await databaseHelper.deleteAllRecords();
 
-    Routes.loginAndroidScreen(); // login
+    // Routes.loginAndroidScreen(); // login
+    Get.offAllNamed(RouteName.loginScreen); //p2
     if (isTostShow) {
       CommonMethod.showSuccessToast(msg: msg, isSuccess: false);
     }

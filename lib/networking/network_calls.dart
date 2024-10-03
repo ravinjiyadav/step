@@ -40,7 +40,7 @@ class NetworkCalls {
       int baseUrl = 1}) async {
     Map res = {
       "success": false,
-      "msg": "Something went wrong, please try agian later!!!",
+      "msg": "Something went wrong, please try again later!!!",
     };
     try {
       bool internetConnected =
@@ -533,6 +533,11 @@ class NetworkCalls {
   static Future<dynamic> signUpPhoneNumberOTPVerifyApi(
       Map<String, dynamic> data) async {
     String path = "/v2/verifyPhoneRegistrationOtp";
+    return await postRequest(path, perms: jsonEncode(data));
+  }
+
+  static Future<Map> loginApi(Map<String, dynamic> data) async {
+    const String path = "/v2/applogin";
     return await postRequest(path, perms: jsonEncode(data));
   }
 }

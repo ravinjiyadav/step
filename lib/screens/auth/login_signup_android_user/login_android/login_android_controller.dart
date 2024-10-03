@@ -1,5 +1,6 @@
 import 'package:get/get.dart';
 import 'package:step_app/helper/database_helper.dart';
+import 'package:step_app/logger/app_logger.dart';
 import 'package:step_app/networking/dio_api.dart';
 import 'package:step_app/networking/network_calls.dart';
 import 'package:step_app/routes/app_routes.dart';
