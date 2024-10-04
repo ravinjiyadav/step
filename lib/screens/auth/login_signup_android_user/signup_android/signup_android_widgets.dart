@@ -1,11 +1,16 @@
+import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:get/get.dart';
 import 'package:step_app/routes/app_routes.dart';
 import 'package:step_app/screens/auth/login_signup_android_user/signup_android/signup_android_controller.dart';
+import 'package:step_app/utilities/color_utility.dart';
+import 'package:step_app/utilities/common_method.dart';
 import 'package:step_app/utilities/const_funtions.dart';
 import 'package:step_app/utilities/image_utility.dart';
 import 'package:step_app/utilities/style_utility.dart';
 import 'package:step_app/utilities/textfield.dart';
+import 'package:step_app/widgets/buttons/button.dart';
 import 'package:step_app/widgets/buttons/custom_button.dart';
 import 'package:step_app/widgets/testbutton.dart';
 import 'package:step_app/widgets/textfield/validations_field.dart';
@@ -122,7 +127,16 @@ Widget connectWalletBtnSignup(SignUpAndoridController controller) {
   return CustomButton(
     buttonText: "Submit",
     onTap: () async {
-      await controller.signupBtnClick();
+      await removeFocusTwo();
+      if (controller.signupformKey.currentState!.validate()) {
+        if (controller.referralIdController.text.isNotEmpty) {
+          await controller.signupBtnClick();
+        } else {
+          CommonMethod.showSignUpReferralConfirm(() {
+            controller.signupBtnClick();
+          }, Get.context!);
+        }
+      }
     },
   );
 }

@@ -89,7 +89,7 @@ class _MyAppState extends State<MyApp> {
               //     backgroundColor: colorTransparent,
               //     centerTitle: true),
             ),
-            home: AuthSelectionScreen(),
+           // home: AuthSelectionScreen(),
             initialRoute: RouteName.splashScreen,
             popGesture: true,
             defaultTransition: Transition.cupertino,

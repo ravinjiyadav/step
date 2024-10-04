@@ -22,11 +22,11 @@ class UserController extends GetxController {
     if (allreadyLogin) {
       await getUserData();
     } else {
-      // Routes.loginAndroidScreen(); // login
+       Routes.loginAndroidScreen(); // login
       //p2
-      Get.offNamed(
-        RouteName.loginScreen,
-      );
+      // Get.offNamed(
+      //   RouteName.loginScreen,
+      // );
     }
   }
 
@@ -109,8 +109,8 @@ class UserController extends GetxController {
     DatabaseHelper databaseHelper = DatabaseHelper();
     await databaseHelper.deleteAllRecords();
 
-    // Routes.loginAndroidScreen(); // login
-    Get.offAllNamed(RouteName.loginScreen); //p2
+     Routes.loginAndroidScreen(); // login
+   // Get.offAllNamed(RouteName.loginScreen); //p2
     if (isTostShow) {
       CommonMethod.showSuccessToast(msg: msg, isSuccess: false);
     }

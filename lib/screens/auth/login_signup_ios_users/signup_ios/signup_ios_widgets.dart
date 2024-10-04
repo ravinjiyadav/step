@@ -3,6 +3,7 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
 import 'package:step_app/routes/app_routes.dart';
 import 'package:step_app/screens/auth/login_signup_ios_users/signup_ios/signup_ios_controller.dart';
+import 'package:step_app/utilities/common_method.dart';
 import 'package:step_app/utilities/const_funtions.dart';
 import 'package:step_app/utilities/image_utility.dart';
 import 'package:step_app/utilities/style_utility.dart';
@@ -151,7 +152,18 @@ Widget connectWalletBtnSignupEmail(SignUpIosController controller) {
   return CustomButton(
     buttonText: "SUBMIT",
     onTap: () async {
-      await controller.signupBtnClick();
+      // await controller.signupBtnClick();
+
+      await removeFocusTwo();
+      if (controller.signupformKey.currentState!.validate()) {
+        if (controller.referralIdController.text.isNotEmpty) {
+           await controller.signupBtnClick();
+        } else {
+          CommonMethod.showSignUpReferralConfirm(() async {
+             await controller.signupBtnClick();
+          }, Get.context!);
+        }
+      }
     },
   );
 }

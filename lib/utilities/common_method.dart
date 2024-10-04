@@ -9,6 +9,7 @@ import 'package:intl/intl.dart';
 import 'package:step_app/utilities/color_utility.dart';
 import 'package:step_app/utilities/const_funtions.dart';
 import 'package:step_app/utilities/image_utility.dart';
+import 'package:step_app/widgets/buttons/custom_button.dart';
 
 import '../screens/bottomNavigation/dashboard/dashboard_screen.dart';
 import '../user_controller/user_controller.dart';
@@ -199,6 +200,65 @@ class CommonMethod {
       ),
     ));
   }
+
+  static showSignUpReferralConfirm(VoidCallback onYesTab,BuildContext context,) async {
+    final showPopUp = await showDialog(
+      context: context,
+      builder: (BuildContext context) {
+        return AlertDialog(
+          backgroundColor: ColorUtility.bgColor,
+          titlePadding: EdgeInsets.all(22.h).copyWith(bottom: 5.h),
+          contentPadding: EdgeInsets.all(16.h),
+          shape: RoundedRectangleBorder(borderRadius: borderRadiuscircular(8.r)),
+          content: SizedBox(
+            width: double.infinity,
+            child: Row(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              mainAxisAlignment: MainAxisAlignment.start,
+              children: [
+                Expanded(
+                  child: Text(
+                      "Are you sure you want to register without referral?",
+                      textAlign: TextAlign.center,
+                      style: StyleUtility.ts14white400Soro),
+                ),
+              ],
+            ),
+          ),
+          actionsAlignment: MainAxisAlignment.center,
+          actions: <Widget>[
+            CustomButton(
+              buttonText: "Yes",
+              width: getWidth(0.2),
+              height: 30.h,
+              fontsize: 12.sp,
+              borderRadius: 4.r,
+              onTap: () {
+                Navigator.of(context).pop(true);
+
+                onYesTab.call();
+              },
+            ),
+            SizedBox(width: 10.w),
+            CustomButton(
+              buttonText: "No",
+              width: getWidth(0.2),
+              height: 30.h,
+              fontsize: 12.sp,
+              borderRadius: 4.r,
+              onTap: () {
+                Navigator.of(context).pop(false);
+              },
+            ),
+          ],
+        );
+      },
+    );
+
+    return showPopUp ?? false;
+  }
+
+
 
 
 
