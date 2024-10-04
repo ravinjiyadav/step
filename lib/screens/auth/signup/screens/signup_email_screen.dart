@@ -5,6 +5,7 @@ import 'package:get/get.dart';
 import 'package:qr_code_scanner/qr_code_scanner.dart';
 import 'package:step_app/logger/app_logger.dart';
 import 'package:step_app/routes/app_routes.dart';
+import 'package:step_app/routes/route_name.dart';
 import 'package:step_app/screens/auth/signup/controller/sign_up_controller.dart';
 import 'package:step_app/screens/auth/signup/controller/signup_email_controller.dart';
 import 'package:step_app/utilities/color_utility.dart';
@@ -100,7 +101,9 @@ class SignupEmailScreen extends StatelessWidget {
                                                 recognizer:
                                                     TapGestureRecognizer()
                                                       ..onTap = () {
-                                                        Routes.loginScreen();
+                                                        Get.offNamed(
+                                                          RouteName.loginScreen,
+                                                        );
                                                       },
                                                 style: const TextStyle(
                                                     color: ColorUtility
