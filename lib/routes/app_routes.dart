@@ -58,6 +58,7 @@ import 'package:step_app/routes/route_name.dart';
 import 'package:step_app/screens/bottomNavigation/nft_package_detail/nft_package_detail_screen.dart';
 import 'package:step_app/screens/drawer_menu/ticket_raise/chat/chat_screen.dart';
 import 'package:step_app/screens/drawer_menu/ticket_raise/ticket_raise_screen.dart';
+import 'package:step_app/screens/drawer_menu/ticket_raise/ticket_term_condition_screen.dart';
 import 'package:step_app/screens/drawer_menu/wallet/wallet_screen.dart';
 import 'package:step_app/screens/drawer_menu/withdraw/withdraw_screen.dart';
 import 'package:step_app/utilities/enum.dart';
@@ -344,6 +345,12 @@ class Routes {
       popGesture: true,
     ),
 
+    GetPage(
+      name: RouteName.ticketTermConditionScreen,
+      page: () => TicketTermConditionScreen(),
+      popGesture: true,
+    ),
+
     // phase 2
     GetPage(
       name: RouteName.loginScreen,
@@ -398,6 +405,7 @@ class Routes {
       binding: SignupBinding(),
       popGesture: true,
     ),
+
   ];
 
   static Future<void> splashScreen() async {
@@ -568,6 +576,14 @@ class Routes {
         arguments: {"emailEnter": emailEnter});
   }
 
+  static Future<dynamic> ticketTermConditionScreen() async {
+    return await Get.toNamed(RouteName.ticketTermConditionScreen,
+       );
+  }
+
+
+
+
   //phase 2
 
   static Future<dynamic> loginScreen() async {
@@ -581,7 +597,6 @@ class Routes {
       RouteName.forgotPasswordScreen,
     );
   }
-
 
   static Future<dynamic> signupEmailScreen() async {
     return await Get.toNamed(
@@ -612,4 +627,7 @@ class Routes {
       RouteName.signupQrCodeScreen,
     );
   }
+
+
+
 }

@@ -139,10 +139,16 @@ class DioAPI {
 
 
  // -------========------------- SERVER-3 ----For Testing New postgress ------------------ API URL
+ //  static String baseURL1 =
+ //      "https://stepsmints.espsofttechnologies.com/stepApi/user";
+ //  static String baseURL2 =
+ //      "https://stepsmints.espsofttechnologies.com/stepApi/user";
+
   static String baseURL1 =
-      "https://stepsmints.espsofttechnologies.com/stepApi/user";
+      "https://stepsapp.espsofttechnologies.com/stepApi2/user";
   static String baseURL2 =
-      "https://stepsmints.espsofttechnologies.com/stepApi/user";
+      "https://stepsapp.espsofttechnologies.com/stepApi2/user";
+
 
   static String imageBaseURLProfilePic =
       'https://stepsmints.espsofttechnologies.com/media/';

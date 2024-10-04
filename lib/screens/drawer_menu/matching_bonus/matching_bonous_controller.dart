@@ -8,6 +8,7 @@ class MatchingBonusController extends GetxController {
 
   RxnNum teamSize = RxnNum(0);
   RxString teamPurchase = "".obs;
+  RxString totalMatchingEarning = "".obs;
   RxnNum teamIncome = RxnNum(0);
 
   @override
@@ -63,6 +64,7 @@ class MatchingBonusController extends GetxController {
     if (res["success"]) {
       teamSize.value = res["data"]["statistics"]["TeamCount"] ?? 0;
       teamPurchase.value = res["data"]["statistics"]["teamPurchase"] ?? "";
+      totalMatchingEarning.value = res["data"]["statistics"]["totalmatchingearning"] ?? "0";
       final List data = res["data"]["history"] ?? [];
 
       for (Map d in data) {

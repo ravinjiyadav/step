@@ -158,9 +158,13 @@ class _MatchingBonusScreenState extends State<MatchingBonusScreen> {
                                                     .textSize14.sp),
                                       ),
                                       Obx(() => Text(
-                                            deviceTypeIsIos()
-                                                ? "${controller.teamIncome.value}"
-                                                : "\$${controller.teamIncome.value}",
+                                            // deviceTypeIsIos()
+                                            //     ? "${controller.teamIncome.value}"
+                                            //     : "\$${controller.teamIncome.value}",
+
+                                        deviceTypeIsIos()
+                                            ? "${controller.totalMatchingEarning.value}"
+                                            : "\$${controller.totalMatchingEarning.value}",
                                             style: StyleUtility
                                                 .soraRegularWhiteTextStyle
                                                 .copyWith(

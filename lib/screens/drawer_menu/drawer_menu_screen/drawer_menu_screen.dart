@@ -26,7 +26,7 @@ class DrawerMenuScreen extends StatelessWidget {
       body: SingleChildScrollView(
         child: Column(
           children: [
-            //tempr
+            // //tempr
             // DrawerTileWidget(
             //   title: "Rate App",
             //   image: ImageUtility.eventsIcon,
@@ -197,6 +197,15 @@ class DrawerMenuScreen extends StatelessWidget {
               image: ImageUtility.deleteRequestIcon,
               onTap: () {
                 controller.deleteAccountApi();
+              },
+            ),
+
+            //tempr
+            DrawerTileWidget(
+              title: "Rate App",
+              image: ImageUtility.eventsIcon,
+              onTap: () {
+                controller.openStoreListing();
               },
             ),
             DrawerTileWidget(

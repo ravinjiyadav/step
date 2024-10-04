@@ -55,4 +55,5 @@ class RouteName {
   static const String signupMobileFieldOTPScreen =
       "/SignupMobileFieldOTPScreen";
   static const String signupQrCodeScreen = "/SignupQrCodeScreen";
+  static const String ticketTermConditionScreen = "/ticketTermConditionScreen";
 }

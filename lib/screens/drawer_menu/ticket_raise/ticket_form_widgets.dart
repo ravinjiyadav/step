@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get_state_manager/src/rx_flutter/rx_obx_widget.dart';
 import 'package:path/path.dart';
+import 'package:step_app/routes/app_routes.dart';
 import 'package:step_app/screens/drawer_menu/ticket_raise/ticket_raise_controller.dart';
 import 'package:step_app/utilities/color_utility.dart';
 import 'package:step_app/utilities/const_funtions.dart';
@@ -11,6 +12,7 @@ import 'package:step_app/utilities/style_utility.dart';
 import 'package:step_app/utilities/text_size_utility.dart';
 import 'package:step_app/utilities/textfield.dart';
 import 'package:step_app/widgets/buttons/custom_button.dart';
+import 'package:step_app/widgets/checkbox.dart';
 import 'package:step_app/widgets/no_data_found.dart';
 import 'package:step_app/widgets/textfield/message_textfield.dart';
 import 'package:step_app/widgets/textfield/validations_field.dart';
@@ -34,7 +36,7 @@ Widget generateTicketFormWidget(TicketRaiseController controller) {
             //       fontSize: TextSizeUtility.textSize24.sp,
             //     )),
 
-            ticketRule(),
+           // ticketRule(),
 
             SizedBox(height: 12.h),
             titleTextFieldTicketWidget(controller),
@@ -46,6 +48,28 @@ Widget generateTicketFormWidget(TicketRaiseController controller) {
             SizedBox(height: 15.h),
             videoUploadTicketWidget(controller),
             SizedBox(height: 15.h),
+
+            Row(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                checkboxCustom(controller.termCondCheckBox),
+                sizedboxWidth(3.0),
+
+                InkWell(
+                  onTap: (){
+                    Routes.ticketTermConditionScreen();
+
+                  },
+                  child: Text("Terms & Conditions", style: StyleUtility.soraRegularWhiteTextStyle.copyWith(
+                    fontSize: TextSizeUtility.textSize13.sp,
+                    decoration: TextDecoration.underline,
+                  ),),
+                )
+
+              ],
+            ),
+
+            SizedBox(height: 25.h),
             submitBtnTicket(controller),
             SizedBox(height: 15.h),
           ],
