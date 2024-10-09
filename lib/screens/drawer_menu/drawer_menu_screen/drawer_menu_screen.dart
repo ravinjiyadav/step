@@ -27,13 +27,14 @@ class DrawerMenuScreen extends StatelessWidget {
         child: Column(
           children: [
             //tempr
-            // DrawerTileWidget(
-            //   title: "Rate App",
-            //   image: ImageUtility.eventsIcon,
-            //   onTap: () {
-            //     controller.openStoreListing();
-            //   },
-            // ),
+            DrawerTileWidget(
+              title: "Rate App",
+              image: ImageUtility.eventsIcon,
+              onTap: () {
+                controller.openStoreListing();
+                // controller.askForReview();
+              },
+            ),
 
             DrawerTileWidget(
               title: "Events",
@@ -84,6 +85,13 @@ class DrawerMenuScreen extends StatelessWidget {
               image: ImageUtility.stepRewardIcon,
               onTap: () {
                 Routes.stepRewardHistory();
+              },
+            ),
+            DrawerTileWidget(
+              title: "Challenger Ground",
+              image: ImageUtility.stepRewardIcon,
+              onTap: () {
+                Routes.challengerGroundScreen();
               },
             ),
             DrawerTileWidget(

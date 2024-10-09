@@ -30,7 +30,7 @@ class StyleUtility {
       GoogleFonts.sora(fontWeight: FontWeight.w400, color: Colors.white);
 
   static TextStyle soraSemiBoldWhiteTextStyle =
-  GoogleFonts.sora(fontWeight: FontWeight.w600, color: Colors.white);
+      GoogleFonts.sora(fontWeight: FontWeight.w600, color: Colors.white);
 
   static TextStyle soraBoldE8E8E8TextStyle = GoogleFonts.sora(
       fontWeight: FontWeight.w700, color: ColorUtility.colorE8E8E8);
@@ -42,7 +42,22 @@ class StyleUtility {
       fontWeight: FontWeight.w400, color: ColorUtility.color2F3034);
 
   static TextStyle soraRegular999999TextStyle = GoogleFonts.sora(
-      fontWeight: FontWeight.w700, color: ColorUtility.color999999);
+      fontWeight: FontWeight.w400, color: ColorUtility.color999999);
+
+  static TextStyle soraSemiBoldFBF8FFTextStyle = GoogleFonts.sora(
+      fontWeight: FontWeight.w600, color: ColorUtility.colorFBF8FF);
+
+  static TextStyle soraRegularFFFFFTextStyle = GoogleFonts.sora(
+      fontWeight: FontWeight.w400, color: ColorUtility.colorFFFFF);
+
+  static TextStyle soraSemiBoldFFFFFTextStyle = GoogleFonts.sora(
+      fontWeight: FontWeight.w600, color: ColorUtility.colorFFFFF);
+
+  static TextStyle soraBoldFFFFFTextStyle = GoogleFonts.sora(
+      fontWeight: FontWeight.w700, color: ColorUtility.colorFFFFF);
+
+  static TextStyle soraBoldFBF8FFTextStyle = GoogleFonts.sora(
+      fontWeight: FontWeight.w700, color: ColorUtility.colorFBF8FF);
 
   static TextStyle ts18white600SoroFBFBFF = GoogleFonts.sora(
       fontWeight: FontWeight.w600,
@@ -104,6 +119,4 @@ class StyleUtility {
       fontWeight: FontWeight.w400,
       fontSize: 14.sp,
       color: ColorUtility.colorFBF8FF);
-
-
 }

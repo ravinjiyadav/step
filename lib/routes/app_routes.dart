@@ -1,6 +1,7 @@
 // ignore_for_file: prefer_const_constructors
 import 'package:get/get.dart';
 import 'package:step_app/bindings/bottom_nav_bar_binding.dart';
+import 'package:step_app/bindings/challenger_ground_binding.dart';
 import 'package:step_app/bindings/chat_bindings.dart';
 import 'package:step_app/bindings/event_binding.dart';
 import 'package:step_app/bindings/forgot_password_binding.dart';
@@ -38,6 +39,11 @@ import 'package:step_app/screens/auth/signup/screens/signup_mobile_otp_screen.da
 import 'package:step_app/screens/auth/signup/screens/signup_mobile_screen.dart';
 import 'package:step_app/screens/bottomNavigation/bottom_navigation.dart';
 import 'package:step_app/screens/auth/login_signup_android_user/login_android/login_android_screen.dart';
+import 'package:step_app/screens/challenger_ground/challenger_ground_screen/challenger_ground_detail_screen/completed_challenger_detail_screen/completed_challenge_detail_screen.dart';
+import 'package:step_app/screens/challenger_ground/challenger_ground_screen/challenger_ground_detail_screen/joined_challenger_detail_screen/joined_challenge_detail_screen.dart';
+import 'package:step_app/screens/challenger_ground/challenger_ground_screen/challenger_ground_detail_screen/joined_challenger_detail_screen/view_team_performance_screen/view_team_performance_screen.dart';
+import 'package:step_app/screens/challenger_ground/challenger_ground_screen/challenger_ground_detail_screen/ongoing_challenger_detail_screen/ongoing_challenge_detail_screen.dart';
+import 'package:step_app/screens/challenger_ground/challenger_ground_screen/challenger_ground_screen.dart';
 import 'package:step_app/screens/drawer_menu/Subsciption/subscription_page.dart';
 import 'package:step_app/screens/drawer_menu/buyYouFitnessAccessories/buy_you_fitness_accessories_screen.dart';
 import 'package:step_app/screens/drawer_menu/community/community_screen.dart';
@@ -398,6 +404,36 @@ class Routes {
       binding: SignupBinding(),
       popGesture: true,
     ),
+    GetPage(
+      name: RouteName.challengerGroundScreen,
+      page: () => ChallengerGroundScreen(),
+      binding: ChallengerGroundBindings(),
+      popGesture: true,
+    ),
+    GetPage(
+      name: RouteName.ongoingChallengeDetailScreen,
+      page: () => OngoingChallengeDetailScreen(),
+      binding: OngoingChallengeDetailBindings(),
+      popGesture: true,
+    ),
+    GetPage(
+      name: RouteName.joinedChallengeDetailScreen,
+      page: () => JoinedChallengeDetailScreen(),
+      binding: JoinedChallengeDetailBinding(),
+      popGesture: true,
+    ),
+    GetPage(
+      name: RouteName.viewTeamPerformanceScreen,
+      page: () => ViewTeamPerformanceScreen(),
+      binding: JoinedChallengeDetailBinding(),
+      popGesture: true,
+    ),
+    GetPage(
+      name: RouteName.completedChallengeDetailScreen,
+      page: () => CompletedChallengeDetailScreen(),
+      binding: CompletedChallengeDetailBinding(),
+      popGesture: true,
+    ),
   ];
 
   static Future<void> splashScreen() async {
@@ -582,7 +618,6 @@ class Routes {
     );
   }
 
-
   static Future<dynamic> signupEmailScreen() async {
     return await Get.toNamed(
       RouteName.signupEmailScreen,
@@ -610,6 +645,36 @@ class Routes {
   static Future<void> signupQrCodeScreen() async {
     return await Get.toNamed(
       RouteName.signupQrCodeScreen,
+    );
+  }
+
+  static Future<void> challengerGroundScreen() async {
+    return await Get.toNamed(
+      RouteName.challengerGroundScreen,
+    );
+  }
+
+  static Future<void> ongoingChallengeDetailScreen() async {
+    return await Get.toNamed(
+      RouteName.ongoingChallengeDetailScreen,
+    );
+  }
+
+  static Future<void> joinedChallengeDetailScreen() async {
+    return await Get.toNamed(
+      RouteName.joinedChallengeDetailScreen,
+    );
+  }
+
+  static Future<void> viewTeamPerformanceScreen() async {
+    return await Get.toNamed(
+      RouteName.viewTeamPerformanceScreen,
+    );
+  }
+
+  static Future<void> completedChallengeDetailScreen() async {
+    return await Get.toNamed(
+      RouteName.completedChallengeDetailScreen,
     );
   }
 }

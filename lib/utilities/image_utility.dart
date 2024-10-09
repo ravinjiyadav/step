@@ -116,4 +116,13 @@ class ImageUtility {
   // phase 2 images
   static const String signUplatestBg = 'assets/images/sign_up_bg.png';
   // static const String signUplatestBg = 'assets/images/sign_up_bg.png';
+  static const String stepMintLogoText =
+      'assets/images/step_mint_logo_text.png';
+  static String successImage = 'assets/images/success_image.png';
+
+////icons
+  static const String notificationIcon = 'assets/icons/notification_icon.png';
+  static const String shareIcon = 'assets/icons/share_icon.png';
+  static const String winDesignIcon = 'assets/icons/win_design_icon.png';
+  static const String greenUpwardIcon = 'assets/icons/green_upward_icon.png';
 }

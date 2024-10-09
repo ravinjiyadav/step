@@ -42,10 +42,21 @@ class ColorUtility {
     ColorUtility.color5C65E1.withOpacity(0.20),
     ColorUtility.colorC8219C.withOpacity(0.20),
   ];
+  static List<Color> borderButtonColor10opacity = [
+    ColorUtility.color53CFD2.withOpacity(0.10),
+    ColorUtility.color5C65E1.withOpacity(0.10),
+    ColorUtility.colorC8219C.withOpacity(0.10),
+  ];
   static List<Color> borderButtonColor80opacity = [
     ColorUtility.color53CFD2.withOpacity(0.80),
     ColorUtility.color5C65E1.withOpacity(0.80),
     ColorUtility.colorC8219C.withOpacity(0.80),
+  ];
+
+  ///////////////Phase 2
+  static List<Color> twoGradientColor = [
+    ColorUtility.color19C5DC.withOpacity(0.20),
+    ColorUtility.colorF00EFB.withOpacity(0.20),
   ];
 
   static const Color bgColor = Color(0xFF0E0E0F);
@@ -72,10 +83,13 @@ class ColorUtility {
   static const Color colorC80000 = Color(0xFFC80000);
   static const Color color737373 = Color(0xFF737373);
   static const Color color646466 = Color(0xFF646466);
-
-
-
-
+  static const Color color000000 = Color(0xFF000000);
+  static const Color color7D246F = Color(0xFF7D246F);
+  static const Color colorD9D9D9 = Color(0xFFD9D9D9);
+  static const Color color19C5DC = Color(0xFF19C5DC);
+  static const Color colorF00EFB = Color(0xFFF00EFB);
+  static const Color color7D7D7D = Color(0xFF7D7D7D);
+  static const Color color787880 = Color(0xFF787880);
 
   static Color borderColor = Colors.grey.withOpacity(0.5);
 
