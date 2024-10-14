@@ -75,7 +75,7 @@ Widget emailTextFieldSignup(SignUpAndoridController controller) {
       validators: validateEmail,
       controller: controller.emailController,
       // fillColor: Colors.white,
-      hintText: "Enter Your Email Address");
+      hintText: "Enter your email address");
 }
 
 Widget connectedWalletTextFieldSignup(SignUpAndoridController controller) {
@@ -87,7 +87,7 @@ Widget connectedWalletTextFieldSignup(SignUpAndoridController controller) {
       controller: controller.connectedWalletController,
       // fillColor: Colors.white,
       readOnly: true,
-      hintText: "Wallet Address");
+      hintText: "Wallet address");
 }
 
 // Widget passwordTextFieldSignUp(SignUpController controller) {

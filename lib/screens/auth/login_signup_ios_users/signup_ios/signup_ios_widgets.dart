@@ -90,7 +90,7 @@ Widget emailTextFieldSignupSignupEmail(SignUpIosController controller) {
       validators: validateEmail,
       controller: controller.emailController,
       // fillColor: Colors.white,
-      hintText: "Enter Your Email Address");
+      hintText: "Enter your email address");
 }
 
 Widget walletTextFieldSignupEmail(SignUpIosController controller) {
@@ -98,7 +98,7 @@ Widget walletTextFieldSignupEmail(SignUpIosController controller) {
       inputTextHeader: "Wallet Address",
       controller: controller.walletAddressController,
       validators: validateAddressWallet,
-      hintText: "Wallet Address");
+      hintText: "Wallet address");
 }
 
 Widget passwordTextFieldSignUp(SignUpIosController controller) {
@@ -108,7 +108,7 @@ Widget passwordTextFieldSignUp(SignUpIosController controller) {
         validators: validatePassword,
         controller: controller.passwordController,
         // fillColor: Colors.white,
-        hintText: "Enter Password",
+        hintText: "Enter password",
         suffixImageShow: true,
         obscureTextPass: controller.obscureTextPass1.value,
         onPrefixIconTap: () {
@@ -128,7 +128,7 @@ Widget cnfPasswordTextFieldSignUp(SignUpIosController controller) {
         },
         controller: controller.cnfPasswordController,
         // fillColor: Colors.white,
-        hintText: "Enter Confirm Password",
+        hintText: "Enter confirm password",
         suffixImageShow: true,
         obscureTextPass: controller.obscureTextPass2.value,
         onPrefixIconTap: () {
@@ -157,10 +157,10 @@ Widget connectWalletBtnSignupEmail(SignUpIosController controller) {
       await removeFocusTwo();
       if (controller.signupformKey.currentState!.validate()) {
         if (controller.referralIdController.text.isNotEmpty) {
-           await controller.signupBtnClick();
+          await controller.signupBtnClick();
         } else {
           CommonMethod.showSignUpReferralConfirm(() async {
-             await controller.signupBtnClick();
+            await controller.signupBtnClick();
           }, Get.context!);
         }
       }

@@ -102,7 +102,7 @@ class TicketRaiseController extends GetxController {
   Future<bool> checkTerCondition() async {
     if (termCondCheckBox.value == false) {
       CommonMethod.showSuccessToast(
-          msg: "Please Check Terms & Conditions.", isSuccess: false);
+          msg: "Please check the Terms & Condition", isSuccess: false);
       return true;
     }
     return false;

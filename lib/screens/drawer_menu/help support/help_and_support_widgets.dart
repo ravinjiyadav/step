@@ -43,7 +43,7 @@ Widget phoneTextFieldWidget(HelpSupportController controller) {
       textInputType: TextInputType.number,
       // star: true,
       controller: controller.phoneController,
-      hintText: "Enter Phone no.");
+      hintText: "Enter phone no.");
 }
 
 Widget subjectTextFieldWidget(HelpSupportController controller) {
@@ -61,7 +61,7 @@ Widget deviceNameTextFieldWidget(HelpSupportController controller) {
       star: true,
       validators: validateDeviceNameRequired,
       controller: controller.deviceNameController,
-      hintText: "Enter Device Name");
+      hintText: "Enter device name");
 }
 
 Widget messageBoxTextField(HelpSupportController controller) {

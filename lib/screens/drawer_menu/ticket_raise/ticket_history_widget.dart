@@ -221,7 +221,7 @@ Widget chatSupportBtn(
             sizedboxWidth(7),
 
             GradientText(
-              'Chat Support',
+              'Chat',
               style: StyleUtility.soraRegular2F3034TextStyle
                   .copyWith(fontSize: 17.sp),
               gradient: const LinearGradient(colors: [
@@ -274,18 +274,27 @@ Widget closeTicketBtn(
           mainAxisAlignment: MainAxisAlignment.center,
           children: [
             // badgeIconChatWidget(),
-            Icon(Icons.close, size: 23.sp),
+            Icon(
+              Icons.close,
+              size: 23.sp,
+              color: ColorUtility.colorFC2E2E,
+            ),
             sizedboxWidth(7),
 
-            GradientText(
+            // GradientText(
+            //   'Close Ticket',
+            //   style: StyleUtility.soraRegular2F3034TextStyle
+            //       .copyWith(fontSize: 17.sp),
+            //   gradient: const LinearGradient(colors: [
+            //     Color(0xFF53CFD2),
+            //     Color(0xFFC8219C),
+            //     Color(0xFF5C65E1),
+            //   ]),
+            // ),
+            Text(
               'Close Ticket',
               style: StyleUtility.soraRegular2F3034TextStyle
-                  .copyWith(fontSize: 17.sp),
-              gradient: const LinearGradient(colors: [
-                Color(0xFF53CFD2),
-                Color(0xFFC8219C),
-                Color(0xFF5C65E1),
-              ]),
+                  .copyWith(fontSize: 17.sp, color: ColorUtility.colorFC2E2E),
             ),
           ],
         ),

@@ -21,7 +21,7 @@ Widget passwordTextFieldChangePassword(ChangePasswordController controller) {
         inputTextHeader: "Password",
         validators: validatePassword,
         controller: controller.passwordController,
-        hintText: "Enter Password",
+        hintText: "Enter password",
         suffixImageShow: true,
         obscureTextPass: controller.obscureTextPass1.value,
         onPrefixIconTap: () {
@@ -39,7 +39,7 @@ Widget cnfPasswordTextFieldChangePassword(ChangePasswordController controller) {
               controller.cnfPasswordController.text);
         },
         controller: controller.cnfPasswordController,
-        hintText: "Enter Confirm Password",
+        hintText: "Enter confirm password",
         suffixImageShow: true,
         obscureTextPass: controller.obscureTextPass2.value,
         onPrefixIconTap: () {

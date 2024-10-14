@@ -202,7 +202,7 @@ class DrawerMenuScreen extends StatelessWidget {
 
             //tempr
             DrawerTileWidget(
-              title: "Rate App",
+              title: "Rating & Review",
               image: ImageUtility.eventsIcon,
               onTap: () {
                 controller.openStoreListing();

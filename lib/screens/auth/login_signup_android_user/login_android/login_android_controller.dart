@@ -87,7 +87,7 @@ class LoginAndroidController extends GetxController {
   Future<bool> checkTerCondition() async {
     if (termCondCheckBox.value == false) {
       CommonMethod.showSuccessToast(
-          msg: "Please Check Terms & Conditions and Privacy Policy.",
+          msg: "Please check the Terms and Conditions and Privacy Policy.",
           isSuccess: false);
       return true;
     }

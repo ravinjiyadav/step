@@ -11,7 +11,7 @@ Widget emailFieldEmailVerify(EmailEnterForVerifyController controller) {
       validators: validateEmail,
       controller: controller.emailController,
       // fillColor: Colors.white,
-      hintText: "Enter your Email Address");
+      hintText: "Enter your email address");
 }
 
 Widget sendOtpEmailVerifyBtn(EmailEnterForVerifyController controller) {
