@@ -44,31 +44,6 @@ Future<bool> showdialogLdpQualify(
           title: Center(
             child: Column(
               children: [
-                // Row(
-                //   mainAxisAlignment: MainAxisAlignment.end,
-                //   children: [
-                //     InkWell(
-                //       onTap: () {
-                //         Get.back();
-                //         crossCallBack();
-                //       },
-                //       child: Padding(
-                //         padding: EdgeInsets.all(3.sp),
-                //         child: Icon(
-                //           Icons.close,
-                //           color: Colors.white,
-                //           size: 26.sp,
-                //         ),
-                //       ),
-                //     )
-                //   ],
-                // ),
-                // Text(
-                //   "Congratulations!",
-                //   style: StyleUtility.ts16white400SoroFBF8FF
-                //       .copyWith(fontSize: 24.sp, fontWeight: FontWeight.w500),
-                // ),
-
                 Row(
                   mainAxisAlignment: MainAxisAlignment.spaceBetween,
                   children: [
@@ -127,7 +102,6 @@ Future<bool> showdialogLdpQualify(
                     ),
 
                     Text(
-                      // "Please fill your details if you want to attend the LDP Program",
                         "To confirm your interest in attending, please fill in your details below.",
                         textAlign: TextAlign.left,
                         style: StyleUtility.ts16white400SoroFBF8FF.copyWith(
@@ -141,7 +115,7 @@ Future<bool> showdialogLdpQualify(
                       inputTextHeader: "Mobile",
                       validators: validateMobile,
                       controller: mobileController,
-                      hintText: "Enter MobileNumber",
+                      hintText: "Enter mobile number",
                       inputTextHeaderStyle: ldpTextFieldStyle(),
                       inputTextStyle: ldpTextFieldStyle(),
                       lableStyle: ldpTextFieldStyle(),
@@ -155,7 +129,7 @@ Future<bool> showdialogLdpQualify(
                       inputTextHeader: "Postal Address",
                       controller: addressController,
                       validators: validateAddressName,
-                      hintText: "Enter Postal Address",
+                      hintText: "Enter postal address",
                       inputTextHeaderStyle: ldpTextFieldStyle(),
                       inputTextStyle: ldpTextFieldStyle(),
                       lableStyle: ldpTextFieldStyle(),
@@ -243,41 +217,6 @@ Future<bool> showdialogLdpQualify(
                             );
                           }),
 
-                          // Obx(() {
-                          //   return DropdownButton<String>(
-                          //     value: selectedPaymentMethod.value,
-                          //     dropdownColor: ColorUtility.bgColor,
-                          //     items: [
-                          //       DropdownMenuItem(
-                          //         value: 'USDT',
-                          //         child: Text(
-                          //           'USDT',
-                          //           style:
-                          //           StyleUtility.ts16white400SoroFBF8FF.copyWith(
-                          //             color: ColorUtility.colorE8E8E8,
-                          //             fontSize: 13.2.sp,
-                          //           ),
-                          //         ),
-                          //       ),
-                          //       DropdownMenuItem(
-                          //         value: 'MNT',
-                          //         child: Text(
-                          //           'MNT',
-                          //           style:
-                          //           StyleUtility.ts16white400SoroFBF8FF.copyWith(
-                          //             color: ColorUtility.colorE8E8E8,
-                          //             fontSize: 13.2.sp,
-                          //           ),
-                          //         ),
-                          //       ),
-                          //     ],
-                          //     onChanged: (value) {
-                          //       selectedPaymentMethod.value = value!;
-                          //     },
-                          //     isExpanded: true,
-                          //     iconEnabledColor: Colors.white,
-                          //   );
-                          // }),
                         ],
                       ),
                     )
