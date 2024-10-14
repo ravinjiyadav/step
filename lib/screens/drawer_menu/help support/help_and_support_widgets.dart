@@ -95,7 +95,7 @@ Widget messageBoxTextField(HelpSupportController controller) {
         decoration: InputDecoration(
           fillColor: Colors.transparent,
           hintStyle: StyleUtility.hintTextStyle,
-          hintText: "Enter Message",
+          hintText: "Enter message",
           border: OutlineInputBorder(
             borderRadius: BorderRadius.circular(4.r),
             borderSide: BorderSide(
