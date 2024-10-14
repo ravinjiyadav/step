@@ -251,7 +251,7 @@ class DioAPI {
 
 
   static String baseURL1 =
-      "https://stagingstep.espsofttechnologies.com/stepApi/user";
+      "https://stepstaging.espsofttechnologies.com/stepApi/user";
 
   static String baseURL2 = baseURL1;
 
@@ -268,37 +268,37 @@ class DioAPI {
       'https://stepsmints.espsofttechnologies.com/mediacontactus/';
 
   static String referralLinkBaseUrl =
-      "https://stepsmints.espsofttechnologies.com/stepmint/signup/";
+      "https://stepsmints.espsofttechnologies.com/signup/";
 
   static String termConditionUrl =
-      "https://stepsmints.espsofttechnologies.com/stepmint/termsandconditions";
+      "https://stepsmints.espsofttechnologies.com/termsandconditions";
 
   static String privacyPolicyUrl =
-      "https://stepsmints.espsofttechnologies.com/stepmint/privacypolicy";
+      "https://stepsmints.espsofttechnologies.com/privacypolicy";
   static String howItIsWorkUrl =
-      "https://stepsmints.espsofttechnologies.com/stepmint/stepmint_mobile";
+      "https://stepsmints.espsofttechnologies.com/stepmint_mobile";
 
   static String subsciptionClaimBaseUrlMinted =
       "https://testnet.bscscan.com/tx/";
 
   static String deleteUserBaseUrl =
-      "https://stepsmints.espsofttechnologies.com/stepmint/deleteAccount.html?data=";
+      "https://stepsmints.espsofttechnologies.com/deleteAccount.html?data=";
 
   //---------- metamask or trust wallet launch url ---------
   static String depositeBaseUrlMetamask =
-      "https://metamask.app.link/dapp/stepsmints.espsofttechnologies.com/stepmint/mntDespositFromMobile.html?data=";
+      "https://metamask.app.link/dapp/stepsmints.espsofttechnologies.com/mntDespositFromMobile.html?data=";
 
   static String buyNowNftBaseUrlMetamask =
-      "https://metamask.app.link/dapp/stepsmints.espsofttechnologies.com/stepmint/buyNow.html?data=";
+      "https://metamask.app.link/dapp/stepsmints.espsofttechnologies.com/buyNow.html?data=";
 
   static String subsciptionClaimBaseUrlUnMintedMetamask =
-      "https://metamask.app.link/dapp/stepsmints.espsofttechnologies.com/stepmint/mintingDetail.html?data=";
+      "https://metamask.app.link/dapp/stepsmints.espsofttechnologies.com/mintingDetail.html?data=";
 
   static String lDP1BaseUrlMetamaskq =
-      "https://metamask.app.link/dapp/stepsmints.espsofttechnologies.com/stepmint/ldp1.html?data=";
+      "https://metamask.app.link/dapp/stepsmints.espsofttechnologies.com/ldp1.html?data=";
 
   static String lDP2BaseUrlMetamaskq =
-      "https://metamask.app.link/dapp/stepsmints.espsofttechnologies.com/stepmint/ldp2.html?data=";
+      "https://metamask.app.link/dapp/stepsmints.espsofttechnologies.com/ldp2.html?data=";
 
 
 
