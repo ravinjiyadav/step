@@ -8,10 +8,7 @@ class DashboardController extends GetxController {
   @override
   void onInit() {
     super.onInit();
-    WidgetsBinding.instance.addPostFrameCallback((_) async {
-      // await getLdpTwoQualifireDataApi();
-      // getLdpOneQualifireDataApi();
-    });
+    WidgetsBinding.instance.addPostFrameCallback((_) async {});
   }
 
   // ------- 1. Ldp1 qualifire user ---------------
@@ -23,8 +20,6 @@ class DashboardController extends GetxController {
 
   RxBool agreeBtnLdp1Loading = false.obs;
   RxBool disAgreeBtnLdp1Loading = false.obs;
-
-  // -----
 
   Rx<LdpQualifierModel> ldpOneQualifyUserModel = LdpQualifierModel().obs;
 
@@ -44,8 +39,6 @@ class DashboardController extends GetxController {
     // show Ldp-1 Qualifier Congratulation dilaog
     update();
     if (this.ldpOneQualifyUserModel.value.congratulationDialogAccess) {
-
-
       // showdialogLdpQualify(
       //     formKey: ldp1DialogformKey,
       //     subTitle: this
@@ -68,55 +61,8 @@ class DashboardController extends GetxController {
       //     agreeBtnCallBack: () {
       //       agreeDisagreLdpOneBtnClick(1, agreeBtnLdp1Loading);
       //     });
-
-
     }
   }
-
-  // btn click
-  // Future<void> agreeDisagreLdpOneBtnClick(
-  //     int isAttendingLdp, RxBool isLoadingBtn) async {
-  //   isLoadingBtn.value = true;
-  //
-  //   final UserController userController = Get.find();
-  //   final Map<String, dynamic> rawData = {
-  //     "user_id": userController.userData.value.userId,
-  //     "id": ldpOneQualifyUserModel.value.ldpId,
-  //     "isAttending": isAttendingLdp, // isAttending = 0 on disagree , 1 on agree
-  //     "mobile": mobileLdp1Controller.text.trim(),
-  //     "address": addressLdp1Controller.text.trim(),
-  //     "amountPaid":
-  //         ldpOneQualifyUserModel.value.paymentEnableMeansSecondQualifire
-  //             ? 100
-  //             : 0
-  //   };
-  //
-  //   final Map res = await NetworkCalls.ldpOneUpdate(rawData);
-  //
-  //   if (res["success"]) {
-  //     Navigator.of(Get.context!).pop();
-  //     await Future.delayed(const Duration(milliseconds: 200));
-  //
-  //     CommonMethod.showSuccessToast(msg: res["msg"] ?? "");
-  //     resetLdp1DialogVariables();
-  //
-  //     await getLdpOneQualifireDataApi();
-  //   } else {
-  //     showdialogApiError(res["msg"]);
-  //   }
-  //   isLoadingBtn.value = false;
-  // }
-
-  // reset variable
-  // resetLdp1DialogVariables() {
-  //   agreeBtnLdp1Loading.value = false;
-  //   disAgreeBtnLdp1Loading.value = false;
-  //
-  //   mobileLdp1Controller.clear();
-  //   addressLdp1Controller.clear();
-  // }
-
-  // ------- 2. Ldp2 qualifire user ---------------
 
   GlobalKey<FormState> ldp2DialogformKey = GlobalKey();
   TextEditingController mobileLdp2Controller = TextEditingController();
@@ -124,6 +70,7 @@ class DashboardController extends GetxController {
 
   RxBool agreeBtnLdp2Loading = false.obs;
   RxBool disAgreeBtnLdp2Loading = false.obs;
+
   // -------
 
   Rx<LdpQualifierModel> ldpTwoQualifyUserModel = LdpQualifierModel().obs;
@@ -145,7 +92,6 @@ class DashboardController extends GetxController {
 
     update();
     if (this.ldpTwoQualifyUserModel.value.congratulationDialogAccess) {
-
       // showdialogLdpQualify(
       //     formKey: ldp2DialogformKey,
       //     subTitle: this
@@ -168,58 +114,6 @@ class DashboardController extends GetxController {
       //     agreeBtnCallBack: () {
       //       agreeDisagreLdpTwoBtnClick(1, agreeBtnLdp2Loading);
       //     });
-
-
-
     }
   }
-
-// btn click
-// Future<void> agreeDisagreLdpTwoBtnClick(
-//     int isAttendingLdp, RxBool isLoadingBtn) async {
-//   isLoadingBtn.value = true;
-//
-//   final UserController userController = Get.find();
-//   final Map<String, dynamic> rawData = {
-//     "user_id": userController.userData.value.userId,
-//     "id": ldpTwoQualifyUserModel.value.ldpId,
-//     "isAttending": isAttendingLdp, // 0 - disagree , 1 - agree
-//     "mobile": mobileLdp2Controller.text.trim(),
-//     "address": addressLdp2Controller.text.trim(),
-//     "amountPaid":
-//         ldpTwoQualifyUserModel.value.paymentEnableMeansSecondQualifire
-//             ? 1000
-//             : 0
-//   };
-//
-//   final Map res = await NetworkCalls.ldpTwoUpdate(rawData);
-//
-//   if (res["success"]) {
-//     Navigator.of(Get.context!).pop();
-//     await Future.delayed(const Duration(milliseconds: 200));
-//     CommonMethod.showSuccessToast(msg: res["msg"] ?? "");
-//
-//     resetLdp2DialogVariables();
-//
-//     await getLdpTwoQualifireDataApi();
-//   } else {
-//     showdialogApiError(res["msg"]);
-//   }
-//   isLoadingBtn.value = false;
-// }
-
-// reset variable
-// resetLdp2DialogVariables() {
-//   agreeBtnLdp2Loading.value = false;
-//   disAgreeBtnLdp2Loading.value = false;
-//
-//   mobileLdp2Controller.clear();
-//   addressLdp2Controller.clear();
-// }
-
-
-
 }
-
-
-
