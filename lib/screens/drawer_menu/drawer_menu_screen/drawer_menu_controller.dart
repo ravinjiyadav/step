@@ -19,7 +19,8 @@ class DrawerMenuController extends GetxController {
 
     bool result2 = await showdialogDeleteAccount2(
         "Alert",
-        "Your data will not be recoverable in future.",
+        "Please note\n that your data will be permanently deleted and will not be recoverable in the future.",
+        // "Your data will not be recoverable in future.",
         DialogType.deleteAcountConf);
     if (result2 == false) return;
 

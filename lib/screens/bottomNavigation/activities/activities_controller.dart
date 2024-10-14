@@ -12,6 +12,20 @@ class ActivitiesController extends GetxController {
     await getActivityWeekMonthlyApi();
   }
 
+/////current year
+  DateTime currentYear = DateTime.now();
+
+/////current week of the year Function
+  int getCurrentWeekOfYear(DateTime date) {
+    DateTime firstDayOfYear = DateTime(date.year, 1, 1);
+    int daysDifference = date.difference(firstDayOfYear).inDays;
+    return (daysDifference / 7).ceil();
+  }
+
+/////current week of the year gett
+
+  int get weekOfYear => getCurrentWeekOfYear(DateTime.now());
+
   Future<void> onClickTab(ActivityTab activityTabValue) async {
     tabSelected.value = activityTabValue;
 

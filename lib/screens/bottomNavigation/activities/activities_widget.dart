@@ -93,16 +93,20 @@ Widget tabRowactivity(ActivitiesController controller) {
               //     : ColorUtility.color999999
               //         .withOpacity(0.10), // Non-selected color
             ),
-            child: Text(
-              "Week",
-              style: StyleUtility.soraRegularWhiteTextStyle.copyWith(
-                  fontSize: 14.sp,
-                  fontWeight: FontWeight.w600,
-                  color: controller.tabSelected.value == ActivityTab.week
-                      ? ColorUtility.whiteColor
-                      : ColorUtility.colorDBDBDB
-                          .withOpacity(0.9)), // Non-selected text style
-            ),
+            child: Obx(() {
+              return Text(
+                // 'Current Week: ${controller.weekOfMonth}',
+
+                "Week(${controller.weekOfYear})",
+                style: StyleUtility.soraRegularWhiteTextStyle.copyWith(
+                    fontSize: 14.sp,
+                    fontWeight: FontWeight.w600,
+                    color: controller.tabSelected.value == ActivityTab.week
+                        ? ColorUtility.whiteColor
+                        : ColorUtility.colorDBDBDB
+                            .withOpacity(0.9)), // Non-selected text style
+              );
+            }),
           ),
         ),
       ),
@@ -129,7 +133,7 @@ Widget tabRowactivity(ActivitiesController controller) {
               //         .withOpacity(0.10), // Non-selected color
             ),
             child: Text(
-              "Month",
+              "Month(${controller.currentYear.year})",
 
               style: StyleUtility.soraRegularWhiteTextStyle.copyWith(
                   fontSize: 14.sp,
@@ -217,8 +221,8 @@ Widget highestRecordList(ActivitiesController controller) {
         children: [
           Text(
             controller.tabSelected.value == ActivityTab.week
-                ? "Highest Single week record"
-                : "Highest Single month record",
+                ? "Highest single week record"
+                : "Highest single month record",
             style: StyleUtility.ts12white400Soro
                 .copyWith(color: ColorUtility.color999999),
           ),
