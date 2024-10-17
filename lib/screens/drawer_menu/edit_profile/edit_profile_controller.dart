@@ -12,7 +12,6 @@ import 'package:step_app/widgets/imagepicker/image_picker_controller.dart';
 import 'package:dio/dio.dart' as dio;
 import 'package:mime/mime.dart';
 import 'package:http_parser/http_parser.dart';
-
 import '../../../networking/common_show_dialogs.dart';
 
 class EditProfileController extends GetxController {
@@ -50,6 +49,7 @@ class EditProfileController extends GetxController {
   }
 
   RxString oldEmail = ''.obs;
+  // RxString countryName = ''.obs;
 
   initializeUserData() {
     firstNameController.text = userProfileData.value.firstName;
@@ -57,12 +57,14 @@ class EditProfileController extends GetxController {
     emailController.text = userProfileData.value.email;
     oldEmail.value = userProfileData.value.email;
     bioController.text = userProfileData.value.bio;
+    countryName.text = userProfileData.value.countryName;
   }
 
   GlobalKey<FormState> profileformKey = GlobalKey();
   TextEditingController firstNameController = TextEditingController();
   TextEditingController lastNameController = TextEditingController();
   TextEditingController emailController = TextEditingController();
+  TextEditingController countryName = TextEditingController();
 
   TextEditingController bioController = TextEditingController();
 
@@ -104,7 +106,7 @@ class EditProfileController extends GetxController {
       "user_id": userController.userData.value.userId,
       "first_name": firstNameController.text.trim(),
       "last_name": lastNameController.text.trim(),
-     // "bio": bioController.text.trim(),
+      // "bio": bioController.text.trim(),
       "profile_pic": multipartFileProfilePic ?? "",
       "old_profile_pic": userProfileData.value.profilePicName,
       "whichquerytorun": emailController.text == userProfileData.value.email
@@ -146,7 +148,6 @@ class EditProfileController extends GetxController {
   RxBool getOtpLoading = false.obs;
 
   Future<void> getOtpBtnClick() async {
-
     await removeFocusTwo();
 
     if (!emailFormKey.currentState!.validate()) return;
@@ -160,8 +161,8 @@ class EditProfileController extends GetxController {
 
     if (res["success"]) {
       CommonMethod.showSuccessToast(msg: res["msg"]);
-      Routes.otpEnterForVerifyScreen(emailController.text.trim()).then((value){
-        if(value == true){
+      Routes.otpEnterForVerifyScreen(emailController.text.trim()).then((value) {
+        if (value == true) {
           getUserProfileDataApi();
         }
       });

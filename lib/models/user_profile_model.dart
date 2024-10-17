@@ -15,7 +15,7 @@ class UserProfileModel {
   num _stage = 0;
 
   bool _isEmailVerify = false;
-
+  String _countryName = '';
 
   UserProfileModel();
 
@@ -34,6 +34,7 @@ class UserProfileModel {
     _stage = apiPeramNumber(data['stage']);
     _stage = apiPeramNumber(data['stage']);
     _isEmailVerify = apiPeramBool(data['is_email_verify']);
+    _countryName = apiPeramString(data['country_name']);
   }
 
   num get mainBalance => _mainBalance;
@@ -46,8 +47,9 @@ class UserProfileModel {
   String get oldEmail => _oldEmail;
   String get bio => _bio;
   String get profilePicName => _profilePicName;
- // bool get editEmailEnable => oldEmail == "" ? true : false;
+  // bool get editEmailEnable => oldEmail == "" ? true : false;
   bool get isEmailVerify => _isEmailVerify;
   num get block => _block;
   num get stage => _stage;
+  String get countryName => _countryName;
 }

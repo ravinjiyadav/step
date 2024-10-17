@@ -98,6 +98,16 @@ Widget lastNameTextFieldEditProfile(EditProfileController controller) {
       hintText: "Enter your last name");
 }
 
+Widget countryNameField(EditProfileController controller) {
+  return SimpleTextField(
+      inputTextHeader: "Country",
+      enabled: false,
+      controller: controller.countryName,
+      fillColor: Colors.grey.withOpacity(0.2),
+      inputTextStyle: StyleUtility.inputTextStyle.copyWith(color: Colors.grey),
+      hintText: controller.countryName.text);
+}
+
 // Widget emailTextFieldEditProfile(EditProfileController controller) {
 //   return Obx(() => SimpleTextField(
 //       enabled: controller.userProfileData.value.editEmailEnable,
