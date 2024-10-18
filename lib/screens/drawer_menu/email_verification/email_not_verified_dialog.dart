@@ -2,6 +2,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
+import 'package:step_app/routes/app_routes.dart';
 import 'package:step_app/utilities/const_funtions.dart';
 
 import '../../../utilities/color_utility.dart';
@@ -17,12 +18,6 @@ Future<bool> showdialogEmailNotVerified() async {
         titlePadding: EdgeInsets.all(22.h).copyWith(bottom: 5.h),
         contentPadding: EdgeInsets.all(16.h),
         shape: RoundedRectangleBorder(borderRadius: borderRadiuscircular(8.r)),
-        // title: Center(
-        //   child: Text(
-        //     "Delete Account",
-        //     style: StyleUtility.ts16white700SoroFBF8FF,
-        //   ),
-        // ),
         content: SizedBox(
           width: double.infinity,
           child: Row(
@@ -31,7 +26,7 @@ Future<bool> showdialogEmailNotVerified() async {
             children: [
               Expanded(
                 child: Text(
-                    "Please verify your email first to proceed with the withdrawal.",
+                    "Email Verification Required\nPlease verify your email address to continue.\nImportant: Once your email is verified, it cannot be changed later.\nThank you for your cooperation!",
                     textAlign: TextAlign.center,
                     style: StyleUtility.ts14white400Soro),
               ),
@@ -54,8 +49,9 @@ Future<bool> showdialogEmailNotVerified() async {
           Button(
             onPressed: () {
               Navigator.of(context).pop(true);
+              Routes.editProfileScreen();
             },
-            buttonName: 'Proceed',
+            buttonName: 'Verify',
             btnWidth: getWidth(0.2),
             btnHeight: getHeight(0.045),
             btnfontsize: 12.sp,
