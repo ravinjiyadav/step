@@ -347,9 +347,9 @@ Future<bool> closeTicketDialog(
         actions: <Widget>[
           Button(
             onPressed: () async {
+              Get.back();
               await controller.closeTicketApi(data.ticketNumber);
               controller.refreshPage();
-              Get.back();
             },
             buttonName: 'Yes',
             btnWidth: getWidth(0.23),

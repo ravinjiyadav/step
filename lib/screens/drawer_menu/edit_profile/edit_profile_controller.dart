@@ -84,6 +84,8 @@ class EditProfileController extends GetxController {
     isLoading.value = false;
   }
 
+  RxBool isProfileLoading = false.obs;
+
   // update btn click
   Future<void> updateBtnClick() async {
     if (!profileformKey.currentState!.validate()) return;
@@ -99,7 +101,7 @@ class EditProfileController extends GetxController {
           contentType: MediaType(mediaType[0], mediaType[1]));
     }
 
-    isLoading.value = false;
+    isProfileLoading.value = true;
 
     final UserController userController = Get.find();
     final Map<String, dynamic> rawData = {
@@ -140,7 +142,7 @@ class EditProfileController extends GetxController {
     } else {
       showdialogApiError(res["msg"]);
     }
-    isLoading.value = false;
+    isProfileLoading.value = false;
   }
 
   GlobalKey<FormState> emailFormKey = GlobalKey();

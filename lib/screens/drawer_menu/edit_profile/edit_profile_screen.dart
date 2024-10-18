@@ -136,12 +136,14 @@ class _EditProfileScreenState extends State<EditProfileScreen> {
                                   ),
                                 ),
                                 sizedboxheight(16),
+                                Obx(() =>
                                 CustomButton(
+                                  isLoading: controller.isProfileLoading.value,
                                   buttonText: "Update",
                                   onTap: () {
                                     controller.updateBtnClick();
                                   },
-                                ),
+                                ),),
                                 sizedboxheight(16),
                               ]))))),
         ));
