@@ -182,15 +182,18 @@ class DrawerMenuScreen extends StatelessWidget {
                 Routes.faqScreen();
               },
             ),
-            deviceTypeIsIos()
-                ? DrawerTileWidget(
+            // deviceTypeIsIos()
+            //     ?
+            DrawerTileWidget(
                     title: "Change Password",
                     image: ImageUtility.changePasswordIcon,
                     onTap: () {
                       Routes.changePasswordScreen();
                     },
                   )
-                : Container(),
+
+               // : Container()
+             ,
 
             DrawerTileWidget(
               title: "Delete Account Request",

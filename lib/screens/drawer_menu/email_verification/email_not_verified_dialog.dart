@@ -15,49 +15,68 @@ Future<bool> showdialogEmailNotVerified() async {
     builder: (BuildContext context) {
       return AlertDialog(
         backgroundColor: ColorUtility.bgColor,
-        titlePadding: EdgeInsets.all(22.h).copyWith(bottom: 5.h),
-        contentPadding: EdgeInsets.all(16.h),
+         contentPadding: EdgeInsets.all(16.h),
         shape: RoundedRectangleBorder(borderRadius: borderRadiuscircular(8.r)),
         content: SizedBox(
           width: double.infinity,
-          child: Row(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            mainAxisAlignment: MainAxisAlignment.start,
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.center,
+            mainAxisAlignment: MainAxisAlignment.center,
+            mainAxisSize: MainAxisSize.min,
             children: [
-              Expanded(
-                child: Text(
-                    "Email Verification Required\nPlease verify your email address to continue.\nImportant: Once your email is verified, it cannot be changed later.\nThank you for your cooperation!",
-                    textAlign: TextAlign.center,
-                    style: StyleUtility.ts14white400Soro),
+
+              SizedBox(
+                height: 25.h,
+              ),
+              Text(
+                  "Email Verification Required\nPlease verify your email address to continue.\nImportant: Once your email is verified, it cannot be changed later.\nThank you for your cooperation!",
+                  textAlign: TextAlign.center,
+                  style: StyleUtility.ts14white400Soro),
+
+              SizedBox(
+                height: 25.h,
+              ),
+              Row(
+                crossAxisAlignment: CrossAxisAlignment.center,
+                mainAxisAlignment: MainAxisAlignment.center,
+                children: [
+                  Button(
+                    onPressed: () {
+                      Navigator.of(context).pop(true);
+                      Routes.editProfileScreen();
+                    },
+                    buttonName: 'Verify',
+                    btnWidth: getWidth(0.2),
+                    btnHeight: getHeight(0.045),
+                    btnfontsize: 12.sp,
+                    borderRadius: borderRadiuscircular(3.r),
+                  ),
+                  SizedBox(
+                    width: 15.w,
+                  ),
+                  Button(
+                    onPressed: () {
+                      Navigator.of(context).pop(false);
+                    },
+                    buttonName: 'Cancel',
+                    btnWidth: getWidth(0.2),
+                    btnHeight: getHeight(0.045),
+                    btnfontsize: 12.sp,
+                    borderRadius: borderRadiuscircular(3.r),
+                  ),
+
+
+
+
+                ],
+              ),
+
+              SizedBox(
+                height: 25.h,
               ),
             ],
           ),
         ),
-        actionsAlignment: MainAxisAlignment.center,
-        actions: <Widget>[
-          Button(
-            onPressed: () {
-              Navigator.of(context).pop(false);
-            },
-            buttonName: 'Cancel',
-            btnWidth: getWidth(0.2),
-            btnHeight: getHeight(0.045),
-            btnfontsize: 12.sp,
-            borderRadius: borderRadiuscircular(3.r),
-          ),
-          sizedboxWidth(10),
-          Button(
-            onPressed: () {
-              Navigator.of(context).pop(true);
-              Routes.editProfileScreen();
-            },
-            buttonName: 'Verify',
-            btnWidth: getWidth(0.2),
-            btnHeight: getHeight(0.045),
-            btnfontsize: 12.sp,
-            borderRadius: borderRadiuscircular(3.r),
-          ),
-        ],
       );
     },
   );

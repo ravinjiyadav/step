@@ -272,6 +272,7 @@ Widget closeTicketBtn(
             alignment: Alignment.centerLeft),
         child: Row(
           mainAxisAlignment: MainAxisAlignment.center,
+          mainAxisSize: MainAxisSize.min,
           children: [
             // badgeIconChatWidget(),
             Icon(
@@ -279,22 +280,14 @@ Widget closeTicketBtn(
               size: 23.sp,
               color: ColorUtility.colorFC2E2E,
             ),
-            sizedboxWidth(7),
+            SizedBox(
+              width: 7.w,
+            ),
 
-            // GradientText(
-            //   'Close Ticket',
-            //   style: StyleUtility.soraRegular2F3034TextStyle
-            //       .copyWith(fontSize: 17.sp),
-            //   gradient: const LinearGradient(colors: [
-            //     Color(0xFF53CFD2),
-            //     Color(0xFFC8219C),
-            //     Color(0xFF5C65E1),
-            //   ]),
-            // ),
             Text(
               'Close Ticket',
               style: StyleUtility.soraRegular2F3034TextStyle
-                  .copyWith(fontSize: 17.sp, color: ColorUtility.colorFC2E2E),
+                  .copyWith(fontSize: 15.sp, color: ColorUtility.colorFC2E2E),
             ),
           ],
         ),
