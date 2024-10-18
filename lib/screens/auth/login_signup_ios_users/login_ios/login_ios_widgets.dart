@@ -116,10 +116,11 @@ Widget forgotpasswordBtn() {
         child: Text(
           'Forgot Password?',
           style: StyleUtility.ts14white400Soro.copyWith(
-              decoration: TextDecoration.underline,
-              decorationColor: Colors.white
-              // color: ColorUtility.color5C65E1,
-              ),
+            decoration: TextDecoration.underline,
+            color: ColorUtility.color5C65E1,
+            decorationColor: ColorUtility.color5C65E1,
+            // color: ColorUtility.color5C65E1,
+          ),
         )),
   );
 }

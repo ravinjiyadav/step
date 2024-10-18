@@ -61,9 +61,11 @@ Widget generateTicketFormWidget(TicketRaiseController controller) {
                   child: Text(
                     "Terms & Conditions",
                     style: StyleUtility.soraRegularWhiteTextStyle.copyWith(
-                        fontSize: TextSizeUtility.textSize13.sp,
-                        decoration: TextDecoration.underline,
-                        decorationColor: Colors.white),
+                      fontSize: TextSizeUtility.textSize13.sp,
+                      decoration: TextDecoration.underline,
+                      color: ColorUtility.color5C65E1,
+                      decorationColor: ColorUtility.color5C65E1,
+                    ),
                   ),
                 )
               ],

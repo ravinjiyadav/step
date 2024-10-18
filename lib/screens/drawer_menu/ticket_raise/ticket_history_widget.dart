@@ -5,6 +5,7 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
 import 'package:step_app/models/ticket_raised_history_model.dart';
 import 'package:step_app/routes/app_routes.dart';
+import 'package:step_app/screens/drawer_menu/help%20support/help_and_support_widgets.dart';
 import 'package:step_app/screens/drawer_menu/ticket_raise/ticket_raise_controller.dart';
 import 'package:step_app/utilities/color_utility.dart';
 import 'package:step_app/utilities/const_funtions.dart';
@@ -261,9 +262,10 @@ Widget closeTicketBtn(
     children: [
       TextButton(
         onPressed: () async {
+          //  await controller.closeTicketApi(data.ticketNumber);
+          //   controller.refreshPage();
+          await closeTicketDialog(controller, data);
           //  await Routes.chatScreen(data.ticketNumber, data.isChatSupportClosed);
-          await controller.closeTicketApi(data.ticketNumber);
-          controller.refreshPage();
         },
         style: TextButton.styleFrom(
             padding: EdgeInsets.zero,
