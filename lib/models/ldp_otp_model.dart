@@ -11,6 +11,8 @@ class LdpQualifierModel {
   num _isCheckout = 0;
   num _qualifyCount = 0;
   String _qrCode = '';
+  String _qrGenratedDate = '';
+
 
   LdpQualifierModel();
 
@@ -24,6 +26,7 @@ class LdpQualifierModel {
     _isCheckout = apiPeramNumber(data['isCheckout']);
     _qualifyCount = apiPeramNumber(data['qualifyCount']);
     _qrCode = apiPeramString(data['qrCode']);
+    _qrGenratedDate = apiPeramString(data['qrGenratedDate']);
   }
 
   int get userId => _id;
@@ -35,6 +38,7 @@ class LdpQualifierModel {
   num get isCheckout => _isCheckout;
   num get qualifyCount => _qualifyCount;
   String get qrCode => _qrCode;
+  String get qrGenratedDate => _qrGenratedDate;
   // ----
   bool get congratulationDialogAccess =>
       ldpId != -1 && isAttending == 1 ? true : false;

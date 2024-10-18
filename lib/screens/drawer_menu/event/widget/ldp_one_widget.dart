@@ -26,7 +26,7 @@ class LDPOneWidget extends StatelessWidget {
                       onPressed: () {
                         showdialogLdpQrCodeViewNew(
                           "LDP 1",
-                          controller.ldpOneQualifyUserModel.value.qrCode,
+                          controller.ldpOneQualifyUserModel.value.qrCode,controller.ldpOneQualifyUserModel.value.qrGenratedDate
                         );
                       },
                       buttonName: 'Get QR Code',

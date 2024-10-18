@@ -32,6 +32,7 @@ class LDPTwoWidget extends StatelessWidget {
                         showdialogLdpQrCodeViewNew(
                           "LDP 2",
                           controller.ldpTwoQualifyUserModel.value.qrCode,
+                          controller.ldpTwoQualifyUserModel.value.qrGenratedDate,
                         );
                       },
                       buttonName: 'Get QR Code',

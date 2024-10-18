@@ -87,7 +87,7 @@ import '../../../utilities/style_utility.dart';
 // }
 
 Future<bool> showdialogLdpQrCodeViewNew(
-    String title, String codeNumber) async {
+    String title, String codeNumber,String date) async {
   final showPopUp = await showDialog(
     context: Get.context!,
     barrierDismissible: false,
@@ -154,7 +154,7 @@ Future<bool> showdialogLdpQrCodeViewNew(
                 mainAxisAlignment: MainAxisAlignment.spaceEvenly,
                 children: [
 
-                  showQrCodeImageWithCode(title, codeNumber),
+                  showQrCodeImageWithCode(title, codeNumber,date),
                 ],
               ),
             ),
@@ -170,7 +170,7 @@ Future<bool> showdialogLdpQrCodeViewNew(
 
 
 
-Widget showQrCodeImageWithCode(String title, String qrCodeNumber) {
+Widget showQrCodeImageWithCode(String title, String qrCodeNumber,String date) {
   return Column(
     crossAxisAlignment: CrossAxisAlignment.center,
     children: [
@@ -203,6 +203,14 @@ Widget showQrCodeImageWithCode(String title, String qrCodeNumber) {
       Align(
         alignment: Alignment.center,
         child: Text("Code : $qrCodeNumber",
+            textAlign: TextAlign.center,
+            style: StyleUtility.ts16white400SoroFBF8FF
+                .copyWith(color: ColorUtility.colorE8E8E8, fontSize: 14.sp)),
+      ),
+
+      Align(
+        alignment: Alignment.center,
+        child: Text("Generated Date : $date",
             textAlign: TextAlign.center,
             style: StyleUtility.ts16white400SoroFBF8FF
                 .copyWith(color: ColorUtility.colorE8E8E8, fontSize: 14.sp)),
