@@ -3,6 +3,7 @@ import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
+import 'package:step_app/logger/app_logger.dart';
 import 'package:step_app/screens/drawer_menu/edit_profile/edit_profile_controller.dart';
 import 'package:step_app/screens/drawer_menu/edit_profile/edit_profile_widget.dart';
 import 'package:step_app/utilities/color_utility.dart';
@@ -28,6 +29,7 @@ class _EditProfileScreenState extends State<EditProfileScreen> {
   void initState() {
     super.initState();
     controller.getUserProfileDataApi();
+    AppLogger.logD("Image path is ${controller.selectImagePath.value}");
   }
 
   @override
@@ -147,5 +149,11 @@ class _EditProfileScreenState extends State<EditProfileScreen> {
                                 sizedboxheight(16),
                               ]))))),
         ));
+  }
+
+  @override
+  void dispose() {
+    super.dispose();
+    controller.selectImagePath.value = "";
   }
 }

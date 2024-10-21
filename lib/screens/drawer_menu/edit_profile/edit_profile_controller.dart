@@ -2,6 +2,7 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:path/path.dart';
+import 'package:step_app/logger/app_logger.dart';
 import 'package:step_app/models/user_profile_model.dart';
 import 'package:step_app/networking/network_calls.dart';
 import 'package:step_app/routes/app_routes.dart';
@@ -20,7 +21,6 @@ class EditProfileController extends GetxController {
   @override
   void onInit() {
     super.onInit();
-
     getUserProfileDataApi();
   }
 
