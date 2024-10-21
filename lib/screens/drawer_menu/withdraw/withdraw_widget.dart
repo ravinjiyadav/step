@@ -43,8 +43,8 @@ Widget withdrawContainer(WithdrawController controller) {
           ),
           sizedboxheight(25),
           // dropdownWalletTypeWithdraw(controller),
-        //  walletType(controller),
-         // sizedboxheight(25),
+          //  walletType(controller),
+          // sizedboxheight(25),
           withdrawAddress(controller),
           sizedboxheight(25),
           amountField(controller),
@@ -431,7 +431,11 @@ Widget withdrawHistory(List<WithdrawHistoryModel> dataList) {
                                 data.status,
                                 style: StyleUtility.soraRegular2F3034TextStyle
                                     .copyWith(
-                                        color: ColorUtility.colorFBF8FF,
+                                        color: data.status == "Approved"
+                                            ? ColorUtility.color20CA3B
+                                            : data.status == "Pending"
+                                                ? ColorUtility.colorFFEE58
+                                                : ColorUtility.colorFC2E2E,
                                         fontSize:
                                             TextSizeUtility.textSize14.sp),
                               ),
