@@ -483,7 +483,7 @@ class _DashBoardScreenState extends State<DashBoardScreen> {
               mainAxisAlignment: MainAxisAlignment.start,
               children: [
                 Expanded(
-                  child: Text("Are you sure?",
+                  child: Text("Are you ready to start your walk?",
                       textAlign: TextAlign.center,
                       style: StyleUtility.ts14white400Soro),
                 ),

@@ -72,6 +72,7 @@ class ColorUtility {
   static const Color colorC80000 = Color(0xFFC80000);
   static const Color color737373 = Color(0xFF737373);
   static const Color color646466 = Color(0xFF646466);
+  static const Color colorFFEE58 = Color(0xFFFFDE00);
 
 
 

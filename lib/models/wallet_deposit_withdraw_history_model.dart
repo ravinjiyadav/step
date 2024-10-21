@@ -40,3 +40,5 @@ class WalletHistoryDepoWithModel {
   String get withdrawType => _withdrawType;
   String get withdrawName => _withdrawName;
 }
+
+
