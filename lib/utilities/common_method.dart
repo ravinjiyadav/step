@@ -218,7 +218,7 @@ class CommonMethod {
               children: [
                 Expanded(
                   child: Text(
-                      "Are you sure you want to register without referral?",
+                      "Are you sure you want to proceed with registration without a referral?",
                       textAlign: TextAlign.center,
                       style: StyleUtility.ts14white400Soro),
                 ),
