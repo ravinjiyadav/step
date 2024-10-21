@@ -30,13 +30,13 @@ String? validateEmail(value) {
   RegExp regex = RegExp(pattern as String);
 
   if (!regex.hasMatch(value)) {
-    return 'Invalid Email'.tr;
+    return 'Invalid email'.tr;
   }
 
   String domainName = value.toString().substring(value.lastIndexOf(".") + 1);
 
   if (domainName.length < 2) {
-    return 'Invalid Email'.tr;
+    return 'Invalid email'.tr;
   }
   String middleName1 =
       value.toString().substring(value.lastIndexOf("@") + 1); // gmail.com
@@ -44,7 +44,7 @@ String? validateEmail(value) {
   String middleName = middleName1.split('.').first;
 
   if (middleName.length < 2) {
-    return 'Invalid Email'.tr;
+    return 'Invalid email'.tr;
   }
   return restrictSpecialChar(value);
 }
@@ -116,10 +116,10 @@ String? validatePassword(value) {
 
 String? validateCnfPassword(String value1, String value2) {
   if (value2.isEmpty) {
-    return "Confirm Password is required.".tr;
+    return "Confirm password is required.".tr;
   }
   if (value1 != value2) {
-    return 'Password Does Not Matched'.tr;
+    return 'Password does not matched'.tr;
   }
 
   return null;
@@ -127,7 +127,7 @@ String? validateCnfPassword(String value1, String value2) {
 
 String? validateAddressWallet(value) {
   if (value.isEmpty) {
-    return 'Address is Required.';
+    return 'Address is required.';
   } else if (value.length != 42) {
     return 'Invalid characters';
   }
@@ -191,28 +191,28 @@ String? validateMobile(value) {
   //   return 'Mobile Number Invalid';
   // }
   else if (value.length < 7  || value.length > 15) {
-    return 'Invalid Mobile Number.';
+    return 'Invalid mobile number.';
   }
   return null;
 }
 
 String? validateAddressName(value) {
   if (value.isEmpty) {
-    return 'Address is Required.';
+    return 'Address is required.';
   }
   return null;
 }
 
 String? validateFirstName(value) {
   if (value.isEmpty) {
-    return 'First Name is Required.';
+    return 'First name is required.';
   }
   return null;
 }
 
 String? validateLastName(value) {
   if (value.isEmpty) {
-    return 'Last Name is Required.';
+    return 'Last name is required.';
   }
   return null;
 }
