@@ -24,9 +24,6 @@ class WithdrawController extends GetxController {
   void onInit() {
     super.onInit();
 
-    AppLogger.logD(
-        "wallet address is ${userController.userData.value.bnbAddress}");
-
     withdrawAddressController.text = userController.userData.value.bnbAddress;
     walletTypeController.text = "Stepmint Wallet";
 
