@@ -25,14 +25,14 @@ Widget dailyStepsDetails(ActivitiesController controller) {
             ),
             sizedboxheight(10.h),
             Text(
-              "Burned ~${controller.activityWeekMonthModel.value.calloryBurn} Cal",
+              "Burned ~ ${controller.activityWeekMonthModel.value.calloryBurn} Cal",
               style: StyleUtility.ts14white400Soro.copyWith(
                 color: ColorUtility.color999999,
               ),
             ),
             sizedboxheight(10.h),
             Text(
-              "Goal:     ${controller.activityWeekMonthModel.value.totalGoal} Steps/day",
+              "Goal : ${controller.activityWeekMonthModel.value.totalGoal} Steps/day",
               style: StyleUtility.ts14white400Soro.copyWith(
                 color: ColorUtility.color999999,
               ),
@@ -97,7 +97,7 @@ Widget tabRowactivity(ActivitiesController controller) {
               return Text(
                 // 'Current Week: ${controller.weekOfMonth}',
 
-                "Week(${controller.weekOfYear})",
+                "Week",
                 style: StyleUtility.soraRegularWhiteTextStyle.copyWith(
                     fontSize: 14.sp,
                     fontWeight: FontWeight.w600,
@@ -133,7 +133,7 @@ Widget tabRowactivity(ActivitiesController controller) {
               //         .withOpacity(0.10), // Non-selected color
             ),
             child: Text(
-              "Month(${controller.currentYear.year})",
+              "Month",
 
               style: StyleUtility.soraRegularWhiteTextStyle.copyWith(
                   fontSize: 14.sp,
@@ -161,9 +161,22 @@ Widget barChart(ActivitiesController controller) {
           borderRadius: BorderRadius.circular(16.0),
           gradient: LinearGradient(colors: ColorUtility.borderButtonColor)),
       child: Column(
+        // crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           flBarColumnChartWidget(controller),
           sizedboxheight(10),
+          Obx(
+            () {
+              return Text(
+                controller.tabSelected.value == ActivityTab.week
+                    ? "Week Number : ${controller.weekOfYear}"
+                    : "Year : ${controller.currentYear.year}",
+                style: StyleUtility.ts12white400Soro
+                    .copyWith(color: ColorUtility.color999999, fontSize: 10.sp),
+              );
+            },
+          ),
+          // sizedboxheight(10),
           Divider(
             color: ColorUtility.color999999.withOpacity(0.20),
           ),
