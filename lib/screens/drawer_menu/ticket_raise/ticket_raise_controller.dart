@@ -17,7 +17,7 @@ class TicketRaiseController extends GetxController {
   // ------------- Tab ---------
   RxInt tabCurrentIndex = 0.obs;
 
-  RxBool termCondCheckBox = false.obs;
+  RxBool termCondCheckBox = true.obs;
 
   // -------------- get ticket api -------------
   @override
