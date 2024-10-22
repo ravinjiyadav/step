@@ -6,6 +6,7 @@ import 'package:step_app/screens/drawer_menu/reward%20level/reward_level_control
 import 'package:step_app/utilities/color_utility.dart';
 import 'package:step_app/utilities/style_utility.dart';
 import 'package:step_app/utilities/text_size_utility.dart';
+import 'package:step_app/widgets/buttons/custom_button.dart';
 import 'package:step_app/widgets/no_data_found.dart';
 
 Widget rewardLevelListview(RewardlevelController controller) {
@@ -34,7 +35,7 @@ Widget rewardLevelListview(RewardlevelController controller) {
                             crossAxisAlignment: CrossAxisAlignment.start,
                             children: [
                               Text(
-                                "Unique NFT Id",
+                                "Total NFT",
                                 style: StyleUtility.soraRegular2F3034TextStyle
                                     .copyWith(
                                         color: ColorUtility.color999999,
@@ -54,30 +55,30 @@ Widget rewardLevelListview(RewardlevelController controller) {
                               ),
                             ],
                           ),
-                          Column(
-                            crossAxisAlignment: CrossAxisAlignment.end,
-                            children: [
-                              Text(
-                                "Level",
-                                style: StyleUtility.soraRegular2F3034TextStyle
-                                    .copyWith(
-                                        color: ColorUtility.color999999,
-                                        fontSize:
-                                            TextSizeUtility.textSize12.sp),
-                              ),
-                              SizedBox(
-                                height: 7.h,
-                              ),
-                              Text(
-                                data.level,
-                                style: StyleUtility.soraRegular2F3034TextStyle
-                                    .copyWith(
-                                        color: ColorUtility.colorFBF8FF,
-                                        fontSize:
-                                            TextSizeUtility.textSize14.sp),
-                              ),
-                            ],
-                          )
+                          // Column(
+                          //   crossAxisAlignment: CrossAxisAlignment.end,
+                          //   children: [
+                          //     Text(
+                          //       "Level",
+                          //       style: StyleUtility.soraRegular2F3034TextStyle
+                          //           .copyWith(
+                          //               color: ColorUtility.color999999,
+                          //               fontSize:
+                          //                   TextSizeUtility.textSize12.sp),
+                          //     ),
+                          //     SizedBox(
+                          //       height: 7.h,
+                          //     ),
+                          //     Text(
+                          //       data.level,
+                          //       style: StyleUtility.soraRegular2F3034TextStyle
+                          //           .copyWith(
+                          //               color: ColorUtility.colorFBF8FF,
+                          //               fontSize:
+                          //                   TextSizeUtility.textSize14.sp),
+                          //     ),
+                          //   ],
+                          // )
                         ],
                       ),
                       Divider(
@@ -90,7 +91,7 @@ Widget rewardLevelListview(RewardlevelController controller) {
                             crossAxisAlignment: CrossAxisAlignment.start,
                             children: [
                               Text(
-                                "Amount",
+                                "Total Amount",
                                 style: StyleUtility.soraRegular2F3034TextStyle
                                     .copyWith(
                                         color: ColorUtility.color999999,
@@ -115,30 +116,30 @@ Widget rewardLevelListview(RewardlevelController controller) {
                           //             data.status.toLowerCase() == 'pending'
                           //     ? Container()
                           //     :
-                          Column(
-                            crossAxisAlignment: CrossAxisAlignment.end,
-                            children: [
-                              Text(
-                                "Percent",
-                                style: StyleUtility.soraRegular2F3034TextStyle
-                                    .copyWith(
-                                        color: ColorUtility.color999999,
-                                        fontSize:
-                                            TextSizeUtility.textSize12.sp),
-                              ),
-                              SizedBox(
-                                height: 7.h,
-                              ),
-                              Text(
-                                '${data.percent}%',
-                                style: StyleUtility.soraRegular2F3034TextStyle
-                                    .copyWith(
-                                        color: ColorUtility.colorFBF8FF,
-                                        fontSize:
-                                            TextSizeUtility.textSize14.sp),
-                              )
-                            ],
-                          )
+                          // Column(
+                          //   crossAxisAlignment: CrossAxisAlignment.end,
+                          //   children: [
+                          //     Text(
+                          //       "Percent",
+                          //       style: StyleUtility.soraRegular2F3034TextStyle
+                          //           .copyWith(
+                          //               color: ColorUtility.color999999,
+                          //               fontSize:
+                          //                   TextSizeUtility.textSize12.sp),
+                          //     ),
+                          //     SizedBox(
+                          //       height: 7.h,
+                          //     ),
+                          //     Text(
+                          //       '${data.percent}%',
+                          //       style: StyleUtility.soraRegular2F3034TextStyle
+                          //           .copyWith(
+                          //               color: ColorUtility.colorFBF8FF,
+                          //               fontSize:
+                          //                   TextSizeUtility.textSize14.sp),
+                          //     )
+                          //   ],
+                          // )
                         ],
                       ),
                       Divider(
@@ -171,27 +172,34 @@ Widget rewardLevelListview(RewardlevelController controller) {
                               ),
                             ],
                           ),
-                          Column(
-                            crossAxisAlignment: CrossAxisAlignment.end,
-                            children: [
-                              Text(
-                                "",
-                                style: StyleUtility.soraRegular2F3034TextStyle
-                                    .copyWith(
-                                        color: ColorUtility.color999999,
-                                        fontSize:
-                                            TextSizeUtility.textSize12.sp),
-                              ),
-                              Text(
-                                "",
-                                style: StyleUtility.soraRegular2F3034TextStyle
-                                    .copyWith(
-                                        color: ColorUtility.colorFBF8FF,
-                                        fontSize:
-                                            TextSizeUtility.textSize14.sp),
-                              ),
-                            ],
+                          CustomButton(
+                            buttonText: "View Detail",
+                            onTap: () {},
+                            height: 25.h,
+                            width: 80.w,
+                            fontsize: 10.sp,
                           )
+                          // Column(
+                          //   crossAxisAlignment: CrossAxisAlignment.end,
+                          //   children: [
+                          //     Text(
+                          //       "",
+                          //       style: StyleUtility.soraRegular2F3034TextStyle
+                          //           .copyWith(
+                          //               color: ColorUtility.color999999,
+                          //               fontSize:
+                          //                   TextSizeUtility.textSize12.sp),
+                          //     ),
+                          //     Text(
+                          //       "",
+                          //       style: StyleUtility.soraRegular2F3034TextStyle
+                          //           .copyWith(
+                          //               color: ColorUtility.colorFBF8FF,
+                          //               fontSize:
+                          //                   TextSizeUtility.textSize14.sp),
+                          //     ),
+                          //   ],
+                          // )
                         ],
                       ),
                       Divider(
