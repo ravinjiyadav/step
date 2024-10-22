@@ -53,7 +53,7 @@ Widget generateTicketFormWidget(TicketRaiseController controller) {
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 checkboxCustom(controller.termCondCheckBox),
-                sizedboxWidth(3.0),
+                sizedboxWidth(8.0),
                 InkWell(
                   onTap: () {
                     Routes.ticketTermConditionScreen();

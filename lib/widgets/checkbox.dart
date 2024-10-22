@@ -2,14 +2,31 @@ import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
 
+// Widget checkboxCustom(RxBool checkboxValue) {
+//   return Obx(() => SizedBox(
+//       width: 23.h,
+//       height: 20.h,
+//       child: Checkbox(
+//           value: checkboxValue.value,
+//           onChanged: (val) {
+//             if (val == null) return;
+//             checkboxValue.value = val;
+//           })));
+// }
 Widget checkboxCustom(RxBool checkboxValue) {
-  return SizedBox(
-      width: 20.h,
-      height: 20.h,
-      child: Obx(() => Checkbox(
-          value: checkboxValue.value,
-          onChanged: (val) {
-            if (val == null) return;
-            checkboxValue.value = val;
-          })));
+  return Obx(() => GestureDetector(
+        onTap: () {
+          checkboxValue.value = !checkboxValue.value;
+        },
+        child: SizedBox(
+          width: 26.w,
+          height: 20.h,
+          child: Checkbox(
+              value: checkboxValue.value,
+              onChanged: (val) {
+                if (val == null) return;
+                checkboxValue.value = val;
+              }),
+        ),
+      ));
 }
