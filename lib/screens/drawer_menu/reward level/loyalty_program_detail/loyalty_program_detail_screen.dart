@@ -39,7 +39,7 @@ class _LoyaltyProgramDetailScreenState
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: appbarOnlyTitleCenter('Level Details',
+      appBar: appbarOnlyTitleCenter('Loyalty Bonus Details',
           isBackBtnShow: true, centerTitle: false),
       body: Obx(() => controller.isLoading.value
           ? circleProgressIndCustom()
