@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get_state_manager/src/rx_flutter/rx_obx_widget.dart';
 import 'package:step_app/models/reward_level_model.dart';
+import 'package:step_app/routes/app_routes.dart';
 import 'package:step_app/screens/drawer_menu/reward%20level/reward_level_controller.dart';
 import 'package:step_app/utilities/color_utility.dart';
 import 'package:step_app/utilities/style_utility.dart';
@@ -46,7 +47,7 @@ Widget rewardLevelListview(RewardlevelController controller) {
                                 height: 7.h,
                               ),
                               Text(
-                                data.uniqueid,
+                                data.count,
                                 style: StyleUtility.soraRegular2F3034TextStyle
                                     .copyWith(
                                         color: ColorUtility.colorFBF8FF,
@@ -174,9 +175,11 @@ Widget rewardLevelListview(RewardlevelController controller) {
                           ),
                           CustomButton(
                             buttonText: "View Detail",
-                            onTap: () {},
-                            height: 25.h,
-                            width: 80.w,
+                            onTap: () {
+                              Routes.loyaltyProgramDetailScreen(data.date);
+                            },
+                            height: 30.h,
+                            width: 90.w,
                             fontsize: 10.sp,
                           )
                           // Column(

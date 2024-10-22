@@ -11,6 +11,7 @@ import 'package:step_app/bindings/faq_binding.dart';
 import 'package:step_app/bindings/forecast_bindings.dart';
 import 'package:step_app/bindings/helpsupport_binding.dart';
 import 'package:step_app/bindings/login_binding.dart';
+import 'package:step_app/bindings/loyalty_program_detail_binding.dart';
 import 'package:step_app/bindings/matching_bonous_binding.dart';
 import 'package:step_app/bindings/referral_system_bindings.dart';
 import 'package:step_app/bindings/nft_detail_binding.dart';
@@ -51,6 +52,7 @@ import 'package:step_app/screens/bottomNavigation/forecast/forecast_screen.dart'
 import 'package:step_app/screens/drawer_menu/help%20support/help_and_support_screen.dart';
 import 'package:step_app/screens/drawer_menu/matching_bonus/matching_bonus_screen.dart';
 import 'package:step_app/screens/drawer_menu/referralSystem/referral_system_screen.dart';
+import 'package:step_app/screens/drawer_menu/reward%20level/loyalty_program_detail/loyalty_program_detail_screen.dart';
 import 'package:step_app/screens/drawer_menu/reward%20level/reward_level_screen.dart';
 import 'package:step_app/screens/drawer_menu/drawer_menu_screen/drawer_menu_screen.dart';
 import 'package:step_app/screens/auth/splash/splash_screen.dart';
@@ -169,6 +171,17 @@ class Routes {
       binding: RewardLevelBindings(),
       showCupertinoParallax: true,
     ),
+
+    GetPage(
+      name: RouteName.loyaltyProgramDetailScreen,
+      page: () => LoyaltyProgramDetailScreen(),
+      popGesture: true,
+      binding: LoyaltyProgramDetailBinding(),
+      showCupertinoParallax: true,
+    ),
+
+
+
     GetPage(
       name: RouteName.howItWorkScreen,
       page: () => WebViewScreen(),
@@ -460,6 +473,11 @@ class Routes {
   static Future<void> rewardLevelShow() async {
     return await Get.toNamed(RouteName.rewardLevelShow);
   }
+
+  static Future<void> loyaltyProgramDetailScreen(String date) async {
+    return await Get.toNamed(RouteName.loyaltyProgramDetailScreen,arguments: {"date": date});
+  }
+
 
   // static Future<void> privacyPolicyScreen() async {
   //   return await Get.toNamed(RouteName.privacyPolicyScreen);

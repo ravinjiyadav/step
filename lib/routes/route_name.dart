@@ -11,6 +11,7 @@ class RouteName {
   static const String howItWorkScreen = "/howItWorkScreen";
   static const String eventScreen = "/eventScreen";
   static const String rewardLevelShow = "/rewardLevelShow";
+  static const String loyaltyProgramDetailScreen = "/loyaltyProgramDetailScreen";
   static const String referralSystemScreen = "/ReferralSystemScreen";
   static const String matchingBonusScreen = "/matchingBonusScreen";
   static const String editProfileScreen = "/editProfileScreen";
