@@ -169,7 +169,7 @@ Widget barChart(ActivitiesController controller) {
             () {
               return Text(
                 controller.tabSelected.value == ActivityTab.week
-                    ? "Week Number : ${controller.weekOfYear}"
+                    ? "Week Count : ${controller.weekOfYear}"
                     : "Year : ${controller.currentYear.year}",
                 style: StyleUtility.ts12white400Soro
                     .copyWith(color: ColorUtility.color999999, fontSize: 10.sp),
