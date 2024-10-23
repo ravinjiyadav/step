@@ -168,7 +168,7 @@ class Routes {
       name: RouteName.ticketSupportTermConditionWebViewScreen,
       page: () => WebViewScreen(),
       popGesture: true,
-      binding: WebViewBinding(PageType.termcondWebview),
+      binding: WebViewBinding(PageType.ticketTermCondition),
       showCupertinoParallax: true,
     ),
     GetPage(
