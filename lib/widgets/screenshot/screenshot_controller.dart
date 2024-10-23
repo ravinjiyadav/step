@@ -94,27 +94,31 @@ Future<int> showdialogScreenShot(Rx<File> screenShotFile) async {
               border: borderCustom(), borderRadius: borderRadiuscircular(8.r)),
           child: Obx(() => Image.file(screenShotFile.value)),
         ),
-        actionsAlignment: MainAxisAlignment.center,
+        actionsAlignment: MainAxisAlignment.spaceBetween,
+
         actions: <Widget>[
           Button(
             onPressed: () {
               Navigator.of(context).pop(1);
             },
             buttonName: 'Share',
-            btnWidth: getWidth(0.28),
-            btnHeight: getHeight(0.045),
-            btnfontsize: 12.sp,
+            btnHeight: 35.h,
+            btnWidth: 103.w,
+            // btnWidth: getWidth(0.28),
+            // btnHeight: getHeight(0.045),
+            btnfontsize: 11.sp,
             borderRadius: borderRadiuscircular(3.r),
           ),
-          sizedboxWidth(10),
           Button(
             onPressed: () {
               Navigator.of(context).pop(2);
             },
             buttonName: 'Discard',
-            btnWidth: getWidth(0.28),
-            btnHeight: getHeight(0.045),
-            btnfontsize: 12.sp,
+             btnHeight: 35.h,
+            btnWidth: 103.w,
+            // btnWidth: getWidth(0.28),
+            // btnHeight: getHeight(0.045),
+            btnfontsize: 11.sp,
             borderRadius: borderRadiuscircular(3.r),
           ),
         ],
