@@ -165,6 +165,13 @@ class Routes {
       showCupertinoParallax: true,
     ),
     GetPage(
+      name: RouteName.ticketSupportTermConditionWebViewScreen,
+      page: () => WebViewScreen(),
+      popGesture: true,
+      binding: WebViewBinding(PageType.termcondWebview),
+      showCupertinoParallax: true,
+    ),
+    GetPage(
       name: RouteName.rewardLevelShow,
       page: () => RewardLevelScreen(),
       popGesture: true,
@@ -509,6 +516,9 @@ class Routes {
 
   static Future<void> privacyPolicyWebViewScreen() async {
     return await Get.toNamed(RouteName.privacyPolicyWebViewScreen);
+  }
+  static Future<void> ticketSupportTermConditionWebViewScreen() async {
+    return await Get.toNamed(RouteName.ticketSupportTermConditionWebViewScreen);
   }
 
   static Future<void> walletScreen() async {

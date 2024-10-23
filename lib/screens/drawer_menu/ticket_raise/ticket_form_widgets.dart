@@ -56,7 +56,8 @@ Widget generateTicketFormWidget(TicketRaiseController controller) {
                 sizedboxWidth(8.0),
                 InkWell(
                   onTap: () {
-                    Routes.ticketTermConditionScreen();
+                    // Routes.ticketTermConditionScreen();
+                    Routes.ticketSupportTermConditionWebViewScreen();
                   },
                   child: Text(
                     "Terms & Conditions",

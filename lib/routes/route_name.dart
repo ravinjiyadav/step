@@ -44,6 +44,8 @@ class RouteName {
       "/webViewScreen-termCondition";
   static const String privacyPolicyWebViewScreen =
       "/webViewScreenPrivacyPolicy";
+  static const String ticketSupportTermConditionWebViewScreen =
+      "/webViewScreenTicketTermsCondition";
 
   // phase 2
   static const String loginScreen = "/LoginScreen";
