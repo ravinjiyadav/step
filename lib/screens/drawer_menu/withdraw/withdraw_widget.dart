@@ -504,38 +504,38 @@ Widget withdrawHistory(List<WithdrawHistoryModel> dataList) {
                                 )
                         ],
                       ),
-                      Divider(
-                        color: ColorUtility.color999999.withOpacity(0.20),
-                      ),
-                      Row(
-                        mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                        children: [
-                          Column(
-                            crossAxisAlignment: CrossAxisAlignment.start,
-                            children: [
-                              Text(
-                                "Wallet Type",
-                                style: StyleUtility.soraRegular2F3034TextStyle
-                                    .copyWith(
-                                        color: ColorUtility.color999999,
-                                        fontSize:
-                                            TextSizeUtility.textSize12.sp),
-                              ),
-                              SizedBox(
-                                height: 7.h,
-                              ),
-                              Text(
-                                data.withdrawType,
-                                style: StyleUtility.soraRegular2F3034TextStyle
-                                    .copyWith(
-                                        color: ColorUtility.colorFBF8FF,
-                                        fontSize:
-                                            TextSizeUtility.textSize14.sp),
-                              ),
-                            ],
-                          ),
-                        ],
-                      ),
+                      // Divider(
+                      //   color: ColorUtility.color999999.withOpacity(0.20),
+                      // ),
+                      // Row(
+                      //   mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                      //   children: [
+                      //     Column(
+                      //       crossAxisAlignment: CrossAxisAlignment.start,
+                      //       children: [
+                      //         Text(
+                      //           "Wallet Type",
+                      //           style: StyleUtility.soraRegular2F3034TextStyle
+                      //               .copyWith(
+                      //                   color: ColorUtility.color999999,
+                      //                   fontSize:
+                      //                       TextSizeUtility.textSize12.sp),
+                      //         ),
+                      //         SizedBox(
+                      //           height: 7.h,
+                      //         ),
+                      //         Text(
+                      //           data.withdrawType,
+                      //           style: StyleUtility.soraRegular2F3034TextStyle
+                      //               .copyWith(
+                      //                   color: ColorUtility.colorFBF8FF,
+                      //                   fontSize:
+                      //                       TextSizeUtility.textSize14.sp),
+                      //         ),
+                      //       ],
+                      //     ),
+                      //   ],
+                      // ),
                     ],
                   ),
                 );

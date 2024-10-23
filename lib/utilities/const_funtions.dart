@@ -91,6 +91,16 @@ String hourMinReadFormate(int minutes) {
   }
 }
 
+String convertMinutesToHoursAndMinutes(int totalMinutes) {
+  int hours = totalMinutes ~/ 60; // Get the whole number of hours
+  int minutes = totalMinutes % 60; // Get the remaining minutes
+  if(hours == 0){
+    return '$minutes minute${minutes == 1 ? '' : 's'}';
+  }
+  return '$hours hour${hours == 1 ? '' : 's'} $minutes minute${minutes == 1 ? '' : 's'}';
+}
+
+
 String base64StringEncode(String str) {
   var bytes = utf8.encode(str);
   return base64.encode(bytes);

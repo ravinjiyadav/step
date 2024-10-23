@@ -1,8 +1,10 @@
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter/widgets.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
 import 'package:step_app/logger/app_logger.dart';
+import 'package:step_app/networking/uitil_function.dart';
 import 'package:step_app/utilities/color_utility.dart';
 import 'package:step_app/utilities/style_utility.dart';
 import 'package:step_app/utilities/text_size_utility.dart';
@@ -46,7 +48,33 @@ class _LoyaltyProgramDetailScreenState
           : controller.loyaltyProgramDetailModel.isEmpty
               ? noDataFound()
               : Column(
+                  crossAxisAlignment: CrossAxisAlignment.end,
                   children: [
+                    Padding(
+                      padding: EdgeInsets.only(
+                         left: 16.w, right: 16.w,bottom: 10.h),
+                      child: Row(
+                        mainAxisAlignment: MainAxisAlignment.end,
+                        children: [
+                          Text(
+                            "Date : ",
+                            style: StyleUtility.soraRegular2F3034TextStyle
+                                .copyWith(
+                                color: ColorUtility.colorFBF8FF,
+                                fontSize: TextSizeUtility.textSize14.sp),
+                          ),
+                          SizedBox(height: 7.h),
+                          Text(
+                            dateTimeFormatedDMMHHMMAm(Get.arguments["date"]) ??
+                                "",
+                            style: StyleUtility.soraRegular2F3034TextStyle
+                                .copyWith(
+                                    color: ColorUtility.colorFBF8FF,
+                                    fontSize: TextSizeUtility.textSize14.sp),
+                          ),
+                        ],
+                      ),
+                    ),
                     Expanded(
                       child: ListView.builder(
                           controller: _scrollController,
@@ -95,7 +123,7 @@ class _LoyaltyProgramDetailScreenState
                                             CrossAxisAlignment.start,
                                         children: [
                                           Text(
-                                            "Unique NFT Id",
+                                            "NFT Id",
                                             style: StyleUtility
                                                 .soraRegular2F3034TextStyle
                                                 .copyWith(
@@ -209,42 +237,42 @@ class _LoyaltyProgramDetailScreenState
                                       )
                                     ],
                                   ),
-                                  Divider(
-                                      color: ColorUtility.color999999
-                                          .withOpacity(0.20)),
-                                  Row(
-                                    mainAxisAlignment:
-                                        MainAxisAlignment.spaceBetween,
-                                    children: [
-                                      Column(
-                                        crossAxisAlignment:
-                                            CrossAxisAlignment.start,
-                                        children: [
-                                          Text(
-                                            "Date",
-                                            style: StyleUtility
-                                                .soraRegular2F3034TextStyle
-                                                .copyWith(
-                                                    color: ColorUtility
-                                                        .color999999,
-                                                    fontSize: TextSizeUtility
-                                                        .textSize12.sp),
-                                          ),
-                                          SizedBox(height: 7.h),
-                                          Text(
-                                            data.date ?? "",
-                                            style: StyleUtility
-                                                .soraRegular2F3034TextStyle
-                                                .copyWith(
-                                                    color: ColorUtility
-                                                        .colorFBF8FF,
-                                                    fontSize: TextSizeUtility
-                                                        .textSize14.sp),
-                                          ),
-                                        ],
-                                      ),
-                                    ],
-                                  ),
+                                  // Divider(
+                                  //     color: ColorUtility.color999999
+                                  //         .withOpacity(0.20)),
+                                  // Row(
+                                  //   mainAxisAlignment:
+                                  //       MainAxisAlignment.spaceBetween,
+                                  //   children: [
+                                  //     Column(
+                                  //       crossAxisAlignment:
+                                  //           CrossAxisAlignment.start,
+                                  //       children: [
+                                  //         Text(
+                                  //           "Date",
+                                  //           style: StyleUtility
+                                  //               .soraRegular2F3034TextStyle
+                                  //               .copyWith(
+                                  //                   color: ColorUtility
+                                  //                       .color999999,
+                                  //                   fontSize: TextSizeUtility
+                                  //                       .textSize12.sp),
+                                  //         ),
+                                  //         SizedBox(height: 7.h),
+                                  //         Text(
+                                  //           data.date ?? "",
+                                  //           style: StyleUtility
+                                  //               .soraRegular2F3034TextStyle
+                                  //               .copyWith(
+                                  //                   color: ColorUtility
+                                  //                       .colorFBF8FF,
+                                  //                   fontSize: TextSizeUtility
+                                  //                       .textSize14.sp),
+                                  //         ),
+                                  //       ],
+                                  //     ),
+                                  //   ],
+                                  // ),
                                   Divider(
                                       color: ColorUtility.color999999
                                           .withOpacity(0.20))
