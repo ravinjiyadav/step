@@ -254,8 +254,9 @@ class DioAPI {
   static String referralLinkBaseUrl =
       "https://stepsmints.espsofttechnologies.com/signup/";
 
-  static String termConditionUrl =
-      "https://stepsmints.espsofttechnologies.com/termsandconditions";
+  static String termConditionUrl = "https://stepsmints.espsofttechnologies.com/termsandconditions";
+
+  static String ticketTermConditionUrl = "https://stepsmints.espsofttechnologies.com/ticketterms";
 
   static String privacyPolicyUrl =
       "https://stepsmints.espsofttechnologies.com/privacypolicy";
