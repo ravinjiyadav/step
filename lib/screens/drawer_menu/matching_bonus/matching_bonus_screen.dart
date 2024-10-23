@@ -393,6 +393,26 @@ Widget teamList(List<MatchingBonusTeamModel> dataList) {
                 )
               ],
             ),
+            Divider(
+              color: ColorUtility.color999999.withOpacity(0.20),
+            ),
+            Row(
+              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+              children: [
+                Text(
+                  "Purchase Amount",
+                  style: StyleUtility.soraRegular2F3034TextStyle.copyWith(
+                      color: ColorUtility.color999999,
+                      fontSize: TextSizeUtility.textSize12.sp),
+                ),
+                Text(
+                  data.userPurchase,
+                  style: StyleUtility.soraRegular2F3034TextStyle.copyWith(
+                      color: ColorUtility.colorFBF8FF,
+                      fontSize: TextSizeUtility.textSize14.sp),
+                )
+              ],
+            ),
           ],
         ),
       );
@@ -593,7 +613,7 @@ Widget bonusHistory(List<MatchingBonusHistoryModel> dataList) {
                           fontSize: TextSizeUtility.textSize12.sp),
                     ),
                     Text(
-                      "${data.packageplanid ?? ""}",
+                      "${data.uniqueid ?? ""}",
                       style: StyleUtility.soraRegular2F3034TextStyle.copyWith(
                           color: ColorUtility.colorFBF8FF,
                           fontSize: TextSizeUtility.textSize14.sp),
