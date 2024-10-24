@@ -406,7 +406,7 @@ Widget teamList(List<MatchingBonusTeamModel> dataList) {
                       fontSize: TextSizeUtility.textSize12.sp),
                 ),
                 Text(
-                  data.userPurchase,
+                  "\$${data.userPurchase}",
                   style: StyleUtility.soraRegular2F3034TextStyle.copyWith(
                       color: ColorUtility.colorFBF8FF,
                       fontSize: TextSizeUtility.textSize14.sp),

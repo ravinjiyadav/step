@@ -123,7 +123,7 @@ class _LoyaltyProgramDetailScreenState
                                             CrossAxisAlignment.start,
                                         children: [
                                           Text(
-                                            "NFT Id",
+                                            "NFT ID",
                                             style: StyleUtility
                                                 .soraRegular2F3034TextStyle
                                                 .copyWith(

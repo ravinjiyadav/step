@@ -40,7 +40,7 @@ Widget stepRewardList(StepRewardHistoryController controller) {
                               crossAxisAlignment: CrossAxisAlignment.start,
                               children: [
                                 Text(
-                                  "NFT Id",
+                                  "NFT ID",
                                   style: StyleUtility.soraRegular2F3034TextStyle
                                       .copyWith(
                                           color: ColorUtility.color999999,
