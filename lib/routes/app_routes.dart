@@ -12,6 +12,7 @@ import 'package:step_app/bindings/faq_binding.dart';
 import 'package:step_app/bindings/forecast_bindings.dart';
 import 'package:step_app/bindings/helpsupport_binding.dart';
 import 'package:step_app/bindings/login_binding.dart';
+import 'package:step_app/bindings/loyalty_program_detail_binding.dart';
 import 'package:step_app/bindings/matching_bonous_binding.dart';
 import 'package:step_app/bindings/referral_system_bindings.dart';
 import 'package:step_app/bindings/nft_detail_binding.dart';
@@ -57,6 +58,7 @@ import 'package:step_app/screens/bottomNavigation/forecast/forecast_screen.dart'
 import 'package:step_app/screens/drawer_menu/help%20support/help_and_support_screen.dart';
 import 'package:step_app/screens/drawer_menu/matching_bonus/matching_bonus_screen.dart';
 import 'package:step_app/screens/drawer_menu/referralSystem/referral_system_screen.dart';
+import 'package:step_app/screens/drawer_menu/reward%20level/loyalty_program_detail/loyalty_program_detail_screen.dart';
 import 'package:step_app/screens/drawer_menu/reward%20level/reward_level_screen.dart';
 import 'package:step_app/screens/drawer_menu/drawer_menu_screen/drawer_menu_screen.dart';
 import 'package:step_app/screens/auth/splash/splash_screen.dart';
@@ -64,6 +66,7 @@ import 'package:step_app/routes/route_name.dart';
 import 'package:step_app/screens/bottomNavigation/nft_package_detail/nft_package_detail_screen.dart';
 import 'package:step_app/screens/drawer_menu/ticket_raise/chat/chat_screen.dart';
 import 'package:step_app/screens/drawer_menu/ticket_raise/ticket_raise_screen.dart';
+import 'package:step_app/screens/drawer_menu/ticket_raise/ticket_term_condition_screen.dart';
 import 'package:step_app/screens/drawer_menu/wallet/wallet_screen.dart';
 import 'package:step_app/screens/drawer_menu/withdraw/withdraw_screen.dart';
 import 'package:step_app/utilities/enum.dart';
@@ -168,12 +171,28 @@ class Routes {
       showCupertinoParallax: true,
     ),
     GetPage(
+      name: RouteName.ticketSupportTermConditionWebViewScreen,
+      page: () => WebViewScreen(),
+      popGesture: true,
+      binding: WebViewBinding(PageType.ticketTermCondition),
+      showCupertinoParallax: true,
+    ),
+    GetPage(
       name: RouteName.rewardLevelShow,
       page: () => RewardLevelScreen(),
       popGesture: true,
       binding: RewardLevelBindings(),
       showCupertinoParallax: true,
     ),
+
+    GetPage(
+      name: RouteName.loyaltyProgramDetailScreen,
+      page: () => LoyaltyProgramDetailScreen(),
+      popGesture: true,
+      binding: LoyaltyProgramDetailBinding(),
+      showCupertinoParallax: true,
+    ),
+
     GetPage(
       name: RouteName.howItWorkScreen,
       page: () => WebViewScreen(),
@@ -350,6 +369,12 @@ class Routes {
       popGesture: true,
     ),
 
+    GetPage(
+      name: RouteName.ticketTermConditionScreen,
+      page: () => TicketTermConditionScreen(),
+      popGesture: true,
+    ),
+
     // phase 2
     GetPage(
       name: RouteName.loginScreen,
@@ -489,6 +514,11 @@ class Routes {
     return await Get.toNamed(RouteName.rewardLevelShow);
   }
 
+  static Future<void> loyaltyProgramDetailScreen(String date) async {
+    return await Get.toNamed(RouteName.loyaltyProgramDetailScreen,
+        arguments: {"date": date});
+  }
+
   // static Future<void> privacyPolicyScreen() async {
   //   return await Get.toNamed(RouteName.privacyPolicyScreen);
   // }
@@ -519,6 +549,10 @@ class Routes {
 
   static Future<void> privacyPolicyWebViewScreen() async {
     return await Get.toNamed(RouteName.privacyPolicyWebViewScreen);
+  }
+
+  static Future<void> ticketSupportTermConditionWebViewScreen() async {
+    return await Get.toNamed(RouteName.ticketSupportTermConditionWebViewScreen);
   }
 
   static Future<void> walletScreen() async {
@@ -602,6 +636,12 @@ class Routes {
     // return await Get.offNamed(RouteName.otpEnterForVerifyScreen,
     return await Get.toNamed(RouteName.otpEnterForVerifyScreen,
         arguments: {"emailEnter": emailEnter});
+  }
+
+  static Future<dynamic> ticketTermConditionScreen() async {
+    return await Get.toNamed(
+      RouteName.ticketTermConditionScreen,
+    );
   }
 
   //phase 2

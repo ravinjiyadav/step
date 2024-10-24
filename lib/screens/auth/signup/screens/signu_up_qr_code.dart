@@ -27,7 +27,6 @@ class _QrCodeSignUpState extends State<QrCodeSignUp> {
 
   @override
   Widget build(BuildContext context) {
-    AppLogger.logD("QrCodeSignUp is being built");
     return GetBuilder<SignUpController>(
       key: UniqueKey(),
       builder: (_) => Scaffold(

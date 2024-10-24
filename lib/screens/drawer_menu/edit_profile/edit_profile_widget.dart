@@ -86,8 +86,8 @@ Widget firstNameTextFieldEditProfile(EditProfileController controller) {
       inputTextHeader: "First Name",
       validators: validateName,
       controller: controller.firstNameController,
-     // hintText: "Enter Your First Name");
-      hintText: "Enter Your First Name ");
+      // hintText: "Enter Your First Name");
+      hintText: "Enter your first name ");
 }
 
 Widget lastNameTextFieldEditProfile(EditProfileController controller) {
@@ -95,7 +95,17 @@ Widget lastNameTextFieldEditProfile(EditProfileController controller) {
       inputTextHeader: "Last Name",
       // validators: validateName,
       controller: controller.lastNameController,
-      hintText: "Enter Your Last Name");
+      hintText: "Enter your last name");
+}
+
+Widget countryNameField(EditProfileController controller) {
+  return SimpleTextField(
+      inputTextHeader: "Country",
+      enabled: false,
+      controller: controller.countryName,
+      fillColor: Colors.grey.withOpacity(0.2),
+      inputTextStyle: StyleUtility.inputTextStyle.copyWith(color: Colors.grey),
+      hintText: controller.countryName.text);
 }
 
 // Widget emailTextFieldEditProfile(EditProfileController controller) {
@@ -116,8 +126,8 @@ Widget lastNameTextFieldEditProfile(EditProfileController controller) {
 
 Widget emailTextFieldEditProfile(EditProfileController controller) {
   return Obx(() => ProfileEmailTextField(
-    //  enabled: controller.userProfileData.value.isEmailVerify,
-      enabled: controller.userProfileData.value.isEmailVerify ? false :true,
+      //  enabled: controller.userProfileData.value.isEmailVerify,
+      enabled: controller.userProfileData.value.isEmailVerify ? false : true,
       inputTextHeader: "Email",
       validators: validateEmail,
       fillColor: controller.userProfileData.value.isEmailVerify == false
@@ -128,9 +138,9 @@ Widget emailTextFieldEditProfile(EditProfileController controller) {
           color: controller.userProfileData.value.isEmailVerify == false
               ? Colors.white
               : Colors.grey),
-     // suffixImageShow: true,
+      // suffixImageShow: true,
       suffixImageShow: controller.userProfileData.value.isEmailVerify,
-      hintText: "Enter Your Email Address"));
+      hintText: "Enter your email address"));
 }
 
 //

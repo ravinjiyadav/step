@@ -16,7 +16,7 @@ class ChatScreen extends StatelessWidget {
   Widget build(BuildContext context) {
     return Scaffold(
       backgroundColor: ColorUtility.bgColor,
-      appBar: appbarOnlyTitleCenter("Chat Support",
+      appBar: appbarOnlyTitleCenter("Chat",
           isBackBtnShow: true, centerTitle: false),
       body: Column(
         children: [

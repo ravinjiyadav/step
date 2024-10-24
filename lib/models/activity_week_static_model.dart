@@ -54,7 +54,8 @@ class ActivityWeekMonthStaticModel {
       ((_totalSteps / (stepsAvrageWeekMonthPerm(enableTab) * 1000)) * 0.75)
           .toStringAsFixed(2);
   String get distanceTotal => ((_totalSteps / 1000) * 0.75).toStringAsFixed(2);
-  String get hourFromMin => hourMinReadFormate(inMinutes);
+ // String get hourFromMin => hourMinReadFormate(inMinutes);
+  String get hourFromMin => convertMinutesToHoursAndMinutes(inMinutes);
 
   String get calloryBurn =>
       "${(totalSteps * 0.03).toStringAsFixed(2)} to ${(totalSteps * 0.04).toStringAsFixed(2)}";

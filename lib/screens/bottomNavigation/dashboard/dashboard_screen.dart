@@ -1,5 +1,4 @@
 // ignore_for_file: prefer_const_literals_to_create_immutables, prefer_const_constructors, use_build_context_synchronously
-import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
@@ -9,7 +8,6 @@ import 'package:step_app/helper/database_helper.dart';
 import 'package:step_app/networking/dio_api.dart';
 import 'package:step_app/screens/bottomNavigation/dashboard/dashboard_screen_provider.dart';
 import 'package:step_app/routes/app_routes.dart';
-import 'package:step_app/screens/bottomNavigation/ldp_module/ldp_qrcode_showing_dialog.dart';
 import 'package:step_app/screens/drawer_menu/edit_profile/edit_profile_controller.dart';
 import 'package:step_app/user_controller/user_controller.dart';
 import 'package:step_app/utilities/circular_progress_bar.dart';
@@ -99,41 +97,6 @@ class _DashBoardScreenState extends State<DashBoardScreen> {
                       Obx(
                         () => Row(
                           children: [
-                            // Text(
-                            //   'Login : ',
-                            //   style:
-                            //       StyleUtility.ts12white300Soro,
-                            // ),
-
-                            // dashboardController
-                            //             .ldpOneQualifyUserModel
-                            //             .value
-                            //             .qrCodeBtnEnable ||
-                            //         dashboardController
-                            //             .ldpTwoQualifyUserModel
-                            //             .value
-                            //             .qrCodeBtnEnable
-                            //     ? Button(
-                            //         onPressed: () {
-                            //           showdialogLdpQrCodeView(
-                            //               dashboardController
-                            //                   .ldpOneQualifyUserModel
-                            //                   .value
-                            //                   .qrCode,
-                            //               dashboardController
-                            //                   .ldpTwoQualifyUserModel
-                            //                   .value
-                            //                   .qrCode);
-                            //         },
-                            //         buttonName: 'Get QR Code',
-                            //         btnWidth: 105.w,
-                            //         btnHeight: 35.h,
-                            //         btnfontsize: 11.5.sp,
-                            //         borderRadius:
-                            //             borderRadiuscircular(10.r),
-                            //       )
-                            //     : Container(),
-
                             sizedboxWidth(15),
                             getAddreeLast4digitWidget(
                                 userController.userData.value.bnbAddress),
@@ -175,102 +138,6 @@ class _DashBoardScreenState extends State<DashBoardScreen> {
                               ? noDataFound(text: 'No Data Found')
                               : Column(
                                   children: [
-                                    // sizedboxheight(15),
-                                    // Row(
-                                    //   mainAxisAlignment:
-                                    //       MainAxisAlignment.spaceBetween,
-                                    //   children: [
-                                    //     InkWell(
-                                    //       onTap: () {
-                                    //         Routes.drawerMenuScreen().then((value) {
-                                    //
-                                    //           dashboardController.getLdpOneQualifireDataApi();
-                                    //           dashboardController.getLdpTwoQualifireDataApi();
-                                    //
-                                    //         });
-                                    //       },
-                                    //       child: SizedBox(
-                                    //         width: 28.w,
-                                    //         child: Image.asset(
-                                    //           ImageUtility.menuIcon,
-                                    //           // fit: BoxFit.contain,
-                                    //         ),
-                                    //       ),
-                                    //     ),
-                                    //     Obx(
-                                    //       () => Row(
-                                    //         children: [
-                                    //           // Text(
-                                    //           //   'Login : ',
-                                    //           //   style:
-                                    //           //       StyleUtility.ts12white300Soro,
-                                    //           // ),
-                                    //
-                                    //           // dashboardController
-                                    //           //             .ldpOneQualifyUserModel
-                                    //           //             .value
-                                    //           //             .qrCodeBtnEnable ||
-                                    //           //         dashboardController
-                                    //           //             .ldpTwoQualifyUserModel
-                                    //           //             .value
-                                    //           //             .qrCodeBtnEnable
-                                    //           //     ? Button(
-                                    //           //         onPressed: () {
-                                    //           //           showdialogLdpQrCodeView(
-                                    //           //               dashboardController
-                                    //           //                   .ldpOneQualifyUserModel
-                                    //           //                   .value
-                                    //           //                   .qrCode,
-                                    //           //               dashboardController
-                                    //           //                   .ldpTwoQualifyUserModel
-                                    //           //                   .value
-                                    //           //                   .qrCode);
-                                    //           //         },
-                                    //           //         buttonName: 'Get QR Code',
-                                    //           //         btnWidth: 105.w,
-                                    //           //         btnHeight: 35.h,
-                                    //           //         btnfontsize: 11.5.sp,
-                                    //           //         borderRadius:
-                                    //           //             borderRadiuscircular(10.r),
-                                    //           //       )
-                                    //           //     : Container(),
-                                    //
-                                    //
-                                    //           sizedboxWidth(15),
-                                    //           getAddreeLast4digitWidget(userController
-                                    //               .userData.value.bnbAddress),
-                                    //           sizedboxWidth(15),
-                                    //           Container(
-                                    //             width: 36.h,
-                                    //             height: 36.h,
-                                    //             decoration: BoxDecoration(
-                                    //                 border: borderCustom(),
-                                    //                 borderRadius:
-                                    //                     borderRadiuscircular(18.h)),
-                                    //             // height: 35.h,
-                                    //             child: ClipRRect(
-                                    //               borderRadius:
-                                    //                   borderRadiuscircular(20.h),
-                                    //               child: InkWell(
-                                    //                 onTap: () {
-                                    //                   Routes.editProfileScreen();
-                                    //                 },
-                                    //                 child: cachedNetworkImageCustom(
-                                    //                     DioAPI.imageBaseURLProfilePic +
-                                    //                         editProfileController
-                                    //                             .userProfileData
-                                    //                             .value
-                                    //                             .profilePicName,
-                                    //                     errorIcon: Icons.person),
-                                    //               ),
-                                    //             ),
-                                    //           ),
-                                    //         ],
-                                    //       ),
-                                    //     )
-                                    //   ],
-                                    // ),
-
                                     GetBuilder<DashboardController>(
                                         builder: (controller) {
                                       return Column(
@@ -287,24 +154,7 @@ class _DashBoardScreenState extends State<DashBoardScreen> {
                                               ? Container(
                                                   margin: EdgeInsets.only(
                                                       top: 5.sp),
-                                                  child:
-                                                      // Text(
-                                                      //   // dashboardController
-                                                      //   //     .ldpOneQualifyUserModel
-                                                      //   //     .value
-                                                      //   //     .paymentEnableMeansSecondQualifire
-                                                      //   //     ? "You are Re-Qualified for the LDP-1 programme."
-                                                      //   //     : "You are Qualified for the LDP-1 programme.",
-                                                      //
-                                                      //   "Congratulations! You are qualified for LDP program.",
-                                                      //
-                                                      //   style: StyleUtility.inputTextStyle
-                                                      //       .copyWith(color: Colors.white,
-                                                      //       fontSize: TextSizeUtility.textSize14.sp),
-                                                      //   textAlign: TextAlign.center,
-                                                      // ),
-
-                                                      ShaderMask(
+                                                  child: ShaderMask(
                                                     blendMode: BlendMode.srcIn,
                                                     shaderCallback: (bounds) =>
                                                         gradient.createShader(
@@ -329,27 +179,9 @@ class _DashBoardScreenState extends State<DashBoardScreen> {
                                                             TextAlign.center),
                                                   ))
                                               : SizedBox(),
-
-                                          // //LDP 2
-                                          // dashboardController.ldpTwoQualifyUserModel.value.congratulationDialogAccess  ?
-                                          // Container(
-                                          //   margin: EdgeInsets.only(top: 5.sp),
-                                          //   child: Text(
-                                          //     dashboardController
-                                          //         .ldpTwoQualifyUserModel
-                                          //         .value
-                                          //         .paymentEnableMeansSecondQualifire
-                                          //         ? "You are Re-Qualified for the LDP-2 programme."
-                                          //         : "You are Qualified for the LDP-2 programme.",
-                                          //     style: StyleUtility.inputTextStyle
-                                          //         .copyWith(color: Colors.white,
-                                          //         fontSize: TextSizeUtility.textSize14.sp),
-                                          //   ),
-                                          // ):SizedBox(),
                                         ],
                                       );
                                     }),
-
                                     Expanded(
                                         child: Column(
                                       mainAxisAlignment:
@@ -569,43 +401,6 @@ class _DashBoardScreenState extends State<DashBoardScreen> {
                                                     }
                                                   });
                                                 },
-
-                                                // onTap: () async {
-                                                //   if (provider
-                                                //           .getTotalWalKedTime() <
-                                                //       provider
-                                                //           .totalWalkMinuteForUserAdminSide) {
-                                                //     // for 6 hour
-                                                //
-                                                //     if (await provider
-                                                //             .checkPermission() ==
-                                                //         true) {
-                                                //       provider.initPlatformState();
-                                                //       CommonMethod
-                                                //           .showLoadingDialog(
-                                                //               context);
-                                                //       provider.onStartButtonClick(
-                                                //           onSuccess: (msg) async {
-                                                //         Navigator.pop(context);
-                                                //
-                                                //         printDebugCustom(
-                                                //             "Total step when call ${provider.totalSteps}");
-                                                //
-                                                //         //Already add in provider
-                                                //       }, onFailure: (msg) {
-                                                //         Navigator.pop(context);
-                                                //       });
-                                                //     } else {
-                                                //       showToast(
-                                                //           "Go to Your App Setting and allow physical activity permission to start walk.");
-                                                //     }
-                                                //
-                                                //     setState(() {});
-                                                //   } else {
-                                                //     showToast(
-                                                //         "Now, you can't begin the walk; the time is over for today.");
-                                                //   }
-                                                // },
                                                 buttonText: "Start")
                                             : const SizedBox(),
 
@@ -688,7 +483,7 @@ class _DashBoardScreenState extends State<DashBoardScreen> {
               mainAxisAlignment: MainAxisAlignment.start,
               children: [
                 Expanded(
-                  child: Text("Are you sure?",
+                  child: Text("Are you ready to start your walk?",
                       textAlign: TextAlign.center,
                       style: StyleUtility.ts14white400Soro),
                 ),

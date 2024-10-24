@@ -7,7 +7,6 @@ import 'package:step_app/models/ldp_otp_model.dart';
 import 'package:step_app/networking/common_show_dialogs.dart';
 import 'package:step_app/networking/dio_api.dart';
 import 'package:step_app/networking/network_calls.dart';
-import 'package:step_app/networking/uitil_function.dart';
 import 'package:step_app/screens/bottomNavigation/ldp_module/ldp_qualify_dialog.dart';
 import 'package:step_app/user_controller/user_controller.dart';
 import 'package:step_app/utilities/common_method.dart';
@@ -51,32 +50,22 @@ class EventController extends GetxController {
     this.ldpOneQualifyUserModel.value = ldpOneQualifyUserModel;
 
     ldp1DataLoading.value = false;
-    // show Ldp-1 Qualifier Congratulation dilaog
+    // show Ldp-1 Qualifier Congratulation dialog
     update();
     if (this.ldpOneQualifyUserModel.value.congratulationDialogAccess) {
-
-
-      if(Platform.isIOS && this
-          .ldpOneQualifyUserModel
-          .value
-          .paymentEnableMeansSecondQualifire){
-
-        showIosPaymentLdPDialogForOpenWeb(subTitle: "You’ve successfully re-qualified for the LDP 1 Program.");
-      }else{
+      if (Platform.isIOS &&
+          this.ldpOneQualifyUserModel.value.paymentEnableMeansSecondQualifire) {
+        showIosPaymentLdPDialogForOpenWeb(
+            subTitle:
+                "You’ve successfully re-qualified for the LDP 1 Program.");
+      } else {
         showdialogLdpQualify(
             formKey: ldp1DialogformKey,
             subTitle: this
-                .ldpOneQualifyUserModel
-                .value
-                .paymentEnableMeansSecondQualifire
-
-            // ? "You are Re-Qualified for the LDP-1 programme."
-            // : "You are Qualified for the LDP-1 programme.",
-
-            // ? "Congratulations on Re-qualifying the LDP 1 Program."
-            // : "Congratulations on Qualifying the LDP 1 Program.",
-
-                ?  "You’ve successfully re-qualified for the LDP 1 Program."
+                    .ldpOneQualifyUserModel
+                    .value
+                    .paymentEnableMeansSecondQualifire
+                ? "You’ve successfully re-qualified for the LDP 1 Program."
                 : "You’ve successfully qualified for the LDP 1 Program.",
             mobileController: mobileLdp1Controller,
             addressController: addressLdp1Controller,
@@ -90,28 +79,20 @@ class EventController extends GetxController {
               //  agreeDisagreLdpOneBtnClickApi(0, disAgreeBtnLdp1Loading);
 
               showConfirmDialog(
-                //  title: "Are you sure? \n You don’t want to attend LDP 1 program.",
-                 // title: "Are you sure you do not want to attend the LDP 1 Program?",
                   title:
-                  'Clicking "Disagree" will cancel your participation for this LDP. Are you sure?',
+                      'Clicking "Disagree" will cancel your participation for this LDP. Are you sure?',
                   onYes: () {
                     agreeDisagreLdpOneBtnClickApi(0, disAgreeBtnLdp1Loading);
                   });
-
             },
             agreeBtnCallBack: () {
               onAgreeButtonClickForLDP1();
             },
             selectedPaymentMethod: selectedPaymentMethod,
-            crossCallBack: (){
+            crossCallBack: () {
               resetLdp1DialogVariables();
             });
       }
-
-
-
-
-
     }
   }
 
@@ -125,34 +106,23 @@ class EventController extends GetxController {
 
       showPaymentConfirmLdpDialog(
           title:
-          // "Get your seat Reserved & Confirmed by just paying \$100 Worth MNT/USDT token.",
-          "Secure your spot in the LDP Program by making a reservation with just \$100 worth of MNT or USDT tokens.",
+              "Secure your spot in the LDP Program by making a reservation with just \$100 worth of MNT or USDT tokens.",
           payBtnLoading: payBtnLoading,
           cancelBtnCallBack: () {
             Navigator.of(Get.context!).pop();
           },
           payBtnCallBack: () {
             Navigator.of(Get.context!).pop();
-            //LDP1
-            //  paymentMethodCall(100);
-           // paymentMethod(LDPType.ldp1);
-            paymentMethod(LDPType.ldp1, mobileLdp1Controller.text,addressLdp1Controller.text,selectedPaymentMethod.value);
-
+            paymentMethod(LDPType.ldp1, mobileLdp1Controller.text,
+                addressLdp1Controller.text, selectedPaymentMethod.value);
           });
     } else {
-
-
       showConfirmDialog(
-        // title: "Are you sure? \n You want to attend LDP 1 program.",
           title: "Are you sure you want to join the LDP 1 Program?",
           onYes: () {
             // onAgreeButtonClickForLDP1();
             agreeDisagreLdpOneBtnClickApi(1, agreeBtnLdp1Loading);
           });
-
-
-
-
     }
   }
 
@@ -169,9 +139,9 @@ class EventController extends GetxController {
       "mobile": mobileLdp1Controller.text.trim(),
       "address": addressLdp1Controller.text.trim(),
       "amountPaid":
-      ldpOneQualifyUserModel.value.paymentEnableMeansSecondQualifire
-          ? 100
-          : 0,
+          ldpOneQualifyUserModel.value.paymentEnableMeansSecondQualifire
+              ? 100
+              : 0,
       "qualifyCount": 0,
       "updated": true,
     };
@@ -234,29 +204,19 @@ class EventController extends GetxController {
 
     update();
     if (this.ldpTwoQualifyUserModel.value.congratulationDialogAccess) {
-
-
-      if(Platform.isIOS &&  this
-          .ldpTwoQualifyUserModel
-          .value
-          .paymentEnableMeansSecondQualifire){
-
-        showIosPaymentLdPDialogForOpenWeb(subTitle: "You’ve successfully re-qualified for the LDP 2 Program.");
-      }
-      else{
+      if (Platform.isIOS &&
+          this.ldpTwoQualifyUserModel.value.paymentEnableMeansSecondQualifire) {
+        showIosPaymentLdPDialogForOpenWeb(
+            subTitle:
+                "You’ve successfully re-qualified for the LDP 2 Program.");
+      } else {
         showdialogLdpQualify(
             formKey: ldp2DialogformKey,
             subTitle: this
-                .ldpTwoQualifyUserModel
-                .value
-                .paymentEnableMeansSecondQualifire
-            // ? "You are Re-Qualified for the LDP-2 programme.\n\nAre you interested?\n\nIf yes, 1000 MNT will be deducted from your Step wallet as participation fees."
-            // : "You are Qualified for the LDP-2 programme.\n\nAre you interested?",
-
-            // ? "Congratulations on Re-qualifying the LDP 2 Program."
-            // : "Congratulations on Qualifying the LDP 2 Program.",
-
-                ?  "You’ve successfully re-qualified for the LDP 2 Program."
+                    .ldpTwoQualifyUserModel
+                    .value
+                    .paymentEnableMeansSecondQualifire
+                ? "You’ve successfully re-qualified for the LDP 2 Program."
                 : "You’ve successfully qualified for the LDP 2 Program.",
             mobileController: mobileLdp2Controller,
             addressController: addressLdp2Controller,
@@ -270,26 +230,20 @@ class EventController extends GetxController {
               // agreeDisagreLdpTwoBtnClickApi(0, disAgreeBtnLdp2Loading);
 
               showConfirmDialog(
-                // title: "Are you sure? \nYou don’t want to attend LDP 2 program.",
-                //  title: "Are you sure you do not want to attend the LDP 2 Program?",
                   title:
-                  'Clicking "Disagree" will cancel your participation for this LDP. Are you sure?',
+                      'Clicking "Disagree" will cancel your participation for this LDP. Are you sure?',
                   onYes: () {
                     agreeDisagreLdpTwoBtnClickApi(0, disAgreeBtnLdp2Loading);
                   });
-
-
             },
             agreeBtnCallBack: () {
               onAgreeButtonClickForLDP2();
             },
             selectedPaymentMethod: selectedPaymentMethod,
-            crossCallBack: (){
+            crossCallBack: () {
               resetLdp2DialogVariables();
-            }
-        );
+            });
       }
-
     }
   }
 
@@ -303,8 +257,7 @@ class EventController extends GetxController {
 
       showPaymentConfirmLdpDialog(
           title:
-          // "Get your seat Reserved & Confirmed by just paying \$1000 Worth MNT/USDT token.",
-          "Secure your spot in the LDP Program by making a reservation with just \$1000 worth of MNT or USDT tokens.",
+              "Secure your spot in the LDP Program by making a reservation with just \$1000 worth of MNT or USDT tokens.",
           payBtnLoading: payBtnLoading,
           cancelBtnCallBack: () {
             Navigator.of(Get.context!).pop();
@@ -314,21 +267,16 @@ class EventController extends GetxController {
             //LDP2
             //  paymentMethodCall(1000);
             //paymentMethod(LDPType.ldp2);
-            paymentMethod(LDPType.ldp2,mobileLdp2Controller.text,addressLdp2Controller.text,selectedPaymentMethod.value);
-
+            paymentMethod(LDPType.ldp2, mobileLdp2Controller.text,
+                addressLdp2Controller.text, selectedPaymentMethod.value);
           });
     } else {
-
       showConfirmDialog(
-        // title: "Are you sure? \nYou don’t want to attend LDP 2 program.",
+          // title: "Are you sure? \nYou don’t want to attend LDP 2 program.",
           title: "Are you sure you want to join the LDP 2 Program?",
           onYes: () {
             agreeDisagreLdpTwoBtnClickApi(1, agreeBtnLdp2Loading);
           });
-
-
-
-
     }
   }
 
@@ -345,9 +293,9 @@ class EventController extends GetxController {
       "mobile": mobileLdp2Controller.text.trim(),
       "address": addressLdp2Controller.text.trim(),
       "amountPaid":
-      ldpTwoQualifyUserModel.value.paymentEnableMeansSecondQualifire
-          ? 1000
-          : 0,
+          ldpTwoQualifyUserModel.value.paymentEnableMeansSecondQualifire
+              ? 1000
+              : 0,
       "qualifyCount": 0,
       "updated": true,
     };
@@ -377,8 +325,8 @@ class EventController extends GetxController {
     addressLdp2Controller.clear();
   }
 
-  Future<void> paymentMethod(LDPType lDPType,String mobile,address,paymentOption) async {
-
+  Future<void> paymentMethod(
+      LDPType lDPType, String mobile, address, paymentOption) async {
     AppLogger.logD("Mobile no is ${mobile}");
     AppLogger.logD("Address is ${address}");
     AppLogger.logD("Payment type is ${paymentOption}");
@@ -389,10 +337,8 @@ class EventController extends GetxController {
     String buyRowPerm =
         '{"id":${userController.userData.value.userId},"email":"${userController.userData.value.email}","bnb_address":"${userController.userData.value.bnbAddress}","isattending":1,"authToken":"${userController.userData.value.jwtToken}"}';
 
-
     String formData =
         '{"mobile":"${mobile}","address":"$address","paymentOption":"$paymentOption"}';
-
 
     String base64Encoded = base64StringEncode(buyRowPerm);
 
@@ -407,7 +353,8 @@ class EventController extends GetxController {
           'isAttending from Api  --->${ldpOneQualifyUserModel.value.isAttending}');
       //  String buyUrl = '${DioAPI.lDP1BaseUrlMetamaskq}$base64Encoded';
 
-      String buyUrl = '${DioAPI.lDP1BaseUrlMetamaskq}$base64Encoded&formdata=$base64EncodedFromData';
+      String buyUrl =
+          '${DioAPI.lDP1BaseUrlMetamaskq}$base64Encoded&formdata=$base64EncodedFromData';
 
       printDebugCustom('buyUrl is --->$buyUrl');
       launchUrlMetamask(buyUrl);
@@ -417,7 +364,8 @@ class EventController extends GetxController {
       printDebugCustom('LDP2 Flow');
       printDebugCustom(
           'isAttending from Api  --->${ldpTwoQualifyUserModel.value.isAttending}');
-      String buyUrl = '${DioAPI.lDP2BaseUrlMetamaskq}$base64Encoded&formdata=$base64EncodedFromData';
+      String buyUrl =
+          '${DioAPI.lDP2BaseUrlMetamaskq}$base64Encoded&formdata=$base64EncodedFromData';
 
       printDebugCustom('buyUrl is --->$buyUrl');
       launchUrlMetamask(buyUrl);

@@ -32,6 +32,10 @@ class WebViewScreenController extends GetxController {
     } else if (pageType == PageType.howItIsWork) {
       appbarTitle.value = "How it works";
       webviewUrl = DioAPI.howItIsWorkUrl;
+    }
+    else if (pageType == PageType.ticketTermCondition) {
+      appbarTitle.value = "Terms & Conditions";
+      webviewUrl = DioAPI.ticketTermConditionUrl;
     } else {
       // default
       appbarTitle.value = "Privacy Policy";
@@ -61,7 +65,7 @@ class WebViewScreenController extends GetxController {
           },
         ),
       )
-      // ..loadRequest(Uri.parse('https://flutter.dev'));
+    // ..loadRequest(Uri.parse('https://flutter.dev'));
       ..loadRequest(Uri.parse(webviewUrl));
   }
 }

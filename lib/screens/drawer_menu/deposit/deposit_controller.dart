@@ -48,32 +48,32 @@ class DepositController extends GetxController {
   TextEditingController connectedAddressController = TextEditingController();
   TextEditingController ownerAddressController = TextEditingController();
 
-  Future<void> depositBtnClick() async {
-    isLoading1.value = true;
-    final UserController userController = Get.find();
-    if (userController.userData.value.jwtToken == "") {}
-    // ----------------------
-
-    // bool isMetamaskLogin = await userController.isMetamaskLoginGet();
-    String depositRowPerm =
-        '{"id":${userController.userData.value.userId},"email":"${userController.userData.value.email}","bnb_address":"${userController.userData.value.bnbAddress}","authToken":"${userController.userData.value.jwtToken}"}';
-
-    String base64Encoded = base64StringEncode(depositRowPerm);
-    // String depositUrl =
-    //     '${isMetamaskLogin ? DioAPI.depositeBaseUrlMetamask : DioAPI.depositeBaseUrlTrustWallet}$base64Encoded';
-    String depositUrl = '${DioAPI.depositeBaseUrlMetamask}$base64Encoded';
-    // printDebugCustom('depositUrl-->$depositUrl');
-
-    launchUrlMetamask(depositUrl);
-    isLoading1.value = false;
-
-    // ----------------
-    // String depositUrl =
-    //     '${DioAPI.depositeBaseUrl}{"id":${userController.userData.value.userId},"email":"${userController.userData.value.email}","bnb_address":"${userController.userData.value.bnbAddress}","authtoken":"${userController.userData.value.jwtToken}"}';
-
-    // await launchUrlMetamask(depositUrl);
-    // isLoading1.value = false;
-  }
+  // Future<void> depositBtnClick() async {
+  //   isLoading1.value = true;
+  //   final UserController userController = Get.find();
+  //   if (userController.userData.value.jwtToken == "") {}
+  //   // ----------------------
+  //
+  //   // bool isMetamaskLogin = await userController.isMetamaskLoginGet();
+  //   String depositRowPerm =
+  //       '{"id":${userController.userData.value.userId},"email":"${userController.userData.value.email}","bnb_address":"${userController.userData.value.bnbAddress}","authToken":"${userController.userData.value.jwtToken}"}';
+  //
+  //   String base64Encoded = base64StringEncode(depositRowPerm);
+  //   // String depositUrl =
+  //   //     '${isMetamaskLogin ? DioAPI.depositeBaseUrlMetamask : DioAPI.depositeBaseUrlTrustWallet}$base64Encoded';
+  //   String depositUrl = '${DioAPI.depositeBaseUrlMetamask}$base64Encoded';
+  //   // printDebugCustom('depositUrl-->$depositUrl');
+  //
+  //   launchUrlMetamask(depositUrl);
+  //   isLoading1.value = false;
+  //
+  //   // ----------------
+  //   // String depositUrl =
+  //   //     '${DioAPI.depositeBaseUrl}{"id":${userController.userData.value.userId},"email":"${userController.userData.value.email}","bnb_address":"${userController.userData.value.bnbAddress}","authtoken":"${userController.userData.value.jwtToken}"}';
+  //
+  //   // await launchUrlMetamask(depositUrl);
+  //   // isLoading1.value = false;
+  // }
 
   resetVariable() {
     isLoading.value = false;

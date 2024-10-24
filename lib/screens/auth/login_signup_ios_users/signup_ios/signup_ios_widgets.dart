@@ -3,6 +3,7 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
 import 'package:step_app/routes/app_routes.dart';
 import 'package:step_app/screens/auth/login_signup_ios_users/signup_ios/signup_ios_controller.dart';
+import 'package:step_app/utilities/common_method.dart';
 import 'package:step_app/utilities/const_funtions.dart';
 import 'package:step_app/utilities/image_utility.dart';
 import 'package:step_app/utilities/style_utility.dart';
@@ -89,7 +90,7 @@ Widget emailTextFieldSignupSignupEmail(SignUpIosController controller) {
       validators: validateEmail,
       controller: controller.emailController,
       // fillColor: Colors.white,
-      hintText: "Enter Your Email Address");
+      hintText: "Enter your email address");
 }
 
 Widget walletTextFieldSignupEmail(SignUpIosController controller) {
@@ -97,7 +98,7 @@ Widget walletTextFieldSignupEmail(SignUpIosController controller) {
       inputTextHeader: "Wallet Address",
       controller: controller.walletAddressController,
       validators: validateAddressWallet,
-      hintText: "Wallet Address");
+      hintText: "Wallet address");
 }
 
 Widget passwordTextFieldSignUp(SignUpIosController controller) {
@@ -107,7 +108,7 @@ Widget passwordTextFieldSignUp(SignUpIosController controller) {
         validators: validatePassword,
         controller: controller.passwordController,
         // fillColor: Colors.white,
-        hintText: "Enter Password",
+        hintText: "Enter password",
         suffixImageShow: true,
         obscureTextPass: controller.obscureTextPass1.value,
         onPrefixIconTap: () {
@@ -127,7 +128,7 @@ Widget cnfPasswordTextFieldSignUp(SignUpIosController controller) {
         },
         controller: controller.cnfPasswordController,
         // fillColor: Colors.white,
-        hintText: "Enter Confirm Password",
+        hintText: "Enter confirm password",
         suffixImageShow: true,
         obscureTextPass: controller.obscureTextPass2.value,
         onPrefixIconTap: () {
@@ -151,7 +152,18 @@ Widget connectWalletBtnSignupEmail(SignUpIosController controller) {
   return CustomButton(
     buttonText: "SUBMIT",
     onTap: () async {
-      await controller.signupBtnClick();
+      // await controller.signupBtnClick();
+
+      await removeFocusTwo();
+      if (controller.signupformKey.currentState!.validate()) {
+        if (controller.referralIdController.text.isNotEmpty) {
+          await controller.signupBtnClick();
+        } else {
+          CommonMethod.showSignUpReferralConfirm(() async {
+            await controller.signupBtnClick();
+          }, Get.context!);
+        }
+      }
     },
   );
 }

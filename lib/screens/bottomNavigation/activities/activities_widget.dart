@@ -25,14 +25,14 @@ Widget dailyStepsDetails(ActivitiesController controller) {
             ),
             sizedboxheight(10.h),
             Text(
-              "Burned ~${controller.activityWeekMonthModel.value.calloryBurn} Cal",
+              "Burned ~ ${controller.activityWeekMonthModel.value.calloryBurn} Cal",
               style: StyleUtility.ts14white400Soro.copyWith(
                 color: ColorUtility.color999999,
               ),
             ),
             sizedboxheight(10.h),
             Text(
-              "Goal:     ${controller.activityWeekMonthModel.value.totalGoal} Steps/day",
+              "Goal : ${controller.activityWeekMonthModel.value.totalGoal} Steps/day",
               style: StyleUtility.ts14white400Soro.copyWith(
                 color: ColorUtility.color999999,
               ),
@@ -93,16 +93,20 @@ Widget tabRowactivity(ActivitiesController controller) {
               //     : ColorUtility.color999999
               //         .withOpacity(0.10), // Non-selected color
             ),
-            child: Text(
-              "Week",
-              style: StyleUtility.soraRegularWhiteTextStyle.copyWith(
-                  fontSize: 14.sp,
-                  fontWeight: FontWeight.w600,
-                  color: controller.tabSelected.value == ActivityTab.week
-                      ? ColorUtility.whiteColor
-                      : ColorUtility.colorDBDBDB
-                          .withOpacity(0.9)), // Non-selected text style
-            ),
+            child: Obx(() {
+              return Text(
+                // 'Current Week: ${controller.weekOfMonth}',
+
+                "Week",
+                style: StyleUtility.soraRegularWhiteTextStyle.copyWith(
+                    fontSize: 14.sp,
+                    fontWeight: FontWeight.w600,
+                    color: controller.tabSelected.value == ActivityTab.week
+                        ? ColorUtility.whiteColor
+                        : ColorUtility.colorDBDBDB
+                            .withOpacity(0.9)), // Non-selected text style
+              );
+            }),
           ),
         ),
       ),
@@ -157,9 +161,22 @@ Widget barChart(ActivitiesController controller) {
           borderRadius: BorderRadius.circular(16.0),
           gradient: LinearGradient(colors: ColorUtility.borderButtonColor)),
       child: Column(
+        // crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           flBarColumnChartWidget(controller),
           sizedboxheight(10),
+          Obx(
+            () {
+              return Text(
+                controller.tabSelected.value == ActivityTab.week
+                    ? "Week Count : ${controller.weekOfYear}"
+                    : "Year : ${controller.currentYear.year}",
+                style: StyleUtility.ts12white400Soro
+                    .copyWith(color: ColorUtility.color999999, fontSize: 10.sp),
+              );
+            },
+          ),
+          // sizedboxheight(10),
           Divider(
             color: ColorUtility.color999999.withOpacity(0.20),
           ),
@@ -217,8 +234,8 @@ Widget highestRecordList(ActivitiesController controller) {
         children: [
           Text(
             controller.tabSelected.value == ActivityTab.week
-                ? "Highest Single week record"
-                : "Highest Single month record",
+                ? "Highest single week record"
+                : "Highest single month record",
             style: StyleUtility.ts12white400Soro
                 .copyWith(color: ColorUtility.color999999),
           ),

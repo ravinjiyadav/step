@@ -2,6 +2,7 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:path/path.dart';
+import 'package:step_app/logger/app_logger.dart';
 import 'package:step_app/models/user_profile_model.dart';
 import 'package:step_app/networking/network_calls.dart';
 import 'package:step_app/routes/app_routes.dart';
@@ -12,7 +13,6 @@ import 'package:step_app/widgets/imagepicker/image_picker_controller.dart';
 import 'package:dio/dio.dart' as dio;
 import 'package:mime/mime.dart';
 import 'package:http_parser/http_parser.dart';
-
 import '../../../networking/common_show_dialogs.dart';
 
 class EditProfileController extends GetxController {
@@ -21,7 +21,6 @@ class EditProfileController extends GetxController {
   @override
   void onInit() {
     super.onInit();
-
     getUserProfileDataApi();
   }
 
@@ -50,6 +49,7 @@ class EditProfileController extends GetxController {
   }
 
   RxString oldEmail = ''.obs;
+  // RxString countryName = ''.obs;
 
   initializeUserData() {
     firstNameController.text = userProfileData.value.firstName;
@@ -57,12 +57,14 @@ class EditProfileController extends GetxController {
     emailController.text = userProfileData.value.email;
     oldEmail.value = userProfileData.value.email;
     bioController.text = userProfileData.value.bio;
+    countryName.text = userProfileData.value.countryName;
   }
 
   GlobalKey<FormState> profileformKey = GlobalKey();
   TextEditingController firstNameController = TextEditingController();
   TextEditingController lastNameController = TextEditingController();
   TextEditingController emailController = TextEditingController();
+  TextEditingController countryName = TextEditingController();
 
   TextEditingController bioController = TextEditingController();
 
@@ -82,6 +84,8 @@ class EditProfileController extends GetxController {
     isLoading.value = false;
   }
 
+  RxBool isProfileLoading = false.obs;
+
   // update btn click
   Future<void> updateBtnClick() async {
     if (!profileformKey.currentState!.validate()) return;
@@ -97,14 +101,14 @@ class EditProfileController extends GetxController {
           contentType: MediaType(mediaType[0], mediaType[1]));
     }
 
-    isLoading.value = false;
+    isProfileLoading.value = true;
 
     final UserController userController = Get.find();
     final Map<String, dynamic> rawData = {
       "user_id": userController.userData.value.userId,
       "first_name": firstNameController.text.trim(),
       "last_name": lastNameController.text.trim(),
-     // "bio": bioController.text.trim(),
+      // "bio": bioController.text.trim(),
       "profile_pic": multipartFileProfilePic ?? "",
       "old_profile_pic": userProfileData.value.profilePicName,
       "whichquerytorun": emailController.text == userProfileData.value.email
@@ -138,7 +142,7 @@ class EditProfileController extends GetxController {
     } else {
       showdialogApiError(res["msg"]);
     }
-    isLoading.value = false;
+    isProfileLoading.value = false;
   }
 
   GlobalKey<FormState> emailFormKey = GlobalKey();
@@ -146,7 +150,6 @@ class EditProfileController extends GetxController {
   RxBool getOtpLoading = false.obs;
 
   Future<void> getOtpBtnClick() async {
-
     await removeFocusTwo();
 
     if (!emailFormKey.currentState!.validate()) return;
@@ -160,8 +163,8 @@ class EditProfileController extends GetxController {
 
     if (res["success"]) {
       CommonMethod.showSuccessToast(msg: res["msg"]);
-      Routes.otpEnterForVerifyScreen(emailController.text.trim()).then((value){
-        if(value == true){
+      Routes.otpEnterForVerifyScreen(emailController.text.trim()).then((value) {
+        if (value == true) {
           getUserProfileDataApi();
         }
       });

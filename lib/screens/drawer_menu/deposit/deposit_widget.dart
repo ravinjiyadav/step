@@ -55,7 +55,7 @@ Widget depositContainer(DepositController controller) {
 Widget ownerAddress(DepositController controller) {
   return SimpleTextField(
     controller: controller.ownerAddressController,
-    hintText: 'Enter  Address',
+    hintText: 'Enter  address',
     inputTextHeader: "Owner Address",
     validators: validateAddressWallet,
   );
@@ -64,7 +64,7 @@ Widget ownerAddress(DepositController controller) {
 Widget connectedAddress(DepositController controller) {
   return SimpleTextField(
     controller: controller.connectedAddressController,
-    hintText: 'Enter  Address',
+    hintText: 'Enter  address',
     inputTextHeader: "Connected Address",
     validators: validateAddressWallet,
   );
@@ -116,7 +116,7 @@ Widget amountField(DepositController controller) {
                   filled: true,
                   fillColor: Colors.transparent,
                   hintStyle: StyleUtility.hintTextStyle,
-                  hintText: "Enter Amount",
+                  hintText: "Enter amount",
                   // label: Text(hintText),
                   labelStyle: StyleUtility.hintTextStyle,
                   suffixIcon: InkWell(

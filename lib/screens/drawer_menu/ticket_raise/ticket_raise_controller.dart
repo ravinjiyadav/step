@@ -17,6 +17,8 @@ class TicketRaiseController extends GetxController {
   // ------------- Tab ---------
   RxInt tabCurrentIndex = 0.obs;
 
+  RxBool termCondCheckBox = true.obs;
+
   // -------------- get ticket api -------------
   @override
   void onInit() {
@@ -97,8 +99,23 @@ class TicketRaiseController extends GetxController {
     isLoadingVideo.value = false;
   }
 
+  Future<bool> checkTerCondition() async {
+    if (termCondCheckBox.value == false) {
+      CommonMethod.showSuccessToast(
+          msg: "Please check the Terms & Condition", isSuccess: false);
+      return true;
+    }
+    return false;
+  }
+
   Future<void> submitBtnClick() async {
     if (!formKey.currentState!.validate()) return;
+
+    bool isDisable = await checkTerCondition();
+    if (isDisable) {
+      return;
+    }
+
     var imagePart = await getMultiPartFile(imagePath.value) ?? "";
     var videoPart = await getMultiPartFile(videoPath.value) ?? "";
 

@@ -7,6 +7,7 @@ class MatchingBonusTeamModel {
   String _email = '';
   String _createdAt = '';
   String _referredBy = '';
+  String _userPurchase = '';
 
   MatchingBonusTeamModel();
 
@@ -15,12 +16,14 @@ class MatchingBonusTeamModel {
     _email = apiPeramString(data['email']);
     _createdAt = apiPeramString(data['created_at']);
     _referredBy = apiPeramString(data['referred_by']);
+    _userPurchase = apiPeramString(data['user_purchase']);
   }
 
   int get id => _id;
   String get email => _email;
   String get createdAt => _createdAt;
   String get referredBy => _referredBy;
+  String get userPurchase => _userPurchase;
 }
 
 // node list
@@ -68,6 +71,7 @@ class MatchingBonusHistoryModel {
   String _referralPercent = '';
   String _description = '';
   int? _packageplanid;
+  String? _uniqueid;
   String _datetime = '';
   String _name = '';
   String _user = '';
@@ -81,6 +85,7 @@ class MatchingBonusHistoryModel {
     _referralPercent = apiPeramString(data['referralPercent']);
     _description = apiPeramString(data['description']);
     _packageplanid = apiPeramInt(data['packageplanid']);
+    _uniqueid = apiPeramString(data['uniqueid']);
     _datetime = apiPeramString(data['datetime']);
     _name = apiPeramString(data['name']);
     _user = apiPeramString(data['user']);
@@ -92,6 +97,7 @@ class MatchingBonusHistoryModel {
   String get referralPercent => _referralPercent;
   String get description => _description;
   int? get packageplanid => _packageplanid;
+  String? get uniqueid => _uniqueid;
   String get datetime => _datetime;
   String get name => _name;
   String get user => _user;

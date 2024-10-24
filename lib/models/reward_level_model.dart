@@ -5,6 +5,8 @@ class RewardLevelModel {
   String _level = '';
   String _percent = '';
   String _datetime = '';
+  String _date = '';
+  String _count = '';
   String _uniqueid = '';
 
   RewardLevelModel();
@@ -14,6 +16,9 @@ class RewardLevelModel {
     _level = apiPeramString(data['level']);
     _percent = apiPeramString(data['percent']);
     _datetime = dateTimeFormatedDMMHHMMAm(data['date']);
+    _date = apiPeramString(data['date']);
+    _date = apiPeramString(data['date']);
+    _count = apiPeramString(data['count']);
     _uniqueid = apiPeramString(data['uniqueId']);
   }
 
@@ -21,5 +26,7 @@ class RewardLevelModel {
   String get level => _level;
   String get percent => _percent;
   String get datetime => _datetime;
+  String get date => _date;
+  String get count => _count;
   String get uniqueid => _uniqueid;
 }

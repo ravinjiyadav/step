@@ -26,15 +26,6 @@ class DrawerMenuScreen extends StatelessWidget {
       body: SingleChildScrollView(
         child: Column(
           children: [
-            //tempr
-            DrawerTileWidget(
-              title: "Rate App",
-              image: ImageUtility.eventsIcon,
-              onTap: () {
-                controller.openStoreListing();
-                // controller.askForReview();
-              },
-            ),
 
             DrawerTileWidget(
               title: "Events",
@@ -190,21 +181,33 @@ class DrawerMenuScreen extends StatelessWidget {
                 Routes.faqScreen();
               },
             ),
-            deviceTypeIsIos()
-                ? DrawerTileWidget(
+            // deviceTypeIsIos()
+            //     ?
+            DrawerTileWidget(
                     title: "Change Password",
                     image: ImageUtility.changePasswordIcon,
                     onTap: () {
                       Routes.changePasswordScreen();
                     },
                   )
-                : Container(),
+
+               // : Container()
+             ,
 
             DrawerTileWidget(
               title: "Delete Account Request",
               image: ImageUtility.deleteRequestIcon,
               onTap: () {
                 controller.deleteAccountApi();
+              },
+            ),
+
+            //tempr
+            DrawerTileWidget(
+              title: "Rating & Review",
+              image: ImageUtility.ratingIcon,
+              onTap: () {
+                controller.openStoreListing();
               },
             ),
             DrawerTileWidget(

@@ -39,7 +39,7 @@ Widget emailTextFieldLogin(LoginIosController controller) {
       validators: validateEmail,
       controller: controller.emailController,
       // fillColor: Colors.white,
-      hintText: "Enter your Email Address");
+      hintText: "Enter your email address");
 }
 
 Widget passwordTextFieldLoginEmail(LoginIosController controller) {
@@ -47,7 +47,7 @@ Widget passwordTextFieldLoginEmail(LoginIosController controller) {
         inputTextHeader: "Password",
         validators: validaterequiredPass,
         controller: controller.passwordController,
-        hintText: "Enter Password",
+        hintText: "Enter password",
         suffixImageShow: true,
         obscureTextPass: controller.obscureTextPass.value,
         onPrefixIconTap: () {
@@ -81,7 +81,7 @@ Widget newUserRegister() {
   return RichText(
     textAlign: TextAlign.center,
     text: TextSpan(
-      text: "New Users? ",
+      text: "New User? ",
       style: StyleUtility.soraRegularWhiteTextStyle.copyWith(
         fontSize: TextSizeUtility.textSize13.sp,
       ),
@@ -116,8 +116,11 @@ Widget forgotpasswordBtn() {
         child: Text(
           'Forgot Password?',
           style: StyleUtility.ts14white400Soro.copyWith(
-              // color: ColorUtility.color5C65E1,
-              ),
+            decoration: TextDecoration.underline,
+            color: ColorUtility.color5C65E1,
+            decorationColor: ColorUtility.color5C65E1,
+            // color: ColorUtility.color5C65E1,
+          ),
         )),
   );
 }

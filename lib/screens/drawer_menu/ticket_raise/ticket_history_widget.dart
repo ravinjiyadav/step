@@ -5,6 +5,7 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
 import 'package:step_app/models/ticket_raised_history_model.dart';
 import 'package:step_app/routes/app_routes.dart';
+import 'package:step_app/screens/drawer_menu/help%20support/help_and_support_widgets.dart';
 import 'package:step_app/screens/drawer_menu/ticket_raise/ticket_raise_controller.dart';
 import 'package:step_app/utilities/color_utility.dart';
 import 'package:step_app/utilities/const_funtions.dart';
@@ -221,7 +222,7 @@ Widget chatSupportBtn(
             sizedboxWidth(7),
 
             GradientText(
-              'Chat Support',
+              'Chat',
               style: StyleUtility.soraRegular2F3034TextStyle
                   .copyWith(fontSize: 17.sp),
               gradient: const LinearGradient(colors: [
@@ -261,9 +262,10 @@ Widget closeTicketBtn(
     children: [
       TextButton(
         onPressed: () async {
+          //  await controller.closeTicketApi(data.ticketNumber);
+          //   controller.refreshPage();
+          await closeTicketDialog(controller, data);
           //  await Routes.chatScreen(data.ticketNumber, data.isChatSupportClosed);
-          await controller.closeTicketApi(data.ticketNumber);
-          controller.refreshPage();
         },
         style: TextButton.styleFrom(
             padding: EdgeInsets.zero,
@@ -272,20 +274,22 @@ Widget closeTicketBtn(
             alignment: Alignment.centerLeft),
         child: Row(
           mainAxisAlignment: MainAxisAlignment.center,
+          mainAxisSize: MainAxisSize.min,
           children: [
             // badgeIconChatWidget(),
-            Icon(Icons.close, size: 23.sp),
-            sizedboxWidth(7),
+            Icon(
+              Icons.close,
+              size: 23.sp,
+              color: ColorUtility.colorFC2E2E,
+            ),
+            SizedBox(
+              width: 7.w,
+            ),
 
-            GradientText(
+            Text(
               'Close Ticket',
               style: StyleUtility.soraRegular2F3034TextStyle
-                  .copyWith(fontSize: 17.sp),
-              gradient: const LinearGradient(colors: [
-                Color(0xFF53CFD2),
-                Color(0xFFC8219C),
-                Color(0xFF5C65E1),
-              ]),
+                  .copyWith(fontSize: 15.sp, color: ColorUtility.colorFC2E2E),
             ),
           ],
         ),

@@ -109,7 +109,7 @@ class LoginScreen extends StatelessWidget {
                           BlacktextField(
                             title: "Email",
                             controller: controller.emailController,
-                            hintText: "Enter your Email",
+                            hintText: "Enter your email",
                             validators: validateEmail,
                             enabledBorderColor: ColorUtility.color202020,
                             focusedBorderColor: ColorUtility.color202020,

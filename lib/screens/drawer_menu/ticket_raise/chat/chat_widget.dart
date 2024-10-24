@@ -54,6 +54,8 @@ Widget messageViewBox(
                           child:
                               cachedNetworkImageCustom(message.file, fit: true))
                       : SizedBox(),
+
+                  message.message != "" ?
                   Container(
                       constraints: BoxConstraints(maxWidth: getWidth(0.8)),
                       decoration: BoxDecoration(
@@ -118,7 +120,7 @@ Widget messageViewBox(
                               decorationThickness: 1.5.sp),
                           options: LinkifyOptions(humanize: false),
                         ),
-                      )),
+                      )):SizedBox(),
                   sizedboxheight(5.0),
                   Text(
                     message.datetime,

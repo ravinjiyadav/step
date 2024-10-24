@@ -3,6 +3,7 @@ import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
+import 'package:step_app/logger/app_logger.dart';
 import 'package:step_app/screens/drawer_menu/edit_profile/edit_profile_controller.dart';
 import 'package:step_app/screens/drawer_menu/edit_profile/edit_profile_widget.dart';
 import 'package:step_app/utilities/color_utility.dart';
@@ -28,105 +29,131 @@ class _EditProfileScreenState extends State<EditProfileScreen> {
   void initState() {
     super.initState();
     controller.getUserProfileDataApi();
+    AppLogger.logD("Image path is ${controller.selectImagePath.value}");
   }
+
   @override
   Widget build(BuildContext context) {
     return GestureDetector(
-      onTap: () {
-        removeFocusTwo();
-      },
-      child: Scaffold(
+        onTap: () {
+          removeFocusTwo();
+        },
+        child: Scaffold(
           backgroundColor: ColorUtility.bgColor,
           appBar: appbarOnlyTitleCenter("Edit Profile",
               centerTitle: false, isBackBtnShow: true),
-          body: Obx(() => controller.isLoadingPage.value ?
-          Center(child: circleProgressIndCustom(),):
+          body: Obx(() => controller.isLoadingPage.value
+              ? Center(
+                  child: circleProgressIndCustom(),
+                )
+              : SafeArea(
+                  child: SingleChildScrollView(
+                      child: Padding(
+                          padding: EdgeInsets.symmetric(horizontal: 16.w),
+                          child: Column(
+                              crossAxisAlignment: CrossAxisAlignment.start,
+                              children: [
+                                profileContainer(controller),
+                                sizedboxheight(16),
+                                Form(
+                                  key: controller.profileformKey,
+                                  child: Container(
+                                    width: getWidth(),
+                                    padding: EdgeInsets.symmetric(
+                                        horizontal: 16.w, vertical: 16.h),
+                                    decoration: BoxDecoration(
+                                        borderRadius:
+                                            BorderRadius.circular(16.r),
+                                        image: decorationAssetImage(
+                                            ImageUtility.signupBg)),
+                                    child: Column(
+                                      children: [
+                                        sizedboxheight(5),
+                                        firstNameTextFieldEditProfile(
+                                            controller),
+                                        sizedboxheight(10),
+                                        lastNameTextFieldEditProfile(
+                                            controller),
+                                        sizedboxheight(10),
+                                        countryNameField(controller),
+                                        sizedboxheight(10),
+                                        Form(
+                                            key: controller.emailFormKey,
+                                            child: emailTextFieldEditProfile(
+                                                controller)),
+                                        sizedboxheight(10),
 
+                                        // Obx(() => noteTextWidget(
+                                        //     'Note',
+                                        //     controller.userProfileData.value
+                                        //             .editEmailEnable
+                                        //         ? 'You have one chance to change or correct your email id.'
+                                        //         : "You Can not change your email id.")),
 
-          SafeArea(
-              child: SingleChildScrollView(
-                  child: Padding(
-                      padding: EdgeInsets.symmetric(horizontal: 16.w),
-                      child: Column(
-                          crossAxisAlignment: CrossAxisAlignment.start,
-                          children: [
-                            profileContainer(controller),
-                            sizedboxheight(16),
-                            Form(
-                              key: controller.profileformKey,
-                              child: Container(
-                                width: getWidth(),
-                                padding: EdgeInsets.symmetric(
-                                    horizontal: 16.w, vertical: 16.h),
-                                decoration: BoxDecoration(
-                                    borderRadius: BorderRadius.circular(16.r),
-                                    image: decorationAssetImage(
-                                        ImageUtility.signupBg)),
-                                child: Column(
-                                  children: [
-                                    sizedboxheight(5),
-                                    firstNameTextFieldEditProfile(controller),
-                                    sizedboxheight(10),
-                                    lastNameTextFieldEditProfile(controller),
-                                    sizedboxheight(10),
-                                    Form(
-                                        key: controller.emailFormKey,
-                                        child: emailTextFieldEditProfile(controller)),
-                                    sizedboxheight(10),
-
-                                    // Obx(() => noteTextWidget(
-                                    //     'Note',
-                                    //     controller.userProfileData.value
-                                    //             .editEmailEnable
-                                    //         ? 'You have one chance to change or correct your email id.'
-                                    //         : "You Can not change your email id.")),
-
-                                    controller.userProfileData.value
-                                                .isEmailVerify? SizedBox():
-                                    Container(
-                                      alignment: Alignment.centerRight,
-                                      child: Container(
-                                          height: 44.h,
-                                          decoration: BoxDecoration(
-                                            gradient: const LinearGradient(colors: ColorUtility.blueGradientColor),
-                                            borderRadius: BorderRadius.circular(8),
-                                          ),
-                                          child: MaterialButton(
-                                            onPressed: () {
-                                              controller.getOtpBtnClick();
-
-                                            },
-                                            child: Padding(
-                                              padding: EdgeInsets.symmetric(horizontal: 10.w),
-                                              child: Text(
-                                                "Get OTP",
-                                                maxLines: 1,
-                                                style: StyleUtility.soraRegularWhiteTextStyle
-                                                    .copyWith(fontSize: TextSizeUtility.textSize14.sp),
+                                        controller.userProfileData.value
+                                                .isEmailVerify
+                                            ? SizedBox()
+                                            : Container(
+                                                alignment:
+                                                    Alignment.centerRight,
+                                                child: Container(
+                                                    height: 44.h,
+                                                    decoration: BoxDecoration(
+                                                      gradient: const LinearGradient(
+                                                          colors: ColorUtility
+                                                              .blueGradientColor),
+                                                      borderRadius:
+                                                          BorderRadius.circular(
+                                                              8),
+                                                    ),
+                                                    child: MaterialButton(
+                                                      onPressed: () {
+                                                        controller
+                                                            .getOtpBtnClick();
+                                                      },
+                                                      child: Padding(
+                                                        padding: EdgeInsets
+                                                            .symmetric(
+                                                                horizontal:
+                                                                    10.w),
+                                                        child: Text(
+                                                          "Get OTP",
+                                                          maxLines: 1,
+                                                          style: StyleUtility
+                                                              .soraRegularWhiteTextStyle
+                                                              .copyWith(
+                                                                  fontSize:
+                                                                      TextSizeUtility
+                                                                          .textSize14
+                                                                          .sp),
+                                                        ),
+                                                      ),
+                                                    )),
                                               ),
-                                            ),
-                                          )),
+
+                                        // sizedboxheight(10),
+                                        // bioTextFieldEditProfile(controller),
+                                      ],
                                     ),
-
-
-
-
-
-                                    // sizedboxheight(10),
-                                    // bioTextFieldEditProfile(controller),
-                                  ],
+                                  ),
                                 ),
-                              ),
-                            ),
-                            sizedboxheight(16),
-                            CustomButton(
-                              buttonText: "Update",
-                              onTap: () {
-                                controller.updateBtnClick();
-                              },
-                            ),
-                            sizedboxheight(16),
-                          ]))))),)
-    );
+                                sizedboxheight(16),
+                                Obx(() =>
+                                CustomButton(
+                                  isLoading: controller.isProfileLoading.value,
+                                  buttonText: "Update",
+                                  onTap: () {
+                                    controller.updateBtnClick();
+                                  },
+                                ),),
+                                sizedboxheight(16),
+                              ]))))),
+        ));
+  }
+
+  @override
+  void dispose() {
+    super.dispose();
+    controller.selectImagePath.value = "";
   }
 }

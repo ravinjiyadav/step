@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
+import 'package:step_app/logger/app_logger.dart';
 import 'package:step_app/models/withdraw_model.dart';
 import 'package:step_app/networking/network_calls.dart';
 import 'package:step_app/networking/uitil_function.dart';
@@ -141,16 +142,16 @@ class WithdrawController extends GetxController {
     }
 
     // ---- check is verify email -----------
-    // bool checkIsEmailVerifed = await checkIsEmailVerify();
-    // printDebugCustom('checkIsEmailVerifed-->$checkIsEmailVerifed');
-    // if (checkIsEmailVerifed == false) {
-    //   bool emailVerifyProcessStartNow = await showdialogEmailNotVerified();
-    //
-    //   if (emailVerifyProcessStartNow == true) {
-    //     Routes.emailEnterForVerifyScreen();
-    //   }
-    //   return;
-    // }
+    bool checkIsEmailVerifed = await checkIsEmailVerify();
+    printDebugCustom('checkIsEmailVerifed-->$checkIsEmailVerifed');
+    if (checkIsEmailVerifed == false) {
+      bool emailVerifyProcessStartNow = await showdialogEmailNotVerified();
+
+      // if (emailVerifyProcessStartNow == true) {
+      //   Routes.emailEnterForVerifyScreen();
+      // }
+      return;
+    }
     // ------------------------------------------
 
     isWithdrawLoading.value = true;

@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get_state_manager/src/rx_flutter/rx_obx_widget.dart';
 import 'package:path/path.dart';
+import 'package:step_app/routes/app_routes.dart';
 import 'package:step_app/screens/drawer_menu/ticket_raise/ticket_raise_controller.dart';
 import 'package:step_app/utilities/color_utility.dart';
 import 'package:step_app/utilities/const_funtions.dart';
@@ -11,6 +12,7 @@ import 'package:step_app/utilities/style_utility.dart';
 import 'package:step_app/utilities/text_size_utility.dart';
 import 'package:step_app/utilities/textfield.dart';
 import 'package:step_app/widgets/buttons/custom_button.dart';
+import 'package:step_app/widgets/checkbox.dart';
 import 'package:step_app/widgets/no_data_found.dart';
 import 'package:step_app/widgets/textfield/message_textfield.dart';
 import 'package:step_app/widgets/textfield/validations_field.dart';
@@ -34,7 +36,7 @@ Widget generateTicketFormWidget(TicketRaiseController controller) {
             //       fontSize: TextSizeUtility.textSize24.sp,
             //     )),
 
-            ticketRule(),
+            // ticketRule(),
 
             SizedBox(height: 12.h),
             titleTextFieldTicketWidget(controller),
@@ -46,6 +48,31 @@ Widget generateTicketFormWidget(TicketRaiseController controller) {
             SizedBox(height: 15.h),
             videoUploadTicketWidget(controller),
             SizedBox(height: 15.h),
+
+            Row(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                checkboxCustom(controller.termCondCheckBox),
+                sizedboxWidth(8.0),
+                InkWell(
+                  onTap: () {
+                    // Routes.ticketTermConditionScreen();
+                    Routes.ticketSupportTermConditionWebViewScreen();
+                  },
+                  child: Text(
+                    "Terms & Conditions",
+                    style: StyleUtility.soraRegularWhiteTextStyle.copyWith(
+                      fontSize: TextSizeUtility.textSize13.sp,
+                      decoration: TextDecoration.underline,
+                      color: ColorUtility.color5C65E1,
+                      decorationColor: ColorUtility.color5C65E1,
+                    ),
+                  ),
+                )
+              ],
+            ),
+
+            SizedBox(height: 25.h),
             submitBtnTicket(controller),
             SizedBox(height: 15.h),
           ],
@@ -61,7 +88,7 @@ Widget titleTextFieldTicketWidget(TicketRaiseController controller) {
     star: true,
     validators: validateTitlerequired,
     controller: controller.titleController,
-    hintText: "Enter Title",
+    hintText: "Enter title",
   );
 }
 
@@ -309,15 +336,18 @@ Widget ticketRule() {
       SizedBox(
         height: 15.h,
       ),
-
-      ticketRuleText("1. All tickets awaiting user response will be automatically closed after 24 hours of user inactivity."),
+      ticketRuleText(
+          "1. All tickets awaiting user response will be automatically closed after 24 hours of user inactivity."),
       SizedBox(
         height: 7.h,
       ),
-      ticketRuleText("2. Please avoid creating duplicate or multiple tickets for the same issue, as they will be automatically closed."),
+      ticketRuleText(
+          "2. Please avoid creating duplicate or multiple tickets for the same issue, as they will be automatically closed."),
       SizedBox(
         height: 7.h,
-      ),ticketRuleText("3. Only technical issue tickets will be addressed and resolved by the support team. Kindly ensure that each ticket provides complete details of the technical problem faced in the app. Non-technical matters like LDP or general inquiries will not be handled through support tickets."),
+      ),
+      ticketRuleText(
+          "3. Only technical issue tickets will be addressed and resolved by the support team. Kindly ensure that each ticket provides complete details of the technical problem faced in the app. Non-technical matters like LDP or general inquiries will not be handled through support tickets."),
       SizedBox(
         height: 15.h,
       ),

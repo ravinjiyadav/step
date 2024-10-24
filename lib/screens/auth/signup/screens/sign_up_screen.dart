@@ -76,7 +76,7 @@ class _SignUpScreenState extends State<SignUpScreen> {
                             child: BlacktextField(
                               controller: controller.firstNameController,
                               title: "First Name",
-                              hintText: "First Name",
+                              hintText: "First name",
                               validators: validateFirstName,
                               enabledBorderColor: ColorUtility.color202020,
                               focusedBorderColor: ColorUtility.color202020,
@@ -90,7 +90,7 @@ class _SignUpScreenState extends State<SignUpScreen> {
                               controller: controller.lastNameController,
                               title: "Last Name",
                               validators: validateLastName,
-                              hintText: "Last Name",
+                              hintText: "Last name",
                               enabledBorderColor: ColorUtility.color202020,
                               focusedBorderColor: ColorUtility.color202020,
                               fillColor: ColorUtility.color202020,
@@ -247,7 +247,7 @@ Future<bool> showDialogForWithoutReferral(SignUpController controller) async {
             children: [
               Expanded(
                 child: Text(
-                    "Are you sure you want to register without referral?",
+                    "Are you sure you want to proceed with registration without a referral?",
                     textAlign: TextAlign.center,
                     style: StyleUtility.ts14white400Soro),
               ),

@@ -11,6 +11,8 @@ class RouteName {
   static const String howItWorkScreen = "/howItWorkScreen";
   static const String eventScreen = "/eventScreen";
   static const String rewardLevelShow = "/rewardLevelShow";
+  static const String loyaltyProgramDetailScreen =
+      "/loyaltyProgramDetailScreen";
   static const String referralSystemScreen = "/ReferralSystemScreen";
   static const String matchingBonusScreen = "/matchingBonusScreen";
   static const String editProfileScreen = "/editProfileScreen";
@@ -43,6 +45,8 @@ class RouteName {
       "/webViewScreen-termCondition";
   static const String privacyPolicyWebViewScreen =
       "/webViewScreenPrivacyPolicy";
+  static const String ticketSupportTermConditionWebViewScreen =
+      "/webViewScreenTicketTermsCondition";
 
   // phase 2
   static const String loginScreen = "/LoginScreen";
@@ -55,6 +59,7 @@ class RouteName {
   static const String signupMobileFieldOTPScreen =
       "/SignupMobileFieldOTPScreen";
   static const String signupQrCodeScreen = "/SignupQrCodeScreen";
+
   static const String challengerGroundScreen = "/ChallengerGroundScreen";
   static const String ongoingChallengeDetailScreen =
       "/OngoingChallengeDetailScreen";
@@ -63,4 +68,6 @@ class RouteName {
   static const String completedChallengeDetailScreen =
       "/CompletedChallengeDetailScreen";
   static const String viewTeamPerformanceScreen = "/ViewTeamPerformanceScreen";
+
+  static const String ticketTermConditionScreen = "/ticketTermConditionScreen";
 }

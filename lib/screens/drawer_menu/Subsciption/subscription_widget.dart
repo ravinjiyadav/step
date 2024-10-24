@@ -127,7 +127,7 @@ Widget subscriptionWidget(
                                   : '\$${mySubscriptionModel.priceUSD}'),
                           sizedboxheight(8.h),
                           commanDataContainerSubscription(
-                              "Unique NFT ID", mySubscriptionModel.uniqueId),
+                              "NFT ID", mySubscriptionModel.uniqueId),
                           sizedboxheight(8.h),
                           commanDataContainerSubscription(
                               "Price", "${mySubscriptionModel.priceMNT} MNT"),
