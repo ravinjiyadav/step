@@ -1,0 +1,62 @@
+import 'package:flutter/material.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:get/get.dart';
+import 'package:step_app/utilities/color_utility.dart';
+import 'package:step_app/utilities/const_funtions.dart';
+import 'package:step_app/utilities/style_utility.dart';
+import 'package:step_app/widgets/buttons/button.dart';
+
+class CommonDialogs{
+
+
+ static Future<bool> connectWalletDialog({required VoidCallback onConnect}) async {
+    final showPopUp = await showDialog(
+      context: Get.context!,
+      builder: (BuildContext context) {
+        return AlertDialog(
+          backgroundColor: ColorUtility.bgColor,
+          titlePadding: EdgeInsets.all(22.h).copyWith(bottom: 5.h),
+          contentPadding: EdgeInsets.all(16.h),
+          shape: RoundedRectangleBorder(borderRadius: borderRadiuscircular(8.r)),
+          content: SizedBox(
+            width: double.infinity,
+            child: Text("You have to connect your wallet.",
+                textAlign: TextAlign.center,
+                style: StyleUtility.ts14white400Soro),
+          ),
+          actionsAlignment: MainAxisAlignment.center,
+          actions: <Widget>[
+            Button(
+              onPressed: () async {
+                Get.back();
+                onConnect();
+
+              },
+              buttonName: 'Connect',
+              btnWidth: getWidth(0.23),
+              btnHeight: getHeight(0.045),
+              btnfontsize: 12.sp,
+              borderRadius: borderRadiuscircular(3.r),
+            ),
+            sizedboxWidth(10),
+            Button(
+              onPressed: () {
+                Navigator.of(context).pop(false);
+              },
+              buttonName: "Cancel",
+              btnWidth: getWidth(0.23),
+              btnHeight: getHeight(0.045),
+              btnfontsize: 12.sp,
+              borderRadius: borderRadiuscircular(3.r),
+            ),
+          ],
+        );
+      },
+    );
+
+    return showPopUp ?? false;
+  }
+
+
+
+}

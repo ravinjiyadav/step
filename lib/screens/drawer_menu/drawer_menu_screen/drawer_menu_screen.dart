@@ -2,13 +2,16 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
+import 'package:step_app/logger/app_logger.dart';
 import 'package:step_app/routes/app_routes.dart';
 import 'package:step_app/screens/drawer_menu/drawer_menu_screen/drawer_menu_controller.dart';
+import 'package:step_app/user_controller/user_controller.dart';
 import 'package:step_app/utilities/color_utility.dart';
 import 'package:step_app/utilities/common_method.dart';
 import 'package:step_app/utilities/const_funtions.dart';
 import 'package:step_app/utilities/image_utility.dart';
 import 'package:step_app/widgets/appbars/common_appbar.dart';
+import 'package:step_app/widgets/dialogs/common_dialog.dart';
 import 'drawer_menu_widgets.dart';
 
 class DrawerMenuScreen extends StatelessWidget {
@@ -26,7 +29,6 @@ class DrawerMenuScreen extends StatelessWidget {
       body: SingleChildScrollView(
         child: Column(
           children: [
-
             DrawerTileWidget(
               title: "Events",
               image: ImageUtility.eventsIcon,
@@ -53,6 +55,14 @@ class DrawerMenuScreen extends StatelessWidget {
               title: "Wallet",
               image: ImageUtility.walletIcon,
               onTap: () {
+                final UserController userController = Get.find();
+                if (userController.userData.value.bnbAddress == "") {
+                  CommonDialogs.connectWalletDialog(onConnect: () {
+                    controller.connectWalletBtnClick();
+                  });
+                  return;
+                }
+
                 Routes.walletScreen();
               },
             ),
@@ -184,15 +194,15 @@ class DrawerMenuScreen extends StatelessWidget {
             // deviceTypeIsIos()
             //     ?
             DrawerTileWidget(
-                    title: "Change Password",
-                    image: ImageUtility.changePasswordIcon,
-                    onTap: () {
-                      Routes.changePasswordScreen();
-                    },
-                  )
+              title: "Change Password",
+              image: ImageUtility.changePasswordIcon,
+              onTap: () {
+                Routes.changePasswordScreen();
+              },
+            )
 
-               // : Container()
-             ,
+            // : Container()
+            ,
 
             DrawerTileWidget(
               title: "Delete Account Request",
