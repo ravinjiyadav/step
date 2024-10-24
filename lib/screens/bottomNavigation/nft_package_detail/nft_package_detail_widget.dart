@@ -76,7 +76,7 @@ Widget nftDetailData(NFTDetailController controller) {
             "Capacity (Steps)", controller.packageData.value.capacity),
         sizedboxheight(8.h),
         commanDataContainer(
-            "Unique NFT ID", controller.packageData.value.uniqueNFTId),
+            "NFT ID", controller.packageData.value.uniqueNFTId),
         sizedboxheight(8.h),
         commanDataContainer("Per Day Reward",
             "${controller.packageData.value.rewardPercentPhase1}%"),

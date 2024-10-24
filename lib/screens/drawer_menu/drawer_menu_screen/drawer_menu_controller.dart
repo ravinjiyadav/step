@@ -60,6 +60,7 @@ class DrawerMenuController extends GetxController {
     //  ---- metamask ------
 
 
+   // CommonMethod.showLoadingDialog(Get.context!);
     isLoadingMeta.value = true;
     final CryptoController cryptoPaymentController = Get.find();
     String? metamaskAddress =
@@ -68,6 +69,7 @@ class DrawerMenuController extends GetxController {
     if (metamaskAddress == null) {
       CommonMethod.showSuccessToast(msg: "Please Re-connect", isSuccess: false);
       isLoadingMeta.value = false;
+    //  Get.back();
       return;
     }
 
@@ -75,6 +77,7 @@ class DrawerMenuController extends GetxController {
     encryptAESCryptoJS(metamaskAddress, DioAPI.encryptHashKey);
 
     isLoadingMeta.value = true;
+     CommonMethod.showLoadingDialog(Get.context!);
     final Map<String, dynamic> rawData = {"hash": encryptedHash};
 
     AppLogger.logD("Wallet address is ${metamaskAddress}");
