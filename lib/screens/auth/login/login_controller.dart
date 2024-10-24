@@ -28,8 +28,9 @@ class LoginController extends GetxController {
     isLoading.value = true;
 
     final Map<String, dynamic> rawData = {
-      "email": emailController.text.trim(),
+      "contact": emailController.text.trim(),
       "password": passwordController.text.trim(),
+      "contactMethod": "email",
     };
 
     final Map res = await NetworkCalls.loginApi(rawData);
