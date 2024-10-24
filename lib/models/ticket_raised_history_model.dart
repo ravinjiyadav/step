@@ -37,9 +37,11 @@ class TicketRaisedHistoryModel {
   bool get isChatSupportClosed => _status == 1 ? true : false;
   String get dateTime => getDateWithSplit(_dateTime);
   String get imageName => _image;
-  String get imageWithBasUrl => DioAPI.imageBaseURLContactUs + _image;
+ // String get imageWithBasUrl => DioAPI.imageBaseURLContactUs + _image;
+  String get imageWithBasUrl => DioAPI.imageBaseURLProfilePic + _image;
   String get videoName => _video;
-  String get videoWithBaseUrl => DioAPI.imageBaseURLContactUs + _video;
+//  String get videoWithBaseUrl => DioAPI.imageBaseURLContactUs + _video;
+  String get videoWithBaseUrl => DioAPI.imageBaseURLProfilePic + _video;
 }
 
 String getDateWithSplit(String dateTime) {
