@@ -43,7 +43,7 @@ Widget messageViewBox(
                   //             Image.asset(ImageUtility.walkersLoyaltyProgram))
                   //     : SizedBox(),
 
-                  message.me == false && message.file != ""
+                  message.me == false && message.file != "" && message.isFile == 1
                       ? Container(
                           constraints: BoxConstraints(maxWidth: getWidth(0.8)),
                           margin: EdgeInsets.only(

@@ -53,6 +53,16 @@ class UserController extends GetxController {
     Routes.bottomBarScreen();
   }
 
+  Future<void> setOnConnectWallet(String bnbAddress) async {
+    SharedPreferences pref = await SharedPreferences.getInstance();
+    final String userDataString = pref.getString("userData") ?? "{}";
+    final Map newData = jsonDecode(userDataString);
+    newData["bnb_address"] = bnbAddress;
+
+    await pref.setString('userData', jsonEncode(newData));
+    setvalueInVariable(newData, true);
+  }
+
   Future<void> setvalueInVariable(data, allreadyLogin) async {
     userData.value = UserModel.fromMap(data, allreadyLogin);
   }

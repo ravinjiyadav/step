@@ -8,6 +8,7 @@ class ChatMessageModel {
   String _message = '';
   String _datetime = '';
   String _file = '';
+  num _isFile = 0;
   num _userId = 0;
 
   ChatMessageModel();
@@ -19,6 +20,7 @@ class ChatMessageModel {
     _message = apiPeramString(data['message']);
     _datetime = getDateWithSplitChat(data['timestamp']);
     _file = apiPeramString(data['file']);
+    _isFile = apiPeramNumber(data['is_file']);
     _userId = apiPeramNumber(userId);
   }
 
@@ -35,6 +37,7 @@ class ChatMessageModel {
   String get datetime => _datetime;
 
   String get file => DioAPI.imageBaseURLProfilePic + _file;
+  num get isFile => _isFile;
 
   bool get me => userId == sender;
 }

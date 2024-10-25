@@ -75,7 +75,7 @@ class _ActivitiesScreenState extends State<ActivitiesScreen> {
                             tabRowactivity(controller),
                             sizedboxheight(20.0),
                             barChart(controller),
-                            sizedboxheight(10.0),
+                              sizedboxheight(10.0),
                             highestRecordList(controller)
                           ],
                         ),

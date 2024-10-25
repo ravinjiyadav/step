@@ -2,6 +2,7 @@ import 'package:get/get.dart';
 import 'package:in_app_review/in_app_review.dart';
 import 'package:step_app/logger/app_logger.dart';
 import 'package:step_app/networking/dio_api.dart';
+import 'package:step_app/networking/network_calls.dart';
 import 'package:step_app/user_controller/crypto_controller.dart';
 import 'package:step_app/user_controller/encrypt_hash.dart';
 import 'package:step_app/user_controller/user_controller.dart';
@@ -55,66 +56,43 @@ class DrawerMenuController extends GetxController {
 
   RxBool isLoadingMeta = false.obs;
 
-
   Future<void> connectWalletBtnClick() async {
     //  ---- metamask ------
 
-
-   // CommonMethod.showLoadingDialog(Get.context!);
     isLoadingMeta.value = true;
     final CryptoController cryptoPaymentController = Get.find();
     String? metamaskAddress =
-    await cryptoPaymentController.metamaskConnect(isLoadingMeta);
+        await cryptoPaymentController.metamaskConnect(isLoadingMeta);
 
     if (metamaskAddress == null) {
       CommonMethod.showSuccessToast(msg: "Please Re-connect", isSuccess: false);
       isLoadingMeta.value = false;
-    //  Get.back();
+      //  Get.back();
       return;
     }
 
     String encryptedHash =
-    encryptAESCryptoJS(metamaskAddress, DioAPI.encryptHashKey);
+        encryptAESCryptoJS(metamaskAddress, DioAPI.encryptHashKey);
 
     isLoadingMeta.value = true;
-     CommonMethod.showLoadingDialog(Get.context!);
-    final Map<String, dynamic> rawData = {"hash": encryptedHash};
+    // final Map<String, dynamic> rawData = {"hash": encryptedHash};
+    final Map<String, dynamic> rawData = {"bnb_address": metamaskAddress};
 
     AppLogger.logD("Wallet address is ${metamaskAddress}");
     AppLogger.logD("Wallet address encryptedHash ${encryptedHash}");
 
-    ///TODO api code add update
-    // final Map res = await NetworkCalls.applogin(rawData);
-    //
-    // if (res["success"]) {
-    //   final UserController userController = Get.find();
-    //   await userController.setUserData(res['data'] ?? {});
-    //
-    //   var records = res["data"]["logs"];
-    //   DatabaseHelper databaseHelper = DatabaseHelper();
-    //
-    //   await databaseHelper.insertAllRecordsOnLogin(records);
-    //
-    //   if (userController.userData.value.countryId == -1 ||
-    //       userController.userData.value.countryId == 0) {
-    //     Routes.selectCountryScreen();
-    //     isLoadingMeta.value = false;
-    //     return;
-    //   }
-    //
-    //   CommonMethod.showSuccessToast(msg: "Successfully logged in");
-    //
-    //   Routes.bottomBarScreen();
-    //   resetVariable();
-    // } else {
-    //   // user not register
-    //
-    //   showdialogApiError(res["msg"] ?? "");
-    // }
+    final Map res = await NetworkCalls.addressUpdate(rawData);
+
+    if (res["success"]) {
+      final UserController userController = Get.find();
+      await userController.setOnConnectWallet(metamaskAddress);
+    } else {
+      // user not register
+
+      showdialogApiError(res["msg"] ?? "");
+    }
 
     AppLogger.logD("Step last");
     isLoadingMeta.value = false;
   }
-
-
 }

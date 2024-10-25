@@ -18,7 +18,7 @@ import 'dio_api.dart';
 class NetworkCalls {
   static final UserController _userController = Get.find();
   static final ConnectivityPlusController connectivityPlusController =
-      Get.find();
+  Get.find();
 
   static Future<void> isSesssionExpired(Response res) async {
     bool isSessionExpire = false;
@@ -36,16 +36,16 @@ class NetworkCalls {
 
   static Future<dynamic> getRequest(String path,
       {Map<String, dynamic>? queryParameter,
-      CancelToken? cancelToken,
-      bool isPrint = true,
-      int baseUrl = 1}) async {
+        CancelToken? cancelToken,
+        bool isPrint = true,
+        int baseUrl = 1}) async {
     Map res = {
       "success": false,
       "msg": "Something went wrong, please try again later!!!",
     };
     try {
       bool internetConnected =
-          await connectivityPlusController.checkInternetConnection();
+      await connectivityPlusController.checkInternetConnection();
 
       if (internetConnected == false) {
         return {
@@ -54,7 +54,7 @@ class NetworkCalls {
         };
       }
       final Dio? dio =
-          baseUrl == 1 ? DioAPI.getDioInstance() : DioAPI.getDioInstance2();
+      baseUrl == 1 ? DioAPI.getDioInstance() : DioAPI.getDioInstance2();
 
       final Response response = await dio!.get(
         path,
@@ -74,16 +74,22 @@ class NetworkCalls {
         printDebugCustom(
             'get jwt token ==>${_userController.userData.value.jwtToken}');
         printDebugCustom(
-            'get api path ===> ${baseUrl == 1 ? DioAPI.baseURL1 : DioAPI.baseURL2}$path, peram ==>$queryParameter, response ===> ${response.data}');
+            'get api path ===> ${baseUrl == 1 ? DioAPI.baseURL1 : DioAPI
+                .baseURL2}$path, peram ==>$queryParameter, response ===> ${response
+                .data}');
       } else {
         printDebugCustom(
-            ' get api run in loop path ===> ${baseUrl == 1 ? DioAPI.baseURL1 : DioAPI.baseURL2}$path,');
+            ' get api run in loop path ===> ${baseUrl == 1
+                ? DioAPI.baseURL1
+                : DioAPI.baseURL2}$path,');
       }
 
       res = response.data;
     } catch (err) {
       printDebugCustom(
-          'eroor print ==> get api path ===> ${DioAPI.baseURL1}$path, queryParameters ==>$queryParameter, err ==>${err.toString()}');
+          'eroor print ==> get api path ===> ${DioAPI
+              .baseURL1}$path, queryParameters ==>$queryParameter, err ==>${err
+              .toString()}');
       return res;
     }
 
@@ -92,10 +98,10 @@ class NetworkCalls {
 
   static Future<dynamic> postRequest(String path,
       {Map<String, dynamic>? queryParam,
-      dynamic perms,
-      CancelToken? cancelToken,
-      bool isPrint = true,
-      int baseUrl = 1}) async {
+        dynamic perms,
+        CancelToken? cancelToken,
+        bool isPrint = true,
+        int baseUrl = 1}) async {
     Map res = {
       "success": false,
       "msg": "Something went wrong, please try again later!!!",
@@ -103,7 +109,7 @@ class NetworkCalls {
 
     try {
       bool internetConnected =
-          await connectivityPlusController.checkInternetConnection();
+      await connectivityPlusController.checkInternetConnection();
 
       if (internetConnected == false) {
         return {
@@ -112,7 +118,7 @@ class NetworkCalls {
         };
       }
       final Dio? dio =
-          baseUrl == 1 ? DioAPI.getDioInstance() : DioAPI.getDioInstance2();
+      baseUrl == 1 ? DioAPI.getDioInstance() : DioAPI.getDioInstance2();
       await Future.delayed(Duration(milliseconds: 50));
 
       final Response response = await dio!.post(
@@ -133,10 +139,14 @@ class NetworkCalls {
         printDebugCustom(
             'post jwt token ==>${_userController.userData.value.jwtToken}');
         printDebugCustom(
-            'post api path ===> ${baseUrl == 1 ? DioAPI.baseURL1 : DioAPI.baseURL2}$path, peram ==> $perms, queryParam ==> $queryParam , response ===> ${response.data}');
+            'post api path ===> ${baseUrl == 1 ? DioAPI.baseURL1 : DioAPI
+                .baseURL2}$path, peram ==> $perms, queryParam ==> $queryParam , response ===> ${response
+                .data}');
       } else {
         printDebugCustom(
-            'post api run in loop path ===> ${baseUrl == 1 ? DioAPI.baseURL1 : DioAPI.baseURL2}$path,');
+            'post api run in loop path ===> ${baseUrl == 1
+                ? DioAPI.baseURL1
+                : DioAPI.baseURL2}$path,');
       }
 
       res = response.data;
@@ -149,10 +159,10 @@ class NetworkCalls {
 
   static Future<dynamic> putRequest(String path,
       {Map<String, dynamic>? queryParam,
-      dynamic perms,
-      CancelToken? cancelToken,
-      bool isPrint = true,
-      int baseUrl = 1}) async {
+        dynamic perms,
+        CancelToken? cancelToken,
+        bool isPrint = true,
+        int baseUrl = 1}) async {
     Map res = {
       "success": false,
       "msg": "Something went wrong, please try again later!!!",
@@ -160,7 +170,7 @@ class NetworkCalls {
 
     try {
       bool internetConnected =
-          await connectivityPlusController.checkInternetConnection();
+      await connectivityPlusController.checkInternetConnection();
 
       if (internetConnected == false) {
         return {
@@ -169,7 +179,7 @@ class NetworkCalls {
         };
       }
       final Dio? dio =
-          baseUrl == 1 ? DioAPI.getDioInstance() : DioAPI.getDioInstance2();
+      baseUrl == 1 ? DioAPI.getDioInstance() : DioAPI.getDioInstance2();
       await Future.delayed(Duration(milliseconds: 50));
 
       final Response response = await dio!.put(
@@ -190,10 +200,14 @@ class NetworkCalls {
         printDebugCustom(
             'put jwt token ==>${_userController.userData.value.jwtToken}');
         printDebugCustom(
-            'put api path ===> ${baseUrl == 1 ? DioAPI.baseURL1 : DioAPI.baseURL2}$path, peram ==> $perms, queryParam ==> $queryParam , response ===> ${response.data}');
+            'put api path ===> ${baseUrl == 1 ? DioAPI.baseURL1 : DioAPI
+                .baseURL2}$path, peram ==> $perms, queryParam ==> $queryParam , response ===> ${response
+                .data}');
       } else {
         printDebugCustom(
-            'put api run in loop path ===> ${baseUrl == 1 ? DioAPI.baseURL1 : DioAPI.baseURL2}$path,');
+            'put api run in loop path ===> ${baseUrl == 1
+                ? DioAPI.baseURL1
+                : DioAPI.baseURL2}$path,');
       }
 
       res = response.data;
@@ -552,5 +566,10 @@ class NetworkCalls {
   static Future<Map> signupApi(Map<String, dynamic> data) async {
     const String path = "/v2/userRegister";
     return await postRequest(path, perms: jsonEncode(data));
+  }
+
+  static Future<Map> addressUpdate(Map<String, dynamic> data) async {
+    const String path = "/addressUpdate";
+    return await putRequest(path, perms: jsonEncode(data));
   }
 }

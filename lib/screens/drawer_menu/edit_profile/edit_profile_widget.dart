@@ -54,7 +54,7 @@ Widget profileContainer(EditProfileController controller) {
                                             controller.userProfileData.value
                                                 .profilePicName)
                                     : Image.file(File(
-                                        controller.selectImagePath.value))))),
+                                        controller.selectImagePath.value,),fit: BoxFit.cover,)))),
                 Positioned(
                   right: 0,
                   bottom: 25,

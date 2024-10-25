@@ -3,14 +3,18 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:get/get.dart';
+import 'package:get/get_core/src/get_main.dart';
 import 'package:step_app/models/nft_package_detail_model.dart';
 import 'package:step_app/screens/bottomNavigation/nft_package_detail/nft_package_detail_controller.dart';
+import 'package:step_app/user_controller/user_controller.dart';
 import 'package:step_app/utilities/color_utility.dart';
 import 'package:step_app/utilities/const_funtions.dart';
 import 'package:step_app/utilities/image_utility.dart';
 import 'package:step_app/utilities/style_utility.dart';
 import 'package:step_app/utilities/text_size_utility.dart';
 import 'package:step_app/widgets/buttons/custom_button.dart';
+import 'package:step_app/widgets/dialogs/common_dialog.dart';
 import 'package:step_app/widgets/snakbar_toast.dart';
 
 Widget nftDetailData(NFTDetailController controller) {
@@ -102,7 +106,17 @@ Widget buyBtn(NFTDetailController controller) {
     fontsize: 14.sp,
     borderRadius: 4.r,
     onTap: () {
-      controller.buyBtnClick();
+      final UserController userController = Get.find();
+      if (userController.userData.value.bnbAddress == "") {
+        CommonDialogs.connectWalletDialog(onConnect: () {
+          controller.connectWalletBtnClick();
+        });
+        return;
+      }else{
+        controller.buyBtnClick();
+      }
+
+
     },
   );
 }

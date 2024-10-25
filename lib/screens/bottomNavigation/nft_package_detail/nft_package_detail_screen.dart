@@ -39,6 +39,9 @@ class NFTDetailScreen extends StatelessWidget {
           ),
           Obx(() => controller.isLoading1.value
               ? circleProgressIndCustomDialogBehv()
+              : Container()),
+          Obx(() => controller.isLoadingMeta.value
+              ? circleProgressIndCustomDialogBehv()
               : Container())
         ],
       )),
