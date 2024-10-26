@@ -98,8 +98,9 @@ class _DashBoardScreenState extends State<DashBoardScreen> {
                         () => Row(
                           children: [
                             sizedboxWidth(15),
+                            userController.userData.value.bnbAddress != "" ?
                             getAddreeLast4digitWidget(
-                                userController.userData.value.bnbAddress),
+                                userController.userData.value.bnbAddress):SizedBox(),
                             sizedboxWidth(15),
                             Container(
                               width: 36.h,

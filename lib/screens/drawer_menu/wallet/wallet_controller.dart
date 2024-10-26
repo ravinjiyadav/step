@@ -1,7 +1,12 @@
 import 'package:get/get.dart';
+import 'package:step_app/logger/app_logger.dart';
 import 'package:step_app/models/wallet_deposit_withdraw_history_model.dart';
 import 'package:step_app/models/wallet_statistics_model.dart';
+import 'package:step_app/networking/dio_api.dart';
 import 'package:step_app/networking/network_calls.dart';
+import 'package:step_app/user_controller/crypto_controller.dart';
+import 'package:step_app/user_controller/encrypt_hash.dart';
+import 'package:step_app/user_controller/user_controller.dart';
 import 'package:step_app/utilities/common_method.dart';
 import '../../../networking/common_show_dialogs.dart';
 
@@ -25,6 +30,7 @@ class WalletController extends GetxController {
   }
 
   Rx<WalletStatisticsModel> walletStatisticsMap = WalletStatisticsModel().obs;
+
   Future<void> getWalletStaticsApi() async {
     // isLoading.value = true;
 
@@ -43,6 +49,7 @@ class WalletController extends GetxController {
 
   RxList<WalletHistoryDepoWithModel> walletHistoryDepoWithList =
       <WalletHistoryDepoWithModel>[].obs;
+
   Future<void> getWalletHistoryListApi() async {
     isLoading.value = true;
 
@@ -75,6 +82,51 @@ class WalletController extends GetxController {
       showdialogApiError(res["msg"] ?? "");
     }
     isLoadingTranfer.value = false;
+  }
+
+  RxBool isLoadingMeta = false.obs;
+
+  Future<void> connectWalletBtnClick() async {
+    //  ---- metamask ------
+
+    isLoadingMeta.value = true;
+    final CryptoController cryptoPaymentController = Get.find();
+    String? metamaskAddress =
+        await cryptoPaymentController.metamaskConnect(isLoadingMeta);
+
+    if (metamaskAddress == null) {
+      CommonMethod.showSuccessToast(msg: "Please Re-connect", isSuccess: false);
+      isLoadingMeta.value = false;
+      //  Get.back();
+      return;
+    }
+
+    String encryptedHash =
+        encryptAESCryptoJS(metamaskAddress, DioAPI.encryptHashKey);
+
+    isLoadingMeta.value = true;
+    // final Map<String, dynamic> rawData = {"hash": encryptedHash};
+    final Map<String, dynamic> rawData = {"bnb_address": metamaskAddress};
+
+    AppLogger.logD("Wallet address is ${metamaskAddress}");
+    AppLogger.logD("Wallet address encryptedHash ${encryptedHash}");
+
+    final Map res = await NetworkCalls.addressUpdate(rawData);
+
+    if (res["success"]) {
+      CommonMethod.showSuccessToast(msg: res["msg"] ?? "");
+      final UserController userController = Get.find();
+      await userController.setOnConnectWallet(metamaskAddress);
+
+
+    } else {
+      // user not register
+
+      showdialogApiError(res["msg"] ?? "");
+    }
+
+    AppLogger.logD("Step last");
+    isLoadingMeta.value = false;
   }
 
   @override

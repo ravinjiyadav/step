@@ -110,6 +110,10 @@ class WalletScreen extends StatelessWidget {
                             ])))),
             Obx(() => controller.isLoadingTranfer.value
                 ? circleProgressIndCustomDialogBehv()
+                : Container()),
+
+            Obx(() => controller.isLoadingMeta.value
+                ? circleProgressIndCustomDialogBehv()
                 : Container())
           ],
         )));

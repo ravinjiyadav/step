@@ -27,235 +27,229 @@ class DrawerMenuScreen extends StatelessWidget {
       backgroundColor: ColorUtility.color0D0D0E,
       appBar: appbarOnlyTitleCenter("Step Mint",
           centerTitle: false, isBackBtnShow: true),
-      body: Stack(
-        children: [
-          SingleChildScrollView(
-            child: Column(
-              children: [
-                DrawerTileWidget(
-                  title: "Events",
-                  image: ImageUtility.eventsIcon,
-                  onTap: () {
-                    Routes.eventScreen();
-                  },
-                ),
-
-                DrawerTileWidget(
-                  title: "How it works",
-                  image: ImageUtility.howToStartIcon,
-                  onTap: () {
-                    Routes.howItWorkScreen();
-                  },
-                ),
-                // SettingTileWidget(
-                //   title: "Edit Profile",
-                //   image: ImageUtility.profileIcon,
-                //   onTap: () {
-                //     Routes.editProfileScreen();
-                //   },
-                // ),
-                DrawerTileWidget(
-                  title: "Wallet",
-                  image: ImageUtility.walletIcon,
-                  onTap: () {
-                    final UserController userController = Get.find();
-                    if (userController.userData.value.bnbAddress == "") {
-                      CommonDialogs.connectWalletDialog(onConnect: () {
-                        controller.connectWalletBtnClick();
-                      });
-                      return;
-                    }else{
-                      Routes.walletScreen();
-                    }
-
-
-                  },
-                ),
-                DrawerTileWidget(
-                  title: "Referral System",
-                  image: ImageUtility.referIcon,
-                  onTap: () {
-                    Routes.referralSystemScreen();
-                  },
-                ),
-                DrawerTileWidget(
-                  //  title: "Matching Bonus",
-                  title: "Community Rewards",
-                  image: ImageUtility.matchingBonusIcon,
-                  onTap: () {
-                    Routes.matchingBonusScreen();
-                  },
-                ),
-                DrawerTileWidget(
-                  title: "Step Reward",
-                  image: ImageUtility.stepRewardIcon,
-                  onTap: () {
-                    Routes.stepRewardHistory();
-                  },
-                ),
-                // DrawerTileWidget(
-                //   title: "Challenger Ground",
-                //   image: ImageUtility.stepRewardIcon,
-                //   onTap: () {
-                //     Routes.challengerGroundScreen();
-                //   },
-                // ),
-                DrawerTileWidget(
-                  title: "Walkers Loyalty Program",
-                  image: ImageUtility.walkersLoyaltyProgram,
-                  onTap: () {
-                    Routes.rewardLevelShow();
-                  },
-                ),
-                DrawerTileWidget(
-                  title: deviceTypeIsIos() ? "My Bucket" : "My Subscription",
-                  image: ImageUtility.mysubscriptionIcon,
-                  onTap: () {
-                    Routes.subscription();
-                  },
-                ),
-                deviceTypeIsIos()
-                    ? Container()
-                    : DrawerTileWidget(
-                        title: "Forecast",
-                        image: ImageUtility.forecastIcon,
-                        onTap: () {
-                          Routes.forecast();
-                        },
-                      ),
-                deviceTypeIsIos()
-                    ? Container()
-                    : DrawerTileWidget(
-                        title: "Community",
-                        image: ImageUtility.communityIcon,
-                        onTap: () {
-                          Routes.community();
-                        },
-                      ),
-                deviceTypeIsIos()
-                    ? Container()
-                    : DrawerTileWidget(
-                        title: "Doctors Panel",
-                        image: ImageUtility.doctorsPanelIcon,
-                        onTap: () {
-                          Routes.doctorsPanel();
-                        },
-                      ),
-                deviceTypeIsIos()
-                    ? Container()
-                    : DrawerTileWidget(
-                        title: "Consult Dietitian",
-                        image: ImageUtility.consultDietitianIcon,
-                        onTap: () {
-                          Routes.consultDietition();
-                        },
-                      ),
-                deviceTypeIsIos()
-                    ? Container()
-                    : DrawerTileWidget(
-                        title: "Buy Your Fitness Accessories",
-                        image: ImageUtility.buyFitnessAccessoriesIcon,
-                        onTap: () {
-                          Routes.buyYourFitnessAccessories();
-                        },
-                      ),
-                DrawerTileWidget(
-                  title: "Help & Support",
-                  image: ImageUtility.helpSupportIcon,
-                  onTap: () {
-                    // Routes.helpAndSupportScreen();
-                    Routes.ticketRaiseScreen();
-                  },
-                ),
-                // SettingTileWidget(
-                //   index: 6,
-                //   title: "Ticket Raised",
-                //   image: ImageUtility.helpSupportIcon,
-                //   onTap: () {
-                //     Routes.ticketRaiseScreen();
-                //   },
-                // ),
-                DrawerTileWidget(
-                  title: "Terms & Conditions",
-                  image: ImageUtility.termConditionIcon,
-                  onTap: () {
-                    Routes.termConditionWebViewScreen();
-                  },
-                ),
-                DrawerTileWidget(
-                  title: "Privacy Policy",
-                  image: ImageUtility.privacyPolicyIcon,
-                  onTap: () {
-                    Routes.privacyPolicyWebViewScreen();
-                  },
-                ),
-                DrawerTileWidget(
-                  title: "FAQs",
-                  image: ImageUtility.faqIcon,
-                  onTap: () {
-                    Routes.faqScreen();
-                  },
-                ),
-                // deviceTypeIsIos()
-                //     ?
-                DrawerTileWidget(
-                  title: "Change Password",
-                  image: ImageUtility.changePasswordIcon,
-                  onTap: () {
-                    Routes.changePasswordScreen();
-                  },
-                )
-
-                // : Container()
-                ,
-
-                DrawerTileWidget(
-                  title: "Delete Account Request",
-                  image: ImageUtility.deleteRequestIcon,
-                  onTap: () {
-                    controller.deleteAccountApi();
-                  },
-                ),
-
-                //tempr
-                DrawerTileWidget(
-                  title: "Rating & Review",
-                  image: ImageUtility.ratingIcon,
-                  onTap: () {
-                    controller.openStoreListing();
-                  },
-                ),
-                DrawerTileWidget(
-                  title: "Logout",
-                  image: ImageUtility.logOutIcon,
-                  onTap: () async {
-                    await CommonMethod.logoutApp(context);
-
-                    // if (dashBoardScreenProviderGlobal.walkId != 0) {
-                    //   CommonMethod.showLoadingDialog(context,
-                    //       text: "Syncing...please wait.");
-                    //   dashBoardScreenProviderGlobal.sendDataAfter6HourApi(
-                    //       onFailure: (msg) {
-                    //     Navigator.pop(context);
-                    //     CommonMethod.showSuccessToast(msg: msg, isSuccess: false);
-                    //   }, onSuccess: (msg) {
-                    //     Navigator.pop(context);
-                    //     showDialogForLogout();
-                    //   });
-                    // } else {
-                    //   showDialogForLogout();
-                    // }
-                  },
-                ),
-
-                SizedBox(height: 35.h),
-              ],
+      body: SingleChildScrollView(
+        child: Column(
+          children: [
+            DrawerTileWidget(
+              title: "Events",
+              image: ImageUtility.eventsIcon,
+              onTap: () {
+                Routes.eventScreen();
+              },
             ),
-          ),
-          Obx(() => controller.isLoadingMeta.value
-              ? circleProgressIndCustomDialogBehv()
-              : Container())
-        ],
+
+            DrawerTileWidget(
+              title: "How it works",
+              image: ImageUtility.howToStartIcon,
+              onTap: () {
+                Routes.howItWorkScreen();
+              },
+            ),
+            // SettingTileWidget(
+            //   title: "Edit Profile",
+            //   image: ImageUtility.profileIcon,
+            //   onTap: () {
+            //     Routes.editProfileScreen();
+            //   },
+            // ),
+            DrawerTileWidget(
+              title: "Wallet",
+              image: ImageUtility.walletIcon,
+              onTap: () {
+                // final UserController userController = Get.find();
+                // if (userController.userData.value.bnbAddress == "") {
+                //   CommonDialogs.connectWalletDialog(onConnect: () {
+                //     controller.connectWalletBtnClick();
+                //   });
+                //   return;
+                // }else{
+                //   Routes.walletScreen();
+                // }
+                Routes.walletScreen();
+
+
+              },
+            ),
+            DrawerTileWidget(
+              title: "Referral System",
+              image: ImageUtility.referIcon,
+              onTap: () {
+                Routes.referralSystemScreen();
+              },
+            ),
+            DrawerTileWidget(
+              //  title: "Matching Bonus",
+              title: "Community Rewards",
+              image: ImageUtility.matchingBonusIcon,
+              onTap: () {
+                Routes.matchingBonusScreen();
+              },
+            ),
+            DrawerTileWidget(
+              title: "Step Reward",
+              image: ImageUtility.stepRewardIcon,
+              onTap: () {
+                Routes.stepRewardHistory();
+              },
+            ),
+            // DrawerTileWidget(
+            //   title: "Challenger Ground",
+            //   image: ImageUtility.stepRewardIcon,
+            //   onTap: () {
+            //     Routes.challengerGroundScreen();
+            //   },
+            // ),
+            DrawerTileWidget(
+              title: "Walkers Loyalty Program",
+              image: ImageUtility.walkersLoyaltyProgram,
+              onTap: () {
+                Routes.rewardLevelShow();
+              },
+            ),
+            DrawerTileWidget(
+              title: deviceTypeIsIos() ? "My Bucket" : "My Subscription",
+              image: ImageUtility.mysubscriptionIcon,
+              onTap: () {
+                Routes.subscription();
+              },
+            ),
+            deviceTypeIsIos()
+                ? Container()
+                : DrawerTileWidget(
+                    title: "Forecast",
+                    image: ImageUtility.forecastIcon,
+                    onTap: () {
+                      Routes.forecast();
+                    },
+                  ),
+            deviceTypeIsIos()
+                ? Container()
+                : DrawerTileWidget(
+                    title: "Community",
+                    image: ImageUtility.communityIcon,
+                    onTap: () {
+                      Routes.community();
+                    },
+                  ),
+            deviceTypeIsIos()
+                ? Container()
+                : DrawerTileWidget(
+                    title: "Doctors Panel",
+                    image: ImageUtility.doctorsPanelIcon,
+                    onTap: () {
+                      Routes.doctorsPanel();
+                    },
+                  ),
+            deviceTypeIsIos()
+                ? Container()
+                : DrawerTileWidget(
+                    title: "Consult Dietitian",
+                    image: ImageUtility.consultDietitianIcon,
+                    onTap: () {
+                      Routes.consultDietition();
+                    },
+                  ),
+            deviceTypeIsIos()
+                ? Container()
+                : DrawerTileWidget(
+                    title: "Buy Your Fitness Accessories",
+                    image: ImageUtility.buyFitnessAccessoriesIcon,
+                    onTap: () {
+                      Routes.buyYourFitnessAccessories();
+                    },
+                  ),
+            DrawerTileWidget(
+              title: "Help & Support",
+              image: ImageUtility.helpSupportIcon,
+              onTap: () {
+                // Routes.helpAndSupportScreen();
+                Routes.ticketRaiseScreen();
+              },
+            ),
+            // SettingTileWidget(
+            //   index: 6,
+            //   title: "Ticket Raised",
+            //   image: ImageUtility.helpSupportIcon,
+            //   onTap: () {
+            //     Routes.ticketRaiseScreen();
+            //   },
+            // ),
+            DrawerTileWidget(
+              title: "Terms & Conditions",
+              image: ImageUtility.termConditionIcon,
+              onTap: () {
+                Routes.termConditionWebViewScreen();
+              },
+            ),
+            DrawerTileWidget(
+              title: "Privacy Policy",
+              image: ImageUtility.privacyPolicyIcon,
+              onTap: () {
+                Routes.privacyPolicyWebViewScreen();
+              },
+            ),
+            DrawerTileWidget(
+              title: "FAQs",
+              image: ImageUtility.faqIcon,
+              onTap: () {
+                Routes.faqScreen();
+              },
+            ),
+            // deviceTypeIsIos()
+            //     ?
+            DrawerTileWidget(
+              title: "Change Password",
+              image: ImageUtility.changePasswordIcon,
+              onTap: () {
+                Routes.changePasswordScreen();
+              },
+            )
+
+            // : Container()
+            ,
+
+            DrawerTileWidget(
+              title: "Delete Account Request",
+              image: ImageUtility.deleteRequestIcon,
+              onTap: () {
+                controller.deleteAccountApi();
+              },
+            ),
+
+            //tempr
+            DrawerTileWidget(
+              title: "Rating & Review",
+              image: ImageUtility.ratingIcon,
+              onTap: () {
+                controller.openStoreListing();
+              },
+            ),
+            DrawerTileWidget(
+              title: "Logout",
+              image: ImageUtility.logOutIcon,
+              onTap: () async {
+                await CommonMethod.logoutApp(context);
+
+                // if (dashBoardScreenProviderGlobal.walkId != 0) {
+                //   CommonMethod.showLoadingDialog(context,
+                //       text: "Syncing...please wait.");
+                //   dashBoardScreenProviderGlobal.sendDataAfter6HourApi(
+                //       onFailure: (msg) {
+                //     Navigator.pop(context);
+                //     CommonMethod.showSuccessToast(msg: msg, isSuccess: false);
+                //   }, onSuccess: (msg) {
+                //     Navigator.pop(context);
+                //     showDialogForLogout();
+                //   });
+                // } else {
+                //   showDialogForLogout();
+                // }
+              },
+            ),
+
+            SizedBox(height: 35.h),
+          ],
+        ),
       ),
     );
   }

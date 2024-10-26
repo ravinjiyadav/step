@@ -7,6 +7,5 @@ class DrawerMenuBindings implements Bindings {
   void dependencies() {
     Get.lazyPut(() => DrawerMenuController());
 
-    Get.lazyPut(() => CryptoController());
   }
 }

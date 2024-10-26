@@ -16,6 +16,7 @@ import 'package:step_app/utilities/image_utility.dart';
 import 'package:step_app/utilities/style_utility.dart';
 import 'package:step_app/utilities/text_size_utility.dart';
 import 'package:step_app/widgets/buttons/button.dart';
+import 'package:step_app/widgets/dialogs/common_dialog.dart';
 import 'package:step_app/widgets/no_data_found.dart';
 
 Widget stepmintBalanceWalletContainer(WalletController controller) {
@@ -65,6 +66,7 @@ Widget stepmintBalanceWalletContainer(WalletController controller) {
               )),
             ],
           ),
+          userController.userData.value.bnbAddress != "" ?
           Padding(
             padding: const EdgeInsets.all(8.0),
             child: Row(
@@ -105,6 +107,8 @@ Widget stepmintBalanceWalletContainer(WalletController controller) {
                     ))
               ],
             ),
+          ):SizedBox(
+            height: 20.h,
           ),
           sizedboxheight(10),
           Row(
@@ -180,57 +184,57 @@ Widget mainBalanceWalletContainer(WalletController controller) {
           : Container());
 }
 
-Widget comanContainerTransferWithdrawDeposit(
-    buttonText, image, int type, WalletController controller) {
-  return Container(
-    height: 50.h,
-    // width: 115.w,
-    decoration: BoxDecoration(
-      gradient: LinearGradient(
-          colors: type == 3
-              ? ColorUtility.btnDisableGradient
-              : ColorUtility.blueGradientColor),
-      borderRadius: BorderRadius.circular(8),
-    ),
-    child: ElevatedButton(
-        onPressed: () {
-          switch (type) {
-            case 1:
-              showdialogDConfirmationTransactiondialog(
-                  controller, "Message", "Do you want to confirm the Transfer");
-
-              break;
-            case 2:
-              Routes.withdrawScreen();
-              break;
-            case 3:
-              // Routes.depositScreen();
-              break;
-            default:
-          }
-        },
-        style: ElevatedButton.styleFrom(
-          backgroundColor: Colors.transparent,
-          shadowColor: const Color.fromARGB(0, 89, 51, 51),
-          shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(8)),
-        ),
-        child: Row(
-          children: [
-            SizedBox(
-              height: 24.h,
-              child: Image.asset(image),
-            ),
-            sizedboxWidth(3),
-            Text(
-              buttonText,
-              maxLines: 1,
-              style: StyleUtility.soraRegularWhiteTextStyle
-                  .copyWith(fontSize: TextSizeUtility.textSize14.sp),
-            ),
-          ],
-        )),
-  );
-}
+// Widget comanContainerTransferWithdrawDeposit(
+//     buttonText, image, int type, WalletController controller) {
+//   return Container(
+//     height: 50.h,
+//     // width: 115.w,
+//     decoration: BoxDecoration(
+//       gradient: LinearGradient(
+//           colors: type == 3
+//               ? ColorUtility.btnDisableGradient
+//               : ColorUtility.blueGradientColor),
+//       borderRadius: BorderRadius.circular(8),
+//     ),
+//     child: ElevatedButton(
+//         onPressed: () {
+//           switch (type) {
+//             case 1:
+//               showdialogDConfirmationTransactiondialog(
+//                   controller, "Message", "Do you want to confirm the Transfer");
+//
+//               break;
+//             case 2:
+//               Routes.withdrawScreen();
+//               break;
+//             case 3:
+//               // Routes.depositScreen();
+//               break;
+//             default:
+//           }
+//         },
+//         style: ElevatedButton.styleFrom(
+//           backgroundColor: Colors.transparent,
+//           shadowColor: const Color.fromARGB(0, 89, 51, 51),
+//           shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(8)),
+//         ),
+//         child: Row(
+//           children: [
+//             SizedBox(
+//               height: 24.h,
+//               child: Image.asset(image),
+//             ),
+//             sizedboxWidth(3),
+//             Text(
+//               buttonText,
+//               maxLines: 1,
+//               style: StyleUtility.soraRegularWhiteTextStyle
+//                   .copyWith(fontSize: TextSizeUtility.textSize14.sp),
+//             ),
+//           ],
+//         )),
+//   );
+// }
 
 Widget transferBtnWidget(
     buttonText, image, int type, WalletController controller) {
@@ -242,20 +246,29 @@ Widget transferBtnWidget(
       ),
       child: MaterialButton(
         onPressed: () {
-          switch (type) {
-            case 1:
-              showdialogDConfirmationTransactiondialog(controller, "Message",
-                  "Do you want to confirm the transfer?");
-
-              break;
-            case 2:
-              Routes.withdrawScreen();
-              break;
-            case 3:
-              // Routes.depositScreen();
-              break;
-            default:
+          final UserController userController = Get.find();
+          if (userController.userData.value.bnbAddress == "") {
+            CommonDialogs.connectWalletDialog(onConnect: () {
+              controller.connectWalletBtnClick();
+            });
+            return;
+          } else {
+            Routes.withdrawScreen();
           }
+          // switch (type) {
+          //   case 1:
+          //     showdialogDConfirmationTransactiondialog(controller, "Message",
+          //         "Do you want to confirm the transfer?");
+          //
+          //     break;
+          //   case 2:
+          //     Routes.withdrawScreen();
+          //     break;
+          //   case 3:
+          //     // Routes.depositScreen();
+          //     break;
+          //   default:
+          // }
         },
         child: Row(
           children: [
