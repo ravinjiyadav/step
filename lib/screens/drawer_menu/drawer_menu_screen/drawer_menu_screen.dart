@@ -93,13 +93,13 @@ class DrawerMenuScreen extends StatelessWidget {
                     Routes.stepRewardHistory();
                   },
                 ),
-                DrawerTileWidget(
-                  title: "Challenger Ground",
-                  image: ImageUtility.stepRewardIcon,
-                  onTap: () {
-                    Routes.challengerGroundScreen();
-                  },
-                ),
+                // DrawerTileWidget(
+                //   title: "Challenger Ground",
+                //   image: ImageUtility.stepRewardIcon,
+                //   onTap: () {
+                //     Routes.challengerGroundScreen();
+                //   },
+                // ),
                 DrawerTileWidget(
                   title: "Walkers Loyalty Program",
                   image: ImageUtility.walkersLoyaltyProgram,

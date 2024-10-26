@@ -190,6 +190,7 @@ class _SignupMobileFieldScreenState extends State<SignupMobileFieldScreen> {
                                                 value.completeNumber);
                                             controller.countryCode =
                                                 value.countryCode;
+                                            controller.phoneNumberController.clear();
                                             // controller.countryIsoCode = value.countryISOCode;
                                             AppLogger.logD(
                                                 "controller.countryCode.value ${controller.countryCode}");
