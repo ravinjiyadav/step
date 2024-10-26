@@ -60,7 +60,7 @@ class SignUpController extends GetxController {
     printDebugCustom('signup raw data==>$rawData');
     final Map res = await NetworkCalls.signupApi(rawData);
 
-    if (res["success"]) {
+    if (res["success"]==true) {
       // emailDataModel.value = SignupEmailModel.fromJson(res);
       update();
       CommonMethod.showSuccessToast(msg: res["msg"] ?? "");

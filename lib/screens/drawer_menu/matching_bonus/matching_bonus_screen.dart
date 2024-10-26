@@ -607,7 +607,7 @@ Widget bonusHistory(List<MatchingBonusHistoryModel> dataList) {
                     //       fontSize: TextSizeUtility.textSize14.sp),
                     // ),
                     Text(
-                      "NFT Id",
+                      "NFT ID",
                       style: StyleUtility.soraRegular2F3034TextStyle.copyWith(
                           color: ColorUtility.color999999,
                           fontSize: TextSizeUtility.textSize12.sp),
