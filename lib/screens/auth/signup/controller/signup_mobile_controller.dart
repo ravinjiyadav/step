@@ -69,7 +69,7 @@ class SignupMobileController extends GetxController {
 
     AppLogger.logD("SignUp mobile Api res $res");
 
-    if (res["success"]) {
+    if (res["success"]==true) {
       mobileDataModel.value = SignupMobileModel.fromJson(res);
       CommonMethod.showSuccessToast(msg: res["msg"]);
       Routes.signupMobileFieldOTPScreen();
@@ -117,7 +117,7 @@ class SignupMobileController extends GetxController {
     };
     printDebugCustom('resendOtp==>$rawData');
     final Map res = await NetworkCalls.signUpPhoneNumberVerifyApi(rawData);
-    if (res["success"]) {
+    if (res["success"]==true) {
       mobileDataModel.value = SignupMobileModel.fromJson(res);
       update();
       CommonMethod.showSuccessToast(msg: res["msg"] ?? "");

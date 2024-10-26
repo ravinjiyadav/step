@@ -230,7 +230,7 @@ class _SignupMobileFieldOTPScreenState
                                                   6) {
                                                 controller
                                                     .signupEmailOTPVerifyBtnClick();
-                                                Routes.signUpScreen();
+
                                                 CommonMethod.hideKeyBoard(
                                                     Get.context!);
                                               } else {

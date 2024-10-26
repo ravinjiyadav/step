@@ -104,7 +104,7 @@ class _SignUpScreenState extends State<SignUpScreen> {
                         title: "Password",
                         hintText: "*******",
                         suffixImage: 'password',
-                        validators: validaterequiredPass,
+                        validators: validatePassword,
                         controller: controller.passwordController,
                         enabledBorderColor: ColorUtility.color202020,
                         focusedBorderColor: ColorUtility.color202020,
