@@ -65,6 +65,8 @@ class EditProfileController extends GetxController {
   TextEditingController lastNameController = TextEditingController();
   TextEditingController emailController = TextEditingController();
   TextEditingController countryName = TextEditingController();
+  TextEditingController mobileNumberField = TextEditingController();
+  TextEditingController referralField = TextEditingController();
 
   TextEditingController bioController = TextEditingController();
 
@@ -146,6 +148,7 @@ class EditProfileController extends GetxController {
   }
 
   GlobalKey<FormState> emailFormKey = GlobalKey();
+  GlobalKey<FormState> mobileFormKey = GlobalKey();
 
   RxBool getOtpLoading = false.obs;
 

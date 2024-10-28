@@ -154,14 +154,24 @@ class _SignupMobileFieldOTPScreenState
                                               PinputAutovalidateMode.disabled,
                                         ),
                                         sizedboxheight(17.h),
-                                        Text(
-                                            controler.secondsRemainingMobile >=
-                                                    10
-                                                ? '00:${controller.secondsRemainingMobile}'
-                                                : '00:0${controller.secondsRemainingMobile}',
-                                            // '${controller.secondsRemaining}',
-                                            style: StyleUtility
-                                                .ts16white400SoroFBF8FF),
+                                        // Text(
+                                        //     controler.secondsRemainingMobile >=
+                                        //             10
+                                        //         ? '00:${controller.secondsRemainingMobile}'
+                                        //         : '00:0${controller.secondsRemainingMobile}',
+                                        //     // '${controller.secondsRemaining}',
+                                        //     style: StyleUtility
+                                        //         .ts16white400SoroFBF8FF),
+                                        controler.secondsRemainingMobile == 0
+                                            ? Container()
+                                            : Text(
+                                                controler.secondsRemainingMobile >=
+                                                        10
+                                                    ? '00:${controller.secondsRemainingMobile}'
+                                                    : '00:0${controller.secondsRemainingMobile}',
+                                                style: StyleUtility
+                                                    .ts16white400SoroFBF8FF),
+
                                         sizedboxheight(3.h),
                                         Row(
                                           mainAxisAlignment:
@@ -183,7 +193,14 @@ class _SignupMobileFieldOTPScreenState
                                                   : null,
                                               child: Text("RESEND",
                                                   style: StyleUtility
-                                                      .ts14white400Soro),
+                                                      .ts14white400Soro
+                                                      .copyWith(
+                                                          color: controller
+                                                                  .enableResendMobile
+                                                              ? Colors.white
+                                                              : Colors.grey
+                                                                  .withOpacity(
+                                                                      0.8))),
                                             ),
                                           ],
                                         ),

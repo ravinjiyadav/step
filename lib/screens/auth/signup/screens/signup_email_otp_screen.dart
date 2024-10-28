@@ -154,13 +154,15 @@ class _SignupEmailOTPScreenState extends State<SignupEmailOTPScreen> {
                                               PinputAutovalidateMode.disabled,
                                         ),
                                         sizedboxheight(17.h),
-                                        Text(
-                                            controler.secondsRemainingEmail >=
-                                                    10
-                                                ? '00:${controller.secondsRemainingEmail}'
-                                                : '00:0${controller.secondsRemainingEmail}',
-                                            style: StyleUtility
-                                                .ts16white400SoroFBF8FF),
+                                        controler.secondsRemainingEmail == 0
+                                            ? Container()
+                                            : Text(
+                                                controler.secondsRemainingEmail >=
+                                                        10
+                                                    ? '00:${controller.secondsRemainingEmail}'
+                                                    : '00:0${controller.secondsRemainingEmail}',
+                                                style: StyleUtility
+                                                    .ts16white400SoroFBF8FF),
                                         sizedboxheight(3.h),
                                         Row(
                                           mainAxisAlignment:
@@ -182,7 +184,14 @@ class _SignupEmailOTPScreenState extends State<SignupEmailOTPScreen> {
                                                   : null,
                                               child: Text("RESEND",
                                                   style: StyleUtility
-                                                      .ts14white400Soro),
+                                                      .ts14white400Soro
+                                                      .copyWith(
+                                                          color: controller
+                                                                  .enableResendEmail
+                                                              ? Colors.white
+                                                              : Colors.grey
+                                                                  .withOpacity(
+                                                                      0.8))),
                                             ),
                                           ],
                                         ),

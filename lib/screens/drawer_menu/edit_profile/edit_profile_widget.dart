@@ -53,8 +53,12 @@ Widget profileContainer(EditProfileController controller) {
                                         DioAPI.imageBaseURLProfilePic +
                                             controller.userProfileData.value
                                                 .profilePicName)
-                                    : Image.file(File(
-                                        controller.selectImagePath.value,),fit: BoxFit.cover,)))),
+                                    : Image.file(
+                                        File(
+                                          controller.selectImagePath.value,
+                                        ),
+                                        fit: BoxFit.cover,
+                                      )))),
                 Positioned(
                   right: 0,
                   bottom: 25,
@@ -142,6 +146,43 @@ Widget emailTextFieldEditProfile(EditProfileController controller) {
       suffixImageShow: controller.userProfileData.value.isEmailVerify,
       hintText: "Enter your email address"));
 }
+
+Widget mobileNumberTextFieldEditProfile(EditProfileController controller) {
+  return SimpleTextField(
+      inputTextHeader: "Mobile Number",
+      inputTextStyle: StyleUtility.inputTextStyle.copyWith(
+          color: controller.userProfileData.value.isEmailVerify == false
+              ? Colors.white
+              : Colors.grey),
+      fillColor: controller.userProfileData.value.isEmailVerify == false
+          ? Colors.transparent
+          : Colors.grey.withOpacity(0.2),
+      validators: validaterequired,
+      controller: controller.mobileNumberField,
+      textInputType: TextInputType.number,
+      hintText: "Enter your mobile number");
+}
+
+Widget referralNumberField(EditProfileController controller) {
+  return SimpleTextField(
+      inputTextHeader: "Referral Id",
+      // validators: validateName,
+      controller: controller.referralField,
+      textInputType: TextInputType.emailAddress,
+      hintText: "Enter your referral id");
+}
+
+
+
+
+
+
+
+
+
+
+
+
 
 //
 //
