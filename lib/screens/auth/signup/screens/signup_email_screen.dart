@@ -16,6 +16,7 @@ import 'package:step_app/utilities/image_utility.dart';
 import 'package:step_app/utilities/style_utility.dart';
 import 'package:step_app/widgets/appbars/common_appbar.dart';
 import 'package:step_app/widgets/buttons/custom_button.dart';
+import 'package:step_app/widgets/dialogs.dart';
 import 'package:step_app/widgets/snakbar_toast.dart';
 import 'package:step_app/widgets/textfield/blacktextfield.dart';
 import 'package:step_app/widgets/textfield/validations_field.dart';
@@ -25,126 +26,139 @@ class SignupEmailScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
-        body: Container(
-            width: getWidth(),
-            height: getHeight(),
-            decoration: commonDecorationImageBg(),
-            child: SafeArea(
-                child: GetBuilder<SignupEmailController>(
-                    builder: (controller) => SingleChildScrollView(
-                        child: Form(
-                            key: controller.emailformKey,
-                            child: Column(children: [
-                              onlyBackBtnappbar(),
-                              Padding(
-                                  padding: const EdgeInsets.symmetric(
-                                      horizontal: 16.0),
-                                  child: Column(children: [
-                                    Image.asset(
-                                      ImageUtility.logo,
-                                      width: 80.w,
-                                      fit: BoxFit.contain,
-                                    ),
-                                    Image.asset(
-                                      ImageUtility.stepMintTextImage,
-                                      width: 95.w,
-                                      fit: BoxFit.fill,
-                                    ),
-                                    sizedboxheight(50.h),
-                                    Text(
-                                      "Email Verification",
-                                      style:
-                                          StyleUtility.ts24white600SoroFBF8FF,
-                                    ),
-                                    SizedBox(
-                                      height: 5.h,
-                                    ),
-                                    Padding(
-                                      padding: EdgeInsets.only(
-                                          left: 24.w, right: 24.w),
-                                      child: Text(
-                                        "To complete your registration, please verify your email address.",
-                                        textAlign: TextAlign.center,
-                                        style: StyleUtility
-                                            .ts16white400SoroFBF8FF
-                                            .copyWith(
-                                                color:
-                                                    ColorUtility.color646466),
+    return WillPopScope(
+      onWillPop: () async {
+        bool exitApp = await onWillPopExistApp(context);
+        return Future(() => exitApp);
+      },
+      child: Scaffold(
+          body: Container(
+              width: getWidth(),
+              height: getHeight(),
+              decoration: commonDecorationImageBg(),
+              child: SafeArea(
+                  child: GetBuilder<SignupEmailController>(
+                      builder: (controller) => SingleChildScrollView(
+                          child: Form(
+                              key: controller.emailformKey,
+                              child: Column(children: [
+                                AppBar(
+                                  backgroundColor: Colors.transparent,
+                                  automaticallyImplyLeading: false,
+                                ),
+                                Padding(
+                                    padding: const EdgeInsets.symmetric(
+                                        horizontal: 16.0),
+                                    child: Column(children: [
+                                      Image.asset(
+                                        ImageUtility.logo,
+                                        width: 80.w,
+                                        fit: BoxFit.contain,
                                       ),
-                                    ),
-                                    sizedboxheight(20.h),
-                                    BlacktextField(
-                                      controller: controller.emailController,
-                                      validator: validateEmail,
-                                      inputFormatter: [
-                                        FilteringTextInputFormatter.deny(
-                                            RegExp(r'\s')), // Denies spaces
-                                      ],
-                                      textInputType: TextInputType.emailAddress,
-                                      title: "Email",
-                                      hintText: "Enter your email address",
-                                      validators: validateEmail,
-                                      enabledBorderColor:
-                                          ColorUtility.color202020,
-                                      focusedBorderColor:
-                                          ColorUtility.color202020,
-                                      fillColor: ColorUtility.color202020,
-                                      borderRadius: BorderRadius.circular(5.r),
-                                    ),
-                                    // Spacer(),
-                                    sizedboxGetheight(0.27),
-                                    Column(children: [
-                                      RichText(
-                                        text: TextSpan(
-                                          text: 'Already have an account? ',
-                                          style:
-                                              StyleUtility.ts14gery400Soro99999,
-                                          children: <TextSpan>[
-                                            TextSpan(
-                                                text: 'Login',
-                                                recognizer:
-                                                    TapGestureRecognizer()
-                                                      ..onTap = () {
-                                                        Get.offNamed(
-                                                          RouteName.loginScreen,
-                                                        );
-                                                      },
-                                                style: const TextStyle(
-                                                    color: ColorUtility
-                                                        .color56E3FF,
-                                                    decoration: TextDecoration
-                                                        .underline,
-                                                    decorationColor:
-                                                        ColorUtility
-                                                            .color56E3FF)),
-                                          ],
-                                        ),
+                                      Image.asset(
+                                        ImageUtility.stepMintTextImage,
+                                        width: 95.w,
+                                        fit: BoxFit.fill,
+                                      ),
+                                      sizedboxheight(50.h),
+                                      Text(
+                                        "Email Verification",
+                                        style:
+                                            StyleUtility.ts24white600SoroFBF8FF,
                                       ),
                                       SizedBox(
-                                        height: 15.h,
+                                        height: 5.h,
                                       ),
-                                      Align(
-                                        alignment: Alignment.bottomCenter,
-                                        child: CustomButton(
-                                          buttonText: "Continue",
-                                          isLoading: controller.isLoading,
-                                          onTap: () {
-                                            if (controller
-                                                .emailformKey.currentState!
-                                                .validate()) {
-                                              CommonMethod.hideKeyBoard(
-                                                  Get.context!);
-                                              controller.signupEmailBtnClick();
-                                            } else {
-                                              CommonMethod.hideKeyBoard(
-                                                  Get.context!);
-                                            }
-                                          },
+                                      Padding(
+                                        padding: EdgeInsets.only(
+                                            left: 24.w, right: 24.w),
+                                        child: Text(
+                                          "To complete your registration, please verify your email address.",
+                                          textAlign: TextAlign.center,
+                                          style: StyleUtility
+                                              .ts16white400SoroFBF8FF
+                                              .copyWith(
+                                                  color:
+                                                      ColorUtility.color646466),
                                         ),
-                                      )
-                                    ]),
-                                  ])),
-                            ])))))));
+                                      ),
+                                      sizedboxheight(20.h),
+                                      BlacktextField(
+                                        controller: controller.emailController,
+                                        validator: validateEmail,
+                                        inputFormatter: [
+                                          FilteringTextInputFormatter.deny(
+                                              RegExp(r'\s')), // Denies spaces
+                                        ],
+                                        textInputType:
+                                            TextInputType.emailAddress,
+                                        title: "Email",
+                                        hintText: "Enter your email address",
+                                        validators: validateEmail,
+                                        enabledBorderColor:
+                                            ColorUtility.color202020,
+                                        focusedBorderColor:
+                                            ColorUtility.color202020,
+                                        fillColor: ColorUtility.color202020,
+                                        borderRadius:
+                                            BorderRadius.circular(5.r),
+                                      ),
+                                      // Spacer(),
+                                      sizedboxGetheight(0.27),
+                                      Column(children: [
+                                        RichText(
+                                          text: TextSpan(
+                                            text: 'Already have an account? ',
+                                            style: StyleUtility
+                                                .ts14gery400Soro99999,
+                                            children: <TextSpan>[
+                                              TextSpan(
+                                                  text: 'Login',
+                                                  recognizer:
+                                                      TapGestureRecognizer()
+                                                        ..onTap = () {
+                                                          Get.offNamed(
+                                                            RouteName
+                                                                .loginScreen,
+                                                          );
+                                                        },
+                                                  style: const TextStyle(
+                                                      color: ColorUtility
+                                                          .color56E3FF,
+                                                      decoration: TextDecoration
+                                                          .underline,
+                                                      decorationColor:
+                                                          ColorUtility
+                                                              .color56E3FF)),
+                                            ],
+                                          ),
+                                        ),
+                                        SizedBox(
+                                          height: 15.h,
+                                        ),
+                                        Align(
+                                          alignment: Alignment.bottomCenter,
+                                          child: CustomButton(
+                                            buttonText: "Continue",
+                                            isLoading: controller.isLoading,
+                                            onTap: () {
+                                              if (controller
+                                                  .emailformKey.currentState!
+                                                  .validate()) {
+                                                CommonMethod.hideKeyBoard(
+                                                    Get.context!);
+                                                controller
+                                                    .signupEmailBtnClick();
+                                              } else {
+                                                CommonMethod.hideKeyBoard(
+                                                    Get.context!);
+                                              }
+                                            },
+                                          ),
+                                        )
+                                      ]),
+                                    ])),
+                              ]))))))),
+    );
   }
 }

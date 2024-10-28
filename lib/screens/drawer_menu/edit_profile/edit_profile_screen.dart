@@ -81,6 +81,12 @@ class _EditProfileScreenState extends State<EditProfileScreen> {
                                             key: controller.emailFormKey,
                                             child: emailTextFieldEditProfile(
                                                 controller)),
+                                        Form(
+                                            key: controller.mobileFormKey,
+                                            child: mobileNumberTextFieldEditProfile(
+                                                controller)),
+
+
                                         sizedboxheight(10),
 
                                         // Obx(() => noteTextWidget(
