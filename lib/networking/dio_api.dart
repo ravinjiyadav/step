@@ -238,7 +238,7 @@ class DioAPI {
 
 
   static String baseURL1 =
-      "https://stepapp.stepmint.in/stepApi/user/user";
+      "https://stepapp.stepmint.in/stepApi/user";
 
   static String baseURL2 = baseURL1;
 
