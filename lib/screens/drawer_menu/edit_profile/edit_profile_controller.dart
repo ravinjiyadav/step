@@ -148,7 +148,7 @@ class EditProfileController extends GetxController {
   }
 
   GlobalKey<FormState> emailFormKey = GlobalKey();
-  GlobalKey<FormState> mobileFormKey = GlobalKey();
+  // GlobalKey<FormState> mobileFormKey = GlobalKey();
 
   RxBool getOtpLoading = false.obs;
 

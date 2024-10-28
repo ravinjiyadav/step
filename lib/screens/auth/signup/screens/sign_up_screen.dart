@@ -168,10 +168,6 @@ class _SignUpScreenState extends State<SignUpScreen> {
                             enabledBorderColor: ColorUtility.color202020,
                             focusedBorderColor: ColorUtility.color202020,
                             fillColor: ColorUtility.color202020,
-                            suffixImage: ImageUtility.scanIcon,
-                            onsuffixIconTap: () {
-                              Routes.signupQrCodeScreen();
-                            },
                             borderRadius: BorderRadius.circular(5.r),
                           ),
                           sizedboxheight(6.h),

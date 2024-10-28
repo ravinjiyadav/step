@@ -81,12 +81,6 @@ class _EditProfileScreenState extends State<EditProfileScreen> {
                                             key: controller.emailFormKey,
                                             child: emailTextFieldEditProfile(
                                                 controller)),
-                                        Form(
-                                            key: controller.mobileFormKey,
-                                            child: mobileNumberTextFieldEditProfile(
-                                                controller)),
-
-
                                         sizedboxheight(10),
 
                                         // Obx(() => noteTextWidget(
@@ -136,7 +130,11 @@ class _EditProfileScreenState extends State<EditProfileScreen> {
                                                       ),
                                                     )),
                                               ),
-
+                                        sizedboxheight(10),
+                                        mobileNumberTextFieldEditProfile(
+                                            controller),
+                                        sizedboxheight(10),
+                                        referralNumberField(controller)
                                         // sizedboxheight(10),
                                         // bioTextFieldEditProfile(controller),
                                       ],
@@ -144,14 +142,16 @@ class _EditProfileScreenState extends State<EditProfileScreen> {
                                   ),
                                 ),
                                 sizedboxheight(16),
-                                Obx(() =>
-                                CustomButton(
-                                  isLoading: controller.isProfileLoading.value,
-                                  buttonText: "Update",
-                                  onTap: () {
-                                    controller.updateBtnClick();
-                                  },
-                                ),),
+                                Obx(
+                                  () => CustomButton(
+                                    isLoading:
+                                        controller.isProfileLoading.value,
+                                    buttonText: "Update",
+                                    onTap: () {
+                                      controller.updateBtnClick();
+                                    },
+                                  ),
+                                ),
                                 sizedboxheight(16),
                               ]))))),
         ));
