@@ -39,7 +39,7 @@ Widget stepmintBalanceWalletContainer(WalletController controller) {
             padding: const EdgeInsets.all(8.0),
             child: Text(
               // "Main Wallet",
-              "Stepmint Wallet",
+              "Wallet Balance",
               // "Step Wallet",
               style: StyleUtility.ts16white400SoroFBF8FF,
             ),

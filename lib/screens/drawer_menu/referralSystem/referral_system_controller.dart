@@ -26,7 +26,7 @@ class ReferralSystemController extends GetxController {
   referalLinkCreate() {
     final UserController userController = Get.find();
     referralLink.value =
-        "${DioAPI.referralLinkBaseUrl}${userController.userData.value.bnbAddress}";
+        "${DioAPI.referralLinkBaseUrl}${userController.userData.value.referralCode}";
   }
 
   // history list

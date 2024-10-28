@@ -231,16 +231,16 @@ class DioAPI {
   // -------========------------- SERVER-5 ----For Testing New docker ------------------ API URL
 
 
-   static String baseURL1 =
-       "https://stepsmints.espsofttechnologies.com/stepApi/user";
-   static String baseURL2 =
-       "https://stepsmints.espsofttechnologies.com/stepApi/user";
+   // static String baseURL1 =
+   //     "https://stepsmints.espsofttechnologies.com/stepApi/user";
+   // static String baseURL2 =
+   //     "https://stepsmints.espsofttechnologies.com/stepApi/user";
 
 
-  // static String baseURL1 =
-  //     "https://stepapp.stepmint.in/stepApi/user";
-  //
-  // static String baseURL2 = baseURL1;
+  static String baseURL1 =
+      "https://stepapp.stepmint.in/stepApi/user/user";
+
+  static String baseURL2 = baseURL1;
 
 
   static String imageBaseURLProfilePic =
