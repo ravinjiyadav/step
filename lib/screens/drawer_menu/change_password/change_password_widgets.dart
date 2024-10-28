@@ -9,7 +9,7 @@ import 'change_password_controller.dart';
 
 Widget loginHeaderTextChangePassword() {
   return Text(
-    "Change Your Password",
+    "Reset Password",
     textAlign: TextAlign.center,
     style: StyleUtility.headerTextStyle
         .copyWith(fontSize: 20.sp, fontWeight: FontWeight.w600),
