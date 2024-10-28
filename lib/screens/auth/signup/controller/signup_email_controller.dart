@@ -24,7 +24,12 @@ class SignupEmailController extends GetxController {
     secondsRemainingEmail = 60;
     enableResendEmail = false;
     update();
-    resendEmailOTP();
+    // resendEmailOTP();
+
+    // if (secondsRemainingEmail == 60) {
+      resendEmailOTP();
+      // print("60333###");
+    // }
   }
 
   @override

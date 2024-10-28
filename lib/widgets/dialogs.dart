@@ -21,7 +21,8 @@ Future<bool> onWillPopExistApp(context) async {
               style: StyleUtility.ts16white700SoroFBF8FF,
             ),
             content: Text(
-              'Do you want to Exit App',
+              // 'Do you want to Exit App',
+              'Do you want to close the stepmint',
               textAlign: TextAlign.center,
               style: StyleUtility.ts14white400Soro,
             ),

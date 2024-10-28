@@ -1,5 +1,6 @@
 import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
 import 'package:qr_code_scanner/qr_code_scanner.dart';
@@ -76,8 +77,12 @@ class SignupEmailScreen extends StatelessWidget {
                                     BlacktextField(
                                       controller: controller.emailController,
                                       validator: validateEmail,
+                                      inputFormatter: [
+                                        FilteringTextInputFormatter.deny(
+                                            RegExp(r'\s')), // Denies spaces
+                                      ],
                                       textInputType: TextInputType.emailAddress,
-                                      title: "Email Address",
+                                      title: "Email",
                                       hintText: "Enter your email address",
                                       validators: validateEmail,
                                       enabledBorderColor:

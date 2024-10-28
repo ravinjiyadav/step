@@ -186,11 +186,11 @@ class _SignupMobileFieldScreenState extends State<SignupMobileFieldScreen> {
                                                   fontSize: TextSizeUtility
                                                       .textSize16.sp),
                                           onChanged: (PhoneNumber value) {
-                                            AppLogger.logD(
-                                                value.completeNumber);
+                                            
+                                            AppLogger.logD("Value number${value.completeNumber}");
                                             controller.countryCode =
                                                 value.countryCode;
-                                            controller.phoneNumberController.clear();
+                                            // controller.phoneNumberController.clear();
                                             // controller.countryIsoCode = value.countryISOCode;
                                             AppLogger.logD(
                                                 "controller.countryCode.value ${controller.countryCode}");
