@@ -149,27 +149,24 @@ Widget emailTextFieldEditProfile(EditProfileController controller) {
 
 Widget mobileNumberTextFieldEditProfile(EditProfileController controller) {
   return SimpleTextField(
-      inputTextHeader: "Mobile Number",
-      inputTextStyle: StyleUtility.inputTextStyle.copyWith(
-          color: controller.userProfileData.value.isEmailVerify == false
-              ? Colors.white
-              : Colors.grey),
-      fillColor: controller.userProfileData.value.isEmailVerify == false
-          ? Colors.transparent
-          : Colors.grey.withOpacity(0.2),
-      validators: validaterequired,
-      controller: controller.mobileNumberField,
-      textInputType: TextInputType.number,
-      hintText: "Enter your mobile number");
+    enabled: false,
+    inputTextHeader: "Mobile Number",
+    inputTextStyle: StyleUtility.inputTextStyle.copyWith(color: Colors.grey),
+    fillColor: Colors.grey.withOpacity(0.2),
+    controller: controller.mobileNumber,
+    textInputType: TextInputType.number,
+    hintText: controller.mobileNumber.text,
+  );
 }
 
 Widget referralNumberField(EditProfileController controller) {
   return SimpleTextField(
-      inputTextHeader: "Referral Id",
-      // validators: validateName,
-      controller: controller.referralField,
-      textInputType: TextInputType.emailAddress,
-      hintText: "Enter your referral id");
+      enabled: false,
+      inputTextHeader: "ReferredBy",
+      fillColor: Colors.grey.withOpacity(0.2),
+      controller: controller.referredBy,
+      // textInputType: TextInputType.emailAddress,
+      hintText: controller.referredBy.text);
 }
 
 

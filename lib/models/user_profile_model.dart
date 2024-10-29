@@ -10,6 +10,8 @@ class UserProfileModel {
   String _email = '';
   String _oldEmail = '';
   String _bio = '';
+  String _referredBy = '';
+  String _mobileNumber = '';
   String _profilePicName = '';
   num _block = 0;
   num _stage = 0;
@@ -21,7 +23,6 @@ class UserProfileModel {
 
   UserProfileModel.fromMap(Map data) {
     _mainBalance = apiPeramNumber(data['main_balance']);
-
     _userId = apiPeramIntId(data['id']);
     _bnbAddress = apiPeramString(data['bnb_address']);
     _firstName = apiPeramString(data['first_name']);
@@ -35,6 +36,8 @@ class UserProfileModel {
     _stage = apiPeramNumber(data['stage']);
     _isEmailVerify = apiPeramBool(data['is_email_verify']);
     _countryName = apiPeramString(data['country_name']);
+    _referredBy = apiPeramString(data['referredBy']);   
+    _mobileNumber = apiPeramString(data['mobile']);
   }
 
   num get mainBalance => _mainBalance;
@@ -52,4 +55,6 @@ class UserProfileModel {
   num get block => _block;
   num get stage => _stage;
   String get countryName => _countryName;
+  String get referredBy => _referredBy ;
+  String get mobileNumber => _mobileNumber;
 }

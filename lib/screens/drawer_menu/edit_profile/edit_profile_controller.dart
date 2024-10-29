@@ -58,6 +58,8 @@ class EditProfileController extends GetxController {
     oldEmail.value = userProfileData.value.email;
     bioController.text = userProfileData.value.bio;
     countryName.text = userProfileData.value.countryName;
+    mobileNumber.text = userProfileData.value.mobileNumber;
+    referredBy.text = userProfileData.value.referredBy;
   }
 
   GlobalKey<FormState> profileformKey = GlobalKey();
@@ -65,8 +67,8 @@ class EditProfileController extends GetxController {
   TextEditingController lastNameController = TextEditingController();
   TextEditingController emailController = TextEditingController();
   TextEditingController countryName = TextEditingController();
-  TextEditingController mobileNumberField = TextEditingController();
-  TextEditingController referralField = TextEditingController();
+  TextEditingController mobileNumber = TextEditingController();
+  TextEditingController referredBy = TextEditingController();
 
   TextEditingController bioController = TextEditingController();
 
