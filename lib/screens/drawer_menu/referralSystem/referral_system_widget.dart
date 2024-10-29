@@ -53,7 +53,7 @@ Widget referralLinkWidget(ReferralSystemController controller) {
       Text(
         "Referral Link",
         style: StyleUtility.headerTextStyle
-            .copyWith(fontSize: TextSizeUtility.textSize16.sp),
+            .copyWith(fontSize: TextSizeUtility.textSize14.sp),
       ),
       sizedboxheight(10),
       Container(
@@ -110,7 +110,7 @@ Widget referralCodeWidget(ReferralSystemController controller) {
       Text(
         "Referral Code",
         style: StyleUtility.headerTextStyle
-            .copyWith(fontSize: TextSizeUtility.textSize16.sp),
+            .copyWith(fontSize: TextSizeUtility.textSize14.sp),
       ),
       sizedboxheight(10),
       Container(
