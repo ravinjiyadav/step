@@ -2,6 +2,9 @@ import 'dart:io';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
+import 'package:intl_phone_field/intl_phone_field.dart';
+import 'package:intl_phone_field/phone_number.dart';
+import 'package:step_app/logger/app_logger.dart';
 import 'package:step_app/networking/dio_api.dart';
 import 'package:step_app/screens/drawer_menu/edit_profile/edit_profile_controller.dart';
 import 'package:step_app/utilities/color_utility.dart';
@@ -148,15 +151,97 @@ Widget emailTextFieldEditProfile(EditProfileController controller) {
 }
 
 Widget mobileNumberTextFieldEditProfile(EditProfileController controller) {
-  return SimpleTextField(
-    enabled: false,
-    inputTextHeader: "Mobile Number",
-    inputTextStyle: StyleUtility.inputTextStyle.copyWith(color: Colors.grey),
-    fillColor: Colors.grey.withOpacity(0.2),
-    controller: controller.mobileNumber,
-    textInputType: TextInputType.number,
-    hintText: controller.mobileNumber.text,
-  );
+  return Obx(
+      () => Column(crossAxisAlignment: CrossAxisAlignment.center, children: [
+            Row(
+              children: [
+                InkWell(
+                  onTap: () {
+                    print("countryCcode ----${controller.countryCode}");
+                  },
+                  child: Text('Mobile Number',
+                      style: StyleUtility.ts14white400SoroFBF8FF
+                          .copyWith(fontSize: TextSizeUtility.textSize16.sp)),
+                )
+              ],
+            ),
+            sizedboxheight(6.h),
+            Material(
+              borderRadius: BorderRadius.circular(5.0),
+              color: Colors.transparent,
+              elevation: 0,
+              child: IntlPhoneField(
+                enabled: false,
+                controller: controller.mobileNumber,
+                keyboardType: TextInputType.number,
+                showCursor: false,
+                cursorColor: ColorUtility.colorFBF8FF,
+                textAlign: TextAlign.start,
+                style: StyleUtility.ts14white400SoroFBF8FF.copyWith(
+                    fontSize: TextSizeUtility.textSize16.sp,
+                    color: Colors.grey),
+                decoration: InputDecoration(
+                  fillColor: Colors.grey.withOpacity(0.2),
+                  hintText: "Enter your mobile number",
+                  hintStyle: StyleUtility.hintTextStyle.copyWith(
+                    color: ColorUtility.color999999,
+                    fontSize: TextSizeUtility.textSize14.sp,
+                  ),
+                  contentPadding:
+                      EdgeInsets.only(top: 10.h, bottom: 10.h, right: 8.w),
+                  filled: true,
+                  counterText: "",
+                  border: OutlineInputBorder(
+                    borderRadius: BorderRadius.circular(4.r),
+                    borderSide: BorderSide(
+                        color: ColorUtility.colorFBF8FF.withOpacity(0.30),
+                        width: 1),
+                  ),
+                  disabledBorder: OutlineInputBorder(
+                    borderRadius: BorderRadius.circular(10.r),
+                    borderSide: BorderSide(
+                        color: ColorUtility.colorFBF8FF.withOpacity(0.30),
+                        width: 1),
+                  ),
+                  enabledBorder: OutlineInputBorder(
+                    borderRadius: BorderRadius.circular(4.r),
+                    borderSide: BorderSide(
+                        color: ColorUtility.colorFBF8FF.withOpacity(0.30),
+                        width: 1),
+                  ),
+                  focusedBorder: OutlineInputBorder(
+                    borderRadius: BorderRadius.circular(4.r),
+                    borderSide: BorderSide(
+                        color: ColorUtility.colorFBF8FF.withOpacity(0.30),
+                        width: 1),
+                  ),
+                  focusedErrorBorder: OutlineInputBorder(
+                    borderRadius: BorderRadius.circular(4.r),
+                    borderSide: BorderSide(
+                        color: ColorUtility.colorFBF8FF.withOpacity(0.30),
+                        width: 1),
+                  ),
+                  errorBorder: OutlineInputBorder(
+                    borderRadius: BorderRadius.circular(4.r),
+                    borderSide: const BorderSide(
+                      color: ColorUtility.color999999,
+                    ),
+                  ),
+                ),
+                initialCountryCode: controller.countryCode.value,
+                dropdownIcon: const Icon(
+                  Icons.keyboard_arrow_down_outlined,
+                  color: ColorUtility.colorFBF8FF,
+                ),
+                dropdownIconPosition: IconPosition.trailing,
+                dropdownTextStyle: StyleUtility.ts14white400SoroFBF8FF.copyWith(
+                    fontSize: TextSizeUtility.textSize16.sp,
+                    color: Colors.grey),
+                onChanged: (PhoneNumber value) {},
+                flagsButtonPadding: EdgeInsets.only(left: 5.h),
+              ),
+            )
+          ]));
 }
 
 Widget referralNumberField(EditProfileController controller) {
@@ -165,21 +250,8 @@ Widget referralNumberField(EditProfileController controller) {
       inputTextHeader: "Referred By",
       fillColor: Colors.grey.withOpacity(0.2),
       controller: controller.referredBy,
-      // textInputType: TextInputType.emailAddress,
       hintText: controller.referredBy.text);
 }
-
-
-
-
-
-
-
-
-
-
-
-
 
 //
 //

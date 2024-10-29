@@ -49,6 +49,7 @@ class EditProfileController extends GetxController {
   }
 
   RxString oldEmail = ''.obs;
+  RxString countryCode = ''.obs;
   // RxString countryName = ''.obs;
 
   initializeUserData() {
@@ -59,6 +60,9 @@ class EditProfileController extends GetxController {
     bioController.text = userProfileData.value.bio;
     countryName.text = userProfileData.value.countryName;
     mobileNumber.text = userProfileData.value.mobileNumber;
+    countryCode.value = userProfileData.value.countryCode;
+    print("Initialized country code: ${countryCode.value}");
+
     referredBy.text = userProfileData.value.referredBy;
   }
 
@@ -180,4 +184,18 @@ class EditProfileController extends GetxController {
 
     getOtpLoading.value = false;
   }
+
+
+  //////////////////////////
+  ///
+  String getCountryCodeISO(String dialingCode) {
+  // Add more entries as needed
+  const countryCodes = {
+    "+91": "IN",
+    "+93": "AF",
+    // Add other codes here
+  };
+
+  return countryCodes[dialingCode] ?? "IN"; // Default to "IN" if not found
+}
 }

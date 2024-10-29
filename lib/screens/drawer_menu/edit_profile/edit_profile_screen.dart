@@ -131,9 +131,12 @@ class _EditProfileScreenState extends State<EditProfileScreen> {
                                                     )),
                                               ),
                                         sizedboxheight(10),
-                                        // mobileNumberTextFieldEditProfile(
-                                        //      controller),
-                                        // sizedboxheight(10),
+                                        controller.userProfileData.value
+                                                .mobileNumber.isEmpty
+                                            ? Container()
+                                            : mobileNumberTextFieldEditProfile(
+                                                controller),
+                                        sizedboxheight(10),
                                         controller.userProfileData.value
                                                 .referredBy.isEmpty
                                             ? Container()

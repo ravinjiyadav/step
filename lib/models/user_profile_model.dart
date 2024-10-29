@@ -12,12 +12,13 @@ class UserProfileModel {
   String _bio = '';
   String _referredBy = '';
   String _mobileNumber = '';
-  String _profilePicName = '';
+  String _profilePicName = '';  
   num _block = 0;
   num _stage = 0;
 
   bool _isEmailVerify = false;
   String _countryName = '';
+  String _countryCode = '';
 
   UserProfileModel();
 
@@ -38,6 +39,7 @@ class UserProfileModel {
     _countryName = apiPeramString(data['country_name']);
     _referredBy = apiPeramString(data['referredBy']);   
     _mobileNumber = apiPeramString(data['mobile']);
+    _countryCode = apiPeramString(data['country_code']);
   }
 
   num get mainBalance => _mainBalance;
@@ -57,4 +59,6 @@ class UserProfileModel {
   String get countryName => _countryName;
   String get referredBy => _referredBy ;
   String get mobileNumber => _mobileNumber;
+  String get countryCode => _countryCode;
 }
+
