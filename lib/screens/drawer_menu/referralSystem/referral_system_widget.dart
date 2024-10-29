@@ -46,12 +46,12 @@ Widget rowGradientContainer(textnumber, text) {
 }
 
 //  referall code link field
-Widget referralCodeLinkWidget(ReferralSystemController controller) {
+Widget referralLinkWidget(ReferralSystemController controller) {
   return Column(
     crossAxisAlignment: CrossAxisAlignment.start,
     children: [
       Text(
-        "Referral Code",
+        "Referral Link",
         style: StyleUtility.headerTextStyle
             .copyWith(fontSize: TextSizeUtility.textSize16.sp),
       ),
@@ -76,6 +76,8 @@ Widget referralCodeLinkWidget(ReferralSystemController controller) {
               onTap: () {
                 Clipboard.setData(
                     ClipboardData(text: controller.referralLink.value));
+
+
                 showToast("Copied", color: Colors.green);
               },
               child: Container(
@@ -86,6 +88,63 @@ Widget referralCodeLinkWidget(ReferralSystemController controller) {
                     borderRadius: BorderRadius.circular(8.0),
                     gradient:
                         LinearGradient(colors: ColorUtility.blueGradientColor)),
+                child: SizedBox(
+                    height: 16.h,
+                    width: 16.w,
+                    child: Image.asset(ImageUtility.copy)),
+              ),
+            )
+          ],
+        ),
+      ),
+    ],
+  );
+}
+
+
+//  referall code link field
+Widget referralCodeWidget(ReferralSystemController controller) {
+  return Column(
+    crossAxisAlignment: CrossAxisAlignment.start,
+    children: [
+      Text(
+        "Referral Code",
+        style: StyleUtility.headerTextStyle
+            .copyWith(fontSize: TextSizeUtility.textSize16.sp),
+      ),
+      sizedboxheight(10),
+      Container(
+        // height: 48,
+        padding: EdgeInsets.all(8.0),
+        decoration: BoxDecoration(
+            borderRadius: BorderRadius.circular(4.0),
+            border: Border.all(color: Colors.white, width: 0.25)),
+        child: Row(
+          children: [
+            Obx(
+                  () => Expanded(
+                  child: Text(
+                    controller.referralCode.value,
+                    style: StyleUtility.soraBoldE8E8E8TextStyle
+                        .copyWith(fontSize: TextSizeUtility.textSize11.sp),
+                  )),
+            ),
+            InkWell(
+              onTap: () {
+                Clipboard.setData(
+                    ClipboardData(text: controller.referralCode.value));
+
+
+                showToast("Copied", color: Colors.green);
+              },
+              child: Container(
+                height: 32,
+                width: 38,
+                alignment: Alignment.center,
+                decoration: BoxDecoration(
+                    borderRadius: BorderRadius.circular(8.0),
+                    gradient:
+                    LinearGradient(colors: ColorUtility.blueGradientColor)),
                 child: SizedBox(
                     height: 16.h,
                     width: 16.w,

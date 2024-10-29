@@ -23,10 +23,13 @@ class ReferralSystemController extends GetxController {
   RxString directRefers = "".obs;
   RxnNum teamIncome = RxnNum(0);
   RxString referralLink = "".obs;
+  RxString referralCode = "".obs;
   referalLinkCreate() {
     final UserController userController = Get.find();
     referralLink.value =
         "${DioAPI.referralLinkBaseUrl}${userController.userData.value.referralCode}";
+
+    referralCode.value = userController.userData.value.referralCode;
   }
 
   // history list

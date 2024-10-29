@@ -22,7 +22,7 @@ class CommonDialogs{
           title:SizedBox(
             width: double.infinity,
             child: Text(
-                "Connect Wallet.",
+                "Connect Wallet",
                 textAlign: TextAlign.center,
                 style: StyleUtility.ts16white700SoroFBF8FF.copyWith(
                   fontSize: TextSizeUtility.textSize16.sp

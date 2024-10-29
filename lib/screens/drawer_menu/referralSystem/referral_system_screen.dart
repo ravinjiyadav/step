@@ -52,7 +52,11 @@ class ReferralSystemScreen extends StatelessWidget {
                                 ],
                               ),
                               sizedboxheight(24),
-                              referralCodeLinkWidget(controller),
+                              referralLinkWidget(controller),
+
+                              sizedboxheight(24),
+                              referralCodeWidget(controller),
+
                               sizedboxheight(24),
                               CustomButton(
                                 buttonText: "Refer Now",
