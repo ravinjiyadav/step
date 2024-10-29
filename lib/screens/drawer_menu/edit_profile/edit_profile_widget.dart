@@ -162,7 +162,7 @@ Widget mobileNumberTextFieldEditProfile(EditProfileController controller) {
 Widget referralNumberField(EditProfileController controller) {
   return SimpleTextField(
       enabled: false,
-      inputTextHeader: "ReferredBy",
+      inputTextHeader: "Referred By",
       fillColor: Colors.grey.withOpacity(0.2),
       controller: controller.referredBy,
       // textInputType: TextInputType.emailAddress,
