@@ -144,8 +144,15 @@ Widget subscriptionWidget(
                           commanDataContainerSubscription("Reward Earned",
                               "${mySubscriptionModel.totalRewardEarnedOnNft} MNT"),
                           sizedboxheight(8.h),
+
+
                           commanDataContainerSubscription("Per Day Reward",
+
+                              mySubscriptionModel.freeSignup  ? "${mySubscriptionModel.rewardPercent} MNT" :
                               "upto ${mySubscriptionModel.rewardPercent}%"),
+
+
+
                           // sizedboxheight(8.h),
                           // commanDataContainerSubscription(
                           //     "Per Month Reward",

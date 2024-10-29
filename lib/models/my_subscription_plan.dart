@@ -21,6 +21,7 @@ class MyplanSubscription {
   String _nftAddress = '';
   String _nftId = '';
   String _claimedTrxHash = '';
+  bool _freeSignup = false;
 
   MyplanSubscription();
 // {  claimedTrxHash: null}
@@ -40,6 +41,7 @@ class MyplanSubscription {
     _isclaimed = apiPeramInt(data['isclaimed']);
     _trxHash = apiPeramString(data['trxHash']);
     _claimedTrxHash = apiPeramString(data['claimedTrxHash']);
+    _freeSignup = apiPeramBool(data['free_signup']);
 
     //
     _totalRewardEarnedOnNft = apiPeramString(data['totalRewardEarnedOnNft']);
@@ -67,6 +69,7 @@ class MyplanSubscription {
   String get nftAddress => _nftAddress;
   String get nftId => _nftId;
   String get claimedTrxHash => _claimedTrxHash;
+  bool get freeSignup => _freeSignup;
 
   // --------------------------------------
   MintClaimCondition get mintClaimCondition =>
