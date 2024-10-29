@@ -7,6 +7,7 @@ import 'package:step_app/user_controller/crypto_controller.dart';
 import 'package:step_app/user_controller/encrypt_hash.dart';
 import 'package:step_app/user_controller/user_controller.dart';
 import 'package:step_app/utilities/common_method.dart';
+import 'package:step_app/utilities/const_funtions.dart';
 import 'package:step_app/utilities/enum.dart';
 import '../../../networking/common_show_dialogs.dart';
 
@@ -31,22 +32,22 @@ class DrawerMenuController extends GetxController {
     isLoading.value = true;
 
 // web view
-//     final UserController userController = Get.find();
-//     String deleteUrl =
-//         '${DioAPI.deleteUserBaseUrl}{"id":${userController.userData.value.userId},"email":"${userController.userData.value.email}","bnb_address":"${userController.userData.value.bnbAddress}","authToken":"${userController.userData.value.jwtToken}"}';
-//     isLoading.value = false;
-//     await launchUrlBrowser(deleteUrl);
+    final UserController userController = Get.find();
+    String deleteUrl =
+        '${DioAPI.deleteUserBaseUrl}{"id":${userController.userData.value.userId},"email":"${userController.userData.value.email}","bnb_address":"${userController.userData.value.bnbAddress}","authToken":"${userController.userData.value.jwtToken}"}';
+    isLoading.value = false;
+    await launchUrlBrowser(deleteUrl);
 // -------------
 
-    final Map res = await NetworkCalls.deleteuser();
-
-    if (res["success"]) {
-      CommonMethod.showSuccessToast(msg: res["msg"] ?? "");
-      final UserController userController = Get.find();
-      userController.userLogout("", isTostShow: false);
-    } else {
-      showdialogApiError(res["msg"]);
-    }
+    // final Map res = await NetworkCalls.deleteuser();
+    //
+    // if (res["success"]) {
+    //   CommonMethod.showSuccessToast(msg: res["msg"] ?? "");
+    //   final UserController userController = Get.find();
+    //   userController.userLogout("", isTostShow: false);
+    // } else {
+    //   showdialogApiError(res["msg"]);
+    // }
     isLoading.value = false;
   }
 

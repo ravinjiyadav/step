@@ -154,6 +154,11 @@ Widget subscriptionWidget(
                                   ? "${mySubscriptionModel.rewardPercent} MNT"
                                   : "upto ${mySubscriptionModel.rewardPercent}%"),
 
+                          mySubscriptionModel.freeSignup ?
+                          commanDataContainerSubscription(
+                              "Level Income",
+                              "${mySubscriptionModel.loyaltyBonusPercent} %"):const SizedBox(),
+
                           // sizedboxheight(8.h),
                           // commanDataContainerSubscription(
                           //     "Per Month Reward",
