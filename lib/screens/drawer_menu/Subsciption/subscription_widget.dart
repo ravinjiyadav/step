@@ -126,23 +126,38 @@ Widget subscriptionWidget(
                                   : deviceTypeIsIos()
                                       ? mySubscriptionModel.priceUSD
                                       : '\$${mySubscriptionModel.priceUSD}'),
-                          sizedboxheight(8.h),
-                          commanDataContainerSubscription(
-                              "NFT ID", mySubscriptionModel.uniqueId),
-                        //  sizedboxheight(8.h),
+
                           mySubscriptionModel.freeSignup
                               ? const SizedBox()
-                              : commanDataContainerSubscription("Price",
-                                  "${mySubscriptionModel.priceMNT} MNT"),
+                              : Padding(
+                                  padding: EdgeInsets.only(top: 8.h),
+                                  child: commanDataContainerSubscription(
+                                      "NFT ID", mySubscriptionModel.uniqueId),
+                                ),
+                          //  sizedboxheight(8.h),
+                          mySubscriptionModel.freeSignup
+                              ? const SizedBox()
+                              : Padding(
+                                  padding: EdgeInsets.only(top: 8.h),
+                                  child: commanDataContainerSubscription(
+                                      "Price",
+                                      "${mySubscriptionModel.priceMNT} MNT"),
+                                ),
                           sizedboxheight(8.h),
                           commanDataContainerSubscription('Capacity (Steps)',
                               (capacity1.toInt()).toString()),
                           sizedboxheight(8.h),
                           commanDataContainerSubscription(
                               "Validity", mySubscriptionModel.expiryDate),
-                          sizedboxheight(8.h),
-                          commanDataContainerSubscription("NFT Number ",
-                              "${mySubscriptionModel.packagePlanId}"),
+                          //  sizedboxheight(8.h),
+
+                          mySubscriptionModel.freeSignup
+                              ? const SizedBox()
+                              : Padding(
+                                  padding: EdgeInsets.only(top: 8.h),
+                                  child: commanDataContainerSubscription(
+                                      "NFT Number ",
+                                      "${mySubscriptionModel.packagePlanId}")),
                           sizedboxheight(8.h),
                           commanDataContainerSubscription("Reward Earned",
                               "${mySubscriptionModel.totalRewardEarnedOnNft} MNT"),
@@ -154,10 +169,10 @@ Widget subscriptionWidget(
                                   ? "${mySubscriptionModel.rewardPercent} MNT"
                                   : "upto ${mySubscriptionModel.rewardPercent}%"),
 
-                          mySubscriptionModel.freeSignup ?
-                          commanDataContainerSubscription(
-                              "Level Income",
-                              "${mySubscriptionModel.loyaltyBonusPercent}"):const SizedBox(),
+                          mySubscriptionModel.freeSignup
+                              ? commanDataContainerSubscription("Level Income",
+                                  "${mySubscriptionModel.loyaltyBonusPercent}")
+                              : const SizedBox(),
 
                           // sizedboxheight(8.h),
                           // commanDataContainerSubscription(
