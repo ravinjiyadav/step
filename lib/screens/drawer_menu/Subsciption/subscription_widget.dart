@@ -61,7 +61,6 @@ Widget subscriptionWidget(
                             ),
                           ],
                         )),
-
                   )
                 : const SizedBox(),
           ],
@@ -122,15 +121,19 @@ Widget subscriptionWidget(
                         children: [
                           commanDataContainerSubscription(
                               mySubscriptionModel.name,
-                              deviceTypeIsIos()
-                                  ? mySubscriptionModel.priceUSD
-                                  : '\$${mySubscriptionModel.priceUSD}'),
+                              mySubscriptionModel.freeSignup
+                                  ? ""
+                                  : deviceTypeIsIos()
+                                      ? mySubscriptionModel.priceUSD
+                                      : '\$${mySubscriptionModel.priceUSD}'),
                           sizedboxheight(8.h),
                           commanDataContainerSubscription(
                               "NFT ID", mySubscriptionModel.uniqueId),
-                          sizedboxheight(8.h),
-                          commanDataContainerSubscription(
-                              "Price", "${mySubscriptionModel.priceMNT} MNT"),
+                        //  sizedboxheight(8.h),
+                          mySubscriptionModel.freeSignup
+                              ? const SizedBox()
+                              : commanDataContainerSubscription("Price",
+                                  "${mySubscriptionModel.priceMNT} MNT"),
                           sizedboxheight(8.h),
                           commanDataContainerSubscription('Capacity (Steps)',
                               (capacity1.toInt()).toString()),
@@ -145,13 +148,11 @@ Widget subscriptionWidget(
                               "${mySubscriptionModel.totalRewardEarnedOnNft} MNT"),
                           sizedboxheight(8.h),
 
-
-                          commanDataContainerSubscription("Per Day Reward",
-
-                              mySubscriptionModel.freeSignup  ? "${mySubscriptionModel.rewardPercent} MNT" :
-                              "upto ${mySubscriptionModel.rewardPercent}%"),
-
-
+                          commanDataContainerSubscription(
+                              "Per Day Reward",
+                              mySubscriptionModel.freeSignup
+                                  ? "${mySubscriptionModel.rewardPercent} MNT"
+                                  : "upto ${mySubscriptionModel.rewardPercent}%"),
 
                           // sizedboxheight(8.h),
                           // commanDataContainerSubscription(
@@ -175,7 +176,7 @@ Widget subscriptionWidget(
                                 )
                               : Container(),
                           sizedboxheight(12.h),
-                          deviceTypeIsIos()
+                          deviceTypeIsIos() || mySubscriptionModel.freeSignup
                               ? Container()
                               : CustomButton(
                                   buttonType:
@@ -189,13 +190,18 @@ Widget subscriptionWidget(
                           deviceTypeIsIos()
                               ? Container()
                               : sizedboxheight(12.h),
-                          CustomButton(
-                              // buttonType: mySubscriptionModel.claimBtn2BtnType,
-                              buttonType: ButtonType.disableType,
-                              buttonText: mySubscriptionModel.claimBtn2BtnName,
-                              onTap: () {
-                                controller.claimBtnClick(mySubscriptionModel);
-                              })
+
+                          mySubscriptionModel.freeSignup
+                              ? const SizedBox()
+                              : CustomButton(
+                                  // buttonType: mySubscriptionModel.claimBtn2BtnType,
+                                  buttonType: ButtonType.disableType,
+                                  buttonText:
+                                      mySubscriptionModel.claimBtn2BtnName,
+                                  onTap: () {
+                                    controller
+                                        .claimBtnClick(mySubscriptionModel);
+                                  })
 
                           // CustomButton(
                           //     buttonType: mySubscriptionModel.viewTrxBtnType,
