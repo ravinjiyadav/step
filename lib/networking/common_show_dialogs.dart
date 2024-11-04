@@ -5,6 +5,7 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
 import 'package:step_app/routes/app_routes.dart';
 import 'package:step_app/routes/route_name.dart';
+import 'package:step_app/utilities/image_utility.dart';
 import 'package:step_app/utilities/style_utility.dart';
 import 'package:step_app/widgets/buttons/button.dart';
 
@@ -251,10 +252,32 @@ showDialogForFreeSignup(String title, description) {
           contentPadding: EdgeInsets.all(16.h),
           shape:
               RoundedRectangleBorder(borderRadius: borderRadiuscircular(8.r)),
-          title: Text(
-            title,
-            style: StyleUtility.ts16white700SoroFBF8FF,
-            textAlign: TextAlign.center,
+          title: Column(
+            children: [
+              Container(
+                height: 50.h,
+                width: 50.w,
+                decoration:
+                    BoxDecoration(shape: BoxShape.circle, color: Colors.white),
+                child: Icon(
+                  Icons.check,
+                  size: 40.w,
+                  weight: 10.w,
+                  color: Colors.green,
+                ),
+              ),
+              // SizedBox(
+              //   height: 55.h,
+              //   width: 55.w,
+              //   child: Image.asset(ImageUtility.prize),
+              // ),
+              sizedboxheight(10.h),
+              Text(
+                title,
+                style: StyleUtility.ts16white700SoroFBF8FF,
+                textAlign: TextAlign.center,
+              ),
+            ],
           ),
           content: SizedBox(
             width: double.infinity,
