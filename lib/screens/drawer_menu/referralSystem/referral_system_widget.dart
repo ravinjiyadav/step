@@ -77,7 +77,6 @@ Widget referralLinkWidget(ReferralSystemController controller) {
                 Clipboard.setData(
                     ClipboardData(text: controller.referralLink.value));
 
-
                 showToast("Copied", color: Colors.green);
               },
               child: Container(
@@ -101,7 +100,6 @@ Widget referralLinkWidget(ReferralSystemController controller) {
   );
 }
 
-
 //  referall code link field
 Widget referralCodeWidget(ReferralSystemController controller) {
   return Column(
@@ -122,18 +120,17 @@ Widget referralCodeWidget(ReferralSystemController controller) {
         child: Row(
           children: [
             Obx(
-                  () => Expanded(
+              () => Expanded(
                   child: Text(
-                    controller.referralCode.value,
-                    style: StyleUtility.soraBoldE8E8E8TextStyle
-                        .copyWith(fontSize: TextSizeUtility.textSize11.sp),
-                  )),
+                controller.referralCode.value,
+                style: StyleUtility.soraBoldE8E8E8TextStyle
+                    .copyWith(fontSize: TextSizeUtility.textSize11.sp),
+              )),
             ),
             InkWell(
               onTap: () {
                 Clipboard.setData(
                     ClipboardData(text: controller.referralCode.value));
-
 
                 showToast("Copied", color: Colors.green);
               },
@@ -144,7 +141,7 @@ Widget referralCodeWidget(ReferralSystemController controller) {
                 decoration: BoxDecoration(
                     borderRadius: BorderRadius.circular(8.0),
                     gradient:
-                    LinearGradient(colors: ColorUtility.blueGradientColor)),
+                        LinearGradient(colors: ColorUtility.blueGradientColor)),
                 child: SizedBox(
                     height: 16.h,
                     width: 16.w,
@@ -446,7 +443,7 @@ Widget tabViewReferralHistoryWidget(List<ReferralHistoryModel> dataList) {
                   crossAxisAlignment: CrossAxisAlignment.end,
                   children: [
                     Text(
-                      "Joining Date",
+                      "Purchase Date",
                       style: StyleUtility.soraRegular2F3034TextStyle.copyWith(
                           color: ColorUtility.color999999,
                           fontSize: TextSizeUtility.textSize12.sp),
@@ -665,25 +662,50 @@ Widget tabViewReferralUserWidget(List<ReferralUserModel> dataList) {
             Divider(
               color: ColorUtility.color999999.withOpacity(0.20),
             ),
-            Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
+            Row(
+              mainAxisAlignment: MainAxisAlignment.spaceBetween,
               children: [
-                Text(
-                  "Address",
-                  style: StyleUtility.soraRegular2F3034TextStyle.copyWith(
-                      color: ColorUtility.color999999,
-                      fontSize: TextSizeUtility.textSize12.sp),
+                Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(
+                      "Address",
+                      style: StyleUtility.soraRegular2F3034TextStyle.copyWith(
+                          color: ColorUtility.color999999,
+                          fontSize: TextSizeUtility.textSize12.sp),
+                    ),
+                    SizedBox(
+                      height: 7.h,
+                    ),
+                    textValueOnlyForAddressCopyIconWidget(data.bnbAddress)
+                    // Text(
+                    //   data.bnbAddress,
+                    //   style: StyleUtility.soraRegular2F3034TextStyle.copyWith(
+                    //       color: ColorUtility.colorFBF8FF,
+                    //       fontSize: TextSizeUtility.textSize12.sp),
+                    // ),
+                  ],
                 ),
-                SizedBox(
-                  height: 7.h,
-                ),
-                textValueOnlyForAddressCopyIconWidget(data.bnbAddress)
-                // Text(
-                //   data.bnbAddress,
-                //   style: StyleUtility.soraRegular2F3034TextStyle.copyWith(
-                //       color: ColorUtility.colorFBF8FF,
-                //       fontSize: TextSizeUtility.textSize12.sp),
-                // ),
+                Column(
+                  crossAxisAlignment: CrossAxisAlignment.end,
+                  children: [
+                    Text(
+                      "Joining Date",
+                      style: StyleUtility.soraRegular2F3034TextStyle.copyWith(
+                          color: ColorUtility.color999999,
+                          fontSize: TextSizeUtility.textSize12.sp),
+                    ),
+                    SizedBox(
+                      height: 7.h,
+                    ),
+                    Text(
+                      data.joiningDate,
+                      style: StyleUtility.soraRegular2F3034TextStyle.copyWith(
+                          color: ColorUtility.colorFBF8FF,
+                          fontSize: TextSizeUtility.textSize14.sp),
+                    ),
+                  ],
+                )
               ],
             ),
             // Column(
