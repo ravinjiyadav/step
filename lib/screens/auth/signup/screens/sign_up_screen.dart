@@ -62,7 +62,7 @@ class _SignUpScreenState extends State<SignUpScreen> {
                         width: 95.w,
                         fit: BoxFit.fill,
                       ),
-                      sizedboxheight(20.h),
+                      sizedboxheight(25.h),
                       Text(
                         "Create an account",
                         style: StyleUtility.ts24white600SoroFBF8FF,
@@ -118,6 +118,13 @@ class _SignUpScreenState extends State<SignUpScreen> {
                         borderRadius: BorderRadius.circular(5.r),
                       ),
                       sizedboxheight(5.h),
+                      Text(
+                        "The password should contain 1 Special character, 1 Uppercase Letter, at least 8 characters, at least 1 number",
+                        style: StyleUtility.soraRegular2F3034TextStyle.copyWith(
+                            color: ColorUtility.colorE8E8E8.withOpacity(0.7)),
+                      ),
+                      sizedboxheight(10.h),
+
                       BlacktextField(
                         controller: controller.confirmPasswordController,
                         title: "Confirm Password",
@@ -254,9 +261,8 @@ Future<bool> showDialogForWithoutReferral(SignUpController controller) async {
         actions: <Widget>[
           Button(
             onPressed: () {
-               Navigator.of(context).pop(false);
+              // Navigator.of(context).pop(true);
               controller.signupBtnClick();
-
             },
             buttonName: 'Proceed',
             btnWidth: getWidth(0.23),
