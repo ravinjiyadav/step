@@ -53,7 +53,7 @@ class _SignupMobileFieldScreenState extends State<SignupMobileFieldScreen> {
                                 ),
                                 sizedboxheight(50.h),
                                 Text(
-                                  "Phone Verification",
+                                  "WhatsApp Verification",
                                   style: StyleUtility.ts24white600SoroFBF8FF,
                                 ),
                                 SizedBox(

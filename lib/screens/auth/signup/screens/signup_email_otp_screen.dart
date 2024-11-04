@@ -163,20 +163,20 @@ class _SignupEmailOTPScreenState extends State<SignupEmailOTPScreen> {
                                                     : '00:0${controller.secondsRemainingEmail}',
                                                 style: StyleUtility
                                                     .ts16white400SoroFBF8FF),
-                                        sizedboxheight(3.h),
-                                        Row(
+                                        sizedboxheight(25.h),
+                                        Text(
+                                          "I didn't receive your code.",
+                                          style: StyleUtility
+                                              .ts14gery400Soro99999
+                                              .copyWith(
+                                                  color: ColorUtility
+                                                      .color999999
+                                                      .withOpacity(0.4)),
+                                        ),
+                                        Column(
                                           mainAxisAlignment:
                                               MainAxisAlignment.center,
                                           children: [
-                                            Text(
-                                              "I didn't receive any code.",
-                                              style: StyleUtility
-                                                  .ts14gery400Soro99999
-                                                  .copyWith(
-                                                      color: ColorUtility
-                                                          .color999999
-                                                          .withOpacity(0.4)),
-                                            ),
                                             TextButton(
                                               onPressed: controller
                                                       .enableResendEmail

@@ -64,7 +64,7 @@ class LoginScreen extends StatelessWidget {
                               fit: BoxFit.fill,
                             ),
                             SizedBox(
-                              height: 3.h,
+                              height: 15.h,
                             ),
                             Padding(
                               padding: EdgeInsets.symmetric(horizontal: 8.w),
@@ -87,31 +87,6 @@ class LoginScreen extends StatelessWidget {
                             ),
                             SizedBox(
                               height: 5.h,
-                            ),
-                            Row(
-                              mainAxisAlignment: MainAxisAlignment.center,
-                              children: [
-                                Text(
-                                  "Don’t have an account? ",
-                                  style: StyleUtility.ts14gery400Soro99999,
-                                ),
-                                InkWell(
-                                  onTap: () {
-                                    // Routes.signupEmailScreen();
-                                    Get.offNamed(
-                                      RouteName.signupEmailScreen,
-                                    );
-                                  },
-                                  child: Text("Sign Up",
-                                      style: StyleUtility.ts14gery400Soro99999
-                                          .copyWith(
-                                              color: ColorUtility.color56E3FF,
-                                              decoration:
-                                                  TextDecoration.underline,
-                                              decorationColor:
-                                                  ColorUtility.color56E3FF)),
-                                ),
-                              ],
                             ),
                             SizedBox(
                               height: 30.h,
@@ -163,7 +138,7 @@ class LoginScreen extends StatelessWidget {
                                           MaterialTapTargetSize.shrinkWrap,
                                       alignment: Alignment.centerLeft),
                                   child: Text(
-                                    'Forgot Password?',
+                                    'Forgot Your Password?',
                                     style:
                                         StyleUtility.ts14white400Soro.copyWith(
                                             // color: ColorUtility.color5C65E1,
@@ -235,6 +210,34 @@ class LoginScreen extends StatelessWidget {
                                       ),
                                     ],
                                   ),
+                            SizedBox(
+                              height: 15.h,
+                            ),
+                            Row(
+                              mainAxisAlignment: MainAxisAlignment.center,
+                              children: [
+                                Text(
+                                  "Don’t have an account? ",
+                                  style: StyleUtility.ts14gery400Soro99999,
+                                ),
+                                InkWell(
+                                  onTap: () {
+                                    // Routes.signupEmailScreen();
+                                    Get.offNamed(
+                                      RouteName.signupEmailScreen,
+                                    );
+                                  },
+                                  child: Text("Sign Up",
+                                      style: StyleUtility.ts14gery400Soro99999
+                                          .copyWith(
+                                              color: ColorUtility.color56E3FF,
+                                              decoration:
+                                                  TextDecoration.underline,
+                                              decorationColor:
+                                                  ColorUtility.color56E3FF)),
+                                ),
+                              ],
+                            ),
                             SizedBox(
                               height: 20.h,
                             ),

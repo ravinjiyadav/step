@@ -106,6 +106,29 @@ class SignupEmailScreen extends StatelessWidget {
                                       // Spacer(),
                                       sizedboxGetheight(0.27),
                                       Column(children: [
+                                        Align(
+                                          alignment: Alignment.bottomCenter,
+                                          child: CustomButton(
+                                            buttonText: "Continue",
+                                            isLoading: controller.isLoading,
+                                            onTap: () {
+                                              if (controller
+                                                  .emailformKey.currentState!
+                                                  .validate()) {
+                                                CommonMethod.hideKeyBoard(
+                                                    Get.context!);
+                                                controller
+                                                    .signupEmailBtnClick();
+                                              } else {
+                                                CommonMethod.hideKeyBoard(
+                                                    Get.context!);
+                                              }
+                                            },
+                                          ),
+                                        ),
+                                        SizedBox(
+                                          height: 15.h,
+                                        ),
                                         RichText(
                                           text: TextSpan(
                                             text: 'Already have an account? ',
@@ -136,26 +159,6 @@ class SignupEmailScreen extends StatelessWidget {
                                         SizedBox(
                                           height: 15.h,
                                         ),
-                                        Align(
-                                          alignment: Alignment.bottomCenter,
-                                          child: CustomButton(
-                                            buttonText: "Continue",
-                                            isLoading: controller.isLoading,
-                                            onTap: () {
-                                              if (controller
-                                                  .emailformKey.currentState!
-                                                  .validate()) {
-                                                CommonMethod.hideKeyBoard(
-                                                    Get.context!);
-                                                controller
-                                                    .signupEmailBtnClick();
-                                              } else {
-                                                CommonMethod.hideKeyBoard(
-                                                    Get.context!);
-                                              }
-                                            },
-                                          ),
-                                        )
                                       ]),
                                     ])),
                               ]))))))),
