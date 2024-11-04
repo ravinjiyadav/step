@@ -261,7 +261,7 @@ Future<bool> showDialogForWithoutReferral(SignUpController controller) async {
         actions: <Widget>[
           Button(
             onPressed: () {
-              // Navigator.of(context).pop(true);
+               Navigator.of(context).pop(true);
               controller.signupBtnClick();
             },
             buttonName: 'Proceed',
