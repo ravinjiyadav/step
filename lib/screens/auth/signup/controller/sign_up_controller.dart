@@ -63,8 +63,8 @@ class SignUpController extends GetxController {
     if (res["success"] == true) {
       // emailDataModel.value = SignupEmailModel.fromJson(res);
       update();
-      CommonMethod.showSuccessToast(msg: res["msg"] ?? "");
-      showDialogForFreeSignup();
+    //  CommonMethod.showSuccessToast(msg: res["msg"] ?? "");
+      showDialogForFreeSignup("hello","description is");
 
       // Routes.loginScreen();
     } else {

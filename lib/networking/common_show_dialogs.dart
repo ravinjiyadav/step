@@ -4,6 +4,7 @@ import 'package:flutter/services.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
 import 'package:step_app/routes/app_routes.dart';
+import 'package:step_app/routes/route_name.dart';
 import 'package:step_app/utilities/style_utility.dart';
 import 'package:step_app/widgets/buttons/button.dart';
 
@@ -237,7 +238,7 @@ showDialogExitAppForTime({required String title, required String description}) {
   );
 }
 
-showDialogForFreeSignup() {
+showDialogForFreeSignup(String title, description) {
   return showDialog(
     barrierDismissible: false,
     context: Get.context!,
@@ -251,7 +252,7 @@ showDialogForFreeSignup() {
           shape:
               RoundedRectangleBorder(borderRadius: borderRadiuscircular(8.r)),
           title: Text(
-            "Device time not correct.",
+            title,
             // title,
             style: StyleUtility.ts16white700SoroFBF8FF,
           ),
@@ -263,7 +264,7 @@ showDialogForFreeSignup() {
               children: [
                 Expanded(
                   child: Text(
-                      "Your device time is not correct please correct it.Your device time is not correct please correct it.Your device time is not correct please correct it.",
+                      description,
                       // description,
                       textAlign: TextAlign.left,
                       style: StyleUtility.ts14white400Soro),
@@ -274,7 +275,7 @@ showDialogForFreeSignup() {
           actions: <Widget>[
             Button(
               onPressed: () {
-                Routes.loginScreen();
+                Get.offAllNamed(RouteName.loginScreen);
               },
               buttonName: 'Ok',
               btnWidth: getWidth(0.15),
