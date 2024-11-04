@@ -287,8 +287,8 @@ Future<void> launchUrlBrowser(String url) async {
 
 /// device info
 bool deviceTypeIsIos() {
-  return Platform.isAndroid ? false : true;
-  // return true;
+  // return Platform.isAndroid ? false : true;
+  return true;
 }
 
 Future<int> deviceVersionAndroid() async {
