@@ -172,20 +172,22 @@ class _SignupMobileFieldOTPScreenState
                                                 style: StyleUtility
                                                     .ts16white400SoroFBF8FF),
 
-                                        sizedboxheight(3.h),
+                                        sizedboxheight(25.h),
+
+                                        Text(
+                                          "I didn't receive any code. ",
+                                          style: StyleUtility
+                                              .ts14gery400Soro99999
+                                              .copyWith(
+                                                  color: ColorUtility
+                                                      .color999999
+                                                      .withOpacity(0.4)),
+                                        ),
+
                                         Row(
                                           mainAxisAlignment:
                                               MainAxisAlignment.center,
                                           children: [
-                                            Text(
-                                              "I didn't receive any code. ",
-                                              style: StyleUtility
-                                                  .ts14gery400Soro99999
-                                                  .copyWith(
-                                                      color: ColorUtility
-                                                          .color999999
-                                                          .withOpacity(0.4)),
-                                            ),
                                             TextButton(
                                               onPressed: controller
                                                       .enableResendMobile
