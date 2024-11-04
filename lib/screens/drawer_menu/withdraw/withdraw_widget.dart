@@ -49,9 +49,11 @@ Widget withdrawContainer(WithdrawController controller) {
           sizedboxheight(25),
           amountField(controller),
           sizedboxheight(15),
-          text("Withdraw Fee 2%"),
+         // text("Withdraw Fee 2%"),
+          text("Withdraw Fee 4%"),
           sizedboxheight(7),
-          text("Tax Fee 1%"),
+         // text("Tax Fee 1%"),
+          text("Burning Fee 1%"),
           sizedboxheight(7),
           Obx(
             () => text("You will get : ${controller.recievedAmount.value} MNT"),
