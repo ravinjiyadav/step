@@ -222,15 +222,6 @@ class DrawerMenuScreen extends StatelessWidget {
                 //   },
                 // ),
 
-                deviceTypeIsIos()
-                    ? Container()
-                    : DrawerTileWidget(
-                        title: "Forecast",
-                        image: ImageUtility.forecastIcon,
-                        onTap: () {
-                          Routes.forecast();
-                        },
-                      ),
                 DrawerTileWidget(
                   title: "Help & Support",
                   image: ImageUtility.helpSupportIcon,
@@ -327,6 +318,22 @@ class DrawerMenuScreen extends StatelessWidget {
                 // ),
 
                 // //tempr
+                DrawerTileWidget(
+                  title: "Rating & Review",
+                  image: ImageUtility.ratingIcon,
+                  onTap: () {
+                    controller.openStoreListing();
+                  },
+                ),
+                deviceTypeIsIos()
+                    ? Container()
+                    : DrawerTileWidget(
+                        title: "Forecast",
+                        image: ImageUtility.forecastIcon,
+                        onTap: () {
+                          Routes.forecast();
+                        },
+                      ),
 
                 DrawerTileWidget(
                   title: "Logout",
@@ -351,13 +358,6 @@ class DrawerMenuScreen extends StatelessWidget {
                   },
                 ),
 
-                DrawerTileWidget(
-                  title: "Rating & Review",
-                  image: ImageUtility.ratingIcon,
-                  onTap: () {
-                    controller.openStoreListing();
-                  },
-                ),
                 SizedBox(height: 35.h),
               ],
             ),
