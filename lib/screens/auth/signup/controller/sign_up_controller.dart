@@ -4,6 +4,7 @@ import 'package:qr_code_scanner/qr_code_scanner.dart';
 import 'package:step_app/networking/common_show_dialogs.dart';
 import 'package:step_app/networking/network_calls.dart';
 import 'package:step_app/routes/app_routes.dart';
+import 'package:step_app/routes/route_name.dart';
 import 'package:step_app/screens/auth/signup/controller/signup_mobile_controller.dart';
 import 'package:step_app/utilities/common_method.dart';
 import 'package:step_app/utilities/const_funtions.dart';
@@ -63,8 +64,14 @@ class SignUpController extends GetxController {
     if (res["success"] == true) {
       // emailDataModel.value = SignupEmailModel.fromJson(res);
       update();
-    //  CommonMethod.showSuccessToast(msg: res["msg"] ?? "");
-      showDialogForFreeSignup("hello","description is");
+      //  CommonMethod.showSuccessToast(msg: res["msg"] ?? "");
+
+   //   if (res["is_popup_show"] ?? false == true) {
+      if (res["is_popup_show"] ?? false == true) {
+        showDialogForFreeSignup(res["title"] ?? "", res["description"] ?? "");
+      } else {
+        Get.offAllNamed(RouteName.loginScreen);
+      }
 
       // Routes.loginScreen();
     } else {

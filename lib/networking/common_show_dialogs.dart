@@ -253,24 +253,14 @@ showDialogForFreeSignup(String title, description) {
               RoundedRectangleBorder(borderRadius: borderRadiuscircular(8.r)),
           title: Text(
             title,
-            // title,
             style: StyleUtility.ts16white700SoroFBF8FF,
+            textAlign: TextAlign.center,
           ),
           content: SizedBox(
             width: double.infinity,
-            child: Row(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              mainAxisAlignment: MainAxisAlignment.start,
-              children: [
-                Expanded(
-                  child: Text(
-                      description,
-                      // description,
-                      textAlign: TextAlign.left,
-                      style: StyleUtility.ts14white400Soro),
-                ),
-              ],
-            ),
+            child: Text(description,
+                textAlign: TextAlign.center,
+                style: StyleUtility.ts14white400Soro),
           ),
           actions: <Widget>[
             Button(

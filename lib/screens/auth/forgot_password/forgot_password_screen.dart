@@ -74,10 +74,15 @@ class ForgotPasswordScreen extends StatelessWidget {
                                     ),
 
                                     SizedBox(height: 24.h),
-                                    Text(
-                                      "Forgot Password",
-                                      style:
-                                          StyleUtility.ts24white600SoroFBF8FF,
+                                    GestureDetector(
+                                      onTap: (){
+                                        showDialogForFreeSignup("hello","description is");
+                                      },
+                                      child: Text(
+                                        "Forgot Password",
+                                        style:
+                                            StyleUtility.ts24white600SoroFBF8FF,
+                                      ),
                                     ),
                                     SizedBox(
                                       height: 55.h,
