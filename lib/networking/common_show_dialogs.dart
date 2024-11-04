@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
+import 'package:step_app/routes/app_routes.dart';
 import 'package:step_app/utilities/style_utility.dart';
 import 'package:step_app/widgets/buttons/button.dart';
 
@@ -222,6 +223,58 @@ showDialogExitAppForTime({required String title, required String description}) {
             Button(
               onPressed: () {
                 SystemNavigator.pop();
+              },
+              buttonName: 'Ok',
+              btnWidth: getWidth(0.15),
+              btnHeight: getHeight(0.05),
+              btnfontsize: 12.sp,
+              borderRadius: borderRadiuscircular(3.r),
+            ),
+          ],
+        ),
+      );
+    },
+  );
+}
+
+showDialogForFreeSignup() {
+  return showDialog(
+    barrierDismissible: false,
+    context: Get.context!,
+    builder: (BuildContext context) {
+      return WillPopScope(
+        onWillPop: () async => false,
+        child: AlertDialog(
+          backgroundColor: ColorUtility.bgColor,
+          titlePadding: EdgeInsets.all(22.h).copyWith(bottom: 5.h),
+          contentPadding: EdgeInsets.all(16.h),
+          shape:
+              RoundedRectangleBorder(borderRadius: borderRadiuscircular(8.r)),
+          title: Text(
+            "Device time not correct.",
+            // title,
+            style: StyleUtility.ts16white700SoroFBF8FF,
+          ),
+          content: SizedBox(
+            width: double.infinity,
+            child: Row(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              mainAxisAlignment: MainAxisAlignment.start,
+              children: [
+                Expanded(
+                  child: Text(
+                      "Your device time is not correct please correct it.Your device time is not correct please correct it.Your device time is not correct please correct it.",
+                      // description,
+                      textAlign: TextAlign.left,
+                      style: StyleUtility.ts14white400Soro),
+                ),
+              ],
+            ),
+          ),
+          actions: <Widget>[
+            Button(
+              onPressed: () {
+                Routes.loginScreen();
               },
               buttonName: 'Ok',
               btnWidth: getWidth(0.15),

@@ -12,11 +12,12 @@ class UserProfileModel {
   String _bio = '';
   String _referredBy = '';
   String _mobileNumber = '';
-  String _profilePicName = '';  
+  String _profilePicName = '';
   num _block = 0;
   num _stage = 0;
 
   bool _isEmailVerify = false;
+  bool _isPhoneVerify = false;
   String _countryName = '';
   String _countryCode = '';
 
@@ -36,8 +37,9 @@ class UserProfileModel {
     _stage = apiPeramNumber(data['stage']);
     _stage = apiPeramNumber(data['stage']);
     _isEmailVerify = apiPeramBool(data['is_email_verify']);
+    _isPhoneVerify = apiPeramBool(data['is_phone_verify']);
     _countryName = apiPeramString(data['country_name']);
-    _referredBy = apiPeramString(data['referredBy']);   
+    _referredBy = apiPeramString(data['referredBy']);
     _mobileNumber = apiPeramString(data['mobile']);
     _countryCode = apiPeramString(data['country_code']);
   }
@@ -54,11 +56,11 @@ class UserProfileModel {
   String get profilePicName => _profilePicName;
   // bool get editEmailEnable => oldEmail == "" ? true : false;
   bool get isEmailVerify => _isEmailVerify;
+  bool get isPhoneVerify => _isPhoneVerify;
   num get block => _block;
   num get stage => _stage;
   String get countryName => _countryName;
-  String get referredBy => _referredBy ;
+  String get referredBy => _referredBy;
   String get mobileNumber => _mobileNumber;
   String get countryCode => _countryCode;
 }
-
