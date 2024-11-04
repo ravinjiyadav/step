@@ -345,7 +345,8 @@ Widget textNote() {
     crossAxisAlignment: CrossAxisAlignment.start,
     children: [
       Text(
-        "Note: Withdrawal requests will be approved at 12 PM and 7 PM Everyday.",
+       // "Note: Withdrawal requests will be approved at 12 PM and 7 PM Everyday.",
+        "Note: Withdrawal requests will be approved within 24 to 48 Hours.",
         style: StyleUtility.ts12white400Soro
             .copyWith(color: ColorUtility.color999999),
       ),
