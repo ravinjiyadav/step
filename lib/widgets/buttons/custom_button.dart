@@ -66,6 +66,14 @@ class CustomButton extends StatelessWidget {
               ? Row(
                   mainAxisAlignment: MainAxisAlignment.center,
                   children: [
+                    Text(
+                      buttonText,
+                      maxLines: 1,
+                      style: StyleUtility.soraRegularWhiteTextStyle.copyWith(
+                          fontSize: fontsize ?? 16.sp,
+                          fontWeight: FontWeight.w600),
+                    ),
+                    sizedboxWidth(20.w),
                     Center(
                       child: SizedBox(
                         width: 15.w,
@@ -75,14 +83,6 @@ class CustomButton extends StatelessWidget {
                         ),
                       ),
                     ),
-                    sizedboxWidth(20.w),
-                    Text(
-                      buttonText,
-                      maxLines: 1,
-                      style: StyleUtility.soraRegularWhiteTextStyle.copyWith(
-                          fontSize: fontsize ?? 16.sp,
-                          fontWeight: FontWeight.w600),
-                    )
                   ],
                 )
               : Text(

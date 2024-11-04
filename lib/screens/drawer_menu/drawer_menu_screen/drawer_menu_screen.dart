@@ -10,6 +10,8 @@ import 'package:step_app/utilities/color_utility.dart';
 import 'package:step_app/utilities/common_method.dart';
 import 'package:step_app/utilities/const_funtions.dart';
 import 'package:step_app/utilities/image_utility.dart';
+import 'package:step_app/utilities/style_utility.dart';
+import 'package:step_app/utilities/text_size_utility.dart';
 import 'package:step_app/widgets/appbars/common_appbar.dart';
 import 'package:step_app/widgets/dialogs/common_dialog.dart';
 import 'package:step_app/widgets/no_data_found.dart';
@@ -32,6 +34,48 @@ class DrawerMenuScreen extends StatelessWidget {
           SingleChildScrollView(
             child: Column(
               children: [
+                ExpansionTile(
+                  tilePadding: EdgeInsets.symmetric(horizontal: 30.w),
+                  leading: Image.asset(ImageUtility.appGuideIcon,
+                      width: 24.w, height: 24.h),
+                  title: Text(
+                    "App Guide",
+                    style: StyleUtility.soraRegular2F3034TextStyle.copyWith(
+                        fontSize: TextSizeUtility.textSize16.sp,
+                        color: ColorUtility.whiteColor),
+                  ),
+                  children: [
+                    DrawerTileWidget(
+                      title: "How it works",
+                      image: ImageUtility.howToStartIcon,
+                      onTap: () {
+                        Routes.howItWorkScreen();
+                      },
+                    ),
+                    DrawerTileWidget(
+                      title: "Terms & Conditions",
+                      image: ImageUtility.termConditionIcon,
+                      onTap: () {
+                        Routes.termConditionWebViewScreen();
+                      },
+                    ),
+                    DrawerTileWidget(
+                      title: "Privacy Policy",
+                      image: ImageUtility.privacyPolicyIcon,
+                      onTap: () {
+                        Routes.privacyPolicyWebViewScreen();
+                      },
+                    ),
+                    DrawerTileWidget(
+                      title: "FAQs",
+                      image: ImageUtility.faqIcon,
+                      onTap: () {
+                        Routes.faqScreen();
+                      },
+                    ),
+                  ],
+                ),
+
                 DrawerTileWidget(
                   title: "Events",
                   image: ImageUtility.eventsIcon,
@@ -40,13 +84,13 @@ class DrawerMenuScreen extends StatelessWidget {
                   },
                 ),
 
-                DrawerTileWidget(
-                  title: "How it works",
-                  image: ImageUtility.howToStartIcon,
-                  onTap: () {
-                    Routes.howItWorkScreen();
-                  },
-                ),
+                // DrawerTileWidget(
+                //   title: "How it works",
+                //   image: ImageUtility.howToStartIcon,
+                //   onTap: () {
+                //     Routes.howItWorkScreen();
+                //   },
+                // ),
                 // SettingTileWidget(
                 //   title: "Edit Profile",
                 //   image: ImageUtility.profileIcon,
@@ -68,8 +112,6 @@ class DrawerMenuScreen extends StatelessWidget {
                     //   Routes.walletScreen();
                     // }
                     Routes.walletScreen();
-
-
                   },
                 ),
                 DrawerTileWidget(
@@ -176,28 +218,28 @@ class DrawerMenuScreen extends StatelessWidget {
                 //     Routes.ticketRaiseScreen();
                 //   },
                 // ),
-                DrawerTileWidget(
-                  title: "Terms & Conditions",
-                  image: ImageUtility.termConditionIcon,
-                  onTap: () {
-                    Routes.termConditionWebViewScreen();
-                  },
-                ),
-                DrawerTileWidget(
-                  title: "Privacy Policy",
-                  image: ImageUtility.privacyPolicyIcon,
-                  onTap: () {
-                    Routes.privacyPolicyWebViewScreen();
-                  },
-                ),
-                DrawerTileWidget(
-                  title: "FAQs",
-                  image: ImageUtility.faqIcon,
-                  onTap: () {
-                    Routes.faqScreen();
-                  },
-                ),
-                // deviceTypeIsIos()
+                // DrawerTileWidget(
+                //   title: "Terms & Conditions",
+                //   image: ImageUtility.termConditionIcon,
+                //   onTap: () {
+                //     Routes.termConditionWebViewScreen();
+                //   },
+                // ),
+                // DrawerTileWidget(
+                //   title: "Privacy Policy",
+                //   image: ImageUtility.privacyPolicyIcon,
+                //   onTap: () {
+                //     Routes.privacyPolicyWebViewScreen();
+                //   },
+                // ),
+                // DrawerTileWidget(
+                //   title: "FAQs",
+                //   image: ImageUtility.faqIcon,
+                //   onTap: () {
+                //     Routes.faqScreen();
+                //   },
+                // ),
+                // // deviceTypeIsIos()
                 //     ?
                 DrawerTileWidget(
                   title: "Change Password",
@@ -253,7 +295,6 @@ class DrawerMenuScreen extends StatelessWidget {
               ],
             ),
           ),
-
           Obx(() => controller.isLoading.value
               ? circleProgressIndCustomDialogBehv()
               : Container())
