@@ -46,6 +46,7 @@ import 'package:step_app/screens/challenger_ground/challenger_ground_screen/chal
 import 'package:step_app/screens/challenger_ground/challenger_ground_screen/challenger_ground_detail_screen/ongoing_challenger_detail_screen/ongoing_challenge_detail_screen.dart';
 import 'package:step_app/screens/challenger_ground/challenger_ground_screen/challenger_ground_screen.dart';
 import 'package:step_app/screens/drawer_menu/Subsciption/subscription_page.dart';
+import 'package:step_app/screens/drawer_menu/Subsciption/subscription_term_condition_screen.dart';
 import 'package:step_app/screens/drawer_menu/buyYouFitnessAccessories/buy_you_fitness_accessories_screen.dart';
 import 'package:step_app/screens/drawer_menu/community/community_screen.dart';
 import 'package:step_app/screens/drawer_menu/consultDietition/consult_dietition_screen.dart';
@@ -370,8 +371,8 @@ class Routes {
     ),
 
     GetPage(
-      name: RouteName.ticketTermConditionScreen,
-      page: () => TicketTermConditionScreen(),
+      name: RouteName.subscriptionTermConditionScreen,
+      page: () => SubscriptionTermConditionScreen(),
       popGesture: true,
     ),
 
@@ -638,9 +639,9 @@ class Routes {
         arguments: {"emailEnter": emailEnter});
   }
 
-  static Future<dynamic> ticketTermConditionScreen() async {
+  static Future<dynamic> subscriptionTermConditionScreen() async {
     return await Get.toNamed(
-      RouteName.ticketTermConditionScreen,
+      RouteName.subscriptionTermConditionScreen,
     );
   }
 

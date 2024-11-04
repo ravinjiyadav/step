@@ -69,5 +69,5 @@ class RouteName {
       "/CompletedChallengeDetailScreen";
   static const String viewTeamPerformanceScreen = "/ViewTeamPerformanceScreen";
 
-  static const String ticketTermConditionScreen = "/ticketTermConditionScreen";
+  static const String subscriptionTermConditionScreen = "/subscriptionTermConditionScreen";
 }

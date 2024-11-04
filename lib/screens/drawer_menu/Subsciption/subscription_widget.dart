@@ -7,6 +7,7 @@ import 'package:get/get_state_manager/get_state_manager.dart';
 import 'package:step_app/logger/app_logger.dart';
 import 'package:step_app/models/my_subscription_plan.dart';
 import 'package:step_app/networking/dio_api.dart';
+import 'package:step_app/routes/app_routes.dart';
 import 'package:step_app/screens/drawer_menu/Subsciption/subscription_controller.dart';
 import 'package:step_app/utilities/color_utility.dart';
 import 'package:step_app/utilities/const_funtions.dart';
@@ -178,10 +179,20 @@ Widget subscriptionWidget(
                                 )
                               : const SizedBox(),
 
-                          // sizedboxheight(8.h),
-                          // commanDataContainerSubscription(
-                          //     "Per Month Reward",
-                          //     "${mySubscriptionModel.perMonthReward}%"),
+                          mySubscriptionModel.freeSignup
+                              ? Padding(
+                                  padding: EdgeInsets.only(top: 8.h),
+                                  child: CustomButton(
+                                      buttonType: mySubscriptionModel
+                                          .viewMinTrx1BtnType,
+                                      buttonText: "Terms & Condition",
+                                      onTap: () {
+
+                                        Routes.subscriptionTermConditionScreen();
+                                      }),
+                                )
+                              : Container(),
+
                           mySubscriptionModel.isminted == 1
                               ? Column(
                                   children: [
