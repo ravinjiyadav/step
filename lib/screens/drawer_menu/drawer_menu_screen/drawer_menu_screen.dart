@@ -149,7 +149,7 @@ class DrawerMenuScreen extends StatelessWidget {
                     //     controller.connectWalletBtnClick();
                     //   });
                     //   return;
-                  // }else{
+                    // }else{
                     //   Routes.walletScreen();
                     // }
                     Routes.walletScreen();
@@ -231,6 +231,15 @@ class DrawerMenuScreen extends StatelessWidget {
                           Routes.forecast();
                         },
                       ),
+                DrawerTileWidget(
+                  title: "Help & Support",
+                  image: ImageUtility.helpSupportIcon,
+                  onTap: () {
+                    // Routes.helpAndSupportScreen();
+                    Routes.ticketRaiseScreen();
+                  },
+                ),
+
                 // deviceTypeIsIos()
                 //     ? Container()
                 //     : DrawerTileWidget(
@@ -267,14 +276,6 @@ class DrawerMenuScreen extends StatelessWidget {
                 //           Routes.buyYourFitnessAccessories();
                 //         },
                 //       ),
-                // DrawerTileWidget(
-                //   title: "Help & Support",
-                //   image: ImageUtility.helpSupportIcon,
-                //   onTap: () {
-                //     // Routes.helpAndSupportScreen();
-                //     Routes.ticketRaiseScreen();
-                //   },
-                // ),
                 // SettingTileWidget(
                 //   index: 6,
                 //   title: "Ticket Raised",
@@ -326,13 +327,7 @@ class DrawerMenuScreen extends StatelessWidget {
                 // ),
 
                 // //tempr
-                DrawerTileWidget(
-                  title: "Rating & Review",
-                  image: ImageUtility.ratingIcon,
-                  onTap: () {
-                    controller.openStoreListing();
-                  },
-                ),
+
                 DrawerTileWidget(
                   title: "Logout",
                   image: ImageUtility.logOutIcon,
@@ -356,6 +351,13 @@ class DrawerMenuScreen extends StatelessWidget {
                   },
                 ),
 
+                DrawerTileWidget(
+                  title: "Rating & Review",
+                  image: ImageUtility.ratingIcon,
+                  onTap: () {
+                    controller.openStoreListing();
+                  },
+                ),
                 SizedBox(height: 35.h),
               ],
             ),
