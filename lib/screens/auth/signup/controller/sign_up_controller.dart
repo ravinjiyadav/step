@@ -70,6 +70,7 @@ class SignUpController extends GetxController {
       if (res["is_popup_show"] ?? false == true) {
         showDialogForFreeSignup(res["title"] ?? "", res["description"] ?? "");
       } else {
+        CommonMethod.showSuccessToast(msg: res["msg"] ?? "");
         Get.offAllNamed(RouteName.loginScreen);
       }
 
