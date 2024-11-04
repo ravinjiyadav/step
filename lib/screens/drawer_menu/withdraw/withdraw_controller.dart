@@ -114,7 +114,8 @@ class WithdrawController extends GetxController {
 
 // --------- MAX BUTTON CLICK ---------------
   maxBtnClick(String value) {
-    recievedAmount.value = getPercentRemaingAmount(apiPeramDouble(value), 3);
+   // recievedAmount.value = getPercentRemaingAmount(apiPeramDouble(value), 3);
+    recievedAmount.value = getPercentRemaingAmount(apiPeramDouble(value), 5);
   }
 
 // --------- WITHDRAW BUTTON CLICK ---------------

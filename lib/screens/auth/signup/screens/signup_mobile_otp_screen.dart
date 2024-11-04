@@ -104,7 +104,7 @@ class _SignupMobileFieldOTPScreenState
                                             text: TextSpan(children: [
                                               TextSpan(
                                                 text:
-                                                    "Enter the code from the sms we sent to",
+                                                    "Enter the code from the whatsapp we sent to",
                                                 style: StyleUtility
                                                     .ts16white400SoroFBF8FF
                                                     .copyWith(
