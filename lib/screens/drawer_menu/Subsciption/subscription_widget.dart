@@ -185,10 +185,10 @@ Widget subscriptionWidget(
                                   child: CustomButton(
                                       buttonType: mySubscriptionModel
                                           .viewMinTrx1BtnType,
-                                      buttonText: "Terms & Condition",
+                                      buttonText: "Review Terms",
                                       onTap: () {
-
-                                        Routes.subscriptionTermConditionScreen();
+                                        Routes
+                                            .subscriptionTermConditionScreen();
                                       }),
                                 )
                               : Container(),

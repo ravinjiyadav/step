@@ -271,7 +271,8 @@ class DioAPI {
       "https://testnet.bscscan.com/tx/";
 
   static String deleteUserBaseUrl =
-      "https://stepsmints.espsofttechnologies.com/deleteAccount.html?data=";
+      "https://stepsmints.espsofttechnologies.com/stepmint_freesignup/deleteAccount.html?data=";
+
 
   //---------- metamask or trust wallet launch url ---------
   static String depositeBaseUrlMetamask =
