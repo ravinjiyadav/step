@@ -170,8 +170,12 @@ Widget subscriptionWidget(
                                   : "upto ${mySubscriptionModel.rewardPercent}%"),
 
                           mySubscriptionModel.freeSignup
-                              ? commanDataContainerSubscription("Level Income",
-                                  "${mySubscriptionModel.loyaltyBonusPercent}")
+                              ? Padding(
+                                  padding: EdgeInsets.only(top: 8.h),
+                                  child: commanDataContainerSubscription(
+                                      "Level Income",
+                                      "${mySubscriptionModel.loyaltyBonusPercent}"),
+                                )
                               : const SizedBox(),
 
                           // sizedboxheight(8.h),
