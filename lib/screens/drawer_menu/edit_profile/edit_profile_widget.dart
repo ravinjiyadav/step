@@ -182,6 +182,13 @@ Widget mobileNumberTextFieldEditProfile(EditProfileController controller) {
                 decoration: InputDecoration(
                   fillColor: Colors.grey.withOpacity(0.2),
                   hintText: "Enter your mobile number",
+                  suffixIcon:
+                      controller.userProfileData.value.isPhoneVerify == false
+                          ? null
+                          : const Icon(
+                              Icons.verified,
+                              color: Colors.green,
+                            ),
                   hintStyle: StyleUtility.hintTextStyle.copyWith(
                     color: ColorUtility.color999999,
                     fontSize: TextSizeUtility.textSize14.sp,
