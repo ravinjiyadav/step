@@ -670,7 +670,7 @@ class Routes {
   }
 
   static Future<void> signupMobileFieldScreen() async {
-    return await Get.toNamed(RouteName.signupMobileFieldScreen);
+    return await Get.offNamed(RouteName.signupMobileFieldScreen);
   }
 
   static Future<void> signupMobileFieldOTPScreen() async {
@@ -678,7 +678,7 @@ class Routes {
   }
 
   static Future<void> signUpScreen() async {
-    return await Get.toNamed(
+    return await Get.offNamed(
       RouteName.signUpScreen,
     );
   }
