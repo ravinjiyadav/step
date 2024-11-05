@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
+import 'package:step_app/utilities/color_utility.dart';
+import 'package:step_app/utilities/style_utility.dart';
 import '../../../../utilities/const_funtions.dart';
 import '../../../../utilities/image_utility.dart';
 import '../../../../utilities/text_size_utility.dart';
@@ -46,6 +48,14 @@ class ChangePasswordScreen extends StatelessWidget {
                             loginHeaderTextChangePassword(),
                             sizedboxheight(20),
                             passwordTextFieldChangePassword(controller),
+                            sizedboxheight(5.h),
+                            Text(
+                              "The password should contain 1 Special character, 1 Uppercase Letter, at least 8 characters, at least 1 number",
+                              style: StyleUtility.soraRegular2F3034TextStyle
+                                  .copyWith(
+                                      color: ColorUtility.colorE8E8E8
+                                          .withOpacity(0.7)),
+                            ),
                             sizedboxheight(16),
                             cnfPasswordTextFieldChangePassword(controller),
                             sizedboxheight(22),

@@ -77,7 +77,7 @@ class _SignupMobileFieldScreenState extends State<SignupMobileFieldScreen> {
                                     children: [
                                       Row(
                                         children: [
-                                          Text('Mobile Number',
+                                          Text('Whatsapp Number',
                                               style: StyleUtility
                                                   .ts14white400SoroFBF8FF
                                                   .copyWith(
@@ -105,7 +105,7 @@ class _SignupMobileFieldScreenState extends State<SignupMobileFieldScreen> {
                                                       .textSize16.sp),
                                           decoration: InputDecoration(
                                             hintText:
-                                                "Enter your mobile number",
+                                                "Enter your whatsapp number",
                                             hintStyle: StyleUtility
                                                 .hintTextStyle
                                                 .copyWith(
@@ -186,8 +186,8 @@ class _SignupMobileFieldScreenState extends State<SignupMobileFieldScreen> {
                                                   fontSize: TextSizeUtility
                                                       .textSize16.sp),
                                           onChanged: (PhoneNumber value) {
-                                            
-                                            AppLogger.logD("Value number${value.completeNumber}");
+                                            AppLogger.logD(
+                                                "Value number${value.completeNumber}");
                                             controller.countryCode =
                                                 value.countryCode;
                                             // controller.phoneNumberController.clear();

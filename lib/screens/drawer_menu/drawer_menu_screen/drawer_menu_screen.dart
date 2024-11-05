@@ -36,51 +36,10 @@ class DrawerMenuScreen extends StatelessWidget {
               children: [
                 ExpansionTile(
                   tilePadding: EdgeInsets.symmetric(horizontal: 30.w),
-                  leading: Image.asset(ImageUtility.appGuideIcon,
-                      width: 24.w, height: 24.h),
-                  title: Text(
-                    "App Guide",
-                    style: StyleUtility.soraRegular2F3034TextStyle.copyWith(
-                        fontSize: TextSizeUtility.textSize16.sp,
-                        color: ColorUtility.whiteColor),
-                  ),
-                  children: [
-                    DrawerTileWidget(
-                      title: "How it works",
-                      image: ImageUtility.howToStartIcon,
-                      onTap: () {
-                        Routes.howItWorkScreen();
-                      },
-                    ),
-                    DrawerTileWidget(
-                      title: "Terms & Conditions",
-                      image: ImageUtility.termConditionIcon,
-                      onTap: () {
-                        Routes.termConditionWebViewScreen();
-                      },
-                    ),
-                    DrawerTileWidget(
-                      title: "Privacy Policy",
-                      image: ImageUtility.privacyPolicyIcon,
-                      onTap: () {
-                        Routes.privacyPolicyWebViewScreen();
-                      },
-                    ),
-                    DrawerTileWidget(
-                      title: "FAQs",
-                      image: ImageUtility.faqIcon,
-                      onTap: () {
-                        Routes.faqScreen();
-                      },
-                    ),
-                  ],
-                ),
-                ExpansionTile(
-                  tilePadding: EdgeInsets.symmetric(horizontal: 30.w),
                   leading: Image.asset(ImageUtility.myAccountIcon,
                       width: 24.w, height: 24.h),
                   title: Text(
-                    "My Accounts",
+                    "My Earnings",
                     style: StyleUtility.soraRegular2F3034TextStyle.copyWith(
                         fontSize: TextSizeUtility.textSize16.sp,
                         color: ColorUtility.whiteColor),
@@ -120,14 +79,23 @@ class DrawerMenuScreen extends StatelessWidget {
                   tilePadding: EdgeInsets.symmetric(horizontal: 30.w),
                   leading: Image.asset(ImageUtility.myProfileIcon,
                       width: 24.w, height: 24.h),
-                  title: Text("My Profile",
-                      style: StyleUtility.ts16white600SoroFBFBFF),
+                  title: Text("My Accounts",
+                      style: StyleUtility.soraRegular2F3034TextStyle.copyWith(
+                          fontSize: TextSizeUtility.textSize16.sp,
+                          color: ColorUtility.whiteColor)),
                   children: [
                     DrawerTileWidget(
                       title: "Change Password",
                       image: ImageUtility.changePasswordIcon,
                       onTap: () {
                         Routes.changePasswordScreen();
+                      },
+                    ),
+                    DrawerTileWidget(
+                      title: "My Profile",
+                      image: ImageUtility.profileIcon,
+                      onTap: () {
+                        Routes.editProfileScreen();
                       },
                     ),
                     DrawerTileWidget(
@@ -334,7 +302,47 @@ class DrawerMenuScreen extends StatelessWidget {
                           Routes.forecast();
                         },
                       ),
-
+                ExpansionTile(
+                  tilePadding: EdgeInsets.symmetric(horizontal: 30.w),
+                  leading: Image.asset(ImageUtility.appGuideIcon,
+                      width: 24.w, height: 24.h),
+                  title: Text(
+                    "App Guide",
+                    style: StyleUtility.soraRegular2F3034TextStyle.copyWith(
+                        fontSize: TextSizeUtility.textSize16.sp,
+                        color: ColorUtility.whiteColor),
+                  ),
+                  children: [
+                    DrawerTileWidget(
+                      title: "How it works",
+                      image: ImageUtility.howToStartIcon,
+                      onTap: () {
+                        Routes.howItWorkScreen();
+                      },
+                    ),
+                    DrawerTileWidget(
+                      title: "Terms & Conditions",
+                      image: ImageUtility.termConditionIcon,
+                      onTap: () {
+                        Routes.termConditionWebViewScreen();
+                      },
+                    ),
+                    DrawerTileWidget(
+                      title: "Privacy Policy",
+                      image: ImageUtility.privacyPolicyIcon,
+                      onTap: () {
+                        Routes.privacyPolicyWebViewScreen();
+                      },
+                    ),
+                    DrawerTileWidget(
+                      title: "FAQs",
+                      image: ImageUtility.faqIcon,
+                      onTap: () {
+                        Routes.faqScreen();
+                      },
+                    ),
+                  ],
+                ),
                 DrawerTileWidget(
                   title: "Logout",
                   image: ImageUtility.logOutIcon,

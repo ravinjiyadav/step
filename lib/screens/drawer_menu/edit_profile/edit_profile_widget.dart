@@ -154,14 +154,9 @@ Widget mobileNumberTextFieldEditProfile(EditProfileController controller) {
       () => Column(crossAxisAlignment: CrossAxisAlignment.center, children: [
             Row(
               children: [
-                InkWell(
-                  onTap: () {
-                    print("countryCcode ----${controller.countryCode}");
-                  },
-                  child: Text('Mobile Number',
-                      style: StyleUtility.ts14white400SoroFBF8FF
-                          .copyWith(fontSize: TextSizeUtility.textSize16.sp)),
-                )
+                Text('Whatsapp Number',
+                    style: StyleUtility.ts14white400SoroFBF8FF
+                        .copyWith(fontSize: TextSizeUtility.textSize16.sp))
               ],
             ),
             sizedboxheight(6.h),
@@ -181,7 +176,7 @@ Widget mobileNumberTextFieldEditProfile(EditProfileController controller) {
                     color: Colors.grey),
                 decoration: InputDecoration(
                   fillColor: Colors.grey.withOpacity(0.2),
-                  hintText: "Enter your mobile number",
+                  hintText: "Enter your whatsapp number",
                   suffixIcon:
                       controller.userProfileData.value.isPhoneVerify == false
                           ? null
