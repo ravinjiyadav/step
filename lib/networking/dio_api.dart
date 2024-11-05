@@ -148,7 +148,7 @@ class DioAPI {
   // -------========------------- SERVER-3 ----For Testing New docker ------------------ API URL
 
   static String baseURL1 =
-      "https://stepapp.stepmint.live/stepApi/user";
+      "https://stepsmints.espsofttechnologies.com/stepApi/user";
 
   static String baseURL2 = baseURL1;
 

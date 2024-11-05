@@ -56,11 +56,11 @@ SnackbarController showToastSnakBar(String msg,
 
 // toast
 showToast(String msg, {Color color = Colors.red}) {
-
   Fluttertoast.showToast(
       msg: msg,
       toastLength: Toast.LENGTH_LONG,
-      gravity: ToastGravity.BOTTOM,
+     // gravity: ToastGravity.BOTTOM,
+      gravity: ToastGravity.TOP,
       timeInSecForIosWeb: 1,
       backgroundColor: color,
       // textColor: color == Colors.red

@@ -185,6 +185,9 @@ class _SignupMobileFieldScreenState extends State<SignupMobileFieldScreen> {
                                               .copyWith(
                                                   fontSize: TextSizeUtility
                                                       .textSize16.sp),
+                                          onCountryChanged: (country){
+                                            controller.phoneNumberController.clear();
+                                          },
                                           onChanged: (PhoneNumber value) {
                                             AppLogger.logD(
                                                 "Value number${value.completeNumber}");
@@ -193,7 +196,7 @@ class _SignupMobileFieldScreenState extends State<SignupMobileFieldScreen> {
                                             // controller.phoneNumberController.clear();
                                             // controller.countryIsoCode = value.countryISOCode;
                                             AppLogger.logD(
-                                                "controller.countryCode.value ${controller.countryCode}");
+                                                "country code is from input number ${controller.countryCode}");
                                             controller.update();
                                           },
                                           flagsButtonPadding:

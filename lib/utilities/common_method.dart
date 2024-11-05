@@ -22,7 +22,8 @@ class CommonMethod {
     Fluttertoast.showToast(
         msg: msg,
         toastLength: Toast.LENGTH_LONG,
-        gravity: ToastGravity.CENTER,
+       // gravity: ToastGravity.CENTER,
+        gravity: ToastGravity.TOP,
         timeInSecForIosWeb: 1,
         backgroundColor: isSuccess ? Colors.green : Colors.red,
         textColor: Colors.white,
