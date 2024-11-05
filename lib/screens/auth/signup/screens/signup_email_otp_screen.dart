@@ -22,9 +22,8 @@ class SignupEmailOTPScreen extends StatefulWidget {
 }
 
 class _SignupEmailOTPScreenState extends State<SignupEmailOTPScreen> {
-
-
   final SignupEmailController controler = Get.find();
+
   @override
   void initState() {
     super.initState();
@@ -43,6 +42,7 @@ class _SignupEmailOTPScreenState extends State<SignupEmailOTPScreen> {
 
   OtpTimerButtonController otpTimerButtonController =
       OtpTimerButtonController();
+
   @override
   Widget build(BuildContext context) {
     final defaultPinTheme = PinTheme(
