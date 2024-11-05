@@ -166,7 +166,7 @@ class _SignupEmailOTPScreenState extends State<SignupEmailOTPScreen> {
                                                     .ts16white400SoroFBF8FF),
                                         sizedboxheight(25.h),
                                         Text(
-                                          "I didn't receive your code.",
+                                          "I didn't receive any code.",
                                           style: StyleUtility
                                               .ts14gery400Soro99999
                                               .copyWith(

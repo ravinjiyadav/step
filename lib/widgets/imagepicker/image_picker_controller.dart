@@ -51,7 +51,7 @@ class ImagePickerController extends GetxController {
     await Future.delayed(const Duration(milliseconds: 100));
     double fileSizeInMb = getFileSizeInMB(pickedFile.path);
     if (fileSizeInMb > 8) {
-      showSnakBarBottomCustomRed('File Size must be less then 8 MB');
+      showSnakBarBottomCustomRed('File Size must be less than 8 MB');
       isLoad.value = false;
       return '';
     }
@@ -177,7 +177,7 @@ class ImagePickerController extends GetxController {
     isLoad.value = true;
     double fileSizeInMb = getFileSizeInMB(pickedFile.path);
     if (fileSizeInMb > 8) {
-      showSnakBarBottomCustomRed('File Size must be less then 8 MB');
+      showSnakBarBottomCustomRed('File Size must be less than 8 MB');
       isLoad.value = false;
       return '';
     }
@@ -288,7 +288,7 @@ class ImagePickerController extends GetxController {
     double fileSizeInMb = getFileSizeInMB(pickedfile.path!);
 
     if (filesizeCheckInMB != 0.0 && fileSizeInMb > filesizeCheckInMB) {
-      showSnakBarBottomCustomRed('File Size must be less then 5 MB');
+      showSnakBarBottomCustomRed('File Size must be less than 5 MB');
       isLoad.value = false;
       return '';
     }

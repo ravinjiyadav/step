@@ -63,7 +63,7 @@ class _SignupMobileFieldScreenState extends State<SignupMobileFieldScreen> {
                                   padding:
                                       EdgeInsets.only(left: 24.w, right: 24.w),
                                   child: Text(
-                                    "We need to register your phone number before started.",
+                                    "We need to register your phone number before  get started.",
                                     textAlign: TextAlign.center,
                                     style: StyleUtility.ts16white400SoroFBF8FF
                                         .copyWith(

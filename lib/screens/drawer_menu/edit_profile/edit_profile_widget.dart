@@ -251,6 +251,7 @@ Widget referralNumberField(EditProfileController controller) {
       inputTextHeader: "Referred By",
       fillColor: Colors.grey.withOpacity(0.2),
       controller: controller.referredBy,
+      inputTextStyle: StyleUtility.inputTextStyle.copyWith(color: Colors.grey),
       hintText: controller.referredBy.text);
 }
 

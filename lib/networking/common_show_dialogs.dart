@@ -1,10 +1,13 @@
 // api error dialog
+import 'dart:io';
+
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
 import 'package:step_app/routes/app_routes.dart';
 import 'package:step_app/routes/route_name.dart';
+import 'package:step_app/screens/drawer_menu/drawer_menu_screen/drawer_menu_controller.dart';
 import 'package:step_app/utilities/image_utility.dart';
 import 'package:step_app/utilities/style_utility.dart';
 import 'package:step_app/widgets/buttons/button.dart';
@@ -301,4 +304,67 @@ showDialogForFreeSignup(String title, description) {
       );
     },
   );
+}
+
+// deleteAccount
+Future<bool> showdialogForRedirectingAppStorePlayStore(
+    DrawerMenuController controller) async {
+  final showPopUp = await showDialog(
+    context: Get.context!,
+    builder: (BuildContext context) {
+      return AlertDialog(
+        backgroundColor: ColorUtility.bgColor,
+        titlePadding: EdgeInsets.all(22.h).copyWith(bottom: 5.h),
+        contentPadding: EdgeInsets.all(16.h),
+        shape: RoundedRectangleBorder(borderRadius: borderRadiuscircular(8.r)),
+        content: SizedBox(
+          width: double.infinity,
+          child: Row(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            mainAxisAlignment: MainAxisAlignment.start,
+            children: [
+              SizedBox(height: 10,),
+              Expanded(
+                  child: Platform.isAndroid
+                      ? Text(
+                          "We're redirecting you to the Google Play Store to share your thoughts.",
+                          textAlign: TextAlign.center,
+                          style: StyleUtility.ts14white400Soro)
+                      : Text(
+                          "We're redirecting you to the App Store to share your thoughts.",
+                          textAlign: TextAlign.center,
+                          style: StyleUtility.ts14white400Soro)),
+            ],
+          ),
+        ),
+        actionsAlignment: MainAxisAlignment.center,
+        actions: <Widget>[
+          Button(
+            onPressed: () {
+              controller.openStoreListing();
+              Get.back();
+            },
+            buttonName: 'Ok',
+            btnWidth: getWidth(0.17),
+            btnHeight: getHeight(0.045),
+            btnfontsize: 12.sp,
+            borderRadius: borderRadiuscircular(3.r),
+          ),
+          sizedboxWidth(10),
+          Button(
+            onPressed: () {
+              Navigator.of(context).pop(false);
+            },
+            buttonName: 'Cancel',
+            btnWidth: getWidth(0.17),
+            btnHeight: getHeight(0.045),
+            btnfontsize: 12.sp,
+            borderRadius: borderRadiuscircular(3.r),
+          ),
+        ],
+      );
+    },
+  );
+
+  return showPopUp ?? false;
 }
