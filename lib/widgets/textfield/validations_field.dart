@@ -139,8 +139,8 @@ String? validateWithdrawAmountrequired(value) {
   if (value.isEmpty) {
     return 'Amount is required.';
   }
-  if (double.parse(value) < 20) {
-    return 'Minimum withdrawal limit is 20 MNT.';
+  if (double.parse(value) < 10) {
+    return 'Minimum withdrawal limit is 10 MNT.';
   }
   return restrictSpecialChar(value);
 }
