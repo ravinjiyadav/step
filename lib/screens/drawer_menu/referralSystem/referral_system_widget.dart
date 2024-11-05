@@ -15,33 +15,40 @@ import 'package:step_app/utilities/text_size_utility.dart';
 import 'package:step_app/widgets/snakbar_toast.dart';
 
 Widget rowGradientContainer(textnumber, text) {
-  return Row(
-    crossAxisAlignment: CrossAxisAlignment.start,
-    children: [
-      Container(
-        height: 25.h,
-        width: 25.w,
-        alignment: Alignment.center,
-        decoration: BoxDecoration(
-            shape: BoxShape.circle,
-            gradient: LinearGradient(colors: ColorUtility.blueGradientColor)),
-        child: Text(
-          textnumber,
-          style: StyleUtility.headerTextStyle
-              .copyWith(fontSize: TextSizeUtility.textSize10.sp),
+  return Container(
+    color: Colors.transparent,
+    child: Row(
+      crossAxisAlignment: CrossAxisAlignment.center,
+      mainAxisAlignment: MainAxisAlignment.center,
+      children: [
+        Container(
+          // height: 25.h,
+          // width: 25.w,
+          alignment: Alignment.center,
+          padding: EdgeInsets.all(8.w),
+          margin: EdgeInsets.symmetric(horizontal: 6.w,vertical: 4.h),
+          decoration: BoxDecoration(
+              shape: BoxShape.circle,
+              gradient: LinearGradient(colors: ColorUtility.blueGradientColor)),
+          child: Text(
+            textnumber,
+            style: StyleUtility.headerTextStyle
+                .copyWith(fontSize: TextSizeUtility.textSize10.sp),
+          ),
         ),
-      ),
-      SizedBox(
-        width: 5.w,
-      ),
-      Expanded(
-        child: Text(
-          text,
-          style: StyleUtility.headerTextStyle
-              .copyWith(fontSize: TextSizeUtility.textSize14.sp),
+        SizedBox(
+          width: 5.w,
         ),
-      )
-    ],
+        Expanded(
+          child: Text(
+            text,
+            
+            style: StyleUtility.headerTextStyle
+                .copyWith(fontSize: TextSizeUtility.textSize14.sp,letterSpacing: 0.1),
+          ),
+        )
+      ],
+    ),
   );
 }
 

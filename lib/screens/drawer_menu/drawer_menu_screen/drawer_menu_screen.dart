@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
 import 'package:step_app/logger/app_logger.dart';
+import 'package:step_app/networking/common_show_dialogs.dart';
 import 'package:step_app/routes/app_routes.dart';
 import 'package:step_app/screens/drawer_menu/drawer_menu_screen/drawer_menu_controller.dart';
 import 'package:step_app/user_controller/user_controller.dart';
@@ -79,23 +80,23 @@ class DrawerMenuScreen extends StatelessWidget {
                   tilePadding: EdgeInsets.symmetric(horizontal: 30.w),
                   leading: Image.asset(ImageUtility.myProfileIcon,
                       width: 24.w, height: 24.h),
-                  title: Text("My Accounts",
+                  title: Text("My Account",
                       style: StyleUtility.soraRegular2F3034TextStyle.copyWith(
                           fontSize: TextSizeUtility.textSize16.sp,
                           color: ColorUtility.whiteColor)),
                   children: [
                     DrawerTileWidget(
-                      title: "Change Password",
-                      image: ImageUtility.changePasswordIcon,
-                      onTap: () {
-                        Routes.changePasswordScreen();
-                      },
-                    ),
-                    DrawerTileWidget(
                       title: "My Profile",
                       image: ImageUtility.profileIcon,
                       onTap: () {
                         Routes.editProfileScreen();
+                      },
+                    ),
+                    DrawerTileWidget(
+                      title: "Change Password",
+                      image: ImageUtility.changePasswordIcon,
+                      onTap: () {
+                        Routes.changePasswordScreen();
                       },
                     ),
                     DrawerTileWidget(
@@ -290,7 +291,7 @@ class DrawerMenuScreen extends StatelessWidget {
                   title: "Rating & Review",
                   image: ImageUtility.ratingIcon,
                   onTap: () {
-                    controller.openStoreListing();
+                    showdialogForRedirectingAppStorePlayStore(controller);
                   },
                 ),
                 deviceTypeIsIos()

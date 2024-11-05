@@ -504,7 +504,7 @@ Widget nodes(List<MatchingBonusNodeModel> dataList) {
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
                       Text(
-                        "Total Bussiness",
+                        "Total Business",
                         style: StyleUtility.soraRegular2F3034TextStyle.copyWith(
                             color: ColorUtility.color999999,
                             fontSize: TextSizeUtility.textSize12.sp),
