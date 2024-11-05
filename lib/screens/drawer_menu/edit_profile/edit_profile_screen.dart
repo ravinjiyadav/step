@@ -137,10 +137,10 @@ class _EditProfileScreenState extends State<EditProfileScreen> {
                                             : mobileNumberTextFieldEditProfile(
                                                 controller),
                                         sizedboxheight(10),
-                                        // controller.userProfileData.value
-                                        //         .referredBy.isEmpty
-                                        //     ? Container()
-                                        //     : 
+                                        controller.userProfileData.value
+                                                .referredBy.isEmpty
+                                            ? Container()
+                                            : 
                                             referralNumberField(controller),
                                         // sizedboxheight(10),
                                         // bioTextFieldEditProfile(controller),
