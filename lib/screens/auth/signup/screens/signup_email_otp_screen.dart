@@ -1,13 +1,10 @@
 import 'dart:async';
-
-import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
 import 'package:otp_timer_button/otp_timer_button.dart';
 import 'package:pinput/pinput.dart';
 import 'package:step_app/logger/app_logger.dart';
-import 'package:step_app/routes/app_routes.dart';
 import 'package:step_app/screens/auth/signup/controller/signup_email_controller.dart';
 import 'package:step_app/utilities/color_utility.dart';
 import 'package:step_app/utilities/common_method.dart';
@@ -25,10 +22,14 @@ class SignupEmailOTPScreen extends StatefulWidget {
 }
 
 class _SignupEmailOTPScreenState extends State<SignupEmailOTPScreen> {
+
+
   final SignupEmailController controler = Get.find();
   @override
   void initState() {
     super.initState();
+    controler.emailOTPController.clear();
+    controler.secondsRemainingEmail = 60;
     controler.timer = Timer.periodic(const Duration(seconds: 1), (_) {
       if (controler.secondsRemainingEmail != 0) {
         controler.secondsRemainingEmail--;
@@ -250,5 +251,12 @@ class _SignupEmailOTPScreenState extends State<SignupEmailOTPScreen> {
                                     )
                                   ]))
                         ]))))));
+  }
+
+  @override
+  void dispose() {
+    super.dispose();
+    AppLogger.logD("Dispose call");
+    controler.timer?.cancel();
   }
 }
