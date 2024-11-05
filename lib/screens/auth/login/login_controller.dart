@@ -85,6 +85,7 @@ class LoginController extends GetxController {
     final Map res = await NetworkCalls.applogin(rawData);
 
     if (res["success"]) {
+      //tt
       final UserController userController = Get.find();
       await userController.setUserData(res['data'] ?? {});
 
