@@ -580,7 +580,7 @@ class NetworkCalls {
     return getRequest(path)
         .then((value) => CheckFreeSignUpModel.fromJson(value));
   }
-
+//nnll
   static Future<Map> sendPhoneOtp(Map<String, dynamic> data) async {
     const String path = "/sendPhoneOtp";
     return await postRequest(path, perms: jsonEncode(data));
