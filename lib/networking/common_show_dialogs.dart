@@ -323,7 +323,7 @@ Future<bool> showdialogForRedirectingAppStorePlayStore(
             crossAxisAlignment: CrossAxisAlignment.start,
             mainAxisAlignment: MainAxisAlignment.start,
             children: [
-              SizedBox(height: 10,),
+              SizedBox(height: 10.h,),
               Expanded(
                   child: Platform.isAndroid
                       ? Text(
