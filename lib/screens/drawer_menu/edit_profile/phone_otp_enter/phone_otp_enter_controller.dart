@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
+import 'package:step_app/logger/app_logger.dart';
 import 'package:step_app/networking/common_show_dialogs.dart';
 import 'package:step_app/networking/network_calls.dart';
 import 'package:step_app/screens/drawer_menu/edit_profile/edit_profile_controller.dart';
@@ -18,7 +19,6 @@ class PhoneNoOtpEnterController extends GetxController {
   @override
   void onInit() {
     super.onInit();
-   
   }
 
   final EditProfileController editProfilecontroller =
@@ -26,7 +26,7 @@ class PhoneNoOtpEnterController extends GetxController {
 
   Future<void> verifyOtpBtnClick() async {
     if (otpController.text.trim().length != 6) {
-      showdialogApiError("Please fill otp");
+      showdialogApiError("Please fill otp.");
       return;
     }
 
@@ -41,7 +41,7 @@ class PhoneNoOtpEnterController extends GetxController {
       "orderId": editProfilecontroller.phoneOTPDataModel.value.data![0].orderId,
       "otp": otpController.text.trim(),
     };
-    print("RawData $rawData");
+    AppLogger.logD("RawData $rawData");
 
     final Map res = await NetworkCalls.verifyPhoneAndOtp(rawData);
 

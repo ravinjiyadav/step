@@ -257,6 +257,9 @@ Widget mobileNumberTextFieldEditProfile(EditProfileController controller) {
               Icons.keyboard_arrow_down_outlined,
               color: ColorUtility.colorFBF8FF,
             ),
+            onCountryChanged: (country){
+              controller.mobileNumber.clear();
+            },
             dropdownIconPosition: IconPosition.trailing,
             dropdownTextStyle: StyleUtility.ts14white400SoroFBF8FF.copyWith(
               fontSize: TextSizeUtility.textSize16.sp,

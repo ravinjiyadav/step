@@ -53,8 +53,8 @@ class EditProfileController extends GetxController {
 
   RxString oldEmail = ''.obs;
   RxString countryCode = ''.obs;
-  // RxString countryName = ''.obs;
 
+  // RxString countryName = ''.obs;
 
   initializeUserData() {
     firstNameController.text = userProfileData.value.firstName;
@@ -66,6 +66,10 @@ class EditProfileController extends GetxController {
     mobileNumber.text = userProfileData.value.mobileNumber;
     countryCode.value = userProfileData.value.countryCode;
     print("Initialized country code: ${countryCode.value}");
+
+    if(countryCode.value == ""){
+      countryCode.value = "+91";
+    }
 
     referredBy.text = userProfileData.value.referredBy;
   }
@@ -163,6 +167,7 @@ class EditProfileController extends GetxController {
   RxBool getOtpLoading = false.obs;
 
   Rx<PhoneOtpModel> phoneOTPDataModel = PhoneOtpModel().obs;
+
   Future<void> getOtpBtnClick() async {
     await removeFocusTwo();
 

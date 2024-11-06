@@ -166,9 +166,25 @@ class _EditProfileScreenState extends State<EditProfileScreen> {
                                                         ),
                                                         child: MaterialButton(
                                                           onPressed: () {
-                                                          
-                                                            controller
-                                                                .getOtpPhoneNoBtnClick();
+
+                                                            if (controller.mobileNumber
+                                                                .text.length <
+                                                                6) {
+                                                              CommonMethod.showErrorSnackBar(
+                                                                  Get.context!,
+                                                                  "Please enter whatsapp number.");
+
+                                                              CommonMethod.hideKeyBoard(
+                                                                  Get.context!);
+                                                            } else {
+                                                              controller
+                                                                  .getOtpPhoneNoBtnClick();
+                                                              CommonMethod.hideKeyBoard(
+                                                                  Get.context!);
+                                                            }
+
+
+
                                                           },
                                                           child: Padding(
                                                             padding: EdgeInsets

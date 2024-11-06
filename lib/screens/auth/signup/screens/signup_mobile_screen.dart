@@ -172,6 +172,13 @@ class _SignupMobileFieldScreenState extends State<SignupMobileFieldScreen> {
                                               ),
                                             ),
                                           ),
+                                          validator: (phone) {
+                                            // Custom validation logic
+                                            if (phone == null || phone.number.isEmpty) {
+                                              return 'Phone number is required';
+                                            }
+                                            return null; // If validation passes
+                                          },
                                           initialCountryCode: 'IN',
                                           languageCode: "en",
                                           dropdownIcon: const Icon(
@@ -257,3 +264,6 @@ class _SignupMobileFieldScreenState extends State<SignupMobileFieldScreen> {
                         ]))))));
   }
 }
+
+
+
