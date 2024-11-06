@@ -8,6 +8,7 @@ import 'package:step_app/screens/bottomNavigation/dashboard/model/dashboard_data
 import 'package:step_app/screens/bottomNavigation/dashboard/model/start_walk_model.dart';
 import 'package:step_app/screens/bottomNavigation/dashboard/model/stop_walk_model.dart';
 import 'package:step_app/screens/bottomNavigation/dashboard/model/verify_user_time_model.dart';
+import 'package:step_app/screens/drawer_menu/drawer_menu_screen/check_free_user_model.dart';
 import 'package:step_app/screens/drawer_menu/reward%20level/loyalty_program_detail/loyalty_program_detail_model.dart';
 import 'package:step_app/user_controller/user_controller.dart';
 import 'package:step_app/utilities/common_method.dart';
@@ -572,4 +573,14 @@ class NetworkCalls {
     const String path = "/addressUpdate";
     return await putRequest(path, perms: jsonEncode(data));
   }
+
+
+  static Future<CheckFreeSignUpModel> checkFreeUser() {
+    String path = "/v2/checkFreeUser";
+    return getRequest(path)
+        .then((value) => CheckFreeSignUpModel.fromJson(value));
+  }
+
 }
+
+

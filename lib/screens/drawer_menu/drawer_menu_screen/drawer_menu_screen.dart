@@ -195,8 +195,9 @@ class DrawerMenuScreen extends StatelessWidget {
                   title: "Help & Support",
                   image: ImageUtility.helpSupportIcon,
                   onTap: () {
-                    // Routes.helpAndSupportScreen();
-                    Routes.ticketRaiseScreen();
+                   // Routes.ticketRaiseScreen();
+
+                    controller.helpSupportClick();
                   },
                 ),
 
