@@ -573,7 +573,6 @@ class NetworkCalls {
     const String path = "/addressUpdate";
     return await putRequest(path, perms: jsonEncode(data));
   }
-<<<<<<< HEAD
 
 
   static Future<CheckFreeSignUpModel> checkFreeUser() {
@@ -582,7 +581,6 @@ class NetworkCalls {
         .then((value) => CheckFreeSignUpModel.fromJson(value));
   }
 
-=======
   static Future<Map> sendPhoneOtp(Map<String, dynamic> data) async {
     const String path = "/sendPhoneOtp";
     return await postRequest(path, perms: jsonEncode(data));
@@ -591,7 +589,6 @@ class NetworkCalls {
     const String path = "/verifyPhoneAndOtp";
     return await postRequest(path, perms: jsonEncode(data));
   }
->>>>>>> 416fbc1 (add mobile filed module  in edit profile)
 }
 
 
