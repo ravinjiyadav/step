@@ -152,7 +152,7 @@ class _SignUpScreenState extends State<SignUpScreen> {
                         children: [
                           RichText(
                             text: TextSpan(
-                              text: 'Referral ID',
+                              text: 'Referral Code',
                               style: StyleUtility.ts14white400SoroFBF8FF
                                   .copyWith(
                                       fontSize: TextSizeUtility.textSize16.sp),

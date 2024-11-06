@@ -29,7 +29,7 @@ Future<bool> showdialogEmailNotVerified() async {
                 height: 25.h,
               ),
               Text(
-                  "Email Verification Required\nPlease verify your email address to continue.\nImportant: Once your email is verified, it cannot be changed later.\nThank you for your cooperation!",
+                  "Email Verification Required.Please verify your email address to continue.\nImportant: Once your email is verified, it cannot be changed later.Thank you for your cooperation!",
                   textAlign: TextAlign.center,
                   style: StyleUtility.ts14white400Soro),
 
@@ -83,3 +83,80 @@ Future<bool> showdialogEmailNotVerified() async {
 
   return showPopUp ?? false;
 }
+
+Future<bool> showDialogPhoneNotVerified() async {
+  final showPopUp = await showDialog(
+    context: Get.context!,
+    builder: (BuildContext context) {
+      return AlertDialog(
+        backgroundColor: ColorUtility.bgColor,
+        contentPadding: EdgeInsets.all(16.h),
+        shape: RoundedRectangleBorder(borderRadius: borderRadiuscircular(8.r)),
+        content: SizedBox(
+          width: double.infinity,
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.center,
+            mainAxisAlignment: MainAxisAlignment.center,
+            mainAxisSize: MainAxisSize.min,
+            children: [
+
+              SizedBox(
+                height: 25.h,
+              ),
+              Text(
+                  "Whatsapp Number Verification Required.Please verify your whatsapp number to continue.\nImportant: Once your whatsapp number is verified, it cannot be changed later.Thank you for your cooperation!",
+                  textAlign: TextAlign.center,
+                  style: StyleUtility.ts14white400Soro),
+
+              SizedBox(
+                height: 25.h,
+              ),
+              Row(
+                crossAxisAlignment: CrossAxisAlignment.center,
+                mainAxisAlignment: MainAxisAlignment.center,
+                children: [
+                  Button(
+                    onPressed: () {
+                      Navigator.of(context).pop(true);
+                      Routes.editProfileScreen();
+                    },
+                    buttonName: 'Verify',
+                    btnWidth: getWidth(0.2),
+                    btnHeight: getHeight(0.045),
+                    btnfontsize: 12.sp,
+                    borderRadius: borderRadiuscircular(3.r),
+                  ),
+                  SizedBox(
+                    width: 15.w,
+                  ),
+                  Button(
+                    onPressed: () {
+                      Navigator.of(context).pop(false);
+                    },
+                    buttonName: 'Cancel',
+                    btnWidth: getWidth(0.2),
+                    btnHeight: getHeight(0.045),
+                    btnfontsize: 12.sp,
+                    borderRadius: borderRadiuscircular(3.r),
+                  ),
+
+
+
+
+                ],
+              ),
+
+              SizedBox(
+                height: 25.h,
+              ),
+            ],
+          ),
+        ),
+      );
+    },
+  );
+
+  return showPopUp ?? false;
+}
+
+

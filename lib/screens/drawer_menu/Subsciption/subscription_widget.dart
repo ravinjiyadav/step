@@ -174,7 +174,7 @@ Widget subscriptionWidget(
                               ? Padding(
                                   padding: EdgeInsets.only(top: 8.h),
                                   child: commanDataContainerSubscription(
-                                      "Level Income",
+                                      "Loyalty Bonus",
                                       "${mySubscriptionModel.loyaltyBonusPercent}"),
                                 )
                               : const SizedBox(),
