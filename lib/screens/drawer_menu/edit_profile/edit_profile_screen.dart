@@ -1,12 +1,14 @@
 // ignore_for_file: avoid_print
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter/widgets.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
 import 'package:step_app/logger/app_logger.dart';
 import 'package:step_app/screens/drawer_menu/edit_profile/edit_profile_controller.dart';
 import 'package:step_app/screens/drawer_menu/edit_profile/edit_profile_widget.dart';
 import 'package:step_app/utilities/color_utility.dart';
+import 'package:step_app/utilities/common_method.dart';
 import 'package:step_app/utilities/const_funtions.dart';
 import 'package:step_app/utilities/image_utility.dart';
 import 'package:step_app/utilities/style_utility.dart';
@@ -131,17 +133,69 @@ class _EditProfileScreenState extends State<EditProfileScreen> {
                                                     )),
                                               ),
                                         sizedboxheight(10),
+                                        // controller.userProfileData.value
+                                        //         .mobileNumber.isEmpty
+                                        //     ? Container()
+                                        //     :
+
+                                        Form(
+                                          key: controller.mobileFormKey,
+                                          child:
+                                              mobileNumberTextFieldEditProfile(
+                                                  controller),
+                                        ),
                                         controller.userProfileData.value
-                                                .mobileNumber.isEmpty
-                                            ? Container()
-                                            : mobileNumberTextFieldEditProfile(
-                                                controller),
+                                                .isPhoneVerify
+                                            ? SizedBox()
+                                            : Column(
+                                                children: [
+                                                  sizedboxheight(10),
+                                                  Container(
+                                                    alignment:
+                                                        Alignment.centerRight,
+                                                    child: Container(
+                                                        height: 44.h,
+                                                        decoration:
+                                                            BoxDecoration(
+                                                          gradient: const LinearGradient(
+                                                              colors: ColorUtility
+                                                                  .blueGradientColor),
+                                                          borderRadius:
+                                                              BorderRadius
+                                                                  .circular(8),
+                                                        ),
+                                                        child: MaterialButton(
+                                                          onPressed: () {
+                                                          
+                                                            controller
+                                                                .getOtpPhoneNoBtnClick();
+                                                          },
+                                                          child: Padding(
+                                                            padding: EdgeInsets
+                                                                .symmetric(
+                                                                    horizontal:
+                                                                        10.w),
+                                                            child: Text(
+                                                              "Get OTP",
+                                                              maxLines: 1,
+                                                              style: StyleUtility
+                                                                  .soraRegularWhiteTextStyle
+                                                                  .copyWith(
+                                                                      fontSize: TextSizeUtility
+                                                                          .textSize14
+                                                                          .sp),
+                                                            ),
+                                                          ),
+                                                        )),
+                                                  ),
+                                                ],
+                                              ),
+
                                         sizedboxheight(10),
                                         controller.userProfileData.value
                                                 .referredBy.isEmpty
                                             ? Container()
-                                            : 
-                                            referralNumberField(controller),
+                                            : referralNumberField(controller),
                                         // sizedboxheight(10),
                                         // bioTextFieldEditProfile(controller),
                                       ],

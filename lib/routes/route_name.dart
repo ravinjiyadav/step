@@ -70,4 +70,6 @@ class RouteName {
   static const String viewTeamPerformanceScreen = "/ViewTeamPerformanceScreen";
 
   static const String subscriptionTermConditionScreen = "/subscriptionTermConditionScreen";
+  static const String phoneNoOtpVerifySreen = "/phoneNoOtpVerifySreen";
+
 }

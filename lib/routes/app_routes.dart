@@ -14,6 +14,7 @@ import 'package:step_app/bindings/helpsupport_binding.dart';
 import 'package:step_app/bindings/login_binding.dart';
 import 'package:step_app/bindings/loyalty_program_detail_binding.dart';
 import 'package:step_app/bindings/matching_bonous_binding.dart';
+import 'package:step_app/bindings/phone_verification_bindings.dart';
 import 'package:step_app/bindings/referral_system_bindings.dart';
 import 'package:step_app/bindings/nft_detail_binding.dart';
 import 'package:step_app/bindings/rewarl_level_binding.dart';
@@ -53,6 +54,7 @@ import 'package:step_app/screens/drawer_menu/consultDietition/consult_dietition_
 import 'package:step_app/screens/drawer_menu/deposit/deposit_screen.dart';
 import 'package:step_app/screens/drawer_menu/doctorsPanel/doctors_panel_screen.dart';
 import 'package:step_app/screens/drawer_menu/edit_profile/edit_profile_screen.dart';
+import 'package:step_app/screens/drawer_menu/edit_profile/phone_otp_enter/phone_otp_enter_screen.dart';
 import 'package:step_app/screens/drawer_menu/event/event_screen.dart';
 import 'package:step_app/screens/drawer_menu/faq/faq_screen.dart';
 import 'package:step_app/screens/bottomNavigation/forecast/forecast_screen.dart';
@@ -460,6 +462,12 @@ class Routes {
       binding: CompletedChallengeDetailBinding(),
       popGesture: true,
     ),
+    GetPage(
+      name: RouteName.phoneNoOtpVerifySreen,
+      page: () => PhoneNoOtpEnterScreen(),
+      binding: PhoneVerificationBindings(),
+      popGesture: true,
+    ),
   ];
 
   static Future<void> splashScreen() async {
@@ -716,6 +724,12 @@ class Routes {
   static Future<void> completedChallengeDetailScreen() async {
     return await Get.toNamed(
       RouteName.completedChallengeDetailScreen,
+    );
+  }
+
+  static Future<void> phoneNoOtpVerifySreen() async {
+    return await Get.toNamed(
+      RouteName.phoneNoOtpVerifySreen,
     );
   }
 }

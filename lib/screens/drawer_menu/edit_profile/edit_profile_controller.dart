@@ -1,4 +1,6 @@
 // ignore_for_file: avoid_print, depend_on_referenced_packages
+import 'dart:async';
+
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:path/path.dart';
@@ -14,6 +16,7 @@ import 'package:dio/dio.dart' as dio;
 import 'package:mime/mime.dart';
 import 'package:http_parser/http_parser.dart';
 import '../../../networking/common_show_dialogs.dart';
+import 'phone_otp_enter/phone_no_otp_model.dart';
 
 class EditProfileController extends GetxController {
   RxBool isLoading = false.obs;
@@ -51,6 +54,7 @@ class EditProfileController extends GetxController {
   RxString oldEmail = ''.obs;
   RxString countryCode = ''.obs;
   // RxString countryName = ''.obs;
+
 
   initializeUserData() {
     firstNameController.text = userProfileData.value.firstName;
@@ -154,10 +158,11 @@ class EditProfileController extends GetxController {
   }
 
   GlobalKey<FormState> emailFormKey = GlobalKey();
-  // GlobalKey<FormState> mobileFormKey = GlobalKey();
+  GlobalKey<FormState> mobileFormKey = GlobalKey();
 
   RxBool getOtpLoading = false.obs;
 
+  Rx<PhoneOtpModel> phoneOTPDataModel = PhoneOtpModel().obs;
   Future<void> getOtpBtnClick() async {
     await removeFocusTwo();
 
@@ -185,17 +190,35 @@ class EditProfileController extends GetxController {
     getOtpLoading.value = false;
   }
 
+  Future<void> getOtpPhoneNoBtnClick() async {
+    await removeFocusTwo();
 
-  //////////////////////////
-  ///
-  String getCountryCodeISO(String dialingCode) {
-  // Add more entries as needed
-  const countryCodes = {
-    "+91": "IN",
-    "+93": "AF",
-    // Add other codes here
-  };
+    if (!mobileFormKey.currentState!.validate()) {
+      AppLogger.logD("Not fill");
+    } else {
+      getOtpLoading.value = true;
 
-  return countryCodes[dialingCode] ?? "IN"; // Default to "IN" if not found
-}
+      final Map<String, dynamic> rawData = {
+        "phone": mobileNumber.text,
+        "countryCode": countryCode.value
+      };
+      print("Raww  dataa $rawData");
+
+      final Map res = await NetworkCalls.sendPhoneOtp(rawData);
+
+      if (res["success"]) {
+        phoneOTPDataModel.value = PhoneOtpModel.fromJson(res);
+        update();
+        CommonMethod.showSuccessToast(msg: res["msg"]);
+        Routes.phoneNoOtpVerifySreen().then((dynamic value) {
+          if (value == true) {
+            getUserProfileDataApi();
+          }
+        });
+      } else {
+        showdialogApiError(res["msg"]);
+      }
+    }
+    getOtpLoading.value = false;
+  }
 }
