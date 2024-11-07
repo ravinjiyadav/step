@@ -293,6 +293,7 @@ class DrawerMenuScreen extends StatelessWidget {
                   image: ImageUtility.ratingIcon,
                   onTap: () {
                     showdialogForRedirectingAppStorePlayStore(controller);
+                    // Routes.appRatingReviewScreen();
                   },
                 ),
                 deviceTypeIsIos()

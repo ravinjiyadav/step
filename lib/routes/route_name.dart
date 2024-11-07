@@ -71,5 +71,6 @@ class RouteName {
 
   static const String subscriptionTermConditionScreen = "/subscriptionTermConditionScreen";
   static const String phoneNoOtpVerifySreen = "/phoneNoOtpVerifySreen";
+  static const String appRatingReviewScreen = "/appRatingReviewScreen";
 
 }

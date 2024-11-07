@@ -133,79 +133,76 @@ class _EditProfileScreenState extends State<EditProfileScreen> {
                                                     )),
                                               ),
                                         sizedboxheight(10),
-                                        // controller.userProfileData.value
-                                        //         .mobileNumber.isEmpty
-                                        //     ? Container()
-                                        //     :
-
-                                        Form(
-                                          key: controller.mobileFormKey,
-                                          child:
-                                              mobileNumberTextFieldEditProfile(
-                                                  controller),
-                                        ),
                                         controller.userProfileData.value
-                                                .isPhoneVerify
-                                            ? SizedBox()
-                                            : Column(
-                                                children: [
-                                                  sizedboxheight(10),
-                                                  Container(
-                                                    alignment:
-                                                        Alignment.centerRight,
-                                                    child: Container(
-                                                        height: 44.h,
-                                                        decoration:
-                                                            BoxDecoration(
-                                                          gradient: const LinearGradient(
-                                                              colors: ColorUtility
-                                                                  .blueGradientColor),
-                                                          borderRadius:
-                                                              BorderRadius
-                                                                  .circular(8),
-                                                        ),
-                                                        child: MaterialButton(
-                                                          onPressed: () {
+                                                .mobileNumber.isEmpty
+                                            ? Container()
+                                            :// Form(
+                                            //   key: controller.mobileFormKey,
+                                            //   child:
+                                            mobileNumberTextFieldEditProfile(
+                                                controller),
 
-                                                            if (controller.mobileNumber
-                                                                .text.length <
-                                                                6) {
-                                                              CommonMethod.showErrorSnackBar(
-                                                                  Get.context!,
-                                                                  "Please enter whatsapp number.");
+                                        // ),
+                                        // controller.userProfileData.value
+                                        //         .isPhoneVerify
+                                        //     ? SizedBox()
+                                        //     : Column(
+                                        //         children: [
+                                        //           sizedboxheight(10),
+                                        //           Container(
+                                        //             alignment:
+                                        //                 Alignment.centerRight,
+                                        //             child: Container(
+                                        //                 height: 44.h,
+                                        //                 decoration:
+                                        //                     BoxDecoration(
+                                        //                   gradient: const LinearGradient(
+                                        //                       colors: ColorUtility
+                                        //                           .blueGradientColor),
+                                        //                   borderRadius:
+                                        //                       BorderRadius
+                                        //                           .circular(8),
+                                        //                 ),
+                                        //                 child: MaterialButton(
+                                        //                   onPressed: () {
 
-                                                              CommonMethod.hideKeyBoard(
-                                                                  Get.context!);
-                                                            } else {
-                                                              controller
-                                                                  .getOtpPhoneNoBtnClick();
-                                                              CommonMethod.hideKeyBoard(
-                                                                  Get.context!);
-                                                            }
+                                        //                     if (controller.mobileNumber
+                                        //                         .text.length <
+                                        //                         6) {
+                                        //                       CommonMethod.showErrorSnackBar(
+                                        //                           Get.context!,
+                                        //                           "Please enter whatsapp number.");
 
+                                        //                       CommonMethod.hideKeyBoard(
+                                        //                           Get.context!);
+                                        //                     } else {
+                                        //                       controller
+                                        //                           .getOtpPhoneNoBtnClick();
+                                        //                       CommonMethod.hideKeyBoard(
+                                        //                           Get.context!);
+                                        //                     }
 
-
-                                                          },
-                                                          child: Padding(
-                                                            padding: EdgeInsets
-                                                                .symmetric(
-                                                                    horizontal:
-                                                                        10.w),
-                                                            child: Text(
-                                                              "Get OTP",
-                                                              maxLines: 1,
-                                                              style: StyleUtility
-                                                                  .soraRegularWhiteTextStyle
-                                                                  .copyWith(
-                                                                      fontSize: TextSizeUtility
-                                                                          .textSize14
-                                                                          .sp),
-                                                            ),
-                                                          ),
-                                                        )),
-                                                  ),
-                                                ],
-                                              ),
+                                        //                   },
+                                        //                   child: Padding(
+                                        //                     padding: EdgeInsets
+                                        //                         .symmetric(
+                                        //                             horizontal:
+                                        //                                 10.w),
+                                        //                     child: Text(
+                                        //                       "Get OTP",
+                                        //                       maxLines: 1,
+                                        //                       style: StyleUtility
+                                        //                           .soraRegularWhiteTextStyle
+                                        //                           .copyWith(
+                                        //                               fontSize: TextSizeUtility
+                                        //                                   .textSize14
+                                        //                                   .sp),
+                                        //                     ),
+                                        //                   ),
+                                        //                 )),
+                                        //           ),
+                                        //         ],
+                                        //       ),
 
                                         sizedboxheight(10),
                                         controller.userProfileData.value

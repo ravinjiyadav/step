@@ -165,9 +165,11 @@ Widget mobileNumberTextFieldEditProfile(EditProfileController controller) {
           borderRadius: BorderRadius.circular(5.0),
           color: Colors.transparent,
           elevation: 0,
+         
           child: IntlPhoneField(
             enabled:
-                controller.userProfileData.value.isPhoneVerify ? false : true,
+                // controller.userProfileData.value.isPhoneVerify ? false : true,
+                false,
             controller: controller.mobileNumber,
             keyboardType: TextInputType.number,
             showCursor: false,
@@ -175,20 +177,25 @@ Widget mobileNumberTextFieldEditProfile(EditProfileController controller) {
             textAlign: TextAlign.start,
             style: StyleUtility.ts14white400SoroFBF8FF.copyWith(
               fontSize: TextSizeUtility.textSize16.sp,
-              color: controller.userProfileData.value.isPhoneVerify == false
+              color:
+               controller.userProfileData.value.isPhoneVerify == false
                   ? Colors.white
-                  : Colors.grey,
+                  :
+                   Colors.grey,
             ),
-            validator: (phone) {
-              if (phone == null || phone.number.isEmpty) {
-                return 'Please enter a valid whatsapp number';
-              }
-              return null;
-            },
+            // validator: (phone) {
+            //   if (phone == null || phone.number.isEmpty) {
+            //     return 'Please enter a valid whatsapp number';
+            //   }
+            //   return null;
+            // },
             decoration: InputDecoration(
-              fillColor: controller.userProfileData.value.isPhoneVerify == false
+              fillColor: 
+              controller.userProfileData.value.isPhoneVerify == false
                   ? Colors.transparent
-                  : Colors.grey.withOpacity(0.2),
+                  :
+                  
+                   Colors.grey.withOpacity(0.2),
               hintText: "Enter your whatsapp number",
               suffixIcon:
                   controller.userProfileData.value.isPhoneVerify == false
@@ -198,9 +205,11 @@ Widget mobileNumberTextFieldEditProfile(EditProfileController controller) {
                           color: Colors.green,
                         ),
               hintStyle: StyleUtility.hintTextStyle.copyWith(
-                color: controller.userProfileData.value.isPhoneVerify == false
+                color:
+                 controller.userProfileData.value.isPhoneVerify == false
                     ? Colors.white
-                    : Colors.grey,
+                    : 
+                    Colors.grey,
                 fontSize: TextSizeUtility.textSize14.sp,
               ),
               contentPadding:
