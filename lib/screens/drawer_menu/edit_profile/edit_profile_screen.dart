@@ -95,44 +95,47 @@ class _EditProfileScreenState extends State<EditProfileScreen> {
                                         controller.userProfileData.value
                                                 .isEmailVerify
                                             ? SizedBox()
-                                            : Container(
-                                                alignment:
-                                                    Alignment.centerRight,
-                                                child: Container(
-                                                    height: 44.h,
-                                                    decoration: BoxDecoration(
-                                                      gradient: const LinearGradient(
-                                                          colors: ColorUtility
-                                                              .blueGradientColor),
-                                                      borderRadius:
-                                                          BorderRadius.circular(
-                                                              8),
-                                                    ),
-                                                    child: MaterialButton(
-                                                      onPressed: () {
-                                                        controller
-                                                            .getOtpBtnClick();
-                                                      },
-                                                      child: Padding(
-                                                        padding: EdgeInsets
-                                                            .symmetric(
-                                                                horizontal:
-                                                                    10.w),
-                                                        child: Text(
-                                                          "Get OTP",
-                                                          maxLines: 1,
-                                                          style: StyleUtility
-                                                              .soraRegularWhiteTextStyle
-                                                              .copyWith(
-                                                                  fontSize:
-                                                                      TextSizeUtility
-                                                                          .textSize14
-                                                                          .sp),
-                                                        ),
+                                            : Padding(
+                                              padding:  EdgeInsets.only(bottom: 10.h),
+                                              child: Container(
+                                                  alignment:
+                                                      Alignment.centerRight,
+                                                  child: Container(
+                                                      height: 44.h,
+                                                      decoration: BoxDecoration(
+                                                        gradient: const LinearGradient(
+                                                            colors: ColorUtility
+                                                                .blueGradientColor),
+                                                        borderRadius:
+                                                            BorderRadius.circular(
+                                                                8),
                                                       ),
-                                                    )),
-                                              ),
-                                        sizedboxheight(10),
+                                                      child: MaterialButton(
+                                                        onPressed: () {
+                                                          controller
+                                                              .getOtpBtnClick();
+                                                        },
+                                                        child: Padding(
+                                                          padding: EdgeInsets
+                                                              .symmetric(
+                                                                  horizontal:
+                                                                      10.w),
+                                                          child: Text(
+                                                            "Get OTP",
+                                                            maxLines: 1,
+                                                            style: StyleUtility
+                                                                .soraRegularWhiteTextStyle
+                                                                .copyWith(
+                                                                    fontSize:
+                                                                        TextSizeUtility
+                                                                            .textSize14
+                                                                            .sp),
+                                                          ),
+                                                        ),
+                                                      )),
+                                                ),
+                                            ),
+
                                         controller.userProfileData.value
                                                 .mobileNumber.isEmpty
                                             ? Container()
