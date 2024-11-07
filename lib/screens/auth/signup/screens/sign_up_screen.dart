@@ -193,14 +193,14 @@ class _SignUpScreenState extends State<SignUpScreen> {
                             child: RichText(
                               textAlign: TextAlign.center,
                               text: TextSpan(
-                                text: "By Creating Account you Accept ",
+                                text: "Please read",
                                 style: StyleUtility.soraRegularWhiteTextStyle
                                     .copyWith(
                                   fontSize: TextSizeUtility.textSize13.sp,
                                 ),
                                 children: <TextSpan>[
                                   TextSpan(
-                                    text: "Terms & Conditions",
+                                    text: " Terms & Conditions ",
                                     style: StyleUtility
                                         .soraRegularWhiteTextStyle
                                         .copyWith(
@@ -215,7 +215,7 @@ class _SignUpScreenState extends State<SignUpScreen> {
                                       },
                                   ),
                                   TextSpan(
-                                    text: " and ",
+                                    text: "and",
                                     style: StyleUtility
                                         .soraRegularWhiteTextStyle
                                         .copyWith(
@@ -223,7 +223,7 @@ class _SignUpScreenState extends State<SignUpScreen> {
                                     ),
                                   ),
                                   TextSpan(
-                                    text: "Privacy Policy.",
+                                    text: " Privacy Policy ",
                                     style: StyleUtility
                                         .soraRegularWhiteTextStyle
                                         .copyWith(
@@ -237,6 +237,15 @@ class _SignUpScreenState extends State<SignUpScreen> {
                                         // Single tapped.
                                         Routes.privacyPolicyWebViewScreen();
                                       },
+                                  ),
+
+                                  TextSpan(
+                                    text: "before moving further.",
+                                    style: StyleUtility
+                                        .soraRegularWhiteTextStyle
+                                        .copyWith(
+                                      fontSize: TextSizeUtility.textSize13.sp,
+                                    ),
                                   ),
                                 ],
                               ),
