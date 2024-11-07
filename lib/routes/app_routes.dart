@@ -17,6 +17,7 @@ import 'package:step_app/bindings/matching_bonous_binding.dart';
 import 'package:step_app/bindings/phone_verification_bindings.dart';
 import 'package:step_app/bindings/referral_system_bindings.dart';
 import 'package:step_app/bindings/nft_detail_binding.dart';
+import 'package:step_app/bindings/review_rating_bindings.dart';
 import 'package:step_app/bindings/rewarl_level_binding.dart';
 import 'package:step_app/bindings/select_country_binding.dart';
 import 'package:step_app/bindings/drawer_menu_bindings.dart';
@@ -62,6 +63,7 @@ import 'package:step_app/screens/bottomNavigation/forecast/forecast_screen.dart'
 import 'package:step_app/screens/drawer_menu/help%20support/help_and_support_screen.dart';
 import 'package:step_app/screens/drawer_menu/matching_bonus/matching_bonus_screen.dart';
 import 'package:step_app/screens/drawer_menu/referralSystem/referral_system_screen.dart';
+import 'package:step_app/screens/drawer_menu/review_rating_page/review_rating_screen.dart';
 import 'package:step_app/screens/drawer_menu/reward%20level/loyalty_program_detail/loyalty_program_detail_screen.dart';
 import 'package:step_app/screens/drawer_menu/reward%20level/reward_level_screen.dart';
 import 'package:step_app/screens/drawer_menu/drawer_menu_screen/drawer_menu_screen.dart';
@@ -466,6 +468,12 @@ class Routes {
       binding: PhoneVerificationBindings(),
       popGesture: true,
     ),
+    GetPage(
+      name: RouteName.appRatingReviewScreen,
+      page: () => ReviewRatingScreen(),
+      binding: ReviewRatingBindings(),
+      popGesture: true,
+    ),
   ];
 
   static Future<void> splashScreen() async {
@@ -728,6 +736,11 @@ class Routes {
   static Future<void> phoneNoOtpVerifySreen() async {
     return await Get.toNamed(
       RouteName.phoneNoOtpVerifySreen,
+    );
+  }
+  static Future<void> appRatingReviewScreen() async {
+    return await Get.toNamed(
+      RouteName.appRatingReviewScreen,
     );
   }
 }
