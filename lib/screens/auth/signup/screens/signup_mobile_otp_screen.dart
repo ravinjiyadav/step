@@ -213,7 +213,7 @@ class _SignupMobileFieldOTPScreenState
                                         ),
                                       ]),
                                     ),
-                                    sizedboxGetheight(0.20),
+                                    sizedboxGetheight(0.175),
                                     Column(
                                       children: [
                                         // RichText(

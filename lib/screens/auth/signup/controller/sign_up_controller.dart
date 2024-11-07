@@ -13,6 +13,7 @@ class SignUpController extends GetxController {
   bool obscureTextPass = true;
   bool obscureTextConfirmPass = true;
   bool isLoading = false;
+  RxBool termCondCheckBox = false.obs;
 
   var qrCode = ''.obs; // Observable for the scanned QR code
   QRViewController? controller;

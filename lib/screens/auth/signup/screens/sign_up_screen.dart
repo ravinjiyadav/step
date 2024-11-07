@@ -1,6 +1,7 @@
 // ignore_for_file: avoid_print
 import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter/widgets.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
 import 'package:qr_code_scanner/qr_code_scanner.dart';
@@ -16,6 +17,8 @@ import 'package:step_app/utilities/text_size_utility.dart';
 import 'package:step_app/widgets/appbars/common_appbar.dart';
 import 'package:step_app/widgets/buttons/button.dart';
 import 'package:step_app/widgets/buttons/custom_button.dart';
+import 'package:step_app/widgets/checkbox.dart';
+import 'package:step_app/widgets/snakbar_toast.dart';
 import 'package:step_app/widgets/textfield/blacktextfield.dart';
 import 'package:step_app/widgets/textfield/validations_field.dart';
 
@@ -180,7 +183,68 @@ class _SignUpScreenState extends State<SignUpScreen> {
                           sizedboxheight(6.h),
                         ],
                       ),
-                      sizedboxheight(30.h),
+                      sizedboxheight(5.h),
+                      Row(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        mainAxisAlignment: MainAxisAlignment.start,
+                        children: [
+                          checkboxCustom(controller.termCondCheckBox),
+                          Expanded(
+                            child: RichText(
+                              textAlign: TextAlign.center,
+                              text: TextSpan(
+                                text: "By Creating Account you Accept ",
+                                style: StyleUtility.soraRegularWhiteTextStyle
+                                    .copyWith(
+                                  fontSize: TextSizeUtility.textSize13.sp,
+                                ),
+                                children: <TextSpan>[
+                                  TextSpan(
+                                    text: "Terms & Conditions",
+                                    style: StyleUtility
+                                        .soraRegularWhiteTextStyle
+                                        .copyWith(
+                                      fontSize: TextSizeUtility.textSize13.sp,
+                                      decoration: TextDecoration.underline,
+                                      color: ColorUtility.color5C65E1,
+                                      decorationColor: ColorUtility.color5C65E1,
+                                    ),
+                                    recognizer: TapGestureRecognizer()
+                                      ..onTap = () {
+                                        Routes.termConditionWebViewScreen();
+                                      },
+                                  ),
+                                  TextSpan(
+                                    text: " and ",
+                                    style: StyleUtility
+                                        .soraRegularWhiteTextStyle
+                                        .copyWith(
+                                      fontSize: TextSizeUtility.textSize13.sp,
+                                    ),
+                                  ),
+                                  TextSpan(
+                                    text: "Privacy Policy.",
+                                    style: StyleUtility
+                                        .soraRegularWhiteTextStyle
+                                        .copyWith(
+                                      fontSize: TextSizeUtility.textSize13.sp,
+                                      decoration: TextDecoration.underline,
+                                      color: ColorUtility.color5C65E1,
+                                      decorationColor: ColorUtility.color5C65E1,
+                                    ),
+                                    recognizer: TapGestureRecognizer()
+                                      ..onTap = () {
+                                        // Single tapped.
+                                        Routes.privacyPolicyWebViewScreen();
+                                      },
+                                  ),
+                                ],
+                              ),
+                            ),
+                          ),
+                          sizedboxWidth(25.w)
+                        ],
+                      ),
                       // RichText(
                       //   text: TextSpan(
                       //     text: 'Already have an account? ',
@@ -200,7 +264,7 @@ class _SignUpScreenState extends State<SignUpScreen> {
                       //     ],
                       //   ),
                       // ),
-                      sizedboxheight(15.h),
+                      sizedboxheight(25.h),
                       signupBtn(controller, formKey)
                     ],
                   ),
@@ -220,7 +284,9 @@ Widget signupBtn(SignUpController controller, formKey) {
     isLoading: controller.isLoading,
     onTap: () {
       if (formKey.currentState!.validate()) {
-        if (controller.referralController.text.isEmpty) {
+        if (controller.termCondCheckBox == false) {
+          showToast("Please Check Terms & Conditions and Privacy Policy.");
+        } else if (controller.referralController.text.isEmpty) {
           showDialogForWithoutReferral(controller);
         } else if (controller.referralController.text.isNotEmpty) {
           controller.signupBtnClick();
@@ -261,7 +327,7 @@ Future<bool> showDialogForWithoutReferral(SignUpController controller) async {
         actions: <Widget>[
           Button(
             onPressed: () {
-               Navigator.of(context).pop(true);
+              Navigator.of(context).pop(true);
               controller.signupBtnClick();
             },
             buttonName: 'Proceed',
