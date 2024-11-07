@@ -59,15 +59,37 @@ Widget generateTicketFormWidget(TicketRaiseController controller) {
                     // Routes.ticketTermConditionScreen();
                     Routes.ticketSupportTermConditionWebViewScreen();
                   },
-                  child: Text(
-                    "Terms & Conditions",
-                    style: StyleUtility.soraRegularWhiteTextStyle.copyWith(
-                      fontSize: TextSizeUtility.textSize13.sp,
-                      decoration: TextDecoration.underline,
-                      color: ColorUtility.color5C65E1,
-                      decorationColor: ColorUtility.color5C65E1,
+                  child: RichText(
+                    textAlign: TextAlign.center,
+                    text: TextSpan(
+                      text: "Please read the",
+                      style: StyleUtility.soraRegularWhiteTextStyle.copyWith(
+                        fontSize: TextSizeUtility.textSize13.sp,
+                      ),
+                      children: <TextSpan>[
+                        TextSpan(
+                          text: "Terms & Conditions",
+                          style:
+                              StyleUtility.soraRegularWhiteTextStyle.copyWith(
+                            fontSize: TextSizeUtility.textSize13.sp,
+                            decoration: TextDecoration.underline,
+                            color: ColorUtility.color5C65E1,
+                            decorationColor: ColorUtility.color5C65E1,
+                          ),
+                        ),
+                        
+                      ],
                     ),
                   ),
+                  // Text(
+                  //   "Terms & Conditions",
+                  //   style: StyleUtility.soraRegularWhiteTextStyle.copyWith(
+                  //     fontSize: TextSizeUtility.textSize13.sp,
+                  //     decoration: TextDecoration.underline,
+                  //     color: ColorUtility.color5C65E1,
+                  //     decorationColor: ColorUtility.color5C65E1,
+                  //   ),
+                  // ),
                 )
               ],
             ),
