@@ -35,7 +35,7 @@ class RouteName {
   static const String videoViewerScreen = "/videoViewer";
   static const String chatScreen = "/chatScreen";
   static const String changePasswordScreen = "/changePasswordScreen";
-  static const String emailEnterForVerifyScreen = "/emailEnterForVerifyScreen";
+ // static const String emailEnterForVerifyScreen = "/emailEnterForVerifyScreen";
   static const String otpEnterForVerifyScreen = "/otpEnterForVerifyScreen";
 
   // widgets

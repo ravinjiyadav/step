@@ -54,6 +54,7 @@ import 'package:step_app/screens/drawer_menu/consultDietition/consult_dietition_
 import 'package:step_app/screens/drawer_menu/deposit/deposit_screen.dart';
 import 'package:step_app/screens/drawer_menu/doctorsPanel/doctors_panel_screen.dart';
 import 'package:step_app/screens/drawer_menu/edit_profile/edit_profile_screen.dart';
+import 'package:step_app/screens/drawer_menu/edit_profile/email_otp/otp_enter_screen.dart';
 import 'package:step_app/screens/drawer_menu/edit_profile/phone_otp_enter/phone_otp_enter_screen.dart';
 import 'package:step_app/screens/drawer_menu/event/event_screen.dart';
 import 'package:step_app/screens/drawer_menu/faq/faq_screen.dart';
@@ -69,7 +70,6 @@ import 'package:step_app/routes/route_name.dart';
 import 'package:step_app/screens/bottomNavigation/nft_package_detail/nft_package_detail_screen.dart';
 import 'package:step_app/screens/drawer_menu/ticket_raise/chat/chat_screen.dart';
 import 'package:step_app/screens/drawer_menu/ticket_raise/ticket_raise_screen.dart';
-import 'package:step_app/screens/drawer_menu/ticket_raise/ticket_term_condition_screen.dart';
 import 'package:step_app/screens/drawer_menu/wallet/wallet_screen.dart';
 import 'package:step_app/screens/drawer_menu/withdraw/withdraw_screen.dart';
 import 'package:step_app/utilities/enum.dart';
@@ -84,8 +84,6 @@ import '../bindings/singup_ios_bindings.dart';
 import '../screens/auth/login_signup_ios_users/login_ios/login_ios_screen.dart';
 import '../screens/auth/login_signup_ios_users/signup_ios/signup_ios_screen.dart';
 import '../screens/drawer_menu/change_password/change_password_screen.dart';
-import '../screens/drawer_menu/email_verification/email_enter/email_enter_screen.dart';
-import '../screens/drawer_menu/email_verification/otp_enter/otp_enter_screen.dart';
 import '../screens/drawer_menu/stepRewardHistory/step_reward_history_screen.dart';
 
 class Routes {
@@ -359,12 +357,12 @@ class Routes {
       binding: ChangePasswordBindings(),
       popGesture: true,
     ),
-    GetPage(
-      name: RouteName.emailEnterForVerifyScreen,
-      page: () => EmailEnterForVerifyScreen(),
-      binding: EmailEnterForVerifyBindings(),
-      popGesture: true,
-    ),
+    // GetPage(
+    //   name: RouteName.emailEnterForVerifyScreen,
+    //   page: () => EmailEnterForVerifyScreen(),
+    //   binding: EmailEnterForVerifyBindings(),
+    //   popGesture: true,
+    // ),
     GetPage(
       name: RouteName.otpEnterForVerifyScreen,
       page: () => OtpEnterForVerifyScreen(),
@@ -637,9 +635,9 @@ class Routes {
     });
   }
 
-  static Future<void> emailEnterForVerifyScreen() async {
-    return await Get.toNamed(RouteName.emailEnterForVerifyScreen);
-  }
+  // static Future<void> emailEnterForVerifyScreen() async {
+  //   return await Get.toNamed(RouteName.emailEnterForVerifyScreen);
+  // }
 
   static Future<dynamic> otpEnterForVerifyScreen(String emailEnter) async {
     // return await Get.offNamed(RouteName.otpEnterForVerifyScreen,

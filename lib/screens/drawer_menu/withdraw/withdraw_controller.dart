@@ -11,7 +11,7 @@ import 'package:step_app/utilities/common_method.dart';
 import 'package:step_app/utilities/const_funtions.dart';
 import '../../../models/dropdown_model.dart';
 import '../../../networking/common_show_dialogs.dart';
-import '../email_verification/email_not_verified_dialog.dart';
+import 'email_not_verified_dialog.dart';
 
 class WithdrawController extends GetxController {
   RxBool isLoading = false.obs;
@@ -123,51 +123,6 @@ class WithdrawController extends GetxController {
   TextEditingController amountcontroller = TextEditingController();
   TextEditingController walletTypeController = TextEditingController();
 
-  // Future<void> withdrawBtnClick() async {
-  //   if (!formKey.currentState!.validate()) return;
-  //
-  //   removeFocusTwo();
-  //
-  //   if (apiPeramDouble(amountcontroller.text) >
-  //       apiPeramDouble(balanceAvaliable.value)) {
-  //     CommonMethod.showSuccessToast(
-  //         msg: "Insufficient funds in your Wallet", isSuccess: false);
-  //     return;
-  //   }
-  //
-  //   // ---- check is verify email -----------
-  //   bool checkIsEmailVerifed = await checkIsEmailVerify();
-  //   printDebugCustom('checkIsEmailVerifed-->$checkIsEmailVerifed');
-  //   if (checkIsEmailVerifed == false) {
-  //     await showdialogEmailNotVerified();
-  //
-  //     return;
-  //   }
-  //   // ------------------------------------------
-  //
-  //   isWithdrawLoading.value = true;
-  //   final Map<String, dynamic> rawData = {
-  //     "usd_amount": amountcontroller.text,
-  //     "unhold": true
-  //   };
-  //
-  //   final Map res = await NetworkCalls.addWithdrawRequest(rawData);
-  //
-  //   if (res["success"]) {
-  //     CommonMethod.showSuccessToast(msg: res["msg"] ?? "");
-  //
-  //     resetVariable();
-  //
-  //     refreshPage();
-  //
-  //     final WalletController walletController = Get.find();
-  //     walletController.refreshPage();
-  //   } else {
-  //     showdialogApiError(res["msg"]);
-  //   }
-  //   isWithdrawLoading.value = false;
-  // }
-
   Future<void> withdrawBtnClick() async {
     if (!formKey.currentState!.validate()) return;
 
@@ -208,22 +163,6 @@ class WithdrawController extends GetxController {
     isWithdrawLoading.value = false;
   }
 
-  // // --------------- CHECK IS EMAIL VERIFY API ---------
-  // Future<bool> checkIsEmailVerify() async {
-  //   isWithdrawLoading.value = true;
-  //   final Map<String, dynamic> rawData = {};
-  //   final Map res = await NetworkCalls.getEmailVerifyStatus(rawData);
-  //   isWithdrawLoading.value = false;
-  //   if (res["success"]) {
-  //     Map data = res["data"] ?? {};
-  //     int isEmailVerify = data["is_email_verify"] ?? 0;
-  //     printDebugCustom('isEmailVerify-->$isEmailVerify');
-  //     return isEmailVerify == 1 ? true : false;
-  //   }
-  //   return false;
-  //   // return false;
-  // }
-
   // --------------- CHECK IS EMAIL VERIFY API ---------
   Future<void> checkIsEmailVerify() async {
     isWithdrawLoading.value = true;
@@ -238,16 +177,13 @@ class WithdrawController extends GetxController {
 
       if (isEmailVerify == 0) {
         showdialogEmailNotVerified();
-      }else if (phoneVerify == false) {
+      } else if (phoneVerify == false) {
         showDialogPhoneNotVerified();
       } else {
         withdrawApi();
       }
       printDebugCustom('isEmailVerify-->$isEmailVerify');
-      // return isEmailVerify == 1 ? true : false;
     }
-    // return false;
-    // return false;
   }
 
   resetVariable() {
