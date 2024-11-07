@@ -168,14 +168,16 @@ class DioAPI {
   static String referralLinkBaseUrl =
       "https://stepsmints.espsofttechnologies.com/signup/";
 
-  static String termConditionUrl = "https://stepsmints.espsofttechnologies.com/termsandconditions";
+  static String termConditionUrl = "https://stepsmints.espsofttechnologies.com/stepmint_freesignup/termsandconditions";
 
-  static String ticketTermConditionUrl = "https://stepsmints.espsofttechnologies.com/ticketterms";
+  static String ticketTermConditionUrl = "https://stepsmints.espsofttechnologies.com/stepmint_freesignup/ticketterms";
+
+  static String freeSignupTermConditionUrl = "https://stepsmints.espsofttechnologies.com/stepmint_freesignup/freesignupterms";
 
   static String privacyPolicyUrl =
-      "https://stepsmints.espsofttechnologies.com/privacypolicy";
+      "https://stepsmints.espsofttechnologies.com/stepmint_freesignup/privacypolicy";
   static String howItIsWorkUrl =
-      "https://stepsmints.espsofttechnologies.com/stepmint_mobile";
+      "https://stepsmints.espsofttechnologies.com/stepmint_freesignup/stepmint_mobile";
 
   static String subsciptionClaimBaseUrlMinted =
       "https://testnet.bscscan.com/tx/";

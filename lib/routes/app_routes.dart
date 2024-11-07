@@ -180,6 +180,9 @@ class Routes {
       binding: WebViewBinding(PageType.ticketTermCondition),
       showCupertinoParallax: true,
     ),
+
+
+
     GetPage(
       name: RouteName.rewardLevelShow,
       page: () => RewardLevelScreen(),
@@ -372,11 +375,21 @@ class Routes {
       popGesture: true,
     ),
 
+    // GetPage(
+    //   name: RouteName.subscriptionTermConditionScreen,
+    //   page: () => SubscriptionTermConditionScreen(),
+    //   popGesture: true,
+    // ),
+
     GetPage(
       name: RouteName.subscriptionTermConditionScreen,
-      page: () => SubscriptionTermConditionScreen(),
+      page: () => WebViewScreen(),
       popGesture: true,
+      binding: WebViewBinding(PageType.freeSignupTermCondition),
+      showCupertinoParallax: true,
     ),
+
+
 
     // phase 2
     GetPage(
@@ -643,21 +656,13 @@ class Routes {
     });
   }
 
-  // static Future<void> emailEnterForVerifyScreen() async {
-  //   return await Get.toNamed(RouteName.emailEnterForVerifyScreen);
-  // }
 
   static Future<dynamic> otpEnterForVerifyScreen(String emailEnter) async {
-    // return await Get.offNamed(RouteName.otpEnterForVerifyScreen,
     return await Get.toNamed(RouteName.otpEnterForVerifyScreen,
         arguments: {"emailEnter": emailEnter});
   }
 
-  static Future<dynamic> subscriptionTermConditionScreen() async {
-    return await Get.toNamed(
-      RouteName.subscriptionTermConditionScreen,
-    );
-  }
+
 
   //phase 2
 
@@ -694,6 +699,12 @@ class Routes {
   static Future<void> signUpScreen() async {
     return await Get.offNamed(
       RouteName.signUpScreen,
+    );
+  }
+
+  static Future<dynamic> subscriptionTermConditionScreen() async {
+    return await Get.toNamed(
+      RouteName.subscriptionTermConditionScreen,
     );
   }
 
@@ -738,9 +749,12 @@ class Routes {
       RouteName.phoneNoOtpVerifySreen,
     );
   }
+
   static Future<void> appRatingReviewScreen() async {
     return await Get.toNamed(
       RouteName.appRatingReviewScreen,
     );
   }
+
+
 }
