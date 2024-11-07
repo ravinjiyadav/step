@@ -68,7 +68,7 @@ Widget generateTicketFormWidget(TicketRaiseController controller) {
                       ),
                       children: <TextSpan>[
                         TextSpan(
-                          text: "Terms & Conditions",
+                          text: " Terms & Conditions",
                           style:
                               StyleUtility.soraRegularWhiteTextStyle.copyWith(
                             fontSize: TextSizeUtility.textSize13.sp,
