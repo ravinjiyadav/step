@@ -177,9 +177,11 @@ class WithdrawController extends GetxController {
 
       if (isEmailVerify == 0) {
         showdialogEmailNotVerified();
-      } else if (phoneVerify == false) {
-        showDialogPhoneNotVerified();
-      } else {
+      }
+      // else if (phoneVerify == false) {
+      //   showDialogPhoneNotVerified();
+      // }
+      else {
         withdrawApi();
       }
       printDebugCustom('isEmailVerify-->$isEmailVerify');

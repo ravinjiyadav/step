@@ -159,9 +159,9 @@ Widget subscriptionWidget(
                                   child: commanDataContainerSubscription(
                                       "NFT Number ",
                                       "${mySubscriptionModel.packagePlanId}")),
-                          sizedboxheight(8.h),
-                          commanDataContainerSubscription("Reward Earned",
-                              "${mySubscriptionModel.totalRewardEarnedOnNft} MNT"),
+                          // sizedboxheight(8.h),
+                          // commanDataContainerSubscription("Reward Earned",
+                          //     "${mySubscriptionModel.totalRewardEarnedOnNft} MNT"),
                           sizedboxheight(8.h),
 
                           commanDataContainerSubscription(
