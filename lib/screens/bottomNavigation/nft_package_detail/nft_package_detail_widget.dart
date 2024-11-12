@@ -1,11 +1,14 @@
 // ignore_for_file: prefer_const_constructors
 
+import 'package:flutter/cupertino.dart';
+import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
 import 'package:get/get_core/src/get_main.dart';
 import 'package:step_app/models/nft_package_detail_model.dart';
+import 'package:step_app/routes/app_routes.dart';
 import 'package:step_app/screens/bottomNavigation/nft_package_detail/nft_package_detail_controller.dart';
 import 'package:step_app/user_controller/user_controller.dart';
 import 'package:step_app/utilities/color_utility.dart';
@@ -14,6 +17,7 @@ import 'package:step_app/utilities/image_utility.dart';
 import 'package:step_app/utilities/style_utility.dart';
 import 'package:step_app/utilities/text_size_utility.dart';
 import 'package:step_app/widgets/buttons/custom_button.dart';
+import 'package:step_app/widgets/checkbox.dart';
 import 'package:step_app/widgets/dialogs/common_dialog.dart';
 import 'package:step_app/widgets/snakbar_toast.dart';
 
@@ -39,6 +43,44 @@ Widget nftDetailData(NFTDetailController controller) {
               fit: true),
         ),
         sizedboxheight(25.h),
+
+        Row(
+          crossAxisAlignment: CrossAxisAlignment.start,
+
+          children: [
+            checkboxCustom(controller.termCondCheckBox),
+            sizedboxWidth(8.0),
+            Expanded(
+              child: RichText(
+                textAlign: TextAlign.start,
+                text: TextSpan(
+                  text: "I acknowledge that I have read and agreed to the ",
+                  style: StyleUtility.soraRegularWhiteTextStyle.copyWith(
+                    fontSize: TextSizeUtility.textSize14.sp,
+                  ),
+                  children: <TextSpan>[
+                    TextSpan(
+                      text: "Terms & Conditions",
+                      style: StyleUtility.soraRegularWhiteTextStyle.copyWith(
+                        fontSize: TextSizeUtility.textSize14.sp,
+                        decoration: TextDecoration.underline,
+                        color: ColorUtility.color5C65E1,
+                        decorationColor: ColorUtility.color5C65E1,
+                      ),
+                      recognizer: TapGestureRecognizer()
+                        ..onTap = () {
+                          Routes.nftDetailTermConditionWebViewScreen();
+                        },
+                    ),
+                  ],
+                ),
+              ),
+            )
+          ],
+        ),
+
+        sizedboxheight(25.h),
+
         Row(
           mainAxisAlignment: MainAxisAlignment.spaceBetween,
           crossAxisAlignment: CrossAxisAlignment.start,
@@ -79,8 +121,7 @@ Widget nftDetailData(NFTDetailController controller) {
         commanDataContainer(
             "Capacity (Steps)", controller.packageData.value.capacity),
         sizedboxheight(8.h),
-        commanDataContainer(
-            "NFT ID", controller.packageData.value.uniqueNFTId),
+        commanDataContainer("NFT ID", controller.packageData.value.uniqueNFTId),
         sizedboxheight(8.h),
         commanDataContainer("Per Day Reward",
             "${controller.packageData.value.rewardPercentPhase1}%"),
@@ -105,18 +146,21 @@ Widget buyBtn(NFTDetailController controller) {
     height: 40.h,
     fontsize: 14.sp,
     borderRadius: 4.r,
-    onTap: () {
+    onTap: () async {
+      bool isDisable = await controller.checkTerCondition();
+      if (isDisable) {
+        return;
+      }
+
       final UserController userController = Get.find();
       if (userController.userData.value.bnbAddress == "") {
         CommonDialogs.connectWalletDialog(onConnect: () {
           controller.connectWalletBtnClick();
         });
         return;
-      }else{
+      } else {
         controller.buyBtnClick();
       }
-
-
     },
   );
 }

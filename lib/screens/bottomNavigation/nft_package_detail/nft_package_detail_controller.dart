@@ -17,6 +17,9 @@ class NFTDetailController extends GetxController {
   RxBool isLoading1 = false.obs;
   Rx<NftPackageModel> nftPackageModelCome = NftPackageModel().obs;
 
+
+  RxBool termCondCheckBox = false.obs;
+
   @override
   void onInit() {
     super.onInit();
@@ -41,6 +44,8 @@ class NFTDetailController extends GetxController {
     if (res["success"]) {
       packageData.value =
           NftPackageDetailModel.fromMap(res["data"]["nftdetail"] ?? {});
+
+      termCondCheckBox.value = nftPackageModelCome.value.purchased;
 
       final List data = res["data"]["history"] ?? [];
       for (Map d in data) {
@@ -90,50 +95,6 @@ class NFTDetailController extends GetxController {
     // isLoading1.value = false;
   }
 
-//   Future<void> buyBtnClick() async {
-//     if (nftPackageModelCome.value.purchased) {
-//       CommonMethod.showSuccessToast(msg: "Already Purchased", isSuccess: false);
-//       return;
-//     }
-
-//     bool result2 = await showdialogDeleteAccount2(
-//         "confirmation", "Are you ready to Confirm the subscription of this Plan!");
-//     if (result2 == false) return;
-//     final GlobalController globalController = Get.find();
-//     double mailBalance = await globalController.getUserBalance();
-
-//     if (mailBalance < getDoubleFromString(packageData.value.price)) {
-//       // low balance dialog deposit redirect
-//       //
-//       CommonMethod.showSuccessToast(
-//           msg: "You have insufficient balance", isSuccess: false);
-//       return;
-//     }
-//     // isLoading.value = true;
-//     // final Map res =
-//     //     await NetworkCalls.buyNftPackage(nftPackageModelCome.value.id);
-//     // if (res["success"]) {
-//     //   CommonMethod.showSuccessToast(msg: res['msg']);
-//     //   final NftPackagesController nftPackagesController = Get.find();
-//     //   Get.back();
-//     //   await nftPackagesController.refreshPage();
-//     // } else {
-//     //   showdialogApiError(res['msg']);
-//     // }
-
-// // ----- link ------
-//     isLoading1.value = true;
-//     final UserController userController = Get.find();
-//     if (userController.userData.value.jwtToken == "") {}
-
-//     String depositUrl =
-//         '${DioAPI.buyNowNftBaseUrl}{"id":${userController.userData.value.userId},"email":"${userController.userData.value.email}","bnb_address":"${userController.userData.value.bnbAddress}","authToken":"${userController.userData.value.jwtToken}"}&nftDetailId=${nftPackageModelCome.value.id}';
-
-//     launchUrlMetamask(depositUrl);
-//     isLoading1.value = false;
-// // -----  ------
-//     // isLoading.value = false;
-//   }
 
   RxBool isLoadingMeta = false.obs;
 
@@ -177,4 +138,14 @@ class NFTDetailController extends GetxController {
     AppLogger.logD("Step last");
     isLoadingMeta.value = false;
   }
+
+  Future<bool> checkTerCondition() async {
+    if (termCondCheckBox.value == false) {
+      CommonMethod.showSuccessToast(
+          msg: "Please check terms & conditions before moving further", isSuccess: false);
+      return true;
+    }
+    return false;
+  }
+
 }

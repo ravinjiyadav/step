@@ -39,7 +39,12 @@ class WebViewScreenController extends GetxController {
     } else if (pageType == PageType.freeSignupTermCondition) {
       appbarTitle.value = "Terms & Conditions";
       webviewUrl = DioAPI.freeSignupTermConditionUrl;
-    }else {
+    }else if (pageType == PageType.nftDetailTermConditionWebViewScreen) {
+      appbarTitle.value = "Terms & Conditions";
+      webviewUrl = DioAPI.plantermsandconditions;
+    }
+
+    else {
       // default
       appbarTitle.value = "Privacy Policy";
       webviewUrl = DioAPI.termConditionUrl;

@@ -294,7 +294,7 @@ Widget signupBtn(SignUpController controller, formKey) {
     onTap: () {
       if (formKey.currentState!.validate()) {
         if (controller.termCondCheckBox == false) {
-          showToast("Please Check Terms & Conditions and Privacy Policy.");
+          showToast("Please check terms & conditions and Privacy Policy before moving further.");
         } else if (controller.referralController.text.isEmpty) {
           showDialogForWithoutReferral(controller);
         } else if (controller.referralController.text.isNotEmpty) {

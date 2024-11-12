@@ -181,6 +181,15 @@ class Routes {
       showCupertinoParallax: true,
     ),
 
+    GetPage(
+      name: RouteName.nftDetailTermConditionWebViewScreen,
+      page: () => WebViewScreen(),
+      popGesture: true,
+      binding: WebViewBinding(PageType.nftDetailTermConditionWebViewScreen),
+      showCupertinoParallax: true,
+    ),
+
+
 
 
     GetPage(
@@ -581,6 +590,10 @@ class Routes {
 
   static Future<void> ticketSupportTermConditionWebViewScreen() async {
     return await Get.toNamed(RouteName.ticketSupportTermConditionWebViewScreen);
+  }
+
+  static Future<void> nftDetailTermConditionWebViewScreen() async {
+    return await Get.toNamed(RouteName.nftDetailTermConditionWebViewScreen);
   }
 
   static Future<void> walletScreen() async {
