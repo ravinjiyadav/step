@@ -45,7 +45,8 @@ class NFTDetailController extends GetxController {
       packageData.value =
           NftPackageDetailModel.fromMap(res["data"]["nftdetail"] ?? {});
 
-      termCondCheckBox.value = nftPackageModelCome.value.purchased;
+    //  termCondCheckBox.value = nftPackageModelCome.value.purchased;
+      termCondCheckBox.value = packageData.value.tncchecked;
 
       final List data = res["data"]["history"] ?? [];
       for (Map d in data) {

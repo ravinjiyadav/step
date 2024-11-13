@@ -170,6 +170,9 @@ class DioAPI {
   static String termConditionUrl =
       "https://stepsmints.espsofttechnologies.com/stepmint_freesignup/termsandconditions";
 
+  static String signupTermsAndConditionsUrl =
+      "https://stepsmints.espsofttechnologies.com/stepmint_freesignup/signuptermsandconditions";
+
   static String ticketTermConditionUrl =
       "https://stepsmints.espsofttechnologies.com/stepmint_freesignup/ticketterms";
 

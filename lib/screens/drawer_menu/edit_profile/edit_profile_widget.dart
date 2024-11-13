@@ -210,7 +210,7 @@ Widget mobileNumberTextFieldEditProfile(EditProfileController controller) {
                     ? Colors.white
                     : 
                     Colors.grey,
-                fontSize: TextSizeUtility.textSize14.sp,
+                fontSize: TextSizeUtility.textSize16.sp,
               ),
               contentPadding:
                   EdgeInsets.only(top: 10.h, bottom: 10.h, right: 8.w),

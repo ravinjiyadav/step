@@ -159,6 +159,16 @@ class Routes {
     //   binding: HtmlViewBinding(),
     //   showCupertinoParallax: true,
     // ),
+
+
+
+    GetPage(
+      name: RouteName.termConditionSignupWebViewScreen,
+      page: () => WebViewScreen(),
+      popGesture: true,
+      binding: WebViewBinding(PageType.termConditionSignupWebViewScreen),
+      showCupertinoParallax: true,
+    ),
     GetPage(
       name: RouteName.termConditionWebViewScreen,
       page: () => WebViewScreen(),
@@ -579,6 +589,10 @@ class Routes {
   // static Future<void> htmViewScreen() async {
   //   return await Get.toNamed(RouteName.htmViewScreen);
   // }
+
+  static Future<void> termConditionSignupWebViewScreen() async {
+    return await Get.toNamed(RouteName.termConditionSignupWebViewScreen);
+  }
 
   static Future<void> termConditionWebViewScreen() async {
     return await Get.toNamed(RouteName.termConditionWebViewScreen);

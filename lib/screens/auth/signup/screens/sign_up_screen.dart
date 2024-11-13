@@ -221,33 +221,33 @@ class _SignUpScreenState extends State<SignUpScreen> {
                                     ),
                                     recognizer: TapGestureRecognizer()
                                       ..onTap = () {
-                                        Routes.termConditionWebViewScreen();
+                                        Routes.termConditionSignupWebViewScreen();
                                       },
                                   ),
-                                  TextSpan(
-                                    text: " and ",
-                                    style: StyleUtility
-                                        .soraRegularWhiteTextStyle
-                                        .copyWith(
-                                      fontSize: TextSizeUtility.textSize13.sp,
-                                    ),
-                                  ),
-                                  TextSpan(
-                                    text: "Privacy Policy",
-                                    style: StyleUtility
-                                        .soraRegularWhiteTextStyle
-                                        .copyWith(
-                                      fontSize: TextSizeUtility.textSize13.sp,
-                                      decoration: TextDecoration.underline,
-                                      color: ColorUtility.color5C65E1,
-                                      decorationColor: ColorUtility.color5C65E1,
-                                    ),
-                                    recognizer: TapGestureRecognizer()
-                                      ..onTap = () {
-                                        // Single tapped.
-                                        Routes.privacyPolicyWebViewScreen();
-                                      },
-                                  ),
+                                  // TextSpan(
+                                  //   text: " and ",
+                                  //   style: StyleUtility
+                                  //       .soraRegularWhiteTextStyle
+                                  //       .copyWith(
+                                  //     fontSize: TextSizeUtility.textSize13.sp,
+                                  //   ),
+                                  // ),
+                                  // TextSpan(
+                                  //   text: "Privacy Policy",
+                                  //   style: StyleUtility
+                                  //       .soraRegularWhiteTextStyle
+                                  //       .copyWith(
+                                  //     fontSize: TextSizeUtility.textSize13.sp,
+                                  //     decoration: TextDecoration.underline,
+                                  //     color: ColorUtility.color5C65E1,
+                                  //     decorationColor: ColorUtility.color5C65E1,
+                                  //   ),
+                                  //   recognizer: TapGestureRecognizer()
+                                  //     ..onTap = () {
+                                  //       // Single tapped.
+                                  //       Routes.privacyPolicyWebViewScreen();
+                                  //     },
+                                  // ),
 
                                 ],
                               ),

@@ -47,7 +47,14 @@ class DrawerMenuScreen extends StatelessWidget {
                   ),
                   children: [
                     DrawerTileWidget(
-                      title: "Referral System",
+                      title: "Step Reward",
+                      image: ImageUtility.stepRewardIcon,
+                      onTap: () {
+                        Routes.stepRewardHistory();
+                      },
+                    ),
+                    DrawerTileWidget(
+                      title: "Referral Reward",
                       image: ImageUtility.referIcon,
                       onTap: () {
                         Routes.referralSystemScreen();
@@ -61,19 +68,13 @@ class DrawerMenuScreen extends StatelessWidget {
                       },
                     ),
                     DrawerTileWidget(
-                      title: "Walkers Loyalty Program",
+                      title: "Walkers Loyalty Reward",
                       image: ImageUtility.walkersLoyaltyProgram,
                       onTap: () {
                         Routes.rewardLevelShow();
                       },
                     ),
-                    DrawerTileWidget(
-                      title: "Step Reward",
-                      image: ImageUtility.stepRewardIcon,
-                      onTap: () {
-                        Routes.stepRewardHistory();
-                      },
-                    ),
+
                   ],
                 ),
                 ExpansionTile(

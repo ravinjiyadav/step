@@ -4,9 +4,11 @@ import 'package:flutter/cupertino.dart';
 import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
+import 'package:flutter/widgets.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
 import 'package:get/get_core/src/get_main.dart';
+import 'package:step_app/logger/app_logger.dart';
 import 'package:step_app/models/nft_package_detail_model.dart';
 import 'package:step_app/routes/app_routes.dart';
 import 'package:step_app/screens/bottomNavigation/nft_package_detail/nft_package_detail_controller.dart';
@@ -44,40 +46,44 @@ Widget nftDetailData(NFTDetailController controller) {
         ),
         sizedboxheight(25.h),
 
-        Row(
-          crossAxisAlignment: CrossAxisAlignment.start,
-
-          children: [
-            checkboxCustom(controller.termCondCheckBox),
-            sizedboxWidth(8.0),
-            Expanded(
-              child: RichText(
-                textAlign: TextAlign.start,
-                text: TextSpan(
-                  text: "I acknowledge that I have read and agreed to the ",
-                  style: StyleUtility.soraRegularWhiteTextStyle.copyWith(
-                    fontSize: TextSizeUtility.textSize14.sp,
-                  ),
-                  children: <TextSpan>[
-                    TextSpan(
-                      text: "Terms & Conditions",
-                      style: StyleUtility.soraRegularWhiteTextStyle.copyWith(
-                        fontSize: TextSizeUtility.textSize14.sp,
-                        decoration: TextDecoration.underline,
-                        color: ColorUtility.color5C65E1,
-                        decorationColor: ColorUtility.color5C65E1,
+        controller.nftPackageModelCome.value.purchased &&
+                controller.packageData.value.tncchecked == false
+            ? SizedBox()
+            : Row(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  checkboxCustom(controller.termCondCheckBox),
+                  sizedboxWidth(8.0),
+                  Expanded(
+                    child: RichText(
+                      textAlign: TextAlign.start,
+                      text: TextSpan(
+                        text:
+                            "I acknowledge that I have read and agreed to the ",
+                        style: StyleUtility.soraRegularWhiteTextStyle.copyWith(
+                          fontSize: TextSizeUtility.textSize14.sp,
+                        ),
+                        children: <TextSpan>[
+                          TextSpan(
+                            text: "Terms & Conditions",
+                            style:
+                                StyleUtility.soraRegularWhiteTextStyle.copyWith(
+                              fontSize: TextSizeUtility.textSize14.sp,
+                              decoration: TextDecoration.underline,
+                              color: ColorUtility.color5C65E1,
+                              decorationColor: ColorUtility.color5C65E1,
+                            ),
+                            recognizer: TapGestureRecognizer()
+                              ..onTap = () {
+                                Routes.nftDetailTermConditionWebViewScreen();
+                              },
+                          ),
+                        ],
                       ),
-                      recognizer: TapGestureRecognizer()
-                        ..onTap = () {
-                          Routes.nftDetailTermConditionWebViewScreen();
-                        },
                     ),
-                  ],
-                ),
+                  )
+                ],
               ),
-            )
-          ],
-        ),
 
         sizedboxheight(25.h),
 

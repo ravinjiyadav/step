@@ -18,7 +18,7 @@ class ReferralSystemScreen extends StatelessWidget {
   Widget build(BuildContext context) {
     return Scaffold(
         backgroundColor: ColorUtility.bgColor,
-        appBar: appbarOnlyTitleCenter('Referral System',
+        appBar: appbarOnlyTitleCenter('Referral Reward',
             isBackBtnShow: true, centerTitle: false),
         body: SafeArea(
             child: SingleChildScrollView(

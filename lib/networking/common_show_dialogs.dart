@@ -379,11 +379,11 @@ Future<bool> showdialogForRedirectingAppStorePlayStore(
               Expanded(
                   child: Platform.isAndroid
                       ? Text(
-                          "We're redirecting you to the Google Play Store to share your thoughts.",
+                          "We're redirecting you to the Google Play Store to share your feedback.",
                           textAlign: TextAlign.center,
                           style: StyleUtility.ts14white400Soro)
                       : Text(
-                          "We're redirecting you to the App Store to share your thoughts.",
+                          "We're redirecting you to the App Store to share your feedback.",
                           textAlign: TextAlign.center,
                           style: StyleUtility.ts14white400Soro)),
             ],

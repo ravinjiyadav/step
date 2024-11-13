@@ -1,6 +1,6 @@
 enum ButtonType { enableType, borderType, disableType }
 
-enum PageType { termcondWebview, privecyPolicyWebview, howItIsWork ,ticketTermCondition,freeSignupTermCondition,nftDetailTermConditionWebViewScreen}
+enum PageType { termcondWebview, privecyPolicyWebview, howItIsWork ,ticketTermCondition,freeSignupTermCondition,nftDetailTermConditionWebViewScreen,termConditionSignupWebViewScreen}
 
 enum ActivityTab { everyday, week, month }
 
