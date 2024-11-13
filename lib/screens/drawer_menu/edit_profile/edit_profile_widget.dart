@@ -168,8 +168,8 @@ Widget mobileNumberTextFieldEditProfile(EditProfileController controller) {
          
           child: IntlPhoneField(
             enabled:
-                // controller.userProfileData.value.isPhoneVerify ? false : true,
-                false,
+                 controller.userProfileData.value.isPhoneVerify ? false : true,
+              //  false,
             controller: controller.mobileNumber,
             keyboardType: TextInputType.number,
             showCursor: false,
