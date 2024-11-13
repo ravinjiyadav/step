@@ -6,6 +6,7 @@ import 'package:intl_phone_field/intl_phone_field.dart';
 import 'package:intl_phone_field/phone_number.dart';
 import 'package:step_app/logger/app_logger.dart';
 import 'package:step_app/routes/app_routes.dart';
+import 'package:step_app/routes/route_name.dart';
 import 'package:step_app/screens/auth/signup/controller/signup_mobile_controller.dart';
 import 'package:step_app/utilities/color_utility.dart';
 import 'package:step_app/utilities/common_method.dart';
@@ -15,6 +16,8 @@ import 'package:step_app/utilities/style_utility.dart';
 import 'package:step_app/utilities/text_size_utility.dart';
 import 'package:step_app/widgets/appbars/common_appbar.dart';
 import 'package:step_app/widgets/buttons/custom_button.dart';
+
+import '../../../../utilities/enum.dart';
 
 class SignupMobileFieldScreen extends StatefulWidget {
   const SignupMobileFieldScreen({super.key});
@@ -258,7 +261,26 @@ class _SignupMobileFieldScreenState extends State<SignupMobileFieldScreen> {
                                         }
                                       },
                                     ),
-                                  )
+                                  ),
+
+                                  SizedBox(height: 20.h,),
+                                  Align(
+                                    alignment: Alignment.bottomCenter,
+                                    child: CustomButton(
+                                      buttonType: ButtonType.borderType,
+                                      buttonText: "Skip",
+                                      onTap: () {
+                                        Get.toNamed(
+                                          RouteName.signUpScreen,
+                                          arguments: {
+                                            "isMobileSkip":true
+                                          }
+                                        );
+                                      },
+                                    ),
+                                  ),
+                                  SizedBox(height: 20.h,),
+
                                 ]),
                               ])),
                         ]))))));

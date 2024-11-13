@@ -1,10 +1,12 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:qr_code_scanner/qr_code_scanner.dart';
+import 'package:step_app/logger/app_logger.dart';
 import 'package:step_app/networking/common_show_dialogs.dart';
 import 'package:step_app/networking/network_calls.dart';
 import 'package:step_app/routes/app_routes.dart';
 import 'package:step_app/routes/route_name.dart';
+import 'package:step_app/screens/auth/signup/controller/signup_email_controller.dart';
 import 'package:step_app/screens/auth/signup/controller/signup_mobile_controller.dart';
 import 'package:step_app/utilities/common_method.dart';
 import 'package:step_app/utilities/const_funtions.dart';
@@ -43,15 +45,23 @@ class SignUpController extends GetxController {
   }
 
   final SignupMobileController mobileController = Get.find();
+  final SignupEmailController emailController = Get.find();
 
 //////////////////Signup Api
   Future<void> signupBtnClick() async {
+    bool isMobileSkip = Get.arguments?["isMobileSkip"] ?? false;
+
+    AppLogger.logD("isMobileSkip $isMobileSkip");
+
     isLoading = true;
     update();
     await removeFocusTwo();
 
     final Map<String, dynamic> rawData = {
-      "token": mobileController.mobileOTPDataModel.value.data![0].token,
+      "token": isMobileSkip == false
+          ? mobileController.mobileOTPDataModel.value.data![0].token
+          : emailController.emailOTPDataModel.value.data![0].token,
+      "isMobileSkip": isMobileSkip,
       "firstName": firstNameController.text.trim(),
       "lastName": lastNameController.text.trim(),
       "referralAddress": referralController.text.trim(),
@@ -67,7 +77,7 @@ class SignUpController extends GetxController {
       update();
       //  CommonMethod.showSuccessToast(msg: res["msg"] ?? "");
 
-   //   if (res["is_popup_show"] ?? false == true) {
+      //   if (res["is_popup_show"] ?? false == true) {
       if (res["is_popup_show"] ?? false == true) {
         showDialogForFreeSignup(res["title"] ?? "", res["description"] ?? "");
       } else {

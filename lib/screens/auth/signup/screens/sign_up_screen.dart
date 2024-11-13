@@ -33,6 +33,16 @@ class _SignUpScreenState extends State<SignUpScreen> {
   final SignUpController controller = Get.find();
   final formKey = GlobalKey<FormState>();
 
+  @override
+  void initState() {
+
+    super.initState();
+
+    bool isMobileSkip = Get.arguments?["isMobileSkip"] ?? false;
+
+    AppLogger.logD("isMobileSkip $isMobileSkip");
+  }
+
   // String? code;
   @override
   Widget build(BuildContext context) {
@@ -183,7 +193,7 @@ class _SignUpScreenState extends State<SignUpScreen> {
                           sizedboxheight(6.h),
                         ],
                       ),
-                      sizedboxheight(5.h),
+                      sizedboxheight(10.h),
                       Row(
                         crossAxisAlignment: CrossAxisAlignment.start,
                         mainAxisAlignment: MainAxisAlignment.start,
@@ -193,14 +203,14 @@ class _SignUpScreenState extends State<SignUpScreen> {
                             child: RichText(
                               textAlign: TextAlign.center,
                               text: TextSpan(
-                                text: "Please read",
+                                text: "By signing up, I agree to StepMint ",
                                 style: StyleUtility.soraRegularWhiteTextStyle
                                     .copyWith(
                                   fontSize: TextSizeUtility.textSize13.sp,
                                 ),
                                 children: <TextSpan>[
                                   TextSpan(
-                                    text: " Terms & Conditions ",
+                                    text: "Terms & Conditions",
                                     style: StyleUtility
                                         .soraRegularWhiteTextStyle
                                         .copyWith(
@@ -215,7 +225,7 @@ class _SignUpScreenState extends State<SignUpScreen> {
                                       },
                                   ),
                                   TextSpan(
-                                    text: "and",
+                                    text: " and ",
                                     style: StyleUtility
                                         .soraRegularWhiteTextStyle
                                         .copyWith(
@@ -223,7 +233,7 @@ class _SignUpScreenState extends State<SignUpScreen> {
                                     ),
                                   ),
                                   TextSpan(
-                                    text: " Privacy Policy ",
+                                    text: "Privacy Policy",
                                     style: StyleUtility
                                         .soraRegularWhiteTextStyle
                                         .copyWith(
@@ -239,14 +249,6 @@ class _SignUpScreenState extends State<SignUpScreen> {
                                       },
                                   ),
 
-                                  TextSpan(
-                                    text: "before moving further.",
-                                    style: StyleUtility
-                                        .soraRegularWhiteTextStyle
-                                        .copyWith(
-                                      fontSize: TextSizeUtility.textSize13.sp,
-                                    ),
-                                  ),
                                 ],
                               ),
                             ),
@@ -294,7 +296,8 @@ Widget signupBtn(SignUpController controller, formKey) {
     onTap: () {
       if (formKey.currentState!.validate()) {
         if (controller.termCondCheckBox == false) {
-          showToast("Please check terms & conditions and Privacy Policy before moving further.");
+          showToast(
+              "Please check terms & conditions and Privacy Policy before moving further.");
         } else if (controller.referralController.text.isEmpty) {
           showDialogForWithoutReferral(controller);
         } else if (controller.referralController.text.isNotEmpty) {
@@ -325,7 +328,7 @@ Future<bool> showDialogForWithoutReferral(SignUpController controller) async {
             children: [
               Expanded(
                 child: Text(
-                    "Are you sure you want to proceed with registration without a referral?",
+                    "Are you sure you want to register without a referral code?",
                     textAlign: TextAlign.center,
                     style: StyleUtility.ts14white400Soro),
               ),
