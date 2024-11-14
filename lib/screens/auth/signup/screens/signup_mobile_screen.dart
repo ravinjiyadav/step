@@ -76,18 +76,14 @@ class _SignupMobileFieldScreenState extends State<SignupMobileFieldScreen> {
                                 sizedboxheight(28.h),
                                 Column(
                                     crossAxisAlignment:
-                                        CrossAxisAlignment.center,
+                                        CrossAxisAlignment.start,
                                     children: [
-                                      Row(
-                                        children: [
-                                          Text('Whatsapp Number',
-                                              style: StyleUtility
-                                                  .ts14white400SoroFBF8FF
-                                                  .copyWith(
-                                                      fontSize: TextSizeUtility
-                                                          .textSize16.sp))
-                                        ],
-                                      ),
+                                      Text('Whatsapp Number',
+                                          style: StyleUtility
+                                              .ts14white400SoroFBF8FF
+                                              .copyWith(
+                                                  fontSize: TextSizeUtility
+                                                      .textSize16.sp)),
                                       sizedboxheight(6.h),
                                       Material(
                                         borderRadius:
@@ -177,7 +173,8 @@ class _SignupMobileFieldScreenState extends State<SignupMobileFieldScreen> {
                                           ),
                                           validator: (phone) {
                                             // Custom validation logic
-                                            if (phone == null || phone.number.isEmpty) {
+                                            if (phone == null ||
+                                                phone.number.isEmpty) {
                                               return 'Phone number is required';
                                             }
                                             return null; // If validation passes
@@ -195,8 +192,9 @@ class _SignupMobileFieldScreenState extends State<SignupMobileFieldScreen> {
                                               .copyWith(
                                                   fontSize: TextSizeUtility
                                                       .textSize16.sp),
-                                          onCountryChanged: (country){
-                                            controller.phoneNumberController.clear();
+                                          onCountryChanged: (country) {
+                                            controller.phoneNumberController
+                                                .clear();
                                           },
                                           onChanged: (PhoneNumber value) {
                                             AppLogger.logD(
@@ -214,78 +212,42 @@ class _SignupMobileFieldScreenState extends State<SignupMobileFieldScreen> {
                                         ),
                                       )
                                     ]),
-                                sizedboxGetheight(0.25),
-                                Column(children: [
-                                  // RichText(
-                                  //   text: TextSpan(
-                                  //     text: 'Already have an account? ',
-                                  //     style: StyleUtility.ts14gery400Soro99999,
-                                  //     children: <TextSpan>[
-                                  //       TextSpan(
-                                  //           text: 'Login',
-                                  //           recognizer: TapGestureRecognizer()
-                                  //             ..onTap = () {
-                                  //               Routes.loginScreen();
-                                  //             },
-                                  //           style: const TextStyle(
-                                  //               color: ColorUtility.color56E3FF,
-                                  //               decoration:
-                                  //                   TextDecoration.underline,
-                                  //               decorationColor:
-                                  //                   ColorUtility.color56E3FF)),
-                                  //     ],
-                                  //   ),
-                                  // ),
-                                  SizedBox(
-                                    height: 15.h,
-                                  ),
-                                  Align(
-                                    alignment: Alignment.bottomCenter,
-                                    child: CustomButton(
-                                      buttonText: "Continue",
-                                      isLoading: controller.isLoading,
-                                      onTap: () {
-                                        if (controller.phoneNumberController
-                                                .text.length <
-                                            6) {
-                                          CommonMethod.showErrorSnackBar(
-                                              Get.context!,
-                                              "Please fill Required field");
+                                SizedBox(
+                                  height: 150.h,
+                                ),
+                                CustomButton(
+                                  buttonText: "Continue",
+                                  isLoading: controller.isLoading,
+                                  onTap: () {
+                                    if (controller
+                                            .phoneNumberController.text.length <
+                                        6) {
+                                      CommonMethod.showErrorSnackBar(
+                                          Get.context!,
+                                          "Please fill Required field");
 
-                                          CommonMethod.hideKeyBoard(
-                                              Get.context!);
-                                        } else {
-                                          controller.phoneBtnClick();
-                                          CommonMethod.hideKeyBoard(
-                                              Get.context!);
-                                        }
-                                      },
-                                    ),
-                                  ),
-
-                                  SizedBox(height: 20.h,),
-                                  Align(
-                                    alignment: Alignment.bottomCenter,
-                                    child: CustomButton(
-                                      buttonType: ButtonType.borderType,
-                                      buttonText: "Skip",
-                                      onTap: () {
-                                        Get.toNamed(
-                                          RouteName.signUpScreen,
-                                          arguments: {
-                                            "isMobileSkip":true
-                                          }
-                                        );
-                                      },
-                                    ),
-                                  ),
-                                  SizedBox(height: 20.h,),
-
-                                ]),
+                                      CommonMethod.hideKeyBoard(Get.context!);
+                                    } else {
+                                      controller.phoneBtnClick();
+                                      CommonMethod.hideKeyBoard(Get.context!);
+                                    }
+                                  },
+                                ),
+                                SizedBox(
+                                  height: 20.h,
+                                ),
+                                CustomButton(
+                                  buttonType: ButtonType.borderType,
+                                  buttonText: "Skip",
+                                  onTap: () {
+                                    Get.toNamed(RouteName.signUpScreen,
+                                        arguments: {"isMobileSkip": true});
+                                  },
+                                ),
+                                SizedBox(
+                                  height: 25.h,
+                                ),
                               ])),
                         ]))))));
   }
 }
-
-
-

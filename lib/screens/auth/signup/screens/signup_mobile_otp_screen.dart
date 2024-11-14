@@ -159,14 +159,6 @@ class _SignupMobileFieldOTPScreenState
                                               PinputAutovalidateMode.disabled,
                                         ),
                                         sizedboxheight(17.h),
-                                        // Text(
-                                        //     controler.secondsRemainingMobile >=
-                                        //             10
-                                        //         ? '00:${controller.secondsRemainingMobile}'
-                                        //         : '00:0${controller.secondsRemainingMobile}',
-                                        //     // '${controller.secondsRemaining}',
-                                        //     style: StyleUtility
-                                        //         .ts16white400SoroFBF8FF),
                                         controler.secondsRemainingMobile == 0
                                             ? Container()
                                             : Text(
@@ -176,9 +168,7 @@ class _SignupMobileFieldOTPScreenState
                                                     : '00:0${controller.secondsRemainingMobile}',
                                                 style: StyleUtility
                                                     .ts16white400SoroFBF8FF),
-
                                         sizedboxheight(25.h),
-
                                         Text(
                                           "I didn't receive any code. ",
                                           style: StyleUtility
@@ -188,7 +178,6 @@ class _SignupMobileFieldOTPScreenState
                                                       .color999999
                                                       .withOpacity(0.4)),
                                         ),
-
                                         Row(
                                           mainAxisAlignment:
                                               MainAxisAlignment.center,
@@ -213,62 +202,33 @@ class _SignupMobileFieldOTPScreenState
                                         ),
                                       ]),
                                     ),
-                                    sizedboxGetheight(0.175),
-                                    Column(
-                                      children: [
-                                        // RichText(
-                                        //   text: TextSpan(
-                                        //     text: 'Already have an account? ',
-                                        //     style: StyleUtility
-                                        //         .ts14gery400Soro99999,
-                                        //     children: <TextSpan>[
-                                        //       TextSpan(
-                                        //           text: 'Login',
-                                        //           recognizer:
-                                        //               TapGestureRecognizer()
-                                        //                 ..onTap = () {
-                                        //                   Routes.loginScreen();
-                                        //                 },
-                                        //           style: const TextStyle(
-                                        //               color: ColorUtility
-                                        //                   .color56E3FF,
-                                        //               decoration: TextDecoration
-                                        //                   .underline,
-                                        //               decorationColor:
-                                        //                   ColorUtility
-                                        //                       .color56E3FF)),
-                                        //     ],
-                                        //   ),
-                                        // ),
-                                        SizedBox(
-                                          height: 15.h,
-                                        ),
-                                        Align(
-                                          alignment: Alignment.bottomCenter,
-                                          child: CustomButton(
-                                            isLoading: controller.isLoading,
-                                            buttonText: "Continue",
-                                            onTap: () {
-                                              if (controler.mobileOTPController
-                                                      .length ==
-                                                  6) {
-                                                controller
-                                                    .signupEmailOTPVerifyBtnClick();
+                                    SizedBox(
+                                      height: 145.h,
+                                    ),
+                                    CustomButton(
+                                      isLoading: controller.isLoading,
+                                      buttonText: "Continue",
+                                      onTap: () {
+                                        if (controler
+                                                .mobileOTPController.length ==
+                                            6) {
+                                          controller
+                                              .signupEmailOTPVerifyBtnClick();
 
-                                                CommonMethod.hideKeyBoard(
-                                                    Get.context!);
-                                              } else {
-                                                CommonMethod.showErrorSnackBar(
-                                                    Get.context!,
-                                                    "Please fill Required field");
-                                                CommonMethod.hideKeyBoard(
-                                                    Get.context!);
-                                              }
-                                            },
-                                          ),
-                                        )
-                                      ],
-                                    )
+                                          CommonMethod.hideKeyBoard(
+                                              Get.context!);
+                                        } else {
+                                          CommonMethod.showErrorSnackBar(
+                                              Get.context!,
+                                              "Please fill Required field");
+                                          CommonMethod.hideKeyBoard(
+                                              Get.context!);
+                                        }
+                                      },
+                                    ),
+                                    SizedBox(
+                                      height: 35.h,
+                                    ),
                                   ]))
                         ]))))));
   }

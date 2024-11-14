@@ -1,4 +1,5 @@
 // ignore_for_file: avoid_print
+import 'package:flutter/cupertino.dart';
 import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/widgets.dart';
@@ -53,15 +54,16 @@ class _SignUpScreenState extends State<SignUpScreen> {
       height: getHeight(),
       decoration: commonDecorationImageBg(),
       child: SafeArea(
-        child: SingleChildScrollView(
-            child: GetBuilder<SignUpController>(
-          key: UniqueKey(),
-          builder: (_) => Form(
-            key: formKey,
-            child: Column(
-              children: [
-                onlyBackBtnappbar(),
-                Padding(
+        child: GetBuilder<SignUpController>(
+                  key: UniqueKey(),
+                  builder: (_) => Form(
+        key: formKey,
+        child: Column(
+          children: [
+            onlyBackBtnappbar(),
+            Expanded(
+              child: SingleChildScrollView(
+                child: Padding(
                   padding: const EdgeInsets.symmetric(horizontal: 16.0),
                   child: Column(
                     children: [
@@ -276,14 +278,20 @@ class _SignUpScreenState extends State<SignUpScreen> {
                       //   ),
                       // ),
                       sizedboxheight(25.h),
-                      signupBtn(controller, formKey)
+                      signupBtn(controller, formKey),
+
+                      SizedBox(
+                        height: 35.h,
+                      ),
                     ],
                   ),
                 ),
-              ],
+              ),
             ),
-          ),
-        )),
+          ],
+        ),
+                  ),
+                ),
       ),
     ));
   }

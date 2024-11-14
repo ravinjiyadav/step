@@ -1,4 +1,5 @@
 import 'dart:async';
+import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
@@ -67,190 +68,204 @@ class _SignupEmailOTPScreenState extends State<SignupEmailOTPScreen> {
             decoration: commonDecorationImageBg(),
             child: SafeArea(
                 child: GetBuilder<SignupEmailController>(
-                    builder: (controller) => SingleChildScrollView(
-                            child: Column(children: [
+                    builder: (controller) => Column(children: [
                           onlyBackBtnappbar(),
-                          Padding(
-                              padding: EdgeInsets.symmetric(horizontal: 16.w),
-                              child: Column(
-                                  crossAxisAlignment: CrossAxisAlignment.center,
-                                  children: [
-                                    Padding(
-                                      padding: const EdgeInsets.symmetric(
-                                          horizontal: 16.0),
-                                      child: Column(children: [
-                                        Image.asset(
-                                          ImageUtility.logo,
-                                          width: 80.w,
-                                          fit: BoxFit.contain,
-                                        ),
-                                        Image.asset(
-                                          ImageUtility.stepMintTextImage,
-                                          width: 95.w,
-                                          fit: BoxFit.fill,
-                                        ),
-                                        sizedboxheight(50.h),
-                                        Text(
-                                          "OTP Verification",
-                                          style: StyleUtility
-                                              .ts24white600SoroFBF8FF,
-                                        ),
-                                        SizedBox(
-                                          height: 5.h,
-                                        ),
-                                        Padding(
-                                          padding: EdgeInsets.symmetric(
-                                              horizontal: 16.w),
-                                          child: RichText(
-                                            text: TextSpan(children: [
-                                              TextSpan(
-                                                text:
-                                                    "We’ve sent a verification code to your email - ",
-                                                style: StyleUtility
-                                                    .ts16white400SoroFBF8FF
-                                                    .copyWith(
-                                                        color: ColorUtility
-                                                            .color646466),
-                                              ),
-                                              TextSpan(
-                                                  text:
-                                                      "${controller.emailController.text}",
-                                                  style: StyleUtility
-                                                      .ts16white400SoroFBF8FF)
-                                            ]),
-                                            textAlign: TextAlign.center,
-                                          ),
-                                        ),
-                                        sizedboxheight(30.h),
-                                        Pinput(
-                                          controller:
-                                              controller.emailOTPController,
-                                          length: 6,
-                                          animationDuration:
-                                              const Duration(seconds: 1),
-                                          defaultPinTheme: defaultPinTheme,
-                                          keyboardType: TextInputType.number,
-                                          onSubmitted: (String pin) {
-                                            controller.emailOTPController.text =
-                                                pin;
-                                          },
-                                          onCompleted: (pin) {
-                                            printDebugCustom(
-                                                'onCompleted: $pin');
-                                          },
-                                          onChanged: (value) {
-                                            printDebugCustom(
-                                                'onChanged: $value');
-                                          },
-                                          focusedPinTheme: defaultPinTheme
-                                              .copyDecorationWith(),
-                                          submittedPinTheme: defaultPinTheme
-                                              .copyDecorationWith(),
-                                          errorPinTheme:
-                                              defaultPinTheme.copyBorderWith(
-                                            border: Border.all(
-                                                color: Colors.redAccent),
-                                          ),
-                                          pinputAutovalidateMode:
-                                              PinputAutovalidateMode.disabled,
-                                        ),
-                                        sizedboxheight(17.h),
-                                        controler.secondsRemainingEmail == 0
-                                            ? Container()
-                                            : Text(
-                                                controler.secondsRemainingEmail >=
-                                                        10
-                                                    ? '00:${controller.secondsRemainingEmail}'
-                                                    : '00:0${controller.secondsRemainingEmail}',
-                                                style: StyleUtility
-                                                    .ts16white400SoroFBF8FF),
-                                        sizedboxheight(25.h),
-                                        Text(
-                                          "I didn't receive any code.",
-                                          style: StyleUtility
-                                              .ts14gery400Soro99999
-                                              .copyWith(
-                                                  color: ColorUtility
-                                                      .color999999
-                                                      .withOpacity(0.4)),
-                                        ),
-                                        Column(
-                                          mainAxisAlignment:
-                                              MainAxisAlignment.center,
-                                          children: [
-                                            TextButton(
-                                              onPressed: controller
-                                                      .enableResendEmail
-                                                  ? controler.resendCodeEmail
-                                                  : null,
-                                              child: Text("RESEND",
-                                                  style: StyleUtility
-                                                      .ts14white400Soro
-                                                      .copyWith(
-                                                          color: controller
-                                                                  .enableResendEmail
-                                                              ? Colors.white
-                                                              : Colors.grey
-                                                                  .withOpacity(
-                                                                      0.8))),
-                                            ),
-                                          ],
-                                        ),
-                                      ]),
-                                    ),
-                                    sizedboxGetheight(0.20),
-                                    Column(
+                          Expanded(
+                            child: SingleChildScrollView(
+                              child: Padding(
+                                  padding:
+                                      EdgeInsets.symmetric(horizontal: 16.w),
+                                  child: Column(
+                                      crossAxisAlignment:
+                                          CrossAxisAlignment.center,
                                       children: [
-                                        // RichText(
-                                        //   text: TextSpan(
-                                        //     text: 'Already have an account? ',
-                                        //     style: StyleUtility
-                                        //         .ts14gery400Soro99999,
-                                        //     children: <TextSpan>[
-                                        //       TextSpan(
-                                        //           text: 'Login',
-                                        //           recognizer:
-                                        //               TapGestureRecognizer()
-                                        //                 ..onTap = () {
-                                        //                   Routes.loginScreen();
-                                        //                 },
-                                        //           style: const TextStyle(
-                                        //               color: ColorUtility
-                                        //                   .color56E3FF,
-                                        //               decoration: TextDecoration
-                                        //                   .underline,
-                                        //               decorationColor:
-                                        //                   ColorUtility
-                                        //                       .color56E3FF)),
-                                        //     ],
-                                        //   ),
-                                        // ),
-                                        SizedBox(
-                                          height: 15.h,
+                                        Padding(
+                                          padding: const EdgeInsets.symmetric(
+                                              horizontal: 16.0),
+                                          child: Column(children: [
+                                            Image.asset(
+                                              ImageUtility.logo,
+                                              width: 80.w,
+                                              fit: BoxFit.contain,
+                                            ),
+                                            Image.asset(
+                                              ImageUtility.stepMintTextImage,
+                                              width: 95.w,
+                                              fit: BoxFit.fill,
+                                            ),
+                                            sizedboxheight(50.h),
+                                            Text(
+                                              "OTP Verification",
+                                              style: StyleUtility
+                                                  .ts24white600SoroFBF8FF,
+                                            ),
+                                            SizedBox(
+                                              height: 5.h,
+                                            ),
+                                            Padding(
+                                              padding: EdgeInsets.symmetric(
+                                                  horizontal: 16.w),
+                                              child: RichText(
+                                                text: TextSpan(children: [
+                                                  TextSpan(
+                                                    text:
+                                                        "We’ve sent a verification code to your email - ",
+                                                    style: StyleUtility
+                                                        .ts16white400SoroFBF8FF
+                                                        .copyWith(
+                                                            color: ColorUtility
+                                                                .color646466),
+                                                  ),
+                                                  TextSpan(
+                                                      text:
+                                                          "${controller.emailController.text}",
+                                                      style: StyleUtility
+                                                          .ts16white400SoroFBF8FF)
+                                                ]),
+                                                textAlign: TextAlign.center,
+                                              ),
+                                            ),
+                                            sizedboxheight(30.h),
+                                            Pinput(
+                                              controller:
+                                                  controller.emailOTPController,
+                                              length: 6,
+                                              animationDuration:
+                                                  const Duration(seconds: 1),
+                                              defaultPinTheme: defaultPinTheme,
+                                              keyboardType:
+                                                  TextInputType.number,
+                                              onSubmitted: (String pin) {
+                                                controller.emailOTPController
+                                                    .text = pin;
+                                              },
+                                              onCompleted: (pin) {
+                                                printDebugCustom(
+                                                    'onCompleted: $pin');
+                                              },
+                                              onChanged: (value) {
+                                                printDebugCustom(
+                                                    'onChanged: $value');
+                                              },
+                                              focusedPinTheme: defaultPinTheme
+                                                  .copyDecorationWith(),
+                                              submittedPinTheme: defaultPinTheme
+                                                  .copyDecorationWith(),
+                                              errorPinTheme: defaultPinTheme
+                                                  .copyBorderWith(
+                                                border: Border.all(
+                                                    color: Colors.redAccent),
+                                              ),
+                                              pinputAutovalidateMode:
+                                                  PinputAutovalidateMode
+                                                      .disabled,
+                                            ),
+                                            sizedboxheight(17.h),
+                                            controler.secondsRemainingEmail == 0
+                                                ? Container()
+                                                : Text(
+                                                    controler.secondsRemainingEmail >=
+                                                            10
+                                                        ? '00:${controller.secondsRemainingEmail}'
+                                                        : '00:0${controller.secondsRemainingEmail}',
+                                                    style: StyleUtility
+                                                        .ts16white400SoroFBF8FF),
+                                            sizedboxheight(25.h),
+                                            Text(
+                                              "I didn't receive any code.",
+                                              style: StyleUtility
+                                                  .ts14gery400Soro99999
+                                                  .copyWith(
+                                                      color: ColorUtility
+                                                          .color999999
+                                                          .withOpacity(0.4)),
+                                            ),
+                                            Column(
+                                              mainAxisAlignment:
+                                                  MainAxisAlignment.center,
+                                              children: [
+                                                TextButton(
+                                                  onPressed: controller
+                                                          .enableResendEmail
+                                                      ? controler
+                                                          .resendCodeEmail
+                                                      : null,
+                                                  child: Text("RESEND",
+                                                      style: StyleUtility
+                                                          .ts14white400Soro
+                                                          .copyWith(
+                                                              color: controller
+                                                                      .enableResendEmail
+                                                                  ? Colors.white
+                                                                  : Colors.grey
+                                                                      .withOpacity(
+                                                                          0.8))),
+                                                ),
+                                              ],
+                                            ),
+
+                                            SizedBox(
+                                              height: 100.h,
+                                            ),
+                                            CustomButton(
+                                              buttonText: "Continue",
+                                              isLoading: controller.isLoading,
+                                              onTap: () {
+                                                if (controler
+                                                    .emailOTPController
+                                                    .length ==
+                                                    6) {
+                                                  controller
+                                                      .signupEmailOTPVerifyBtnClick();
+                                                } else {
+                                                  CommonMethod.showErrorSnackBar(
+                                                      Get.context!,
+                                                      "Please fill Required field");
+                                                }
+                                              },
+                                            ),
+                                            SizedBox(
+                                              height: 25.h,
+                                            ),
+
+
+                                          ]),
                                         ),
-                                        Align(
-                                          alignment: Alignment.bottomCenter,
-                                          child: CustomButton(
-                                            buttonText: "Continue",
-                                            isLoading: controller.isLoading,
-                                            onTap: () {
-                                              if (controler.emailOTPController
-                                                      .length ==
-                                                  6) {
-                                                controller
-                                                    .signupEmailOTPVerifyBtnClick();
-                                              } else {
-                                                CommonMethod.showErrorSnackBar(
-                                                    Get.context!,
-                                                    "Please fill Required field");
-                                              }
-                                            },
-                                          ),
-                                        )
-                                      ],
-                                    )
-                                  ]))
-                        ]))))));
+                                      //  sizedboxGetheight(0.20),
+                                      //   Column(
+                                      //     children: [
+                                      //       SizedBox(
+                                      //         height: 15.h,
+                                      //       ),
+                                      //       Align(
+                                      //         alignment: Alignment.bottomCenter,
+                                      //         child: CustomButton(
+                                      //           buttonText: "Continue",
+                                      //           isLoading: controller.isLoading,
+                                      //           onTap: () {
+                                      //             if (controler
+                                      //                     .emailOTPController
+                                      //                     .length ==
+                                      //                 6) {
+                                      //               controller
+                                      //                   .signupEmailOTPVerifyBtnClick();
+                                      //             } else {
+                                      //               CommonMethod.showErrorSnackBar(
+                                      //                   Get.context!,
+                                      //                   "Please fill Required field");
+                                      //             }
+                                      //           },
+                                      //         ),
+                                      //       ),
+                                      //       SizedBox(
+                                      //         height: 25.h,
+                                      //       ),
+                                      //     ],
+                                      //   )
+                                      ])),
+                            ),
+                          )
+                        ])))));
   }
 
   @override
