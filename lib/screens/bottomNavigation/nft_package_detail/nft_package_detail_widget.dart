@@ -1,14 +1,9 @@
 // ignore_for_file: prefer_const_constructors
-
-import 'package:flutter/cupertino.dart';
 import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
-import 'package:flutter/widgets.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
-import 'package:get/get_core/src/get_main.dart';
-import 'package:step_app/logger/app_logger.dart';
 import 'package:step_app/models/nft_package_detail_model.dart';
 import 'package:step_app/routes/app_routes.dart';
 import 'package:step_app/screens/bottomNavigation/nft_package_detail/nft_package_detail_controller.dart';
@@ -19,7 +14,6 @@ import 'package:step_app/utilities/image_utility.dart';
 import 'package:step_app/utilities/style_utility.dart';
 import 'package:step_app/utilities/text_size_utility.dart';
 import 'package:step_app/widgets/buttons/custom_button.dart';
-import 'package:step_app/widgets/checkbox.dart';
 import 'package:step_app/widgets/dialogs/common_dialog.dart';
 import 'package:step_app/widgets/snakbar_toast.dart';
 
@@ -44,7 +38,6 @@ Widget nftDetailData(NFTDetailController controller) {
           child: cachedNetworkImageCustom(controller.packageData.value.image,
               fit: true),
         ),
-        // sizedboxheight(25.h),
 
         controller.nftPackageModelCome.value.purchased &&
                 controller.packageData.value.tncchecked == true
@@ -53,16 +46,12 @@ Widget nftDetailData(NFTDetailController controller) {
                 child: Row(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                  //  checkboxCustom(controller.termCondCheckBox),
+                    //  checkboxCustom(controller.termCondCheckBox),
 
                     SizedBox(
                       width: 26.w,
                       height: 20.h,
-                      child: Checkbox(
-                          value: true,
-                          onChanged: (val) {
-
-                          }),
+                      child: Checkbox(value: true, onChanged: (val) {}),
                     ),
                     sizedboxWidth(8.0),
                     Expanded(
