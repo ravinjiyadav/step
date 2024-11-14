@@ -195,10 +195,10 @@ Widget buyBtn(NFTDetailController controller) {
     fontsize: 14.sp,
     borderRadius: 4.r,
     onTap: () async {
-      bool isDisable = await controller.checkTerCondition();
-      if (isDisable) {
-        return;
-      }
+      // bool isDisable = await controller.checkTerCondition();
+      // if (isDisable) {
+      //   return;
+      // }
 
       final UserController userController = Get.find();
       if (userController.userData.value.bnbAddress == "") {

@@ -36,8 +36,11 @@ class DioAPI {
   // static int androidAppVersion = 16; //9 sept 2024
   // static int iosAppVersion = 16; // 9 sept 2024
 
-  static int androidAppVersion = 17; //9 sept 2024
-  static int iosAppVersion = 17; // 9 sept 2024
+  // static int androidAppVersion = 17; //4-5 nov 2024
+  // static int iosAppVersion = 17; // 4-5 nov 2024
+
+  static int androidAppVersion = 18; //14 nov  2024
+  static int iosAppVersion = 18; // 14 nov 2024
 
   // Date 9 sept 2024
   //   New data base url
@@ -150,74 +153,9 @@ class DioAPI {
 
   // static String baseURL1 = "https://stepsmints.espsofttechnologies.com/stepApi/user"; // server ec2
 
-  static String baseURL1 =
-      "https://staging.stepmint.live/stepApi/user"; //Docker
-
-  static String baseURL2 = baseURL1;
-
-  static String imageBaseURLProfilePic =
-      'https://stepmintbucket.s3.ap-south-1.amazonaws.com/';
-
-  static String imageBaseURLNft =
-      'https://stepmintbucket.s3.ap-south-1.amazonaws.com/nft/';
-
-  static String imageBaseURLMedia =
-      'https://stepsmints.espsofttechnologies.com/media/';
-
-  static String imageBaseURLContactUs =
-      'https://stepsmints.espsofttechnologies.com/mediacontactus/';
-
-  static String referralLinkBaseUrl =
-      "https://stepsmints.espsofttechnologies.com/signup/";
-
-  static String termConditionUrl =
-      "https://stepsmints.espsofttechnologies.com/stepmint_freesignup/termsandconditions";
-
-  static String signupTermsAndConditionsUrl =
-      "https://stepsmints.espsofttechnologies.com/stepmint_freesignup/signuptermsandconditions";
-
-  static String ticketTermConditionUrl =
-      "https://stepsmints.espsofttechnologies.com/stepmint_freesignup/ticketterms";
-
-  static String plantermsandconditions =
-      "https://stepsmints.espsofttechnologies.com/stepmint_freesignup/plantermsandconditions";
-
-
-
-  static String freeSignupTermConditionUrl =
-      "https://stepsmints.espsofttechnologies.com/stepmint_freesignup/freesignupterms";
-
-  static String privacyPolicyUrl =
-      "https://stepsmints.espsofttechnologies.com/stepmint_freesignup/privacypolicy";
-  static String howItIsWorkUrl =
-      "https://stepsmints.espsofttechnologies.com/stepmint_freesignup/stepmint_mobile";
-
-  static String subsciptionClaimBaseUrlMinted =
-      "https://testnet.bscscan.com/tx/";
-
-  static String deleteUserBaseUrl =
-      "https://stepsmints.espsofttechnologies.com/stepmint_freesignup/deleteAccount.html?data=";
-
-  //---------- metamask or trust wallet launch url ---------
-  static String depositeBaseUrlMetamask =
-      "https://metamask.app.link/dapp/stepsmints.espsofttechnologies.com/mntDespositFromMobile.html?data=";
-
-  static String buyNowNftBaseUrlMetamask =
-      "https://metamask.app.link/dapp/stepsmints.espsofttechnologies.com/buyNow.html?data=";
-
-  static String subsciptionClaimBaseUrlUnMintedMetamask =
-      "https://metamask.app.link/dapp/stepsmints.espsofttechnologies.com/mintingDetail.html?data=";
-
-  static String lDP1BaseUrlMetamaskq =
-      "https://metamask.app.link/dapp/stepsmints.espsofttechnologies.com/ldp1.html?data=";
-
-  static String lDP2BaseUrlMetamaskq =
-      "https://metamask.app.link/dapp/stepsmints.espsofttechnologies.com/ldp2.html?data=";
-
-  // -------========------------- SERVER-4 ----For Publish ------------------ New docker ------------------ API URL
+  // static String baseURL1 =
+  //     "https://staging.stepmint.live/stepApi/user"; //Docker
   //
-
-  // static String baseURL1 = "https://stepapp.stepmint.in/stepApi/user";
   // static String baseURL2 = baseURL1;
   //
   // static String imageBaseURLProfilePic =
@@ -226,50 +164,115 @@ class DioAPI {
   // static String imageBaseURLNft =
   //     'https://stepmintbucket.s3.ap-south-1.amazonaws.com/nft/';
   //
-  // static String imageBaseURLMedia = 'https://stepmint.io/media/';
-  // static String imageBaseURLContactUs = 'https://stepmint.io/mediacontactus/';
+  // static String imageBaseURLMedia =
+  //     'https://stepsmints.espsofttechnologies.com/media/';
   //
-  // static String referralLinkBaseUrl = "https://www.stepmint.io/signup/";
+  // static String imageBaseURLContactUs =
+  //     'https://stepsmints.espsofttechnologies.com/mediacontactus/';
   //
-  // static String termConditionUrl = "https://stepmint.io/termsandconditions";
+  // static String referralLinkBaseUrl =
+  //     "https://stepsmints.espsofttechnologies.com/signup/";
   //
-  // static String ticketTermConditionUrl = "https://stepmint.io/ticketterms";
-  //
-  // //nnn
-  // static String plantermsandconditions =
-  //     "https://stepmint.io/plantermsandconditions";
+  // static String termConditionUrl =
+  //     "https://stepsmints.espsofttechnologies.com/stepmint_freesignup/termsandconditions";
   //
   // static String signupTermsAndConditionsUrl =
-  //     "https://stepmint.io/signuptermsandconditions";
+  //     "https://stepsmints.espsofttechnologies.com/stepmint_freesignup/signuptermsandconditions";
+  //
+  // static String ticketTermConditionUrl =
+  //     "https://stepsmints.espsofttechnologies.com/stepmint_freesignup/ticketterms";
+  //
+  // static String plantermsandconditions =
+  //     "https://stepsmints.espsofttechnologies.com/stepmint_freesignup/plantermsandconditions";
+  //
+  //
   //
   // static String freeSignupTermConditionUrl =
-  //     "https://stepmint.io/freesignupterms";
+  //     "https://stepsmints.espsofttechnologies.com/stepmint_freesignup/freesignupterms";
   //
+  // static String privacyPolicyUrl =
+  //     "https://stepsmints.espsofttechnologies.com/stepmint_freesignup/privacypolicy";
+  // static String howItIsWorkUrl =
+  //     "https://stepsmints.espsofttechnologies.com/stepmint_freesignup/stepmint_mobile";
   //
-  // static String privacyPolicyUrl = "https://stepmint.io/privacypolicy";
-  //
-  // static String howItIsWorkUrl = "https://stepmint.io/stepmint_mobile";
-  //
-  // static String subsciptionClaimBaseUrlMinted = "https://bscscan.com/tx/";
+  // static String subsciptionClaimBaseUrlMinted =
+  //     "https://testnet.bscscan.com/tx/";
   //
   // static String deleteUserBaseUrl =
-  //     "https://stepmint.io/deleteAccount.html?data=";
+  //     "https://stepsmints.espsofttechnologies.com/stepmint_freesignup/deleteAccount.html?data=";
   //
   // //---------- metamask or trust wallet launch url ---------
   // static String depositeBaseUrlMetamask =
-  //     "https://metamask.app.link/dapp/stepmint.io/mntDespositFromMobile.html?data=";
+  //     "https://metamask.app.link/dapp/stepsmints.espsofttechnologies.com/mntDespositFromMobile.html?data=";
   //
   // static String buyNowNftBaseUrlMetamask =
-  //     "https://metamask.app.link/dapp/stepmint.io/buyNow.html?data=";
+  //     "https://metamask.app.link/dapp/stepsmints.espsofttechnologies.com/buyNow.html?data=";
   //
   // static String subsciptionClaimBaseUrlUnMintedMetamask =
-  //     "https://metamask.app.link/dapp/stepmint.io/mintingDetail.html?data=";
+  //     "https://metamask.app.link/dapp/stepsmints.espsofttechnologies.com/mintingDetail.html?data=";
   //
   // static String lDP1BaseUrlMetamaskq =
-  //     "https://metamask.app.link/dapp/stepmint.io/ldp1.html?data=";
+  //     "https://metamask.app.link/dapp/stepsmints.espsofttechnologies.com/ldp1.html?data=";
   //
   // static String lDP2BaseUrlMetamaskq =
-  //     "https://metamask.app.link/dapp/stepmint.io/ldp2.html?data=";
+  //     "https://metamask.app.link/dapp/stepsmints.espsofttechnologies.com/ldp2.html?data=";
+
+  // -------========------------- SERVER-4 ----For Publish ------------------ New docker ------------------ API URL
+  //
+
+  static String baseURL1 = "https://stepapp.stepmint.in/stepApi/user";
+  static String baseURL2 = baseURL1;
+
+  static String imageBaseURLProfilePic =
+      'https://stepmintbucket.s3.ap-south-1.amazonaws.com/';
+
+  static String imageBaseURLNft =
+      'https://stepmintbucket.s3.ap-south-1.amazonaws.com/nft/';
+
+  static String imageBaseURLMedia = 'https://stepmint.io/media/';
+  static String imageBaseURLContactUs = 'https://stepmint.io/mediacontactus/';
+
+  static String referralLinkBaseUrl = "https://www.stepmint.io/signup/";
+
+  static String termConditionUrl = "https://stepmint.io/termsandconditions";
+
+  static String ticketTermConditionUrl = "https://stepmint.io/ticketterms";
+
+  //nnn
+  static String plantermsandconditions =
+      "https://stepmint.io/plantermsandconditions";
+
+  static String signupTermsAndConditionsUrl =
+      "https://stepmint.io/signuptermsandconditions";
+
+  static String freeSignupTermConditionUrl =
+      "https://stepmint.io/freesignupterms";
+
+
+  static String privacyPolicyUrl = "https://stepmint.io/privacypolicy";
+
+  static String howItIsWorkUrl = "https://stepmint.io/stepmint_mobile";
+
+  static String subsciptionClaimBaseUrlMinted = "https://bscscan.com/tx/";
+
+  static String deleteUserBaseUrl =
+      "https://stepmint.io/deleteAccount.html?data=";
+
+  //---------- metamask or trust wallet launch url ---------
+  static String depositeBaseUrlMetamask =
+      "https://metamask.app.link/dapp/stepmint.io/mntDespositFromMobile.html?data=";
+
+  static String buyNowNftBaseUrlMetamask =
+      "https://metamask.app.link/dapp/stepmint.io/buyNow.html?data=";
+
+  static String subsciptionClaimBaseUrlUnMintedMetamask =
+      "https://metamask.app.link/dapp/stepmint.io/mintingDetail.html?data=";
+
+  static String lDP1BaseUrlMetamaskq =
+      "https://metamask.app.link/dapp/stepmint.io/ldp1.html?data=";
+
+  static String lDP2BaseUrlMetamaskq =
+      "https://metamask.app.link/dapp/stepmint.io/ldp2.html?data=";
 
   //==================    end ----====================
 
