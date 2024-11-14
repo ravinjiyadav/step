@@ -492,7 +492,7 @@
 				DEVELOPMENT_TEAM = 8N3D344F83;
 				ENABLE_BITCODE = NO;
 				FLUTTER_BUILD_NAME = 1.0.8;
-				FLUTTER_BUILD_NUMBER = 1;
+				FLUTTER_BUILD_NUMBER = 2;
 				INFOPLIST_FILE = Runner/Info.plist;
 				INFOPLIST_KEY_CFBundleDisplayName = "Step Mint";
 				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.business";
@@ -685,7 +685,7 @@
 				DEVELOPMENT_TEAM = 8N3D344F83;
 				ENABLE_BITCODE = NO;
 				FLUTTER_BUILD_NAME = 1.0.8;
-				FLUTTER_BUILD_NUMBER = 1;
+				FLUTTER_BUILD_NUMBER = 2;
 				INFOPLIST_FILE = Runner/Info.plist;
 				INFOPLIST_KEY_CFBundleDisplayName = "Step Mint";
 				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.business";
@@ -719,7 +719,7 @@
 				DEVELOPMENT_TEAM = 8N3D344F83;
 				ENABLE_BITCODE = NO;
 				FLUTTER_BUILD_NAME = 1.0.8;
-				FLUTTER_BUILD_NUMBER = 1;
+				FLUTTER_BUILD_NUMBER = 2;
 				INFOPLIST_FILE = Runner/Info.plist;
 				INFOPLIST_KEY_CFBundleDisplayName = "Step Mint";
 				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.business";
