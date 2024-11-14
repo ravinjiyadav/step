@@ -55,7 +55,7 @@ BorderRadius borderRadiuscircular(var radius) {
 
 printDebugCustom(dynamic text) {
   if (kDebugMode) {
-    print("printVk --> $text");
+   // print("printVk --> $text");
   }
 }
 
