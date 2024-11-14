@@ -44,46 +44,99 @@ Widget nftDetailData(NFTDetailController controller) {
           child: cachedNetworkImageCustom(controller.packageData.value.image,
               fit: true),
         ),
-        sizedboxheight(25.h),
+        // sizedboxheight(25.h),
 
         controller.nftPackageModelCome.value.purchased &&
-                controller.packageData.value.tncchecked == false
-            ? SizedBox()
-            : Row(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  checkboxCustom(controller.termCondCheckBox),
-                  sizedboxWidth(8.0),
-                  Expanded(
-                    child: RichText(
-                      textAlign: TextAlign.start,
-                      text: TextSpan(
-                        text:
-                            "I acknowledge that I have read and agreed to the ",
-                        style: StyleUtility.soraRegularWhiteTextStyle.copyWith(
-                          fontSize: TextSizeUtility.textSize14.sp,
-                        ),
-                        children: <TextSpan>[
-                          TextSpan(
-                            text: "Terms & Conditions",
-                            style:
-                                StyleUtility.soraRegularWhiteTextStyle.copyWith(
-                              fontSize: TextSizeUtility.textSize14.sp,
-                              decoration: TextDecoration.underline,
-                              color: ColorUtility.color5C65E1,
-                              decorationColor: ColorUtility.color5C65E1,
-                            ),
-                            recognizer: TapGestureRecognizer()
-                              ..onTap = () {
-                                Routes.nftDetailTermConditionWebViewScreen();
-                              },
-                          ),
-                        ],
-                      ),
+                controller.packageData.value.tncchecked == true
+            ? Padding(
+                padding: EdgeInsets.only(top: 25.h),
+                child: Row(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                  //  checkboxCustom(controller.termCondCheckBox),
+
+                    SizedBox(
+                      width: 26.w,
+                      height: 20.h,
+                      child: Checkbox(
+                          value: true,
+                          onChanged: (val) {
+
+                          }),
                     ),
-                  )
-                ],
-              ),
+                    sizedboxWidth(8.0),
+                    Expanded(
+                      child: RichText(
+                        textAlign: TextAlign.start,
+                        text: TextSpan(
+                          text:
+                              "I acknowledge that I have read and agreed to the ",
+                          style:
+                              StyleUtility.soraRegularWhiteTextStyle.copyWith(
+                            fontSize: TextSizeUtility.textSize14.sp,
+                          ),
+                          children: <TextSpan>[
+                            TextSpan(
+                              text: "Terms & Conditions",
+                              style: StyleUtility.soraRegularWhiteTextStyle
+                                  .copyWith(
+                                fontSize: TextSizeUtility.textSize14.sp,
+                                decoration: TextDecoration.underline,
+                                color: ColorUtility.color5C65E1,
+                                decorationColor: ColorUtility.color5C65E1,
+                              ),
+                              recognizer: TapGestureRecognizer()
+                                ..onTap = () {
+                                  Routes.nftDetailTermConditionWebViewScreen();
+                                },
+                            ),
+                          ],
+                        ),
+                      ),
+                    )
+                  ],
+                ),
+              )
+            : SizedBox(),
+
+        // controller.nftPackageModelCome.value.purchased &&
+        //         controller.packageData.value.tncchecked == false
+        //     ? SizedBox()
+        //     : Row(
+        //         crossAxisAlignment: CrossAxisAlignment.start,
+        //         children: [
+        //           checkboxCustom(controller.termCondCheckBox),
+        //           sizedboxWidth(8.0),
+        //           Expanded(
+        //             child: RichText(
+        //               textAlign: TextAlign.start,
+        //               text: TextSpan(
+        //                 text:
+        //                     "I acknowledge that I have read and agreed to the ",
+        //                 style: StyleUtility.soraRegularWhiteTextStyle.copyWith(
+        //                   fontSize: TextSizeUtility.textSize14.sp,
+        //                 ),
+        //                 children: <TextSpan>[
+        //                   TextSpan(
+        //                     text: "Terms & Conditions",
+        //                     style:
+        //                         StyleUtility.soraRegularWhiteTextStyle.copyWith(
+        //                       fontSize: TextSizeUtility.textSize14.sp,
+        //                       decoration: TextDecoration.underline,
+        //                       color: ColorUtility.color5C65E1,
+        //                       decorationColor: ColorUtility.color5C65E1,
+        //                     ),
+        //                     recognizer: TapGestureRecognizer()
+        //                       ..onTap = () {
+        //                         Routes.nftDetailTermConditionWebViewScreen();
+        //                       },
+        //                   ),
+        //                 ],
+        //               ),
+        //             ),
+        //           )
+        //         ],
+        //       ),
 
         sizedboxheight(25.h),
 

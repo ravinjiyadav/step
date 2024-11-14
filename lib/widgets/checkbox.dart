@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
+import 'package:step_app/logger/app_logger.dart';
 
 // Widget checkboxCustom(RxBool checkboxValue) {
 //   return Obx(() => SizedBox(
@@ -13,7 +14,7 @@ import 'package:get/get.dart';
 //             checkboxValue.value = val;
 //           })));
 // }
-Widget checkboxCustom(RxBool checkboxValue) {
+Widget checkboxCustom(RxBool checkboxValue, {bool? clickDisable}) {
   return Obx(() => GestureDetector(
         onTap: () {
           checkboxValue.value = !checkboxValue.value;

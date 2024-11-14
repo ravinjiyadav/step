@@ -144,9 +144,12 @@ class DioAPI {
 
   //==================    end ----====================
 
+
+
   // -------========------------- SERVER-3 ----For Testing New docker ------------------ API URL
 
   // static String baseURL1 = "https://stepsmints.espsofttechnologies.com/stepApi/user"; // server ec2
+
   static String baseURL1 =
       "https://staging.stepmint.live/stepApi/user"; //Docker
 
@@ -231,10 +234,17 @@ class DioAPI {
   // static String termConditionUrl = "https://stepmint.io/termsandconditions";
   //
   // static String ticketTermConditionUrl = "https://stepmint.io/ticketterms";
-
+  //
+  // //nnn
+  // static String plantermsandconditions =
+  //     "https://stepmint.io/plantermsandconditions";
+  //
+  // static String signupTermsAndConditionsUrl =
+  //     "https://stepmint.io/signuptermsandconditions";
+  //
   // static String freeSignupTermConditionUrl =
   //     "https://stepmint.io/freesignupterms";
-
+  //
   //
   // static String privacyPolicyUrl = "https://stepmint.io/privacypolicy";
   //
