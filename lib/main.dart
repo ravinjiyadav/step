@@ -32,6 +32,7 @@ void main() async {
         ChangeNotifierProvider(create: (_) => DashBoardScreenProvider()),
       ],
       child: MyApp(),
+
     ),
   );
 }
