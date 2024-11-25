@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "98222949178",
+    "project_id": "stepmint",
+    "storage_bucket": "stepmint.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:98222949178:android:18ac5d9c1423be3d864603",
+        "android_client_info": {
+          "package_name": "com.espsofttech.stepmint"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyDhd_9Y92tYMlCpcsDdU9_frstXwFUPlhs"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

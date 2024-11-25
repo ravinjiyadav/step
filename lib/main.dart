@@ -1,9 +1,12 @@
 // ignore_for_file: prefer_const_constructors
+import 'package:firebase_core/firebase_core.dart';
+import 'package:firebase_messaging/firebase_messaging.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
 import 'package:permission_handler/permission_handler.dart';
+import 'package:step_app/logger/app_logger.dart';
 import 'package:step_app/networking/connectivity_plus/connectivity_plus_controller.dart';
 import 'package:step_app/routes/app_routes.dart';
 import 'package:provider/provider.dart';
@@ -16,8 +19,16 @@ import 'package:step_app/user_controller/global_controller.dart';
 import 'package:step_app/user_controller/user_controller.dart';
 import 'package:step_app/utilities/shared_preference.dart';
 
+import 'firebase_options.dart';
+
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
+  WidgetsFlutterBinding.ensureInitialized();
+
+  await Firebase.initializeApp(
+    options: DefaultFirebaseOptions.currentPlatform,
+  );
+
   await Permission.notification.request();
   await initializeService();
   await SystemChrome.setPreferredOrientations([DeviceOrientation.portraitUp]);
@@ -32,7 +43,6 @@ void main() async {
         ChangeNotifierProvider(create: (_) => DashBoardScreenProvider()),
       ],
       child: MyApp(),
-
     ),
   );
 }
@@ -67,6 +77,9 @@ class _MyAppState extends State<MyApp> {
 
   prefcall() async {
     await Preference().instance();
+    AppLogger.logD("FCM Token is => ");
+    final fcmToken = await FirebaseMessaging.instance.getToken();
+    AppLogger.logD("FCM Token is =>  $fcmToken");
   }
 
   // This widget is the root of your application.
@@ -90,7 +103,7 @@ class _MyAppState extends State<MyApp> {
               //     backgroundColor: colorTransparent,
               //     centerTitle: true),
             ),
-           // home: AuthSelectionScreen(),
+            // home: AuthSelectionScreen(),
             initialRoute: RouteName.splashScreen,
             popGesture: true,
             defaultTransition: Transition.cupertino,
