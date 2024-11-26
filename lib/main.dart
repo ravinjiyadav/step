@@ -6,6 +6,7 @@ import 'package:flutter/services.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
 import 'package:permission_handler/permission_handler.dart';
+import 'package:step_app/firebase/firebase_message.dart';
 import 'package:step_app/logger/app_logger.dart';
 import 'package:step_app/networking/connectivity_plus/connectivity_plus_controller.dart';
 import 'package:step_app/routes/app_routes.dart';
@@ -19,6 +20,7 @@ import 'package:step_app/user_controller/global_controller.dart';
 import 'package:step_app/user_controller/user_controller.dart';
 import 'package:step_app/utilities/shared_preference.dart';
 
+import 'firebase/flutter_local_notification.dart';
 import 'firebase_options.dart';
 
 void main() async {
@@ -31,6 +33,9 @@ void main() async {
 
   await Permission.notification.request();
   await initializeService();
+
+  LocalNotificationService.initialize();
+  FireBaseMessage.initFirebase();
   await SystemChrome.setPreferredOrientations([DeviceOrientation.portraitUp]);
   SystemChrome.setSystemUIOverlayStyle(SystemUiOverlayStyle(
       systemNavigationBarColor: Colors.black,
@@ -77,7 +82,6 @@ class _MyAppState extends State<MyApp> {
 
   prefcall() async {
     await Preference().instance();
-    AppLogger.logD("FCM Token is => ");
     final fcmToken = await FirebaseMessaging.instance.getToken();
     AppLogger.logD("FCM Token is =>  $fcmToken");
   }
