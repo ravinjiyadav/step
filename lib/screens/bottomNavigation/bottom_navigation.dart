@@ -21,6 +21,8 @@ class _BottomNavigationScreenState extends State<BottomNavigationScreen>
   void initState() {
     super.initState();
     WidgetsBinding.instance.addObserver(this); // for onResume
+
+    controller.updateFcmToken();
   }
 
   @override

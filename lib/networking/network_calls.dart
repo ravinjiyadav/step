@@ -589,6 +589,12 @@ class NetworkCalls {
     const String path = "/verifyPhoneAndOtp";
     return await postRequest(path, perms: jsonEncode(data));
   }
+
+  static Future<Map> updateFcmToken(Map<String, dynamic> data) async {
+    const String path = "/updateFcmToken";
+    return await postRequest(path, perms: jsonEncode(data));
+  }
+
 }
 
 
