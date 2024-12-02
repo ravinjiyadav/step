@@ -13,6 +13,7 @@ import 'package:step_app/utilities/color_utility.dart';
 import 'package:step_app/utilities/const_funtions.dart';
 import 'package:step_app/utilities/enum.dart';
 import 'package:step_app/utilities/style_utility.dart';
+import 'package:step_app/utilities/text_size_utility.dart';
 import 'package:step_app/widgets/buttons/custom_button.dart';
 import 'package:step_app/widgets/no_data_found.dart';
 import 'package:step_app/widgets/snakbar_toast.dart';
@@ -236,7 +237,23 @@ Widget subscriptionWidget(
                                   onTap: () {
                                     controller
                                         .claimBtnClick(mySubscriptionModel);
-                                  })
+                                  }),
+
+                          mySubscriptionModel.freeSignup
+                              ? Container(
+                                margin:   EdgeInsets.only(top: 8.h,bottom: 12.h),
+                                padding: EdgeInsets.symmetric(horizontal: 14.w),
+                                alignment: Alignment.centerLeft,
+                                child: Text(
+                                  "Note : Text",
+                                  style: StyleUtility.ts14white400Soro
+                                      .copyWith(color: ColorUtility.colorDBDBDB,
+                                    fontSize: TextSizeUtility.textSize16.sp,
+                                  ),
+                                  textAlign: TextAlign.start,
+                                ),
+                              )
+                              : const SizedBox(),
 
                           // CustomButton(
                           //     buttonType: mySubscriptionModel.viewTrxBtnType,
