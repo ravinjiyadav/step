@@ -270,7 +270,6 @@ Widget subscriptionWidget(
                                 ),
                               )
                               : const SizedBox(),
-
                           // CustomButton(
                           //     buttonType: mySubscriptionModel.viewTrxBtnType,
                           //     buttonText: "View Mint Trx",
