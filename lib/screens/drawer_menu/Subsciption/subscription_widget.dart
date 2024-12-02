@@ -244,13 +244,28 @@ Widget subscriptionWidget(
                                 margin:   EdgeInsets.only(top: 8.h,bottom: 12.h),
                                 padding: EdgeInsets.symmetric(horizontal: 14.w),
                                 alignment: Alignment.centerLeft,
-                                child: Text(
-                                  "Note : Text",
-                                  style: StyleUtility.ts14white400Soro
-                                      .copyWith(color: ColorUtility.colorDBDBDB,
-                                    fontSize: TextSizeUtility.textSize16.sp,
-                                  ),
-                                  textAlign: TextAlign.start,
+                                child: Column(
+                                  crossAxisAlignment: CrossAxisAlignment.start,
+                                  mainAxisAlignment: MainAxisAlignment.start,
+                                  children: [
+                                    Text(
+                                      "Note:",
+                                      style: StyleUtility.ts14white400Soro
+                                          .copyWith(color: ColorUtility.colorFC2E2E,
+                                        // fontSize: TextSizeUtility.textSize16.sp,
+                                      ),
+                                      textAlign: TextAlign.start,
+                                    ),
+
+                                    Text(
+                                      "WhatsApp verification is essential for free signup users to avail their step rewards. You can verify your whatsApp number in the profile section.",
+                                      style: StyleUtility.ts14white400Soro
+                                          .copyWith(color: ColorUtility.colorDBDBDB,
+                                       // fontSize: TextSizeUtility.textSize16.sp,
+                                      ),
+                                      textAlign: TextAlign.start,
+                                    ),
+                                  ],
                                 ),
                               )
                               : const SizedBox(),
