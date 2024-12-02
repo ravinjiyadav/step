@@ -257,6 +257,7 @@ Widget subscriptionWidget(
                                       textAlign: TextAlign.start,
                                     ),
 
+
                                     Text(
                                       "WhatsApp verification is essential for free signup users to avail their step rewards. You can verify your whatsApp number in the profile section.",
                                       style: StyleUtility.ts14white400Soro
