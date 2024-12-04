@@ -285,6 +285,7 @@ Widget subscriptionWidget(
                           //               .claimBtnClick(mySubscriptionModel);
                           //         })
                           //     : Container(),
+
                         ],
                       ),
                     ],
