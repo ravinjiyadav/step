@@ -127,7 +127,7 @@ Widget subscriptionWidget(
                                     topRight: Radius.circular(12.w),
                                     bottomLeft: Radius.circular(12.w),
                                   ),
-                                  gradient: differenceInDays <= 30
+                                  gradient: differenceInDays <= 30 
                                       ? LinearGradient(colors: [
                                           ColorUtility.colorFC2E2E
                                               .withOpacity(0.50),
@@ -135,12 +135,14 @@ Widget subscriptionWidget(
                                               .withOpacity(0.50),
                                         ])
                                       : const LinearGradient(
-                                          colors: ColorUtility
-                                              .blueGradientColor)),
+                                          colors:
+                                              ColorUtility.blueGradientColor)),
                               child: Text(
                                 differenceInDays <= 30
                                     ? "Expire in ${differenceInDays.toString()} Days"
-                                    : "Subscribed",
+                                    : differenceInDays == 0
+                                        ? "Expired"
+                                        : "Subscribed",
                                 style: StyleUtility.soraBoldFFFFFTextStyle
                                     .copyWith(fontSize: 12.sp),
                               ),
