@@ -20,7 +20,7 @@ class AlphaPackageController extends GetxController {
   Future<void> getAlphaPackageListApi() async {
     isLoading.value = true;
 
-    final Map res = await NetworkCalls.displayallsubscriptionplanforuser();
+    final Map res = await NetworkCalls.getAlphaPackage();
 
     List<NftPackageModel> alphaPackageList = <NftPackageModel>[];
 
@@ -28,10 +28,7 @@ class AlphaPackageController extends GetxController {
       final List data = res["data"] ?? [];
 
       for (Map d in data) {
-        int editionTypeId = d['editionTypeId'] ?? 0;
-        if (editionTypeId == 3) {
           alphaPackageList.add(NftPackageModel.fromMap(d));
-        }
       }
     }
 

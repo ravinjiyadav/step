@@ -236,6 +236,11 @@ class NetworkCalls {
     return await getRequest(path);
   }
 
+  static Future<Map> getAlphaPackage() async {
+    const String path = "/displayAlphaPackages";
+    return await getRequest(path);
+  }
+
   static Future<Map> getUserProfileforstepmint(int id) async {
     String path = "/getUserProfileforstepmint?user_id=$id";
     return await getRequest(path, baseUrl: 2);
