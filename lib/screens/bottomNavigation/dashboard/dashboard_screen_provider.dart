@@ -141,7 +141,6 @@ class DashBoardScreenProvider extends ChangeNotifier {
       AppLogger.logD("======================");
 
       int maxStepsPerSecond = 3;
-
       //  if (stepDifference >= 0) {
       //    if (stepDifference >= 0 && stepDifference >= oldStepDifference) {
       if (stepDifference >= 0 &&
