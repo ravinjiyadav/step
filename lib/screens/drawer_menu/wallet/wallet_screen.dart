@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
+import 'package:step_app/logger/app_logger.dart';
 import 'package:step_app/screens/drawer_menu/wallet/wallet_controller.dart';
 import 'package:step_app/screens/drawer_menu/wallet/wallet_widget.dart';
 import 'package:step_app/utilities/color_utility.dart';
@@ -24,7 +25,7 @@ class WalletScreen extends StatelessWidget {
                 child: Padding(
                     padding: EdgeInsets.all(8.w),
                     child: Obx(() => Column(
-                            crossAxisAlignment: CrossAxisAlignment.center,
+                            crossAxisAlignment: CrossAxisAlignment.start,
                             children: [
                               sizedboxheight(10),
                               stepmintBalanceWalletContainer(controller),
@@ -60,30 +61,25 @@ class WalletScreen extends StatelessWidget {
                                 ),
                               ),
                               sizedboxheight(24.h),
-                              Container(
-                                width: getWidth(),
-                                padding: EdgeInsets.all(8.sp),
-                                decoration: BoxDecoration(
-                                  gradient: LinearGradient(
-                                      colors: ColorUtility
-                                          .borderButtonColor20opacity),
-                                  borderRadius: BorderRadius.circular(6.sp),
-                                ),
-                                child: Text(
-                                  "Statistics",
-                                  textAlign: TextAlign.center,
-                                  style: StyleUtility.ts16white400SoroFBF8FF,
-                                ),
+                             Text(
+                                "Statistics",
+                                style: StyleUtility.soraBoldFBF8FFTextStyle
+                                    .copyWith(fontSize: 16.sp),
                               ),
                               sizedboxheight(15.h),
                               SingleChildScrollView(
                                 scrollDirection: Axis.horizontal,
                                 child: Row(
                                   children: [
-                                    statics(
-                                        "${controller.walletStatisticsMap.value.stepReward} MNT",
-                                        "Step Reward",
-                                        1),
+                                    InkWell(
+                                      onTap: (){
+                                        AppLogger.logD( "${controller.walletStatisticsMap.value.stepReward} MNT");
+                                      },
+                                      child: statics(
+                                          "${controller.walletStatisticsMap.value.stepReward} MNT",
+                                          "Step Reward",
+                                          1),
+                                    ),
                                     sizedboxWidth(5),
                                     statics(
                                         deviceTypeIsIos()
@@ -101,6 +97,15 @@ class WalletScreen extends StatelessWidget {
                                        // "Total Matching\nBonus",
                                         "Total Community\nRewards",
                                         3),
+                                    sizedboxWidth(5),
+                                    statics(
+                                        deviceTypeIsIos()
+                                            ? controller.walletStatisticsMap
+                                                .value.matchingAmount
+                                            : "\$${controller.walletStatisticsMap.value.matchingAmount}",
+                                       // "Total Matching\nBonus",
+                                        "Walker Loyalty\nRewars",
+                                        4),
                                     sizedboxWidth(5),
                                   ],
                                 ),

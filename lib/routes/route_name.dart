@@ -48,6 +48,10 @@ class RouteName {
   static const String ticketSupportTermConditionWebViewScreen = "/webViewScreenTicketTermsCondition";
   static const String nftDetailTermConditionWebViewScreen = "/nftDetailTermConditionWebViewScreen";
 
+/////////////////////////////packageRenewal
+
+  static const String alphaPackageScreen = "/AlphapackageScreen";
+
   // phase 2
   static const String loginScreen = "/LoginScreen";
   static const String forgotPasswordScreen = "/forgotPasswordScreen";

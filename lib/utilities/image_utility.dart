@@ -123,6 +123,7 @@ class ImageUtility {
   static const String stepMintLogoText =
       'assets/images/step_mint_logo_text.png';
   static String successImage = 'assets/images/success_image.png';
+ static String staticsBgImg = 'assets/images/statics_bg_img.png';
 
 ////icons
   static const String notificationIcon = 'assets/icons/notification_icon.png';

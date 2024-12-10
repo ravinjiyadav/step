@@ -59,6 +59,12 @@ class ColorUtility {
     ColorUtility.colorF00EFB.withOpacity(0.20),
   ];
 
+   static List<Color> gradientColor80DADE5E55E4 = [
+    ColorUtility.color5E55E4,
+    ColorUtility.color80DADE,
+
+  ];
+
   static const Color bgColor = Color(0xFF0E0E0F);
   static const Color whiteColor = Colors.white;
   static const Color color53CFD2 = Color(0xFF53CFD2);
@@ -91,6 +97,9 @@ class ColorUtility {
   static const Color color7D7D7D = Color(0xFF7D7D7D);
   static const Color color787880 = Color(0xFF787880);
   static const Color colorFFEE58 = Color(0xFFFFDE00);
+  static const Color color151515 = Color(0xFF151515);
+  static const Color color5E55E4 = Color(0xFF5E55E4);
+  static const Color color80DADE = Color(0xFF80DADE);
 
   static Color borderColor = Colors.grey.withOpacity(0.5);
 

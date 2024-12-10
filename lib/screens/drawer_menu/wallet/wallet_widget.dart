@@ -66,50 +66,52 @@ Widget stepmintBalanceWalletContainer(WalletController controller) {
               )),
             ],
           ),
-          userController.userData.value.bnbAddress != "" ?
-          Padding(
-            padding: const EdgeInsets.all(8.0),
-            child: Row(
-              children: [
-                Expanded(
-                  child: Text(
-                    // userController.userData.value.bnbAddress,
-                    getFormattedText(userController.userData.value.bnbAddress),
+          userController.userData.value.bnbAddress != ""
+              ? Padding(
+                  padding: const EdgeInsets.all(8.0),
+                  child: Row(
+                    children: [
+                      Expanded(
+                        child: Text(
+                          // userController.userData.value.bnbAddress,
+                          getFormattedText(
+                              userController.userData.value.bnbAddress),
 
-                    style: StyleUtility.ts14white400Soro.copyWith(),
-                  ),
-                ),
-                sizedboxWidth(50),
-                GestureDetector(
-                    onTap: () {
-                      Clipboard.setData(ClipboardData(
-                        text: userController.userData.value.bnbAddress,
-                      ));
-                      CommonMethod.showSuccessToast(
-                          msg:
-                              '${userController.userData.value.bnbAddress} Copied');
-                    },
-                    child: Container(
-                      width: 38.w,
-                      height: 32.h,
-                      alignment: Alignment.center,
-                      decoration: BoxDecoration(
-                          borderRadius: BorderRadius.circular(8.0),
-                          color: ColorUtility.colorE8E8E8),
-                      child: SizedBox(
-                        width: 16,
-                        height: 16,
-                        child: Image.asset(
-                          ImageUtility.copy,
-                          color: Colors.black,
+                          style: StyleUtility.ts14white400Soro.copyWith(),
                         ),
                       ),
-                    ))
-              ],
-            ),
-          ):SizedBox(
-            height: 20.h,
-          ),
+                      sizedboxWidth(50),
+                      GestureDetector(
+                          onTap: () {
+                            Clipboard.setData(ClipboardData(
+                              text: userController.userData.value.bnbAddress,
+                            ));
+                            CommonMethod.showSuccessToast(
+                                msg:
+                                    '${userController.userData.value.bnbAddress} Copied');
+                          },
+                          child: Container(
+                            width: 38.w,
+                            height: 32.h,
+                            alignment: Alignment.center,
+                            decoration: BoxDecoration(
+                                borderRadius: BorderRadius.circular(8.0),
+                                color: ColorUtility.colorE8E8E8),
+                            child: SizedBox(
+                              width: 16,
+                              height: 16,
+                              child: Image.asset(
+                                ImageUtility.copy,
+                                color: Colors.black,
+                              ),
+                            ),
+                          ))
+                    ],
+                  ),
+                )
+              : SizedBox(
+                  height: 20.h,
+                ),
           sizedboxheight(10),
           Row(
             mainAxisAlignment: MainAxisAlignment.start,
@@ -326,7 +328,8 @@ Widget statics(text, buttonText, index) {
     height: 109.h,
     padding: EdgeInsets.all(20.w),
     decoration: BoxDecoration(
-      color: ColorUtility.colorFFFFF,
+      image: DecorationImage(
+          image: ExactAssetImage(ImageUtility.staticsBgImg), fit: BoxFit.cover),
       borderRadius: BorderRadius.circular(8.0),
     ),
     child: Column(
@@ -334,14 +337,16 @@ Widget statics(text, buttonText, index) {
       crossAxisAlignment: CrossAxisAlignment.center,
       children: [
         Text(text,
-            style: StyleUtility.ts14white400Soro.copyWith(
-                color: ColorUtility.color0D0D0E, fontWeight: FontWeight.w700)),
+            style: StyleUtility.soraBoldFBF8FFTextStyle.copyWith(
+                fontSize: 12.sp,
+                color: ColorUtility.colorFBF8FF,
+                fontWeight: FontWeight.w700)),
         Text(
           index == 3 ? '$buttonText' : buttonText,
           textAlign: TextAlign.center,
           style: StyleUtility.soraRegularWhiteTextStyle.copyWith(
               fontSize: TextSizeUtility.textSize14.sp,
-              color: ColorUtility.color0D0D0E),
+              color: ColorUtility.color999999),
         ),
       ],
     ),
@@ -356,10 +361,16 @@ Widget recentPurchase(WalletController controller) {
         width: getWidth(),
         padding: EdgeInsets.all(8.sp),
         decoration: BoxDecoration(
-          gradient:
-              LinearGradient(colors: ColorUtility.borderButtonColor20opacity),
-          borderRadius: BorderRadius.circular(6.sp),
-        ),
+            border: Border(
+          bottom: BorderSide(
+            color: ColorUtility.color999999.withOpacity(0.25),
+            width: 1.0,
+          ),
+          top: BorderSide(
+            color: ColorUtility.color999999.withOpacity(0.25),
+            width: 1.0,
+          ),
+        )),
         child: Text(
           "Wallet History",
           textAlign: TextAlign.center,
@@ -379,207 +390,238 @@ Widget recentPurchase(WalletController controller) {
                     WalletHistoryDepoWithModel data =
                         controller.walletHistoryDepoWithList[i];
                     return Container(
-                      // height: 208,
-                      padding: EdgeInsets.all(8.0),
                       margin: EdgeInsets.only(top: 20.0),
                       decoration: BoxDecoration(
-                          border:
-                              Border.all(color: Colors.white.withOpacity(0.2)),
-                          borderRadius: BorderRadius.circular(8.0),
-                          gradient: LinearGradient(
-                              colors: ColorUtility.borderButtonColor)),
+                        // border: Border.all(color: ColorUtility.color151515),
+                        color: ColorUtility.color151515,
+                        borderRadius: BorderRadius.circular(8.0),
+                      ),
                       child: Column(
                         children: [
-                          Row(
-                            mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                            children: [
-                              Column(
-                                crossAxisAlignment: CrossAxisAlignment.start,
-                                children: [
-                                  Text(
-                                    "Amount",
-                                    style: StyleUtility
-                                        .soraRegular2F3034TextStyle
-                                        .copyWith(
-                                            color: ColorUtility.color999999,
-                                            fontSize:
-                                                TextSizeUtility.textSize12.sp),
-                                  ),
-                                  SizedBox(
-                                    height: 7.h,
-                                  ),
-                                  Text(
-                                    "${data.usdAmount} MNT",
-                                    style: StyleUtility
-                                        .soraRegular2F3034TextStyle
-                                        .copyWith(
-                                            color: ColorUtility.colorFBF8FF,
-                                            fontSize:
-                                                TextSizeUtility.textSize14.sp),
-                                  ),
-                                ],
-                              ),
-                              Column(
-                                crossAxisAlignment: CrossAxisAlignment.end,
-                                children: [
-                                  Text(
-                                    "Type",
-                                    style: StyleUtility
-                                        .soraRegular2F3034TextStyle
-                                        .copyWith(
-                                            color: ColorUtility.color999999,
-                                            fontSize:
-                                                TextSizeUtility.textSize12.sp),
-                                  ),
-                                  SizedBox(
-                                    height: 7.h,
-                                  ),
-                                  Text(
-                                    data.txnType,
-                                    style: StyleUtility
-                                        .soraRegular2F3034TextStyle
-                                        .copyWith(
-                                            color: ColorUtility.colorFBF8FF,
-                                            fontSize:
-                                                TextSizeUtility.textSize14.sp),
-                                  ),
-                                ],
-                              )
-                            ],
+                          Container(
+                            height: 24.h,
+                            padding: EdgeInsets.symmetric(
+                              horizontal: 10.w,
+                            ),
+                            alignment: Alignment.center,
+                            decoration: BoxDecoration(
+                                borderRadius: BorderRadius.only(
+                                  topRight: Radius.circular(8.w),
+                                  topLeft: Radius.circular(8.w),
+                                ),
+                                gradient: LinearGradient(
+                                    colors: ColorUtility.borderColor30opacity)),
+                            child: Row(
+                              children: [
+                                Text(
+                                  "Type",
+                                  style: StyleUtility.soraRegular2F3034TextStyle
+                                      .copyWith(
+                                          color: ColorUtility.color999999,
+                                          fontSize:
+                                              TextSizeUtility.textSize10.sp),
+                                ),
+                                SizedBox(
+                                  width: 7.w,
+                                ),
+                                Text(
+                                  data.txnType,
+                                  style: StyleUtility.soraRegular2F3034TextStyle
+                                      .copyWith(
+                                          color: ColorUtility.colorFBF8FF,
+                                          fontSize:
+                                              TextSizeUtility.textSize10.sp),
+                                )
+                              ],
+                            ),
                           ),
-                          Divider(
-                            color: ColorUtility.color999999.withOpacity(0.20),
+                          Padding(
+                            padding: EdgeInsets.all(8.w),
+                            child: Row(
+                              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                              children: [
+                                Column(
+                                  crossAxisAlignment: CrossAxisAlignment.start,
+                                  children: [
+                                    Text(
+                                      "Requested date",
+                                      style: StyleUtility
+                                          .soraRegular2F3034TextStyle
+                                          .copyWith(
+                                              color: ColorUtility.color999999,
+                                              fontSize: TextSizeUtility
+                                                  .textSize10.sp),
+                                    ),
+                                    SizedBox(
+                                      height: 2.h,
+                                    ),
+                                    Text(
+                                      data.requestDate,
+                                      style: StyleUtility
+                                          .soraRegular2F3034TextStyle
+                                          .copyWith(
+                                              color: ColorUtility.colorFBF8FF,
+                                              fontSize: TextSizeUtility
+                                                  .textSize12.sp),
+                                    ),
+                                  ],
+                                ),
+                                // data.status.toLowerCase() == 'rejected'
+                                //     ||
+                                //             data.status.toLowerCase() == 'pending'
+                                //     ? Container()
+                                //     :
+                                Column(
+                                  crossAxisAlignment: CrossAxisAlignment.start,
+                                  children: [
+                                    Text(
+                                      "Approved date",
+                                      style: StyleUtility
+                                          .soraRegular2F3034TextStyle
+                                          .copyWith(
+                                              color: ColorUtility.color999999,
+                                              fontSize: TextSizeUtility
+                                                  .textSize10.sp),
+                                    ),
+                                    SizedBox(
+                                      height: 7.h,
+                                    ),
+                                    Text(
+                                      data.status.toLowerCase() == 'rejected' ||
+                                              data.status.toLowerCase() ==
+                                                  'pending'
+                                          ? "NA"
+                                          : data.approvedDate,
+                                      style: StyleUtility
+                                          .soraRegular2F3034TextStyle
+                                          .copyWith(
+                                              color: ColorUtility.colorFBF8FF,
+                                              fontSize: TextSizeUtility
+                                                  .textSize12.sp),
+                                    )
+                                  ],
+                                ),
+                                Column(
+                                  crossAxisAlignment: CrossAxisAlignment.end,
+                                  children: [
+                                    Text(
+                                      "Status",
+                                      style: StyleUtility
+                                          .soraRegular2F3034TextStyle
+                                          .copyWith(
+                                              color: ColorUtility.color999999,
+                                              fontSize: TextSizeUtility
+                                                  .textSize12.sp),
+                                    ),
+                                    SizedBox(
+                                      height: 7.h,
+                                    ),
+                                    Text(
+                                      data.status,
+                                      style: StyleUtility
+                                          .soraRegular2F3034TextStyle
+                                          .copyWith(
+                                              color: data.status == "Approved"
+                                                  ? ColorUtility.color20CA3B
+                                                  : data.status == "Pending"
+                                                      ? ColorUtility.colorFFEE58
+                                                      : ColorUtility
+                                                          .colorFC2E2E,
+                                              fontSize: TextSizeUtility
+                                                  .textSize12.sp),
+                                    ),
+                                  ],
+                                ),
+                              ],
+                            ),
                           ),
-                          Row(
-                            mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                            children: [
-                              Column(
-                                crossAxisAlignment: CrossAxisAlignment.start,
-                                children: [
-                                  Text(
-                                    "Requested date",
-                                    style: StyleUtility
-                                        .soraRegular2F3034TextStyle
-                                        .copyWith(
-                                            color: ColorUtility.color999999,
-                                            fontSize:
-                                                TextSizeUtility.textSize12.sp),
-                                  ),
-                                  SizedBox(
-                                    height: 7.h,
-                                  ),
-                                  Text(
-                                    data.requestDate,
-                                    style: StyleUtility
-                                        .soraRegular2F3034TextStyle
-                                        .copyWith(
-                                            color: ColorUtility.colorFBF8FF,
-                                            fontSize:
-                                                TextSizeUtility.textSize14.sp),
-                                  ),
-                                ],
-                              ),
-                              // data.status.toLowerCase() == 'rejected'
-                              //     ||
-                              //             data.status.toLowerCase() == 'pending'
-                              //     ? Container()
-                              //     :
-                              Column(
-                                crossAxisAlignment: CrossAxisAlignment.end,
-                                children: [
-                                  Text(
-                                    "Approve date",
-                                    style: StyleUtility
-                                        .soraRegular2F3034TextStyle
-                                        .copyWith(
-                                            color: ColorUtility.color999999,
-                                            fontSize:
-                                                TextSizeUtility.textSize12.sp),
-                                  ),
-                                  SizedBox(
-                                    height: 7.h,
-                                  ),
-                                  Text(
-                                    data.status.toLowerCase() == 'rejected' ||
-                                            data.status.toLowerCase() ==
-                                                'pending'
-                                        ? "NA"
-                                        : data.approvedDate,
-                                    style: StyleUtility
-                                        .soraRegular2F3034TextStyle
-                                        .copyWith(
-                                            color: ColorUtility.colorFBF8FF,
-                                            fontSize:
-                                                TextSizeUtility.textSize14.sp),
-                                  )
-                                ],
-                              )
-                            ],
+                          Padding(
+                            padding: EdgeInsets.only(
+                                right: 8.w, bottom: 8.w, left: 8.w),
+                            child: Row(
+                              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                              children: [
+                                Column(
+                                  crossAxisAlignment: CrossAxisAlignment.start,
+                                  children: [
+                                    Text(
+                                      "Requested Time",
+                                      style: StyleUtility
+                                          .soraRegular2F3034TextStyle
+                                          .copyWith(
+                                              color: ColorUtility.color999999,
+                                              fontSize: TextSizeUtility
+                                                  .textSize10.sp),
+                                    ),
+                                    SizedBox(
+                                      height: 2.h,
+                                    ),
+                                    Text(
+                                      data.requestDate,
+                                      style: StyleUtility
+                                          .soraRegular2F3034TextStyle
+                                          .copyWith(
+                                              color: ColorUtility.colorFBF8FF,
+                                              fontSize: TextSizeUtility
+                                                  .textSize12.sp),
+                                    ),
+                                  ],
+                                ),
+                                Column(
+                                  crossAxisAlignment: CrossAxisAlignment.start,
+                                  children: [
+                                    Text(
+                                      "Approved Time",
+                                      style: StyleUtility
+                                          .soraRegular2F3034TextStyle
+                                          .copyWith(
+                                              color: ColorUtility.color999999,
+                                              fontSize: TextSizeUtility
+                                                  .textSize10.sp),
+                                    ),
+                                    SizedBox(
+                                      height: 2.h,
+                                    ),
+                                    Text(
+                                      data.requestDate,
+                                      style: StyleUtility
+                                          .soraRegular2F3034TextStyle
+                                          .copyWith(
+                                              color: ColorUtility.colorFBF8FF,
+                                              fontSize: TextSizeUtility
+                                                  .textSize12.sp),
+                                    ),
+                                  ],
+                                ),
+                                Column(
+                                  crossAxisAlignment: CrossAxisAlignment.end,
+                                  children: [
+                                    Text(
+                                      "Amount",
+                                      style: StyleUtility
+                                          .soraRegular2F3034TextStyle
+                                          .copyWith(
+                                              color: ColorUtility.color999999,
+                                              fontSize: TextSizeUtility
+                                                  .textSize10.sp),
+                                    ),
+                                    SizedBox(
+                                      height: 7.h,
+                                    ),
+                                    Text(
+                                      "${data.usdAmount} MNT",
+                                      style: StyleUtility
+                                          .soraRegular2F3034TextStyle
+                                          .copyWith(
+                                              color: ColorUtility.colorFBF8FF,
+                                              fontSize: TextSizeUtility
+                                                  .textSize12.sp),
+                                    ),
+                                  ],
+                                ),
+                              ],
+                            ),
                           ),
-                          Divider(
-                            color: ColorUtility.color999999.withOpacity(0.20),
-                          ),
-                          Row(
-                            mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                            children: [
-                              Column(
-                                crossAxisAlignment: CrossAxisAlignment.start,
-                                children: [
-                                  Text(
-                                    "Status",
-                                    style: StyleUtility
-                                        .soraRegular2F3034TextStyle
-                                        .copyWith(
-                                            color: ColorUtility.color999999,
-                                            fontSize:
-                                                TextSizeUtility.textSize12.sp),
-                                  ),
-                                  SizedBox(
-                                    height: 7.h,
-                                  ),
-                                  Text(
-                                    data.status,
-                                    style: StyleUtility
-                                        .soraRegular2F3034TextStyle
-                                        .copyWith(
-                                            color: data.status == "Approved"
-                                                ? ColorUtility.color20CA3B
-                                                : data.status == "Pending"
-                                                    ? ColorUtility.colorFFEE58
-                                                    : ColorUtility.colorFC2E2E,
-                                            fontSize:
-                                                TextSizeUtility.textSize14.sp),
-                                  ),
-                                ],
-                              ),
-                              // Column(
-                              //   crossAxisAlignment: CrossAxisAlignment.end,
-                              //   children: [
-                              //     Text(
-                              //       "Wallet Type",
-                              //       style: StyleUtility
-                              //           .soraRegular2F3034TextStyle
-                              //           .copyWith(
-                              //               color: ColorUtility.color999999,
-                              //               fontSize:
-                              //                   TextSizeUtility.textSize12.sp),
-                              //     ),
-                              //     Text(
-                              //       data.withdrawType,
-                              //       style: StyleUtility
-                              //           .soraRegular2F3034TextStyle
-                              //           .copyWith(
-                              //               color: ColorUtility.colorFBF8FF,
-                              //               fontSize:
-                              //                   TextSizeUtility.textSize14.sp),
-                              //     ),
-                              //   ],
-                              // )
-                            ],
-                          ),
-                          Divider(
-                            color: ColorUtility.color999999.withOpacity(0.20),
-                          )
                         ],
                       ),
                     );

@@ -1,5 +1,6 @@
 // ignore_for_file: prefer_const_constructors
 import 'package:get/get.dart';
+import 'package:step_app/bindings/alpha_package_bindings.dart';
 import 'package:step_app/bindings/bottom_nav_bar_binding.dart';
 import 'package:step_app/bindings/challenger_ground_binding.dart';
 import 'package:step_app/bindings/chat_bindings.dart';
@@ -47,8 +48,9 @@ import 'package:step_app/screens/challenger_ground/challenger_ground_screen/chal
 import 'package:step_app/screens/challenger_ground/challenger_ground_screen/challenger_ground_detail_screen/joined_challenger_detail_screen/view_team_performance_screen/view_team_performance_screen.dart';
 import 'package:step_app/screens/challenger_ground/challenger_ground_screen/challenger_ground_detail_screen/ongoing_challenger_detail_screen/ongoing_challenge_detail_screen.dart';
 import 'package:step_app/screens/challenger_ground/challenger_ground_screen/challenger_ground_screen.dart';
-import 'package:step_app/screens/drawer_menu/Subsciption/subscription_page.dart';
-import 'package:step_app/screens/drawer_menu/Subsciption/subscription_term_condition_screen.dart';
+import 'package:step_app/screens/drawer_menu/alpha_package/alpha_package_screen.dart';
+import 'package:step_app/screens/drawer_menu/subsciption/subscription_page.dart';
+import 'package:step_app/screens/drawer_menu/subsciption/subscription_term_condition_screen.dart';
 import 'package:step_app/screens/drawer_menu/buyYouFitnessAccessories/buy_you_fitness_accessories_screen.dart';
 import 'package:step_app/screens/drawer_menu/community/community_screen.dart';
 import 'package:step_app/screens/drawer_menu/consultDietition/consult_dietition_screen.dart';
@@ -160,8 +162,6 @@ class Routes {
     //   showCupertinoParallax: true,
     // ),
 
-
-
     GetPage(
       name: RouteName.termConditionSignupWebViewScreen,
       page: () => WebViewScreen(),
@@ -198,9 +198,6 @@ class Routes {
       binding: WebViewBinding(PageType.nftDetailTermConditionWebViewScreen),
       showCupertinoParallax: true,
     ),
-
-
-
 
     GetPage(
       name: RouteName.rewardLevelShow,
@@ -408,8 +405,6 @@ class Routes {
       showCupertinoParallax: true,
     ),
 
-
-
     // phase 2
     GetPage(
       name: RouteName.loginScreen,
@@ -504,6 +499,12 @@ class Routes {
       name: RouteName.appRatingReviewScreen,
       page: () => ReviewRatingScreen(),
       binding: ReviewRatingBindings(),
+      popGesture: true,
+    ),
+    GetPage(
+      name: RouteName.alphaPackageScreen,
+      page: () => AlphaPackageScreen(),
+      binding: AlphaPackageBindings(),
       popGesture: true,
     ),
   ];
@@ -683,12 +684,10 @@ class Routes {
     });
   }
 
-
   static Future<dynamic> otpEnterForVerifyScreen(String emailEnter) async {
     return await Get.toNamed(RouteName.otpEnterForVerifyScreen,
         arguments: {"emailEnter": emailEnter});
   }
-
 
 
   //phase 2
@@ -783,5 +782,8 @@ class Routes {
     );
   }
 
-
+  /////PackageRenewal
+  static Future<void> alphaPackageScreen() async {
+    return await Get.toNamed(RouteName.alphaPackageScreen);
+  }
 }

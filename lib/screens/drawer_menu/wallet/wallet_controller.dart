@@ -40,6 +40,7 @@ class WalletController extends GetxController {
 
     if (res["success"]) {
       walletStatisticsMap = WalletStatisticsModel.fromMap(res["data"] ?? {});
+      AppLogger.logD("walletStatisticsMap $walletStatisticsMap");
     }
 
     this.walletStatisticsMap.value = walletStatisticsMap;
