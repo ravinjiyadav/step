@@ -18,6 +18,12 @@ import 'package:step_app/widgets/snakbar_toast.dart';
 import 'package:url_launcher/url_launcher_string.dart';
 import 'package:device_info_plus/device_info_plus.dart';
 
+int daysBetween(DateTime from, DateTime to) {
+  from = DateTime(from.year, from.month, from.day);
+  to = DateTime(to.year, to.month, to.day);
+  return (to.difference(from).inHours / 24).round();
+}
+
 double getWidth([double size = 1.0]) {
   return Get.width * size;
 }
@@ -55,7 +61,7 @@ BorderRadius borderRadiuscircular(var radius) {
 
 printDebugCustom(dynamic text) {
   if (kDebugMode) {
-   print("printVk --> $text");
+    print("printVk --> $text");
   }
 }
 
@@ -94,12 +100,11 @@ String hourMinReadFormate(int minutes) {
 String convertMinutesToHoursAndMinutes(int totalMinutes) {
   int hours = totalMinutes ~/ 60; // Get the whole number of hours
   int minutes = totalMinutes % 60; // Get the remaining minutes
-  if(hours == 0){
+  if (hours == 0) {
     return '$minutes minute${minutes == 1 ? '' : 's'}';
   }
   return '$hours hour${hours == 1 ? '' : 's'} $minutes minute${minutes == 1 ? '' : 's'}';
 }
-
 
 String base64StringEncode(String str) {
   var bytes = utf8.encode(str);
@@ -287,8 +292,8 @@ Future<void> launchUrlBrowser(String url) async {
 
 /// device info
 bool deviceTypeIsIos() {
-  return Platform.isAndroid ? false : true;
-  // return true;
+  // return Platform.isAndroid ? false : true;
+  return true;
 }
 
 Future<int> deviceVersionAndroid() async {

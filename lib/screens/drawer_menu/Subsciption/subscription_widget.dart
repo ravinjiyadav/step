@@ -6,6 +6,7 @@ import 'package:flutter/widgets.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
 import 'package:get/get_state_manager/get_state_manager.dart';
+import 'package:intl/intl.dart';
 import 'package:step_app/logger/app_logger.dart';
 import 'package:step_app/models/my_subscription_plan.dart';
 import 'package:step_app/networking/dio_api.dart';
@@ -88,6 +89,17 @@ Widget subscriptionWidget(
               children:
                   packageList.map((MyplanSubscription mySubscriptionModel) {
                 var capacity1 = double.parse(mySubscriptionModel.capacity);
+
+                // ****************Calculation in expiry date*****///
+                final dateFormat = DateFormat("dd-MMM-yyyy");
+
+                // Parse the custom date strings
+                DateTime dt1 = dateFormat.parse(mySubscriptionModel.expiryDate);
+                DateTime dt2 = DateTime.now(); // Use the current date and time
+
+                Duration difference = dt1.difference(dt2);
+                var differenceInDays = difference.inDays;
+
                 return Container(
                   width: getWidth(),
                   decoration: BoxDecoration(
@@ -104,29 +116,33 @@ Widget subscriptionWidget(
                           SizedBox(
                             width: 20.w,
                           ),
-                          InkWell(
-                            onTap: () {
-                              Routes.alphaPackageScreen();
-                            },
-                            child: Align(
-                              alignment: Alignment.centerLeft,
-                              child: Container(
-                                padding: EdgeInsets.symmetric(
-                                    horizontal: 10.w, vertical: 3.h),
-                                alignment: Alignment.center,
-                                decoration: BoxDecoration(
+                          Align(
+                            alignment: Alignment.centerLeft,
+                            child: Container(
+                              padding: EdgeInsets.symmetric(
+                                  horizontal: 10.w, vertical: 3.h),
+                              alignment: Alignment.center,
+                              decoration: BoxDecoration(
                                   borderRadius: BorderRadius.only(
                                     topRight: Radius.circular(12.w),
                                     bottomLeft: Radius.circular(12.w),
                                   ),
-                                  gradient: const LinearGradient(
-                                      colors: ColorUtility.blueGradientColor),
-                                ),
-                                child: Text(
-                                  "Subscribed",
-                                  style: StyleUtility.soraBoldFFFFFTextStyle
-                                      .copyWith(fontSize: 12.sp),
-                                ),
+                                  gradient: differenceInDays <= 30
+                                      ? LinearGradient(colors: [
+                                          ColorUtility.colorFC2E2E
+                                              .withOpacity(0.50),
+                                          ColorUtility.colorFC2E2E
+                                              .withOpacity(0.50),
+                                        ])
+                                      : const LinearGradient(
+                                          colors: ColorUtility
+                                              .blueGradientColor)),
+                              child: Text(
+                                differenceInDays <= 30
+                                    ? "Expire in ${differenceInDays.toString()} Days"
+                                    : "Subscribed",
+                                style: StyleUtility.soraBoldFFFFFTextStyle
+                                    .copyWith(fontSize: 12.sp),
                               ),
                             ),
                           ),
@@ -349,11 +365,14 @@ Widget subscriptionWidget(
                                                 "Minting Status",
                                                 mySubscriptionModel.trxHash,
                                                 isCopy: true),
-
-                                            ///////////For Renew
-                                            // renewNowBtn()
                                           ],
                                         )
+                                      : Container(),
+                                  sizedboxheight(12.h),
+
+                                  ///////////For Renew
+                                  mySubscriptionModel.isFirstPlan == 1
+                                      ? renewNowBtn()
                                       : Container(),
                                   sizedboxheight(12.h),
                                   deviceTypeIsIos() ||
@@ -632,17 +651,19 @@ Widget subscriptionWidget(
 
 Widget renewNowBtn() {
   return GestureDetector(
-    onTap: () {},
+    onTap: () {
+      Routes.alphaPackageScreen();
+    },
     child: Container(
       alignment: Alignment.center,
-      height: 38.h,
+      height: 48.h,
       decoration: BoxDecoration(
           borderRadius: BorderRadius.circular(8.r),
           color: ColorUtility.color20CA3B),
       child: Text(
-        "View team performance",
+        "Renew Now",
         style: StyleUtility.soraSemiBoldFBF8FFTextStyle
-            .copyWith(fontSize: 16.sp, color: ColorUtility.color0D0D0E),
+            .copyWith(fontSize: 16.sp, color: ColorUtility.colorFBF8FF),
       ),
     ),
   );
