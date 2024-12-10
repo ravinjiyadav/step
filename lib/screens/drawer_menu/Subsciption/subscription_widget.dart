@@ -127,7 +127,7 @@ Widget subscriptionWidget(
                                     topRight: Radius.circular(12.w),
                                     bottomLeft: Radius.circular(12.w),
                                   ),
-                                  gradient: differenceInDays <= 30 
+                                  gradient: differenceInDays <= 30
                                       ? LinearGradient(colors: [
                                           ColorUtility.colorFC2E2E
                                               .withOpacity(0.50),
@@ -232,7 +232,7 @@ Widget subscriptionWidget(
                                     Row(
                                       children: [
                                         Text(
-                                          "Validity : ",
+                                          "DaysLeft : ",
                                           style: StyleUtility
                                               .soraSemiBoldFBF8FFTextStyle
                                               .copyWith(
@@ -242,7 +242,7 @@ Widget subscriptionWidget(
                                                       .withOpacity(0.50)),
                                         ),
                                         Text(
-                                          "1 Year",
+                                          "$differenceInDays Days",
                                           style: StyleUtility
                                               .soraSemiBoldFBF8FFTextStyle
                                               .copyWith(
