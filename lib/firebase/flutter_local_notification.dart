@@ -33,7 +33,7 @@ class LocalNotificationService {
 
         final NotificationDetails notificationDetails = NotificationDetails(
           android: AndroidNotificationDetails(
-              'propertynuchannelId', 'propertynu_notification_channel',
+              'stepmintchannelId', 'stepmint_notification_channel',
               importance: Importance.high,
               priority: Priority.high,
               playSound: true),
