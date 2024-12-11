@@ -17,7 +17,7 @@ class NftPackagesController extends GetxController {
   }
 
   RxList<NftPackageModel> packageListBasic = <NftPackageModel>[].obs;
-  RxList<NftPackageModel> packageListLimitedEdition = <NftPackageModel>[].obs;
+//  RxList<NftPackageModel> packageListLimitedEdition = <NftPackageModel>[].obs;
   Future<void> getNftPackageListApi() async {
     isLoading.value = true;
 
@@ -30,17 +30,20 @@ class NftPackagesController extends GetxController {
       final List data = res["data"] ?? [];
 
       for (Map d in data) {
-        int editionTypeId = d['editionTypeId'] ?? 0;
-        if (editionTypeId == 1) {
-          packageListBasic.add(NftPackageModel.fromMap(d));
-        } else if (editionTypeId == 2) {
-          packageListLimitedEdition.add(NftPackageModel.fromMap(d));
-        }
+
+        packageListBasic.add(NftPackageModel.fromMap(d));
+
+        // int editionTypeId = d['editionTypeId'] ?? 0;
+        // if (editionTypeId == 1) {
+        //   packageListBasic.add(NftPackageModel.fromMap(d));
+        // } else if (editionTypeId == 2) {
+        //   packageListLimitedEdition.add(NftPackageModel.fromMap(d));
+        // }
       }
     }
 
     this.packageListBasic.assignAll(packageListBasic);
-    this.packageListLimitedEdition.assignAll(packageListLimitedEdition);
+   // this.packageListLimitedEdition.assignAll(packageListLimitedEdition);
 
     isLoading.value = false;
   }
@@ -51,6 +54,6 @@ class NftPackagesController extends GetxController {
     isLoading.close();
     tabCurrentIndex.close();
     packageListBasic.close();
-    packageListLimitedEdition.close();
+  //  packageListLimitedEdition.close();
   }
 }

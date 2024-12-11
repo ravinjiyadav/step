@@ -16,13 +16,20 @@ class NftPackagesScreen extends StatelessWidget with NFTWidgets {
       body: Obx(() => controller.isLoading.value
           ? circleProgressIndCustom()
           : Column(
+
               children: [
-                sizedboxheight(16),
-                tabbarCustomNFT(controller),
+               // sizedboxheight(16),
+               Container(
+                 width: double.infinity,
+               ),
+
+               // tabbarCustomNFT(controller),
                 sizedboxheight(24),
-                tabViewWidgetNFT(controller.tabCurrentIndex.value == 0
-                    ? controller.packageListBasic
-                    : controller.packageListLimitedEdition)
+                // tabViewWidgetNFT(controller.tabCurrentIndex.value == 0
+                //     ? controller.packageListBasic
+                //     : controller.packageListLimitedEdition)
+
+                tabViewWidgetNFT(controller.packageListBasic)
               ],
             )),
     );
