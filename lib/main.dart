@@ -31,9 +31,8 @@ void main() async {
 
   await Permission.notification.request();
   await initializeService();
-
-  LocalNotificationService.initialize();
   FireBaseMessage.initFirebase();
+  LocalNotificationService.initialize();
   await SystemChrome.setPreferredOrientations([DeviceOrientation.portraitUp]);
   SystemChrome.setSystemUIOverlayStyle(SystemUiOverlayStyle(
       systemNavigationBarColor: Colors.black,
