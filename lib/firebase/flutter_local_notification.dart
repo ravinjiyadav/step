@@ -51,16 +51,3 @@ class LocalNotificationService {
     }
   }
 }
-
-//
-// RemoteMessage dummyMessage = RemoteMessage(
-//   notification: RemoteNotification(
-//     title: "Demo Notification",
-//     body: "This is a test notification",
-//   ),
-//   data: {"route": "/dummyRoute"},
-// );
-//
-// // Call the display method
-// AppLogger.logD(dummyMessage);
-// LocalNotificationService.display(dummyMessage);

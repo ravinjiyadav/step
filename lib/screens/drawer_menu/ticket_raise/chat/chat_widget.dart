@@ -5,6 +5,7 @@ import 'package:flutter_linkify/flutter_linkify.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
 import 'package:step_app/models/chat_message_model.dart';
+import 'package:step_app/routes/app_routes.dart';
 import 'package:step_app/screens/drawer_menu/ticket_raise/chat/chat_controller.dart';
 import 'package:step_app/utilities/color_utility.dart';
 import 'package:step_app/utilities/const_funtions.dart';
@@ -44,15 +45,20 @@ Widget messageViewBox(
                   //     : SizedBox(),
 
                   message.me == false && message.file != "" && message.isFile == 1
-                      ? Container(
-                          constraints: BoxConstraints(maxWidth: getWidth(0.8)),
-                          margin: EdgeInsets.only(
-                            bottom: 10.h,
-                          ),
-                          decoration: BoxDecoration(
-                              borderRadius: borderRadiuscircular(6.r)),
-                          child:
-                              cachedNetworkImageCustom(message.file, fit: true))
+                      ? GestureDetector(
+                    onTap: (){
+                      Routes.imageViewerScreen(message.file);
+                    },
+                        child: Container(
+                            constraints: BoxConstraints(maxWidth: getWidth(0.8)),
+                            margin: EdgeInsets.only(
+                              bottom: 10.h,
+                            ),
+                            decoration: BoxDecoration(
+                                borderRadius: borderRadiuscircular(6.r)),
+                            child:
+                                cachedNetworkImageCustom(message.file, fit: true)),
+                      )
                       : SizedBox(),
 
                   message.message != "" ?
