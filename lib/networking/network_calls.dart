@@ -105,7 +105,7 @@ class NetworkCalls {
         int baseUrl = 1}) async {
     Map res = {
       "success": false,
-      "msg": "Something went wrong, please try again later!!!",
+      "msg": "Something went wrong, please try again later.",
     };
 
     try {
@@ -166,7 +166,7 @@ class NetworkCalls {
         int baseUrl = 1}) async {
     Map res = {
       "success": false,
-      "msg": "Something went wrong, please try again later!!!",
+      "msg": "Something went wrong, please try again later!",
     };
 
     try {

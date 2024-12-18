@@ -341,7 +341,8 @@ class DashBoardScreenProvider extends ChangeNotifier {
         onFailure?.call(value.msg ?? "");
       }
     }).onError((error, stackTrace) {
-      onFailure?.call(error.toString());
+     // onFailure?.call(error.toString());
+      onFailure?.call("Something went wrong, please try again later.");
       AppLogger.logD("On Error onFailure call");
     });
 
