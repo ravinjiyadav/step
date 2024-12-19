@@ -55,7 +55,7 @@ class NetworkCalls {
         };
       }
       final Dio? dio =
-      baseUrl == 1 ? DioAPI.getDioInstance() : DioAPI.getDioInstance2();
+      baseUrl == 1 ? DioAPI.getDioInstance() : DioAPI.getDioInstance();
 
       final Response response = await dio!.get(
         path,
@@ -119,7 +119,7 @@ class NetworkCalls {
         };
       }
       final Dio? dio =
-      baseUrl == 1 ? DioAPI.getDioInstance() : DioAPI.getDioInstance2();
+      baseUrl == 1 ? DioAPI.getDioInstance() : DioAPI.getDioInstance();
       await Future.delayed(Duration(milliseconds: 50));
 
       final Response response = await dio!.post(
@@ -180,7 +180,7 @@ class NetworkCalls {
         };
       }
       final Dio? dio =
-      baseUrl == 1 ? DioAPI.getDioInstance() : DioAPI.getDioInstance2();
+      baseUrl == 1 ? DioAPI.getDioInstance() : DioAPI.getDioInstance();
       await Future.delayed(Duration(milliseconds: 50));
 
       final Response response = await dio!.put(
