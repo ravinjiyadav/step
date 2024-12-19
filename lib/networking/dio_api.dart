@@ -69,6 +69,9 @@ class DioAPI {
   static String plantermsandconditions =
       "https://stepsmints.espsofttechnologies.com/stepmint_freesignup/plantermsandconditions";
 
+  static String alphaPlanTermsConditions =
+      "https://stepsmints.espsofttechnologies.com/stepmint_freesignup/alphaplantermsandconditions";
+
   static String freeSignupTermConditionUrl =
       "https://stepsmints.espsofttechnologies.com/stepmint_freesignup/freesignupterms";
 

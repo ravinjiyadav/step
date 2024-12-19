@@ -47,6 +47,7 @@ class RouteName {
       "/webViewScreenPrivacyPolicy";
   static const String ticketSupportTermConditionWebViewScreen = "/webViewScreenTicketTermsCondition";
   static const String nftDetailTermConditionWebViewScreen = "/nftDetailTermConditionWebViewScreen";
+  static const String alphaNftTermConditionWebViewScreen = "/alphaNftTermConditionWebViewScreen";
 
 /////////////////////////////packageRenewal
 

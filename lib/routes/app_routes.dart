@@ -200,6 +200,14 @@ class Routes {
     ),
 
     GetPage(
+      name: RouteName.alphaNftTermConditionWebViewScreen,
+      page: () => WebViewScreen(),
+      popGesture: true,
+      binding: WebViewBinding(PageType.alphaNftTermConditionWebViewScreen),
+      showCupertinoParallax: true,
+    ),
+
+    GetPage(
       name: RouteName.rewardLevelShow,
       page: () => RewardLevelScreen(),
       popGesture: true,
@@ -610,6 +618,11 @@ class Routes {
   static Future<void> nftDetailTermConditionWebViewScreen() async {
     return await Get.toNamed(RouteName.nftDetailTermConditionWebViewScreen);
   }
+
+  static Future<void> alphaNftDetailTermConditionWebViewScreen() async {
+    return await Get.toNamed(RouteName.alphaNftTermConditionWebViewScreen);
+  }
+
 
   static Future<void> walletScreen() async {
     return await Get.toNamed(RouteName.walletScreen);

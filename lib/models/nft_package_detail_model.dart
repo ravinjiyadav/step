@@ -20,6 +20,7 @@ class NftPackageDetailModel {
   String _userPlanExpiryDate = '';
   String _uniqueId = '';
   bool _tncchecked = false;
+  bool _isAlpha = false;
 
   NftPackageDetailModel();
 
@@ -43,6 +44,7 @@ class NftPackageDetailModel {
     _userPlanExpiryDate = apiPeramString(data['userPlanExpiryDate']);
     _uniqueId = apiPeramString(data['uniqueNFTId']);
     _tncchecked = apiPeramBool(data['tncchecked']);
+    _isAlpha = apiPeramBool(data['is_alpha']);
   }
 
   num get livePrice => _livePrice;
@@ -70,6 +72,7 @@ class NftPackageDetailModel {
   String get userPlanExpiryDate => _userPlanExpiryDate;
   String get uniqueNFTId => _uniqueId;
   bool get tncchecked => _tncchecked;
+  bool get isAlpha => _isAlpha;
 }
 
 //

@@ -1,4 +1,5 @@
 import 'package:get/get.dart';
+import 'package:step_app/logger/app_logger.dart';
 import 'package:step_app/networking/dio_api.dart';
 import 'package:step_app/utilities/color_utility.dart';
 import 'package:step_app/utilities/enum.dart';
@@ -41,7 +42,14 @@ class WebViewScreenController extends GetxController {
     } else if (pageType == PageType.nftDetailTermConditionWebViewScreen) {
       appbarTitle.value = "Purchase Terms & Conditions";
       webviewUrl = DioAPI.plantermsandconditions;
-    } else if (pageType == PageType.termConditionSignupWebViewScreen) {
+    }
+    else if (pageType == PageType.alphaNftTermConditionWebViewScreen) {
+      appbarTitle.value = "Alpha Terms & Conditions";
+      webviewUrl = DioAPI.alphaPlanTermsConditions;
+    }
+    //PageType.alphaNftTermConditionWebViewScreen
+
+    else if (pageType == PageType.termConditionSignupWebViewScreen) {
       appbarTitle.value = "App Terms & Conditions";
       webviewUrl = DioAPI.signupTermsAndConditionsUrl;
     } else {
@@ -50,6 +58,7 @@ class WebViewScreenController extends GetxController {
       webviewUrl = DioAPI.termConditionUrl;
     }
 
+    AppLogger.logD(webviewUrl);
     webviewcontroller = WebViewController()
       ..setJavaScriptMode(JavaScriptMode.unrestricted)
       ..setBackgroundColor(ColorUtility.bgColor)
