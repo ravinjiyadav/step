@@ -1,5 +1,8 @@
 // ignore_for_file: prefer_const_constructors
+import 'package:firebase_messaging/firebase_messaging.dart';
 import 'package:get/get.dart';
+import 'package:step_app/logger/app_logger.dart';
+import 'package:step_app/networking/network_calls.dart';
 import 'package:step_app/screens/bottomNavigation/activities/activities_controller.dart';
 import 'package:step_app/screens/bottomNavigation/activities/activities_screen.dart';
 import 'package:step_app/screens/bottomNavigation/dashboard/dashboard_screen.dart';
@@ -61,6 +64,22 @@ class BottomNavBarController extends GetxController {
     } else {
       bottomNavBarCurrentIndex.value = 0;
       return Future(() => false);
+    }
+  }
+
+  Future<void> updateFcmToken() async {
+    try {
+      await FirebaseMessaging.instance.getToken().then((token) async {
+        String fcmToken = token.toString();
+
+        AppLogger.logD('fcm Token -->$fcmToken');
+
+        var res =
+            await NetworkCalls.updateFcmToken({"fcm_token": fcmToken});
+        AppLogger.logD('FCM Token update res -->$res');
+      });
+    } catch (e) {
+      AppLogger.logD('FCM Token error-->$e');
     }
   }
 }

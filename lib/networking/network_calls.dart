@@ -105,7 +105,7 @@ class NetworkCalls {
         int baseUrl = 1}) async {
     Map res = {
       "success": false,
-      "msg": "Something went wrong, please try again later!!!",
+      "msg": "Something went wrong, please try again later.",
     };
 
     try {
@@ -166,7 +166,7 @@ class NetworkCalls {
         int baseUrl = 1}) async {
     Map res = {
       "success": false,
-      "msg": "Something went wrong, please try again later!!!",
+      "msg": "Something went wrong, please try again later!",
     };
 
     try {
@@ -594,6 +594,12 @@ class NetworkCalls {
     const String path = "/verifyPhoneAndOtp";
     return await postRequest(path, perms: jsonEncode(data));
   }
+
+  static Future<Map> updateFcmToken(Map<String, dynamic> data) async {
+    const String path = "/updateFcmToken";
+    return await postRequest(path, perms: jsonEncode(data));
+  }
+
 }
 
 

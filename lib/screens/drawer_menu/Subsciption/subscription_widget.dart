@@ -94,13 +94,13 @@ Widget subscriptionWidget(
                 final dateFormat = DateFormat("dd-MMM-yyyy");
 
                 // Parse the custom date strings
-               DateTime dt1 = dateFormat.parse(mySubscriptionModel.expiryDate);
-               // DateTime dt1 = dateFormat.parse("14-Dec-2024");
+                DateTime dt1 = dateFormat.parse(mySubscriptionModel.expiryDate);
+                // DateTime dt1 = dateFormat.parse("14-Dec-2024");
                 DateTime dt2 = DateTime.now(); // Use the current date and time
 
                 DateTime toDayDate = DateTime(dt2.year, dt2.month, dt2.day);
 
-               // Duration difference = dt1.difference(dt2);
+                // Duration difference = dt1.difference(dt2);
                 Duration difference = dt1.difference(toDayDate);
                 var differenceInDays = difference.inDays;
 
@@ -141,25 +141,29 @@ Widget subscriptionWidget(
                                       : const LinearGradient(
                                           colors:
                                               ColorUtility.blueGradientColor)),
-                              child:
-                              mySubscriptionModel.isFirstPlan == 0 ?
-                              Text(
-                                differenceInDays <= 30 && differenceInDays > 0
-                                    ? "Expire in ${differenceInDays.toString()} Days"
-                                    : differenceInDays == 0 ||  differenceInDays <= 0
-                                        ? "Expired"
-                                        : "Subscribed",
-                                style: StyleUtility.soraBoldFFFFFTextStyle
-                                    .copyWith(fontSize: 12.sp),
-                              ):Text(
-                                differenceInDays <= 30 && differenceInDays > 0
-                                    ? "Expire in ${differenceInDays.toString()} Days, Renew It"
-                                    : differenceInDays == 0 ||  differenceInDays <= 0
-                                    ? "Expired,Renew It"
-                                    : "Subscribed",
-                                style: StyleUtility.soraBoldFFFFFTextStyle
-                                    .copyWith(fontSize: 12.sp),
-                              ),
+                              child: mySubscriptionModel.isFirstPlan == 0
+                                  ? Text(
+                                      differenceInDays <= 30 &&
+                                              differenceInDays > 0
+                                          ? "Expire in ${differenceInDays.toString()} Days"
+                                          : differenceInDays == 0 ||
+                                                  differenceInDays <= 0
+                                              ? "Expired"
+                                              : "Subscribed",
+                                      style: StyleUtility.soraBoldFFFFFTextStyle
+                                          .copyWith(fontSize: 12.sp),
+                                    )
+                                  : Text(
+                                      differenceInDays <= 30 &&
+                                              differenceInDays > 0
+                                          ? "Expire in ${differenceInDays.toString()} Days, Renew It"
+                                          : differenceInDays == 0 ||
+                                                  differenceInDays <= 0
+                                              ? "Expired,Renew It"
+                                              : "Subscribed",
+                                      style: StyleUtility.soraBoldFFFFFTextStyle
+                                          .copyWith(fontSize: 12.sp),
+                                    ),
                             ),
                           ),
                         ],

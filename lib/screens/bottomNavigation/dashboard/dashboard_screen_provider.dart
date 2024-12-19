@@ -74,7 +74,7 @@ class DashBoardScreenProvider extends ChangeNotifier {
 
   getRecord() async {
     List<Map<String, dynamic>> getRecord =
-        await databaseHelper.getRecordsForToday();
+    await databaseHelper.getRecordsForToday();
     AppLogger.logD("==============");
     AppLogger.logD("getRecord all for today  $getRecord");
     AppLogger.logD("======================");
@@ -109,14 +109,14 @@ class DashBoardScreenProvider extends ChangeNotifier {
   int? a;
   Future<void> _updateRecord() async {
     List<Map<String, dynamic>> records =
-        await databaseHelper.getRecordsForToday();
+    await databaseHelper.getRecordsForToday();
     if (records.isNotEmpty) {
       AppLogger.logD("Record isr $records");
 
       int stepDifference = endStep - startStep;
 
       int oldStepDifference =
-          int.parse(records[records.length - 1]["steps"] ?? "0");
+      int.parse(records[records.length - 1]["steps"] ?? "0");
 
       //  if (stepDifference >= 0) {
       if (stepDifference >= 0 && stepDifference >= oldStepDifference) {
@@ -228,7 +228,7 @@ class DashBoardScreenProvider extends ChangeNotifier {
       walkId = dashboardDataModel?.data?.walkId ?? 0;
 
       int totalDurationFromApi =
-          int.parse(dashboardDataModel?.data?.totalDuration ?? "0");
+      int.parse(dashboardDataModel?.data?.totalDuration ?? "0");
 
       if (totalDurationFromApi < 360) {
         //Then Automatic Walk start
@@ -289,7 +289,7 @@ class DashBoardScreenProvider extends ChangeNotifier {
   }) async {
     AppLogger.logD("Update walk Api Call");
     List<Map<String, dynamic>> getRecord =
-        await databaseHelper.getRecordsForToday();
+    await databaseHelper.getRecordsForToday();
 
     await NetworkCalls.updatestepcount({
       "walkId": walkId,
@@ -325,7 +325,7 @@ class DashBoardScreenProvider extends ChangeNotifier {
     AppLogger.logD("Stop Api Call");
 
     List<Map<String, dynamic>> getRecord =
-        await databaseHelper.getRecordsForToday();
+    await databaseHelper.getRecordsForToday();
 
     await NetworkCalls.syncfinalstepcount({
       "walkId": walkId,
@@ -341,7 +341,8 @@ class DashBoardScreenProvider extends ChangeNotifier {
         onFailure?.call(value.msg ?? "");
       }
     }).onError((error, stackTrace) {
-      onFailure?.call(error.toString());
+     // onFailure?.call(error.toString());
+      onFailure?.call("Something went wrong, please try again later.");
       AppLogger.logD("On Error onFailure call");
     });
 
@@ -366,7 +367,7 @@ class DashBoardScreenProvider extends ChangeNotifier {
     totalMinutes = int.parse(dashboardDataModel?.data?.totalDuration ?? "0");
 
     int totalDurationFromApi =
-        int.parse(dashboardDataModel?.data?.totalDuration ?? "0");
+    int.parse(dashboardDataModel?.data?.totalDuration ?? "0");
     if (totalDurationFromApi < 360) {
       //Timer start from api time and send api call timer set
       walkHours =
@@ -427,7 +428,7 @@ class DashBoardScreenProvider extends ChangeNotifier {
       }
 
       DateTime twoMinutesBeforeMidnight =
-          midnight.subtract(Duration(minutes: 2));
+      midnight.subtract(Duration(minutes: 2));
 // Check if the current time is two minutes before midnight
       if (now.hour == twoMinutesBeforeMidnight.hour &&
           now.minute == twoMinutesBeforeMidnight.minute &&
@@ -458,9 +459,9 @@ class DashBoardScreenProvider extends ChangeNotifier {
     // set walking
     isWalking = true;
     isGetStartStepValue =
-        false; // For get default pedometer and stop condition value
+    false; // For get default pedometer and stop condition value
     insertedId =
-        null; // for 12pm app not close and start walk create new insert id for next day
+    null; // for 12pm app not close and start walk create new insert id for next day
 
     final service = FlutterBackgroundService();
     service.startService(); // start send data services
@@ -469,8 +470,8 @@ class DashBoardScreenProvider extends ChangeNotifier {
 
     //Added timer for send walk data
     apiTimerForSendWalkData =
-        //  Timer.periodic(const Duration(seconds: 10), (timer) {
-        Timer.periodic(const Duration(minutes: 5), (timer) {
+    //  Timer.periodic(const Duration(seconds: 10), (timer) {
+    Timer.periodic(const Duration(minutes: 5), (timer) {
       // Call your function here
       AppLogger.logD('Function called at ${DateTime.now()}');
 
@@ -586,13 +587,13 @@ class DashBoardScreenProvider extends ChangeNotifier {
           showDialogExitAppForTime(
               title: "Device time not correct.",
               description:
-                  "Your device time is not correct please correct it.");
+              "Your device time is not correct please correct it.");
         } else if (verifyUserTimeModel?.data?.timezone == false) {
           clearDashBoardData();
           showDialogExitAppForTime(
               title: "Device country not correct.",
               description:
-                  "Your device country is not correct please correct it.");
+              "Your device country is not correct please correct it.");
         }
 
         isLoading = false;
@@ -668,12 +669,12 @@ class DashBoardScreenProvider extends ChangeNotifier {
   Future<bool> checkPermission() async {
     if (Platform.isAndroid) {
       PermissionStatus checkStatus =
-          await Permission.activityRecognition.status;
+      await Permission.activityRecognition.status;
       if (checkStatus.isGranted) {
         return true;
       } else {
         PermissionStatus status =
-            await Permission.activityRecognition.request();
+        await Permission.activityRecognition.request();
 
         if (status.isGranted) {
           // Permission is already granted, proceed with using the pedometer
