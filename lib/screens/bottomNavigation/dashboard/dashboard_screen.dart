@@ -123,6 +123,51 @@ class _DashBoardScreenState extends State<DashBoardScreen> {
                                 ),
                               ),
                             ),
+
+                            SizedBox(
+                              width: 5.w,
+                            ),
+                            Stack(
+                              alignment: Alignment.topRight,
+                              children: [
+                                IconButton(
+                                  icon: Icon(
+                                    Icons.notifications,
+                                    size: 35,
+                                    color: Colors.white,
+                                  ),
+                                  onPressed: () {
+                                    // Your action here
+                                  },
+                                ),
+                                Positioned(
+                                  right: 6,
+                                  top: 6,
+                                  child: Container(
+                                    padding: EdgeInsets.all(5),
+                                    decoration: BoxDecoration(
+                                      shape: BoxShape.circle,
+                                      color: Colors.red,
+                                    ),
+                                    constraints: BoxConstraints(
+                                      minWidth: 20.w,
+                                      minHeight: 20.w,
+                                    ),
+                                    child: Text(
+                                      '0',
+                                      // Replace '3' with your unread count variable
+                                      style: TextStyle(
+                                        color: Colors.white,
+                                        fontSize: 12,
+                                        fontWeight: FontWeight.bold,
+                                      ),
+                                      textAlign: TextAlign.center,
+                                    ),
+                                  ),
+                                ),
+                              ],
+                            ),
+
                           ],
                         ),
                       )
