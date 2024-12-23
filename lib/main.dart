@@ -20,6 +20,7 @@ import 'package:step_app/screens/auth/authSelection/auth_selection%20_screen.dar
 import 'package:step_app/screens/bottomNavigation/dashboard/dashboard_screen_provider.dart';
 import 'package:step_app/background_services/navigation_service.dart';
 import 'package:step_app/background_services/custom_background_services.dart';
+import 'package:step_app/screens/bottomNavigation/notification/notification_list_screen.dart';
 import 'package:step_app/user_controller/global_controller.dart';
 import 'package:step_app/user_controller/user_controller.dart';
 import 'package:step_app/utilities/shared_preference.dart';

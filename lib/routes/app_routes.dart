@@ -43,6 +43,8 @@ import 'package:step_app/screens/auth/signup/screens/signup_mobile_otp_screen.da
 import 'package:step_app/screens/auth/signup/screens/signup_mobile_screen.dart';
 import 'package:step_app/screens/bottomNavigation/bottom_navigation.dart';
 import 'package:step_app/screens/auth/login_signup_android_user/login_android/login_android_screen.dart';
+import 'package:step_app/screens/bottomNavigation/notification/notification_list_binding.dart';
+import 'package:step_app/screens/bottomNavigation/notification/notification_list_screen.dart';
 import 'package:step_app/screens/challenger_ground/challenger_ground_screen/challenger_ground_detail_screen/completed_challenger_detail_screen/completed_challenge_detail_screen.dart';
 import 'package:step_app/screens/challenger_ground/challenger_ground_screen/challenger_ground_detail_screen/joined_challenger_detail_screen/joined_challenge_detail_screen.dart';
 import 'package:step_app/screens/challenger_ground/challenger_ground_screen/challenger_ground_detail_screen/joined_challenger_detail_screen/view_team_performance_screen/view_team_performance_screen.dart';
@@ -515,6 +517,12 @@ class Routes {
       binding: AlphaPackageBindings(),
       popGesture: true,
     ),
+    GetPage(
+      name: RouteName.notificationListScreen,
+      page: () => NotificationListScreen(),
+      binding: NotificationListBinding(),
+      popGesture: true,
+    ),
   ];
 
   static Future<void> splashScreen() async {
@@ -623,7 +631,6 @@ class Routes {
     return await Get.toNamed(RouteName.alphaNftTermConditionWebViewScreen);
   }
 
-
   static Future<void> walletScreen() async {
     return await Get.toNamed(RouteName.walletScreen);
   }
@@ -701,7 +708,6 @@ class Routes {
     return await Get.toNamed(RouteName.otpEnterForVerifyScreen,
         arguments: {"emailEnter": emailEnter});
   }
-
 
   //phase 2
 
@@ -799,4 +805,12 @@ class Routes {
   static Future<void> alphaPackageScreen() async {
     return await Get.toNamed(RouteName.alphaPackageScreen);
   }
+
+  static Future<void> notificationListScreen() async {
+    return await Get.toNamed(RouteName.notificationListScreen);
+  }
+
+
+
+
 }
