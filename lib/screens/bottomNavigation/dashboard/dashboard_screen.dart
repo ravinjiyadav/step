@@ -8,6 +8,7 @@ import 'package:step_app/helper/database_helper.dart';
 import 'package:step_app/networking/dio_api.dart';
 import 'package:step_app/screens/bottomNavigation/dashboard/dashboard_screen_provider.dart';
 import 'package:step_app/routes/app_routes.dart';
+import 'package:step_app/screens/bottomNavigation/dashboard/widgets/dashboard_app_bar.dart';
 import 'package:step_app/screens/drawer_menu/edit_profile/edit_profile_controller.dart';
 import 'package:step_app/user_controller/user_controller.dart';
 import 'package:step_app/utilities/circular_progress_bar.dart';
@@ -76,102 +77,10 @@ class _DashBoardScreenState extends State<DashBoardScreen> {
               child: Column(
                 children: [
                   sizedboxheight(15),
-                  Row(
-                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                    children: [
-                      InkWell(
-                        onTap: () {
-                          Routes.drawerMenuScreen().then((value) {
-                            dashboardController.getLdpOneQualifireDataApi();
-                            dashboardController.getLdpTwoQualifireDataApi();
-                          });
-                        },
-                        child: SizedBox(
-                          width: 28.w,
-                          child: Image.asset(
-                            ImageUtility.menuIcon,
-                            // fit: BoxFit.contain,
-                          ),
-                        ),
-                      ),
-                      Obx(
-                        () => Row(
-                          children: [
-                            sizedboxWidth(15),
-                            userController.userData.value.bnbAddress != ""
-                                ? getAddreeLast4digitWidget(
-                                    userController.userData.value.bnbAddress)
-                                : SizedBox(),
-                            sizedboxWidth(15),
-                            Container(
-                              width: 36.h,
-                              height: 36.h,
-                              decoration: BoxDecoration(
-                                  border: borderCustom(),
-                                  borderRadius: borderRadiuscircular(18.h)),
-                              // height: 35.h,
-                              child: ClipRRect(
-                                borderRadius: borderRadiuscircular(20.h),
-                                child: InkWell(
-                                  onTap: () {
-                                    Routes.editProfileScreen();
-                                  },
-                                  child: cachedNetworkImageCustom(
-                                      DioAPI.imageBaseURLProfilePic +
-                                          editProfileController.userProfileData
-                                              .value.profilePicName,
-                                      errorIcon: Icons.person),
-                                ),
-                              ),
-                            ),
-                            SizedBox(
-                              width: 5.w,
-                            ),
-                            Stack(
-                              alignment: Alignment.topRight,
-                              children: [
-                                IconButton(
-                                  icon: Icon(
-                                    Icons.notifications,
-                                    size: 35,
-                                    color: Colors.white,
-                                  ),
-                                  onPressed: () {
-                                    Routes.notificationListScreen();
-                                  },
-                                ),
-                                Positioned(
-                                  right: 6,
-                                  top: 6,
-                                  child: Container(
-                                    padding: EdgeInsets.all(5),
-                                    decoration: BoxDecoration(
-                                      shape: BoxShape.circle,
-                                      color: Colors.red,
-                                    ),
-                                    constraints: BoxConstraints(
-                                      minWidth: 20.w,
-                                      minHeight: 20.w,
-                                    ),
-                                    child: Text(
-                                      '0',
-                                      // Replace '3' with your unread count variable
-                                      style: TextStyle(
-                                        color: Colors.white,
-                                        fontSize: 12,
-                                        fontWeight: FontWeight.bold,
-                                      ),
-                                      textAlign: TextAlign.center,
-                                    ),
-                                  ),
-                                ),
-                              ],
-                            ),
-                          ],
-                        ),
-                      )
-                    ],
-                  ),
+                  DashboardAppBar(
+                      userController: userController,
+                      dashboardController: dashboardController,
+                      editProfileController: editProfileController),
                   Expanded(
                     child: Consumer<DashBoardScreenProvider>(
                         builder: (context, provider, child) {
