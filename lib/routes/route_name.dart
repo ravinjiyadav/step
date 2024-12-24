@@ -78,5 +78,6 @@ class RouteName {
   static const String phoneNoOtpVerifySreen = "/phoneNoOtpVerifySreen";
   static const String appRatingReviewScreen = "/appRatingReviewScreen";
   static const String notificationListScreen = "/notificationListScreen";
+  static const String notificationDetailsScreen = "/notificationDetailsScreen";
 
 }

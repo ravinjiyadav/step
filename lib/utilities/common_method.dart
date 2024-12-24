@@ -22,7 +22,7 @@ class CommonMethod {
     Fluttertoast.showToast(
         msg: msg,
         toastLength: Toast.LENGTH_LONG,
-       // gravity: ToastGravity.CENTER,
+        // gravity: ToastGravity.CENTER,
         gravity: ToastGravity.TOP,
         timeInSecForIosWeb: 1,
         backgroundColor: isSuccess ? Colors.green : Colors.red,
@@ -73,8 +73,23 @@ class CommonMethod {
     );
   }
 
+  //ry
   static String getDateFromDateTimeNow(DateTime date) {
     return DateFormat('yyyy-MM-dd').format(date);
+  }
+
+  static String getDateAndTime(String apiDateTime) {
+    if (apiDateTime == "") return "";
+    DateTime utcDateTime = DateTime.parse(apiDateTime);
+
+    // Convert to local time
+    DateTime localDateTime = utcDateTime.toLocal();
+
+    // Format the local date and time
+    String formattedDateTime =
+        DateFormat('yyyy-MM-dd,hh:mm a').format(localDateTime);
+
+    return formattedDateTime;
   }
 
   static int getEpochTime(DateTime date) {
@@ -202,7 +217,10 @@ class CommonMethod {
     ));
   }
 
-  static showSignUpReferralConfirm(VoidCallback onYesTab,BuildContext context,) async {
+  static showSignUpReferralConfirm(
+    VoidCallback onYesTab,
+    BuildContext context,
+  ) async {
     final showPopUp = await showDialog(
       context: context,
       builder: (BuildContext context) {
@@ -210,7 +228,8 @@ class CommonMethod {
           backgroundColor: ColorUtility.bgColor,
           titlePadding: EdgeInsets.all(22.h).copyWith(bottom: 5.h),
           contentPadding: EdgeInsets.all(16.h),
-          shape: RoundedRectangleBorder(borderRadius: borderRadiuscircular(8.r)),
+          shape:
+              RoundedRectangleBorder(borderRadius: borderRadiuscircular(8.r)),
           content: SizedBox(
             width: double.infinity,
             child: Row(
@@ -258,12 +277,8 @@ class CommonMethod {
 
     return showPopUp ?? false;
   }
-
-
-
-
-
 }
+
 BoxDecoration commonDecorationImageBg() {
   return const BoxDecoration(
       image: DecorationImage(
@@ -278,6 +293,5 @@ BoxDecoration commonDecorationImageBg() {
 //   static hideKeyBoard(BuildContext context) {
 //     FocusScope.of(context).unfocus();
 //   }
-
 
 // }

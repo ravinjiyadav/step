@@ -43,8 +43,9 @@ import 'package:step_app/screens/auth/signup/screens/signup_mobile_otp_screen.da
 import 'package:step_app/screens/auth/signup/screens/signup_mobile_screen.dart';
 import 'package:step_app/screens/bottomNavigation/bottom_navigation.dart';
 import 'package:step_app/screens/auth/login_signup_android_user/login_android/login_android_screen.dart';
-import 'package:step_app/screens/bottomNavigation/notification/notification_list_binding.dart';
-import 'package:step_app/screens/bottomNavigation/notification/notification_list_screen.dart';
+import 'package:step_app/screens/bottomNavigation/notification/details/notofication_detail_screen.dart';
+import 'package:step_app/screens/bottomNavigation/notification/list/notification_list_binding.dart';
+import 'package:step_app/screens/bottomNavigation/notification/list/notification_list_screen.dart';
 import 'package:step_app/screens/challenger_ground/challenger_ground_screen/challenger_ground_detail_screen/completed_challenger_detail_screen/completed_challenge_detail_screen.dart';
 import 'package:step_app/screens/challenger_ground/challenger_ground_screen/challenger_ground_detail_screen/joined_challenger_detail_screen/joined_challenge_detail_screen.dart';
 import 'package:step_app/screens/challenger_ground/challenger_ground_screen/challenger_ground_detail_screen/joined_challenger_detail_screen/view_team_performance_screen/view_team_performance_screen.dart';
@@ -52,7 +53,6 @@ import 'package:step_app/screens/challenger_ground/challenger_ground_screen/chal
 import 'package:step_app/screens/challenger_ground/challenger_ground_screen/challenger_ground_screen.dart';
 import 'package:step_app/screens/drawer_menu/alpha_package/alpha_package_screen.dart';
 import 'package:step_app/screens/drawer_menu/subsciption/subscription_page.dart';
-import 'package:step_app/screens/drawer_menu/subsciption/subscription_term_condition_screen.dart';
 import 'package:step_app/screens/drawer_menu/buyYouFitnessAccessories/buy_you_fitness_accessories_screen.dart';
 import 'package:step_app/screens/drawer_menu/community/community_screen.dart';
 import 'package:step_app/screens/drawer_menu/consultDietition/consult_dietition_screen.dart';
@@ -523,6 +523,13 @@ class Routes {
       binding: NotificationListBinding(),
       popGesture: true,
     ),
+    GetPage(
+      name: RouteName.notificationDetailsScreen,
+      page: () => NotificationDetailsScreen(),
+      binding: NotificationDetailsBinding(),
+      popGesture: true,
+    ),
+
   ];
 
   static Future<void> splashScreen() async {
@@ -810,7 +817,8 @@ class Routes {
     return await Get.toNamed(RouteName.notificationListScreen);
   }
 
-
-
-
+  static Future<void> notificationDetailsScreen(dynamic data) async {
+    return await Get.toNamed(RouteName.notificationDetailsScreen,
+        arguments: {"data": data});
+  }
 }
