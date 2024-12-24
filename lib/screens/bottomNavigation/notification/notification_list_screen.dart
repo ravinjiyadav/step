@@ -25,7 +25,7 @@ class NotificationListScreen extends StatelessWidget {
                     shrinkWrap: true,
                     itemBuilder: (context, i) {
                       return Container(
-                        color: i % 2 == 0 ? ColorUtility.color737373 : null,
+                        color: i % 2 == 0 ? ColorUtility.color1D1D1E :Colors.black,
                         child: Column(
                           children: [
                             SizedBox(
