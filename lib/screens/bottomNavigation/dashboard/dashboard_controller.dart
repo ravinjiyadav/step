@@ -1,7 +1,11 @@
 import 'dart:async';
 import 'package:flutter/widgets.dart';
 import 'package:get/get.dart';
+import 'package:step_app/logger/app_logger.dart';
 import 'package:step_app/models/ldp_otp_model.dart';
+import 'package:step_app/networking/common_show_dialogs.dart';
+import 'package:step_app/networking/repository/notification_repository.dart';
+import 'package:step_app/utilities/constants.dart';
 import '../../../networking/network_calls.dart';
 
 class DashboardController extends GetxController {
@@ -38,30 +42,7 @@ class DashboardController extends GetxController {
 
     // show Ldp-1 Qualifier Congratulation dilaog
     update();
-    if (this.ldpOneQualifyUserModel.value.congratulationDialogAccess) {
-      // showdialogLdpQualify(
-      //     formKey: ldp1DialogformKey,
-      //     subTitle: this
-      //             .ldpOneQualifyUserModel
-      //             .value
-      //             .paymentEnableMeansSecondQualifire
-      //         ? "You are Re-Qualified for the LDP-1 programme.\n\nAre you interested?\n\nIf yes, 100 MNT will be deducted from your Step wallet as participation fees."
-      //         : "You are Qualified for the LDP-1 programme.\n\nAre you interested?",
-      //     mobileController: mobileLdp1Controller,
-      //     addressController: addressLdp1Controller,
-      //     paymentOptionEnable: this
-      //         .ldpOneQualifyUserModel
-      //         .value
-      //         .paymentEnableMeansSecondQualifire,
-      //     disagreeBtnLoading: disAgreeBtnLdp1Loading,
-      //     agreeBtnLoading: agreeBtnLdp1Loading,
-      //     disAgreeBtnCallBack: () {
-      //       agreeDisagreLdpOneBtnClick(0, disAgreeBtnLdp1Loading);
-      //     },
-      //     agreeBtnCallBack: () {
-      //       agreeDisagreLdpOneBtnClick(1, agreeBtnLdp1Loading);
-      //     });
-    }
+    if (this.ldpOneQualifyUserModel.value.congratulationDialogAccess) {}
   }
 
   GlobalKey<FormState> ldp2DialogformKey = GlobalKey();
@@ -91,29 +72,21 @@ class DashboardController extends GetxController {
     // show Ldp-2 Qualifier Congratulation dilaog
 
     update();
-    if (this.ldpTwoQualifyUserModel.value.congratulationDialogAccess) {
-      // showdialogLdpQualify(
-      //     formKey: ldp2DialogformKey,
-      //     subTitle: this
-      //             .ldpTwoQualifyUserModel
-      //             .value
-      //             .paymentEnableMeansSecondQualifire
-      //         ? "You are Re-Qualified for the LDP-2 programme.\n\nAre you interested?\n\nIf yes, 1000 MNT will be deducted from your Step wallet as participation fees."
-      //         : "You are Qualified for the LDP-2 programme.\n\nAre you interested?",
-      //     mobileController: mobileLdp2Controller,
-      //     addressController: addressLdp2Controller,
-      //     paymentOptionEnable: this
-      //         .ldpTwoQualifyUserModel
-      //         .value
-      //         .paymentEnableMeansSecondQualifire,
-      //     disagreeBtnLoading: disAgreeBtnLdp2Loading,
-      //     agreeBtnLoading: agreeBtnLdp2Loading,
-      //     disAgreeBtnCallBack: () {
-      //       agreeDisagreLdpTwoBtnClick(0, disAgreeBtnLdp2Loading);
-      //     },
-      //     agreeBtnCallBack: () {
-      //       agreeDisagreLdpTwoBtnClick(1, agreeBtnLdp2Loading);
-      //     });
-    }
+    if (this.ldpTwoQualifyUserModel.value.congratulationDialogAccess) {}
+  }
+
+  /// Notification Module API
+  RxInt notificationCount = 0.obs;
+
+  Future<void> getNotificationCount() async {
+    await NotificationRepository.getNotificationCount().then((value) async {
+      if (value.success == true) {
+        notificationCount.value = value.data?.count ?? 0;
+      } else {
+        await showdialogApiError(value.msg ?? "");
+      }
+    }).onError((error, stackTrace) async {
+      AppLogger.logD(error.toString());
+    });
   }
 }

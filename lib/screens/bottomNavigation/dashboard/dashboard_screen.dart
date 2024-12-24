@@ -51,6 +51,10 @@ class _DashBoardScreenState extends State<DashBoardScreen> {
 
     dashboardController.getLdpOneQualifireDataApi();
     dashboardController.getLdpTwoQualifireDataApi();
+
+
+    //Notification module APi
+    dashboardController.getNotificationCount();
   }
 
   final EditProfileController editProfileController = Get.find();

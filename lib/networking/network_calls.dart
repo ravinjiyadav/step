@@ -2,9 +2,11 @@
 import 'dart:convert';
 import 'package:dio/dio.dart';
 import 'package:get/instance_manager.dart';
+import 'package:step_app/networking/api_end_points.dart';
 import 'package:step_app/networking/connectivity_plus/connectivity_plus_controller.dart';
 import 'package:step_app/screens/auth/signup/model/signup_email_model.dart';
 import 'package:step_app/screens/bottomNavigation/dashboard/model/dashboard_data_model.dart';
+import 'package:step_app/screens/bottomNavigation/dashboard/model/notificction_count_model.dart';
 import 'package:step_app/screens/bottomNavigation/dashboard/model/start_walk_model.dart';
 import 'package:step_app/screens/bottomNavigation/dashboard/model/stop_walk_model.dart';
 import 'package:step_app/screens/bottomNavigation/dashboard/model/verify_user_time_model.dart';
@@ -599,6 +601,16 @@ class NetworkCalls {
     const String path = "/updateFcmToken";
     return await postRequest(path, perms: jsonEncode(data));
   }
+
+
+  // static Future<NotificationCountModel> getNotificationCount() {
+  //   String path = ApiEndPoint.notificationCount;
+  //   return getRequest(path)
+  //       .then((value) => NotificationCountModel.fromJson(value));
+  // }
+
+
+
 
 }
 

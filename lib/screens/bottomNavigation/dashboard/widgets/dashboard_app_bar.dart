@@ -83,34 +83,38 @@ class DashboardAppBar extends StatelessWidget {
                       color: Colors.white,
                     ),
                     onPressed: () {
-                      Routes.notificationListScreen();
+                      Routes.notificationListScreen().then((value){
+                        dashboardController.getNotificationCount();
+                      });
                     },
                   ),
-                  Positioned(
-                    right: 6,
-                    top: 6,
-                    child: Container(
-                      padding: EdgeInsets.all(5),
-                      decoration: BoxDecoration(
-                        shape: BoxShape.circle,
-                        color: Colors.red,
-                      ),
-                      constraints: BoxConstraints(
-                        minWidth: 20.w,
-                        minHeight: 20.w,
-                      ),
-                      child: Text(
-                        '0',
-                        // Replace '3' with your unread count variable
-                        style: TextStyle(
-                          color: Colors.white,
-                          fontSize: 12,
-                          fontWeight: FontWeight.bold,
-                        ),
-                        textAlign: TextAlign.center,
-                      ),
-                    ),
-                  ),
+                  dashboardController.notificationCount.value > 0
+                      ? Positioned(
+                          right: 6,
+                          top: 6,
+                          child: Container(
+                            padding: EdgeInsets.all(5),
+                            decoration: BoxDecoration(
+                              shape: BoxShape.circle,
+                              color: Colors.red,
+                            ),
+                            constraints: BoxConstraints(
+                              minWidth: 20.w,
+                              minHeight: 20.w,
+                            ),
+                            child: Text(
+                              "${dashboardController.notificationCount.value}",
+                              // Replace '3' with your unread count variable
+                              style: TextStyle(
+                                color: Colors.white,
+                                fontSize: 12,
+                                fontWeight: FontWeight.bold,
+                              ),
+                              textAlign: TextAlign.center,
+                            ),
+                          ),
+                        )
+                      : SizedBox(),
                 ],
               ),
             ],
