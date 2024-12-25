@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
-import 'package:qr_code_scanner/qr_code_scanner.dart';
+//import 'package:qr_code_scanner/qr_code_scanner.dart';
 import 'package:step_app/logger/app_logger.dart';
 import 'package:step_app/networking/common_show_dialogs.dart';
 import 'package:step_app/networking/network_calls.dart';
@@ -18,7 +18,7 @@ class SignUpController extends GetxController {
   RxBool termCondCheckBox = false.obs;
 
   var qrCode = ''.obs; // Observable for the scanned QR code
-  QRViewController? controller;
+ // QRViewController? controller;
 
   final TextEditingController firstNameController = TextEditingController();
   final TextEditingController lastNameController = TextEditingController();
@@ -29,20 +29,20 @@ class SignUpController extends GetxController {
 
   @override
   void onClose() {
-    controller?.dispose();
+  //  controller?.dispose();
     super.onClose();
   }
 
-  void onQRViewCreated(QRViewController controller) {
-    this.controller = controller;
-    controller.scannedDataStream.listen((scanData) {
-      qrCode.value = scanData.code ?? '';
-      referralController.text = qrCode.value;
-      if (qrCode.value.isNotEmpty) {
-        Routes.signUpScreen();
-      }
-    });
-  }
+  // void onQRViewCreated(QRViewController controller) {
+  //   this.controller = controller;
+  //   controller.scannedDataStream.listen((scanData) {
+  //     qrCode.value = scanData.code ?? '';
+  //     referralController.text = qrCode.value;
+  //     if (qrCode.value.isNotEmpty) {
+  //       Routes.signUpScreen();
+  //     }
+  //   });
+  // }
 
   final SignupMobileController mobileController = Get.find();
   final SignupEmailController emailController = Get.find();
