@@ -36,7 +36,6 @@ import 'package:step_app/screens/auth/login/login_screen.dart';
 import 'package:step_app/screens/auth/selectCountry/select_country_screen.dart';
 import 'package:step_app/screens/auth/login_signup_android_user/signup_android/signup_android_screen.dart';
 import 'package:step_app/screens/auth/signup/screens/sign_up_screen.dart';
-import 'package:step_app/screens/auth/signup/screens/signu_up_qr_code.dart';
 import 'package:step_app/screens/auth/signup/screens/signup_email_otp_screen.dart';
 import 'package:step_app/screens/auth/signup/screens/signup_email_screen.dart';
 import 'package:step_app/screens/auth/signup/screens/signup_mobile_otp_screen.dart';
@@ -464,12 +463,6 @@ class Routes {
       popGesture: true,
     ),
     GetPage(
-      name: RouteName.signupQrCodeScreen,
-      page: () => QrCodeSignUp(),
-      binding: SignupBinding(),
-      popGesture: true,
-    ),
-    GetPage(
       name: RouteName.challengerGroundScreen,
       page: () => ChallengerGroundScreen(),
       binding: ChallengerGroundBindings(),
@@ -757,12 +750,6 @@ class Routes {
   static Future<dynamic> subscriptionTermConditionScreen() async {
     return await Get.toNamed(
       RouteName.subscriptionTermConditionScreen,
-    );
-  }
-
-  static Future<void> signupQrCodeScreen() async {
-    return await Get.toNamed(
-      RouteName.signupQrCodeScreen,
     );
   }
 

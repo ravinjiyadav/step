@@ -6,7 +6,8 @@ class WalletStatisticsModel {
   String _referralAmount = '';
   String _matchingAmount = '';
   String _stepReward = '';
-
+ String _loyaltyEarning = '';
+  String _totalWithdraw = '';
   WalletStatisticsModel();
 
   WalletStatisticsModel.fromMap(Map data) {
@@ -15,6 +16,8 @@ class WalletStatisticsModel {
     _referralAmount = apiPeramString(data['referralAmount']);
     _matchingAmount = apiPeramString(data['matchingAmount']);
     _stepReward = apiPeramString(data['stepReward']);
+     _loyaltyEarning = apiPeramString(data['loyalty_earning']);
+    _totalWithdraw = apiPeramString(data['total_withdraw']);
   }
 
   String get stepBalance => _stepBalance;
@@ -22,4 +25,6 @@ class WalletStatisticsModel {
   String get referralAmount => _referralAmount;
   String get matchingAmount => _matchingAmount;
   String get stepReward => _stepReward;
+  String get loyaltyEarning => _loyaltyEarning;
+  String get totalWithdraw => _totalWithdraw;
 }

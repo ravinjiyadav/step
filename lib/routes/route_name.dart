@@ -63,8 +63,6 @@ class RouteName {
   static const String signupMobileFieldScreen = "/SignupMobileFieldScreen";
   static const String signupMobileFieldOTPScreen =
       "/SignupMobileFieldOTPScreen";
-  static const String signupQrCodeScreen = "/SignupQrCodeScreen";
-
   static const String challengerGroundScreen = "/ChallengerGroundScreen";
   static const String ongoingChallengeDetailScreen =
       "/OngoingChallengeDetailScreen";
@@ -73,7 +71,6 @@ class RouteName {
   static const String completedChallengeDetailScreen =
       "/CompletedChallengeDetailScreen";
   static const String viewTeamPerformanceScreen = "/ViewTeamPerformanceScreen";
-
   static const String subscriptionTermConditionScreen = "/subscriptionTermConditionScreen";
   static const String phoneNoOtpVerifySreen = "/phoneNoOtpVerifySreen";
   static const String appRatingReviewScreen = "/appRatingReviewScreen";

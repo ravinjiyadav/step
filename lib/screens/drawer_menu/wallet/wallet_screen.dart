@@ -61,7 +61,7 @@ class WalletScreen extends StatelessWidget {
                                 ),
                               ),
                               sizedboxheight(24.h),
-                             Text(
+                              Text(
                                 "Statistics",
                                 style: StyleUtility.soraBoldFBF8FFTextStyle
                                     .copyWith(fontSize: 16.sp),
@@ -72,8 +72,9 @@ class WalletScreen extends StatelessWidget {
                                 child: Row(
                                   children: [
                                     InkWell(
-                                      onTap: (){
-                                        AppLogger.logD( "${controller.walletStatisticsMap.value.stepReward} MNT");
+                                      onTap: () {
+                                        AppLogger.logD(
+                                            "${controller.walletStatisticsMap.value.stepReward} MNT");
                                       },
                                       child: statics(
                                           "${controller.walletStatisticsMap.value.stepReward} MNT",
@@ -94,18 +95,21 @@ class WalletScreen extends StatelessWidget {
                                             ? controller.walletStatisticsMap
                                                 .value.matchingAmount
                                             : "\$${controller.walletStatisticsMap.value.matchingAmount}",
-                                       // "Total Matching\nBonus",
+                                        // "Total Matching\nBonus",
                                         "Total Community\nRewards",
                                         3),
                                     sizedboxWidth(5),
                                     statics(
-                                        deviceTypeIsIos()
-                                            ? controller.walletStatisticsMap
-                                                .value.matchingAmount
-                                            : "\$${controller.walletStatisticsMap.value.matchingAmount}",
-                                       // "Total Matching\nBonus",
-                                        "Walker Loyalty\nRewars",
+                                        "\$${controller.walletStatisticsMap.value.loyaltyEarning}",
+                                        // "Total Matching\nBonus",
+                                        "Walker Loyalty \nRewards",
                                         4),
+                                    sizedboxWidth(5),
+                                    statics(
+                                        "\$${controller.walletStatisticsMap.value.totalWithdraw}",
+                                        // "Total Matching\nBonus",
+                                        "Total Withdrawal",
+                                        5),
                                     sizedboxWidth(5),
                                   ],
                                 ),
@@ -116,7 +120,6 @@ class WalletScreen extends StatelessWidget {
             Obx(() => controller.isLoadingTranfer.value
                 ? circleProgressIndCustomDialogBehv()
                 : Container()),
-
             Obx(() => controller.isLoadingMeta.value
                 ? circleProgressIndCustomDialogBehv()
                 : Container())

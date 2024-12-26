@@ -1,7 +1,10 @@
 // ignore_for_file: prefer_const_constructors
+import 'dart:io';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
+import 'package:rate_my_app/rate_my_app.dart';
 import 'package:step_app/logger/app_logger.dart';
 import 'package:step_app/networking/common_show_dialogs.dart';
 import 'package:step_app/routes/app_routes.dart';
@@ -18,10 +21,98 @@ import 'package:step_app/widgets/dialogs/common_dialog.dart';
 import 'package:step_app/widgets/no_data_found.dart';
 import 'drawer_menu_widgets.dart';
 
-class DrawerMenuScreen extends StatelessWidget {
-  DrawerMenuScreen({super.key});
+class DrawerMenuScreen extends StatefulWidget {
+  const DrawerMenuScreen({super.key});
 
+  @override
+  State<DrawerMenuScreen> createState() => _DrawerMenuScreenState();
+}
+
+class _DrawerMenuScreenState extends State<DrawerMenuScreen> {
   final DrawerMenuController controller = Get.find();
+
+  final RateMyApp rateMyApp = RateMyApp(
+      preferencesPrefix: "rateMyApp_",
+      minDays: 0,
+      minLaunches: 2,
+      remindDays: 0,
+      remindLaunches: 3,
+      googlePlayIdentifier: "com.espsofttech.stepmint",
+      appStoreIdentifier: "6473780792");
+
+  @override
+  void initState() {
+    super.initState();
+
+    rateMyApp.init().then((_) {
+      rateMyApp.conditions.forEach((condition) {
+        if (condition is DebuggableCondition) {
+          AppLogger.logD("Condition Value ${condition.toString()}");
+        }
+      });
+      if (rateMyApp.shouldOpenDialog) {
+        AppLogger.logD("In 2");
+        rateMyApp.showRateDialog(
+          dialogStyle: const DialogStyle(
+            titleAlign: TextAlign.center,
+            messageAlign: TextAlign.center,
+            titleStyle: TextStyle(fontSize: 20, fontWeight: FontWeight.bold),
+            messageStyle: TextStyle(fontSize: 16),
+            dialogShape: RoundedRectangleBorder(
+              borderRadius: BorderRadius.all(Radius.circular(16.0)),
+            ),
+          ),
+          context,
+          title: 'Enjoy Our App', // The dialog title.
+          message: Platform.isAndroid
+              ? 'If you like our app, please rate in Google Play Store'
+              : 'If you like our app, please rate in App Store', // The dialog message.
+          rateButton: 'RATE NOW', // The dialog "rate" button text.
+          // noButton: 'NO THANKS', // The dialog "no" button text.
+          laterButton: 'REMIND ME LATER', // The dialog "later" button text.
+          // listener: (button) {
+          //   AppLogger.logD("In 3");
+
+          //   // The button click listener (useful if you want to cancel the click event).
+          //   switch (button) {
+          //     case RateMyAppDialogButton.rate:
+          //       AppLogger.logD('Clicked on "Rate".');
+          //       break;
+          //     case RateMyAppDialogButton.later:
+          //       AppLogger.logD('Clicked on "Later".');
+          //       break;
+          //     case RateMyAppDialogButton.no:
+          //       AppLogger.logD('Clicked on "No".');
+          //       break;
+          //   }
+
+          //   return true; // Return false if you want to cancel the click event.
+          // },
+          actionsBuilder: (context) => [
+            TextButton(
+              onPressed: () {
+                rateMyApp.launchStore();
+              },
+              child: Text('RATE NOW'),
+            ),
+            TextButton(
+              onPressed: () {
+                Navigator.of(context).pop();
+              },
+              child: Text('REMIND ME LATER'),
+            ),
+          ],
+          ignoreNativeDialog:
+              true, // Set to false if you want to show the Apple's native app rating dialog on iOS or Google's native app rating dialog (depends on the current Platform).
+          // dialogStyle: const DialogStyle(), // Custom dialog styles.
+          onDismissed: () => rateMyApp.callEvent(RateMyAppEventType
+              .laterButtonPressed), // Called when the user dismissed the dialog (either by taping outside or by pressing the "back" button).
+          // contentBuilder: (context, defaultContent) => content, // This one allows you to change the default dialog content.
+          // actionsBuilder: (context) => [], // This one allows you to use your own buttons.
+        );
+      }
+    });
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -74,7 +165,6 @@ class DrawerMenuScreen extends StatelessWidget {
                         Routes.rewardLevelShow();
                       },
                     ),
-
                   ],
                 ),
                 ExpansionTile(
@@ -196,7 +286,7 @@ class DrawerMenuScreen extends StatelessWidget {
                   title: "Help & Support",
                   image: ImageUtility.helpSupportIcon,
                   onTap: () {
-                   // Routes.ticketRaiseScreen();
+                    // Routes.ticketRaiseScreen();
 
                     controller.helpSupportClick();
                   },
