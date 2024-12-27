@@ -75,21 +75,18 @@ class Data {
 }
 
 class Users {
-  int? id;
   String? readDate;
-  String? sId;
+  int? sId;
 
-  Users({this.id, this.readDate, this.sId});
+  Users({ this.readDate, this.sId});
 
   Users.fromJson(Map<String, dynamic> json) {
-    id = json['id'];
     readDate = json['read_date'];
     sId = json['_id'];
   }
 
   Map<String, dynamic> toJson() {
     final Map<String, dynamic> data = new Map<String, dynamic>();
-    data['id'] = this.id;
     data['read_date'] = this.readDate;
     data['_id'] = this.sId;
     return data;

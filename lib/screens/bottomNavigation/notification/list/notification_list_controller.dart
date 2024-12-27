@@ -62,11 +62,14 @@ class NotificationListController extends GetxController {
           await showdialogApiError(value.msg ?? "");
         }
         isLoading.value = false;
-      }).onError((error, stackTrace) async {
-        AppLogger.logD(error.toString());
-        isLoading.value = false;
-        await showdialogApiError(Constant.errorMsg);
       });
+
+      //     .onError((error, stackTrace) async {
+      //   AppLogger.logD(error.toString());
+      //   isLoading.value = false;
+      //   await showdialogApiError(Constant.errorMsg);
+      // }
+    //  );
     } catch (e) {
       AppLogger.logD("Error: $e");
     } finally {
