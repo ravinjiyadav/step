@@ -12,9 +12,9 @@ class NotificationRepository {
         .then((value) => NotificationCountModel.fromJson(value));
   }
 
-  static Future<NotificationListModel> getNotificationList() async {
+  static Future<NotificationListModel> getNotificationList(Map req) async {
     String path = ApiEndPoint.notificationList;
-    return await NetworkCalls.postRequest(path)
+    return await NetworkCalls.postRequest(path,perms: req)
         .then((value) => NotificationListModel.fromJson(value));
   }
 
