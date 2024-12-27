@@ -6,6 +6,7 @@ import 'package:step_app/routes/app_routes.dart';
 import 'package:step_app/screens/drawer_menu/alpha_package/alpha_package_controller.dart';
 import 'package:step_app/utilities/color_utility.dart';
 import 'package:step_app/utilities/const_funtions.dart';
+import 'package:step_app/utilities/enum.dart';
 import 'package:step_app/utilities/style_utility.dart';
 import 'package:step_app/widgets/appbars/common_appbar.dart';
 import 'package:step_app/widgets/buttons/custom_button.dart';
@@ -82,7 +83,10 @@ class AlphaPackageScreen extends StatelessWidget {
                                                   : "Validity",
                                               nftPackageModel.expireDate),
                                           sizedboxGetheight(0.03),
+
+
                                           CustomButton(
+                                            buttonType: nftPackageModel.isDisable ? ButtonType.disableType:null,
                                             buttonText:
                                                 nftPackageModel.purchased
                                                     ? "Subscribed"

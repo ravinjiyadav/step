@@ -238,9 +238,9 @@ class NetworkCalls {
     return await getRequest(path);
   }
 
-  static Future<Map> getAlphaPackage() async {
+  static Future<Map> getAlphaPackage(Map req) async {
     const String path = "/displayAlphaPackages";
-    return await getRequest(path);
+    return await postRequest(path,perms: req);
   }
 
   static Future<Map> getUserProfileforstepmint(int id) async {

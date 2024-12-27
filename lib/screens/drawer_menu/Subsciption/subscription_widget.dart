@@ -2,10 +2,8 @@ import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
-import 'package:flutter/widgets.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
-import 'package:get/get_state_manager/get_state_manager.dart';
 import 'package:intl/intl.dart';
 import 'package:step_app/logger/app_logger.dart';
 import 'package:step_app/models/my_subscription_plan.dart';
@@ -123,48 +121,34 @@ Widget subscriptionWidget(
                           Align(
                             alignment: Alignment.centerLeft,
                             child: Container(
-                              padding: EdgeInsets.symmetric(
-                                  horizontal: 10.w, vertical: 3.h),
-                              alignment: Alignment.center,
-                              decoration: BoxDecoration(
-                                  borderRadius: BorderRadius.only(
-                                    topRight: Radius.circular(12.w),
-                                    bottomLeft: Radius.circular(12.w),
-                                  ),
-                                  gradient: differenceInDays <= 30
-                                      ? LinearGradient(colors: [
-                                          ColorUtility.colorFC2E2E
-                                              .withOpacity(0.50),
-                                          ColorUtility.colorFC2E2E
-                                              .withOpacity(0.50),
-                                        ])
-                                      : const LinearGradient(
-                                          colors:
-                                              ColorUtility.blueGradientColor)),
-                              child: mySubscriptionModel.isFirstPlan == 0
-                                  ? Text(
-                                      differenceInDays <= 30 &&
-                                              differenceInDays > 0
-                                          ? "Expire in ${differenceInDays.toString()} Days"
-                                          : differenceInDays == 0 ||
-                                                  differenceInDays <= 0
-                                              ? "Expired"
-                                              : "Subscribed",
-                                      style: StyleUtility.soraBoldFFFFFTextStyle
-                                          .copyWith(fontSize: 12.sp),
-                                    )
-                                  : Text(
-                                      differenceInDays <= 30 &&
-                                              differenceInDays > 0
-                                          ? "Expire in ${differenceInDays.toString()} Days, Renew It"
-                                          : differenceInDays == 0 ||
-                                                  differenceInDays <= 0
-                                              ? "Expired,Renew It"
-                                              : "Subscribed",
-                                      style: StyleUtility.soraBoldFFFFFTextStyle
-                                          .copyWith(fontSize: 12.sp),
+                                padding: EdgeInsets.symmetric(
+                                    horizontal: 10.w, vertical: 3.h),
+                                alignment: Alignment.center,
+                                decoration: BoxDecoration(
+                                    borderRadius: BorderRadius.only(
+                                      topRight: Radius.circular(12.w),
+                                      bottomLeft: Radius.circular(12.w),
                                     ),
-                            ),
+                                    gradient:
+                                        mySubscriptionModel.nearExpiry == true ||  mySubscriptionModel.isExpired == true
+                                            ? LinearGradient(colors: [
+                                                ColorUtility.colorFC2E2E
+                                                    .withOpacity(0.50),
+                                                ColorUtility.colorFC2E2E
+                                                    .withOpacity(0.50),
+                                              ])
+                                            : const LinearGradient(
+                                                colors: ColorUtility
+                                                    .blueGradientColor)),
+                                child: Text(
+                                  mySubscriptionModel.isExpired == true
+                                      ? "Expired"
+                                      : mySubscriptionModel.nearExpiry == true
+                                          ? "Expire in ${differenceInDays.toString()} Days"
+                                          : "Subscribed",
+                                  style: StyleUtility.soraBoldFFFFFTextStyle
+                                      .copyWith(fontSize: 12.sp),
+                                )),
                           ),
                         ],
                       ),
@@ -391,8 +375,8 @@ Widget subscriptionWidget(
                                   sizedboxheight(12.h),
 
                                   ///////////For Renew
-                                  mySubscriptionModel.isFirstPlan == 1
-                                      ? renewNowBtn()
+                                  mySubscriptionModel.nearExpiry == true
+                                      ? renewNowBtn(mySubscriptionModel)
                                       : Container(),
                                   sizedboxheight(12.h),
                                   deviceTypeIsIos() ||
@@ -462,21 +446,6 @@ Widget subscriptionWidget(
                                           ),
                                         )
                                       : const SizedBox(),
-                                  // CustomButton(
-                                  //     buttonType: mySubscriptionModel.viewTrxBtnType,
-                                  //     buttonText: "View Mint Trx",
-                                  //     onTap: () {
-                                  //       controller.claimBtnClick(mySubscriptionModel);
-                                  //     }),
-                                  // sizedboxheight(12.h),
-                                  // mySubscriptionModel.isminted == 0
-                                  //     ? CustomButton(
-                                  //         buttonText: "Claim",
-                                  //         onTap: () {
-                                  //           controller
-                                  //               .claimBtnClick(mySubscriptionModel);
-                                  //         })
-                                  //     : Container(),
                                 ],
                               ),
                             ),
@@ -486,180 +455,6 @@ Widget subscriptionWidget(
                           ],
                         ),
                       ),
-
-                      // Padding(
-                      //   padding: EdgeInsets.symmetric(horizontal: 16.w),
-                      //   child: Column(
-                      //     children: [
-                      //       commanDataContainerSubscription(
-                      //           mySubscriptionModel.name,
-                      //           mySubscriptionModel.freeSignup
-                      //               ? ""
-                      //               : deviceTypeIsIos()
-                      //                   ? mySubscriptionModel.priceUSD
-                      //                   : '\$${mySubscriptionModel.priceUSD}'),
-                      //       mySubscriptionModel.freeSignup
-                      //           ? const SizedBox()
-                      //           : Padding(
-                      //               padding: EdgeInsets.only(top: 8.h),
-                      //               child: commanDataContainerSubscription(
-                      //                   "NFT ID", mySubscriptionModel.uniqueId),
-                      //             ),
-                      //       //  sizedboxheight(8.h),
-                      //       mySubscriptionModel.freeSignup
-                      //           ? const SizedBox()
-                      //           : Padding(
-                      //               padding: EdgeInsets.only(top: 8.h),
-                      //               child: commanDataContainerSubscription(
-                      //                   "Price",
-                      //                   "${mySubscriptionModel.priceMNT} MNT"),
-                      //             ),
-                      //       sizedboxheight(8.h),
-                      //       commanDataContainerSubscription('Capacity (Steps)',
-                      //           (capacity1.toInt()).toString()),
-                      //       sizedboxheight(8.h),
-                      //       commanDataContainerSubscription(
-                      //           "Validity", mySubscriptionModel.expiryDate),
-                      //       //  sizedboxheight(8.h),
-
-                      //       mySubscriptionModel.freeSignup
-                      //           ? const SizedBox()
-                      //           : Padding(
-                      //               padding: EdgeInsets.only(top: 8.h),
-                      //               child: commanDataContainerSubscription(
-                      //                   "NFT Number ",
-                      //                   "${mySubscriptionModel.packagePlanId}")),
-                      //       // sizedboxheight(8.h),
-                      //       // commanDataContainerSubscription("Reward Earned",
-                      //       //     "${mySubscriptionModel.totalRewardEarnedOnNft} MNT"),
-                      //       sizedboxheight(8.h),
-
-                      //       commanDataContainerSubscription(
-                      //           "Per Day Reward",
-                      //           mySubscriptionModel.freeSignup
-                      //               ? "${mySubscriptionModel.rewardPercent} MNT"
-                      //               : "upto ${mySubscriptionModel.rewardPercent}%"),
-
-                      //       mySubscriptionModel.freeSignup
-                      //           ? Padding(
-                      //               padding: EdgeInsets.only(top: 8.h),
-                      //               child: commanDataContainerSubscription(
-                      //                   "Loyalty Bonus",
-                      //                   "${mySubscriptionModel.loyaltyBonusPercent}"),
-                      //             )
-                      //           : const SizedBox(),
-
-                      //       mySubscriptionModel.freeSignup
-                      //           ? Padding(
-                      //               padding: EdgeInsets.only(top: 8.h),
-                      //               child: CustomButton(
-                      //                   buttonType: mySubscriptionModel
-                      //                       .viewMinTrx1BtnType,
-                      //                   buttonText: "Review Terms",
-                      //                   onTap: () {
-                      //                     Routes
-                      //                         .subscriptionTermConditionScreen();
-                      //                   }),
-                      //             )
-                      //           : Container(),
-                      //       mySubscriptionModel.isminted == 1
-                      //           ? Column(
-                      //               children: [
-                      //                 sizedboxheight(8.h),
-                      //                 commanDataContainerSubscription(
-                      //                     "Minting Status",
-                      //                     mySubscriptionModel.trxHash,
-                      //                     isCopy: true),
-                      //                 // sizedboxheight(12.h),
-                      //                 // noteSubscriptionText(
-                      //                 //     "Note",
-                      //                 //     "NFT minting takes a bit of time to show up in our system. Once it's done, use this Contract Address",
-                      //                 //     "0x8c5b729a01e4fF2Ec19B3C900b227e8885413921",
-                      //                 //     "to bring it in, and put your NFT Number i.e for this Nft its (3) into your Metamask wallet. Thanks for your patience!")
-                      //               ],
-                      //             )
-                      //           : Container(),
-                      //       sizedboxheight(12.h),
-                      //       deviceTypeIsIos() || mySubscriptionModel.freeSignup
-                      //           ? Container()
-                      //           : CustomButton(
-                      //               buttonType:
-                      //                   mySubscriptionModel.viewMinTrx1BtnType,
-                      //               buttonText:
-                      //                   mySubscriptionModel.viewMinTrx1BtnName,
-                      //               onTap: () {
-                      //                 controller.viewMintTrxBtnClick(
-                      //                     mySubscriptionModel);
-                      //               }),
-                      //       deviceTypeIsIos()
-                      //           ? Container()
-                      //           : sizedboxheight(12.h),
-
-                      //       mySubscriptionModel.freeSignup
-                      //           ? const SizedBox()
-                      //           : CustomButton(
-                      //               // buttonType: mySubscriptionModel.claimBtn2BtnType,
-                      //               buttonType: ButtonType.disableType,
-                      //               buttonText:
-                      //                   mySubscriptionModel.claimBtn2BtnName,
-                      //               onTap: () {
-                      //                 controller
-                      //                     .claimBtnClick(mySubscriptionModel);
-                      //               }),
-
-                      //       mySubscriptionModel.freeSignup
-                      //           ? Container(
-                      //               margin:
-                      //                   EdgeInsets.only(top: 8.h, bottom: 12.h),
-                      //               padding:
-                      //                   EdgeInsets.symmetric(horizontal: 14.w),
-                      //               alignment: Alignment.centerLeft,
-                      //               child: Column(
-                      //                 crossAxisAlignment:
-                      //                     CrossAxisAlignment.start,
-                      //                 mainAxisAlignment:
-                      //                     MainAxisAlignment.start,
-                      //                 children: [
-                      //                   Text(
-                      //                     "Note:",
-                      //                     style: StyleUtility.ts14white400Soro
-                      //                         .copyWith(
-                      //                       color: ColorUtility.colorFC2E2E,
-                      //                       // fontSize: TextSizeUtility.textSize16.sp,
-                      //                     ),
-                      //                     textAlign: TextAlign.start,
-                      //                   ),
-                      //                   Text(
-                      //                     "WhatsApp verification is essential for free signup users to avail their step rewards. You can verify your whatsApp number in the profile section.",
-                      //                     style: StyleUtility.ts14white400Soro
-                      //                         .copyWith(
-                      //                       color: ColorUtility.colorDBDBDB,
-                      //                       // fontSize: TextSizeUtility.textSize16.sp,
-                      //                     ),
-                      //                     textAlign: TextAlign.start,
-                      //                   ),
-                      //                 ],
-                      //               ),
-                      //             )
-                      //           : const SizedBox(),
-                      //       // CustomButton(
-                      //       //     buttonType: mySubscriptionModel.viewTrxBtnType,
-                      //       //     buttonText: "View Mint Trx",
-                      //       //     onTap: () {
-                      //       //       controller.claimBtnClick(mySubscriptionModel);
-                      //       //     }),
-                      //       // sizedboxheight(12.h),
-                      //       // mySubscriptionModel.isminted == 0
-                      //       //     ? CustomButton(
-                      //       //         buttonText: "Claim",
-                      //       //         onTap: () {
-                      //       //           controller
-                      //       //               .claimBtnClick(mySubscriptionModel);
-                      //       //         })
-                      //       //     : Container(),
-                      //     ],
-                      //   ),
-                      // ),
                     ],
                   ),
                 );
@@ -669,10 +464,12 @@ Widget subscriptionWidget(
         ));
 }
 
-Widget renewNowBtn() {
+Widget renewNowBtn(MyplanSubscription mySubscriptionModel) {
   return GestureDetector(
     onTap: () {
-      Routes.alphaPackageScreen();
+      AppLogger.logD("Id is ${mySubscriptionModel.id}");
+
+      Routes.alphaPackageScreen(mySubscriptionModel.id);
     },
     child: Container(
       alignment: Alignment.center,

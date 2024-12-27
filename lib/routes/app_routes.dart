@@ -796,8 +796,11 @@ class Routes {
   }
 
   /////PackageRenewal
-  static Future<void> alphaPackageScreen() async {
-    return await Get.toNamed(RouteName.alphaPackageScreen);
+  static Future<void> alphaPackageScreen(int id) async {
+    return await Get.toNamed(RouteName.alphaPackageScreen,
+    arguments: {
+      "id":id
+    });
   }
 
   static Future<void> notificationListScreen() async {

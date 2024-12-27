@@ -10,6 +10,7 @@ class NftPackageModel {
   String _expireDate = '';
   int _remaining = 0;
   int _purchased = 0;
+  bool _isDisable = false;
 
   NftPackageModel();
 
@@ -23,16 +24,24 @@ class NftPackageModel {
 
     _remaining = apiPeramInt(data['remaining']);
     _purchased = apiPeramInt(data['purchased']);
+    _isDisable = apiPeramBool(data['isdisable']);
   }
 
   int get id => _id;
+
   int get editionTypeId => _editionTypeId;
 
   String get name => _name;
+
   String get image => _image == "" ? "" : DioAPI.imageBaseURLNft + _image;
+
   String get price => _price;
+
   String get expireDate => _expireDate;
 
   int get remaining => _remaining;
-  bool get purchased => _purchased == 1 ? true : false;
+
+  bool get  purchased => _purchased == 1 ? true : false;
+
+  bool get isDisable => _isDisable;
 }

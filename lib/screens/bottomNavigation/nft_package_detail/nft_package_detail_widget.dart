@@ -10,6 +10,7 @@ import 'package:step_app/screens/bottomNavigation/nft_package_detail/nft_package
 import 'package:step_app/user_controller/user_controller.dart';
 import 'package:step_app/utilities/color_utility.dart';
 import 'package:step_app/utilities/const_funtions.dart';
+import 'package:step_app/utilities/enum.dart';
 import 'package:step_app/utilities/image_utility.dart';
 import 'package:step_app/utilities/style_utility.dart';
 import 'package:step_app/utilities/text_size_utility.dart';
@@ -76,7 +77,8 @@ Widget nftDetailData(NFTDetailController controller) {
                               ),
                               recognizer: TapGestureRecognizer()
                                 ..onTap = () {
-                                  if (controller.packageData.value.isAlpha == false) {
+                                  if (controller.packageData.value.isAlpha ==
+                                      false) {
                                     Routes
                                         .alphaNftDetailTermConditionWebViewScreen();
                                   } else {
@@ -194,6 +196,9 @@ Widget nftDetailData(NFTDetailController controller) {
 
 Widget buyBtn(NFTDetailController controller) {
   return CustomButton(
+    buttonType: controller.nftPackageModelCome.value.isDisable
+        ? ButtonType.disableType
+        : null,
     buttonText:
         controller.nftPackageModelCome.value.purchased ? "Subscribed" : "Buy",
     width: getWidth(0.31),
@@ -201,19 +206,16 @@ Widget buyBtn(NFTDetailController controller) {
     fontsize: 14.sp,
     borderRadius: 4.r,
     onTap: () async {
-      // bool isDisable = await controller.checkTerCondition();
-      // if (isDisable) {
-      //   return;
-      // }
-
-      final UserController userController = Get.find();
-      if (userController.userData.value.bnbAddress == "") {
-        CommonDialogs.connectWalletDialog(onConnect: () {
-          controller.connectWalletBtnClick();
-        });
-        return;
-      } else {
-        controller.buyBtnClick();
+      if (controller.nftPackageModelCome.value.isDisable == false) {
+        final UserController userController = Get.find();
+        if (userController.userData.value.bnbAddress == "") {
+          CommonDialogs.connectWalletDialog(onConnect: () {
+            controller.connectWalletBtnClick();
+          });
+          return;
+        } else {
+          controller.buyBtnClick();
+        }
       }
     },
   );

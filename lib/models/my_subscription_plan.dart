@@ -4,6 +4,7 @@ import 'package:step_app/networking/uitil_function.dart';
 import 'package:step_app/utilities/enum.dart';
 
 class MyplanSubscription {
+  int _id = 0;
   String _image = "";
   String _name = "";
   int _editionTypeId = -1;
@@ -23,11 +24,13 @@ class MyplanSubscription {
   String _claimedTrxHash = '';
   bool _freeSignup = false;
   String _loyaltyBonusPercent = '';
-  int _isFirstPlan = 0;
+  bool _nearExpiry = false;
+  bool _isexpired = false;
 
   MyplanSubscription();
 // {  claimedTrxHash: null}
   MyplanSubscription.fromMap(Map data) {
+    _id = apiPeramInt(data['id']);
     _image = apiPeramString(data['image']);
     _name = apiPeramString(data['name']);
     _editionTypeId = apiPeramIntId(data['editionTypeId']);
@@ -50,10 +53,12 @@ class MyplanSubscription {
     _totalRewardEarnedOnNft = apiPeramString(data['totalRewardEarnedOnNft']);
     _nftAddress = apiPeramString(data['nftAddress']);
     _nftId = apiPeramString(data['nftId']);
-    _isFirstPlan = apiPeramInt(data['is_first_plan']);
+    _nearExpiry = apiPeramBool(data['near_expiry']);
+    _isexpired = apiPeramBool(data['isexpired']);
   }
 
   int get editionTypeId => _editionTypeId;
+  int get id => _id;
   int get packagePlanId => _packagePlanId;
   int get isminted => _isminted;
   int get isClaimed => _isclaimed;
@@ -75,7 +80,8 @@ class MyplanSubscription {
   String get claimedTrxHash => _claimedTrxHash;
   bool get freeSignup => _freeSignup;
   String get loyaltyBonusPercent => _loyaltyBonusPercent;
-  int get isFirstPlan => _isFirstPlan;
+  bool get nearExpiry => _nearExpiry;
+  bool get isExpired => _isexpired;
 
   // --------------------------------------
   MintClaimCondition get mintClaimCondition =>
