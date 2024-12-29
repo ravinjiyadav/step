@@ -135,7 +135,7 @@ class _NotificationListScreenState extends State<NotificationListScreen> {
                                                     fontSize: 12.sp,
                                                     fontWeight:
                                                         FontWeight.w400),
-                                            maxLines: 2,
+                                            maxLines: 1,
                                             overflow: TextOverflow.ellipsis,
                                           ),
                                           SizedBox(
@@ -153,7 +153,7 @@ class _NotificationListScreenState extends State<NotificationListScreen> {
                                                       fontSize: 11.sp,
                                                       fontWeight:
                                                           FontWeight.w400),
-                                              maxLines: 2,
+                                              maxLines: 1,
                                               overflow: TextOverflow.ellipsis,
                                             ),
                                           ),
