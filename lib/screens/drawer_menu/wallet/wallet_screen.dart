@@ -80,7 +80,7 @@ class WalletScreen extends StatelessWidget {
                                       },
                                       child: statics(
                                           "${controller.walletStatisticsMap.value.stepReward}",
-                                          "Step Reward",
+                                          "Step Rewards",
                                           1),
                                     ),
                                     sizedboxWidth(5),
