@@ -269,7 +269,7 @@ Widget subscriptionWidget(
                           iconColor: Colors.white,
                           tilePadding: EdgeInsets.symmetric(horizontal: 30.w),
                           title: Text(
-                            "View All",
+                            "View Details",
                             style: StyleUtility.soraRegular2F3034TextStyle
                                 .copyWith(
                                     fontSize: TextSizeUtility.textSize14.sp,
@@ -476,7 +476,7 @@ Widget renewNowBtn(MyplanSubscription mySubscriptionModel) {
       height: 48.h,
       decoration: BoxDecoration(
           borderRadius: BorderRadius.circular(8.r),
-          color: ColorUtility.color20CA3B),
+          color: Colors.green),
       child: Text(
         "Renew Now",
         style: StyleUtility.soraSemiBoldFBF8FFTextStyle
