@@ -11,6 +11,8 @@ class WalletHistoryDepoWithModel {
   String _approvedDate = '';
   String _withdrawType = '';
   String _withdrawName = '';
+  String _requestTime = '';
+  String _approvedTime = '';
 
   WalletHistoryDepoWithModel();
 
@@ -26,19 +28,31 @@ class WalletHistoryDepoWithModel {
     _approvedDate = apiPeramString(data['approvedDate']);
     _withdrawType = apiPeramString(data['withdraw_type']);
     _withdrawName = apiPeramString(data['withdraw_name']);
+    _requestTime = apiPeramString(data['requesttime']);
+    _approvedTime = apiPeramString(data['approvedtime']);
   }
 
   int get id => _id;
+
   String get txnType => _txnType;
+
   int get userId => _userId;
+
   String get usdAmount => _usdAmount;
 
   String get time => _time;
+
   String get requestDate => _requestDate;
+
   String get status => _status;
+
   String get approvedDate => _approvedDate;
+
   String get withdrawType => _withdrawType;
+
   String get withdrawName => _withdrawName;
+
+  String get requestTime => _requestTime;
+
+  String get approvedTime => _approvedTime;
 }
-
-

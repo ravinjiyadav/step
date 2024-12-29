@@ -37,6 +37,7 @@ class ImageUtility {
   static const String depositImage = 'assets/images/deposit_image.png';
   static const String claimRewardImage = 'assets/images/claim_reward_image.png';
   static const String noInternetImage = 'assets/images/nointernet.jpg';
+  static const String defaultNotificationImg = 'assets/images/default_notification_img.png';
 
   // Icons
   static const String talentIcon = 'assets/icons/talent_icon.png';

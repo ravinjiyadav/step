@@ -87,7 +87,7 @@ class CommonMethod {
 
     // Format the local date and time
     String formattedDateTime =
-        DateFormat('yyyy-MM-dd,hh:mm a').format(localDateTime);
+        DateFormat('yyyy-MM-dd, hh:mm a').format(localDateTime);
 
     return formattedDateTime;
   }

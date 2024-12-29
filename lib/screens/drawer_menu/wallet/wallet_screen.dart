@@ -12,7 +12,9 @@ import 'package:step_app/widgets/no_data_found.dart';
 
 class WalletScreen extends StatelessWidget {
   WalletScreen({super.key});
+
   final WalletController controller = Get.find();
+
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -74,41 +76,44 @@ class WalletScreen extends StatelessWidget {
                                     InkWell(
                                       onTap: () {
                                         AppLogger.logD(
-                                            "${controller.walletStatisticsMap.value.stepReward} MNT");
+                                            "${controller.walletStatisticsMap.value.stepReward}");
                                       },
                                       child: statics(
-                                          "${controller.walletStatisticsMap.value.stepReward} MNT",
+                                          "${controller.walletStatisticsMap.value.stepReward}",
                                           "Step Reward",
                                           1),
                                     ),
                                     sizedboxWidth(5),
                                     statics(
-                                        deviceTypeIsIos()
-                                            ? controller.walletStatisticsMap
-                                                .value.referralAmount
-                                            : "\$${controller.walletStatisticsMap.value.referralAmount}",
-                                        "Referral Earning",
+                                        // deviceTypeIsIos()
+                                        //     ? controller.walletStatisticsMap
+                                        //         .value.referralAmount
+                                        //     : "\$${controller.walletStatisticsMap.value.referralAmount}",
+                                        "${controller.walletStatisticsMap.value.referralAmount}",
+                                        "Referral Rewards",
                                         2),
                                     sizedboxWidth(5),
                                     statics(
-                                        deviceTypeIsIos()
-                                            ? controller.walletStatisticsMap
-                                                .value.matchingAmount
-                                            : "\$${controller.walletStatisticsMap.value.matchingAmount}",
-                                        // "Total Matching\nBonus",
-                                        "Total Community\nRewards",
+                                        // deviceTypeIsIos()
+                                        //     ? controller.walletStatisticsMap
+                                        //         .value.matchingAmount
+                                        //     : "\$${controller.walletStatisticsMap.value.matchingAmount}",
+                                        controller.walletStatisticsMap.value
+                                            .matchingAmount,
+                                        "Community Rewards",
                                         3),
                                     sizedboxWidth(5),
                                     statics(
-                                        "\$${controller.walletStatisticsMap.value.loyaltyEarning}",
-                                        // "Total Matching\nBonus",
+                                        controller.walletStatisticsMap.value
+                                            .loyaltyEarning,
                                         "Walker Loyalty \nRewards",
                                         4),
                                     sizedboxWidth(5),
                                     statics(
-                                        "\$${controller.walletStatisticsMap.value.totalWithdraw}",
+                                        controller.walletStatisticsMap.value
+                                            .totalWithdraw,
                                         // "Total Matching\nBonus",
-                                        "Total Withdrawal",
+                                        "Total Withdrawals",
                                         5),
                                     sizedboxWidth(5),
                                   ],

@@ -52,15 +52,16 @@ class _MatchingBonusScreenState extends State<MatchingBonusScreen> {
                             height: 24.h,
                           ),
                           Container(
-                            height: 175,
+                          //  height: 175,
                             padding: EdgeInsets.only(
-                                left: 5.0, top: 8.0, right: 5.0, bottom: 8.0),
+                                left: 5.0, top: 10.0, right: 5.0, bottom: 10.0),
                             decoration: BoxDecoration(
                                 borderRadius: BorderRadius.circular(8.0),
                                 gradient: LinearGradient(
                                     colors: ColorUtility.borderButtonColor)),
                             child: Column(
-                              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                             crossAxisAlignment: CrossAxisAlignment.start,
+
                               children: [
                                 Container(
                                   height: 40,
@@ -98,6 +99,9 @@ class _MatchingBonusScreenState extends State<MatchingBonusScreen> {
                                     ],
                                   ),
                                 ),
+                                SizedBox(
+                                  height: 10.h,
+                                ),
                                 Container(
                                   height: 40,
                                   padding: EdgeInsets.all(8.0),
@@ -134,6 +138,9 @@ class _MatchingBonusScreenState extends State<MatchingBonusScreen> {
                                           ))
                                     ],
                                   ),
+                                ),
+                                SizedBox(
+                                  height: 10.h,
                                 ),
                                 Container(
                                   height: 40,
@@ -176,6 +183,38 @@ class _MatchingBonusScreenState extends State<MatchingBonusScreen> {
                                     ],
                                   ),
                                 ),
+
+                                SizedBox(
+                                  height: 10.h,
+                                ),
+                                Row(
+                                  crossAxisAlignment: CrossAxisAlignment.start,
+                                  children: [
+                                    Text(
+                                      "Note : ",
+                                      style: StyleUtility
+                                          .soraRegularWhiteTextStyle
+                                          .copyWith(
+                                          color: ColorUtility.colorE8E8E8,
+                                          fontSize: TextSizeUtility
+                                              .textSize14.sp),
+                                    ),
+                                    Expanded(child:  Obx(() => Text(
+
+
+                                      controller.communityMessage.value,
+
+                                      style: StyleUtility
+                                          .soraRegularWhiteTextStyle
+                                          .copyWith(
+                                          color: ColorUtility
+                                              .colorE8E8E8,
+                                          fontSize: TextSizeUtility
+                                              .textSize14.sp),
+                                    )))
+                                  ],
+                                ),
+                               
                               ],
                             ),
                           ),

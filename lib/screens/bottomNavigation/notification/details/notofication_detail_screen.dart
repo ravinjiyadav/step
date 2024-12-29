@@ -58,7 +58,7 @@ class _NotificationDetailsScreenState extends State<NotificationDetailsScreen> {
               Text(
                 data?.notifiTitle ?? "",
                 style: StyleUtility.soraSemiBoldFBF8FFTextStyle
-                    .copyWith(fontSize: 14.sp, fontWeight: FontWeight.w400),
+                    .copyWith(fontSize: 15.sp, fontWeight: FontWeight.w400),
               ),
               SizedBox(
                 height: 6.h,

@@ -557,7 +557,7 @@ Widget recentPurchase(WalletController controller) {
                                       height: 2.h,
                                     ),
                                     Text(
-                                      data.requestDate,
+                                      data.requestTime,
                                       style: StyleUtility
                                           .soraRegular2F3034TextStyle
                                           .copyWith(
@@ -583,7 +583,7 @@ Widget recentPurchase(WalletController controller) {
                                       height: 2.h,
                                     ),
                                     Text(
-                                      data.requestDate,
+                                      data.approvedTime,
                                       style: StyleUtility
                                           .soraRegular2F3034TextStyle
                                           .copyWith(
