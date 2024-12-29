@@ -93,16 +93,16 @@ class DioAPI {
       "https://metamask.app.link/dapp/stepsmints.espsofttechnologies.com/mntDespositFromMobile.html?data=";
 
   static String buyNowNftBaseUrlMetamask =
-      "https://metamask.app.link/dapp/stepsmints.espsofttechnologies.com/buyNow.html?data=";
+      "https://metamask.app.link/dapp/stepsmints.espsofttechnologies.com/stepmint/buyNow.html?data=";
 
   static String subsciptionClaimBaseUrlUnMintedMetamask =
-      "https://metamask.app.link/dapp/stepsmints.espsofttechnologies.com/mintingDetail.html?data=";
+      "https://metamask.app.link/dapp/stepsmints.espsofttechnologies.com/stepmint/mintingDetail.html?data=";
 
   static String lDP1BaseUrlMetamaskq =
-      "https://metamask.app.link/dapp/stepsmints.espsofttechnologies.com/ldp1.html?data=";
+      "https://metamask.app.link/dapp/stepsmints.espsofttechnologies.com/stepmint/stepmint/ldp1.html?data=";
 
   static String lDP2BaseUrlMetamaskq =
-      "https://metamask.app.link/dapp/stepsmints.espsofttechnologies.com/ldp2.html?data=";
+      "https://metamask.app.link/dapp/stepsmints.espsofttechnologies.com/stepmint/ldp2.html?data=";
 
 
   // -------========------------- SERVER-4 ----For Publish ------------------ New docker ------------------ API URL
