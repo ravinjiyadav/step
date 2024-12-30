@@ -29,6 +29,7 @@ class MyplanSubscription {
   bool _isexpired = false;
   bool _isRenewed = false;
   bool _isAlpha = false;
+  String _message = "";
 
   MyplanSubscription();
 // {  claimedTrxHash: null}
@@ -61,6 +62,7 @@ class MyplanSubscription {
     _isexpired = apiPeramBool(data['isexpired']);
     _isRenewed = apiPeramBool(data['is_renewed']);
     _isAlpha = apiPeramBool(data['is_alpha']);
+    _message = apiPeramString(data['message']);
   }
 
   int get editionTypeId => _editionTypeId;
@@ -91,6 +93,7 @@ class MyplanSubscription {
   bool get isExpired => _isexpired;
   bool get isRenewed => _isRenewed;
   bool get isAlpha => _isAlpha;
+  String get message => _message;
 
   // --------------------------------------
   MintClaimCondition get mintClaimCondition =>

@@ -389,6 +389,22 @@ Widget subscriptionWidget(
                                       : Container(),
                                   sizedboxheight(12.h),
 
+                                  mySubscriptionModel.message != ""?
+                                  Container(
+                                    margin: EdgeInsets.only(bottom: 12.h),
+                                    child: Text(
+                                      mySubscriptionModel.message,
+                                      style: StyleUtility
+                                          .ts14white400Soro
+                                          .copyWith(
+                                        color:
+                                        ColorUtility.colorDBDBDB,
+                                        // fontSize: TextSizeUtility.textSize16.sp,
+                                      ),
+                                      textAlign: TextAlign.start,
+                                    ),
+                                  ):SizedBox(),
+
                                   ///////////For Renew
                                   mySubscriptionModel.nearExpiry == true
                                       ? renewNowBtn(mySubscriptionModel)
@@ -400,8 +416,7 @@ Widget subscriptionWidget(
                                       : CustomButton(
                                           buttonType: mySubscriptionModel
                                               .viewMinTrx1BtnType,
-                                          buttonText: mySubscriptionModel
-                                              .viewMinTrx1BtnName,
+                                          buttonText: mySubscriptionModel.viewMinTrx1BtnName,
                                           onTap: () {
                                             controller.viewMintTrxBtnClick(
                                                 mySubscriptionModel);
