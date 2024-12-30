@@ -28,8 +28,7 @@ class WithdrawScreen extends StatelessWidget {
               child: Obx(() => controller.isLoading.value
                   ? circleProgressIndCustom()
                   : SingleChildScrollView(
-                      keyboardDismissBehavior:
-                          ScrollViewKeyboardDismissBehavior.onDrag,
+                    //  keyboardDismissBehavior: ScrollViewKeyboardDismissBehavior.onDrag,
                       child: Padding(
                           padding: EdgeInsets.symmetric(horizontal: 16.w),
                           child: Column(
