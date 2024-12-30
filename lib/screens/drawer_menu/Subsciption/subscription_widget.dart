@@ -88,19 +88,11 @@ Widget subscriptionWidget(
                   packageList.map((MyplanSubscription mySubscriptionModel) {
                 var capacity1 = double.parse(mySubscriptionModel.capacity);
 
-                // ****************Calculation in expiry date*****///
-                final dateFormat = DateFormat("dd-MMM-yyyy");
+                int differenceInDays =
+                    controller.getRemainingDays(mySubscriptionModel.expiryDate);
 
-                // Parse the custom date strings
-                DateTime dt1 = dateFormat.parse(mySubscriptionModel.expiryDate);
-                // DateTime dt1 = dateFormat.parse("14-Dec-2024");
-                DateTime dt2 = DateTime.now(); // Use the current date and time
-
-                DateTime toDayDate = DateTime(dt2.year, dt2.month, dt2.day);
-
-                // Duration difference = dt1.difference(dt2);
-                Duration difference = dt1.difference(toDayDate);
-                var differenceInDays = difference.inDays;
+                int activeRemainingDays =
+                    controller.getRemainingDays(mySubscriptionModel.startDate);
 
                 return Container(
                   width: getWidth(),
@@ -129,8 +121,17 @@ Widget subscriptionWidget(
                                       topRight: Radius.circular(12.w),
                                       bottomLeft: Radius.circular(12.w),
                                     ),
-                                    gradient:
-                                        mySubscriptionModel.nearExpiry == true ||  mySubscriptionModel.isExpired == true
+                                    gradient: mySubscriptionModel.isRenewed ==
+                                            true
+                                        ? LinearGradient(colors: [
+                                            Colors.green,
+                                            ColorUtility.color20CA3B
+                                                .withOpacity(0.50),
+                                          ])
+                                        : mySubscriptionModel.nearExpiry ==
+                                                    true ||
+                                                mySubscriptionModel.isExpired ==
+                                                    true
                                             ? LinearGradient(colors: [
                                                 ColorUtility.colorFC2E2E
                                                     .withOpacity(0.50),
@@ -141,11 +142,14 @@ Widget subscriptionWidget(
                                                 colors: ColorUtility
                                                     .blueGradientColor)),
                                 child: Text(
-                                  mySubscriptionModel.isExpired == true
-                                      ? "Expired"
-                                      : mySubscriptionModel.nearExpiry == true
-                                          ? "Expire in ${differenceInDays.toString()} Days"
-                                          : "Subscribed",
+                                  mySubscriptionModel.isRenewed == true
+                                      ? "Renewed"
+                                      : mySubscriptionModel.isExpired == true
+                                          ? "Expired"
+                                          : mySubscriptionModel.nearExpiry ==
+                                                  true
+                                              ? "Expire in ${differenceInDays.toString()} Days"
+                                              : "Subscribed",
                                   style: StyleUtility.soraBoldFFFFFTextStyle
                                       .copyWith(fontSize: 12.sp),
                                 )),
@@ -321,6 +325,17 @@ Widget subscriptionWidget(
                                       mySubscriptionModel.expiryDate),
                                   //  sizedboxheight(8.h),
 
+                                  mySubscriptionModel.isAlpha &&
+                                          activeRemainingDays > 0
+                                      ? Padding(
+                                          padding: EdgeInsets.only(top: 8.h),
+                                          child:
+                                              commanDataContainerSubscription(
+                                                  "Active in",
+                                                  "$activeRemainingDays Days"),
+                                        )
+                                      : SizedBox(),
+
                                   mySubscriptionModel.freeSignup
                                       ? const SizedBox()
                                       : Padding(
@@ -475,8 +490,7 @@ Widget renewNowBtn(MyplanSubscription mySubscriptionModel) {
       alignment: Alignment.center,
       height: 48.h,
       decoration: BoxDecoration(
-          borderRadius: BorderRadius.circular(8.r),
-          color: Colors.green),
+          borderRadius: BorderRadius.circular(8.r), color: Colors.green),
       child: Text(
         "Renew Now",
         style: StyleUtility.soraSemiBoldFBF8FFTextStyle

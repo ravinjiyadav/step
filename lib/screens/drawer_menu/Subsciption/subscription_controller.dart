@@ -1,4 +1,6 @@
 import 'package:get/get.dart';
+import 'package:intl/intl.dart';
+import 'package:step_app/logger/app_logger.dart';
 import 'package:step_app/models/my_subscription_plan.dart';
 import 'package:step_app/models/my_transaction_history.dart';
 import 'package:step_app/networking/dio_api.dart';
@@ -135,6 +137,31 @@ class SubscriptionController extends GetxController {
   // }
 
   // ------------------- View Trx Btn ------------------
+
+  int getRemainingDays(String date) {
+    if (date != "") {
+      try {
+        final dateFormat = DateFormat("dd-MMM-yyyy");
+
+        // Parse the custom date strings
+        DateTime dt1 = dateFormat.parse(date);
+        // DateTime dt1 = dateFormat.parse("14-Dec-2024");
+        DateTime dt2 = DateTime.now(); // Use the current date and time
+
+        DateTime toDayDate = DateTime(dt2.year, dt2.month, dt2.day);
+
+        // Duration difference = dt1.difference(dt2);
+        Duration difference = dt1.difference(toDayDate);
+        var differenceInDays = difference.inDays;
+
+        return differenceInDays;
+      } catch (e) {
+        AppLogger.logD("Error");
+      }
+    }
+
+    return 0;
+  }
 
   @override
   void dispose() {

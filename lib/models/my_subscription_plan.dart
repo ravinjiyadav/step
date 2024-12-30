@@ -18,6 +18,7 @@ class MyplanSubscription {
   String _capacity = '';
   String _rewardPercent = '';
   String _expiryDate = '';
+  String _startDate = '';
   String _totalRewardEarnedOnNft = '';
   String _nftAddress = '';
   String _nftId = '';
@@ -26,6 +27,8 @@ class MyplanSubscription {
   String _loyaltyBonusPercent = '';
   bool _nearExpiry = false;
   bool _isexpired = false;
+  bool _isRenewed = false;
+  bool _isAlpha = false;
 
   MyplanSubscription();
 // {  claimedTrxHash: null}
@@ -42,6 +45,7 @@ class MyplanSubscription {
     _capacity = apiPeramString(data['capacity']);
     _rewardPercent = apiPeramString(data['rewardPercent']);
     _expiryDate = apiPeramString(data['expiryDate']);
+    _startDate = apiPeramString(data['startdate']);
     _isminted = apiPeramInt(data['isminted']);
     _isclaimed = apiPeramInt(data['isclaimed']);
     _trxHash = apiPeramString(data['trxHash']);
@@ -55,6 +59,8 @@ class MyplanSubscription {
     _nftId = apiPeramString(data['nftId']);
     _nearExpiry = apiPeramBool(data['near_expiry']);
     _isexpired = apiPeramBool(data['isexpired']);
+    _isRenewed = apiPeramBool(data['is_renewed']);
+    _isAlpha = apiPeramBool(data['is_alpha']);
   }
 
   int get editionTypeId => _editionTypeId;
@@ -74,6 +80,7 @@ class MyplanSubscription {
   String get perMonthReward =>
       (apiPeramDouble(_rewardPercent) * 31).toStringAsFixed(2);
   String get expiryDate => _expiryDate;
+  String get startDate => _startDate;
   String get totalRewardEarnedOnNft => _totalRewardEarnedOnNft;
   String get nftAddress => _nftAddress;
   String get nftId => _nftId;
@@ -82,6 +89,8 @@ class MyplanSubscription {
   String get loyaltyBonusPercent => _loyaltyBonusPercent;
   bool get nearExpiry => _nearExpiry;
   bool get isExpired => _isexpired;
+  bool get isRenewed => _isRenewed;
+  bool get isAlpha => _isAlpha;
 
   // --------------------------------------
   MintClaimCondition get mintClaimCondition =>
