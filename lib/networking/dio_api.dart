@@ -25,8 +25,11 @@ class DioAPI {
   // static int androidAppVersion = 18; //14 nov  2024
   // static int iosAppVersion = 18; // 14 nov 2024
 
-  static int androidAppVersion = 21; // 17 dec  2024
-  static int iosAppVersion = 21; // 17 dec dec 2024
+  // static int androidAppVersion = 21; // 17 dec  2024
+  // static int iosAppVersion = 21; // 17 dec dec 2024
+
+  static int androidAppVersion = 22; // 30 dec  2024
+  static int iosAppVersion = 22; // 30 dec dec 2024
 
   // Date 9 sept 2024
   //   New data base url
