@@ -483,7 +483,7 @@ Widget withdrawHistory(List<WithdrawHistoryModel> dataList) {
                                   crossAxisAlignment: CrossAxisAlignment.end,
                                   children: [
                                     Text(
-                                      "Approve date",
+                                      "Approved Date",
                                       style: StyleUtility
                                           .soraRegular2F3034TextStyle
                                           .copyWith(

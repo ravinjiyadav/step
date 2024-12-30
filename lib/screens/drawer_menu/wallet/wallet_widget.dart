@@ -444,7 +444,7 @@ Widget recentPurchase(WalletController controller) {
                                   crossAxisAlignment: CrossAxisAlignment.start,
                                   children: [
                                     Text(
-                                      "Requested date",
+                                      "Requested Date",
                                       style: StyleUtility
                                           .soraRegular2F3034TextStyle
                                           .copyWith(
@@ -475,7 +475,7 @@ Widget recentPurchase(WalletController controller) {
                                   crossAxisAlignment: CrossAxisAlignment.start,
                                   children: [
                                     Text(
-                                      "Approved date",
+                                      "Approved Date",
                                       style: StyleUtility
                                           .soraRegular2F3034TextStyle
                                           .copyWith(
