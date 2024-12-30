@@ -639,9 +639,12 @@ class Routes {
     return await Get.toNamed(RouteName.faqScreen);
   }
 
-  static Future<void> nftDetailScreen(NftPackageModel nftPackageModel) async {
+  static Future<void> nftDetailScreen(NftPackageModel nftPackageModel,int id) async {
     return await Get.toNamed(RouteName.nftDetailScreen,
-        arguments: {"nftPackageModel": nftPackageModel});
+        arguments: {
+      "nftPackageModel": nftPackageModel,
+      "id": id,
+        });
   }
 
   static Future<void> depositScreen() async {

@@ -82,7 +82,7 @@ mixin NFTWidgets {
                                 borderRadius: borderRadiuscircular(8.r)),
                             child: InkWell(
                               onTap: () {
-                                Routes.nftDetailScreen(nftPackageModel);
+                                Routes.nftDetailScreen(nftPackageModel,0);
                               },
                               child: Column(
                                 mainAxisAlignment:
@@ -135,7 +135,7 @@ mixin NFTWidgets {
                                         borderRadius: 4.r,
                                         onTap: () {
                                           Routes.nftDetailScreen(
-                                              nftPackageModel);
+                                              nftPackageModel,0);
                                         },
                                       )
                                     ],

@@ -43,7 +43,7 @@ class AlphaPackageScreen extends StatelessWidget {
                                     borderRadius: borderRadiuscircular(8.r)),
                                 child: InkWell(
                                   onTap: () {
-                                    Routes.nftDetailScreen(nftPackageModel);
+                                    Routes.nftDetailScreen(nftPackageModel,Get.arguments?["id"] ?? 0);
                                   },
                                   child: Column(
                                     mainAxisAlignment:
@@ -97,7 +97,7 @@ class AlphaPackageScreen extends StatelessWidget {
                                             borderRadius: 4.r,
                                             onTap: () {
                                               Routes.nftDetailScreen(
-                                                  nftPackageModel);
+                                                  nftPackageModel,Get.arguments?["id"] ?? 0);
                                             },
                                           )
                                         ],

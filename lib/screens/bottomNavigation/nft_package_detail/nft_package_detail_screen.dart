@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
+import 'package:step_app/logger/app_logger.dart';
 import 'package:step_app/screens/bottomNavigation/nft_package_detail/nft_package_detail_controller.dart';
 import 'package:step_app/screens/bottomNavigation/nft_package_detail/nft_package_detail_widget.dart';
 
@@ -13,6 +14,9 @@ class NFTDetailScreen extends StatelessWidget {
   final NFTDetailController controller = Get.find();
   @override
   Widget build(BuildContext context) {
+
+    int id = Get.arguments?["id"] ?? 0;
+    AppLogger.logD("Id is $id");
     return Scaffold(
       appBar: appbarOnlyTitleCenter("NFT Details",
           centerTitle: false, isBackBtnShow: true),

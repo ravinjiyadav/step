@@ -61,6 +61,10 @@ class NFTDetailController extends GetxController {
   }
 
   Future<void> buyBtnClick() async {
+
+    int renewedId = Get.arguments?["id"] ?? 0;
+
+    AppLogger.logD("renewedId is $renewedId");
     if (nftPackageModelCome.value.purchased) {
       CommonMethod.showSuccessToast(msg: "Already Purchased", isSuccess: false);
       return;
@@ -75,8 +79,8 @@ class NFTDetailController extends GetxController {
     final UserController userController = Get.find();
 
     // bool isMetamaskLogin = await userController.isMetamaskLoginGet();
-    String buyRowPerm =
-        '{"id":${userController.userData.value.userId},"email":"${userController.userData.value.email}","bnb_address":"${userController.userData.value.bnbAddress}","authToken":"${userController.userData.value.jwtToken}"}&nftDetailId=${nftPackageModelCome.value.id}';
+    //String buyRowPerm = '{"id":${userController.userData.value.userId},"email":"${userController.userData.value.email}","bnb_address":"${userController.userData.value.bnbAddress}","authToken":"${userController.userData.value.jwtToken}"}&nftDetailId=${nftPackageModelCome.value.id}';
+    String buyRowPerm = '{"id":${userController.userData.value.userId},"email":"${userController.userData.value.email}","bnb_address":"${userController.userData.value.bnbAddress}","authToken":"${userController.userData.value.jwtToken}"}&nftDetailId=${nftPackageModelCome.value.id}&renewedId=$renewedId';
 
     // String depositUrl =
     //     '${DioAPI.buyNowNftBaseUrlMetamask}';
@@ -85,6 +89,7 @@ class NFTDetailController extends GetxController {
     // String buyUrl =
     //     '${isMetamaskLogin ? DioAPI.buyNowNftBaseUrlMetamask : DioAPI.buyNowNftBaseUrlTrustWallet}$base64Encoded';
     String buyUrl = '${DioAPI.buyNowNftBaseUrlMetamask}$base64Encoded';
+    AppLogger.logD("Url is   $buyUrl");
     // printDebugCustom('buyUrl--->$buyUrl');
     launchUrlMetamask(buyUrl);
     isLoading1.value = false;
