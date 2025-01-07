@@ -7,6 +7,7 @@ import 'package:provider/provider.dart';
 import 'package:step_app/helper/database_helper.dart';
 import 'package:step_app/screens/bottomNavigation/dashboard/dashboard_screen_provider.dart';
 import 'package:step_app/screens/bottomNavigation/dashboard/widgets/dashboard_app_bar.dart';
+import 'package:step_app/screens/bottomNavigation/dashboard/widgets/ldp_notification_widget.dart';
 import 'package:step_app/screens/drawer_menu/edit_profile/edit_profile_controller.dart';
 import 'package:step_app/user_controller/user_controller.dart';
 import 'package:step_app/utilities/circular_progress_bar.dart';
@@ -93,50 +94,9 @@ class _DashBoardScreenState extends State<DashBoardScreen> {
                               ? noDataFound(text: 'No Data Found')
                               : Column(
                                   children: [
-                                    GetBuilder<DashboardController>(
-                                        builder: (controller) {
-                                      return Column(
-                                        children: [
-                                          //LDP 1
-                                          dashboardController
-                                                      .ldpOneQualifyUserModel
-                                                      .value
-                                                      .congratulationDialogAccess ||
-                                                  dashboardController
-                                                      .ldpTwoQualifyUserModel
-                                                      .value
-                                                      .congratulationDialogAccess
-                                              ? Container(
-                                                  margin: EdgeInsets.only(
-                                                      top: 5.sp),
-                                                  child: ShaderMask(
-                                                    blendMode: BlendMode.srcIn,
-                                                    shaderCallback: (bounds) =>
-                                                        gradient.createShader(
-                                                      Rect.fromLTWH(
-                                                          0,
-                                                          0,
-                                                          bounds.width,
-                                                          bounds.height),
-                                                    ),
-                                                    child: Text(
-                                                        "Congratulations! You are qualified for LDP program.",
-                                                        style: StyleUtility
-                                                            .inputTextStyle
-                                                            .copyWith(
-                                                                color: Colors
-                                                                    .white,
-                                                                fontSize:
-                                                                    TextSizeUtility
-                                                                        .textSize14
-                                                                        .sp),
-                                                        textAlign:
-                                                            TextAlign.center),
-                                                  ))
-                                              : SizedBox(),
-                                        ],
-                                      );
-                                    }),
+                                    LdpNotificationWidget(
+                                        dashboardController:
+                                            dashboardController),
                                     Expanded(
                                         child: Column(
                                       mainAxisAlignment:
