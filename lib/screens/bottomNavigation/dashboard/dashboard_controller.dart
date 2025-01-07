@@ -17,14 +17,6 @@ class DashboardController extends GetxController {
 
   // ------- 1. Ldp1 qualifire user ---------------
 
-  GlobalKey<FormState> ldp1DialogformKey = GlobalKey();
-
-  TextEditingController mobileLdp1Controller = TextEditingController();
-  TextEditingController addressLdp1Controller = TextEditingController();
-
-  RxBool agreeBtnLdp1Loading = false.obs;
-  RxBool disAgreeBtnLdp1Loading = false.obs;
-
   Rx<LdpQualifierModel> ldpOneQualifyUserModel = LdpQualifierModel().obs;
 
   Future<void> getLdpOneQualifireDataApi() async {
@@ -83,7 +75,7 @@ class DashboardController extends GetxController {
       if (value.success == true) {
         notificationCount.value = value.data?.count ?? 0;
       } else {
-        await showdialogApiError(value.msg ?? "");
+        AppLogger.logD(value.msg ?? "");
       }
     }).onError((error, stackTrace) async {
       AppLogger.logD(error.toString());

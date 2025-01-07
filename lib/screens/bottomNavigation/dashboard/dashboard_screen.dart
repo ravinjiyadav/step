@@ -29,7 +29,7 @@ DashBoardScreenProvider dashBoardScreenProviderGlobal =
     DashBoardScreenProvider();
 
 class DashBoardScreen extends StatefulWidget {
-  const DashBoardScreen({Key? key}) : super(key: key);
+  const DashBoardScreen({super.key});
 
   @override
   State<DashBoardScreen> createState() => _DashBoardScreenState();
@@ -51,7 +51,6 @@ class _DashBoardScreenState extends State<DashBoardScreen> {
 
     dashboardController.getLdpOneQualifireDataApi();
     dashboardController.getLdpTwoQualifireDataApi();
-
 
     //Notification module APi
     dashboardController.getNotificationCount();

@@ -6,18 +6,14 @@ import 'package:step_app/utilities/constants.dart';
 
 class NotificationDetailsController extends GetxController {
   Future<void> updateNotification(String? id) async {
-    Map req = {
-      "notification_id": id
-    }
-    ;
+    Map req = {"notification_id": id};
     await NotificationRepository.updateNotification(req).then((value) async {
       if (value["success"] == true) {
       } else {
-        await showdialogApiError(value["msg"] ?? "");
+        AppLogger.logD(value["msg"] ?? "");
       }
     }).onError((error, stackTrace) async {
       AppLogger.logD(error.toString());
-      await showdialogApiError(Constant.errorMsg);
     });
   }
 }
