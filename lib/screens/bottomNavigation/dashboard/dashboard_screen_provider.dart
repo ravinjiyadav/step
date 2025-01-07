@@ -206,7 +206,7 @@ class DashBoardScreenProvider extends ChangeNotifier {
 
         newDashboardLogic();
       } else {
-        showdialogApiError(value.msg ?? "");
+       // showdialogApiError(value.msg ?? "");
       }
     }).onError((error, stackTrace) {
       isLoading = false;
@@ -303,7 +303,7 @@ class DashBoardScreenProvider extends ChangeNotifier {
       } else {
         onFailure?.call("");
         if (from == "StopButtonClick") {
-          showdialogApiError(value.msg ?? "");
+        //  showdialogApiError(value.msg ?? "");
 
           ///Here sqlite use
         }
@@ -599,7 +599,7 @@ class DashBoardScreenProvider extends ChangeNotifier {
         isLoading = false;
         notifyListeners();
       } else {
-        showdialogApiError(value.msg ?? "");
+      //  showdialogApiError(value.msg ?? "");
       }
     }).onError((error, stackTrace) {
       isLoading = false;

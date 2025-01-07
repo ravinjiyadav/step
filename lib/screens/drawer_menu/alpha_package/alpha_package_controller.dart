@@ -8,19 +8,16 @@ class AlphaPackageController extends GetxController {
   @override
   void onInit() {
     super.onInit();
-    int id =  Get.arguments?["id"];
+    int id = Get.arguments?["id"];
     getAlphaPackageListApi(id);
   }
 
-
   RxList<NftPackageModel> alphaPackageList = <NftPackageModel>[].obs;
-  // RxList<NftPackageModel> alphaPackageList = <NftPackageModel>[].obs;
+
   Future<void> getAlphaPackageListApi(int id) async {
     isLoading.value = true;
 
-    Map req = {
-      "renewedFor": id
-    };
+    Map req = {"renewedFor": id};
     final Map res = await NetworkCalls.getAlphaPackage(req);
 
     List<NftPackageModel> alphaPackageList = <NftPackageModel>[];
@@ -29,12 +26,11 @@ class AlphaPackageController extends GetxController {
       final List data = res["data"] ?? [];
 
       for (Map d in data) {
-          alphaPackageList.add(NftPackageModel.fromMap(d));
+        alphaPackageList.add(NftPackageModel.fromMap(d));
       }
     }
 
     this.alphaPackageList.assignAll(alphaPackageList);
-    // this.packageListLimitedEdition.assignAll(packageListLimitedEdition);
 
     isLoading.value = false;
   }
@@ -44,6 +40,5 @@ class AlphaPackageController extends GetxController {
     super.dispose();
     isLoading.close();
     alphaPackageList.close();
-    // packageListLimitedEdition.close();
   }
 }
