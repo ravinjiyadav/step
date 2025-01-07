@@ -5,9 +5,7 @@ import 'package:get/get.dart';
 import 'package:getwidget/getwidget.dart';
 import 'package:provider/provider.dart';
 import 'package:step_app/helper/database_helper.dart';
-import 'package:step_app/networking/dio_api.dart';
 import 'package:step_app/screens/bottomNavigation/dashboard/dashboard_screen_provider.dart';
-import 'package:step_app/routes/app_routes.dart';
 import 'package:step_app/screens/bottomNavigation/dashboard/widgets/dashboard_app_bar.dart';
 import 'package:step_app/screens/drawer_menu/edit_profile/edit_profile_controller.dart';
 import 'package:step_app/user_controller/user_controller.dart';
@@ -188,7 +186,6 @@ class _DashBoardScreenState extends State<DashBoardScreen> {
                                                             .center,
                                                     children: [
                                                       Text(
-                                                        // "6,050",
                                                         provider.totalSteps >
                                                                 10000
                                                             ? "10000"
@@ -196,7 +193,6 @@ class _DashBoardScreenState extends State<DashBoardScreen> {
                                                                     0
                                                                 ? "0"
                                                                 : "${provider.totalSteps}",
-
                                                         style: StyleUtility
                                                             .ts24white600SoroFBF8FF
                                                             .copyWith(
@@ -242,19 +238,16 @@ class _DashBoardScreenState extends State<DashBoardScreen> {
                                               MainAxisAlignment.center,
                                           children: [
                                             containerTimer(
-                                                // "01",
                                                 provider.walkHours.toString(),
                                                 ColorUtility.color0D0D0E,
                                                 "Hours"),
                                             sizedboxGetwidth(0.04),
                                             containerTimer(
-                                                // "46",
                                                 provider.walkMinutes.toString(),
                                                 ColorUtility.color0D0D0E,
                                                 "Minute"),
                                             sizedboxGetwidth(0.04),
                                             containerTimer(
-                                                //  "23",
                                                 provider.walkSeconds.toString(),
                                                 ColorUtility.color20CA3B,
                                                 "Second")
@@ -263,12 +256,9 @@ class _DashBoardScreenState extends State<DashBoardScreen> {
                                         SizedBox(
                                           height: 34.h,
                                         ),
-
                                         GFProgressBar(
                                           padding: EdgeInsets.only(
                                               right: 45.w, left: 45.w),
-                                          //  percentage: 0.5,
-                                          //  percentage: 1.0,
                                           percentage: provider
                                               .valueForHorizontalProgress,
                                           fromRightToLeft: false,
@@ -284,11 +274,9 @@ class _DashBoardScreenState extends State<DashBoardScreen> {
                                             // begin:
                                           ),
                                         ),
-
                                         SizedBox(
                                           height: 10.h,
                                         ),
-
                                         Padding(
                                           padding: const EdgeInsets.only(
                                               right: 45.0),
@@ -308,7 +296,6 @@ class _DashBoardScreenState extends State<DashBoardScreen> {
                                         SizedBox(
                                           height: 24.h,
                                         ),
-
                                         provider.isWalking == false &&
                                                 provider.startButtonShow == true
                                             ? CustomButton(
@@ -360,56 +347,9 @@ class _DashBoardScreenState extends State<DashBoardScreen> {
                                                 },
                                                 buttonText: "Start")
                                             : const SizedBox(),
-
                                         SizedBox(
                                           height: 54.h,
                                         ),
-
-                                        // provider.isWalking == true
-                                        //     ? GestureDetector(
-                                        //         onTap: () {
-                                        //           setState(() {
-                                        //             provider
-                                        //                 .onStopButtonClick(); // Cancel the timer if it's running
-                                        //           });
-                                        //
-                                        //           final service =
-                                        //               FlutterBackgroundService();
-                                        //
-                                        //           service.invoke("stopService");
-                                        //         },
-                                        //         child: Container(
-                                        //           height: 48,
-                                        //           alignment: Alignment.center,
-                                        //           width: 343.w,
-                                        //           decoration: BoxDecoration(
-                                        //               color: ColorUtility.colorFBF8FF,
-                                        //               borderRadius:
-                                        //                   BorderRadius.circular(8.0)),
-                                        //           child: Text(
-                                        //             "Stop",
-                                        //             style: StyleUtility
-                                        //                 .soraRegular2F3034TextStyle
-                                        //                 .copyWith(
-                                        //                     color: ColorUtility
-                                        //                         .colorFC2E2E,
-                                        //                     fontSize: TextSizeUtility
-                                        //                         .textSize16),
-                                        //           ),
-                                        //         ),
-                                        //       )
-                                        //   : const SizedBox(),
-
-                                        // SizedBox(
-                                        //   height: 24.h,
-                                        // ),
-                                        // CustomButton(
-                                        //   buttonText: "Claim Your Reward",
-                                        //   buttonType: ButtonType.borderType,
-                                        //   onTap: () {
-                                        //     Routes.claimRewardScreen();
-                                        //   },
-                                        // )
                                       ],
                                     ))
                                   ],
