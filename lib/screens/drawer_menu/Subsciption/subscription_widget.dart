@@ -248,6 +248,8 @@ Widget subscriptionWidget(
                                                       .withOpacity(0.50)),
                                         ),
                                         Text(
+                                          mySubscriptionModel.freeSignup
+                                              ? "1 Month" :
                                           "1 Year",
                                           style: StyleUtility
                                               .soraSemiBoldFBF8FFTextStyle
