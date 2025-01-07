@@ -8,6 +8,8 @@ import 'package:step_app/helper/database_helper.dart';
 import 'package:step_app/screens/bottomNavigation/dashboard/dashboard_screen_provider.dart';
 import 'package:step_app/screens/bottomNavigation/dashboard/widgets/dashboard_app_bar.dart';
 import 'package:step_app/screens/bottomNavigation/dashboard/widgets/ldp_notification_widget.dart';
+import 'package:step_app/screens/bottomNavigation/dashboard/widgets/step_progress_widget.dart';
+import 'package:step_app/screens/bottomNavigation/dashboard/widgets/timer_widget.dart';
 import 'package:step_app/screens/drawer_menu/edit_profile/edit_profile_controller.dart';
 import 'package:step_app/user_controller/user_controller.dart';
 import 'package:step_app/utilities/circular_progress_bar.dart';
@@ -102,117 +104,11 @@ class _DashBoardScreenState extends State<DashBoardScreen> {
                                       mainAxisAlignment:
                                           MainAxisAlignment.center,
                                       children: [
-                                        Container(
-                                          height: 227.sp,
-                                          width: 227.sp,
-                                          alignment: Alignment.center,
-                                          decoration: BoxDecoration(
-                                            shape: BoxShape.circle,
-                                            gradient: LinearGradient(
-                                                colors: ColorUtility
-                                                    .borderButtonColor20opacity),
-                                          ),
-                                          child: Column(
-                                            crossAxisAlignment:
-                                                CrossAxisAlignment.center,
-                                            mainAxisAlignment:
-                                                MainAxisAlignment.center,
-                                            children: [
-                                              // testWidget(20),
-                                              CustomPaint(
-                                                foregroundPainter: MyPainter(
-                                                    lineColor:
-                                                        Colors.transparent,
-                                                    completeColor: ColorUtility
-                                                        .circleGradientColor,
-                                                    //  completePercent: 80,
-                                                    completePercent: provider
-                                                        .valueForCircularProgress,
-                                                    //  completePercent: 100,
-                                                    width: 8.0.sp),
-                                                child: Container(
-                                                  margin: EdgeInsets.all(3.sp),
-                                                  width: 176.sp,
-                                                  height: 176.sp,
-                                                  decoration: BoxDecoration(
-                                                      color: Colors.white,
-                                                      borderRadius:
-                                                          borderRadiuscircular(
-                                                              100)),
-                                                  child: Center(
-                                                      child: Column(
-                                                    mainAxisAlignment:
-                                                        MainAxisAlignment
-                                                            .center,
-                                                    children: [
-                                                      Text(
-                                                        provider.totalSteps >
-                                                                10000
-                                                            ? "10000"
-                                                            : provider.totalSteps <
-                                                                    0
-                                                                ? "0"
-                                                                : "${provider.totalSteps}",
-                                                        style: StyleUtility
-                                                            .ts24white600SoroFBF8FF
-                                                            .copyWith(
-                                                                color: ColorUtility
-                                                                    .color0D0D0E),
-                                                      ),
-                                                      sizedboxheight(5),
-                                                      Text(
-                                                        // "/10,000",
-                                                        "/${provider.dashboardDataModel?.data?.maxSteps ?? "10000"}",
-                                                        style: StyleUtility
-                                                            .ts16white400SoroFBF8FF
-                                                            .copyWith(
-                                                                color: ColorUtility
-                                                                    .color2F3034),
-                                                      ),
-                                                      sizedboxheight(10),
-                                                      Text(
-                                                        (10000 -
-                                                                    provider
-                                                                        .totalSteps) >=
-                                                                0
-                                                            ? "${10000 - provider.totalSteps} Steps Left"
-                                                            : "0 Steps Left",
-                                                        style: StyleUtility
-                                                            .ts12white400Soro
-                                                            .copyWith(
-                                                                color: ColorUtility
-                                                                    .color2F3034),
-                                                      )
-                                                    ],
-                                                  )),
-                                                ),
-                                              ),
-                                            ],
-                                          ),
-                                        ),
+                                        StepProgressWidget(provider),
                                         SizedBox(
                                           height: 34.h,
                                         ),
-                                        Row(
-                                          mainAxisAlignment:
-                                              MainAxisAlignment.center,
-                                          children: [
-                                            containerTimer(
-                                                provider.walkHours.toString(),
-                                                ColorUtility.color0D0D0E,
-                                                "Hours"),
-                                            sizedboxGetwidth(0.04),
-                                            containerTimer(
-                                                provider.walkMinutes.toString(),
-                                                ColorUtility.color0D0D0E,
-                                                "Minute"),
-                                            sizedboxGetwidth(0.04),
-                                            containerTimer(
-                                                provider.walkSeconds.toString(),
-                                                ColorUtility.color20CA3B,
-                                                "Second")
-                                          ],
-                                        ),
+                                        TimerWidget(provider),
                                         SizedBox(
                                           height: 34.h,
                                         ),
@@ -376,31 +272,4 @@ class _DashBoardScreenState extends State<DashBoardScreen> {
       },
     );
   }
-}
-
-Widget containerTimer(text, color, textName) {
-  return Column(
-    children: [
-      Container(
-        alignment: Alignment.center,
-        width: 48.w,
-        height: 48.h,
-        decoration: BoxDecoration(
-            borderRadius: BorderRadius.circular(8.0),
-            color: ColorUtility.colorDBDBDB),
-        child: Text(
-          text,
-          style: StyleUtility.soraRegular2F3034TextStyle
-              .copyWith(color: color, fontSize: TextSizeUtility.textSize24),
-        ),
-      ),
-      sizedboxGetheight(0.02),
-      Text(
-        textName,
-        style: StyleUtility.soraRegular2F3034TextStyle.copyWith(
-            color: ColorUtility.colorE8E8E8,
-            fontSize: TextSizeUtility.textSize14),
-      )
-    ],
-  );
 }
