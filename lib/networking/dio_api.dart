@@ -13,20 +13,10 @@ class DioAPI {
   static String projectIdWalletConnect = 'dbfca88822ca2255baf49e5de703fef3';
   static int chainNo = 56;
 
-  // ---------------------------------------------------
-
-  // ==================== bundle id =============
-
   // ------1) for step mint ------
   static int appId = 1; //
 
 // live
-
-  // static int androidAppVersion = 18; //14 nov  2024
-  // static int iosAppVersion = 18; // 14 nov 2024
-
-  // static int androidAppVersion = 21; // 17 dec  2024
-  // static int iosAppVersion = 21; // 17 dec dec 2024
 
   static int androidAppVersion = 22; // 30 dec  2024
   static int iosAppVersion = 22; // 30 dec dec 2024
@@ -34,7 +24,7 @@ class DioAPI {
   // Date 9 sept 2024
   //   New data base url
 
-  // -------========------------- SERVER-3 ----For Testing New docker ------------------ API URL
+  // -------========------------- SERVER-1 ----For Testing New docker ------------------ API URL
 
   // static String baseURL1 = "https://stepsmints.espsofttechnologies.com/stepApi/user"; // server ec2
 
@@ -108,7 +98,7 @@ class DioAPI {
       "https://metamask.app.link/dapp/stepsmints.espsofttechnologies.com/stepmint/ldp2.html?data=";
 
 
-  // -------========------------- SERVER-4 ----For Publish ------------------ New docker ------------------ API URL
+  // -------========------------- SERVER-2 ----For Publish ------------------ New docker ------------------ API URL
   //
 
   // static String baseURL1 = "https://stepapp.stepmint.in/stepApi/user";
