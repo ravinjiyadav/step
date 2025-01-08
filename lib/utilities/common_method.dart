@@ -1,6 +1,4 @@
 import 'dart:io';
-
-import 'package:another_flushbar/flushbar.dart';
 import 'package:device_info_plus/device_info_plus.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
@@ -32,24 +30,84 @@ class CommonMethod {
     //     textColor: Colors.white,
     //     fontSize: 16.0);
 
-    Flushbar(
-      message:
-      msg,
-      titleSize: 18,
-      // messageSize: 16,
-      duration: Duration(seconds: 3),
-      flushbarPosition: FlushbarPosition.TOP,
-      backgroundColor: isSuccess ? Colors.green : Colors.red,
-      borderRadius: BorderRadius.circular(10.r),
-      margin: EdgeInsets.symmetric(horizontal: 16.w,vertical: 10.h),
-      icon: Icon(
-        Icons.info_outline,
-        color: Colors.white,
+    // Flushbar(
+    //   message:
+    //   msg,
+    //   titleSize: 18,
+    //   // messageSize: 16,
+    //   duration: Duration(seconds: 3),
+    //   flushbarPosition: FlushbarPosition.TOP,
+    //   backgroundColor: isSuccess ? Colors.green : Colors.red,
+    //   borderRadius: BorderRadius.circular(10.r),
+    //   margin: EdgeInsets.symmetric(horizontal: 16.w,vertical: 10.h),
+    //   icon: Icon(
+    //     Icons.info_outline,
+    //     color: Colors.white,
+    //   ),
+    // ).show(Get.context!);
+
+    // final snackBar = SnackBar(
+    //   content: Text(
+    //     msg,
+    //     style: TextStyle(color: Colors.white, fontSize: 16),
+    //   ),
+    //   backgroundColor: isSuccess ? Colors.green : Colors.red,
+    //   duration: Duration(seconds: 3), // Duration the snackbar will be visible
+    // );
+
+    final snackBar = SnackBar(
+      content: Text(
+        msg,
+        style: TextStyle(color: Colors.white, fontSize: 16),
       ),
-    ).show(Get.context!);
+      backgroundColor: isSuccess ? Colors.green : Colors.red,
+      duration: Duration(seconds: 3),
+      behavior: SnackBarBehavior.floating, // Makes the SnackBar float above other widgets
+      margin: EdgeInsets.only(
+        bottom: 30.0,    // Margin from the bottom
+        left: 20.0,      // Margin from the left
+        right: 20.0,     // Margin from the right
+      ),
+      shape: RoundedRectangleBorder(
+        borderRadius: BorderRadius.circular(10), // Optional: Rounded corners
+      ),
+    );
+
+    ScaffoldMessenger.of(Get.context!).hideCurrentSnackBar();
+    ScaffoldMessenger.of(Get.context!).showSnackBar(snackBar);
+
+
 
   }
 
+
+
+
+  static showErrorMsg({required String msg}) {
+
+
+    final snackBar = SnackBar(
+      content: Text(
+        msg,
+        style: TextStyle(color: Colors.white, fontSize: 16),
+      ),
+      backgroundColor: Colors.red,
+      duration: Duration(seconds: 3),
+      behavior: SnackBarBehavior.floating, // Makes the SnackBar float above other widgets
+      // margin: EdgeInsets.only(
+      //   bottom: 30.0,    // Margin from the bottom
+      //   left: 20.0,      // Margin from the left
+      //   right: 20.0,     // Margin from the right
+      // ),
+      // shape: RoundedRectangleBorder(
+      //   borderRadius: BorderRadius.circular(10), // Optional: Rounded corners
+      // ),
+    );
+    ScaffoldMessenger.of(Get.context!).hideCurrentSnackBar();
+    ScaffoldMessenger.of(Get.context!).showSnackBar(snackBar);
+
+
+  }
 
   //Show loading dialog
   static showLoadingDialog(BuildContext ctx, {String? text}) {

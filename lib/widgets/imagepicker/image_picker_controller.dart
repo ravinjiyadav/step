@@ -11,6 +11,7 @@ import 'package:path/path.dart' as p;
 import 'package:path_provider/path_provider.dart';
 import 'package:permission_handler/permission_handler.dart';
 import 'package:step_app/utilities/color_utility.dart';
+import 'package:step_app/utilities/common_method.dart';
 import 'package:step_app/utilities/const_funtions.dart';
 import 'package:step_app/utilities/snakbar.dart';
 import 'package:step_app/utilities/style_utility.dart';
@@ -51,7 +52,8 @@ class ImagePickerController extends GetxController {
     await Future.delayed(const Duration(milliseconds: 100));
     double fileSizeInMb = getFileSizeInMB(pickedFile.path);
     if (fileSizeInMb > 8) {
-      showSnakBarBottomCustomRed('File Size must be less than 8 MB');
+     // showSnakBarBottomCustomRed('File Size must be less than 8 MB');
+      CommonMethod.showErrorMsg(msg: "File Size must be less than 8 MB");
       isLoad.value = false;
       return '';
     }
@@ -177,7 +179,8 @@ class ImagePickerController extends GetxController {
     isLoad.value = true;
     double fileSizeInMb = getFileSizeInMB(pickedFile.path);
     if (fileSizeInMb > 8) {
-      showSnakBarBottomCustomRed('File Size must be less than 8 MB');
+     // showSnakBarBottomCustomRed('File Size must be less than 8 MB');
+      CommonMethod.showErrorMsg(msg: "File Size must be less than 8 MB");
       isLoad.value = false;
       return '';
     }
@@ -288,7 +291,8 @@ class ImagePickerController extends GetxController {
     double fileSizeInMb = getFileSizeInMB(pickedfile.path!);
 
     if (filesizeCheckInMB != 0.0 && fileSizeInMb > filesizeCheckInMB) {
-      showSnakBarBottomCustomRed('File Size must be less than 5 MB');
+    //  showSnakBarBottomCustomRed('File Size must be less than 5 MB');
+      CommonMethod.showErrorMsg(msg: "File Size must be less than 5 MB");
       isLoad.value = false;
       return '';
     }

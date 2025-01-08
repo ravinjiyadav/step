@@ -1,11 +1,6 @@
-import 'package:another_flushbar/flushbar.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:fluttertoast/fluttertoast.dart';
 import 'package:get/get.dart';
-import 'package:step_app/utilities/color_utility.dart';
-import 'package:step_app/utilities/const_funtions.dart';
-import 'package:step_app/utilities/style_utility.dart';
 
 
 // toast
@@ -24,19 +19,26 @@ showToast(String msg, {Color color = Colors.red}) {
   //     textColor: ColorUtility.whiteColor,
   //     fontSize: 12.sp);
 
-  Flushbar(
-    message:
-    msg,
-    titleSize: 18,
-    // messageSize: 16,
-    duration: Duration(seconds: 3),
-    flushbarPosition: FlushbarPosition.TOP,
-    backgroundColor: color,
-    borderRadius: BorderRadius.circular(10.r),
-    margin: EdgeInsets.symmetric(horizontal: 16.w,vertical: 10.h), // A
-    icon: Icon(
-      Icons.info_outline,
-      color: Colors.white,
+  final snackBar = SnackBar(
+    content: Text(
+      msg,
+      style: TextStyle(color: Colors.white, fontSize: 16),
     ),
-  ).show(Get.context!);
+    backgroundColor: color,
+
+    duration: Duration(seconds: 3),
+    behavior: SnackBarBehavior.floating, // Makes the SnackBar float above other widgets
+    margin: EdgeInsets.only(
+      bottom: 30.0,    // Margin from the bottom
+      left: 20.0,      // Margin from the left
+      right: 20.0,     // Margin from the right
+    ),
+    shape: RoundedRectangleBorder(
+      borderRadius: BorderRadius.circular(10), // Optional: Rounded corners
+    ),
+  );
+
+  ScaffoldMessenger.of(Get.context!).hideCurrentSnackBar();
+  ScaffoldMessenger.of(Get.context!).showSnackBar(snackBar);
+
 }

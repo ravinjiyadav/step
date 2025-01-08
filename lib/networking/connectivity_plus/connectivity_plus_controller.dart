@@ -2,6 +2,7 @@
 import 'dart:io';
 import 'package:get/get.dart';
 import 'package:connectivity_plus/connectivity_plus.dart';
+import 'package:step_app/utilities/common_method.dart';
 import 'package:step_app/utilities/snakbar.dart';
 
 class ConnectivityPlusController extends GetxController {
@@ -11,14 +12,16 @@ class ConnectivityPlusController extends GetxController {
     bool isWifiMobDataOn = await isWifiMobileDataOn();
 
     if (isWifiMobDataOn == false) {
-      showSnakBarBottomCustomRed('Please turn on your wifi or mobile data');
+     // showSnakBarBottomCustomRed('Please turn on your wifi or mobile data');
+      CommonMethod.showErrorMsg(msg: "Please turn on your wifi or mobile data");
       return false;
     }
 
     bool isInterNetRuning = await hasNetwork();
 
     if (isInterNetRuning == false) {
-      showSnakBarBottomCustomRed('No Internet found.');
+     // showSnakBarBottomCustomRed('No Internet found.');
+      CommonMethod.showErrorMsg(msg: "No Internet found.");
       return false;
     }
 
