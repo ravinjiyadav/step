@@ -39,7 +39,7 @@ class LoginController extends GetxController {
     final Map res = await NetworkCalls.loginApi(rawData);
 
     if (res["success"]) {
-      CommonMethod.showSuccessToast(msg: res["msg"] ?? "");
+
 
       final UserController userController = Get.find();
       await userController.setUserData(res['data'] ?? {});
@@ -56,6 +56,7 @@ class LoginController extends GetxController {
       }
 
       Routes.bottomBarScreen();
+     // CommonMethod.showSuccessToast(msg: res["msg"] ?? "");
       resetVariable();
     } else {
       showdialogApiError(res["msg"]);

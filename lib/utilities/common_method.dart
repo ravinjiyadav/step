@@ -1,5 +1,6 @@
 import 'dart:io';
 
+import 'package:another_flushbar/flushbar.dart';
 import 'package:device_info_plus/device_info_plus.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
@@ -17,18 +18,38 @@ import '../widgets/buttons/button.dart';
 import 'style_utility.dart';
 
 class CommonMethod {
+
+
   static showSuccessToast({required String msg, bool isSuccess = true}) {
-    Fluttertoast.cancel();
-    Fluttertoast.showToast(
-        msg: msg,
-        toastLength: Toast.LENGTH_LONG,
-        // gravity: ToastGravity.CENTER,
-        gravity: ToastGravity.TOP,
-        timeInSecForIosWeb: 1,
-        backgroundColor: isSuccess ? Colors.green : Colors.red,
-        textColor: Colors.white,
-        fontSize: 16.0);
+    // Fluttertoast.cancel();
+    // Fluttertoast.showToast(
+    //     msg: msg,
+    //     toastLength: Toast.LENGTH_LONG,
+    //     // gravity: ToastGravity.CENTER,
+    //     gravity: ToastGravity.TOP,
+    //     timeInSecForIosWeb: 1,
+    //     backgroundColor: isSuccess ? Colors.green : Colors.red,
+    //     textColor: Colors.white,
+    //     fontSize: 16.0);
+
+    Flushbar(
+      message:
+      msg,
+      titleSize: 18,
+      // messageSize: 16,
+      duration: Duration(seconds: 3),
+      flushbarPosition: FlushbarPosition.TOP,
+      backgroundColor: isSuccess ? Colors.green : Colors.red,
+      borderRadius: BorderRadius.circular(10.r),
+      margin: EdgeInsets.symmetric(horizontal: 16.w,vertical: 10.h),
+      icon: Icon(
+        Icons.info_outline,
+        color: Colors.white,
+      ),
+    ).show(Get.context!);
+
   }
+
 
   //Show loading dialog
   static showLoadingDialog(BuildContext ctx, {String? text}) {
