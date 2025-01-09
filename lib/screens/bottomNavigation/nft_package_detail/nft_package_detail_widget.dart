@@ -167,15 +167,19 @@ Widget nftDetailData(NFTDetailController controller) {
         sizedboxheight(20),
         commanDataContainer(
             "Type of NFT",
+            // controller.packageData.value.editionTypeId == 1
+            //     ? "Basic NFT"
+            //     : "Limited Edition NFT"
             controller.packageData.value.editionTypeId == 1
                 ? "Basic NFT"
-                : "Limited Edition NFT"),
+                : controller.packageData.value.editionTypeId == 2
+                    ? "Limited Edition"
+                    : "Alpha Edition"),
         sizedboxheight(8),
         commanDataContainer("Subscription Period",
             controller.packageData.value.userPlanExpiryDate),
         sizedboxheight(8),
-        commanDataContainer(
-            "Max Steps", controller.packageData.value.capacity),
+        commanDataContainer("Max Steps", controller.packageData.value.capacity),
         sizedboxheight(8.h),
         commanDataContainer("NFT ID", controller.packageData.value.uniqueNFTId),
         sizedboxheight(8.h),
