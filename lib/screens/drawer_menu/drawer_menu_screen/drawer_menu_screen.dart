@@ -229,59 +229,6 @@ class _DrawerMenuScreenState extends State<DrawerMenuScreen> {
                     Routes.eventScreen();
                   },
                 ),
-
-                // DrawerTileWidget(
-                //   title: "How it works",
-                //   image: ImageUtility.howToStartIcon,
-                //   onTap: () {
-                //     Routes.howItWorkScreen();
-                //   },
-                // ),
-                // SettingTileWidget(
-                //   title: "Edit Profile",
-                //   image: ImageUtility.profileIcon,
-                //   onTap: () {
-                //     Routes.editProfileScreen();
-                //   },
-                // ),
-
-                // DrawerTileWidget(
-                //   title: "Referral System",
-                //   image: ImageUtility.referIcon,
-                //   onTap: () {
-                //     Routes.referralSystemScreen();
-                //   },
-                // ),
-                // DrawerTileWidget(
-                //   //  title: "Matching Bonus",
-                //   title: "Community Rewards",
-                //   image: ImageUtility.matchingBonusIcon,
-                //   onTap: () {
-                //     Routes.matchingBonusScreen();
-                //   },
-                // ),
-                // DrawerTileWidget(
-                //   title: "Step Reward",
-                //   image: ImageUtility.stepRewardIcon,
-                //   onTap: () {
-                //     Routes.stepRewardHistory();
-                //   },
-                // ),
-                // // DrawerTileWidget(
-                //   title: "Challenger Ground",
-                //   image: ImageUtility.stepRewardIcon,
-                //   onTap: () {
-                //     Routes.challengerGroundScreen();
-                //   },
-                // ),
-                // DrawerTileWidget(
-                //   title: "Walkers Loyalty Program",
-                //   image: ImageUtility.walkersLoyaltyProgram,
-                //   onTap: () {
-                //     Routes.rewardLevelShow();
-                //   },
-                // ),
-
                 DrawerTileWidget(
                   title: "Help & Support",
                   image: ImageUtility.helpSupportIcon,
@@ -291,94 +238,6 @@ class _DrawerMenuScreenState extends State<DrawerMenuScreen> {
                     controller.helpSupportClick();
                   },
                 ),
-
-                // deviceTypeIsIos()
-                //     ? Container()
-                //     : DrawerTileWidget(
-                //         title: "Community",
-                //         image: ImageUtility.communityIcon,
-                //         onTap: () {
-                //           Routes.community();
-                //         },
-                //       ),
-                // deviceTypeIsIos()
-                //     ? Container()
-                //     : DrawerTileWidget(
-                //         title: "Doctors Panel",
-                //         image: ImageUtility.doctorsPanelIcon,
-                //         onTap: () {
-                //           Routes.doctorsPanel();
-                //         },
-                //       ),
-                // deviceTypeIsIos()
-                //     ? Container()
-                //     : DrawerTileWidget(
-                //         title: "Consult Dietitian",
-                //         image: ImageUtility.consultDietitianIcon,
-                //         onTap: () {
-                //           Routes.consultDietition();
-                //         },
-                //       ),
-                // deviceTypeIsIos()
-                //     ? Container()
-                //     : DrawerTileWidget(
-                //         title: "Buy Your Fitness Accessories",
-                //         image: ImageUtility.buyFitnessAccessoriesIcon,
-                //         onTap: () {
-                //           Routes.buyYourFitnessAccessories();
-                //         },
-                //       ),
-                // SettingTileWidget(
-                //   index: 6,
-                //   title: "Ticket Raised",
-                //   image: ImageUtility.helpSupportIcon,
-                //   onTap: () {
-                //     Routes.ticketRaiseScreen();
-                //   },
-                // ),
-                // DrawerTileWidget(
-                //   title: "Terms & Conditions",
-                //   image: ImageUtility.termConditionIcon,
-                //   onTap: () {
-                //     Routes.termConditionWebViewScreen();
-                //   },
-                // ),
-                // DrawerTileWidget(
-                //   title: "Privacy Policy",
-                //   image: ImageUtility.privacyPolicyIcon,
-                //   onTap: () {
-                //     Routes.privacyPolicyWebViewScreen();
-                //   },
-                // ),
-                // DrawerTileWidget(
-                //   title: "FAQs",
-                //   image: ImageUtility.faqIcon,
-                //   onTap: () {
-                //     Routes.faqScreen();
-                //   },
-                // ),
-                // // deviceTypeIsIos()
-                //     ?
-                // DrawerTileWidget(
-                //   title: "Change Password",
-                //   image: ImageUtility.changePasswordIcon,
-                //   onTap: () {
-                //     Routes.changePasswordScreen();
-                //   },
-                // )
-
-                // // : Container()
-                // ,
-
-                // DrawerTileWidget(
-                //   title: "Delete Account Request",
-                //   image: ImageUtility.deleteRequestIcon,
-                //   onTap: () {
-                //     controller.deleteAccountApi();
-                //   },
-                // ),
-
-                // //tempr
                 DrawerTileWidget(
                   title: "Rating & Review",
                   image: ImageUtility.ratingIcon,
@@ -442,24 +301,8 @@ class _DrawerMenuScreenState extends State<DrawerMenuScreen> {
                   image: ImageUtility.logOutIcon,
                   onTap: () async {
                     await CommonMethod.logoutApp(context);
-
-                    // if (dashBoardScreenProviderGlobal.walkId != 0) {
-                    //   CommonMethod.showLoadingDialog(context,
-                    //       text: "Syncing...please wait.");
-                    //   dashBoardScreenProviderGlobal.sendDataAfter6HourApi(
-                    //       onFailure: (msg) {
-                    //     Navigator.pop(context);
-                    //     CommonMethod.showSuccessToast(msg: msg, isSuccess: false);
-                    //   }, onSuccess: (msg) {
-                    //     Navigator.pop(context);
-                    //     showDialogForLogout();
-                    //   });
-                    // } else {
-                    //   showDialogForLogout();
-                    // }
                   },
                 ),
-
                 SizedBox(height: 35.h),
               ],
             ),
