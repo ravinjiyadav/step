@@ -175,7 +175,7 @@ Widget nftDetailData(NFTDetailController controller) {
             controller.packageData.value.userPlanExpiryDate),
         sizedboxheight(8),
         commanDataContainer(
-            "Capacity (Steps)", controller.packageData.value.capacity),
+            "Max Steps", controller.packageData.value.capacity),
         sizedboxheight(8.h),
         commanDataContainer("NFT ID", controller.packageData.value.uniqueNFTId),
         sizedboxheight(8.h),

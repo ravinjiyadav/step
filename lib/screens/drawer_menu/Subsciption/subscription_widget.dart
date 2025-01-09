@@ -249,8 +249,8 @@ Widget subscriptionWidget(
                                         ),
                                         Text(
                                           mySubscriptionModel.freeSignup
-                                              ? "1 Month" :
-                                          "1 Year",
+                                              ? "1 Month"
+                                              : "1 Year",
                                           style: StyleUtility
                                               .soraSemiBoldFBF8FFTextStyle
                                               .copyWith(
@@ -319,8 +319,7 @@ Widget subscriptionWidget(
                                               "${mySubscriptionModel.priceMNT} MNT"),
                                         ),
                                   sizedboxheight(8.h),
-                                  commanDataContainerSubscription(
-                                      'Capacity (Steps)',
+                                  commanDataContainerSubscription('Max Steps',
                                       (capacity1.toInt()).toString()),
                                   sizedboxheight(8.h),
                                   commanDataContainerSubscription("Validity",
@@ -337,17 +336,6 @@ Widget subscriptionWidget(
                                                   "$activeRemainingDays Days"),
                                         )
                                       : SizedBox(),
-
-                                  mySubscriptionModel.freeSignup
-                                      ? const SizedBox()
-                                      : Padding(
-                                          padding: EdgeInsets.only(top: 8.h),
-                                          child: commanDataContainerSubscription(
-                                              "NFT Number ",
-                                              "${mySubscriptionModel.packagePlanId}")),
-                                  // sizedboxheight(8.h),
-                                  // commanDataContainerSubscription("Reward Earned",
-                                  //     "${mySubscriptionModel.totalRewardEarnedOnNft} MNT"),
                                   sizedboxheight(8.h),
 
                                   commanDataContainerSubscription(
@@ -391,21 +379,20 @@ Widget subscriptionWidget(
                                       : Container(),
                                   sizedboxheight(12.h),
 
-                                  mySubscriptionModel.message != ""?
-                                  Container(
-                                    margin: EdgeInsets.only(bottom: 12.h),
-                                    child: Text(
-                                      mySubscriptionModel.message,
-                                      style: StyleUtility
-                                          .ts14white400Soro
-                                          .copyWith(
-                                        color:
-                                        ColorUtility.colorDBDBDB,
-                                        // fontSize: TextSizeUtility.textSize16.sp,
-                                      ),
-                                      textAlign: TextAlign.start,
-                                    ),
-                                  ):SizedBox(),
+                                  mySubscriptionModel.message != ""
+                                      ? Container(
+                                          margin: EdgeInsets.only(bottom: 12.h),
+                                          child: Text(
+                                            mySubscriptionModel.message,
+                                            style: StyleUtility.ts14white400Soro
+                                                .copyWith(
+                                              color: ColorUtility.colorDBDBDB,
+                                              // fontSize: TextSizeUtility.textSize16.sp,
+                                            ),
+                                            textAlign: TextAlign.start,
+                                          ),
+                                        )
+                                      : SizedBox(),
 
                                   ///////////For Renew
                                   mySubscriptionModel.nearExpiry == true
@@ -418,7 +405,8 @@ Widget subscriptionWidget(
                                       : CustomButton(
                                           buttonType: mySubscriptionModel
                                               .viewMinTrx1BtnType,
-                                          buttonText: mySubscriptionModel.viewMinTrx1BtnName,
+                                          buttonText: mySubscriptionModel
+                                              .viewMinTrx1BtnName,
                                           onTap: () {
                                             controller.viewMintTrxBtnClick(
                                                 mySubscriptionModel);
