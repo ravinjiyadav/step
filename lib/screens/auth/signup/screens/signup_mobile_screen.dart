@@ -222,8 +222,8 @@ class _SignupMobileFieldScreenState extends State<SignupMobileFieldScreen> {
                                     if (controller
                                             .phoneNumberController.text.length <
                                         6) {
-                                      CommonMethod.showErrorSnackBar(
-                                          Get.context!,
+                                      CommonMethod.showErrorMsg(
+                                          msg:
                                           "Please fill Required field");
 
                                       CommonMethod.hideKeyBoard(Get.context!);

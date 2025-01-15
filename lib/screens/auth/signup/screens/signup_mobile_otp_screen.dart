@@ -218,8 +218,8 @@ class _SignupMobileFieldOTPScreenState
                                           CommonMethod.hideKeyBoard(
                                               Get.context!);
                                         } else {
-                                          CommonMethod.showErrorSnackBar(
-                                              Get.context!,
+                                          CommonMethod.showErrorMsg(
+                                              msg:
                                               "Please fill Required field");
                                           CommonMethod.hideKeyBoard(
                                               Get.context!);

@@ -73,7 +73,8 @@ class CommonMethod {
       ),
     );
 
-    ScaffoldMessenger.of(Get.context!).hideCurrentSnackBar();
+   // ScaffoldMessenger.of(Get.context!).hideCurrentSnackBar();
+    ScaffoldMessenger.of(Get.context!).clearSnackBars();
     ScaffoldMessenger.of(Get.context!).showSnackBar(snackBar);
 
 
@@ -103,7 +104,8 @@ class CommonMethod {
       //   borderRadius: BorderRadius.circular(10), // Optional: Rounded corners
       // ),
     );
-    ScaffoldMessenger.of(Get.context!).hideCurrentSnackBar();
+   // ScaffoldMessenger.of(Get.context!).hideCurrentSnackBar();
+    ScaffoldMessenger.of(Get.context!).clearSnackBars();
     ScaffoldMessenger.of(Get.context!).showSnackBar(snackBar);
 
 
@@ -285,16 +287,16 @@ class CommonMethod {
     FocusScope.of(context).unfocus();
   }
 
-  static showErrorSnackBar(BuildContext context, String message) {
-    ScaffoldMessenger.of(context).clearSnackBars();
-    return ScaffoldMessenger.of(context).showSnackBar(SnackBar(
-      duration: const Duration(seconds: 3),
-      backgroundColor: Colors.red,
-      content: Text(
-        message,
-      ),
-    ));
-  }
+  // static showErrorSnackBar(BuildContext context, String message) {
+  //   ScaffoldMessenger.of(context).clearSnackBars();
+  //   return ScaffoldMessenger.of(context).showSnackBar(SnackBar(
+  //     duration: const Duration(seconds: 3),
+  //     backgroundColor: Colors.red,
+  //     content: Text(
+  //       message,
+  //     ),
+  //   ));
+  // }
 
   static showSignUpReferralConfirm(
     VoidCallback onYesTab,

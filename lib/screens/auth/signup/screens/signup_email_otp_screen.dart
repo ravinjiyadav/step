@@ -218,8 +218,8 @@ class _SignupEmailOTPScreenState extends State<SignupEmailOTPScreen> {
                                                   controller
                                                       .signupEmailOTPVerifyBtnClick();
                                                 } else {
-                                                  CommonMethod.showErrorSnackBar(
-                                                      Get.context!,
+                                                  CommonMethod.showErrorMsg(
+                                                     msg:
                                                       "Please fill Required field");
                                                 }
                                               },
