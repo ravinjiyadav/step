@@ -23,8 +23,8 @@ mixin NFTWidgets {
       child: Row(
         mainAxisAlignment: MainAxisAlignment.spaceBetween,
         children: [
-          tabWidgetNFT(controller, 0, 'Basic'),
-          tabWidgetNFT(controller, 1, 'Limited Edition')
+          tabWidgetNFT(controller, 0, 'Limited Edition'),
+          tabWidgetNFT(controller, 1, 'Alpha Edition')
         ],
       ),
     );
