@@ -17,6 +17,7 @@ import 'package:step_app/utilities/color_utility.dart';
 import 'package:step_app/utilities/common_method.dart';
 import 'package:step_app/utilities/const_funtions.dart';
 import 'package:step_app/utilities/image_utility.dart';
+import 'package:step_app/utilities/shared_preference.dart';
 import 'package:step_app/utilities/style_utility.dart';
 import 'package:step_app/utilities/text_size_utility.dart';
 import 'package:step_app/widgets/buttons/button.dart';
@@ -156,6 +157,8 @@ class _DashBoardScreenState extends State<DashBoardScreen> {
                                                 provider.startButtonShow == true
                                             ? CustomButton(
                                                 onTap: () async {
+                                                  Preference.set10KStepSync(
+                                                      false);
                                                   startWalkConfirm(
                                                       onYes: (value) async {
                                                     if (provider

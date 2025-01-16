@@ -17,6 +17,7 @@ class Preference {
   // static const String _totalStep = "_totalStep";
   // static const String _lastWalkSync = "lastWalkSync";
   // static const String _startTime = "_startTime";
+  static const String _10KStepSync = "10KStepSync";
 
   static seWalkId(int value) async {
     _pref?.setInt(_walkId, value);
@@ -49,6 +50,14 @@ class Preference {
   // static setStartTime(String value) async {
   //   _pref?.setString(_startTime, value);
   // }
+
+  static set10KStepSync(bool value) async {
+    _pref?.setBool(_10KStepSync, value);
+  }
+
+  static bool get10KStepSync() {
+    return _pref?.getBool(_10KStepSync) ?? false;
+  }
 
   clearSharedPreference() {
     _pref?.clear();
