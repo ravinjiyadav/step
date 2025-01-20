@@ -395,9 +395,10 @@ Widget subscriptionWidget(
                                       : SizedBox(),
 
                                   ///////////For Renew
-                                  mySubscriptionModel.nearExpiry == true
-                                      ? renewNowBtn(mySubscriptionModel)
-                                      : Container(),
+                                  // mySubscriptionModel.nearExpiry == true
+                                  //     ? renewNowBtn(mySubscriptionModel)
+                                  //     : Container(),
+
                                   sizedboxheight(12.h),
                                   deviceTypeIsIos() ||
                                           mySubscriptionModel.freeSignup
