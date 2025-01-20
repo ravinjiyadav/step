@@ -28,26 +28,37 @@ class _NftPackagesScreenState extends State<NftPackagesScreen> with NFTWidgets {
       appBar: appbarOnlyTitleCenter("Subscriptions"),
       body: Obx(() => controller.isLoading.value
           ? circleProgressIndCustom()
-          : Column(
-              children: [
-                SizedBox(
-                  height: 16,
-                ),
-                Container(
-                  width: double.infinity,
-                ),
+          : controller.packageListAlpha.isNotEmpty
+              ? Column(
+                  children: [
+                    SizedBox(
+                      height: 16,
+                    ),
+                    Container(
+                      width: double.infinity,
+                    ),
+                    tabbarCustomNFT(controller),
+                    sizedboxheight(24),
+                    // tabViewWidgetNFT(controller.tabCurrentIndex.value == 0
+                    //     ? controller.packageListBasic
+                    //     : controller.packageListAlpha),
 
-                tabbarCustomNFT(controller),
-
-                sizedboxheight(24),
-                tabViewWidgetNFT(controller.tabCurrentIndex.value == 0
-                    ? controller.packageListBasic
-                    : controller.packageListAlpha)
-
-                //ll
-                //  tabViewWidgetNFT(controller.packageListBasic)
-              ],
-            )),
+                    controller.tabCurrentIndex.value == 0
+                        ? tabViewWidgetNFT(controller.packageListBasic, 0)
+                        : tabViewWidgetNFT(controller.packageListAlpha, 1)
+                  ],
+                )
+              : Column(
+                  children: [
+                    SizedBox(
+                      height: 16,
+                    ),
+                    Container(
+                      width: double.infinity,
+                    ),
+                    tabViewWidgetNFT(controller.packageListBasic, 0)
+                  ],
+                )),
     );
   }
 }

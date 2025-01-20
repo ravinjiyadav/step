@@ -60,7 +60,7 @@ mixin NFTWidgets {
   }
 
 // --- tabview
-  Widget tabViewWidgetNFT(List<NftPackageModel> packageList) {
+  Widget tabViewWidgetNFT(List<NftPackageModel> packageList,int id) {
     return Obx(
       () => Expanded(
         child: packageList.isEmpty
@@ -82,7 +82,8 @@ mixin NFTWidgets {
                                 borderRadius: borderRadiuscircular(8.r)),
                             child: InkWell(
                               onTap: () {
-                                Routes.nftDetailScreen(nftPackageModel,0);
+                                Routes.nftDetailScreen(nftPackageModel,
+                                    id);
                               },
                               child: Column(
                                 mainAxisAlignment:
@@ -135,7 +136,7 @@ mixin NFTWidgets {
                                         borderRadius: 4.r,
                                         onTap: () {
                                           Routes.nftDetailScreen(
-                                              nftPackageModel,0);
+                                              nftPackageModel,id);
                                         },
                                       )
                                     ],
