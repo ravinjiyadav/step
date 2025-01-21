@@ -45,7 +45,7 @@ class WalletController extends GetxController {
       AppLogger.logD("walletStatisticsMap $walletStatisticsMap");
     }
 
-    InAppReviewHandler.showInAppReview();
+   // InAppReviewHandler.showInAppReview();
     this.walletStatisticsMap.value = walletStatisticsMap;
 
     isLoading.value = false;

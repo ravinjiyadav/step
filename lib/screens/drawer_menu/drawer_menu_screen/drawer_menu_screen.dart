@@ -425,7 +425,7 @@ class _DrawerMenuScreenState extends State<DrawerMenuScreen> {
                   title: "Logout",
                   image: ImageUtility.logOutIcon,
                   onTap: () async {
-                    InAppReviewHandler.showInAppReview();
+                  //  InAppReviewHandler.showInAppReview();
                     await CommonMethod.logoutApp(context);
                   },
                 ),
