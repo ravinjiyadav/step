@@ -12,11 +12,13 @@ import 'package:step_app/user_controller/encrypt_hash.dart';
 import 'package:step_app/user_controller/user_controller.dart';
 import 'package:step_app/utilities/common_method.dart';
 import 'package:step_app/utilities/const_funtions.dart';
+import 'package:step_app/utilities/shared_preference.dart';
 
 class LoginController extends GetxController {
   RxBool isLoading = false.obs;
 
   GlobalKey<FormState> formKey = GlobalKey();
+
   // TextEditingController emailController = TextEditingController(text: kDebugMode ? "amit.espsofttech@gmail.com" : "");
   // TextEditingController passwordController = TextEditingController(text: kDebugMode ? "Espsoft123#" : "");
   TextEditingController emailController = TextEditingController();
@@ -39,14 +41,14 @@ class LoginController extends GetxController {
     final Map res = await NetworkCalls.loginApi(rawData);
 
     if (res["success"]) {
-
-
       final UserController userController = Get.find();
       await userController.setUserData(res['data'] ?? {});
       var records = res["data"]["logs"];
       DatabaseHelper databaseHelper = DatabaseHelper();
 
       await databaseHelper.insertAllRecordsOnLogin(records);
+
+      calculateTotalSteps(res["data"]["logs"]);
 
       if (userController.userData.value.countryId == -1 ||
           userController.userData.value.countryId == 0) {
@@ -56,12 +58,33 @@ class LoginController extends GetxController {
       }
 
       Routes.bottomBarScreen();
-     // CommonMethod.showSuccessToast(msg: res["msg"] ?? "");
+      // CommonMethod.showSuccessToast(msg: res["msg"] ?? "");
       resetVariable();
     } else {
       showdialogApiError(res["msg"]);
     }
     isLoading.value = false;
+  }
+
+  int calculateTotalSteps(List logs) {
+    if (logs.isEmpty) {
+      return 0; // Return 0 if logs are empty
+    }
+
+    int totalSteps = 0;
+
+    // Iterate through the logs and sum the steps
+    for (var log in logs) {
+      totalSteps += (log["steps"] as int); // Cast steps to int
+    }
+
+    if (totalSteps >= 10000) {
+      Preference.set10KStepSync(true);
+    }
+
+    AppLogger.logD("Total step on login $totalSteps");
+
+    return totalSteps;
   }
 
   RxBool isLoadingMeta = false.obs;
@@ -96,6 +119,8 @@ class LoginController extends GetxController {
       DatabaseHelper databaseHelper = DatabaseHelper();
 
       await databaseHelper.insertAllRecordsOnLogin(records);
+
+      calculateTotalSteps(res["data"]["logs"]);
 
       if (userController.userData.value.countryId == -1 ||
           userController.userData.value.countryId == 0) {

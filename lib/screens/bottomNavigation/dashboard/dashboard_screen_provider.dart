@@ -354,7 +354,6 @@ class DashBoardScreenProvider extends ChangeNotifier {
 
   Future<void> sync10KSteps() async {
     if (totalSteps >= 10000) {
-      //   if (totalSteps >= 240) {
       if (Preference.get10KStepSync() == false) {
         await sendDataAfter6HourApi(onSuccess: (msg) {
           Preference.set10KStepSync(true);
