@@ -78,7 +78,7 @@ Widget nftDetailData(NFTDetailController controller) {
                               recognizer: TapGestureRecognizer()
                                 ..onTap = () {
                                   if (controller.packageData.value.isAlpha ==
-                                      false) {
+                                      true) {
                                     Routes
                                         .alphaNftDetailTermConditionWebViewScreen();
                                   } else {
