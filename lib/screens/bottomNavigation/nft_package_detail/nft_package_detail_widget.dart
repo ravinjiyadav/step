@@ -200,9 +200,15 @@ Widget nftDetailData(NFTDetailController controller) {
 
 Widget buyBtn(NFTDetailController controller) {
   return CustomButton(
-    buttonType: controller.nftPackageModelCome.value.isDisable
+    // buttonType: controller.nftPackageModelCome.value.isDisable
+    //     ? ButtonType.disableType
+    //     : null,
+
+    buttonType: !controller.nftPackageModelCome.value.purchased &&
+            controller.nftPackageModelCome.value.isDisable
         ? ButtonType.disableType
         : null,
+
     buttonText:
         controller.nftPackageModelCome.value.purchased ? "Subscribed" : "Buy",
     width: getWidth(0.31),
