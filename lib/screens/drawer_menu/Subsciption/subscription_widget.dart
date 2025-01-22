@@ -148,7 +148,9 @@ Widget subscriptionWidget(
                                           ? "Expired"
                                           : mySubscriptionModel.nearExpiry ==
                                                   true
-                                              ? "Expire in ${differenceInDays.toString()} Days"
+                                              ? differenceInDays == 0
+                                                  ? "Expire Today"
+                                                  : "Expire in ${differenceInDays.toString()} Days"
                                               : "Subscribed",
                                   style: StyleUtility.soraBoldFFFFFTextStyle
                                       .copyWith(fontSize: 12.sp),
