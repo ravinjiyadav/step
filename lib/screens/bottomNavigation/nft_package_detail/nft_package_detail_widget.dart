@@ -9,6 +9,7 @@ import 'package:step_app/routes/app_routes.dart';
 import 'package:step_app/screens/bottomNavigation/nft_package_detail/nft_package_detail_controller.dart';
 import 'package:step_app/user_controller/user_controller.dart';
 import 'package:step_app/utilities/color_utility.dart';
+import 'package:step_app/utilities/common_method.dart';
 import 'package:step_app/utilities/const_funtions.dart';
 import 'package:step_app/utilities/enum.dart';
 import 'package:step_app/utilities/image_utility.dart';
@@ -216,6 +217,18 @@ Widget buyBtn(NFTDetailController controller) {
     fontsize: 14.sp,
     borderRadius: 4.r,
     onTap: () async {
+      if (!controller.nftPackageModelCome.value.purchased &&
+          controller.nftPackageModelCome.value.isDisable) {
+        CommonMethod.showSuccessToast(
+            msg:
+                "This package is currently Inactive for purchase. Please explore other packages.");
+        return;
+      }
+      if (controller.nftPackageModelCome.value.purchased) {
+        CommonMethod.showSuccessToast(msg: "Already Purchased");
+        return;
+      }
+
       if (controller.nftPackageModelCome.value.isDisable == false) {
         final UserController userController = Get.find();
         if (userController.userData.value.bnbAddress == "") {
