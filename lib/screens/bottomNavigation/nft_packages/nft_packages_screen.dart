@@ -20,6 +20,7 @@ class _NftPackagesScreenState extends State<NftPackagesScreen> with NFTWidgets {
   void initState() {
     super.initState();
     controller.tabCurrentIndex.value = 0;
+    controller.refreshPage();
   }
 
   @override

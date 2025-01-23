@@ -558,8 +558,10 @@ class Routes {
     return await Get.toNamed(RouteName.changePasswordScreen);
   }
 
-  static Future<void> bottomBarScreen() async {
-    return await Get.offAllNamed(RouteName.bottomBarScreen);
+  static Future<void> bottomBarScreen({int? index}) async {
+    return await Get.offAllNamed(RouteName.bottomBarScreen,arguments: {
+      "index" : index
+    });
   }
 
   static Future<void> drawerMenuScreen() async {
