@@ -130,7 +130,7 @@ mixin NFTWidgets {
                                       CustomButton(
                                         buttonType:
                                         !nftPackageModel.purchased && nftPackageModel.isDisable
-                                            ? ButtonType.disableType
+                                            ? ButtonType.disableType : nftPackageModel.purchased ? ButtonType.greenButton
                                             : null,
 
                                         buttonText: nftPackageModel.purchased

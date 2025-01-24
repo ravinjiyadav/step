@@ -36,11 +36,15 @@ class CustomButton extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     Gradient gradient = LinearGradient(
-        colors: buttonType == ButtonType.borderType
+        colors:
+        buttonType == ButtonType.borderType
             ? ColorUtility.borderButtonColor
             : buttonType == ButtonType.disableType
                 ? ColorUtility.btnDisableGradient
-                : ColorUtility.blueGradientColor);
+        :buttonType == ButtonType.greenButton
+            ? ColorUtility.greenButtonColor
+                : ColorUtility.blueGradientColor
+    );
 
     return Container(
       height: height ?? 50.h,

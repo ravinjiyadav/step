@@ -145,9 +145,10 @@ Widget subscriptionWidget(
                                                       ColorUtility.colorFC2E2E
                                                           .withOpacity(0.50),
                                                     ])
-                                                  : const LinearGradient(
-                                                      colors: ColorUtility
-                                                          .blueGradientColor)),
+                                                  :  LinearGradient(
+                                                     // colors: ColorUtility.blueGradientColor
+                                                      colors: ColorUtility.greenButtonColor
+                                          )),
                                       child: Text(
                                         mySubscriptionModel.isRenewed == true
                                             ? "Renewed"

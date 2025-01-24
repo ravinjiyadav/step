@@ -207,7 +207,7 @@ Widget buyBtn(NFTDetailController controller) {
 
     buttonType: !controller.nftPackageModelCome.value.purchased &&
             controller.nftPackageModelCome.value.isDisable
-        ? ButtonType.disableType
+        ? ButtonType.disableType : controller.nftPackageModelCome.value.purchased ? ButtonType.greenButton
         : null,
 
     buttonText:
