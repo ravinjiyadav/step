@@ -1,5 +1,6 @@
 import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
 import 'package:intl_phone_field/intl_phone_field.dart';
@@ -93,6 +94,9 @@ class _SignupMobileFieldScreenState extends State<SignupMobileFieldScreen> {
                                         child: IntlPhoneField(
                                           controller:
                                               controller.phoneNumberController,
+                                          inputFormatters: [
+                                            FilteringTextInputFormatter.digitsOnly, // Allows only digits
+                                          ],
                                           keyboardType: TextInputType.number,
                                           showCursor: false,
                                           cursorColor: ColorUtility.colorFBF8FF,

@@ -1,5 +1,6 @@
 import 'dart:io';
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
 import 'package:intl_phone_field/intl_phone_field.dart';
@@ -171,6 +172,9 @@ Widget mobileNumberTextFieldEditProfile(EditProfileController controller) {
                  controller.userProfileData.value.isPhoneVerify ? false : true,
               //  false,
             controller: controller.mobileNumber,
+            inputFormatters: [
+              FilteringTextInputFormatter.digitsOnly, // Allows only digits
+            ],
             keyboardType: TextInputType.number,
             showCursor: false,
             cursorColor: ColorUtility.colorFBF8FF,
