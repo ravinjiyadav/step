@@ -6,6 +6,7 @@ import 'package:flutter/services.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
 import 'package:step_app/models/matching_bonus_model.dart';
+import 'package:step_app/routes/app_routes.dart';
 import 'package:step_app/screens/drawer_menu/matching_bonus/matching_bonous_controller.dart';
 import 'package:step_app/utilities/color_utility.dart';
 import 'package:step_app/utilities/const_funtions.dart';
@@ -30,7 +31,7 @@ class _MatchingBonusScreenState extends State<MatchingBonusScreen> {
   Widget build(BuildContext context) {
     return Scaffold(
         backgroundColor: ColorUtility.bgColor,
-       // appBar: appbarOnlyTitleCenter("Matching Bonus",
+        // appBar: appbarOnlyTitleCenter("Matching Bonus",
         appBar: appbarOnlyTitleCenter("Community Rewards",
             centerTitle: false, isBackBtnShow: true),
         body: SafeArea(
@@ -52,7 +53,7 @@ class _MatchingBonusScreenState extends State<MatchingBonusScreen> {
                             height: 24.h,
                           ),
                           Container(
-                          //  height: 175,
+                            //  height: 175,
                             padding: EdgeInsets.only(
                                 left: 5.0, top: 10.0, right: 5.0, bottom: 10.0),
                             decoration: BoxDecoration(
@@ -60,8 +61,7 @@ class _MatchingBonusScreenState extends State<MatchingBonusScreen> {
                                 gradient: LinearGradient(
                                     colors: ColorUtility.borderButtonColor)),
                             child: Column(
-                             crossAxisAlignment: CrossAxisAlignment.start,
-
+                              crossAxisAlignment: CrossAxisAlignment.start,
                               children: [
                                 Container(
                                   height: 40,
@@ -169,9 +169,9 @@ class _MatchingBonusScreenState extends State<MatchingBonusScreen> {
                                             //     ? "${controller.teamIncome.value}"
                                             //     : "\$${controller.teamIncome.value}",
 
-                                        deviceTypeIsIos()
-                                            ? "${controller.totalMatchingEarning.value}"
-                                            : "\$${controller.totalMatchingEarning.value}",
+                                            deviceTypeIsIos()
+                                                ? "${controller.totalMatchingEarning.value}"
+                                                : "\$${controller.totalMatchingEarning.value}",
                                             style: StyleUtility
                                                 .soraRegularWhiteTextStyle
                                                 .copyWith(
@@ -183,7 +183,6 @@ class _MatchingBonusScreenState extends State<MatchingBonusScreen> {
                                     ],
                                   ),
                                 ),
-
                                 SizedBox(
                                   height: 10.h,
                                 ),
@@ -195,26 +194,23 @@ class _MatchingBonusScreenState extends State<MatchingBonusScreen> {
                                       style: StyleUtility
                                           .soraRegularWhiteTextStyle
                                           .copyWith(
-                                          color: ColorUtility.colorE8E8E8,
-                                          fontSize: TextSizeUtility
-                                              .textSize14.sp),
+                                              color: ColorUtility.colorE8E8E8,
+                                              fontSize: TextSizeUtility
+                                                  .textSize14.sp),
                                     ),
-                                    Expanded(child:  Obx(() => Text(
-
-
-                                      controller.communityMessage.value,
-
-                                      style: StyleUtility
-                                          .soraRegularWhiteTextStyle
-                                          .copyWith(
-                                          color: ColorUtility
-                                              .colorE8E8E8,
-                                          fontSize: TextSizeUtility
-                                              .textSize14.sp),
-                                    )))
+                                    Expanded(
+                                        child: Obx(() => Text(
+                                              controller.communityMessage.value,
+                                              style: StyleUtility
+                                                  .soraRegularWhiteTextStyle
+                                                  .copyWith(
+                                                      color: ColorUtility
+                                                          .colorE8E8E8,
+                                                      fontSize: TextSizeUtility
+                                                          .textSize14.sp),
+                                            )))
                                   ],
                                 ),
-                               
                               ],
                             ),
                           ),
@@ -569,13 +565,22 @@ Widget nodes(List<MatchingBonusNodeModel> dataList) {
                             color: ColorUtility.color999999,
                             fontSize: TextSizeUtility.textSize12.sp),
                       ),
-                      Text(
-                        deviceTypeIsIos()
-                            ? "${data.remainingBalance}"
-                            : "\$${data.remainingBalance}",
-                        style: StyleUtility.soraRegular2F3034TextStyle.copyWith(
-                            color: ColorUtility.colorFBF8FF,
-                            fontSize: TextSizeUtility.textSize14.sp),
+                      InkWell(
+                        onTap: data.remainingBalance > 0
+                            ? () {
+                                Routes.businessExpiryScreen(
+                                    data.remainingBalance);
+                              }
+                            : null,
+                        child: Text(
+                          deviceTypeIsIos()
+                              ? "${data.remainingBalance}"
+                              : "\$${data.remainingBalance}",
+                          style: StyleUtility.soraRegular2F3034TextStyle
+                              .copyWith(
+                                  color: ColorUtility.colorFBF8FF,
+                                  fontSize: TextSizeUtility.textSize14.sp),
+                        ),
                       ),
                     ],
                   ),
@@ -663,7 +668,7 @@ Widget bonusHistory(List<MatchingBonusHistoryModel> dataList) {
                   crossAxisAlignment: CrossAxisAlignment.end,
                   children: [
                     Text(
-                    //  "Matching Bonus Percent",
+                      //  "Matching Bonus Percent",
                       "Community Rewards Percent",
                       style: StyleUtility.soraRegular2F3034TextStyle.copyWith(
                           color: ColorUtility.color999999,
@@ -738,7 +743,6 @@ Widget bonusHistory(List<MatchingBonusHistoryModel> dataList) {
                 ),
               ],
             ),
-
             Divider(
               color: ColorUtility.color999999.withOpacity(0.20),
             ),
@@ -766,7 +770,6 @@ Widget bonusHistory(List<MatchingBonusHistoryModel> dataList) {
                 ),
               ],
             ),
-
           ],
         ),
       );
