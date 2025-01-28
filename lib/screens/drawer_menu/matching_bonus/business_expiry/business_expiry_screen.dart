@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
+import 'package:step_app/logger/app_logger.dart';
 import 'package:step_app/models/matching_bonus_model.dart';
 import 'package:step_app/utilities/style_utility.dart';
 import 'package:step_app/widgets/appbars/common_appbar.dart';
@@ -36,50 +37,59 @@ class _BusinessExpiryScreenState extends State<BusinessExpiryScreen> {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: appbarOnlyTitleCenter("Business Expiry", isBackBtnShow: true),
-      body: SingleChildScrollView(
-        child: SafeArea(
-          child: Padding(
-            padding: EdgeInsets.all(16.w),
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Row(
-                  mainAxisSize: MainAxisSize.min,
-                  children: [
-                    Text(
-                      "Total Business : ",
-                      style: StyleUtility.soraRegularFFFFFTextStyle
-                          .copyWith(fontSize: 14.sp),
-                    ),
-                    Text(
-                      "\$${matchingBonusNodeModel.totalBusiness}",
-                      style: StyleUtility.soraRegularFFFFFTextStyle
-                          .copyWith(fontSize: 14.sp),
-                    ),
-                  ],
-                ),
-                SizedBox(
-                  height: 15.h,
-                ),
-                Row(
-                  mainAxisSize: MainAxisSize.min,
-                  children: [
-                    Text(
-                      "Remaining : ",
-                      style: StyleUtility.soraRegularFFFFFTextStyle
-                          .copyWith(fontSize: 14.sp),
-                    ),
-                    Text(
-                      "\$${matchingBonusNodeModel.remainingBalance}",
-                      style: StyleUtility.soraRegularFFFFFTextStyle
-                          .copyWith(fontSize: 14.sp),
-                    ),
-                  ],
-                ),
-                BusinessList(
-                  controller: controller,
-                )
-              ],
+      body: RefreshIndicator(
+        onRefresh: () async {
+          AppLogger.logD("Pull to refresh call");
+          await controller.fetchBusinessList(
+              nodeId: matchingBonusNodeModel.id,
+              balance: matchingBonusNodeModel.remainingBalance);
+        },
+        child: SingleChildScrollView(
+          physics: AlwaysScrollableScrollPhysics(),
+          child: SafeArea(
+            child: Padding(
+              padding: EdgeInsets.all(16.w),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Row(
+                    mainAxisSize: MainAxisSize.min,
+                    children: [
+                      Text(
+                        "Total Business : ",
+                        style: StyleUtility.soraRegularFFFFFTextStyle
+                            .copyWith(fontSize: 14.sp),
+                      ),
+                      Text(
+                        "\$${matchingBonusNodeModel.totalBusiness}",
+                        style: StyleUtility.soraRegularFFFFFTextStyle
+                            .copyWith(fontSize: 14.sp),
+                      ),
+                    ],
+                  ),
+                  SizedBox(
+                    height: 15.h,
+                  ),
+                  Row(
+                    mainAxisSize: MainAxisSize.min,
+                    children: [
+                      Text(
+                        "Remaining : ",
+                        style: StyleUtility.soraRegularFFFFFTextStyle
+                            .copyWith(fontSize: 14.sp),
+                      ),
+                      Text(
+                        "\$${matchingBonusNodeModel.remainingBalance}",
+                        style: StyleUtility.soraRegularFFFFFTextStyle
+                            .copyWith(fontSize: 14.sp),
+                      ),
+                    ],
+                  ),
+                  BusinessList(
+                    controller: controller,
+                  )
+                ],
+              ),
             ),
           ),
         ),

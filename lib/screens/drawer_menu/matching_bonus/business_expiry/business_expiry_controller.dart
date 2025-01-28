@@ -13,6 +13,7 @@ class BusinessExpiryController extends GetxController {
       {required num nodeId, required num balance}) async {
     isLoading.value = true;
 
+    businessList.clear();
     final Map<String, dynamic> rawData = {
       "node_id": nodeId,
       "remaining_balance": balance
