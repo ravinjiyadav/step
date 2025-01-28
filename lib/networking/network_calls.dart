@@ -11,6 +11,7 @@ import 'package:step_app/screens/bottomNavigation/dashboard/model/start_walk_mod
 import 'package:step_app/screens/bottomNavigation/dashboard/model/stop_walk_model.dart';
 import 'package:step_app/screens/bottomNavigation/dashboard/model/verify_user_time_model.dart';
 import 'package:step_app/screens/drawer_menu/drawer_menu_screen/check_free_user_model.dart';
+import 'package:step_app/screens/drawer_menu/matching_bonus/business_expiry/business_model.dart';
 import 'package:step_app/screens/drawer_menu/reward%20level/loyalty_program_detail/loyalty_program_detail_model.dart';
 import 'package:step_app/user_controller/user_controller.dart';
 import 'package:step_app/utilities/common_method.dart';
@@ -602,6 +603,12 @@ class NetworkCalls {
     return await postRequest(path, perms: jsonEncode(data));
   }
 
+
+  static Future<BusinessModel> getBusinessList(Map req) async {
+    String path = ApiEndPoint.businessExpiryList;
+    return await NetworkCalls.postRequest(path,perms: req)
+        .then((value) => BusinessModel.fromJson(value));
+  }
 
   // static Future<NotificationCountModel> getNotificationCount() {
   //   String path = ApiEndPoint.notificationCount;

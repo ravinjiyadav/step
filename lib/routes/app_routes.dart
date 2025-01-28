@@ -31,6 +31,7 @@ import 'package:step_app/bindings/ticket_raise_bindings.dart';
 import 'package:step_app/bindings/wallet_binding.dart';
 import 'package:step_app/bindings/webview_buinding.dart';
 import 'package:step_app/bindings/withdraw_bindings.dart';
+import 'package:step_app/models/matching_bonus_model.dart';
 import 'package:step_app/models/nftpackage_model.dart';
 import 'package:step_app/screens/auth/forgot_password/forgot_password_screen.dart';
 import 'package:step_app/screens/auth/login/login_screen.dart';
@@ -825,8 +826,9 @@ class Routes {
 
   /////////Business Expiry
 
-  static Future<void> businessExpiryScreen(num remainingAmount) async {
+  static Future<void> businessExpiryScreen(MatchingBonusNodeModel data) async {
     return await Get.toNamed(RouteName.businessExpiryScreen,
-        arguments: {"remainingAmount": remainingAmount});
+        arguments: {"matchingBonusNodeModel": data}
+    );
   }
 }

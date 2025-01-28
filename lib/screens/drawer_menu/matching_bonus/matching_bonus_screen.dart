@@ -569,7 +569,7 @@ Widget nodes(List<MatchingBonusNodeModel> dataList) {
                         onTap: data.remainingBalance > 0
                             ? () {
                                 Routes.businessExpiryScreen(
-                                    data.remainingBalance);
+                                    data);
                               }
                             : null,
                         child: Text(
