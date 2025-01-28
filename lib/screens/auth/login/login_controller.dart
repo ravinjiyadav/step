@@ -1,12 +1,14 @@
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
+import 'package:provider/provider.dart';
 import 'package:step_app/helper/database_helper.dart';
 import 'package:step_app/logger/app_logger.dart';
 import 'package:step_app/networking/common_show_dialogs.dart';
 import 'package:step_app/networking/dio_api.dart';
 import 'package:step_app/networking/network_calls.dart';
 import 'package:step_app/routes/app_routes.dart';
+import 'package:step_app/screens/bottomNavigation/dashboard/dashboard_screen_provider.dart';
 import 'package:step_app/user_controller/crypto_controller.dart';
 import 'package:step_app/user_controller/encrypt_hash.dart';
 import 'package:step_app/user_controller/user_controller.dart';
@@ -72,19 +74,25 @@ class LoginController extends GetxController {
     }
 
     int totalSteps = 0;
+    try {
+      for (var log in logs) {
+        //  totalSteps += (log["steps"] as int); // Cast steps to int
+        totalSteps +=
+            (int.tryParse(log["steps"].toString()) ?? 0); // Cast steps to int
+      }
 
+      if (totalSteps >= 10000) {
+        Preference.set10KStepSync(true);
+      }
+
+      AppLogger.logD("Total step on login $totalSteps");
+
+      return totalSteps;
+    } catch (e) {
+      AppLogger.logD("Total step on login $totalSteps");
+      return totalSteps;
+    }
     // Iterate through the logs and sum the steps
-    for (var log in logs) {
-      totalSteps += (log["steps"] as int); // Cast steps to int
-    }
-
-    if (totalSteps >= 10000) {
-      Preference.set10KStepSync(true);
-    }
-
-    AppLogger.logD("Total step on login $totalSteps");
-
-    return totalSteps;
   }
 
   RxBool isLoadingMeta = false.obs;
