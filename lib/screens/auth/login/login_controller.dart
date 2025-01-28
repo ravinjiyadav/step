@@ -43,14 +43,16 @@ class LoginController extends GetxController {
     final Map res = await NetworkCalls.loginApi(rawData);
 
     if (res["success"]) {
-      final UserController userController = Get.find();
-      await userController.setUserData(res['data'] ?? {});
+
       var records = res["data"]["logs"];
       DatabaseHelper databaseHelper = DatabaseHelper();
 
       await databaseHelper.insertAllRecordsOnLogin(records);
 
       calculateTotalSteps(res["data"]["logs"]);
+
+      final UserController userController = Get.find();
+      await userController.setUserData(res['data'] ?? {});
 
       if (userController.userData.value.countryId == -1 ||
           userController.userData.value.countryId == 0) {
@@ -120,8 +122,7 @@ class LoginController extends GetxController {
     final Map res = await NetworkCalls.applogin(rawData);
 
     if (res["success"]) {
-      final UserController userController = Get.find();
-      await userController.setUserData(res['data'] ?? {});
+
 
       var records = res["data"]["logs"];
       DatabaseHelper databaseHelper = DatabaseHelper();
@@ -129,6 +130,9 @@ class LoginController extends GetxController {
       await databaseHelper.insertAllRecordsOnLogin(records);
 
       calculateTotalSteps(res["data"]["logs"]);
+
+      final UserController userController = Get.find();
+      await userController.setUserData(res['data'] ?? {});
 
       if (userController.userData.value.countryId == -1 ||
           userController.userData.value.countryId == 0) {
