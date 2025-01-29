@@ -49,7 +49,7 @@ class BusinessList extends StatelessWidget {
                                   crossAxisAlignment: CrossAxisAlignment.start,
                                   children: [
                                     Text(
-                                      "Effective from",
+                                      "Effective From",
                                       style: StyleUtility
                                           .soraRegular2F3034TextStyle
                                           .copyWith(
@@ -74,7 +74,7 @@ class BusinessList extends StatelessWidget {
                                   crossAxisAlignment: CrossAxisAlignment.end,
                                   children: [
                                     Text(
-                                      "Expiry date",
+                                      "Expiry Date",
                                       style: StyleUtility
                                           .soraRegular2F3034TextStyle
                                           .copyWith(
