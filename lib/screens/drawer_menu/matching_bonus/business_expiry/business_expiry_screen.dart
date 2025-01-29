@@ -36,7 +36,7 @@ class _BusinessExpiryScreenState extends State<BusinessExpiryScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: appbarOnlyTitleCenter("Business Expiry", isBackBtnShow: true),
+      appBar: appbarOnlyTitleCenter("Business Details", isBackBtnShow: true),
       body: RefreshIndicator(
         onRefresh: () async {
           AppLogger.logD("Pull to refresh call");
@@ -74,7 +74,7 @@ class _BusinessExpiryScreenState extends State<BusinessExpiryScreen> {
                     mainAxisSize: MainAxisSize.min,
                     children: [
                       Text(
-                        "Remaining : ",
+                        "Remaining Business : ",
                         style: StyleUtility.soraRegularFFFFFTextStyle
                             .copyWith(fontSize: 14.sp),
                       ),
