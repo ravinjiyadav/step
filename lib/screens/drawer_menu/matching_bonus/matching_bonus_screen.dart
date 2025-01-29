@@ -5,6 +5,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
+import 'package:gradient_borders/box_borders/gradient_box_border.dart';
 import 'package:step_app/models/matching_bonus_model.dart';
 import 'package:step_app/routes/app_routes.dart';
 import 'package:step_app/screens/drawer_menu/matching_bonus/matching_bonous_controller.dart';
@@ -476,8 +477,13 @@ Widget nodes(List<MatchingBonusNodeModel> dataList) {
             padding: EdgeInsets.all(8.0),
             decoration: BoxDecoration(
               //  border: Border.all(color: Colors.white.withOpacity(0.2)),
-                border: Border.all(color: data.remainingBalance > 0 ?
-                ColorUtility.colorF00EFB : Colors.white.withOpacity(0.2)),
+
+               border: data.remainingBalance > 0 ? const GradientBoxBorder(
+            gradient: LinearGradient(colors: ColorUtility.blueGradientColor),
+            width: 1,
+          ): Border.all(color: Colors.white.withOpacity(0.2)),
+              //   border: Border.all(color: data.remainingBalance > 0 ?
+              //   ColorUtility.colorF00EFB.withValues(alpha: 0.7) : Colors.white.withOpacity(0.2)),
                 borderRadius: BorderRadius.circular(8.0),
                 gradient: LinearGradient(colors: ColorUtility.borderButtonColor)),
             child: Column(
