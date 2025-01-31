@@ -42,7 +42,6 @@ class LoginController extends GetxController {
     AppLogger.logD("Device Name is $deviceName");
   }
 
-
   Future<void> loginBtnClick() async {
     if (!formKey.currentState!.validate()) return;
 
@@ -54,12 +53,14 @@ class LoginController extends GetxController {
       "contact": emailController.text.trim(),
       "password": passwordController.text.trim(),
       "contactMethod": "email",
+      "deviceName": deviceName,
+      "appVersion":
+          deviceTypeIsIos() ? DioAPI.iosAppVersion : DioAPI.androidAppVersion,
     };
 
     final Map res = await NetworkCalls.loginApi(rawData);
 
     if (res["success"]) {
-
       var records = res["data"]["logs"];
       DatabaseHelper databaseHelper = DatabaseHelper();
 
@@ -77,7 +78,7 @@ class LoginController extends GetxController {
         return;
       }
 
-      Routes.bottomBarScreen();
+      // Routes.bottomBarScreen();
       // CommonMethod.showSuccessToast(msg: res["msg"] ?? "");
       resetVariable();
     } else {
@@ -133,13 +134,16 @@ class LoginController extends GetxController {
         encryptAESCryptoJS(metamaskAddress, DioAPI.encryptHashKey);
 
     isLoadingMeta.value = true;
-    final Map<String, dynamic> rawData = {"hash": encryptedHash};
+    final Map<String, dynamic> rawData = {
+      "hash": encryptedHash,
+      "deviceName": deviceName,
+      "appVersion":
+      deviceTypeIsIos() ? DioAPI.iosAppVersion : DioAPI.androidAppVersion,
+    };
 
     final Map res = await NetworkCalls.applogin(rawData);
 
     if (res["success"]) {
-
-
       var records = res["data"]["logs"];
       DatabaseHelper databaseHelper = DatabaseHelper();
 
