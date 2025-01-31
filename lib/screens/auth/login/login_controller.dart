@@ -78,7 +78,7 @@ class LoginController extends GetxController {
         return;
       }
 
-      // Routes.bottomBarScreen();
+       Routes.bottomBarScreen();
       // CommonMethod.showSuccessToast(msg: res["msg"] ?? "");
       resetVariable();
     } else {
