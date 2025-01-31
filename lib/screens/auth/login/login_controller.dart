@@ -27,6 +27,22 @@ class LoginController extends GetxController {
   TextEditingController passwordController = TextEditingController();
   bool obscureTextPass = true;
 
+  String deviceName = "";
+
+  @override
+  void onInit() {
+    super.onInit();
+    print("Controller Initialized");
+    getDeviceName();
+  }
+
+  getDeviceName() async {
+    deviceName = await CommonMethod.getDeviceName();
+
+    AppLogger.logD("Device Name is $deviceName");
+  }
+
+
   Future<void> loginBtnClick() async {
     if (!formKey.currentState!.validate()) return;
 
