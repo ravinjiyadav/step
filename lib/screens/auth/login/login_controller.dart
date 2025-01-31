@@ -17,11 +17,27 @@ class LoginController extends GetxController {
   RxBool isLoading = false.obs;
 
   GlobalKey<FormState> formKey = GlobalKey();
+
   // TextEditingController emailController = TextEditingController(text: kDebugMode ? "amit.espsofttech@gmail.com" : "");
   // TextEditingController passwordController = TextEditingController(text: kDebugMode ? "Espsoft123#" : "");
   TextEditingController emailController = TextEditingController();
   TextEditingController passwordController = TextEditingController();
   bool obscureTextPass = true;
+
+  String deviceName = "";
+
+  @override
+  void onInit() {
+    super.onInit();
+    print("Controller Initialized");
+    getDeviceName();
+  }
+
+  getDeviceName() async {
+    deviceName = await CommonMethod.getDeviceName();
+
+    AppLogger.logD("Device Name is $deviceName");
+  }
 
   Future<void> loginBtnClick() async {
     if (!formKey.currentState!.validate()) return;
@@ -34,6 +50,9 @@ class LoginController extends GetxController {
       "contact": emailController.text.trim(),
       "password": passwordController.text.trim(),
       "contactMethod": "email",
+      "deviceName": deviceName,
+      "appVersion":
+          deviceTypeIsIos() ? DioAPI.iosAppVersion : DioAPI.androidAppVersion,
     };
 
     final Map res = await NetworkCalls.loginApi(rawData);
@@ -83,7 +102,12 @@ class LoginController extends GetxController {
         encryptAESCryptoJS(metamaskAddress, DioAPI.encryptHashKey);
 
     isLoadingMeta.value = true;
-    final Map<String, dynamic> rawData = {"hash": encryptedHash};
+    final Map<String, dynamic> rawData = {
+      "hash": encryptedHash,
+      "deviceName": deviceName,
+      "appVersion":
+          deviceTypeIsIos() ? DioAPI.iosAppVersion : DioAPI.androidAppVersion,
+    };
 
     final Map res = await NetworkCalls.applogin(rawData);
 
