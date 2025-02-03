@@ -25,6 +25,7 @@ class LoginController extends GetxController {
   bool obscureTextPass = true;
 
   String deviceName = "";
+  String deviceId = "";
 
   @override
   void onInit() {
@@ -35,8 +36,10 @@ class LoginController extends GetxController {
 
   getDeviceName() async {
     deviceName = await CommonMethod.getDeviceName();
+     deviceId = await CommonMethod.getUniqueDeviceId();
 
     AppLogger.logD("Device Name is $deviceName");
+    AppLogger.logD("Mobile id is  $deviceId");
   }
 
   Future<void> loginBtnClick() async {
@@ -51,6 +54,8 @@ class LoginController extends GetxController {
       "password": passwordController.text.trim(),
       "contactMethod": "email",
       "deviceName": deviceName,
+      "deviceType": deviceTypeIsIos() ? "ios" : "android",
+      "deviceId": deviceId,
       "appVersion":
           deviceTypeIsIos() ? DioAPI.iosAppVersion : DioAPI.androidAppVersion,
     };
@@ -105,6 +110,8 @@ class LoginController extends GetxController {
     final Map<String, dynamic> rawData = {
       "hash": encryptedHash,
       "deviceName": deviceName,
+      "deviceType": deviceTypeIsIos() ? "ios" : "android",
+      "deviceId": deviceId,
       "appVersion":
           deviceTypeIsIos() ? DioAPI.iosAppVersion : DioAPI.androidAppVersion,
     };
