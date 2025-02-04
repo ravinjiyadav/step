@@ -37,7 +37,7 @@ class DioAPI {
   // Date 9 sept 2024
   //   New data base url
 
-  // -------========------------- SERVER-3 ----For Testing New docker ------------------ API URL
+  // -------========------------- SERVER-1 ----For Testing New docker ------------------ API URL
 
   // static String baseURL1 = "https://stepsmints.espsofttechnologies.com/stepApi/user"; // server ec2
 
@@ -114,7 +114,7 @@ class DioAPI {
   //     "https://metamask.app.link/dapp/stepsmints.espsofttechnologies.com/stepmint/ldp2.html?data=";
 
 
-//  -------========------------- SERVER-4 ----For Publish ------------------ New docker ------------------ API URL
+//  -------========------------- SERVER-2 ----For Publish ------------------ New docker ------------------ API URL
 
 
   static String baseURL1 = "https://stepapp.stepmint.in/stepApi/user";
@@ -187,14 +187,14 @@ class DioAPI {
     return _dio;
   }
 
-  // static Dio? getDioInstance2() {
-  //   try {
-  //     if (_dio2 == null) {
-  //       _dio2 = Dio();
-  //       _dio2!.options.baseUrl = baseURL2;
-  //     }
-  //   } catch (err) {}
-  //
-  //   return _dio2;
-  // }
+// static Dio? getDioInstance2() {
+//   try {
+//     if (_dio2 == null) {
+//       _dio2 = Dio();
+//       _dio2!.options.baseUrl = baseURL2;
+//     }
+//   } catch (err) {}
+//
+//   return _dio2;
+// }
 }
