@@ -13,20 +13,33 @@ class DioAPI {
   static String projectIdWalletConnect = 'dbfca88822ca2255baf49e5de703fef3';
   static int chainNo = 56;
 
+  // ---------------------------------------------------
+
+  // ==================== bundle id =============
+
   // ------1) for step mint ------
   static int appId = 1; //
 
 // live
 
-  static int androidAppVersion = 22; // 30 dec  2024
-  static int iosAppVersion = 22; // 30 dec dec 2024
+  // static int androidAppVersion = 18; //14 nov  2024
+  // static int iosAppVersion = 18; // 14 nov 2024
+
+
+  // static int androidAppVersion = 22; // 30 dec  2024
+  // static int iosAppVersion = 22; // 30 dec dec 2024
+
+  static int androidAppVersion = 23; // 3-4 feb 2025
+  static int iosAppVersion = 23; // 3-4 feb 2025
+
+
 
   // Date 9 sept 2024
   //   New data base url
 
-  // -------========------------- SERVER-1 ----For Testing New docker ------------------ API URL
+  // -------========------------- SERVER-3 ----For Testing New docker ------------------ API URL
 
-   static String baseURL1 = "https://stepsmints.espsofttechnologies.com/stepApi/user"; // server ec2
+  static String baseURL1 = "https://stepsmints.espsofttechnologies.com/stepApi/user"; // server ec2
 
 
   // static String baseURL1 =
@@ -34,6 +47,9 @@ class DioAPI {
 
   // static String baseURL1 =
   //     "https://staging.stepmint.live/stepApi/user"; //aws docker server
+
+ // static String baseURL1 = "https://hhnhuhcns3.us-east-1.awsapprunner.com/stepApi/user"; // Staging server
+
 
   static String baseURL2 = baseURL1;
 
@@ -98,8 +114,8 @@ class DioAPI {
       "https://metamask.app.link/dapp/stepsmints.espsofttechnologies.com/stepmint/ldp2.html?data=";
 
 
-  // -------========------------- SERVER-2 ----For Publish ------------------ New docker ------------------ API URL
-  //
+//  -------========------------- SERVER-2 ----For Publish ------------------ New docker ------------------ API URL
+
 
   // static String baseURL1 = "https://stepapp.stepmint.in/stepApi/user";
   // static String baseURL2 = baseURL1;
@@ -171,14 +187,14 @@ class DioAPI {
     return _dio;
   }
 
-  // static Dio? getDioInstance2() {
-  //   try {
-  //     if (_dio2 == null) {
-  //       _dio2 = Dio();
-  //       _dio2!.options.baseUrl = baseURL2;
-  //     }
-  //   } catch (err) {}
-  //
-  //   return _dio2;
-  // }
+// static Dio? getDioInstance2() {
+//   try {
+//     if (_dio2 == null) {
+//       _dio2 = Dio();
+//       _dio2!.options.baseUrl = baseURL2;
+//     }
+//   } catch (err) {}
+//
+//   return _dio2;
+// }
 }

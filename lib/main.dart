@@ -90,8 +90,14 @@ class _MyAppState extends State<MyApp> {
 
   prefcall() async {
     await Preference().instance();
-    final fcmToken = await FirebaseMessaging.instance.getToken();
-    AppLogger.logD("FCM Token is =>  $fcmToken");
+    var fcmToken;
+    try{
+      fcmToken  = await FirebaseMessaging.instance.getToken();
+
+    }catch(e){
+      AppLogger.logD("FCM Token is =>  $fcmToken");
+
+    }
   }
 
   // This widget is the root of your application.

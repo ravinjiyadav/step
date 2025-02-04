@@ -8,6 +8,7 @@ import 'package:intl/intl.dart';
 import 'package:step_app/utilities/color_utility.dart';
 import 'package:step_app/utilities/const_funtions.dart';
 import 'package:step_app/utilities/image_utility.dart';
+import 'package:step_app/utilities/textfield.dart';
 import 'package:step_app/widgets/buttons/custom_button.dart';
 
 import '../screens/bottomNavigation/dashboard/dashboard_screen.dart';
@@ -201,6 +202,24 @@ class CommonMethod {
     return deviceName;
   }
 
+  static Future<String> getUniqueDeviceId() async {
+    final DeviceInfoPlugin deviceInfo = DeviceInfoPlugin();
+
+    try {
+      if (Platform.isAndroid) {
+        AndroidDeviceInfo androidInfo = await deviceInfo.androidInfo;
+        return androidInfo.id; // Secure ANDROID_ID
+      } else if (Platform.isIOS) {
+        IosDeviceInfo iosInfo = await deviceInfo.iosInfo;
+        return iosInfo.identifierForVendor ?? ""; // Unique per vendor
+      }
+    } catch(e) {
+      return "";
+    }
+    return "";
+  }
+
+
   static logoutApp(BuildContext context,
       {bool isLogoutDialogShow = true}) async {
     if (dashBoardScreenProviderGlobal.walkId != 0) {
@@ -358,6 +377,12 @@ class CommonMethod {
 
     return showPopUp ?? false;
   }
+
+
+
+
+
+
 }
 
 BoxDecoration commonDecorationImageBg() {

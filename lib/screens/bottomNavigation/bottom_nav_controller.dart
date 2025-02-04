@@ -2,6 +2,7 @@
 import 'package:firebase_messaging/firebase_messaging.dart';
 import 'package:get/get.dart';
 import 'package:step_app/logger/app_logger.dart';
+import 'package:step_app/networking/dio_api.dart';
 import 'package:step_app/networking/network_calls.dart';
 import 'package:step_app/screens/bottomNavigation/activities/activities_controller.dart';
 import 'package:step_app/screens/bottomNavigation/activities/activities_screen.dart';
@@ -10,6 +11,7 @@ import 'package:step_app/screens/bottomNavigation/leaderboard/leaderboard_contro
 import 'package:step_app/screens/bottomNavigation/leaderboard/leaderboard_screen.dart';
 import 'package:step_app/screens/bottomNavigation/nft_packages/nft_package_controller.dart';
 import 'package:step_app/screens/bottomNavigation/nft_packages/nft_packages_screen.dart';
+import 'package:step_app/utilities/common_method.dart';
 import 'package:step_app/utilities/const_funtions.dart';
 import 'package:step_app/widgets/dialogs.dart';
 
@@ -72,7 +74,20 @@ class BottomNavBarController extends GetxController {
     }
   }
 
+  String deviceName = "";
+  String deviceId = "";
+
+
+
+
+
   Future<void> updateFcmToken() async {
+    deviceName = await CommonMethod.getDeviceName();
+    deviceId = await CommonMethod.getUniqueDeviceId();
+
+    AppLogger.logD("Device Name is $deviceName");
+    AppLogger.logD("Mobile id is  $deviceId");
+
     try {
       await FirebaseMessaging.instance.getToken().then((token) async {
         String fcmToken = token.toString();
@@ -80,7 +95,14 @@ class BottomNavBarController extends GetxController {
         AppLogger.logD('fcm Token -->$fcmToken');
 
         var res =
-            await NetworkCalls.updateFcmToken({"fcm_token": fcmToken});
+            await NetworkCalls.updateFcmToken({"fcm_token": fcmToken,
+
+              "deviceName": deviceName,
+              "deviceType": deviceTypeIsIos() ? "ios" : "android",
+              "deviceId": deviceId,
+              "appVersion":
+              deviceTypeIsIos() ? DioAPI.iosAppVersion : DioAPI.androidAppVersion,
+            });
         AppLogger.logD('FCM Token update res -->$res');
       });
     } catch (e) {
