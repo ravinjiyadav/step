@@ -22,16 +22,14 @@ class DioAPI {
 
 // live
 
-  // static int androidAppVersion = 18; //14 nov  2024
-  // static int iosAppVersion = 18; // 14 nov 2024
-
-
   // static int androidAppVersion = 22; // 30 dec  2024
   // static int iosAppVersion = 22; // 30 dec dec 2024
 
-  static int androidAppVersion = 23; // 3-4 feb 2025
-  static int iosAppVersion = 23; // 3-4 feb 2025
+  // static int androidAppVersion = 23; // 3-4 feb 2025
+  // static int iosAppVersion = 23; // 3-4 feb 2025
 
+  static int androidAppVersion = 24;
+  static int iosAppVersion = 24;
 
 
   // Date 9 sept 2024
@@ -39,7 +37,8 @@ class DioAPI {
 
   // -------========------------- SERVER-3 ----For Testing New docker ------------------ API URL
 
-  static String baseURL1 = "https://stepsmints.espsofttechnologies.com/stepApi/user"; // server ec2
+ // static String baseURL1 = "https://stepsmints.espsofttechnologies.com/stepApi/user"; // server ec2
+  static String baseURL1 = "https://wciz2akeay.us-east-1.awsapprunner.com/stepApi/user"; // Staging server
 
 
   // static String baseURL1 =
@@ -47,8 +46,6 @@ class DioAPI {
 
   // static String baseURL1 =
   //     "https://staging.stepmint.live/stepApi/user"; //aws docker server
-
- // static String baseURL1 = "https://hhnhuhcns3.us-east-1.awsapprunner.com/stepApi/user"; // Staging server
 
 
   static String baseURL2 = baseURL1;
