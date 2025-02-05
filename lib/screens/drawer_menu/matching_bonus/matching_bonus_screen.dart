@@ -157,7 +157,7 @@ class _MatchingBonusScreenState extends State<MatchingBonusScreen> {
                                         MainAxisAlignment.spaceBetween,
                                     children: [
                                       Text(
-                                        "Total Income :",
+                                        "Total Income : ",
                                         style: StyleUtility
                                             .soraRegularWhiteTextStyle
                                             .copyWith(
@@ -184,6 +184,58 @@ class _MatchingBonusScreenState extends State<MatchingBonusScreen> {
                                     ],
                                   ),
                                 ),
+
+
+                                Obx(()=>
+
+                                !controller.isFreeSignup.value ?
+                                    Container(
+                                      margin: EdgeInsets.only(top: 10.h),
+                                      child: Container(
+                                        height: 40,
+                                        padding: EdgeInsets.all(8.0),
+                                        decoration: BoxDecoration(
+                                            borderRadius: BorderRadius.circular(4.0),
+                                            border: Border.all(
+                                                color: ColorUtility.colorFFFFF
+                                                    .withOpacity(0.50),
+                                                width: 0.5)),
+                                        child: Row(
+                                          mainAxisAlignment:
+                                          MainAxisAlignment.spaceBetween,
+                                          children: [
+                                            Text(
+                                              "Business Validity : ",
+                                              style: StyleUtility
+                                                  .soraRegularWhiteTextStyle
+                                                  .copyWith(
+                                                  color: ColorUtility.colorE8E8E8,
+                                                  fontSize: TextSizeUtility
+                                                      .textSize14.sp),
+                                            ),
+                                            Obx(() => Text(
+                                              "${controller.businessValidity.value}",
+
+                                              style: StyleUtility
+                                                  .soraRegularWhiteTextStyle
+                                                  .copyWith(
+                                                  color: ColorUtility
+                                                      .colorE8E8E8,
+                                                  fontSize: TextSizeUtility
+                                                      .textSize14.sp),
+                                            ))
+                                          ],
+                                        ),
+                                      ),
+                                    ):SizedBox(),
+                                ),
+
+
+
+
+
+
+
                                 SizedBox(
                                   height: 10.h,
                                 ),
