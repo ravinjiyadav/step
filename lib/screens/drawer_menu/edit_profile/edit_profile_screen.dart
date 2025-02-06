@@ -175,9 +175,9 @@ class _EditProfileScreenState extends State<EditProfileScreen> {
                                                             if (controller.mobileNumber
                                                                 .text.length <
                                                                 6) {
-                                                              CommonMethod.showErrorSnackBar(
-                                                                  Get.context!,
-                                                                  "Please enter whatsapp number.");
+                                                              CommonMethod.showErrorMsg(
+                                                                //  Get.context!,
+                                                                 msg: "Please enter whatsapp number.");
 
                                                               CommonMethod.hideKeyBoard(
                                                                   Get.context!);

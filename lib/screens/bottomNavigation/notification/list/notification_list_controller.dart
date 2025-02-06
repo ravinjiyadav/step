@@ -6,25 +6,6 @@ import 'package:step_app/screens/bottomNavigation/notification/model/notificatio
 import 'package:step_app/utilities/constants.dart';
 
 class NotificationListController extends GetxController {
-  // RxBool isLoading = true.obs;
-  //
-  //
-  // RxList<Data> notificationList = <Data>[].obs;
-  // Future<void> getNotificationList() async {
-  //   await NotificationRepository.getNotificationList().then((value) async {
-  //     if (value.success == true) {
-  //       notificationList.value = value.data ?? [];
-  //     } else {
-  //       await showdialogApiError(value.msg ?? "");
-  //     }
-  //     isLoading.value = false;
-  //   }).onError((error, stackTrace) async {
-  //     AppLogger.logD(error.toString());
-  //     isLoading.value = false;
-  //     await showdialogApiError(Constant.errorMsg);
-  //   });
-  // }
-
   RxList<Data> notificationList = <Data>[].obs;
 
   RxBool isLoading = false.obs;
@@ -59,15 +40,15 @@ class NotificationListController extends GetxController {
             page.value++; // Increment the page for next fetch
           }
         } else {
-          await showdialogApiError(value.msg ?? "");
+          AppLogger.logD(value.msg ?? "");
+        //  await showdialogApiError(value.msg ?? "");
         }
         isLoading.value = false;
       }).onError((error, stackTrace) async {
         AppLogger.logD(error.toString());
         isLoading.value = false;
-        await showdialogApiError(Constant.errorMsg);
-      }
-     );
+       // await showdialogApiError(Constant.errorMsg);
+      });
     } catch (e) {
       AppLogger.logD("Error: $e");
     } finally {

@@ -32,6 +32,12 @@ class ColorUtility {
     ColorUtility.colorC8219C.withOpacity(0.10),
   ];
 
+  static const List<Color> greenButtonColor = [
+    Colors.green,
+    Colors.green,
+  ];
+
+
   static List<Color> borderColor30opacity = [
     ColorUtility.color53CFD2.withOpacity(0.25),
     ColorUtility.color5C65E1.withOpacity(0.25),

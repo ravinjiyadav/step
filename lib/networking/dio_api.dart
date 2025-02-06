@@ -22,16 +22,14 @@ class DioAPI {
 
 // live
 
-  // static int androidAppVersion = 18; //14 nov  2024
-  // static int iosAppVersion = 18; // 14 nov 2024
-
-
   // static int androidAppVersion = 22; // 30 dec  2024
   // static int iosAppVersion = 22; // 30 dec dec 2024
 
-  static int androidAppVersion = 23; // 3-4 feb 2025
-  static int iosAppVersion = 23; // 3-4 feb 2025
+  // static int androidAppVersion = 23; // 3-4 feb 2025
+  // static int iosAppVersion = 23; // 3-4 feb 2025
 
+  static int androidAppVersion = 24; // 5 feb 2025
+  static int iosAppVersion = 24; // 5 feb 2025
 
 
   // Date 9 sept 2024
@@ -39,79 +37,71 @@ class DioAPI {
 
   // -------========------------- SERVER-1 ----For Testing New docker ------------------ API URL
 
-  // static String baseURL1 = "https://stepsmints.espsofttechnologies.com/stepApi/user"; // server ec2
-
-
-  // static String baseURL1 =
-  //     "https://stepsapp.espsofttechnologies.com/stepApi2/user"; // server ec2
-
-  // static String baseURL1 =
-  //     "https://staging.stepmint.live/stepApi/user"; //aws docker server
-
-  // static String baseURL1 = "https://hhnhuhcns3.us-east-1.awsapprunner.com/stepApi/user"; // Staging server
+  // // static String baseURL1 = "https://stepsmints.espsofttechnologies.com/stepApi/user"; // server ec2
+  //  static String baseURL1 = "https://wciz2akeay.us-east-1.awsapprunner.com/stepApi/user"; // Staging server
   //
   //
-  // static String baseURL2 = baseURL1;
+  //  static String baseURL2 = baseURL1;
   //
-  // static String imageBaseURLProfilePic =
-  //     'https://stepmintbucket.s3.ap-south-1.amazonaws.com/';
+  //  static String imageBaseURLProfilePic =
+  //      'https://stepmintbucket.s3.ap-south-1.amazonaws.com/';
   //
-  // static String imageBaseURLNft =
-  //     'https://stepmintbucket.s3.ap-south-1.amazonaws.com/nft/';
+  //  static String imageBaseURLNft =
+  //      'https://stepmintbucket.s3.ap-south-1.amazonaws.com/nft/';
   //
-  // static String imageBaseURLMedia =
-  //     'https://stepsmints.espsofttechnologies.com/media/';
+  //  static String imageBaseURLMedia =
+  //      'https://stepsmints.espsofttechnologies.com/media/';
   //
-  // static String imageBaseURLContactUs =
-  //     'https://stepsmints.espsofttechnologies.com/mediacontactus/';
+  //  static String imageBaseURLContactUs =
+  //      'https://stepsmints.espsofttechnologies.com/mediacontactus/';
   //
-  // static String referralLinkBaseUrl =
-  //     "https://stepsmints.espsofttechnologies.com/signup/";
+  //  static String referralLinkBaseUrl =
+  //      "https://stepsmints.espsofttechnologies.com/signup/";
   //
-  // static String termConditionUrl =
-  //     "https://stepsmints.espsofttechnologies.com/stepmint_freesignup/termsandconditions";
+  //  static String termConditionUrl =
+  //      "https://stepsmints.espsofttechnologies.com/stepmint_freesignup/termsandconditions";
   //
-  // static String signupTermsAndConditionsUrl =
-  //     "https://stepsmints.espsofttechnologies.com/stepmint_freesignup/signuptermsandconditions";
+  //  static String signupTermsAndConditionsUrl =
+  //      "https://stepsmints.espsofttechnologies.com/stepmint_freesignup/signuptermsandconditions";
   //
-  // static String ticketTermConditionUrl =
-  //     "https://stepsmints.espsofttechnologies.com/stepmint_freesignup/ticketterms";
+  //  static String ticketTermConditionUrl =
+  //      "https://stepsmints.espsofttechnologies.com/stepmint_freesignup/ticketterms";
   //
-  // static String plantermsandconditions =
-  //     "https://stepsmints.espsofttechnologies.com/stepmint_freesignup/plantermsandconditions";
+  //  static String plantermsandconditions =
+  //      "https://stepsmints.espsofttechnologies.com/stepmint_freesignup/plantermsandconditions";
   //
-  // static String alphaPlanTermsConditions =
-  //     "https://stepsmints.espsofttechnologies.com/stepmint_freesignup/alphaplantermsandconditions";
+  //  static String alphaPlanTermsConditions =
+  //      "https://stepsmints.espsofttechnologies.com/stepmint_freesignup/alphaplantermsandconditions";
   //
-  // static String freeSignupTermConditionUrl =
-  //     "https://stepsmints.espsofttechnologies.com/stepmint_freesignup/freesignupterms";
+  //  static String freeSignupTermConditionUrl =
+  //      "https://stepsmints.espsofttechnologies.com/stepmint_freesignup/freesignupterms";
   //
-  // static String privacyPolicyUrl =
-  //     "https://stepsmints.espsofttechnologies.com/stepmint_freesignup/privacypolicy";
-  // static String howItIsWorkUrl =
-  //     "https://stepsmints.espsofttechnologies.com/stepmint_freesignup/stepmint_mobile";
+  //  static String privacyPolicyUrl =
+  //      "https://stepsmints.espsofttechnologies.com/stepmint_freesignup/privacypolicy";
+  //  static String howItIsWorkUrl =
+  //      "https://stepsmints.espsofttechnologies.com/stepmint_freesignup/stepmint_mobile";
   //
-  // static String subsciptionClaimBaseUrlMinted =
-  //     "https://testnet.bscscan.com/tx/";
+  //  static String subsciptionClaimBaseUrlMinted =
+  //      "https://testnet.bscscan.com/tx/";
   //
-  // static String deleteUserBaseUrl =
-  //     "https://stepsmints.espsofttechnologies.com/stepmint_freesignup/deleteAccount.html?data=";
+  //  static String deleteUserBaseUrl =
+  //      "https://stepsmints.espsofttechnologies.com/stepmint_freesignup/deleteAccount.html?data=";
   //
-  // //---------- metamask or trust wallet launch url ---------
-  // static String depositeBaseUrlMetamask =
-  //     "https://metamask.app.link/dapp/stepsmints.espsofttechnologies.com/mntDespositFromMobile.html?data=";
+  //  //---------- metamask or trust wallet launch url ---------
+  //  static String depositeBaseUrlMetamask =
+  //      "https://metamask.app.link/dapp/stepsmints.espsofttechnologies.com/mntDespositFromMobile.html?data=";
   //
-  // static String buyNowNftBaseUrlMetamask =
-  //     "https://metamask.app.link/dapp/stepsmints.espsofttechnologies.com/stepmint/buyNow.html?data=";
+  //  static String buyNowNftBaseUrlMetamask =
+  //      "https://metamask.app.link/dapp/stepsmints.espsofttechnologies.com/stepmint/buyNow.html?data=";
   //
-  // static String subsciptionClaimBaseUrlUnMintedMetamask =
-  //     "https://metamask.app.link/dapp/stepsmints.espsofttechnologies.com/stepmint/mintingDetail.html?data=";
+  //  static String subsciptionClaimBaseUrlUnMintedMetamask =
+  //      "https://metamask.app.link/dapp/stepsmints.espsofttechnologies.com/stepmint/mintingDetail.html?data=";
   //
-  // static String lDP1BaseUrlMetamaskq =
-  //     "https://metamask.app.link/dapp/stepsmints.espsofttechnologies.com/stepmint/stepmint/ldp1.html?data=";
+  //  static String lDP1BaseUrlMetamaskq =
+  //      "https://metamask.app.link/dapp/stepsmints.espsofttechnologies.com/stepmint/stepmint/ldp1.html?data=";
   //
-  // static String lDP2BaseUrlMetamaskq =
-  //     "https://metamask.app.link/dapp/stepsmints.espsofttechnologies.com/stepmint/ldp2.html?data=";
+  //  static String lDP2BaseUrlMetamaskq =
+  //      "https://metamask.app.link/dapp/stepsmints.espsofttechnologies.com/stepmint/ldp2.html?data=";
 
 
 //  -------========------------- SERVER-2 ----For Publish ------------------ New docker ------------------ API URL

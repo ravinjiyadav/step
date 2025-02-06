@@ -76,5 +76,6 @@ class RouteName {
   static const String appRatingReviewScreen = "/appRatingReviewScreen";
   static const String notificationListScreen = "/notificationListScreen";
   static const String notificationDetailsScreen = "/notificationDetailsScreen";
+  static const String businessExpiryScreen = "/businessExpiryScreen";
 
 }

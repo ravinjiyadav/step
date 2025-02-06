@@ -61,7 +61,7 @@ class TicketRaiseController extends GetxController {
     if (res["success"]) {
       CommonMethod.showSuccessToast(msg: res["msg"] ?? "", isSuccess: true);
     } else {
-      CommonMethod.showErrorSnackBar(Get.context!, res["msg"] ?? "");
+      CommonMethod.showErrorMsg(msg: res["msg"] ?? "");
     }
 
     isLoading.value = false;

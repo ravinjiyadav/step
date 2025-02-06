@@ -16,6 +16,7 @@ class AlphaPackageScreen extends StatelessWidget {
   AlphaPackageScreen({super.key});
 
   final AlphaPackageController controller = Get.find();
+
   @override
   Widget build(BuildContext context) {
     return Obx(() => controller.isLoading.value
@@ -43,7 +44,8 @@ class AlphaPackageScreen extends StatelessWidget {
                                     borderRadius: borderRadiuscircular(8.r)),
                                 child: InkWell(
                                   onTap: () {
-                                    Routes.nftDetailScreen(nftPackageModel,Get.arguments?["id"] ?? 0);
+                                    Routes.nftDetailScreen(nftPackageModel,
+                                        Get.arguments?["id"] ?? 0);
                                   },
                                   child: Column(
                                     mainAxisAlignment:
@@ -83,10 +85,11 @@ class AlphaPackageScreen extends StatelessWidget {
                                                   : "Validity",
                                               nftPackageModel.expireDate),
                                           sizedboxGetheight(0.03),
-
-
                                           CustomButton(
-                                            buttonType: nftPackageModel.isDisable ? ButtonType.disableType:null,
+                                            buttonType:
+                                                nftPackageModel.isDisable
+                                                    ? ButtonType.disableType
+                                                    : null,
                                             buttonText:
                                                 nftPackageModel.purchased
                                                     ? "Subscribed"
@@ -97,7 +100,8 @@ class AlphaPackageScreen extends StatelessWidget {
                                             borderRadius: 4.r,
                                             onTap: () {
                                               Routes.nftDetailScreen(
-                                                  nftPackageModel,Get.arguments?["id"] ?? 0);
+                                                  nftPackageModel,
+                                                  Get.arguments?["id"] ?? 0);
                                             },
                                           )
                                         ],

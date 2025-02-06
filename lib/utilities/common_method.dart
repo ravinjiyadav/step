@@ -1,5 +1,4 @@
 import 'dart:io';
-
 import 'package:device_info_plus/device_info_plus.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
@@ -18,17 +17,99 @@ import '../widgets/buttons/button.dart';
 import 'style_utility.dart';
 
 class CommonMethod {
+
+
   static showSuccessToast({required String msg, bool isSuccess = true}) {
-    Fluttertoast.cancel();
-    Fluttertoast.showToast(
-        msg: msg,
-        toastLength: Toast.LENGTH_LONG,
-        // gravity: ToastGravity.CENTER,
-        gravity: ToastGravity.TOP,
-        timeInSecForIosWeb: 1,
-        backgroundColor: isSuccess ? Colors.green : Colors.red,
-        textColor: Colors.white,
-        fontSize: 16.0);
+    // Fluttertoast.cancel();
+    // Fluttertoast.showToast(
+    //     msg: msg,
+    //     toastLength: Toast.LENGTH_LONG,
+    //     // gravity: ToastGravity.CENTER,
+    //     gravity: ToastGravity.TOP,
+    //     timeInSecForIosWeb: 1,
+    //     backgroundColor: isSuccess ? Colors.green : Colors.red,
+    //     textColor: Colors.white,
+    //     fontSize: 16.0);
+
+    // Flushbar(
+    //   message:
+    //   msg,
+    //   titleSize: 18,
+    //   // messageSize: 16,
+    //   duration: Duration(seconds: 3),
+    //   flushbarPosition: FlushbarPosition.TOP,
+    //   backgroundColor: isSuccess ? Colors.green : Colors.red,
+    //   borderRadius: BorderRadius.circular(10.r),
+    //   margin: EdgeInsets.symmetric(horizontal: 16.w,vertical: 10.h),
+    //   icon: Icon(
+    //     Icons.info_outline,
+    //     color: Colors.white,
+    //   ),
+    // ).show(Get.context!);
+
+    // final snackBar = SnackBar(
+    //   content: Text(
+    //     msg,
+    //     style: TextStyle(color: Colors.white, fontSize: 16),
+    //   ),
+    //   backgroundColor: isSuccess ? Colors.green : Colors.red,
+    //   duration: Duration(seconds: 3), // Duration the snackbar will be visible
+    // );
+
+    final snackBar = SnackBar(
+      content: Text(
+        msg,
+        style: TextStyle(color: Colors.white, fontSize: 16),
+      ),
+      backgroundColor: isSuccess ? Colors.green : Colors.red,
+      duration: Duration(seconds: 3),
+      behavior: SnackBarBehavior.floating, // Makes the SnackBar float above other widgets
+      margin: EdgeInsets.only(
+        bottom: 30.0,    // Margin from the bottom
+        left: 20.0,      // Margin from the left
+        right: 20.0,     // Margin from the right
+      ),
+      shape: RoundedRectangleBorder(
+        borderRadius: BorderRadius.circular(10), // Optional: Rounded corners
+      ),
+    );
+
+   // ScaffoldMessenger.of(Get.context!).hideCurrentSnackBar();
+    ScaffoldMessenger.of(Get.context!).clearSnackBars();
+    ScaffoldMessenger.of(Get.context!).showSnackBar(snackBar);
+
+
+
+  }
+
+
+
+
+  static showErrorMsg({required String msg}) {
+
+
+    final snackBar = SnackBar(
+      content: Text(
+        msg,
+        style: TextStyle(color: Colors.white, fontSize: 16),
+      ),
+      backgroundColor: Colors.red,
+      duration: Duration(seconds: 3),
+      behavior: SnackBarBehavior.floating, // Makes the SnackBar float above other widgets
+      // margin: EdgeInsets.only(
+      //   bottom: 30.0,    // Margin from the bottom
+      //   left: 20.0,      // Margin from the left
+      //   right: 20.0,     // Margin from the right
+      // ),
+      // shape: RoundedRectangleBorder(
+      //   borderRadius: BorderRadius.circular(10), // Optional: Rounded corners
+      // ),
+    );
+   // ScaffoldMessenger.of(Get.context!).hideCurrentSnackBar();
+    ScaffoldMessenger.of(Get.context!).clearSnackBars();
+    ScaffoldMessenger.of(Get.context!).showSnackBar(snackBar);
+
+
   }
 
   //Show loading dialog
@@ -225,16 +306,16 @@ class CommonMethod {
     FocusScope.of(context).unfocus();
   }
 
-  static showErrorSnackBar(BuildContext context, String message) {
-    ScaffoldMessenger.of(context).clearSnackBars();
-    return ScaffoldMessenger.of(context).showSnackBar(SnackBar(
-      duration: const Duration(seconds: 3),
-      backgroundColor: Colors.red,
-      content: Text(
-        message,
-      ),
-    ));
-  }
+  // static showErrorSnackBar(BuildContext context, String message) {
+  //   ScaffoldMessenger.of(context).clearSnackBars();
+  //   return ScaffoldMessenger.of(context).showSnackBar(SnackBar(
+  //     duration: const Duration(seconds: 3),
+  //     backgroundColor: Colors.red,
+  //     content: Text(
+  //       message,
+  //     ),
+  //   ));
+  // }
 
   static showSignUpReferralConfirm(
     VoidCallback onYesTab,

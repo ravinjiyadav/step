@@ -2,6 +2,7 @@
 import 'package:get/get.dart';
 import 'package:step_app/bindings/alpha_package_bindings.dart';
 import 'package:step_app/bindings/bottom_nav_bar_binding.dart';
+import 'package:step_app/bindings/business_expiry_bindings.dart';
 import 'package:step_app/bindings/challenger_ground_binding.dart';
 import 'package:step_app/bindings/chat_bindings.dart';
 import 'package:step_app/bindings/event_binding.dart';
@@ -30,6 +31,7 @@ import 'package:step_app/bindings/ticket_raise_bindings.dart';
 import 'package:step_app/bindings/wallet_binding.dart';
 import 'package:step_app/bindings/webview_buinding.dart';
 import 'package:step_app/bindings/withdraw_bindings.dart';
+import 'package:step_app/models/matching_bonus_model.dart';
 import 'package:step_app/models/nftpackage_model.dart';
 import 'package:step_app/screens/auth/forgot_password/forgot_password_screen.dart';
 import 'package:step_app/screens/auth/login/login_screen.dart';
@@ -51,6 +53,7 @@ import 'package:step_app/screens/challenger_ground/challenger_ground_screen/chal
 import 'package:step_app/screens/challenger_ground/challenger_ground_screen/challenger_ground_detail_screen/ongoing_challenger_detail_screen/ongoing_challenge_detail_screen.dart';
 import 'package:step_app/screens/challenger_ground/challenger_ground_screen/challenger_ground_screen.dart';
 import 'package:step_app/screens/drawer_menu/alpha_package/alpha_package_screen.dart';
+import 'package:step_app/screens/drawer_menu/matching_bonus/business_expiry/business_expiry_screen.dart';
 import 'package:step_app/screens/drawer_menu/subsciption/subscription_page.dart';
 import 'package:step_app/screens/drawer_menu/buyYouFitnessAccessories/buy_you_fitness_accessories_screen.dart';
 import 'package:step_app/screens/drawer_menu/community/community_screen.dart';
@@ -523,6 +526,13 @@ class Routes {
       popGesture: true,
     ),
 
+    /////////Business Expiry
+    GetPage(
+      name: RouteName.businessExpiryScreen,
+      page: () => BusinessExpiryScreen(),
+      binding: BusinessExpiryBindings(),
+      popGesture: true,
+    ),
   ];
 
   static Future<void> splashScreen() async {
@@ -558,8 +568,9 @@ class Routes {
     return await Get.toNamed(RouteName.changePasswordScreen);
   }
 
-  static Future<void> bottomBarScreen() async {
-    return await Get.offAllNamed(RouteName.bottomBarScreen);
+  static Future<void> bottomBarScreen({int? index}) async {
+    return await Get.offAllNamed(RouteName.bottomBarScreen,
+        arguments: {"index": index});
   }
 
   static Future<void> drawerMenuScreen() async {
@@ -639,12 +650,12 @@ class Routes {
     return await Get.toNamed(RouteName.faqScreen);
   }
 
-  static Future<void> nftDetailScreen(NftPackageModel nftPackageModel,int id) async {
-    return await Get.toNamed(RouteName.nftDetailScreen,
-        arguments: {
+  static Future<void> nftDetailScreen(
+      NftPackageModel nftPackageModel, int id) async {
+    return await Get.toNamed(RouteName.nftDetailScreen, arguments: {
       "nftPackageModel": nftPackageModel,
       "id": id,
-        });
+    });
   }
 
   static Future<void> depositScreen() async {
@@ -801,9 +812,7 @@ class Routes {
   /////PackageRenewal
   static Future<void> alphaPackageScreen(int id) async {
     return await Get.toNamed(RouteName.alphaPackageScreen,
-    arguments: {
-      "id":id
-    });
+        arguments: {"id": id});
   }
 
   static Future<void> notificationListScreen() async {
@@ -813,5 +822,13 @@ class Routes {
   static Future<void> notificationDetailsScreen(dynamic data) async {
     return await Get.toNamed(RouteName.notificationDetailsScreen,
         arguments: {"data": data});
+  }
+
+  /////////Business Expiry
+
+  static Future<void> businessExpiryScreen(MatchingBonusNodeModel data) async {
+    return await Get.toNamed(RouteName.businessExpiryScreen,
+        arguments: {"matchingBonusNodeModel": data}
+    );
   }
 }

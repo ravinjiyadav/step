@@ -66,7 +66,7 @@ class NFTDetailController extends GetxController {
 
     AppLogger.logD("renewedId is $renewedId");
     if (nftPackageModelCome.value.purchased) {
-      CommonMethod.showSuccessToast(msg: "Already Purchased", isSuccess: false);
+      CommonMethod.showSuccessToast(msg: "Already Purchased");
       return;
     }
 

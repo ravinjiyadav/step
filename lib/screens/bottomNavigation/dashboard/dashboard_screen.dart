@@ -5,10 +5,11 @@ import 'package:get/get.dart';
 import 'package:getwidget/getwidget.dart';
 import 'package:provider/provider.dart';
 import 'package:step_app/helper/database_helper.dart';
-import 'package:step_app/networking/dio_api.dart';
 import 'package:step_app/screens/bottomNavigation/dashboard/dashboard_screen_provider.dart';
-import 'package:step_app/routes/app_routes.dart';
 import 'package:step_app/screens/bottomNavigation/dashboard/widgets/dashboard_app_bar.dart';
+import 'package:step_app/screens/bottomNavigation/dashboard/widgets/ldp_notification_widget.dart';
+import 'package:step_app/screens/bottomNavigation/dashboard/widgets/step_progress_widget.dart';
+import 'package:step_app/screens/bottomNavigation/dashboard/widgets/timer_widget.dart';
 import 'package:step_app/screens/drawer_menu/edit_profile/edit_profile_controller.dart';
 import 'package:step_app/user_controller/user_controller.dart';
 import 'package:step_app/utilities/circular_progress_bar.dart';
@@ -16,6 +17,7 @@ import 'package:step_app/utilities/color_utility.dart';
 import 'package:step_app/utilities/common_method.dart';
 import 'package:step_app/utilities/const_funtions.dart';
 import 'package:step_app/utilities/image_utility.dart';
+import 'package:step_app/utilities/shared_preference.dart';
 import 'package:step_app/utilities/style_utility.dart';
 import 'package:step_app/utilities/text_size_utility.dart';
 import 'package:step_app/widgets/buttons/button.dart';
@@ -29,7 +31,7 @@ DashBoardScreenProvider dashBoardScreenProviderGlobal =
     DashBoardScreenProvider();
 
 class DashBoardScreen extends StatefulWidget {
-  const DashBoardScreen({Key? key}) : super(key: key);
+  const DashBoardScreen({super.key});
 
   @override
   State<DashBoardScreen> createState() => _DashBoardScreenState();
@@ -51,7 +53,6 @@ class _DashBoardScreenState extends State<DashBoardScreen> {
 
     dashboardController.getLdpOneQualifireDataApi();
     dashboardController.getLdpTwoQualifireDataApi();
-
 
     //Notification module APi
     dashboardController.getNotificationCount();
@@ -96,180 +97,25 @@ class _DashBoardScreenState extends State<DashBoardScreen> {
                               ? noDataFound(text: 'No Data Found')
                               : Column(
                                   children: [
-                                    GetBuilder<DashboardController>(
-                                        builder: (controller) {
-                                      return Column(
-                                        children: [
-                                          //LDP 1
-                                          dashboardController
-                                                      .ldpOneQualifyUserModel
-                                                      .value
-                                                      .congratulationDialogAccess ||
-                                                  dashboardController
-                                                      .ldpTwoQualifyUserModel
-                                                      .value
-                                                      .congratulationDialogAccess
-                                              ? Container(
-                                                  margin: EdgeInsets.only(
-                                                      top: 5.sp),
-                                                  child: ShaderMask(
-                                                    blendMode: BlendMode.srcIn,
-                                                    shaderCallback: (bounds) =>
-                                                        gradient.createShader(
-                                                      Rect.fromLTWH(
-                                                          0,
-                                                          0,
-                                                          bounds.width,
-                                                          bounds.height),
-                                                    ),
-                                                    child: Text(
-                                                        "Congratulations! You are qualified for LDP program.",
-                                                        style: StyleUtility
-                                                            .inputTextStyle
-                                                            .copyWith(
-                                                                color: Colors
-                                                                    .white,
-                                                                fontSize:
-                                                                    TextSizeUtility
-                                                                        .textSize14
-                                                                        .sp),
-                                                        textAlign:
-                                                            TextAlign.center),
-                                                  ))
-                                              : SizedBox(),
-                                        ],
-                                      );
-                                    }),
+                                    LdpNotificationWidget(
+                                        dashboardController:
+                                            dashboardController),
                                     Expanded(
                                         child: Column(
                                       mainAxisAlignment:
                                           MainAxisAlignment.center,
                                       children: [
-                                        Container(
-                                          height: 227.sp,
-                                          width: 227.sp,
-                                          alignment: Alignment.center,
-                                          decoration: BoxDecoration(
-                                            shape: BoxShape.circle,
-                                            gradient: LinearGradient(
-                                                colors: ColorUtility
-                                                    .borderButtonColor20opacity),
-                                          ),
-                                          child: Column(
-                                            crossAxisAlignment:
-                                                CrossAxisAlignment.center,
-                                            mainAxisAlignment:
-                                                MainAxisAlignment.center,
-                                            children: [
-                                              // testWidget(20),
-                                              CustomPaint(
-                                                foregroundPainter: MyPainter(
-                                                    lineColor:
-                                                        Colors.transparent,
-                                                    completeColor: ColorUtility
-                                                        .circleGradientColor,
-                                                    //  completePercent: 80,
-                                                    completePercent: provider
-                                                        .valueForCircularProgress,
-                                                    //  completePercent: 100,
-                                                    width: 8.0.sp),
-                                                child: Container(
-                                                  margin: EdgeInsets.all(3.sp),
-                                                  width: 176.sp,
-                                                  height: 176.sp,
-                                                  decoration: BoxDecoration(
-                                                      color: Colors.white,
-                                                      borderRadius:
-                                                          borderRadiuscircular(
-                                                              100)),
-                                                  child: Center(
-                                                      child: Column(
-                                                    mainAxisAlignment:
-                                                        MainAxisAlignment
-                                                            .center,
-                                                    children: [
-                                                      Text(
-                                                        // "6,050",
-                                                        provider.totalSteps >
-                                                                10000
-                                                            ? "10000"
-                                                            : provider.totalSteps <
-                                                                    0
-                                                                ? "0"
-                                                                : "${provider.totalSteps}",
-
-                                                        style: StyleUtility
-                                                            .ts24white600SoroFBF8FF
-                                                            .copyWith(
-                                                                color: ColorUtility
-                                                                    .color0D0D0E),
-                                                      ),
-                                                      sizedboxheight(5),
-                                                      Text(
-                                                        // "/10,000",
-                                                        "/${provider.dashboardDataModel?.data?.maxSteps ?? "10000"}",
-                                                        style: StyleUtility
-                                                            .ts16white400SoroFBF8FF
-                                                            .copyWith(
-                                                                color: ColorUtility
-                                                                    .color2F3034),
-                                                      ),
-                                                      sizedboxheight(10),
-                                                      Text(
-                                                        (10000 -
-                                                                    provider
-                                                                        .totalSteps) >=
-                                                                0
-                                                            ? "${10000 - provider.totalSteps} Steps Left"
-                                                            : "0 Steps Left",
-                                                        style: StyleUtility
-                                                            .ts12white400Soro
-                                                            .copyWith(
-                                                                color: ColorUtility
-                                                                    .color2F3034),
-                                                      )
-                                                    ],
-                                                  )),
-                                                ),
-                                              ),
-                                            ],
-                                          ),
-                                        ),
+                                        StepProgressWidget(provider),
                                         SizedBox(
                                           height: 34.h,
                                         ),
-                                        Row(
-                                          mainAxisAlignment:
-                                              MainAxisAlignment.center,
-                                          children: [
-                                            containerTimer(
-                                                // "01",
-                                                provider.walkHours.toString(),
-                                                ColorUtility.color0D0D0E,
-                                                "Hours"),
-                                            sizedboxGetwidth(0.04),
-                                            containerTimer(
-                                                // "46",
-                                                provider.walkMinutes.toString(),
-                                                ColorUtility.color0D0D0E,
-                                                "Minute"),
-                                            sizedboxGetwidth(0.04),
-                                            containerTimer(
-                                                //  "23",
-                                                provider.walkSeconds.toString(),
-                                                ColorUtility.color20CA3B,
-                                                "Second")
-                                          ],
-                                        ),
+                                        TimerWidget(provider),
                                         SizedBox(
                                           height: 34.h,
                                         ),
-
                                         GFProgressBar(
                                           padding: EdgeInsets.only(
                                               right: 45.w, left: 45.w),
-                                          //  percentage: 0.5,
-                                          //  percentage: 1.0,
                                           percentage: provider
                                               .valueForHorizontalProgress,
                                           fromRightToLeft: false,
@@ -285,11 +131,9 @@ class _DashBoardScreenState extends State<DashBoardScreen> {
                                             // begin:
                                           ),
                                         ),
-
                                         SizedBox(
                                           height: 10.h,
                                         ),
-
                                         Padding(
                                           padding: const EdgeInsets.only(
                                               right: 45.0),
@@ -309,11 +153,12 @@ class _DashBoardScreenState extends State<DashBoardScreen> {
                                         SizedBox(
                                           height: 24.h,
                                         ),
-
                                         provider.isWalking == false &&
                                                 provider.startButtonShow == true
                                             ? CustomButton(
                                                 onTap: () async {
+                                                  Preference.set10KStepSync(
+                                                      false);
                                                   startWalkConfirm(
                                                       onYes: (value) async {
                                                     if (provider
@@ -361,56 +206,9 @@ class _DashBoardScreenState extends State<DashBoardScreen> {
                                                 },
                                                 buttonText: "Start")
                                             : const SizedBox(),
-
                                         SizedBox(
                                           height: 54.h,
                                         ),
-
-                                        // provider.isWalking == true
-                                        //     ? GestureDetector(
-                                        //         onTap: () {
-                                        //           setState(() {
-                                        //             provider
-                                        //                 .onStopButtonClick(); // Cancel the timer if it's running
-                                        //           });
-                                        //
-                                        //           final service =
-                                        //               FlutterBackgroundService();
-                                        //
-                                        //           service.invoke("stopService");
-                                        //         },
-                                        //         child: Container(
-                                        //           height: 48,
-                                        //           alignment: Alignment.center,
-                                        //           width: 343.w,
-                                        //           decoration: BoxDecoration(
-                                        //               color: ColorUtility.colorFBF8FF,
-                                        //               borderRadius:
-                                        //                   BorderRadius.circular(8.0)),
-                                        //           child: Text(
-                                        //             "Stop",
-                                        //             style: StyleUtility
-                                        //                 .soraRegular2F3034TextStyle
-                                        //                 .copyWith(
-                                        //                     color: ColorUtility
-                                        //                         .colorFC2E2E,
-                                        //                     fontSize: TextSizeUtility
-                                        //                         .textSize16),
-                                        //           ),
-                                        //         ),
-                                        //       )
-                                        //   : const SizedBox(),
-
-                                        // SizedBox(
-                                        //   height: 24.h,
-                                        // ),
-                                        // CustomButton(
-                                        //   buttonText: "Claim Your Reward",
-                                        //   buttonType: ButtonType.borderType,
-                                        //   onTap: () {
-                                        //     Routes.claimRewardScreen();
-                                        //   },
-                                        // )
                                       ],
                                     ))
                                   ],
@@ -477,31 +275,4 @@ class _DashBoardScreenState extends State<DashBoardScreen> {
       },
     );
   }
-}
-
-Widget containerTimer(text, color, textName) {
-  return Column(
-    children: [
-      Container(
-        alignment: Alignment.center,
-        width: 48.w,
-        height: 48.h,
-        decoration: BoxDecoration(
-            borderRadius: BorderRadius.circular(8.0),
-            color: ColorUtility.colorDBDBDB),
-        child: Text(
-          text,
-          style: StyleUtility.soraRegular2F3034TextStyle
-              .copyWith(color: color, fontSize: TextSizeUtility.textSize24),
-        ),
-      ),
-      sizedboxGetheight(0.02),
-      Text(
-        textName,
-        style: StyleUtility.soraRegular2F3034TextStyle.copyWith(
-            color: ColorUtility.colorE8E8E8,
-            fontSize: TextSizeUtility.textSize14),
-      )
-    ],
-  );
 }

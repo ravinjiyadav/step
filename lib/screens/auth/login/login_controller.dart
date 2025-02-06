@@ -1,17 +1,20 @@
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
+import 'package:provider/provider.dart';
 import 'package:step_app/helper/database_helper.dart';
 import 'package:step_app/logger/app_logger.dart';
 import 'package:step_app/networking/common_show_dialogs.dart';
 import 'package:step_app/networking/dio_api.dart';
 import 'package:step_app/networking/network_calls.dart';
 import 'package:step_app/routes/app_routes.dart';
+import 'package:step_app/screens/bottomNavigation/dashboard/dashboard_screen_provider.dart';
 import 'package:step_app/user_controller/crypto_controller.dart';
 import 'package:step_app/user_controller/encrypt_hash.dart';
 import 'package:step_app/user_controller/user_controller.dart';
 import 'package:step_app/utilities/common_method.dart';
 import 'package:step_app/utilities/const_funtions.dart';
+import 'package:step_app/utilities/shared_preference.dart';
 
 class LoginController extends GetxController {
   RxBool isLoading = false.obs;
@@ -36,7 +39,7 @@ class LoginController extends GetxController {
 
   getDeviceName() async {
     deviceName = await CommonMethod.getDeviceName();
-     deviceId = await CommonMethod.getUniqueDeviceId();
+    deviceId = await CommonMethod.getUniqueDeviceId();
 
     AppLogger.logD("Device Name is $deviceName");
     AppLogger.logD("Mobile id is  $deviceId");
@@ -63,14 +66,15 @@ class LoginController extends GetxController {
     final Map res = await NetworkCalls.loginApi(rawData);
 
     if (res["success"]) {
-      CommonMethod.showSuccessToast(msg: res["msg"] ?? "");
-
-      final UserController userController = Get.find();
-      await userController.setUserData(res['data'] ?? {});
       var records = res["data"]["logs"];
       DatabaseHelper databaseHelper = DatabaseHelper();
 
       await databaseHelper.insertAllRecordsOnLogin(records);
+
+      calculateTotalSteps(res["data"]["logs"]);
+
+      final UserController userController = Get.find();
+      await userController.setUserData(res['data'] ?? {});
 
       if (userController.userData.value.countryId == -1 ||
           userController.userData.value.countryId == 0) {
@@ -80,11 +84,39 @@ class LoginController extends GetxController {
       }
 
       Routes.bottomBarScreen();
+      // CommonMethod.showSuccessToast(msg: res["msg"] ?? "");
       resetVariable();
     } else {
       showdialogApiError(res["msg"]);
     }
     isLoading.value = false;
+  }
+
+  int calculateTotalSteps(List logs) {
+    if (logs.isEmpty) {
+      return 0; // Return 0 if logs are empty
+    }
+
+    int totalSteps = 0;
+    try {
+      for (var log in logs) {
+        //  totalSteps += (log["steps"] as int); // Cast steps to int
+        totalSteps +=
+            (int.tryParse(log["steps"].toString()) ?? 0); // Cast steps to int
+      }
+
+      if (totalSteps >= 10000) {
+        Preference.set10KStepSync(true);
+      }
+
+      AppLogger.logD("Total step on login $totalSteps");
+
+      return totalSteps;
+    } catch (e) {
+      AppLogger.logD("Total step on login $totalSteps");
+      return totalSteps;
+    }
+    // Iterate through the logs and sum the steps
   }
 
   RxBool isLoadingMeta = false.obs;
@@ -119,13 +151,15 @@ class LoginController extends GetxController {
     final Map res = await NetworkCalls.applogin(rawData);
 
     if (res["success"]) {
-      final UserController userController = Get.find();
-      await userController.setUserData(res['data'] ?? {});
-
       var records = res["data"]["logs"];
       DatabaseHelper databaseHelper = DatabaseHelper();
 
       await databaseHelper.insertAllRecordsOnLogin(records);
+
+      calculateTotalSteps(res["data"]["logs"]);
+
+      final UserController userController = Get.find();
+      await userController.setUserData(res['data'] ?? {});
 
       if (userController.userData.value.countryId == -1 ||
           userController.userData.value.countryId == 0) {

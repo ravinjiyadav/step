@@ -196,30 +196,3 @@ class _NotificationListScreenState extends State<NotificationListScreen> {
         ));
   }
 }
-
-Widget commanDataContainer(firstText, secondText) {
-  return Container(
-    padding: EdgeInsets.all(8.w),
-    decoration: BoxDecoration(
-        borderRadius: BorderRadius.circular(4.r),
-        border: Border.all(
-            color: ColorUtility.colorFFFFF.withOpacity(0.50), width: 0.2),
-        gradient: LinearGradient(colors: ColorUtility.borderButtonColor)),
-    child: Row(
-      mainAxisAlignment: MainAxisAlignment.spaceBetween,
-      children: [
-        Expanded(
-            child: Text(
-          firstText,
-          style: StyleUtility.ts14white400Soro
-              .copyWith(color: ColorUtility.colorDBDBDB),
-        )),
-        Text(
-          secondText,
-          style: StyleUtility.ts14white400Soro
-              .copyWith(color: ColorUtility.colorFBF8FF),
-        ),
-      ],
-    ),
-  );
-}

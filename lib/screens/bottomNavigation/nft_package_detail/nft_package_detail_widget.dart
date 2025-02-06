@@ -9,6 +9,7 @@ import 'package:step_app/routes/app_routes.dart';
 import 'package:step_app/screens/bottomNavigation/nft_package_detail/nft_package_detail_controller.dart';
 import 'package:step_app/user_controller/user_controller.dart';
 import 'package:step_app/utilities/color_utility.dart';
+import 'package:step_app/utilities/common_method.dart';
 import 'package:step_app/utilities/const_funtions.dart';
 import 'package:step_app/utilities/enum.dart';
 import 'package:step_app/utilities/image_utility.dart';
@@ -78,7 +79,7 @@ Widget nftDetailData(NFTDetailController controller) {
                               recognizer: TapGestureRecognizer()
                                 ..onTap = () {
                                   if (controller.packageData.value.isAlpha ==
-                                      false) {
+                                      true) {
                                     Routes
                                         .alphaNftDetailTermConditionWebViewScreen();
                                   } else {
@@ -167,15 +168,19 @@ Widget nftDetailData(NFTDetailController controller) {
         sizedboxheight(20),
         commanDataContainer(
             "Type of NFT",
+            // controller.packageData.value.editionTypeId == 1
+            //     ? "Basic NFT"
+            //     : "Limited Edition NFT"
             controller.packageData.value.editionTypeId == 1
                 ? "Basic NFT"
-                : "Limited Edition NFT"),
+                : controller.packageData.value.editionTypeId == 2
+                    ? "Limited Edition"
+                    : "Alpha Edition"),
         sizedboxheight(8),
         commanDataContainer("Subscription Period",
             controller.packageData.value.userPlanExpiryDate),
         sizedboxheight(8),
-        commanDataContainer(
-            "Capacity (Steps)", controller.packageData.value.capacity),
+        commanDataContainer("Max Steps", controller.packageData.value.capacity),
         sizedboxheight(8.h),
         commanDataContainer("NFT ID", controller.packageData.value.uniqueNFTId),
         sizedboxheight(8.h),
@@ -196,9 +201,15 @@ Widget nftDetailData(NFTDetailController controller) {
 
 Widget buyBtn(NFTDetailController controller) {
   return CustomButton(
-    buttonType: controller.nftPackageModelCome.value.isDisable
-        ? ButtonType.disableType
+    // buttonType: controller.nftPackageModelCome.value.isDisable
+    //     ? ButtonType.disableType
+    //     : null,
+
+    buttonType: !controller.nftPackageModelCome.value.purchased &&
+            controller.nftPackageModelCome.value.isDisable
+        ? ButtonType.disableType : controller.nftPackageModelCome.value.purchased ? ButtonType.greenButton
         : null,
+
     buttonText:
         controller.nftPackageModelCome.value.purchased ? "Subscribed" : "Buy",
     width: getWidth(0.31),
@@ -206,6 +217,18 @@ Widget buyBtn(NFTDetailController controller) {
     fontsize: 14.sp,
     borderRadius: 4.r,
     onTap: () async {
+      if (!controller.nftPackageModelCome.value.purchased &&
+          controller.nftPackageModelCome.value.isDisable) {
+        CommonMethod.showSuccessToast(
+            msg:
+                "This package is currently Inactive for purchase. Please explore other packages.");
+        return;
+      }
+      if (controller.nftPackageModelCome.value.purchased) {
+        CommonMethod.showSuccessToast(msg: "Already Purchased");
+        return;
+      }
+
       if (controller.nftPackageModelCome.value.isDisable == false) {
         final UserController userController = Get.find();
         if (userController.userData.value.bnbAddress == "") {

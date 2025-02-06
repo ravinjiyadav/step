@@ -16,6 +16,7 @@ class LeaderBoardController extends GetxController {
   }
 
   RxList<LeaderBoardModel> leaderboardList = <LeaderBoardModel>[].obs;
+
   Future<void> getLeaderBoardListApi() async {
     isLoading.value = true;
 

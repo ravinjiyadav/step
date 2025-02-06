@@ -19,6 +19,11 @@ import 'forecast/forecast_controller.dart';
 import 'forecast/forecast_screen.dart';
 
 class BottomNavBarController extends GetxController {
+
+
+  BottomNavBarController(){
+    bottomNavBarCurrentIndex.value = Get.arguments?["index"] ?? 0;
+  }
   RxInt bottomNavBarCurrentIndex = 0.obs;
 
   RxList bottombarScreensList = [
@@ -52,8 +57,8 @@ class BottomNavBarController extends GetxController {
         final ForecastController forecastController = Get.find();
         await forecastController.userforecast();
       } else {
-        final NftPackagesController nftPackagesController = Get.find();
-        await nftPackagesController.refreshPage();
+        // final NftPackagesController nftPackagesController = Get.find();
+        // await nftPackagesController.refreshPage();
       }
     }
   }

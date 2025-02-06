@@ -9,6 +9,7 @@ import 'package:step_app/routes/app_routes.dart';
 import 'package:step_app/screens/bottomNavigation/nft_packages/nft_package_controller.dart';
 import 'package:step_app/utilities/color_utility.dart';
 import 'package:step_app/utilities/const_funtions.dart';
+import 'package:step_app/utilities/enum.dart';
 import 'package:step_app/utilities/style_utility.dart';
 import 'package:step_app/widgets/buttons/custom_button.dart';
 import 'package:step_app/widgets/no_data_found.dart';
@@ -23,8 +24,8 @@ mixin NFTWidgets {
       child: Row(
         mainAxisAlignment: MainAxisAlignment.spaceBetween,
         children: [
-          tabWidgetNFT(controller, 0, 'Basic'),
-          tabWidgetNFT(controller, 1, 'Limited Edition')
+          tabWidgetNFT(controller, 0, 'Limited Edition'),
+          tabWidgetNFT(controller, 1, 'Alpha Edition')
         ],
       ),
     );
@@ -60,7 +61,7 @@ mixin NFTWidgets {
   }
 
 // --- tabview
-  Widget tabViewWidgetNFT(List<NftPackageModel> packageList) {
+  Widget tabViewWidgetNFT(List<NftPackageModel> packageList,int id) {
     return Obx(
       () => Expanded(
         child: packageList.isEmpty
@@ -82,7 +83,8 @@ mixin NFTWidgets {
                                 borderRadius: borderRadiuscircular(8.r)),
                             child: InkWell(
                               onTap: () {
-                                Routes.nftDetailScreen(nftPackageModel,0);
+                                Routes.nftDetailScreen(nftPackageModel,
+                                    id);
                               },
                               child: Column(
                                 mainAxisAlignment:
@@ -126,6 +128,11 @@ mixin NFTWidgets {
                                           nftPackageModel.expireDate),
                                       sizedboxGetheight(0.03),
                                       CustomButton(
+                                        buttonType:
+                                        !nftPackageModel.purchased && nftPackageModel.isDisable
+                                            ? ButtonType.disableType : nftPackageModel.purchased ? ButtonType.greenButton
+                                            : null,
+
                                         buttonText: nftPackageModel.purchased
                                             ? "Subscribed"
                                             : "Buy",
@@ -135,7 +142,7 @@ mixin NFTWidgets {
                                         borderRadius: 4.r,
                                         onTap: () {
                                           Routes.nftDetailScreen(
-                                              nftPackageModel,0);
+                                              nftPackageModel,id);
                                         },
                                       )
                                     ],
