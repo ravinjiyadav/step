@@ -1,8 +1,14 @@
 import 'dart:io';
+import 'package:dropdown_button2/dropdown_button2.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get_state_manager/src/rx_flutter/rx_obx_widget.dart';
+import 'package:intl_phone_field/intl_phone_field.dart';
+import 'package:intl_phone_field/phone_number.dart';
 import 'package:path/path.dart';
+import 'package:step_app/logger/app_logger.dart';
+import 'package:step_app/models/dropdown_model.dart';
 import 'package:step_app/routes/app_routes.dart';
 import 'package:step_app/screens/drawer_menu/ticket_raise/ticket_raise_controller.dart';
 import 'package:step_app/utilities/color_utility.dart';
@@ -39,7 +45,16 @@ Widget generateTicketFormWidget(TicketRaiseController controller) {
             // ticketRule(),
 
             SizedBox(height: 12.h),
-            titleTextFieldTicketWidget(controller),
+            nameTextFieldTicketWidget(controller),
+            SizedBox(height: 12.h),
+            emailTextFieldTicketWidget(controller),
+            SizedBox(height: 12.h),
+           // titleTextFieldTicketWidget(controller),
+
+            ticketType(controller),
+            SizedBox(height: 10.h),
+            whatsappNumberTextFieldEditProfile(controller),
+
             SizedBox(height: 10.h),
             messageBoxQueryTextField(
                 "Query", controller.queryController, validateQueryrequired),
@@ -104,6 +119,139 @@ Widget generateTicketFormWidget(TicketRaiseController controller) {
   );
 }
 
+Widget nameTextFieldTicketWidget(TicketRaiseController controller) {
+  return SimpleTextField(
+    inputTextHeader: "Name",
+    star: true,
+    validators: validateNamerequired,
+    controller: controller.nameController,
+    hintText: "Enter your full name",
+  );
+}
+
+Widget emailTextFieldTicketWidget(TicketRaiseController controller) {
+  return SimpleTextField(
+    inputTextHeader: "Email",
+    star: true,
+    validators: validateEmail,
+    controller: controller.emailController,
+    hintText: "Enter email address",
+  );
+}
+
+
+Widget whatsappNumberTextFieldEditProfile(TicketRaiseController controller) {
+  return Obx(() =>
+      Column(crossAxisAlignment: CrossAxisAlignment.center, children: [
+        Row(
+          children: [
+            Text('Whatsapp Number',
+                style: StyleUtility.ts14white400SoroFBF8FF
+                    .copyWith(fontSize: TextSizeUtility.textSize16.sp))
+          ],
+        ),
+        sizedboxheight(6.h),
+        Form(
+          key: controller.mobileFormKey,
+          child: Material(
+            borderRadius: BorderRadius.circular(5.0),
+            color: Colors.transparent,
+            elevation: 0,
+
+            child: IntlPhoneField(
+
+              controller: controller.mobileNumber,
+              inputFormatters: [
+                FilteringTextInputFormatter.digitsOnly, // Allows only digits
+              ],
+              keyboardType: TextInputType.number,
+              showCursor: false,
+              cursorColor: ColorUtility.colorFBF8FF,
+              textAlign: TextAlign.start,
+              style: StyleUtility.inputTextStyle
+                  .copyWith(color: ColorUtility.colorFFFFF),
+              // validator: (phone) {
+              //   if (phone == null || phone.number.isEmpty) {
+              //     return 'Please enter a valid whatsapp number';
+              //   }
+              //   return null;
+              // },
+              decoration: InputDecoration(
+                fillColor:Colors.transparent,
+
+
+                hintText: "Enter your whatsapp number",
+
+                hintStyle: StyleUtility.hintTextStyle,
+                contentPadding:
+                EdgeInsets.only(top: 10.h, bottom: 10.h, right: 8.w),
+                filled: true,
+                counterText: "",
+                border: OutlineInputBorder(
+                  borderRadius: BorderRadius.circular(4.r),
+                  borderSide: BorderSide(
+                      color: ColorUtility.colorFBF8FF.withOpacity(0.30),
+                      width: 1),
+                ),
+                disabledBorder: OutlineInputBorder(
+                  borderRadius: BorderRadius.circular(10.r),
+                  borderSide: BorderSide(
+                      color: ColorUtility.colorFBF8FF.withOpacity(0.30),
+                      width: 1),
+                ),
+                errorStyle: TextStyle(color: Colors.red),
+                enabledBorder: OutlineInputBorder(
+                  borderRadius: BorderRadius.circular(4.r),
+                  borderSide: BorderSide(
+                      color: ColorUtility.colorFBF8FF.withOpacity(0.30),
+                      width: 1),
+                ),
+                focusedBorder: OutlineInputBorder(
+                  borderRadius: BorderRadius.circular(4.r),
+                  borderSide: BorderSide(
+                      color: ColorUtility.colorFBF8FF.withOpacity(0.30),
+                      width: 1),
+                ),
+                focusedErrorBorder: OutlineInputBorder(
+                  borderRadius: BorderRadius.circular(4.r),
+                  borderSide: BorderSide(
+                      color: ColorUtility.colorFBF8FF.withOpacity(0.30),
+                      width: 1),
+                ),
+                errorBorder: OutlineInputBorder(
+                  borderRadius: BorderRadius.circular(4.r),
+                  borderSide: const BorderSide(
+                    color: ColorUtility.color999999,
+                  ),
+                ),
+              ),
+              initialCountryCode: 'IN',
+              onChanged: (PhoneNumber value) {
+                AppLogger.logD("Value number${value.completeNumber}");
+                controller.countryCode.value = value.countryCode;
+                AppLogger.logD(
+                    "country code is from input number ${controller
+                        .countryCode}");
+                controller.update();
+              },
+              initialValue: controller.countryCode.value,
+              dropdownIcon: const Icon(
+                Icons.keyboard_arrow_down_outlined,
+                color: ColorUtility.colorFBF8FF,
+              ),
+              onCountryChanged: (country) {
+                controller.mobileNumber.clear();
+              },
+              dropdownIconPosition: IconPosition.trailing,
+              dropdownTextStyle: StyleUtility.ts14white400SoroFBF8FF,
+              flagsButtonPadding: EdgeInsets.only(left: 5.h),
+            ),
+          ),
+        )
+      ]));
+}
+
+
 Widget titleTextFieldTicketWidget(TicketRaiseController controller) {
   return SimpleTextField(
     inputTextHeader: "Title",
@@ -113,6 +261,91 @@ Widget titleTextFieldTicketWidget(TicketRaiseController controller) {
     hintText: "Enter title",
   );
 }
+
+
+Widget ticketType(TicketRaiseController controller) {
+  return Obx(() => SizedBox(
+    child: Column(
+      mainAxisAlignment: MainAxisAlignment.start,
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Row(
+          children: [
+            Text(
+              "Issue Type",
+              style: StyleUtility.soraRegularWhiteTextStyle.copyWith(
+                  fontSize: TextSizeUtility.textSize16.sp,
+                  fontWeight: FontWeight.w400),
+            ),
+            Text("*",
+                style: StyleUtility.soraRegularWhiteTextStyle
+                    .copyWith(
+                  fontSize: TextSizeUtility.textSize16.sp,
+                  color: ColorUtility.colorFC2E2E,
+                  fontWeight: FontWeight.w400,
+                ))
+          ],
+        ),
+        sizedboxheight(5),
+        Container(
+          width: getWidth(),
+          height: 48,
+          decoration: BoxDecoration(
+              border: borderCustom(
+                  color: ColorUtility.colorFBF8FF.withOpacity(0.30),
+                  width: 1),
+              borderRadius: BorderRadius.circular(4.r)),
+          child: Center(
+            child: DropdownButton2(
+              // isDense: true,
+              hint: Text("Select an issue type",style: StyleUtility.hintTextStyle,),
+              isExpanded: true,
+              buttonStyleData: ButtonStyleData(
+                  padding: EdgeInsets.only(left: 0.w, right: 8.w)),
+              alignment: AlignmentDirectional.centerStart,
+              barrierColor: ColorUtility.color0D0D0E.withOpacity(0.1),
+              iconStyleData: IconStyleData(
+                  icon: Icon(Icons.keyboard_arrow_down_outlined),
+                  iconEnabledColor: Colors.white),
+              underline: Container(height: 0, color: Colors.transparent),
+
+            //  value: controller.selectTicketType?.value,
+              value: controller.selectTicketType.value.name.isNotEmpty
+                  ? controller.selectTicketType.value
+                  : null,
+              // icon: const Icon(Icons.keyboard_arrow_down),
+              dropdownStyleData: DropdownStyleData(
+                  elevation: 0,
+                  decoration:
+                  BoxDecoration(color: ColorUtility.color0D0D0E)),
+              items: controller.ticketTypeList
+                  .map((DropdownModel dropdownModel) {
+                return DropdownMenuItem(
+                    value: dropdownModel,
+                    child: Text(
+                      dropdownModel.name,
+                      // overflow: TextOverflow.ellipsis,
+                      style: StyleUtility.soraRegularWhiteTextStyle
+                          .copyWith(
+                          fontSize: TextSizeUtility.textSize16.sp,
+                          fontWeight: FontWeight.w400),
+                    ));
+              }).toList(),
+              onChanged: (dropdownModel) {
+                if (dropdownModel == null) return;
+                controller.selectTicketType.value = dropdownModel; // Ensure it's updated
+
+              },
+            ),
+          ),
+        ),
+      ],
+    ),
+  ));
+}
+
+
+
 
 Widget imageUploadTicketWidget(TicketRaiseController controller) {
   return Column(

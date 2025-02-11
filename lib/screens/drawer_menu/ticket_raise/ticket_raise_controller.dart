@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
+import 'package:step_app/logger/app_logger.dart';
+import 'package:step_app/models/dropdown_model.dart';
 import 'package:step_app/models/ticket_raised_history_model.dart';
 import 'package:step_app/networking/network_calls.dart';
 import 'package:step_app/networking/uitil_function.dart';
@@ -19,11 +21,43 @@ class TicketRaiseController extends GetxController {
 
   RxBool termCondCheckBox = false.obs;
 
+  RxList<DropdownModel> ticketTypeList = <DropdownModel>[].obs;
+
+  Rx<DropdownModel> selectTicketType = DropdownModel().obs;
+
+  TextEditingController mobileNumber = TextEditingController();
+  RxString countryCode = ''.obs;
+
+  GlobalKey<FormState> mobileFormKey = GlobalKey();
+
   // -------------- get ticket api -------------
   @override
   void onInit() {
     super.onInit();
     refreshPage();
+
+    ticketTypeList.clear();
+    ticketTypeList.add(
+        DropdownModel.fromMap("Balance/Wallet Issue", "Balance/Wallet Issue"));
+    ticketTypeList
+        .add(DropdownModel.fromMap("Country change", "Country change"));
+    ticketTypeList
+        .add(DropdownModel.fromMap("General Inquiry", "General Inquiry"));
+    ticketTypeList
+        .add(DropdownModel.fromMap("Level Income Issue", "Level Income Issue"));
+    ticketTypeList.add(
+        DropdownModel.fromMap("Login/ Signup Issue", "Login/ Signup Issue"));
+    ticketTypeList.add(
+        DropdownModel.fromMap("Matching Bonus Issue", "Matching Bonus Issue"));
+    ticketTypeList.add(DropdownModel.fromMap("Other Issue", "Other Issue"));
+    ticketTypeList
+        .add(DropdownModel.fromMap("Step Count issue", "Step Count issue"));
+    ticketTypeList
+        .add(DropdownModel.fromMap("Step reward issue", "Step reward issue"));
+    ticketTypeList
+        .add(DropdownModel.fromMap("Withdrawal Issue", "Withdrawal Issue"));
+
+    //  selectTicketType.value = ticketTypeList[1];
   }
 
   refreshPage() {
@@ -71,6 +105,8 @@ class TicketRaiseController extends GetxController {
 
   GlobalKey<FormState> formKey = GlobalKey();
   TextEditingController titleController = TextEditingController();
+  TextEditingController nameController = TextEditingController();
+  TextEditingController emailController = TextEditingController();
   TextEditingController queryController = TextEditingController();
 
   //  ---  image pic ------
@@ -102,18 +138,39 @@ class TicketRaiseController extends GetxController {
   Future<bool> checkTerCondition() async {
     if (termCondCheckBox.value == false) {
       CommonMethod.showSuccessToast(
-         // msg: "Please check the Terms & Condition", isSuccess: false);
-          msg: "Please check terms & conditions before moving further", isSuccess: false);
+          // msg: "Please check the Terms & Condition", isSuccess: false);
+          msg: "Please check terms & conditions before moving further",
+          isSuccess: false);
       return true;
     }
     return false;
   }
 
+  Future<bool> isTitleFill() async {
+    if (selectTicketType.value.name == "") {
+      CommonMethod.showErrorMsg(
+          msg: "Please select issue type",
+      );
+      return false;
+    }
+    return true;
+  }
+
   Future<void> submitBtnClick() async {
     if (!formKey.currentState!.validate()) return;
 
+    if (!mobileFormKey.currentState!.validate()) {
+      AppLogger.logD("Mobile Required");
+      return;
+    }
+
     bool isDisable = await checkTerCondition();
     if (isDisable) {
+      return;
+    }
+
+    bool titleFill = await isTitleFill();
+    if (!titleFill) {
       return;
     }
 
@@ -123,7 +180,8 @@ class TicketRaiseController extends GetxController {
     isLoading.value = true;
     await removeFocusTwo();
     final Map<String, dynamic> rawData = {
-      "title": titleController.text.trim(),
+    //  "title": titleController.text.trim(),
+      "title": selectTicketType.value.name,
       "description": queryController.text.trim(),
       "image": imagePart,
       "video": videoPart,

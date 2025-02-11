@@ -77,6 +77,13 @@ String? validateTitlerequired(value) {
   return restrictSpecialChar(value);
 }
 
+String? validateNamerequired(value) {
+  if (value.isEmpty) {
+    return 'Name is required.'.tr;
+  }
+  return restrictSpecialChar(value);
+}
+
 String? validateQueryrequired(value) {
   if (value.isEmpty) {
     return 'Description is required.'.tr;
