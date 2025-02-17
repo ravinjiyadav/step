@@ -11,6 +11,7 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
 import 'package:step_app/logger/app_logger.dart';
 import 'package:step_app/networking/dio_api.dart';
+import 'package:step_app/utilities/app_notifier.dart';
 import 'package:step_app/utilities/color_utility.dart';
 import 'package:step_app/utilities/graident_text.dart';
 import 'package:step_app/utilities/style_utility.dart';
@@ -254,7 +255,7 @@ Widget getAddreeLast4digitWidget(String fullText) {
       GestureDetector(
           onTap: () async {
             await Clipboard.setData(ClipboardData(text: fullText));
-            showToast("Copied $fullText", color: Colors.green);
+            AppNotifier.showSuccessSnackBar(message: "Copied $fullText");
           },
           child: Icon(
             Icons.copy,
@@ -264,14 +265,6 @@ Widget getAddreeLast4digitWidget(String fullText) {
     ],
   );
 }
-
-// String getAddreeLast4digit(String fullText) {
-//   if (fullText.length >= 8) {
-//     String lastFour = fullText.substring(fullText.length - 4);
-//     return lastFour;
-//   }
-//   return 'xxxx';
-// }
 
 Future<void> launchUrlMetamask(String url) async {
   try {
@@ -305,8 +298,6 @@ Future<int> deviceVersionAndroid() async {
     final androidInfo = await deviceInfoPlugin.androidInfo;
     return androidInfo.version.sdkInt;
   } else {
-    // IosDeviceInfo iosInfo = await DeviceInfoPlugin().iosInfo;
-    // String version = iosInfo.systemVersion; // 13.1
     return 0;
   }
 }
