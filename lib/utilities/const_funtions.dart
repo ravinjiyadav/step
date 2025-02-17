@@ -126,7 +126,6 @@ Widget cachedNetworkImageCustom(String imgUrl,
     IconData errorIcon = Icons.error}) {
   return imgUrl == '' ||
           imgUrl == 'null' ||
-          imgUrl == DioAPI.imageBaseURLMedia ||
           imgUrl == DioAPI.imageBaseURLProfilePic ||
           imgUrl == DioAPI.imageBaseURLNft
       ? errorImgUrl == ''
