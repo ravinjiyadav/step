@@ -8,7 +8,6 @@ import 'package:step_app/user_controller/crypto_controller.dart';
 import 'package:step_app/user_controller/encrypt_hash.dart';
 import 'package:step_app/user_controller/user_controller.dart';
 import 'package:step_app/utilities/common_method.dart';
-import 'package:step_app/utilities/in_app_review_handler.dart';
 import '../../../networking/common_show_dialogs.dart';
 
 class WalletController extends GetxController {

@@ -18,7 +18,6 @@ import 'package:step_app/bindings/matching_bonous_binding.dart';
 import 'package:step_app/bindings/phone_verification_bindings.dart';
 import 'package:step_app/bindings/referral_system_bindings.dart';
 import 'package:step_app/bindings/nft_detail_binding.dart';
-import 'package:step_app/bindings/review_rating_bindings.dart';
 import 'package:step_app/bindings/rewarl_level_binding.dart';
 import 'package:step_app/bindings/select_country_binding.dart';
 import 'package:step_app/bindings/drawer_menu_bindings.dart';
@@ -471,7 +470,7 @@ class Routes {
     GetPage(
       name: RouteName.appRatingReviewScreen,
       page: () => ReviewRatingScreen(),
-      binding: ReviewRatingBindings(),
+      // binding: ReviewRatingBindings(),
       popGesture: true,
     ),
     GetPage(
