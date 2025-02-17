@@ -36,9 +36,7 @@ class DioAPI {
   // // static String baseURL1 = "https://stepsmints.espsofttechnologies.com/stepApi/user"; // server ec2
   // static String baseURL1 =
   //     "https://wciz2akeay.us-east-1.awsapprunner.com/stepApi/user"; // Staging server
-  //
-  // static String baseURL2 = baseURL1;
-  //
+
   // static String referralLinkBaseUrl =
   //     "https://stepsmints.espsofttechnologies.com/signup/";
   //
@@ -53,7 +51,6 @@ class DioAPI {
 //  -------========------------- Start SERVER-2 ----For Publish ------------------ New docker ------------------ API URL
 //
   static String baseURL1 = "https://stepapp.stepmint.in/stepApi/user";
-  static String baseURL2 = baseURL1;
 
   static String referralLinkBaseUrl = "https://www.stepmint.io/signup/";
 
@@ -78,24 +75,24 @@ class DioAPI {
   }
 
   /// Do not comment it useFull
-  static String termConditionUrl = "${webBaseUrl}/termsandconditions";
+  static String termConditionUrl = "$webBaseUrl/termsandconditions";
 
   static String signupTermsAndConditionsUrl =
-      "${webBaseUrl}/signuptermsandconditions";
+      "$webBaseUrl/signuptermsandconditions";
 
-  static String ticketTermConditionUrl = "${webBaseUrl}/ticketterms";
+  static String ticketTermConditionUrl = "$webBaseUrl/ticketterms";
 
-  static String plantermsandconditions = "${webBaseUrl}/plantermsandconditions";
+  static String plantermsandconditions = "$webBaseUrl/plantermsandconditions";
 
   static String alphaPlanTermsConditions =
       "${webBaseUrl}/alphaplantermsandconditions";
 
-  static String freeSignupTermConditionUrl = "${webBaseUrl}/freesignupterms";
+  static String freeSignupTermConditionUrl = "$webBaseUrl/freesignupterms";
 
-  static String privacyPolicyUrl = "${webBaseUrl}/privacypolicy";
-  static String howItIsWorkUrl = "${webBaseUrl}/stepmint_mobile";
+  static String privacyPolicyUrl = "$webBaseUrl/privacypolicy";
+  static String howItIsWorkUrl = "$webBaseUrl/stepmint_mobile";
 
-  static String deleteUserBaseUrl = "${webBaseUrl}/deleteAccount.html?data=";
+  static String deleteUserBaseUrl = "$webBaseUrl/deleteAccount.html?data=";
 
   static String imageBaseURLProfilePic =
       'https://stepmintbucket.s3.ap-south-1.amazonaws.com/';

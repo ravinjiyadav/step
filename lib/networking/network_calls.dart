@@ -55,8 +55,7 @@ class NetworkCalls {
           "msg": "Please check your internet connection and try again later.",
         };
       }
-      final Dio? dio =
-      baseUrl == 1 ? DioAPI.getDioInstance() : DioAPI.getDioInstance();
+      final Dio? dio = DioAPI.getDioInstance();
 
       final Response response = await dio!.get(
         path,
@@ -76,14 +75,11 @@ class NetworkCalls {
         printDebugCustom(
             'get jwt token ==>${_userController.userData.value.jwtToken}');
         printDebugCustom(
-            'get api path ===> ${baseUrl == 1 ? DioAPI.baseURL1 : DioAPI
-                .baseURL2}$path, peram ==>$queryParameter, response ===> ${response
+            'get api path ===> ${DioAPI.baseURL1}$path, peram ==>$queryParameter, response ===> ${response
                 .data}');
       } else {
         printDebugCustom(
-            ' get api run in loop path ===> ${baseUrl == 1
-                ? DioAPI.baseURL1
-                : DioAPI.baseURL2}$path,');
+            ' get api run in loop path ===> ${DioAPI.baseURL1}$path,');
       }
 
       res = response.data;
@@ -119,8 +115,7 @@ class NetworkCalls {
           "msg": "Please check your internet connection and try again later.",
         };
       }
-      final Dio? dio =
-      baseUrl == 1 ? DioAPI.getDioInstance() : DioAPI.getDioInstance();
+      final Dio? dio = DioAPI.getDioInstance();
       await Future.delayed(Duration(milliseconds: 50));
 
       final Response response = await dio!.post(
@@ -141,14 +136,11 @@ class NetworkCalls {
         printDebugCustom(
             'post jwt token ==>${_userController.userData.value.jwtToken}');
         printDebugCustom(
-            'post api path ===> ${baseUrl == 1 ? DioAPI.baseURL1 : DioAPI
-                .baseURL2}$path, peram ==> $perms, queryParam ==> $queryParam , response ===> ${response
+            'post api path ===> ${DioAPI.baseURL1}$path, peram ==> $perms, queryParam ==> $queryParam , response ===> ${response
                 .data}');
       } else {
         printDebugCustom(
-            'post api run in loop path ===> ${baseUrl == 1
-                ? DioAPI.baseURL1
-                : DioAPI.baseURL2}$path,');
+            'post api run in loop path ===> ${ DioAPI.baseURL1}$path,');
       }
 
       res = response.data;
@@ -180,8 +172,7 @@ class NetworkCalls {
           "msg": "Please check your internet connection and try again later.",
         };
       }
-      final Dio? dio =
-      baseUrl == 1 ? DioAPI.getDioInstance() : DioAPI.getDioInstance();
+      final Dio? dio = DioAPI.getDioInstance();
       await Future.delayed(Duration(milliseconds: 50));
 
       final Response response = await dio!.put(
@@ -202,14 +193,11 @@ class NetworkCalls {
         printDebugCustom(
             'put jwt token ==>${_userController.userData.value.jwtToken}');
         printDebugCustom(
-            'put api path ===> ${baseUrl == 1 ? DioAPI.baseURL1 : DioAPI
-                .baseURL2}$path, peram ==> $perms, queryParam ==> $queryParam , response ===> ${response
+            'put api path ===> ${DioAPI.baseURL1}$path, peram ==> $perms, queryParam ==> $queryParam , response ===> ${response
                 .data}');
       } else {
         printDebugCustom(
-            'put api run in loop path ===> ${baseUrl == 1
-                ? DioAPI.baseURL1
-                : DioAPI.baseURL2}$path,');
+            'put api run in loop path ===> ${DioAPI.baseURL1}$path,');
       }
 
       res = response.data;
