@@ -1,9 +1,7 @@
 import 'package:get/get.dart';
 import 'package:step_app/logger/app_logger.dart';
-import 'package:step_app/networking/common_show_dialogs.dart';
 import 'package:step_app/networking/repository/notification_repository.dart';
 import 'package:step_app/screens/bottomNavigation/notification/model/notification_list_model.dart';
-import 'package:step_app/utilities/constants.dart';
 
 class NotificationListController extends GetxController {
   RxList<Data> notificationList = <Data>[].obs;

@@ -1,18 +1,15 @@
 import 'dart:async';
-
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:step_app/logger/app_logger.dart';
 import 'package:step_app/networking/common_show_dialogs.dart';
 import 'package:step_app/networking/network_calls.dart';
 import 'package:step_app/routes/app_routes.dart';
-import 'package:step_app/routes/route_name.dart';
 import 'package:step_app/screens/auth/signup/controller/signup_email_controller.dart';
 import 'package:step_app/screens/auth/signup/model/sign_up_mobile_model.dart';
 import 'package:step_app/screens/auth/signup/model/sign_up_mobile_otp_model.dart';
 import 'package:step_app/utilities/common_method.dart';
 import 'package:step_app/utilities/const_funtions.dart';
-import 'package:step_app/widgets/snakbar_toast.dart';
 
 class SignupMobileController extends GetxController {
   bool isLoading = false;

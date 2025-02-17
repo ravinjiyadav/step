@@ -1,15 +1,11 @@
 // ignore_for_file: prefer_const_constructors
-import 'dart:io';
-
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
 import 'package:rate_my_app/rate_my_app.dart';
-import 'package:step_app/logger/app_logger.dart';
 import 'package:step_app/networking/common_show_dialogs.dart';
 import 'package:step_app/routes/app_routes.dart';
 import 'package:step_app/screens/drawer_menu/drawer_menu_screen/drawer_menu_controller.dart';
-import 'package:step_app/user_controller/user_controller.dart';
 import 'package:step_app/utilities/color_utility.dart';
 import 'package:step_app/utilities/common_method.dart';
 import 'package:step_app/utilities/const_funtions.dart';
@@ -17,7 +13,6 @@ import 'package:step_app/utilities/image_utility.dart';
 import 'package:step_app/utilities/style_utility.dart';
 import 'package:step_app/utilities/text_size_utility.dart';
 import 'package:step_app/widgets/appbars/common_appbar.dart';
-import 'package:step_app/widgets/dialogs/common_dialog.dart';
 import 'package:step_app/widgets/no_data_found.dart';
 import 'custom_expansion_tile.dart';
 import 'drawer_menu_widgets.dart';

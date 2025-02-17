@@ -3,7 +3,6 @@ import 'dart:io';
 import 'package:get/get.dart';
 import 'package:connectivity_plus/connectivity_plus.dart';
 import 'package:step_app/utilities/common_method.dart';
-import 'package:step_app/utilities/snakbar.dart';
 
 class ConnectivityPlusController extends GetxController {
   // internet check with snakbar
