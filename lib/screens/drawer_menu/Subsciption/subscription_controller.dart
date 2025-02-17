@@ -6,6 +6,7 @@ import 'package:step_app/models/my_transaction_history.dart';
 import 'package:step_app/networking/dio_api.dart';
 import 'package:step_app/networking/network_calls.dart';
 import 'package:step_app/user_controller/user_controller.dart';
+import 'package:step_app/utilities/app_notifier.dart';
 import 'package:step_app/utilities/common_method.dart';
 import 'package:step_app/utilities/const_funtions.dart';
 import 'package:step_app/utilities/enum.dart';
@@ -91,7 +92,8 @@ class SubscriptionController extends GetxController {
 
 // ------------- Claim Btn Click ---------------
   Future<void> claimBtnClick(MyplanSubscription mySubscriptionModel) async {
-    CommonMethod.showSuccessToast(msg: "Coming Soon", isSuccess: true);
+    // CommonMethod.showSuccessToast(msg: "Coming Soon", isSuccess: true);
+    AppNotifier.showSuccessSnackBar(message: "Coming Soon");
 
     // isLoading1.value = true;
 

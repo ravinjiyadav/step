@@ -7,12 +7,12 @@ import 'package:get/get.dart';
 import 'package:step_app/models/referral_hisory_model.dart';
 import 'package:step_app/screens/drawer_menu/referralSystem/referral_system_controller.dart';
 import 'package:step_app/user_controller/user_controller.dart';
+import 'package:step_app/utilities/app_notifier.dart';
 import 'package:step_app/utilities/color_utility.dart';
 import 'package:step_app/utilities/const_funtions.dart';
 import 'package:step_app/utilities/image_utility.dart';
 import 'package:step_app/utilities/style_utility.dart';
 import 'package:step_app/utilities/text_size_utility.dart';
-import 'package:step_app/widgets/snakbar_toast.dart';
 
 Widget rowGradientContainer(textnumber, text) {
   return Container(
@@ -84,7 +84,8 @@ Widget referralLinkWidget(ReferralSystemController controller) {
                 Clipboard.setData(
                     ClipboardData(text: controller.referralLink.value));
 
-                showToast("Copied", color: Colors.green);
+                // showToast("Copied", color: Colors.green);
+                AppNotifier.showSuccessSnackBar(message: "Copied");
               },
               child: Container(
                 height: 32,
@@ -139,7 +140,8 @@ Widget referralCodeWidget(ReferralSystemController controller) {
                 Clipboard.setData(
                     ClipboardData(text: controller.referralCode.value));
 
-                showToast("Copied", color: Colors.green);
+                // showToast("Copied", color: Colors.green);
+                AppNotifier.showSuccessSnackBar(message: "Copied");
               },
               child: Container(
                 height: 32,

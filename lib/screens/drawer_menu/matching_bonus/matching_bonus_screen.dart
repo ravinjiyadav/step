@@ -9,6 +9,7 @@ import 'package:gradient_borders/box_borders/gradient_box_border.dart';
 import 'package:step_app/models/matching_bonus_model.dart';
 import 'package:step_app/routes/app_routes.dart';
 import 'package:step_app/screens/drawer_menu/matching_bonus/matching_bonous_controller.dart';
+import 'package:step_app/utilities/app_notifier.dart';
 import 'package:step_app/utilities/color_utility.dart';
 import 'package:step_app/utilities/const_funtions.dart';
 import 'package:step_app/utilities/image_utility.dart';
@@ -16,7 +17,6 @@ import 'package:step_app/utilities/style_utility.dart';
 import 'package:step_app/utilities/text_size_utility.dart';
 import 'package:step_app/widgets/appbars/common_appbar.dart';
 import 'package:step_app/widgets/no_data_found.dart';
-import 'package:step_app/widgets/snakbar_toast.dart';
 
 class MatchingBonusScreen extends StatefulWidget {
   const MatchingBonusScreen({super.key});
@@ -583,8 +583,9 @@ Widget nodes(List<MatchingBonusNodeModel> dataList) {
                             onTap: () async {
                               await Clipboard.setData(
                                   ClipboardData(text: data.bnbAddress));
-                              showToast("Copied ${data.bnbAddress}",
-                                  color: Colors.green);
+                              // showToast("Copied ${data.bnbAddress}",
+                              //     color: Colors.green);
+                              AppNotifier.showSuccessSnackBar(message: "Copied ${data.bnbAddress}");
                               // copied successfully
                             },
                             child: Icon(

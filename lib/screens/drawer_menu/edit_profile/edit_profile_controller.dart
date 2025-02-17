@@ -9,7 +9,7 @@ import 'package:step_app/models/user_profile_model.dart';
 import 'package:step_app/networking/network_calls.dart';
 import 'package:step_app/routes/app_routes.dart';
 import 'package:step_app/user_controller/user_controller.dart';
-import 'package:step_app/utilities/common_method.dart';
+import 'package:step_app/utilities/app_notifier.dart';
 import 'package:step_app/utilities/const_funtions.dart';
 import 'package:step_app/widgets/imagepicker/image_picker_controller.dart';
 import 'package:dio/dio.dart' as dio;
@@ -141,7 +141,8 @@ class EditProfileController extends GetxController {
     final Map res = await NetworkCalls.updateUserProfileforstepmint(rawData);
 
     if (res["success"]) {
-      await CommonMethod.showSuccessToast(msg: res["msg"]);
+      // await CommonMethod.showSuccessToast(msg: res["msg"]);
+      AppNotifier.showSuccessSnackBar(message:res["msg"]);
       // await refreshPage();
 
       // if (oldEmail.value != emailController.text.trim()) {
@@ -181,7 +182,8 @@ class EditProfileController extends GetxController {
     final Map res = await NetworkCalls.sendEmailOtp(rawData);
 
     if (res["success"]) {
-      CommonMethod.showSuccessToast(msg: res["msg"]);
+      // CommonMethod.showSuccessToast(msg: res["msg"]);
+      AppNotifier.showSuccessSnackBar(message:res["msg"] );
       Routes.otpEnterForVerifyScreen(emailController.text.trim()).then((value) {
         if (value == true) {
           getUserProfileDataApi();
@@ -214,7 +216,8 @@ class EditProfileController extends GetxController {
       if (res["success"]) {
         phoneOTPDataModel.value = PhoneOtpModel.fromJson(res);
         update();
-        CommonMethod.showSuccessToast(msg: res["msg"]);
+        // CommonMethod.showSuccessToast(msg: res["msg"]);
+        AppNotifier.showSuccessSnackBar(message:res["msg"] );
         Routes.phoneNoOtpVerifySreen().then((dynamic value) {
           if (value == true) {
             getUserProfileDataApi();

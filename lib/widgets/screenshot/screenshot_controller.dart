@@ -7,8 +7,8 @@ import 'package:get/get.dart';
 import 'package:path_provider/path_provider.dart';
 import 'package:screenshot/screenshot.dart';
 import 'package:share_plus/share_plus.dart';
+import 'package:step_app/utilities/app_notifier.dart';
 import 'package:step_app/utilities/color_utility.dart';
-import 'package:step_app/utilities/common_method.dart';
 import 'package:step_app/utilities/const_funtions.dart';
 import 'package:step_app/utilities/style_utility.dart';
 import 'package:step_app/widgets/buttons/button.dart';
@@ -19,7 +19,7 @@ class ScreenShotCaptureController extends GetxController {
   // Rx<Uint8List>? screenShotUint8List;
   Rx<File> screenShotFile = File('').obs;
 
-  Future<void> screenShotCapture(RxBool isLoading) async {
+  Future<void> screenShotCapture(RxBool isLoading) async {      
     isLoading.value = true;
     screenShotFile.value = File('');
 
@@ -38,8 +38,9 @@ class ScreenShotCaptureController extends GetxController {
         Future.delayed(const Duration(milliseconds: 50));
         isLoading.value = false;
         if (screenShotFile.value.path == "") {
-          CommonMethod.showSuccessToast(
-              msg: "Please Try Again!", isSuccess: false);
+          // CommonMethod.showSuccessToast(
+          //     msg: "Please Try Again!", isSuccess: false);
+          AppNotifier.showErrorSnackBar(message: "Please Try Again!" );
           isLoading.value = false;
           return;
         }

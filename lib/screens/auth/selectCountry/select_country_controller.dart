@@ -2,7 +2,7 @@ import 'package:get/get.dart';
 import 'package:step_app/models/country_model.dart';
 import 'package:step_app/networking/network_calls.dart';
 import 'package:step_app/user_controller/user_controller.dart';
-import 'package:step_app/utilities/common_method.dart';
+import 'package:step_app/utilities/app_notifier.dart';
 import '../../../networking/common_show_dialogs.dart';
 
 class SelectCountryController extends GetxController {
@@ -47,7 +47,8 @@ class SelectCountryController extends GetxController {
     final Map res = await NetworkCalls.updatecountry(selectedCountyId.value);
 
     if (res["success"]) {
-      CommonMethod.showSuccessToast(msg: res["msg"] ?? "");
+      // CommonMethod.showSuccessToast(msg: res["msg"] ?? "");
+      AppNotifier.showSuccessSnackBar(message: res["msg"] ?? "");
       UserController userController = Get.find();
       userController.updateSelectedCountryData(selectedCountyId.value);
     } else {

@@ -3,6 +3,7 @@ import 'package:get/get.dart';
 import 'package:step_app/models/ticket_raised_history_model.dart';
 import 'package:step_app/networking/network_calls.dart';
 import 'package:step_app/networking/uitil_function.dart';
+import 'package:step_app/utilities/app_notifier.dart';
 import 'package:step_app/utilities/common_method.dart';
 import 'package:step_app/utilities/const_funtions.dart';
 import 'package:step_app/widgets/imagepicker/image_picker_controller.dart';
@@ -59,9 +60,12 @@ class TicketRaiseController extends GetxController {
     final Map res = await NetworkCalls.closeTickets(request);
 
     if (res["success"]) {
-      CommonMethod.showSuccessToast(msg: res["msg"] ?? "", isSuccess: true);
+     
+      // CommonMethod.showSuccessToast(msg: res["msg"] ?? "", isSuccess: true);
+    AppNotifier.showSuccessSnackBar(message: res["msg"] ?? "");
     } else {
-      CommonMethod.showErrorMsg(msg: res["msg"] ?? "");
+      // CommonMethod.showErrorMsg(msg: res["msg"] ?? "");
+      AppNotifier.showErrorSnackBar(message: res["msg"] ?? "");
     }
 
     isLoading.value = false;
@@ -101,9 +105,10 @@ class TicketRaiseController extends GetxController {
 
   Future<bool> checkTerCondition() async {
     if (termCondCheckBox.value == false) {
-      CommonMethod.showSuccessToast(
-         // msg: "Please check the Terms & Condition", isSuccess: false);
-          msg: "Please check terms & conditions before moving further", isSuccess: false);
+      // CommonMethod.showSuccessToast(
+      //    // msg: "Please check the Terms & Condition", isSuccess: false);
+      //     msg: "Please check terms & conditions before moving further", isSuccess: false);
+  AppNotifier.showErrorSnackBar(message:"Please check terms & conditions before moving further");
       return true;
     }
     return false;
@@ -133,7 +138,8 @@ class TicketRaiseController extends GetxController {
     final Map res = await NetworkCalls.generatenewticket(rawData);
 
     if (res["success"]) {
-      CommonMethod.showSuccessToast(msg: res["msg"] ?? "");
+      // CommonMethod.showSuccessToast(msg: res["msg"] ?? "");
+      AppNotifier.showSuccessSnackBar(message:res["msg"] ?? "");
 
       await resetVariable();
       tabCurrentIndex.value = 1;

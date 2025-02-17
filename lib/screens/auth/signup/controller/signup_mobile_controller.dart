@@ -8,7 +8,7 @@ import 'package:step_app/routes/app_routes.dart';
 import 'package:step_app/screens/auth/signup/controller/signup_email_controller.dart';
 import 'package:step_app/screens/auth/signup/model/sign_up_mobile_model.dart';
 import 'package:step_app/screens/auth/signup/model/sign_up_mobile_otp_model.dart';
-import 'package:step_app/utilities/common_method.dart';
+import 'package:step_app/utilities/app_notifier.dart';
 import 'package:step_app/utilities/const_funtions.dart';
 
 class SignupMobileController extends GetxController {
@@ -70,7 +70,8 @@ class SignupMobileController extends GetxController {
 
     if (res["success"]) {
       mobileDataModel.value = SignupMobileModel.fromJson(res);
-      CommonMethod.showSuccessToast(msg: res["msg"]);
+      // CommonMethod.showSuccessToast(msg: res["msg"]);
+      AppNotifier.showSuccessSnackBar(message: res["msg"]);
       Routes.signupMobileFieldOTPScreen();
     } else {
       showdialogApiError(res["msg"]);
@@ -97,7 +98,8 @@ class SignupMobileController extends GetxController {
     if (res["success"] == true) {
       mobileOTPDataModel.value = SignupMobileOTPModel.fromJson(res);
       update();
-      CommonMethod.showSuccessToast(msg: res["msg"] ?? "");
+      // CommonMethod.showSuccessToast(msg: res["msg"] ?? "");
+      AppNotifier.showSuccessSnackBar(message:  res["msg"] ?? "");
       Routes.signUpScreen();
     } else {
       showdialogApiError(res["msg"]);
@@ -119,7 +121,8 @@ class SignupMobileController extends GetxController {
     if (res["success"]) {
       mobileDataModel.value = SignupMobileModel.fromJson(res);
       update();
-      CommonMethod.showSuccessToast(msg: res["msg"] ?? "");
+      // CommonMethod.showSuccessToast(msg: res["msg"] ?? "");
+      AppNotifier.showSuccessSnackBar(message: res["msg"] ?? "");
     } else {
       showdialogApiError(res["msg"]);
     }

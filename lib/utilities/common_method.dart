@@ -4,64 +4,42 @@ import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
 import 'package:intl/intl.dart';
+import 'package:step_app/utilities/app_notifier.dart';
 import 'package:step_app/utilities/color_utility.dart';
 import 'package:step_app/utilities/const_funtions.dart';
 import 'package:step_app/utilities/image_utility.dart';
 import 'package:step_app/widgets/buttons/custom_button.dart';
-
 import '../screens/bottomNavigation/dashboard/dashboard_screen.dart';
 import '../user_controller/user_controller.dart';
 import '../widgets/buttons/button.dart';
 import 'style_utility.dart';
 
 class CommonMethod {
-  static showSuccessToast({required String msg, bool isSuccess = true}) {
-    final snackBar = SnackBar(
-      content: Text(
-        msg,
-        style: TextStyle(color: Colors.white, fontSize: 16),
-      ),
-      backgroundColor: isSuccess ? Colors.green : Colors.red,
-      duration: Duration(seconds: 3),
-      behavior: SnackBarBehavior.floating,
-      // Makes the SnackBar float above other widgets
-      margin: EdgeInsets.only(
-        bottom: 30.0, // Margin from the bottom
-        left: 20.0, // Margin from the left
-        right: 20.0, // Margin from the right
-      ),
-      shape: RoundedRectangleBorder(
-        borderRadius: BorderRadius.circular(10), // Optional: Rounded corners
-      ),
-    );
+ 
 
-    ScaffoldMessenger.of(Get.context!).clearSnackBars();
-    ScaffoldMessenger.of(Get.context!).showSnackBar(snackBar);
-  }
-
-  static showErrorMsg({required String msg}) {
-    final snackBar = SnackBar(
-      content: Text(
-        msg,
-        style: TextStyle(color: Colors.white, fontSize: 16),
-      ),
-      backgroundColor: Colors.red,
-      duration: Duration(seconds: 3),
-      behavior: SnackBarBehavior
-          .floating, // Makes the SnackBar float above other widgets
-      // margin: EdgeInsets.only(
-      //   bottom: 30.0,    // Margin from the bottom
-      //   left: 20.0,      // Margin from the left
-      //   right: 20.0,     // Margin from the right
-      // ),
-      // shape: RoundedRectangleBorder(
-      //   borderRadius: BorderRadius.circular(10), // Optional: Rounded corners
-      // ),
-    );
-    // ScaffoldMessenger.of(Get.context!).hideCurrentSnackBar();
-    ScaffoldMessenger.of(Get.context!).clearSnackBars();
-    ScaffoldMessenger.of(Get.context!).showSnackBar(snackBar);
-  }
+  // static showErrorMsg({required String msg}) {
+  //   final snackBar = SnackBar(
+  //     content: Text(
+  //       msg,
+  //       style: TextStyle(color: Colors.white, fontSize: 16),
+  //     ),
+  //     backgroundColor: Colors.red,
+  //     duration: Duration(seconds: 3),
+  //     behavior: SnackBarBehavior
+  //         .floating, // Makes the SnackBar float above other widgets
+  //     // margin: EdgeInsets.only(
+  //     //   bottom: 30.0,    // Margin from the bottom
+  //     //   left: 20.0,      // Margin from the left
+  //     //   right: 20.0,     // Margin from the right
+  //     // ),
+  //     // shape: RoundedRectangleBorder(
+  //     //   borderRadius: BorderRadius.circular(10), // Optional: Rounded corners
+  //     // ),
+  //   );
+  //   // ScaffoldMessenger.of(Get.context!).hideCurrentSnackBar();
+  //   ScaffoldMessenger.of(Get.context!).clearSnackBars();
+  //   ScaffoldMessenger.of(Get.context!).showSnackBar(snackBar);
+  // }
 
   //Show loading dialog
   static showLoadingDialog(BuildContext ctx, {String? text}) {
@@ -176,7 +154,8 @@ class CommonMethod {
       CommonMethod.showLoadingDialog(context, text: "Syncing...please wait.");
       dashBoardScreenProviderGlobal.sendDataAfter6HourApi(onFailure: (msg) {
         Navigator.pop(context);
-        CommonMethod.showSuccessToast(msg: msg, isSuccess: false);
+        // CommonMethod.showSuccessToast(msg: msg, isSuccess: false);
+        AppNotifier.showErrorSnackBar(message: msg);
       }, onSuccess: (msg) {
         Navigator.pop(context);
         if (isLogoutDialogShow) {

@@ -16,7 +16,6 @@ import 'package:step_app/utilities/color_utility.dart';
 import 'package:step_app/utilities/graident_text.dart';
 import 'package:step_app/utilities/style_utility.dart';
 import 'package:step_app/utilities/text_size_utility.dart';
-import 'package:step_app/widgets/snakbar_toast.dart';
 import 'package:url_launcher/url_launcher_string.dart';
 import 'package:device_info_plus/device_info_plus.dart';
 
@@ -191,7 +190,7 @@ Widget titleValueRowWidget(String title, String value,
                     onTap: () {
                       Clipboard.setData(
                           ClipboardData(text: isShortView ? value : value));
-                      showToast("Text Copied");
+                      AppNotifier.showSuccessSnackBar(message: "Text Copied");
                     },
                     child: SizedBox(
                       height: getHeight(0.028),
@@ -386,7 +385,7 @@ Widget textValueOnlyForAddressCopyIconWidget(String address) {
       GestureDetector(
           onTap: () async {
             await Clipboard.setData(ClipboardData(text: address));
-            showToast("Copied $address", color: Colors.green);
+            AppNotifier.showSuccessSnackBar(message: "Copied $address");
             // copied successfully
           },
           child: Icon(

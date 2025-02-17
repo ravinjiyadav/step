@@ -7,6 +7,7 @@ import 'package:get/get.dart';
 import 'package:step_app/logger/app_logger.dart';
 import 'package:step_app/screens/drawer_menu/edit_profile/edit_profile_controller.dart';
 import 'package:step_app/screens/drawer_menu/edit_profile/edit_profile_widget.dart';
+import 'package:step_app/utilities/app_notifier.dart';
 import 'package:step_app/utilities/color_utility.dart';
 import 'package:step_app/utilities/common_method.dart';
 import 'package:step_app/utilities/const_funtions.dart';
@@ -96,8 +97,9 @@ class _EditProfileScreenState extends State<EditProfileScreen> {
                                                 .isEmailVerify
                                             ? SizedBox()
                                             : Padding(
-                                              padding:  EdgeInsets.only(bottom: 10.h),
-                                              child: Container(
+                                                padding: EdgeInsets.only(
+                                                    bottom: 10.h),
+                                                child: Container(
                                                   alignment:
                                                       Alignment.centerRight,
                                                   child: Container(
@@ -107,8 +109,8 @@ class _EditProfileScreenState extends State<EditProfileScreen> {
                                                             colors: ColorUtility
                                                                 .blueGradientColor),
                                                         borderRadius:
-                                                            BorderRadius.circular(
-                                                                8),
+                                                            BorderRadius
+                                                                .circular(8),
                                                       ),
                                                       child: MaterialButton(
                                                         onPressed: () {
@@ -134,20 +136,19 @@ class _EditProfileScreenState extends State<EditProfileScreen> {
                                                         ),
                                                       )),
                                                 ),
-                                            ),
+                                              ),
 
                                         // controller.userProfileData.value
                                         //         .mobileNumber.isEmpty
                                         //     ?
 
-                                       // Container()
-                                          //  :
+                                        // Container()
+                                        //  :
                                         Form(
-                                              key: controller.mobileFormKey,
-                                              child:
-                                            mobileNumberTextFieldEditProfile(
-                                                controller),
-
+                                          key: controller.mobileFormKey,
+                                          child:
+                                              mobileNumberTextFieldEditProfile(
+                                                  controller),
                                         ),
                                         controller.userProfileData.value
                                                 .isPhoneVerify
@@ -171,23 +172,28 @@ class _EditProfileScreenState extends State<EditProfileScreen> {
                                                         ),
                                                         child: MaterialButton(
                                                           onPressed: () {
-
-                                                            if (controller.mobileNumber
-                                                                .text.length <
+                                                            if (controller
+                                                                    .mobileNumber
+                                                                    .text
+                                                                    .length <
                                                                 6) {
-                                                              CommonMethod.showErrorMsg(
-                                                                //  Get.context!,
-                                                                 msg: "Please enter whatsapp number.");
-
-                                                              CommonMethod.hideKeyBoard(
-                                                                  Get.context!);
+                                                              // CommonMethod.showErrorMsg(
+                                                              //   //  Get.context!,
+                                                              //    msg: "Please enter whatsapp number.");
+                                                              AppNotifier
+                                                                  .showErrorSnackBar(
+                                                                      message:
+                                                                          "Please enter whatsapp number.");
+                                                              CommonMethod
+                                                                  .hideKeyBoard(
+                                                                      Get.context!);
                                                             } else {
                                                               controller
                                                                   .getOtpPhoneNoBtnClick();
-                                                              CommonMethod.hideKeyBoard(
-                                                                  Get.context!);
+                                                              CommonMethod
+                                                                  .hideKeyBoard(
+                                                                      Get.context!);
                                                             }
-
                                                           },
                                                           child: Padding(
                                                             padding: EdgeInsets

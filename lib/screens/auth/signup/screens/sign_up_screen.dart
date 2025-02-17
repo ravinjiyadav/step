@@ -8,6 +8,7 @@ import 'package:get/get.dart';
 import 'package:step_app/logger/app_logger.dart';
 import 'package:step_app/routes/app_routes.dart';
 import 'package:step_app/screens/auth/signup/controller/sign_up_controller.dart';
+import 'package:step_app/utilities/app_notifier.dart';
 import 'package:step_app/utilities/color_utility.dart';
 import 'package:step_app/utilities/common_method.dart';
 import 'package:step_app/utilities/const_funtions.dart';
@@ -303,8 +304,9 @@ Widget signupBtn(SignUpController controller, formKey) {
     onTap: () {
       if (formKey.currentState!.validate()) {
         if (controller.termCondCheckBox == false) {
-          showToast(
-              "Please check terms & conditions and Privacy Policy before moving further.");
+          AppNotifier.showErrorSnackBar(message: "Please check terms & conditions and Privacy Policy before moving further.");
+          // showToast(
+          //     "Please check terms & conditions and Privacy Policy before moving further.");
         } else if (controller.referralController.text.isEmpty) {
           showDialogForWithoutReferral(controller);
         } else if (controller.referralController.text.isNotEmpty) {

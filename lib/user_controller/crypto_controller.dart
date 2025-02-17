@@ -6,8 +6,8 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
 import 'package:step_app/networking/dio_api.dart';
 import 'package:step_app/user_controller/user_controller.dart';
+import 'package:step_app/utilities/app_notifier.dart';
 import 'package:step_app/utilities/color_utility.dart';
-import 'package:step_app/utilities/common_method.dart';
 import 'package:step_app/utilities/const_funtions.dart';
 import 'package:step_app/utilities/style_utility.dart';
 import 'package:step_app/widgets/buttons/button.dart';
@@ -63,8 +63,8 @@ class CryptoController extends GetxController {
     // if (session.namespaces['eip155']!.accounts.isNotEmpty) {
     //   return session.namespaces['eip155']!.accounts[0].split(':')[2]; // address
     // }
-    CommonMethod.showSuccessToast(msg: "Please Re-connect", isSuccess: false);
-
+    // CommonMethod.showSuccessToast(msg: "Please Re-connect", isSuccess: false);
+    AppNotifier.showErrorSnackBar(message: "Please Re-connect");
     return null;
   }
 

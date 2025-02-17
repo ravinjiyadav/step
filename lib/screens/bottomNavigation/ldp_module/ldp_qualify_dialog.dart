@@ -1,15 +1,13 @@
 import 'dart:async';
-
-import 'package:flutter/cupertino.dart';
 import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
 import 'package:step_app/logger/app_logger.dart';
+import 'package:step_app/utilities/app_notifier.dart';
 import 'package:step_app/utilities/const_funtions.dart';
 import 'package:step_app/utilities/text_size_utility.dart';
-import 'package:step_app/widgets/snakbar_toast.dart';
 import '../../../utilities/color_utility.dart';
 import '../../../utilities/style_utility.dart';
 import '../../../utilities/textfield.dart';
@@ -18,16 +16,16 @@ import '../../../widgets/textfield/validations_field.dart';
 
 Future<bool> showdialogLdpQualify(
     {required String subTitle,
-      required GlobalKey<FormState> formKey,
-      required TextEditingController mobileController,
-      required TextEditingController addressController,
-      required bool paymentOptionEnable,
-      required RxBool disagreeBtnLoading,
-      required RxBool agreeBtnLoading,
-      required VoidCallback disAgreeBtnCallBack,
-      required VoidCallback agreeBtnCallBack,
-      required VoidCallback crossCallBack,
-      required RxString selectedPaymentMethod}) async {
+    required GlobalKey<FormState> formKey,
+    required TextEditingController mobileController,
+    required TextEditingController addressController,
+    required bool paymentOptionEnable,
+    required RxBool disagreeBtnLoading,
+    required RxBool agreeBtnLoading,
+    required VoidCallback disAgreeBtnCallBack,
+    required VoidCallback agreeBtnCallBack,
+    required VoidCallback crossCallBack,
+    required RxString selectedPaymentMethod}) async {
   final showPopUp = await showDialog(
     context: Get.context!,
     barrierDismissible: false,
@@ -39,7 +37,7 @@ Future<bool> showdialogLdpQualify(
           titlePadding: EdgeInsets.all(10.sp).copyWith(bottom: 0.h),
           contentPadding: EdgeInsets.all(15.sp).copyWith(top: 0, bottom: 10.h),
           shape:
-          RoundedRectangleBorder(borderRadius: borderRadiuscircular(8.r)),
+              RoundedRectangleBorder(borderRadius: borderRadiuscircular(8.r)),
           insetPadding: EdgeInsets.all(10.w),
           title: Center(
             child: Column(
@@ -49,13 +47,11 @@ Future<bool> showdialogLdpQualify(
                   children: [
                     Text(
                       "Congratulations!",
-                      style: StyleUtility.ts16white400SoroFBF8FF
-                          .copyWith(
-                        //  fontSize: 24.sp,
+                      style: StyleUtility.ts16white400SoroFBF8FF.copyWith(
+                          //  fontSize: 24.sp,
                           fontSize: 16.sp,
                           fontWeight: FontWeight.w500),
                     ),
-
                     InkWell(
                       onTap: () {
                         Get.back();
@@ -72,8 +68,6 @@ Future<bool> showdialogLdpQualify(
                     )
                   ],
                 ),
-
-
                 sizedboxheight(10),
                 Divider(
                   color: ColorUtility.color999999.withOpacity(0.20),
@@ -143,83 +137,80 @@ Future<bool> showdialogLdpQualify(
                     //dropdown for payment
                     paymentOptionEnable
                         ? Container(
-                      margin: EdgeInsets.only(bottom: 20.h),
-                      child: Column(
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        children: [
-                          Text(
-                            "Payment option",
-                            style: StyleUtility.soraRegularWhiteTextStyle
-                                .copyWith(
-                                fontSize:
-                                TextSizeUtility.textSize16.sp,
-                                fontWeight: FontWeight.w400),
-                          ),
-
-                          SizedBox(
-                            height: 5.h,
-                          ),
-
-                          Obx(() {
-                            return Container(
-                              padding: EdgeInsets.symmetric(
-                                  horizontal: 10.w, vertical: 0.h),
-                              decoration: BoxDecoration(
-                                // color: ColorUtility.bgColor, // Background color for the dropdown
-                                borderRadius: BorderRadius.circular(4.r),
-                                // Rounded corners
-                                border: Border.all(
-                                  color: ColorUtility.colorFBF8FF
-                                      .withOpacity(0.30),
-                                  width: 1.0, // Border width
+                            margin: EdgeInsets.only(bottom: 20.h),
+                            child: Column(
+                              crossAxisAlignment: CrossAxisAlignment.start,
+                              children: [
+                                Text(
+                                  "Payment option",
+                                  style: StyleUtility.soraRegularWhiteTextStyle
+                                      .copyWith(
+                                          fontSize:
+                                              TextSizeUtility.textSize16.sp,
+                                          fontWeight: FontWeight.w400),
                                 ),
-                              ),
-                              child: DropdownButtonHideUnderline(
-                                child: DropdownButton<String>(
-                                  value: selectedPaymentMethod.value,
-                                  dropdownColor: ColorUtility.bgColor,
-                                  items: [
-                                    DropdownMenuItem(
-                                      value: 'USDT',
-                                      child: Text(
-                                        'USDT',
-                                        style: StyleUtility
-                                            .ts16white400SoroFBF8FF
-                                            .copyWith(
-                                          color: ColorUtility.colorE8E8E8,
-                                          fontSize: 13.2.sp,
-                                        ),
+                                SizedBox(
+                                  height: 5.h,
+                                ),
+                                Obx(() {
+                                  return Container(
+                                    padding: EdgeInsets.symmetric(
+                                        horizontal: 10.w, vertical: 0.h),
+                                    decoration: BoxDecoration(
+                                      // color: ColorUtility.bgColor, // Background color for the dropdown
+                                      borderRadius: BorderRadius.circular(4.r),
+                                      // Rounded corners
+                                      border: Border.all(
+                                        color: ColorUtility.colorFBF8FF
+                                            .withOpacity(0.30),
+                                        width: 1.0, // Border width
                                       ),
                                     ),
-                                    DropdownMenuItem(
-                                      value: 'MNT',
-                                      child: Text(
-                                        'MNT',
-                                        style: StyleUtility
-                                            .ts16white400SoroFBF8FF
-                                            .copyWith(
-                                          color: ColorUtility.colorE8E8E8,
-                                          fontSize: 13.2.sp,
-                                        ),
+                                    child: DropdownButtonHideUnderline(
+                                      child: DropdownButton<String>(
+                                        value: selectedPaymentMethod.value,
+                                        dropdownColor: ColorUtility.bgColor,
+                                        items: [
+                                          DropdownMenuItem(
+                                            value: 'USDT',
+                                            child: Text(
+                                              'USDT',
+                                              style: StyleUtility
+                                                  .ts16white400SoroFBF8FF
+                                                  .copyWith(
+                                                color: ColorUtility.colorE8E8E8,
+                                                fontSize: 13.2.sp,
+                                              ),
+                                            ),
+                                          ),
+                                          DropdownMenuItem(
+                                            value: 'MNT',
+                                            child: Text(
+                                              'MNT',
+                                              style: StyleUtility
+                                                  .ts16white400SoroFBF8FF
+                                                  .copyWith(
+                                                color: ColorUtility.colorE8E8E8,
+                                                fontSize: 13.2.sp,
+                                              ),
+                                            ),
+                                          ),
+                                        ],
+                                        onChanged: (value) {
+                                          selectedPaymentMethod.value = value!;
+                                        },
+                                        onTap: () {
+                                          FocusScope.of(context).unfocus();
+                                        },
+                                        isExpanded: true,
+                                        iconEnabledColor: Colors.white,
                                       ),
                                     ),
-                                  ],
-                                  onChanged: (value) {
-                                    selectedPaymentMethod.value = value!;
-                                  },
-                                  onTap: (){
-                                    FocusScope.of(context).unfocus();
-                                  },
-                                  isExpanded: true,
-                                  iconEnabledColor: Colors.white,
-                                ),
-                              ),
-                            );
-                          }),
-
-                        ],
-                      ),
-                    )
+                                  );
+                                }),
+                              ],
+                            ),
+                          )
                         : const SizedBox(),
 
                     // action
@@ -227,32 +218,32 @@ Future<bool> showdialogLdpQualify(
                       mainAxisAlignment: MainAxisAlignment.center,
                       children: [
                         Obx(() => Button(
-                          onPressed: () async {
-                            if (!formKey.currentState!.validate()) return;
-                            await removeFocusTwo();
-                            agreeBtnCallBack();
-                          },
-                          isLoading: agreeBtnLoading.value,
-                          buttonName: 'Agree & Save',
-                          btnWidth: 120.w,
-                          btnHeight: getHeight(0.045),
-                          btnfontsize: 11.5.sp,
-                          borderRadius: borderRadiuscircular(6.r),
-                        )),
+                              onPressed: () async {
+                                if (!formKey.currentState!.validate()) return;
+                                await removeFocusTwo();
+                                agreeBtnCallBack();
+                              },
+                              isLoading: agreeBtnLoading.value,
+                              buttonName: 'Agree & Save',
+                              btnWidth: 120.w,
+                              btnHeight: getHeight(0.045),
+                              btnfontsize: 11.5.sp,
+                              borderRadius: borderRadiuscircular(6.r),
+                            )),
                         sizedboxWidth(10),
                         Obx(() => Button(
-                          onPressed: () async {
-                            //   if (!formKey.currentState!.validate()) return;
-                            await removeFocusTwo();
-                            disAgreeBtnCallBack();
-                          },
-                          isLoading: disagreeBtnLoading.value,
-                          buttonName: 'Disagree',
-                          btnWidth: 105.w,
-                          btnHeight: getHeight(0.045),
-                          btnfontsize: 11.5.sp,
-                          borderRadius: borderRadiuscircular(6.r),
-                        )),
+                              onPressed: () async {
+                                //   if (!formKey.currentState!.validate()) return;
+                                await removeFocusTwo();
+                                disAgreeBtnCallBack();
+                              },
+                              isLoading: disagreeBtnLoading.value,
+                              buttonName: 'Disagree',
+                              btnWidth: 105.w,
+                              btnHeight: getHeight(0.045),
+                              btnfontsize: 11.5.sp,
+                              borderRadius: borderRadiuscircular(6.r),
+                            )),
                       ],
                     ),
                     SizedBox(
@@ -277,9 +268,9 @@ TextStyle ldpTextFieldStyle() {
 
 Future<bool> showPaymentConfirmLdpDialog(
     {required String title,
-      required RxBool payBtnLoading,
-      required VoidCallback cancelBtnCallBack,
-      required VoidCallback payBtnCallBack}) async {
+    required RxBool payBtnLoading,
+    required VoidCallback cancelBtnCallBack,
+    required VoidCallback payBtnCallBack}) async {
   final showPopUp = await showDialog(
     context: Get.context!,
     barrierDismissible: false,
@@ -291,7 +282,7 @@ Future<bool> showPaymentConfirmLdpDialog(
           titlePadding: EdgeInsets.all(10.sp).copyWith(bottom: 0.h),
           contentPadding: EdgeInsets.all(15.sp).copyWith(top: 0, bottom: 10.h),
           shape:
-          RoundedRectangleBorder(borderRadius: borderRadiuscircular(8.r)),
+              RoundedRectangleBorder(borderRadius: borderRadiuscircular(8.r)),
           insetPadding: EdgeInsets.all(10.w),
           title: Center(
             child: Column(
@@ -336,13 +327,13 @@ Future<bool> showPaymentConfirmLdpDialog(
                   SizedBox(
                     height: 35.h,
                   ),
-                  Text(title,
+                  Text(
+                    title,
                     textAlign: TextAlign.center,
                     style: StyleUtility.ts16white400SoroFBF8FF.copyWith(
                       color: ColorUtility.colorE8E8E8,
                       fontSize: 13.2.sp,
                     ),
-
                   ),
 
                   SizedBox(
@@ -353,17 +344,17 @@ Future<bool> showPaymentConfirmLdpDialog(
                     mainAxisAlignment: MainAxisAlignment.center,
                     children: [
                       Obx(() => Button(
-                        onPressed: () async {
-                          await removeFocusTwo();
-                          payBtnCallBack();
-                        },
-                        isLoading: payBtnLoading.value,
-                        buttonName: 'Pay Now',
-                        btnWidth: 105.w,
-                        btnHeight: getHeight(0.045),
-                        btnfontsize: 11.5.sp,
-                        borderRadius: borderRadiuscircular(6.r),
-                      )),
+                            onPressed: () async {
+                              await removeFocusTwo();
+                              payBtnCallBack();
+                            },
+                            isLoading: payBtnLoading.value,
+                            buttonName: 'Pay Now',
+                            btnWidth: 105.w,
+                            btnHeight: getHeight(0.045),
+                            btnfontsize: 11.5.sp,
+                            borderRadius: borderRadiuscircular(6.r),
+                          )),
                       sizedboxWidth(10),
                       Button(
                         onPressed: () async {
@@ -394,9 +385,8 @@ Future<bool> showPaymentConfirmLdpDialog(
   return showPopUp ?? false;
 }
 
-
-Future<void> showConfirmDialog(  {required String title,
-  required VoidCallback onYes}) async {
+Future<void> showConfirmDialog(
+    {required String title, required VoidCallback onYes}) async {
   await showDialog(
     context: Get.context!,
     builder: (BuildContext context) {
@@ -404,8 +394,7 @@ Future<void> showConfirmDialog(  {required String title,
         backgroundColor: ColorUtility.bgColor,
         titlePadding: EdgeInsets.all(22.h).copyWith(bottom: 5.h),
         contentPadding: EdgeInsets.all(16.h),
-        shape:
-        RoundedRectangleBorder(borderRadius: borderRadiuscircular(8.r)),
+        shape: RoundedRectangleBorder(borderRadius: borderRadiuscircular(8.r)),
         content: SizedBox(
           width: double.infinity,
           child: Row(
@@ -426,7 +415,6 @@ Future<void> showConfirmDialog(  {required String title,
             onPressed: () {
               Navigator.pop(context);
               onYes();
-
             },
             buttonName: 'Yes',
             btnWidth: getWidth(0.15),
@@ -451,9 +439,8 @@ Future<void> showConfirmDialog(  {required String title,
   );
 }
 
-
-Future<bool> showIosPaymentLdPDialogForOpenWeb({required String subTitle}
-    ) async {
+Future<bool> showIosPaymentLdPDialogForOpenWeb(
+    {required String subTitle}) async {
   final showPopUp = await showDialog(
     context: Get.context!,
     barrierDismissible: false,
@@ -465,7 +452,7 @@ Future<bool> showIosPaymentLdPDialogForOpenWeb({required String subTitle}
           titlePadding: EdgeInsets.all(10.sp).copyWith(bottom: 0.h),
           contentPadding: EdgeInsets.all(15.sp).copyWith(top: 0, bottom: 10.h),
           shape:
-          RoundedRectangleBorder(borderRadius: borderRadiuscircular(8.r)),
+              RoundedRectangleBorder(borderRadius: borderRadiuscircular(8.r)),
           insetPadding: EdgeInsets.all(10.w),
           title: Center(
             child: Column(
@@ -475,13 +462,11 @@ Future<bool> showIosPaymentLdPDialogForOpenWeb({required String subTitle}
                   children: [
                     Text(
                       "Congratulations!",
-                      style: StyleUtility.ts16white400SoroFBF8FF
-                          .copyWith(
-                        //  fontSize: 24.sp,
+                      style: StyleUtility.ts16white400SoroFBF8FF.copyWith(
+                          //  fontSize: 24.sp,
                           fontSize: 16.sp,
                           fontWeight: FontWeight.w500),
                     ),
-
                     InkWell(
                       onTap: () {
                         Get.back();
@@ -536,41 +521,44 @@ Future<bool> showIosPaymentLdPDialogForOpenWeb({required String subTitle}
                   //     )),
                   RichText(
                       text: TextSpan(
-                        // text: ' ${controller.walletStatisticsMap.value.mainBalance}',
-                        text: 'To proceed, please switch back to',
+                    // text: ' ${controller.walletStatisticsMap.value.mainBalance}',
+                    text: 'To proceed, please switch back to',
 
+                    style: StyleUtility.ts16white400SoroFBF8FF.copyWith(
+                      color: ColorUtility.colorE8E8E8,
+                      fontSize: 13.2.sp,
+                    ),
+                    children: <TextSpan>[
+                      TextSpan(
+                        text: ' StepMint.io, ',
+                        style: StyleUtility.ts16white400SoroFBF8FF.copyWith(
+                          color: ColorUtility.color5C65E1,
+                          fontSize: 13.2.sp,
+                        ),
+                        recognizer: TapGestureRecognizer()
+                          ..onTap = () async {
+                            AppLogger.logD("tapped");
+                            await Clipboard.setData(
+                                ClipboardData(text: "StepMint.io"));
+                            // showToast("Copied StepMint.io", color: Colors.green);
+
+                            AppNotifier.showSuccessSnackBar(
+                                message: "Copied StepMint.io");
+                          },
+                      ),
+                      TextSpan(
+                        text:
+                            'connect your wallet, and continue to the payment option.',
                         style: StyleUtility.ts16white400SoroFBF8FF.copyWith(
                           color: ColorUtility.colorE8E8E8,
                           fontSize: 13.2.sp,
                         ),
-                        children: <TextSpan>[
-                          TextSpan(
-                            text: ' StepMint.io, ',
-                            style: StyleUtility.ts16white400SoroFBF8FF.copyWith(
-                              color: ColorUtility.color5C65E1,
-                              fontSize: 13.2.sp,
-                            ),
-                            recognizer: TapGestureRecognizer()
-                              ..onTap = () async {
-                                AppLogger.logD("tapped");
-                                await Clipboard.setData(ClipboardData(text: "StepMint.io"));
-                                showToast("Copied StepMint.io", color: Colors.green);
-                              },
-                          ),
-
-                          TextSpan(
-                            text: 'connect your wallet, and continue to the payment option.',
-                            style: StyleUtility.ts16white400SoroFBF8FF.copyWith(
-                              color: ColorUtility.colorE8E8E8,
-                              fontSize: 13.2.sp,
-                            ),),
-
-                        ],
-                      )),
+                      ),
+                    ],
+                  )),
                   SizedBox(
                     height: 16.h,
                   ),
-
                 ],
               ),
             ),
@@ -582,12 +570,3 @@ Future<bool> showIosPaymentLdPDialogForOpenWeb({required String subTitle}
 
   return showPopUp ?? false;
 }
-
-
-
-
-
-
-
-
-
