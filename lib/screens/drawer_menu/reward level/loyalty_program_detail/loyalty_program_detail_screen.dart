@@ -63,8 +63,7 @@ class _LoyaltyProgramDetailScreenState
                           ),
                           SizedBox(height: 7.h),
                           Text(
-                            dateTimeFormatedDMMHHMMAm(Get.arguments["date"]) ??
-                                "",
+                            dateTimeFormatedDMMHHMMAm(Get.arguments["date"]),
                             style: StyleUtility.soraRegular2F3034TextStyle
                                 .copyWith(
                                     color: ColorUtility.colorFBF8FF,

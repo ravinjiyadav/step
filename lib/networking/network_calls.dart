@@ -41,6 +41,9 @@ class NetworkCalls {
         CancelToken? cancelToken,
         bool isPrint = true,
         int baseUrl = 1}) async {
+
+
+
     Map res = {
       "success": false,
       "msg": "Something went wrong, please try again later!!!",

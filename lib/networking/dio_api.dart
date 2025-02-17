@@ -85,7 +85,7 @@ class DioAPI {
   static String plantermsandconditions = "$webBaseUrl/plantermsandconditions";
 
   static String alphaPlanTermsConditions =
-      "${webBaseUrl}/alphaplantermsandconditions";
+      "$webBaseUrl/alphaplantermsandconditions";
 
   static String freeSignupTermConditionUrl = "$webBaseUrl/freesignupterms";
 

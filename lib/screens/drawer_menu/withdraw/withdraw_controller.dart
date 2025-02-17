@@ -171,8 +171,6 @@ class WithdrawController extends GetxController {
       Map data = res["data"] ?? {};
       int isEmailVerify = data["is_email_verify"] ?? 0;
 
-      bool phoneVerify = data["is_phone_verify"] ?? false;
-
       if (isEmailVerify == 0) {
         showdialogEmailNotVerified();
       }
