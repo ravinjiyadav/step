@@ -1,4 +1,3 @@
-import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
@@ -6,7 +5,6 @@ import 'package:get/get.dart';
 import 'package:intl_phone_field/intl_phone_field.dart';
 import 'package:intl_phone_field/phone_number.dart';
 import 'package:step_app/logger/app_logger.dart';
-import 'package:step_app/routes/app_routes.dart';
 import 'package:step_app/routes/route_name.dart';
 import 'package:step_app/screens/auth/signup/controller/signup_mobile_controller.dart';
 import 'package:step_app/utilities/color_utility.dart';
@@ -17,7 +15,6 @@ import 'package:step_app/utilities/style_utility.dart';
 import 'package:step_app/utilities/text_size_utility.dart';
 import 'package:step_app/widgets/appbars/common_appbar.dart';
 import 'package:step_app/widgets/buttons/custom_button.dart';
-
 import '../../../../utilities/enum.dart';
 
 class SignupMobileFieldScreen extends StatefulWidget {

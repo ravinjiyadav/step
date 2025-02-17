@@ -4,7 +4,6 @@ import 'package:get/get.dart';
 import 'package:step_app/logger/app_logger.dart';
 import 'package:step_app/networking/common_show_dialogs.dart';
 import 'package:step_app/networking/network_calls.dart';
-import 'package:step_app/routes/app_routes.dart';
 import 'package:step_app/routes/route_name.dart';
 import 'package:step_app/screens/auth/signup/controller/signup_email_controller.dart';
 import 'package:step_app/screens/auth/signup/controller/signup_mobile_controller.dart';

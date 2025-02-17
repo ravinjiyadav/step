@@ -51,7 +51,6 @@ import 'package:step_app/screens/challenger_ground/challenger_ground_screen/chal
 import 'package:step_app/screens/drawer_menu/alpha_package/alpha_package_screen.dart';
 import 'package:step_app/screens/drawer_menu/matching_bonus/business_expiry/business_expiry_screen.dart';
 import 'package:step_app/screens/drawer_menu/subsciption/subscription_page.dart';
-import 'package:step_app/screens/drawer_menu/buyYouFitnessAccessories/buy_you_fitness_accessories_screen.dart';
 import 'package:step_app/screens/drawer_menu/community/community_screen.dart';
 import 'package:step_app/screens/drawer_menu/consultDietition/consult_dietition_screen.dart';
 import 'package:step_app/screens/drawer_menu/deposit/deposit_screen.dart';
@@ -322,11 +321,11 @@ class Routes {
       page: () => ConsultDietitionScreen(),
       popGesture: true,
     ),
-    GetPage(
-      name: RouteName.buyYourFitnessAccessories,
-      page: () => BuyYouFitnessScreen(),
-      popGesture: true,
-    ),
+    // GetPage(
+    //   name: RouteName.buyYourFitnessAccessories,
+    //   page: () => BuyYouFitnessScreen(),
+    //   popGesture: true,
+    // ),
     GetPage(
       name: RouteName.ticketRaiseScreen,
       page: () => TicketRaiseScreen(),
@@ -656,9 +655,9 @@ class Routes {
     return await Get.toNamed(RouteName.doctorsPanel);
   }
 
-  static Future<void> buyYourFitnessAccessories() async {
-    return await Get.toNamed(RouteName.buyYourFitnessAccessories);
-  }
+  // static Future<void> buyYourFitnessAccessories() async {
+  //   return await Get.toNamed(RouteName.buyYourFitnessAccessories);
+  // }
 
   static Future<void> community() async {
     return await Get.toNamed(RouteName.community);

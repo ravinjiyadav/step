@@ -2,10 +2,8 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:step_app/models/deposit_model.dart';
-import 'package:step_app/networking/dio_api.dart';
 import 'package:step_app/networking/network_calls.dart';
-import 'package:step_app/user_controller/user_controller.dart';
-import 'package:step_app/utilities/const_funtions.dart';
+
 
 class DepositController extends GetxController {
   RxBool isLoading = false.obs;

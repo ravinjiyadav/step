@@ -9,12 +9,10 @@ import 'package:step_app/screens/bottomNavigation/activities/activities_screen.d
 import 'package:step_app/screens/bottomNavigation/dashboard/dashboard_screen.dart';
 import 'package:step_app/screens/bottomNavigation/leaderboard/leaderboard_controller.dart';
 import 'package:step_app/screens/bottomNavigation/leaderboard/leaderboard_screen.dart';
-import 'package:step_app/screens/bottomNavigation/nft_packages/nft_package_controller.dart';
 import 'package:step_app/screens/bottomNavigation/nft_packages/nft_packages_screen.dart';
 import 'package:step_app/utilities/common_method.dart';
 import 'package:step_app/utilities/const_funtions.dart';
 import 'package:step_app/widgets/dialogs.dart';
-
 import 'forecast/forecast_controller.dart';
 import 'forecast/forecast_screen.dart';
 

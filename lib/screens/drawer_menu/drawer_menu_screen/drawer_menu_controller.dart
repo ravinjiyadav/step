@@ -1,7 +1,5 @@
-import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:in_app_review/in_app_review.dart';
-import 'package:step_app/logger/app_logger.dart';
 import 'package:step_app/networking/dio_api.dart';
 import 'package:step_app/networking/network_calls.dart';
 import 'package:step_app/routes/app_routes.dart';
@@ -96,7 +94,7 @@ class DrawerMenuController extends GetxController {
         await showdialogApiError(value.msg ?? "");
       }
     }).onError((error, stackTrace) async {
-      await showdialogApiError(error.toString() ?? "");
+      await showdialogApiError(error.toString());
       Get.back();
     });
   }

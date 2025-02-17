@@ -5,7 +5,7 @@
 import 'package:dio/dio.dart';
 class DioAPI {
   static Dio? _dio;
-  static Dio? _dio2;
+  // static Dio? _dio2;
 
   // --------- for crypto ------------------------------
   static String encryptHashKey = "ASZFGKJKLASDHGHJ";
