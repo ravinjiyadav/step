@@ -20,9 +20,9 @@ import 'dio_api.dart';
 class NetworkCalls {
   static final UserController _userController = Get.find();
   static final ConnectivityPlusController connectivityPlusController =
-  Get.find();
+      Get.find();
 
-  static Future<void> isSesssionExpired(Response res) async {
+  static Future<void> isSessionExpired(Response res) async {
     bool isSessionExpire = false;
 
     if (res.statusCode == 403 && isSessionExpire == false) {
@@ -38,128 +38,51 @@ class NetworkCalls {
 
   static Future<dynamic> getRequest(String path,
       {Map<String, dynamic>? queryParameter,
-        CancelToken? cancelToken,
-        bool isPrint = true,
-        int baseUrl = 1}) async {
-
-
-
-    Map res = {
-      "success": false,
-      "msg": "Something went wrong, please try again later!!!",
-    };
-    try {
-      bool internetConnected =
-      await connectivityPlusController.checkInternetConnection();
-
-      if (internetConnected == false) {
-        return {
-          "success": false,
-          "msg": "Please check your internet connection and try again later.",
-        };
-      }
-      final Dio? dio = DioAPI.getDioInstance();
-
-      final Response response = await dio!.get(
-        path,
-        queryParameters: queryParameter,
-        options: Options(
-          headers: {"authorization": _userController.userData.value.jwtToken},
-          responseType: ResponseType.json,
-          validateStatus: (int? status) {
-            return true;
-          },
-        ),
+      CancelToken? cancelToken,
+      bool isPrint = true,
+      int baseUrl = 1}) async {
+    return await callApi(path,
+        queryParam: queryParameter,
         cancelToken: cancelToken,
-      );
-
-      if (isPrint) {
-        await isSesssionExpired(response);
-        printDebugCustom(
-            'get jwt token ==>${_userController.userData.value.jwtToken}');
-        printDebugCustom(
-            'get api path ===> ${DioAPI.baseURL1}$path, peram ==>$queryParameter, response ===> ${response
-                .data}');
-      } else {
-        printDebugCustom(
-            ' get api run in loop path ===> ${DioAPI.baseURL1}$path,');
-      }
-
-      res = response.data;
-    } catch (err) {
-      printDebugCustom(
-          'eroor print ==> get api path ===> ${DioAPI
-              .baseURL1}$path, queryParameters ==>$queryParameter, err ==>${err
-              .toString()}');
-      return res;
-    }
-
-    return res;
+        isPrint: isPrint,
+        apiType: ApiType.get);
   }
 
   static Future<dynamic> postRequest(String path,
       {Map<String, dynamic>? queryParam,
-        dynamic perms,
-        CancelToken? cancelToken,
-        bool isPrint = true,
-        int baseUrl = 1}) async {
-    Map res = {
-      "success": false,
-      "msg": "Something went wrong, please try again later.",
-    };
-
-    try {
-      bool internetConnected =
-      await connectivityPlusController.checkInternetConnection();
-
-      if (internetConnected == false) {
-        return {
-          "success": false,
-          "msg": "Please check your internet connection and try again later.",
-        };
-      }
-      final Dio? dio = DioAPI.getDioInstance();
-      await Future.delayed(Duration(milliseconds: 50));
-
-      final Response response = await dio!.post(
-        path,
-        data: perms,
-        options: Options(
-          headers: {"authorization": _userController.userData.value.jwtToken},
-          responseType: ResponseType.json,
-          validateStatus: (int? status) {
-            return true;
-          },
-        ),
+      dynamic perms,
+      CancelToken? cancelToken,
+      bool isPrint = true,
+      int baseUrl = 1}) async {
+    return await callApi(path,
+        queryParam: queryParam,
+        perms: perms,
         cancelToken: cancelToken,
-      );
-
-      if (isPrint) {
-        await isSesssionExpired(response);
-        printDebugCustom(
-            'post jwt token ==>${_userController.userData.value.jwtToken}');
-        printDebugCustom(
-            'post api path ===> ${DioAPI.baseURL1}$path, peram ==> $perms, queryParam ==> $queryParam , response ===> ${response
-                .data}');
-      } else {
-        printDebugCustom(
-            'post api run in loop path ===> ${ DioAPI.baseURL1}$path,');
-      }
-
-      res = response.data;
-    } catch (err) {
-      return res;
-    }
-
-    return res;
+        isPrint: isPrint,
+        apiType: ApiType.post);
   }
 
   static Future<dynamic> putRequest(String path,
       {Map<String, dynamic>? queryParam,
-        dynamic perms,
-        CancelToken? cancelToken,
-        bool isPrint = true,
-        int baseUrl = 1}) async {
+      dynamic perms,
+      CancelToken? cancelToken,
+      bool isPrint = true}) async {
+    return await callApi(path,
+        queryParam: queryParam,
+        perms: perms,
+        cancelToken: cancelToken,
+        isPrint: isPrint,
+        apiType: ApiType.put);
+  }
+
+  static Future<dynamic> callApi(
+    String path, {
+    Map<String, dynamic>? queryParam,
+    dynamic perms,
+    CancelToken? cancelToken,
+    bool isPrint = true,
+    required ApiType apiType,
+  }) async {
     Map res = {
       "success": false,
       "msg": "Something went wrong, please try again later!",
@@ -167,7 +90,7 @@ class NetworkCalls {
 
     try {
       bool internetConnected =
-      await connectivityPlusController.checkInternetConnection();
+          await connectivityPlusController.checkInternetConnection();
 
       if (internetConnected == false) {
         return {
@@ -178,29 +101,57 @@ class NetworkCalls {
       final Dio? dio = DioAPI.getDioInstance();
       await Future.delayed(Duration(milliseconds: 50));
 
-      final Response response = await dio!.put(
-        path,
-        data: perms,
-        options: Options(
-          headers: {"authorization": _userController.userData.value.jwtToken},
-          responseType: ResponseType.json,
-          validateStatus: (int? status) {
-            return true;
-          },
-        ),
-        cancelToken: cancelToken,
+      Options options = Options(
+        headers: {"authorization": _userController.userData.value.jwtToken},
+        responseType: ResponseType.json,
+        validateStatus: (int? status) {
+          return true;
+        },
       );
 
+      Response? response;
+
+      if (apiType == ApiType.get) {
+        response = await dio!.get(
+          path,
+          queryParameters: queryParam,
+          data: perms,
+          options: options,
+          cancelToken: cancelToken,
+        );
+      } else if (apiType == ApiType.post) {
+        response = await dio!.post(
+          path,
+          queryParameters: queryParam,
+          data: perms,
+          options: options,
+          cancelToken: cancelToken,
+        );
+      } else if (apiType == ApiType.put) {
+        response = await dio!.put(
+          path,
+          data: perms,
+          options: options,
+          cancelToken: cancelToken,
+        );
+      }
+
+      if (response == null) {
+        return res;
+      }
+
+      await isSessionExpired(response);
+
+      String apiTypeString = getApiType(apiType);
+
       if (isPrint) {
-        await isSesssionExpired(response);
         printDebugCustom(
-            'put jwt token ==>${_userController.userData.value.jwtToken}');
+            '$apiTypeString jwt token ==>${_userController.userData.value.jwtToken}');
         printDebugCustom(
-            'put api path ===> ${DioAPI.baseURL1}$path, peram ==> $perms, queryParam ==> $queryParam , response ===> ${response
-                .data}');
+            '$apiTypeString api path ===> ${DioAPI.baseURL1}$path, peram ==> $perms, queryParam ==> $queryParam , response ===> ${response.data}');
       } else {
         printDebugCustom(
-            'put api run in loop path ===> ${DioAPI.baseURL1}$path,');
+            '$apiTypeString api run in loop path ===> ${DioAPI.baseURL1}$path,');
       }
 
       res = response.data;
@@ -210,6 +161,19 @@ class NetworkCalls {
 
     return res;
   }
+
+ static String getApiType(ApiType apiType) {
+    switch (apiType) {
+      case ApiType.get:
+        return "GET";
+      case ApiType.post:
+        return "POST";
+      case ApiType.put:
+        return "PUT";
+    }
+  }
+
+
 
 // api call
 
@@ -230,7 +194,7 @@ class NetworkCalls {
 
   static Future<Map> getAlphaPackage(Map req) async {
     const String path = "/displayAlphaPackages";
-    return await postRequest(path,perms: req);
+    return await postRequest(path, perms: req);
   }
 
   static Future<Map> getUserProfileforstepmint(int id) async {
@@ -571,17 +535,18 @@ class NetworkCalls {
     return await putRequest(path, perms: jsonEncode(data));
   }
 
-
   static Future<CheckFreeSignUpModel> checkFreeUser() {
     String path = "/v2/checkFreeUser";
     return getRequest(path)
         .then((value) => CheckFreeSignUpModel.fromJson(value));
   }
+
 //nnll
   static Future<Map> sendPhoneOtp(Map<String, dynamic> data) async {
     const String path = "/sendPhoneOtp";
     return await postRequest(path, perms: jsonEncode(data));
   }
+
   static Future<Map> verifyPhoneAndOtp(Map<String, dynamic> data) async {
     const String path = "/verifyPhoneAndOtp";
     return await postRequest(path, perms: jsonEncode(data));
@@ -592,22 +557,17 @@ class NetworkCalls {
     return await postRequest(path, perms: jsonEncode(data));
   }
 
-
   static Future<BusinessModel> getBusinessList(Map req) async {
     String path = ApiEndPoint.businessExpiryList;
-    return await NetworkCalls.postRequest(path,perms: req)
+    return await NetworkCalls.postRequest(path, perms: req)
         .then((value) => BusinessModel.fromJson(value));
   }
 
-  // static Future<NotificationCountModel> getNotificationCount() {
-  //   String path = ApiEndPoint.notificationCount;
-  //   return getRequest(path)
-  //       .then((value) => NotificationCountModel.fromJson(value));
-  // }
-
-
-
-
+// static Future<NotificationCountModel> getNotificationCount() {
+//   String path = ApiEndPoint.notificationCount;
+//   return getRequest(path)
+//       .then((value) => NotificationCountModel.fromJson(value));
+// }
 }
 
-
+enum ApiType { get, post, put }
