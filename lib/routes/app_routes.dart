@@ -7,7 +7,6 @@ import 'package:step_app/bindings/challenger_ground_binding.dart';
 import 'package:step_app/bindings/chat_bindings.dart';
 import 'package:step_app/bindings/event_binding.dart';
 import 'package:step_app/bindings/forgot_password_binding.dart';
-import 'package:step_app/bindings/login_android_binding.dart';
 import 'package:step_app/bindings/deposit_bindings.dart';
 import 'package:step_app/bindings/edit_profile_binding.dart';
 import 'package:step_app/bindings/faq_binding.dart';
@@ -36,14 +35,12 @@ import 'package:step_app/models/nftpackage_model.dart';
 import 'package:step_app/screens/auth/forgot_password/forgot_password_screen.dart';
 import 'package:step_app/screens/auth/login/login_screen.dart';
 import 'package:step_app/screens/auth/selectCountry/select_country_screen.dart';
-import 'package:step_app/screens/auth/login_signup_android_user/signup_android/signup_android_screen.dart';
 import 'package:step_app/screens/auth/signup/screens/sign_up_screen.dart';
 import 'package:step_app/screens/auth/signup/screens/signup_email_otp_screen.dart';
 import 'package:step_app/screens/auth/signup/screens/signup_email_screen.dart';
 import 'package:step_app/screens/auth/signup/screens/signup_mobile_otp_screen.dart';
 import 'package:step_app/screens/auth/signup/screens/signup_mobile_screen.dart';
 import 'package:step_app/screens/bottomNavigation/bottom_navigation.dart';
-import 'package:step_app/screens/auth/login_signup_android_user/login_android/login_android_screen.dart';
 import 'package:step_app/screens/bottomNavigation/notification/details/notofication_detail_screen.dart';
 import 'package:step_app/screens/bottomNavigation/notification/list/notification_list_binding.dart';
 import 'package:step_app/screens/bottomNavigation/notification/list/notification_list_screen.dart';
@@ -86,11 +83,6 @@ import 'package:step_app/widgets/imagepicker/video_viewer_screen.dart';
 import 'package:step_app/widgets/webview/webview_screen.dart';
 import '../bindings/change_password_bindings.dart';
 import '../bindings/email_verification_bindings.dart';
-import '../bindings/login_ios_bindings.dart';
-import '../bindings/signup_android_binding.dart';
-import '../bindings/singup_ios_bindings.dart';
-import '../screens/auth/login_signup_ios_users/login_ios/login_ios_screen.dart';
-import '../screens/auth/login_signup_ios_users/signup_ios/signup_ios_screen.dart';
 import '../screens/drawer_menu/change_password/change_password_screen.dart';
 import '../screens/drawer_menu/stepRewardHistory/step_reward_history_screen.dart';
 
@@ -103,32 +95,7 @@ class Routes {
       binding: SplashBinding(),
       showCupertinoParallax: true,
     ),
-    GetPage(
-      name: RouteName.loginAndroidScreen,
-      page: () => LoginAndroidScreen(),
-      popGesture: true,
-      binding: LoginAndroidBinding(),
-      showCupertinoParallax: true,
-    ),
-    GetPage(
-      name: RouteName.signUpAndroidScreen,
-      page: () => SignUpAndroidScreen(),
-      popGesture: true,
-      binding: SignUpAndroidBinding(),
-      showCupertinoParallax: true,
-    ),
-    GetPage(
-      name: RouteName.loginIosScreen,
-      page: () => LoginIosScreen(),
-      binding: LoginIosBinding(),
-      popGesture: true,
-    ),
-    GetPage(
-      name: RouteName.signUpIosScreen,
-      page: () => SignUpIosScreen(),
-      binding: SignupIosBinding(),
-      popGesture: true,
-    ),
+
     GetPage(
       name: RouteName.selectCountryScreen,
       page: () => SelectCountryScreen(),
@@ -539,22 +506,22 @@ class Routes {
     return await Get.toNamed(RouteName.splashScreen);
   }
 
-  static Future<void> loginAndroidScreen() async {
-    return await Get.offAllNamed(RouteName.loginAndroidScreen);
-  }
+  // static Future<void> loginAndroidScreen() async {
+  //   return await Get.offAllNamed(RouteName.loginAndroidScreen);
+  // }
 
-  static Future<void> signUpAndroidScreen(String walletAddress) async {
-    return await Get.toNamed(RouteName.signUpAndroidScreen,
-        arguments: {"walletAddress": walletAddress});
-  }
+  // static Future<void> signUpAndroidScreen(String walletAddress) async {
+  //   return await Get.toNamed(RouteName.signUpAndroidScreen,
+  //       arguments: {"walletAddress": walletAddress});
+  // }
 
-  static Future<void> loginIosScreen() async {
-    return await Get.toNamed(RouteName.loginIosScreen);
-  }
+  // static Future<void> loginIosScreen() async {
+  //   return await Get.toNamed(RouteName.loginIosScreen);
+  // }
 
-  static Future<void> signUpIosScreen() async {
-    return await Get.toNamed(RouteName.signUpIosScreen);
-  }
+  // static Future<void> signUpIosScreen() async {
+  //   return await Get.toNamed(RouteName.signUpIosScreen);
+  // }
 
   static Future<void> selectCountryScreen() async {
     return await Get.toNamed(RouteName.selectCountryScreen);
@@ -828,7 +795,6 @@ class Routes {
 
   static Future<void> businessExpiryScreen(MatchingBonusNodeModel data) async {
     return await Get.toNamed(RouteName.businessExpiryScreen,
-        arguments: {"matchingBonusNodeModel": data}
-    );
+        arguments: {"matchingBonusNodeModel": data});
   }
 }

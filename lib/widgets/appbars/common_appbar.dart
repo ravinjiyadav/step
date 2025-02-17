@@ -10,6 +10,23 @@ import 'package:step_app/utilities/image_utility.dart';
 
 import '../../utilities/style_utility.dart';
 
+AppBar backBtnAppbar() {
+  return AppBar(
+    backgroundColor: Colors.transparent,
+    leading: InkWell(
+      onTap: () {
+        Get.back();
+      },
+      child: Icon(
+        Icons.arrow_back_ios,
+        size: 20.h,
+        color: ColorUtility.whiteColor,
+      ),
+    ),
+  );
+}
+
+
 AppBar appbarOnlyTitleCenter(String titleText,
     {bool centerTitle = true, bool isBackBtnShow = false}) {
   return AppBar(

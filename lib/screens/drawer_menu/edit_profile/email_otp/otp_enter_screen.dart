@@ -1,12 +1,12 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
+import 'package:step_app/widgets/appbars/common_appbar.dart';
 import '../../../../../utilities/const_funtions.dart';
 import '../../../../../utilities/image_utility.dart';
 import '../../../../../utilities/text_size_utility.dart';
 import '../../../../utilities/style_utility.dart';
 import '../../../../widgets/no_data_found.dart';
-import '../../../auth/login_signup_ios_users/signup_ios/signup_ios_widgets.dart';
 import 'otp_enter_controller.dart';
 import 'otp_enter_widget.dart';
 

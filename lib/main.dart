@@ -16,15 +16,12 @@ import 'package:step_app/networking/connectivity_plus/connectivity_plus_controll
 import 'package:step_app/routes/app_routes.dart';
 import 'package:provider/provider.dart';
 import 'package:step_app/routes/route_name.dart';
-import 'package:step_app/screens/auth/authSelection/auth_selection%20_screen.dart';
 import 'package:step_app/screens/bottomNavigation/dashboard/dashboard_screen_provider.dart';
 import 'package:step_app/background_services/navigation_service.dart';
 import 'package:step_app/background_services/custom_background_services.dart';
-import 'package:step_app/screens/bottomNavigation/notification/list/notification_list_screen.dart';
 import 'package:step_app/user_controller/global_controller.dart';
 import 'package:step_app/user_controller/user_controller.dart';
 import 'package:step_app/utilities/shared_preference.dart';
-
 import 'firebase/flutter_local_notification.dart';
 import 'firebase_options.dart';
 

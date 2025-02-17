@@ -1,10 +1,6 @@
 class RouteName {
   // screens
   static const String splashScreen = "/";
-  static const String loginAndroidScreen = "/loginAndroidScreen";
-  static const String signUpAndroidScreen = "/signUpAndroidScreen";
-  static const String loginIosScreen = "/loginIosScreen";
-  static const String signUpIosScreen = "/signUpIosScreen";
   static const String selectCountryScreen = "/SelectCountryScreen";
   static const String bottomBarScreen = "/bottomBarScreen";
   static const String drawerMenuScreen = "/drawerMenuScreen";
