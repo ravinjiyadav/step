@@ -57,7 +57,6 @@ import 'package:step_app/screens/drawer_menu/event/event_screen.dart';
 import 'package:step_app/screens/drawer_menu/faq/faq_screen.dart';
 import 'package:step_app/screens/bottomNavigation/forecast/forecast_screen.dart';
 import 'package:step_app/screens/drawer_menu/referralSystem/referral_system_screen.dart';
-import 'package:step_app/screens/drawer_menu/review_rating_page/review_rating_screen.dart';
 import 'package:step_app/screens/drawer_menu/reward%20level/loyalty_program_detail/loyalty_program_detail_screen.dart';
 import 'package:step_app/screens/drawer_menu/reward%20level/reward_level_screen.dart';
 import 'package:step_app/screens/drawer_menu/drawer_menu_screen/drawer_menu_screen.dart';
@@ -387,12 +386,6 @@ class Routes {
       popGesture: true,
     ),
     GetPage(
-      name: RouteName.appRatingReviewScreen,
-      page: () => ReviewRatingScreen(),
-      // binding: ReviewRatingBindings(),
-      popGesture: true,
-    ),
-    GetPage(
       name: RouteName.alphaPackageScreen,
       page: () => AlphaPackageScreen(),
       binding: AlphaPackageBindings(),
@@ -630,12 +623,6 @@ class Routes {
   static Future<void> phoneNoOtpVerifySreen() async {
     return await Get.toNamed(
       RouteName.phoneNoOtpVerifySreen,
-    );
-  }
-
-  static Future<void> appRatingReviewScreen() async {
-    return await Get.toNamed(
-      RouteName.appRatingReviewScreen,
     );
   }
 

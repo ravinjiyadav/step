@@ -62,7 +62,6 @@ class RouteName {
   static const String viewTeamPerformanceScreen = "/ViewTeamPerformanceScreen";
   static const String subscriptionTermConditionScreen = "/subscriptionTermConditionScreen";
   static const String phoneNoOtpVerifySreen = "/phoneNoOtpVerifySreen";
-  static const String appRatingReviewScreen = "/appRatingReviewScreen";
   static const String notificationListScreen = "/notificationListScreen";
   static const String notificationDetailsScreen = "/notificationDetailsScreen";
   static const String businessExpiryScreen = "/businessExpiryScreen";

@@ -393,7 +393,6 @@ Widget recentPurchase(WalletController controller) {
                     return Container(
                       margin: EdgeInsets.only(top: 20.0),
                       decoration: BoxDecoration(
-                        // border: Border.all(color: ColorUtility.color151515),
                         color: ColorUtility.color151515,
                         borderRadius: BorderRadius.circular(8.0),
                       ),
