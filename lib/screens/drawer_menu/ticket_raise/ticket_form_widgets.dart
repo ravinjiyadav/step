@@ -30,14 +30,6 @@ Widget generateTicketFormWidget(TicketRaiseController controller) {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            // SizedBox(height: 7.h),
-            // Text("Generate Ticket",
-            //     style: StyleUtility.soraRegularWhiteTextStyle.copyWith(
-            //       fontSize: TextSizeUtility.textSize24.sp,
-            //     )),
-
-            // ticketRule(),
-
             SizedBox(height: 12.h),
             titleTextFieldTicketWidget(controller),
             SizedBox(height: 10.h),
@@ -48,7 +40,6 @@ Widget generateTicketFormWidget(TicketRaiseController controller) {
             SizedBox(height: 15.h),
             videoUploadTicketWidget(controller),
             SizedBox(height: 15.h),
-
             Row(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
@@ -77,7 +68,6 @@ Widget generateTicketFormWidget(TicketRaiseController controller) {
                             decorationColor: ColorUtility.color5C65E1,
                           ),
                         ),
-                        
                       ],
                     ),
                   ),
@@ -93,7 +83,6 @@ Widget generateTicketFormWidget(TicketRaiseController controller) {
                 )
               ],
             ),
-
             SizedBox(height: 25.h),
             submitBtnTicket(controller),
             SizedBox(height: 15.h),
