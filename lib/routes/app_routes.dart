@@ -10,7 +10,6 @@ import 'package:step_app/bindings/forgot_password_binding.dart';
 import 'package:step_app/bindings/edit_profile_binding.dart';
 import 'package:step_app/bindings/faq_binding.dart';
 import 'package:step_app/bindings/forecast_bindings.dart';
-import 'package:step_app/bindings/helpsupport_binding.dart';
 import 'package:step_app/bindings/login_binding.dart';
 import 'package:step_app/bindings/loyalty_program_detail_binding.dart';
 import 'package:step_app/bindings/community_reward_binding.dart';
@@ -57,7 +56,6 @@ import 'package:step_app/screens/drawer_menu/edit_profile/phone_otp_enter/phone_
 import 'package:step_app/screens/drawer_menu/event/event_screen.dart';
 import 'package:step_app/screens/drawer_menu/faq/faq_screen.dart';
 import 'package:step_app/screens/bottomNavigation/forecast/forecast_screen.dart';
-import 'package:step_app/screens/drawer_menu/help%20support/help_and_support_screen.dart';
 import 'package:step_app/screens/drawer_menu/referralSystem/referral_system_screen.dart';
 import 'package:step_app/screens/drawer_menu/review_rating_page/review_rating_screen.dart';
 import 'package:step_app/screens/drawer_menu/reward%20level/loyalty_program_detail/loyalty_program_detail_screen.dart';
@@ -111,20 +109,6 @@ class Routes {
         binding: DrawerMenuBindings(),
         showCupertinoParallax: true,
         transition: Transition.leftToRight),
-    // GetPage(
-    //   name: RouteName.termConditionScreen,
-    //   page: () => const TermConditionScreen(),
-    //   popGesture: true,
-    //   binding: TermConditionBinding(),
-    //   showCupertinoParallax: true,
-    // ),
-    // GetPage(
-    //   name: RouteName.htmViewScreen,
-    //   page: () => HtmlViewScreen(),
-    //   popGesture: true,
-    //   binding: HtmlViewBinding(),
-    //   showCupertinoParallax: true,
-    // ),
 
     GetPage(
       name: RouteName.termConditionSignupWebViewScreen,
@@ -208,20 +192,6 @@ class Routes {
       binding: WithdrawBindings(),
       showCupertinoParallax: true,
     ),
-    // GetPage(
-    //   name: RouteName.depositScreen,
-    //   page: () => DepositScreen(),
-    //   popGesture: true,
-    //   binding: DepositBindings(),
-    //   showCupertinoParallax: true,
-    // ),
-    // GetPage(
-    //   name: RouteName.privacyPolicyScreen,
-    //   page: () => const PrivacyPolicyScreen(),
-    //   popGesture: true,
-    //   // binding: LoginBinding(),
-    //   showCupertinoParallax: true,
-    // ),
     GetPage(
       name: RouteName.referralSystemScreen,
       page: () => ReferralSystemScreen(),
@@ -244,13 +214,6 @@ class Routes {
       showCupertinoParallax: true,
     ),
     GetPage(
-      name: RouteName.helpAndSupportScreen,
-      page: () => const HelpAndSupportScreen(),
-      popGesture: true,
-      binding: HelpSupportBinding(),
-      showCupertinoParallax: true,
-    ),
-    GetPage(
       name: RouteName.nftDetailScreen,
       page: () => NFTDetailScreen(),
       popGesture: true,
@@ -264,13 +227,7 @@ class Routes {
       binding: WalletBinding(),
       showCupertinoParallax: true,
     ),
-    // GetPage(
-    //   name: RouteName.claimRewardScreen,
-    //   page: () => ClaimRewardScreen(),
-    //   popGesture: true,
-    //   binding: ClaimRewardBindings(),
-    //   showCupertinoParallax: true,
-    // ),
+
     GetPage(
       name: RouteName.stepRewardHistory,
       page: () => StepRewardHistoryScreen(),
@@ -299,22 +256,7 @@ class Routes {
       binding: ForecastBindings(),
       showCupertinoParallax: true,
     ),
-    
-    // GetPage(
-    //   name: RouteName.doctorsPanel,
-    //   page: () => DoctorsPanelScreen(),
-    //   popGesture: true,
-    // ),
-    // GetPage(
-    //   name: RouteName.consultDietition,
-    //   page: () => ConsultDietitionScreen(),
-    //   popGesture: true,
-    // ),
-    // GetPage(
-    //   name: RouteName.buyYourFitnessAccessories,
-    //   page: () => BuyYouFitnessScreen(),
-    //   popGesture: true,
-    // ),
+
     GetPage(
       name: RouteName.ticketRaiseScreen,
       page: () => TicketRaiseScreen(),
@@ -344,24 +286,13 @@ class Routes {
       binding: ChangePasswordBindings(),
       popGesture: true,
     ),
-    // GetPage(
-    //   name: RouteName.emailEnterForVerifyScreen,
-    //   page: () => EmailEnterForVerifyScreen(),
-    //   binding: EmailEnterForVerifyBindings(),
-    //   popGesture: true,
-    // ),
+
     GetPage(
       name: RouteName.otpEnterForVerifyScreen,
       page: () => OtpEnterForVerifyScreen(),
       binding: OtpEnterForVerifyBindings(),
       popGesture: true,
     ),
-
-    // GetPage(
-    //   name: RouteName.subscriptionTermConditionScreen,
-    //   page: () => SubscriptionTermConditionScreen(),
-    //   popGesture: true,
-    // ),
 
     GetPage(
       name: RouteName.subscriptionTermConditionScreen,
@@ -493,23 +424,6 @@ class Routes {
     return await Get.toNamed(RouteName.splashScreen);
   }
 
-  // static Future<void> loginAndroidScreen() async {
-  //   return await Get.offAllNamed(RouteName.loginAndroidScreen);
-  // }
-
-  // static Future<void> signUpAndroidScreen(String walletAddress) async {
-  //   return await Get.toNamed(RouteName.signUpAndroidScreen,
-  //       arguments: {"walletAddress": walletAddress});
-  // }
-
-  // static Future<void> loginIosScreen() async {
-  //   return await Get.toNamed(RouteName.loginIosScreen);
-  // }
-
-  // static Future<void> signUpIosScreen() async {
-  //   return await Get.toNamed(RouteName.signUpIosScreen);
-  // }
-
   static Future<void> selectCountryScreen() async {
     return await Get.toNamed(RouteName.selectCountryScreen);
   }
@@ -531,10 +445,6 @@ class Routes {
     return await Get.toNamed(RouteName.drawerMenuScreen);
   }
 
-  // static Future<void> termConditionScreen() async {
-  //   return await Get.toNamed(RouteName.termConditionScreen);
-  // }
-
   static Future<void> howItWorkScreen() async {
     return await Get.toNamed(RouteName.howItWorkScreen);
   }
@@ -548,10 +458,6 @@ class Routes {
         arguments: {"date": date});
   }
 
-  // static Future<void> privacyPolicyScreen() async {
-  //   return await Get.toNamed(RouteName.privacyPolicyScreen);
-  // }
-
   static Future<void> referralSystemScreen() async {
     return await Get.toNamed(RouteName.referralSystemScreen);
   }
@@ -563,14 +469,6 @@ class Routes {
   static Future<void> editProfileScreen() async {
     return await Get.toNamed(RouteName.editProfileScreen);
   }
-
-  // static Future<void> helpAndSupportScreen() async {
-  //   return await Get.toNamed(RouteName.helpAndSupportScreen);
-  // }
-
-  // static Future<void> htmViewScreen() async {
-  //   return await Get.toNamed(RouteName.htmViewScreen);
-  // }
 
   static Future<void> termConditionSignupWebViewScreen() async {
     return await Get.toNamed(RouteName.termConditionSignupWebViewScreen);
@@ -612,17 +510,11 @@ class Routes {
     });
   }
 
-  // static Future<void> depositScreen() async {
-  //   return await Get.toNamed(RouteName.depositScreen);
-  // }
+
 
   static Future<void> withdrawScreen() async {
     return await Get.toNamed(RouteName.withdrawScreen);
   }
-
-  // static Future<void> claimRewardScreen() async {
-  //   return await Get.toNamed(RouteName.claimRewardScreen);
-  // }
 
   static Future<void> stepRewardHistory() async {
     return await Get.toNamed(RouteName.stepRewardHistory);
@@ -635,10 +527,6 @@ class Routes {
   static Future<void> forecast() async {
     return await Get.toNamed(RouteName.forecast);
   }
-
-  // static Future<void> community() async {
-  //   return await Get.toNamed(RouteName.community);
-  // }
 
   static Future<void> ticketRaiseScreen() async {
     return await Get.toNamed(RouteName.ticketRaiseScreen);
