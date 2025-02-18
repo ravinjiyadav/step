@@ -48,7 +48,9 @@ class _MatchingBonusScreenState extends State<MatchingBonusScreen> {
                           Container(
                             alignment: Alignment.center,
                             child: Image.asset(ImageUtility.matchingBonus,
-                                width: MediaQuery.of(context).size.width),
+                                width: MediaQuery.of(context).size.width,
+                              fit: BoxFit.contain,
+                            ),
                           ),
                           SizedBox(
                             height: 24.h,
