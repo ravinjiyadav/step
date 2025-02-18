@@ -16,8 +16,7 @@ class ImageUtility {
   static const String detailBgImage = 'assets/images/detail_bg_image.png';
   static const String forecastImage = 'assets/images/Forecast.png';
   static const String noDataImage = 'assets/icons/no_data.png';
-  static const String walletBackgroundImage =
-      'assets/images/wallet_background_image.png';
+  static const String walletBg = 'assets/images/wallet_bg.png';
   static const String withdrawImage = 'assets/images/withdraw_image.png';
   static const String defaultNotificationImg = 'assets/images/default_notification_img.png';
   // Icons
