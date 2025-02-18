@@ -192,20 +192,6 @@ class Routes {
       binding: WithdrawBindings(),
       showCupertinoParallax: true,
     ),
-    // GetPage(
-    //   name: RouteName.depositScreen,
-    //   page: () => DepositScreen(),
-    //   popGesture: true,
-    //   binding: DepositBindings(),
-    //   showCupertinoParallax: true,
-    // ),
-    // GetPage(
-    //   name: RouteName.privacyPolicyScreen,
-    //   page: () => const PrivacyPolicyScreen(),
-    //   popGesture: true,
-    //   // binding: LoginBinding(),
-    //   showCupertinoParallax: true,
-    // ),
     GetPage(
       name: RouteName.referralSystemScreen,
       page: () => ReferralSystemScreen(),
@@ -241,13 +227,7 @@ class Routes {
       binding: WalletBinding(),
       showCupertinoParallax: true,
     ),
-    // GetPage(
-    //   name: RouteName.claimRewardScreen,
-    //   page: () => ClaimRewardScreen(),
-    //   popGesture: true,
-    //   binding: ClaimRewardBindings(),
-    //   showCupertinoParallax: true,
-    // ),
+
     GetPage(
       name: RouteName.stepRewardHistory,
       page: () => StepRewardHistoryScreen(),
@@ -277,21 +257,6 @@ class Routes {
       showCupertinoParallax: true,
     ),
 
-    // GetPage(
-    //   name: RouteName.doctorsPanel,
-    //   page: () => DoctorsPanelScreen(),
-    //   popGesture: true,
-    // ),
-    // GetPage(
-    //   name: RouteName.consultDietition,
-    //   page: () => ConsultDietitionScreen(),
-    //   popGesture: true,
-    // ),
-    // GetPage(
-    //   name: RouteName.buyYourFitnessAccessories,
-    //   page: () => BuyYouFitnessScreen(),
-    //   popGesture: true,
-    // ),
     GetPage(
       name: RouteName.ticketRaiseScreen,
       page: () => TicketRaiseScreen(),
@@ -321,24 +286,13 @@ class Routes {
       binding: ChangePasswordBindings(),
       popGesture: true,
     ),
-    // GetPage(
-    //   name: RouteName.emailEnterForVerifyScreen,
-    //   page: () => EmailEnterForVerifyScreen(),
-    //   binding: EmailEnterForVerifyBindings(),
-    //   popGesture: true,
-    // ),
+
     GetPage(
       name: RouteName.otpEnterForVerifyScreen,
       page: () => OtpEnterForVerifyScreen(),
       binding: OtpEnterForVerifyBindings(),
       popGesture: true,
     ),
-
-    // GetPage(
-    //   name: RouteName.subscriptionTermConditionScreen,
-    //   page: () => SubscriptionTermConditionScreen(),
-    //   popGesture: true,
-    // ),
 
     GetPage(
       name: RouteName.subscriptionTermConditionScreen,
@@ -470,23 +424,6 @@ class Routes {
     return await Get.toNamed(RouteName.splashScreen);
   }
 
-  // static Future<void> loginAndroidScreen() async {
-  //   return await Get.offAllNamed(RouteName.loginAndroidScreen);
-  // }
-
-  // static Future<void> signUpAndroidScreen(String walletAddress) async {
-  //   return await Get.toNamed(RouteName.signUpAndroidScreen,
-  //       arguments: {"walletAddress": walletAddress});
-  // }
-
-  // static Future<void> loginIosScreen() async {
-  //   return await Get.toNamed(RouteName.loginIosScreen);
-  // }
-
-  // static Future<void> signUpIosScreen() async {
-  //   return await Get.toNamed(RouteName.signUpIosScreen);
-  // }
-
   static Future<void> selectCountryScreen() async {
     return await Get.toNamed(RouteName.selectCountryScreen);
   }
@@ -573,17 +510,11 @@ class Routes {
     });
   }
 
-  // static Future<void> depositScreen() async {
-  //   return await Get.toNamed(RouteName.depositScreen);
-  // }
+
 
   static Future<void> withdrawScreen() async {
     return await Get.toNamed(RouteName.withdrawScreen);
   }
-
-  // static Future<void> claimRewardScreen() async {
-  //   return await Get.toNamed(RouteName.claimRewardScreen);
-  // }
 
   static Future<void> stepRewardHistory() async {
     return await Get.toNamed(RouteName.stepRewardHistory);
@@ -596,10 +527,6 @@ class Routes {
   static Future<void> forecast() async {
     return await Get.toNamed(RouteName.forecast);
   }
-
-  // static Future<void> community() async {
-  //   return await Get.toNamed(RouteName.community);
-  // }
 
   static Future<void> ticketRaiseScreen() async {
     return await Get.toNamed(RouteName.ticketRaiseScreen);
