@@ -5,7 +5,7 @@ import 'package:step_app/networking/network_calls.dart';
 import 'package:step_app/networking/uitil_function.dart';
 import 'package:step_app/screens/drawer_menu/wallet/wallet_controller.dart';
 import 'package:step_app/user_controller/user_controller.dart';
-import 'package:step_app/utilities/common_method.dart';
+import 'package:step_app/utilities/app_notifier.dart';
 import 'package:step_app/utilities/const_funtions.dart';
 import '../../../models/dropdown_model.dart';
 import '../../../networking/common_show_dialogs.dart';
@@ -128,8 +128,9 @@ class WithdrawController extends GetxController {
 
     if (apiPeramDouble(amountcontroller.text) >
         apiPeramDouble(balanceAvaliable.value)) {
-      CommonMethod.showSuccessToast(
-          msg: "Insufficient funds in your Wallet", isSuccess: false);
+      // CommonMethod.showSuccessToast(
+      //     msg: "Insufficient funds in your Wallet", isSuccess: false);
+      AppNotifier.showErrorSnackBar(message: "Insufficient funds in your Wallet");
       return;
     }
 
@@ -147,7 +148,8 @@ class WithdrawController extends GetxController {
     final Map res = await NetworkCalls.addWithdrawRequest(rawData);
 
     if (res["success"]) {
-      CommonMethod.showSuccessToast(msg: res["msg"] ?? "");
+      // CommonMethod.showSuccessToast(msg: res["msg"] ?? "");
+      AppNotifier.showSuccessSnackBar(message: res["msg"] ?? "");
 
       resetVariable();
 

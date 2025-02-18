@@ -12,6 +12,7 @@ import 'package:step_app/screens/bottomNavigation/dashboard/widgets/step_progres
 import 'package:step_app/screens/bottomNavigation/dashboard/widgets/timer_widget.dart';
 import 'package:step_app/screens/drawer_menu/edit_profile/edit_profile_controller.dart';
 import 'package:step_app/user_controller/user_controller.dart';
+import 'package:step_app/utilities/app_notifier.dart';
 import 'package:step_app/utilities/color_utility.dart';
 import 'package:step_app/utilities/common_method.dart';
 import 'package:step_app/utilities/const_funtions.dart';
@@ -21,7 +22,6 @@ import 'package:step_app/utilities/style_utility.dart';
 import 'package:step_app/widgets/buttons/button.dart';
 import 'package:step_app/widgets/buttons/custom_button.dart';
 import 'package:step_app/widgets/no_data_found.dart';
-import 'package:step_app/widgets/snakbar_toast.dart';
 
 import 'dashboard_controller.dart';
 
@@ -191,14 +191,21 @@ class _DashBoardScreenState extends State<DashBoardScreen> {
                                                               context);
                                                         });
                                                       } else {
-                                                        showToast(
-                                                            "Go to Your App Setting and allow physical activity permission to start walk.");
+                                                        AppNotifier
+                                                            .showErrorSnackBar(
+                                                                message:
+                                                                    "Go to Your App Setting and allow physical activity permission to start walk.");
+                                                        // showToast(
+                                                        //     "Go to Your App Setting and allow physical activity permission to start walk.");
                                                       }
 
                                                       setState(() {});
                                                     } else {
-                                                      showToast(
-                                                          "Now, you can't begin the walk; the time is over for today.");
+                                                      AppNotifier.showErrorSnackBar(
+                                                          message:
+                                                              "Now, you can't begin the walk; the time is over for today.");
+                                                      // showToast(
+                                                      //     "Now, you can't begin the walk; the time is over for today.");
                                                     }
                                                   });
                                                 },

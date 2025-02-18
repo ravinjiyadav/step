@@ -12,7 +12,7 @@ import 'package:step_app/screens/drawer_menu/drawer_menu_screen/check_free_user_
 import 'package:step_app/screens/drawer_menu/matching_bonus/business_expiry/business_model.dart';
 import 'package:step_app/screens/drawer_menu/reward%20level/loyalty_program_detail/loyalty_program_detail_model.dart';
 import 'package:step_app/user_controller/user_controller.dart';
-import 'package:step_app/utilities/common_method.dart';
+import 'package:step_app/utilities/app_notifier.dart';
 import 'package:step_app/utilities/const_funtions.dart';
 import 'package:step_app/utilities/enum.dart';
 import 'dio_api.dart';
@@ -28,8 +28,9 @@ class NetworkCalls {
     if (res.statusCode == 403 && isSessionExpire == false) {
       isSessionExpire = true;
 
-      CommonMethod.showSuccessToast(
-          msg: "Session Expire code ${res.statusCode}", isSuccess: false);
+      // CommonMethod.showSuccessToast(
+      //     msg: "Session Expire code ${res.statusCode}", isSuccess: false);
+      AppNotifier.showErrorSnackBar(message: "Session Expire code ${res.statusCode}");
       _userController.userLogout('Session Expired', isfcmApiRun: false);
       await Future.delayed(Duration(seconds: 100));
       isSessionExpire = false;

@@ -9,6 +9,7 @@ import 'package:step_app/routes/app_routes.dart';
 import 'package:step_app/user_controller/crypto_controller.dart';
 import 'package:step_app/user_controller/encrypt_hash.dart';
 import 'package:step_app/user_controller/user_controller.dart';
+import 'package:step_app/utilities/app_notifier.dart';
 import 'package:step_app/utilities/common_method.dart';
 import 'package:step_app/utilities/const_funtions.dart';
 import 'package:step_app/utilities/shared_preference.dart';
@@ -127,7 +128,8 @@ class LoginController extends GetxController {
         await cryptoPaymentController.metamaskConnect(isLoadingMeta);
 
     if (metamaskAddress == null) {
-      CommonMethod.showSuccessToast(msg: "Please Re-connect", isSuccess: false);
+      // CommonMethod.showSuccessToast(msg: "Please Re-connect", isSuccess: false);
+     AppNotifier.showErrorSnackBar(message: "Please Re-connect");
       isLoadingMeta.value = false;
       return;
     }
@@ -165,7 +167,8 @@ class LoginController extends GetxController {
         return;
       }
 
-      CommonMethod.showSuccessToast(msg: "Successfully logged in");
+      // CommonMethod.showSuccessToast(msg: "Successfully logged in");
+      AppNotifier.showSuccessSnackBar(message: "Successfully logged in");
 
       Routes.bottomBarScreen();
       resetVariable();

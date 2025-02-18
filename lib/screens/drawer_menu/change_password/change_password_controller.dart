@@ -2,6 +2,7 @@
 
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
+import 'package:step_app/utilities/app_notifier.dart';
 import '../../../../networking/network_calls.dart';
 import '../../../../utilities/common_method.dart';
 import '../../../../utilities/const_funtions.dart';
@@ -31,7 +32,8 @@ class ChangePasswordController extends GetxController {
     final Map res = await NetworkCalls.changepassword(rawData);
 
     if (res["success"]) {
-      CommonMethod.showSuccessToast(msg: res["msg"] ?? "");
+      // CommonMethod.showSuccessToast(msg: res["msg"] ?? "");
+      AppNotifier.showSuccessSnackBar(message:res["msg"] ?? "" );
       resetVariable();
       // Get.back();
       // Get.back();

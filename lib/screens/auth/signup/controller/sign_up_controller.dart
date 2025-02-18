@@ -7,6 +7,7 @@ import 'package:step_app/networking/network_calls.dart';
 import 'package:step_app/routes/route_name.dart';
 import 'package:step_app/screens/auth/signup/controller/signup_email_controller.dart';
 import 'package:step_app/screens/auth/signup/controller/signup_mobile_controller.dart';
+import 'package:step_app/utilities/app_notifier.dart';
 import 'package:step_app/utilities/common_method.dart';
 import 'package:step_app/utilities/const_funtions.dart';
 
@@ -80,7 +81,8 @@ class SignUpController extends GetxController {
       if (res["is_popup_show"] ?? false == true) {
         showDialogForFreeSignup(res["title"] ?? "", res["description"] ?? "");
       } else {
-        CommonMethod.showSuccessToast(msg: res["msg"] ?? "");
+        // CommonMethod.showSuccessToast(msg: res["msg"] ?? "");
+        AppNotifier.showSuccessSnackBar(message: res["msg"] ?? "");
         Get.offAllNamed(RouteName.loginScreen);
       }
 

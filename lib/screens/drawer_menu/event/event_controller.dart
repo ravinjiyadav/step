@@ -9,6 +9,7 @@ import 'package:step_app/networking/dio_api.dart';
 import 'package:step_app/networking/network_calls.dart';
 import 'package:step_app/screens/bottomNavigation/ldp_module/ldp_qualify_dialog.dart';
 import 'package:step_app/user_controller/user_controller.dart';
+import 'package:step_app/utilities/app_notifier.dart';
 import 'package:step_app/utilities/common_method.dart';
 import 'package:step_app/utilities/const_funtions.dart';
 import 'package:step_app/utilities/enum.dart';
@@ -152,7 +153,8 @@ class EventController extends GetxController {
       Navigator.of(Get.context!).pop();
       await Future.delayed(const Duration(milliseconds: 200));
 
-      CommonMethod.showSuccessToast(msg: res["msg"] ?? "");
+      // CommonMethod.showSuccessToast(msg: res["msg"] ?? "");
+      AppNotifier.showSuccessSnackBar(message:res["msg"] ?? "" );
       resetLdp1DialogVariables();
 
       await getLdpOneQualifireDataApi();
@@ -305,7 +307,8 @@ class EventController extends GetxController {
     if (res["success"]) {
       Navigator.of(Get.context!).pop();
       await Future.delayed(const Duration(milliseconds: 200));
-      CommonMethod.showSuccessToast(msg: res["msg"] ?? "");
+      // CommonMethod.showSuccessToast(msg: res["msg"] ?? "");
+      AppNotifier.showSuccessSnackBar(message: res["msg"] ?? "");
 
       resetLdp2DialogVariables();
 

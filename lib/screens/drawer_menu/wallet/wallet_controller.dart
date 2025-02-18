@@ -7,7 +7,7 @@ import 'package:step_app/networking/network_calls.dart';
 import 'package:step_app/user_controller/crypto_controller.dart';
 import 'package:step_app/user_controller/encrypt_hash.dart';
 import 'package:step_app/user_controller/user_controller.dart';
-import 'package:step_app/utilities/common_method.dart';
+import 'package:step_app/utilities/app_notifier.dart';
 import '../../../networking/common_show_dialogs.dart';
 
 class WalletController extends GetxController {
@@ -79,7 +79,8 @@ class WalletController extends GetxController {
 
     final Map res = await NetworkCalls.transfertomainwallet();
     if (res["success"]) {
-      CommonMethod.showSuccessToast(msg: res["msg"] ?? "");
+      // CommonMethod.showSuccessToast(msg: res["msg"] ?? "");
+      AppNotifier.showSuccessSnackBar(message:res["msg"] ?? "" );
       getWalletStaticsApi();
     } else {
       showdialogApiError(res["msg"] ?? "");
@@ -98,7 +99,8 @@ class WalletController extends GetxController {
         await cryptoPaymentController.metamaskConnect(isLoadingMeta);
 
     if (metamaskAddress == null) {
-      CommonMethod.showSuccessToast(msg: "Please Re-connect", isSuccess: false);
+      // CommonMethod.showSuccessToast(msg: "Please Re-connect", isSuccess: false);
+AppNotifier.showErrorSnackBar(message:"Please Re-connect");
       isLoadingMeta.value = false;
       //  Get.back();
       return;
@@ -117,7 +119,8 @@ class WalletController extends GetxController {
     final Map res = await NetworkCalls.addressUpdate(rawData);
 
     if (res["success"]) {
-      CommonMethod.showSuccessToast(msg: res["msg"] ?? "");
+      // CommonMethod.showSuccessToast(msg: res["msg"] ?? "");
+      AppNotifier.showSuccessSnackBar(message:res["msg"] ?? "" );
       final UserController userController = Get.find();
       await userController.setOnConnectWallet(metamaskAddress);
     } else {

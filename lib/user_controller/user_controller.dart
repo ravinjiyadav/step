@@ -8,7 +8,7 @@ import 'package:step_app/routes/app_routes.dart';
 import 'package:step_app/routes/route_name.dart';
 import 'package:step_app/screens/bottomNavigation/dashboard/dashboard_screen.dart';
 import 'package:step_app/user_controller/user_model.dart';
-import 'package:step_app/utilities/common_method.dart';
+import 'package:step_app/utilities/app_notifier.dart';
 
 class UserController extends GetxController {
   final Rx<UserModel> userData = UserModel().obs;
@@ -122,7 +122,8 @@ class UserController extends GetxController {
     // Routes.loginAndroidScreen(); // login
     Get.offAllNamed(RouteName.loginScreen); //p2
     if (isTostShow) {
-      CommonMethod.showSuccessToast(msg: msg, isSuccess: false);
+      // CommonMethod.showSuccessToast(msg: msg, isSuccess: false);
+      AppNotifier.showErrorSnackBar(message:msg);
     }
   }
 }

@@ -6,6 +6,7 @@ import 'package:step_app/networking/network_calls.dart';
 import 'package:step_app/routes/app_routes.dart';
 import 'package:step_app/screens/auth/signup/model/signup_email_model.dart';
 import 'package:step_app/screens/auth/signup/model/signup_email_otp_model.dart';
+import 'package:step_app/utilities/app_notifier.dart';
 import 'package:step_app/utilities/common_method.dart';
 import 'package:step_app/utilities/const_funtions.dart';
 
@@ -66,7 +67,8 @@ class SignupEmailController extends GetxController {
     if (res["success"]==true) {
       emailDataModel.value = SignupEmailModel.fromJson(res);
       update();
-      CommonMethod.showSuccessToast(msg: res["msg"] ?? "");
+      // CommonMethod.showSuccessToast(msg: res["msg"] ?? "");
+      AppNotifier.showSuccessSnackBar(message: res["msg"] ?? "");
       Routes.signupEmailOTPScreen();
     } else {
       showdialogApiError(res["msg"]);
@@ -92,7 +94,8 @@ class SignupEmailController extends GetxController {
     if (res["success"] == true) {
       emailOTPDataModel.value = SignupEmailOTPModel.fromJson(res);
       update();
-      CommonMethod.showSuccessToast(msg: res["msg"] ?? "");
+      // CommonMethod.showSuccessToast(msg: res["msg"] ?? "");
+      AppNotifier.showSuccessSnackBar(message: res["msg"] ?? "");
       Routes.signupMobileFieldScreen();
       emailOTPController.text = '';
     } else {
@@ -113,7 +116,8 @@ class SignupEmailController extends GetxController {
     if (res["success"]==true) {
       emailDataModel.value = SignupEmailModel.fromJson(res);
       update();
-      CommonMethod.showSuccessToast(msg: res["msg"] ?? "");
+      // CommonMethod.showSuccessToast(msg: res["msg"] ?? "");
+      AppNotifier.showSuccessSnackBar(message:res["msg"] ?? "" );
     } else {
       showdialogApiError(res["msg"]);
     }

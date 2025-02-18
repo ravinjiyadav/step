@@ -6,6 +6,7 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
 import 'package:step_app/models/deposit_model.dart';
 import 'package:step_app/screens/drawer_menu/deposit/deposit_controller.dart';
+import 'package:step_app/utilities/app_notifier.dart';
 import 'package:step_app/utilities/color_utility.dart';
 import 'package:step_app/utilities/const_funtions.dart';
 import 'package:step_app/utilities/enum.dart';
@@ -14,7 +15,6 @@ import 'package:step_app/utilities/text_size_utility.dart';
 import 'package:step_app/utilities/textfield.dart';
 import 'package:step_app/widgets/buttons/custom_button.dart';
 import 'package:step_app/widgets/no_data_found.dart';
-import 'package:step_app/widgets/snakbar_toast.dart';
 import 'package:step_app/widgets/textfield/validations_field.dart';
 
 Widget depositContainer(DepositController controller) {
@@ -298,8 +298,9 @@ Widget depositHistory(DepositController controller) {
                                             await Clipboard.setData(
                                                 ClipboardData(
                                                     text: data.txHash));
-                                            showToast("Copied ${data.txHash}",
-                                                color: Colors.green);
+                                            // showToast("Copied ${data.txHash}",
+                                            //     color: Colors.green);
+                                            AppNotifier.showSuccessSnackBar(message:"Copied ${data.txHash}");
                                             // copied successfully
                                           },
                                           child: Icon(
@@ -401,9 +402,10 @@ Widget depositHistory(DepositController controller) {
                                             await Clipboard.setData(
                                                 ClipboardData(
                                                     text: data.walletAddress));
-                                            showToast(
-                                                "Copied ${data.walletAddress}",
-                                                color: Colors.green);
+                                            // showToast(
+                                            //     "Copied ${data.walletAddress}",
+                                            //     color: Colors.green);
+                                            AppNotifier.showSuccessSnackBar(message:"Copied ${data.walletAddress}");
                                             // copied successfully
                                           },
                                           child: Icon(

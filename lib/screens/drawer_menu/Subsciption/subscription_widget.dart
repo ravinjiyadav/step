@@ -9,6 +9,7 @@ import 'package:step_app/models/my_subscription_plan.dart';
 import 'package:step_app/networking/dio_api.dart';
 import 'package:step_app/routes/app_routes.dart';
 import 'package:step_app/screens/drawer_menu/Subsciption/subscription_controller.dart';
+import 'package:step_app/utilities/app_notifier.dart';
 import 'package:step_app/utilities/color_utility.dart';
 import 'package:step_app/utilities/const_funtions.dart';
 import 'package:step_app/utilities/enum.dart';
@@ -16,7 +17,6 @@ import 'package:step_app/utilities/style_utility.dart';
 import 'package:step_app/utilities/text_size_utility.dart';
 import 'package:step_app/widgets/buttons/custom_button.dart';
 import 'package:step_app/widgets/no_data_found.dart';
-import 'package:step_app/widgets/snakbar_toast.dart';
 
 Widget subscriptionWidget(
     SubscriptionController controller, List<MyplanSubscription> packageList) {
@@ -50,8 +50,8 @@ Widget subscriptionWidget(
                                   AppLogger.logD("Tapped");
                                   await Clipboard.setData(
                                       ClipboardData(text: "StepMint.io"));
-                                  showToast("Copied StepMint.io",
-                                      color: Colors.green);
+                                  AppNotifier.showSuccessSnackBar(
+                                      message: "Copied StepMint.io");
                                 },
                             ),
                             TextSpan(
@@ -144,10 +144,10 @@ Widget subscriptionWidget(
                                                       ColorUtility.colorFC2E2E
                                                           .withOpacity(0.50),
                                                     ])
-                                                  :  LinearGradient(
-                                                     // colors: ColorUtility.blueGradientColor
-                                                      colors: ColorUtility.greenButtonColor
-                                          )),
+                                                  : LinearGradient(
+                                                      // colors: ColorUtility.blueGradientColor
+                                                      colors: ColorUtility
+                                                          .greenButtonColor)),
                                       child: Text(
                                         mySubscriptionModel.isRenewed == true
                                             ? "Renewed"
@@ -371,7 +371,10 @@ Widget subscriptionWidget(
                                                 ? "${mySubscriptionModel.rewardPercent} MNT"
                                                 : "upto ${mySubscriptionModel.rewardPercent}%"),
 
-                                        mySubscriptionModel.freeSignup && mySubscriptionModel.loyaltyBonusPercent != "0.00%"
+                                        mySubscriptionModel.freeSignup &&
+                                                mySubscriptionModel
+                                                        .loyaltyBonusPercent !=
+                                                    "0.00%"
                                             ? Padding(
                                                 padding:
                                                     EdgeInsets.only(top: 8.h),
@@ -592,8 +595,10 @@ Widget commanDataContainerSubscription(String firstText, String secondText,
                           onTap: () async {
                             await Clipboard.setData(
                                 ClipboardData(text: secondText));
-                            showToast("Copied $secondText",
-                                color: Colors.green);
+                            // showToast("Copied $secondText",
+                            //     color: Colors.green);
+                            AppNotifier.showSuccessSnackBar(
+                                      message:"Copied $secondText");
                             // copied successfully
                           },
                           child: Icon(
@@ -631,7 +636,8 @@ Widget noteSubscriptionText(
               child: InkWell(
                 onTap: () async {
                   await Clipboard.setData(ClipboardData(text: address));
-                  showToast("Copied $address", color: Colors.green);
+                  // showToast("Copied $address", color: Colors.green);
+                  AppNotifier.showSuccessSnackBar(message: "Copied $address");
                 },
                 child: Padding(
                   padding: const EdgeInsets.symmetric(horizontal: 2.0),
