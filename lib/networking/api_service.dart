@@ -2,6 +2,7 @@
 import 'dart:convert';
 import 'package:dio/dio.dart';
 import 'package:get/instance_manager.dart';
+import 'package:step_app/logger/app_logger.dart';
 import 'package:step_app/networking/connectivity_plus/connectivity_plus_controller.dart';
 import 'package:step_app/screens/bottomNavigation/dashboard/model/dashboard_data_model.dart';
 import 'package:step_app/screens/bottomNavigation/dashboard/model/start_walk_model.dart';
@@ -12,7 +13,6 @@ import 'package:step_app/screens/drawer_menu/community_reward/business_expiry/bu
 import 'package:step_app/screens/drawer_menu/reward%20level/loyalty_program_detail/loyalty_program_detail_model.dart';
 import 'package:step_app/user_controller/user_controller.dart';
 import 'package:step_app/utilities/app_notifier.dart';
-import 'package:step_app/utilities/const_funtions.dart';
 import 'package:step_app/utilities/enum.dart';
 import 'api_end_point.dart';
 
@@ -38,7 +38,6 @@ class ApiService {
   }
 
   static Dio? _dio;
-
 
   static Dio? getDioInstance() {
     try {
@@ -113,7 +112,7 @@ class ApiService {
           "msg": "Please check your internet connection and try again later.",
         };
       }
-    //  final Dio? dio = ApiEndPoint.getDioInstance();
+      //  final Dio? dio = ApiEndPoint.getDioInstance();
       final Dio? dio = getDioInstance();
       await Future.delayed(Duration(milliseconds: 50));
 
@@ -161,12 +160,12 @@ class ApiService {
       String apiTypeString = getApiType(apiType);
 
       if (isPrint) {
-        printDebugCustom(
+        AppLogger.logD(
             '$apiTypeString jwt token ==>${_userController.userData.value.jwtToken}');
-        printDebugCustom(
+        AppLogger.logD(
             '$apiTypeString api path ===> ${ApiEndPoint.baseURL1}$path, peram ==> $perms, queryParam ==> $queryParam , response ===> ${response.data}');
       } else {
-        printDebugCustom(
+        AppLogger.logD(
             '$apiTypeString api run in loop path ===> ${ApiEndPoint.baseURL1}$path,');
       }
 

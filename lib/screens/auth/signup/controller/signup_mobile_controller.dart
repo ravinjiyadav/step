@@ -116,7 +116,7 @@ class SignupMobileController extends GetxController {
       "phone": phoneNumberController.text.trim(),
       "countryCode": countryCode
     };
-    printDebugCustom('resendOtp==>$rawData');
+    AppLogger.logD('resendOtp==>$rawData');
     final Map res = await ApiService.signUpPhoneNumberVerifyApi(rawData);
     if (res["success"]) {
       mobileDataModel.value = SignupMobileModel.fromJson(res);

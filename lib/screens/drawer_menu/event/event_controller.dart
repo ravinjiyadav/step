@@ -346,30 +346,30 @@ class EventController extends GetxController {
 
     String base64EncodedFromData = base64StringEncode(formData);
 
-    printDebugCustom('buyRowPerm --->$buyRowPerm');
-    printDebugCustom('From data  --->$formData');
+    AppLogger.logD('buyRowPerm --->$buyRowPerm');
+    AppLogger.logD('From data  --->$formData');
 
     if (lDPType == LDPType.ldp1) {
-      printDebugCustom('LDP1 Flow');
-      printDebugCustom(
+      AppLogger.logD('LDP1 Flow');
+      AppLogger.logD(
           'isAttending from Api  --->${ldpOneQualifyUserModel.value.isAttending}');
       //  String buyUrl = '${DioAPI.lDP1BaseUrlMetamaskq}$base64Encoded';
 
       String buyUrl =
           '${ApiEndPoint.lDP1BaseUrlMetamaskq}$base64Encoded&formdata=$base64EncodedFromData';
 
-      printDebugCustom('buyUrl is --->$buyUrl');
+      AppLogger.logD('buyUrl is --->$buyUrl');
       launchUrlMetamask(buyUrl);
       //  isLoading1.value = false;
       Navigator.pop(Get.context!);
     } else if (lDPType == LDPType.ldp2) {
-      printDebugCustom('LDP2 Flow');
-      printDebugCustom(
+      AppLogger.logD('LDP2 Flow');
+      AppLogger.logD(
           'isAttending from Api  --->${ldpTwoQualifyUserModel.value.isAttending}');
       String buyUrl =
           '${ApiEndPoint.lDP2BaseUrlMetamaskq}$base64Encoded&formdata=$base64EncodedFromData';
 
-      printDebugCustom('buyUrl is --->$buyUrl');
+      AppLogger.logD('buyUrl is --->$buyUrl');
       launchUrlMetamask(buyUrl);
       //  isLoading1.value = false;
       Navigator.pop(Get.context!);

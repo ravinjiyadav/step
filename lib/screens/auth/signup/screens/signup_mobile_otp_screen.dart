@@ -137,11 +137,11 @@ class _SignupMobileFieldOTPScreenState
                                                 .mobileOTPController.text = pin;
                                           },
                                           onCompleted: (pin) {
-                                            printDebugCustom(
+                                            AppLogger.logD(
                                                 'onCompleted: $pin');
                                           },
                                           onChanged: (value) {
-                                            printDebugCustom(
+                                            AppLogger.logD(
                                                 'onChanged: $value');
                                           },
                                           focusedPinTheme: defaultPinTheme

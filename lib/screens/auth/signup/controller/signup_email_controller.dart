@@ -1,6 +1,7 @@
 import 'dart:async';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
+import 'package:step_app/logger/app_logger.dart';
 import 'package:step_app/networking/common_show_dialogs.dart';
 import 'package:step_app/networking/api_service.dart';
 import 'package:step_app/routes/app_routes.dart';
@@ -60,7 +61,7 @@ class SignupEmailController extends GetxController {
       "email": emailController.text.trim(),
     };
 
-    printDebugCustom('signup raw data==>$rawData');
+    AppLogger.logD('signup raw data==>$rawData');
     final Map res = await ApiService.signUpEmailVerifyApi(rawData);
 
     if (res["success"]==true) {
@@ -110,7 +111,7 @@ class SignupEmailController extends GetxController {
     final Map<String, dynamic> rawData = {
       "email": emailController.text.trim(),
     };
-    printDebugCustom('resendOtp==>$rawData');
+    AppLogger.logD('resendOtp==>$rawData');
     final Map res = await ApiService.signUpEmailVerifyApi(rawData);
     if (res["success"]==true) {
       emailDataModel.value = SignupEmailModel.fromJson(res);

@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
+import 'package:step_app/logger/app_logger.dart';
 import 'package:step_app/models/ticket_raised_history_model.dart';
 import 'package:step_app/networking/api_service.dart';
 import 'package:step_app/networking/uitil_function.dart';
@@ -132,7 +133,7 @@ class TicketRaiseController extends GetxController {
       "image": imagePart,
       "video": videoPart,
     };
-    printDebugCustom('rawData-->$rawData');
+    AppLogger.logD('rawData-->$rawData');
 
     final Map res = await ApiService.generatenewticket(rawData);
 

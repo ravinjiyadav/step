@@ -4,7 +4,6 @@ import 'dart:convert';
 import 'dart:io';
 
 import 'package:cached_network_image/cached_network_image.dart';
-import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
@@ -58,14 +57,6 @@ double heightwithoutAppbar(context) {
 
 BorderRadius borderRadiuscircular(var radius) {
   return BorderRadius.circular(double.parse(radius.toString()));
-}
-
-printDebugCustom(dynamic text) {
-  if (kDebugMode) {
-    // print("printVk --> $text");
-
-    AppLogger.logD("printVk --> $text");
-  }
 }
 
 DecorationImage decorationAssetImage(String assetPath) {
@@ -270,7 +261,7 @@ Future<void> launchUrlMetamask(String url) async {
       await launchUrlString(url, mode: LaunchMode.externalApplication);
     }
   } catch (err) {
-    printDebugCustom('err --->$err');
+    AppLogger.logD('err --->$err');
   }
 }
 
@@ -280,7 +271,7 @@ Future<void> launchUrlBrowser(String url) async {
       await launchUrlString(url);
     }
   } catch (err) {
-    printDebugCustom('err --->$err');
+    AppLogger.logD('err --->$err');
   }
 }
 
@@ -308,11 +299,11 @@ Future<String> deviceNameGet() async {
 
     AndroidDeviceInfo androidInfo = await deviceInfo.androidInfo;
     deviceName = androidInfo.model;
-    printDebugCustom('Running on ${androidInfo.model}'); // e.g. "Moto G (4)"
+    AppLogger.logD('Running on ${androidInfo.model}'); // e.g. "Moto G (4)"
   } else if (Platform.isIOS) {
     IosDeviceInfo iosInfo = await deviceInfo.iosInfo;
     deviceName = iosInfo.utsname.machine;
-    printDebugCustom('Running on ${iosInfo.utsname.machine}'); // e.g. "iPod7,1"
+    AppLogger.logD('Running on ${iosInfo.utsname.machine}'); // e.g. "iPod7,1"
     // iOS-specific code
   }
 

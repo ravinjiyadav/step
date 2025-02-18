@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
+import 'package:step_app/logger/app_logger.dart';
 import 'package:step_app/models/withdraw_model.dart';
 import 'package:step_app/networking/api_service.dart';
 import 'package:step_app/networking/uitil_function.dart';
@@ -50,7 +51,7 @@ class WithdrawController extends GetxController {
                 {"name": "Stepmint Wallet", "value": "2"},
               ];
 
-    printDebugCustom(
+    AppLogger.logD(
         'mainBalance-->${apiPeramNumber(withdrawStatisticsMap.value.mainBalance)} , type list--->$walletTypeList');
 
     List<DropdownModel> dropdownWallatTypeList = <DropdownModel>[];
@@ -106,7 +107,7 @@ class WithdrawController extends GetxController {
     } else {
       balanceAvaliable.value = withdrawStatisticsMap.value.stepBalance;
     }
-    printDebugCustom('getAvalibleBalance-->${balanceAvaliable.value}');
+    AppLogger.logD('getAvalibleBalance-->${balanceAvaliable.value}');
     return balanceAvaliable.value;
   }
 
@@ -182,7 +183,7 @@ class WithdrawController extends GetxController {
       else {
         withdrawApi();
       }
-      printDebugCustom('isEmailVerify-->$isEmailVerify');
+      AppLogger.logD('isEmailVerify-->$isEmailVerify');
     }
   }
 

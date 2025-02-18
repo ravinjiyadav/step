@@ -57,7 +57,7 @@ class SignUpController extends GetxController {
       "confirmPassword": confirmPasswordController.text.trim(),
     };
 
-    printDebugCustom('signup raw data==>$rawData');
+    AppLogger.logD('signup raw data==>$rawData');
     final Map res = await ApiService.signupApi(rawData);
 
     if (res["success"] == true) {

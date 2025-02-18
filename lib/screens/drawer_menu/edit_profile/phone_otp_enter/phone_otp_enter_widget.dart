@@ -3,9 +3,9 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
 import 'package:otp_timer_button/otp_timer_button.dart';
 import 'package:pinput/pinput.dart';
+import 'package:step_app/logger/app_logger.dart';
 import 'package:step_app/screens/drawer_menu/edit_profile/phone_otp_enter/phone_otp_enter_controller.dart';
 import 'package:step_app/utilities/color_utility.dart';
-import 'package:step_app/utilities/const_funtions.dart';
 import 'package:step_app/utilities/style_utility.dart';
 import 'package:step_app/widgets/buttons/button.dart';
 
@@ -22,10 +22,10 @@ Widget enterOtpPhonePinCodeFiledWidget(PhoneNoOtpEnterController controller) {
       controller.otpController.text = pin;
     },
     onCompleted: (pin) {
-      printDebugCustom('onCompleted: $pin');
+      AppLogger.logD('onCompleted: $pin');
     },
     onChanged: (value) {
-      printDebugCustom('onChanged: $value');
+      AppLogger.logD('onChanged: $value');
     },
     focusedPinTheme: defaultPinTheme.copyDecorationWith(
         border: Border.all(color: ColorUtility.colorC8219C, width: 2.0)),
@@ -66,7 +66,7 @@ Widget verifyOtpPhoneNoVerifyBtn(PhoneNoOtpEnterController controller) {
 Widget resentOtpPhoneBtn(PhoneNoOtpEnterController controller) {
   return OtpTimerButton(
     onPressed: () {
-      printDebugCustom('resent btn click');
+      AppLogger.logD('resent btn click');
       // controller.reSendOtpBtnClick();
     },
     buttonType: ButtonType.text_button,

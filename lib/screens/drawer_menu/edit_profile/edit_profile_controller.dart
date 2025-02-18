@@ -132,10 +132,10 @@ class EditProfileController extends GetxController {
           : "updateuser_with_email"
     };
 
-    printDebugCustom('raw data--->$rawData');
+    AppLogger.logD('raw data--->$rawData');
     // printDebugCustom(
     // 'raw data multipartFileProfilePic?.filename--->${multipartFileProfilePic?}');
-    printDebugCustom(
+    AppLogger.logD(
         'raw data multipartFileProfilePic?.filename--->${multipartFileProfilePic?.filename}');
 
     final Map res = await ApiService.updateUserProfileforstepmint(rawData);

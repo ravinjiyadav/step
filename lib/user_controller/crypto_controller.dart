@@ -4,6 +4,7 @@ import 'dart:io';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
+import 'package:step_app/logger/app_logger.dart';
 import 'package:step_app/networking/api_end_point.dart';
 import 'package:step_app/user_controller/user_controller.dart';
 import 'package:step_app/utilities/app_notifier.dart';
@@ -76,7 +77,7 @@ class CryptoController extends GetxController {
       if (Platform.isIOS == true && res == false) {
         showDialogDownloadMetamask();
       }
-      printDebugCustom(res);
+      AppLogger.logD(res);
     } catch (e) {
       showDialogDownloadMetamask();
     }

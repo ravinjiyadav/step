@@ -1,5 +1,5 @@
 import 'package:intl/intl.dart';
-import 'package:step_app/utilities/const_funtions.dart';
+import 'package:step_app/logger/app_logger.dart';
 import 'package:dio/dio.dart' as dio;
 import 'package:mime/mime.dart';
 import 'package:http_parser/http_parser.dart';
@@ -72,7 +72,7 @@ Future<dio.MultipartFile?> getMultiPartFile(String imagePath) async {
         filename: basename(imagePath),
         contentType: MediaType(mediaType[0], mediaType[1]));
   }
-  printDebugCustom(
+  AppLogger.logD(
       'multipartFileProfilePic filename-->${multipartFileProfilePic?.filename}');
   return multipartFileProfilePic;
 }
