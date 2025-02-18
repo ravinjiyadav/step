@@ -3,6 +3,7 @@
 
 // -----------------------------
 import 'package:dio/dio.dart';
+import 'package:step_app/networking/api_config.dart';
 
 class DioAPI {
   static Dio? _dio;
@@ -12,8 +13,6 @@ class DioAPI {
   static String rpcURLMumbaiTestnet = 'https://bsc-dataseed1.binance.org/';
   static String projectIdWalletConnect = 'dbfca88822ca2255baf49e5de703fef3';
   static int chainNo = 56;
-
-  // ---------------------------------------------------
 
   // ==================== bundle id =============
 
@@ -31,37 +30,15 @@ class DioAPI {
   // Date 9 sept 2024
   //   New data base url
 
-  // -------========------------- Start SERVER-1 ----For Testing New docker ------------------ API URL
+  static String baseURL1 = ApiConfig.baseUrl;
 
-  // // static String baseURL1 = "https://stepsmints.espsofttechnologies.com/stepApi/user"; // server ec2
-  // static String baseURL1 =
-  //     "https://wciz2akeay.us-east-1.awsapprunner.com/stepApi/user"; // Staging server
+  static String referralLinkBaseUrl = ApiConfig.referralLinkBaseUrl;
 
-  // static String referralLinkBaseUrl =
-  //     "https://stepsmints.espsofttechnologies.com/signup/";
-  //
-  // static String webBaseUrl =
-  //     "https://stepsmints.espsofttechnologies.com/stepmint_freesignup";
-  //
-  // //---------- metamask or trust wallet launch url ---------
-  //
-  // static String metamaskDAppBaseUrl =
-  //     "https://metamask.app.link/dapp/stepsmints.espsofttechnologies.com/stepmint";
+  static String webBaseUrl = ApiConfig.webBaseUrl;
 
-//  -------========------------- Start SERVER-2 ----For Publish ------------------ New docker ------------------ API URL
-//
-  static String baseURL1 = "https://stepapp.stepmint.in/stepApi/user";
+  static String metamaskDAppBaseUrl = ApiConfig.metamaskDAppBaseUrl;
 
-  static String referralLinkBaseUrl = "https://www.stepmint.io/signup/";
-
-  static String webBaseUrl = "https://stepmint.io";
-
-  //---------- metamask or trust wallet launch url ---------
-
-  static String metamaskDAppBaseUrl =
-      "https://metamask.app.link/dapp/stepmint.io";
-
-  //==================    End  SERVER-2 ----====================
+//------------------ Base Url End
 
   static Dio? getDioInstance() {
     try {
