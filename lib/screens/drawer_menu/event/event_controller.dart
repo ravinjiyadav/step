@@ -10,7 +10,6 @@ import 'package:step_app/networking/api_service.dart';
 import 'package:step_app/screens/bottomNavigation/ldp_module/ldp_qualify_dialog.dart';
 import 'package:step_app/user_controller/user_controller.dart';
 import 'package:step_app/utilities/app_notifier.dart';
-import 'package:step_app/utilities/common_method.dart';
 import 'package:step_app/utilities/const_funtions.dart';
 import 'package:step_app/utilities/enum.dart';
 

@@ -7,7 +7,6 @@ import 'package:step_app/bindings/challenger_ground_binding.dart';
 import 'package:step_app/bindings/chat_bindings.dart';
 import 'package:step_app/bindings/event_binding.dart';
 import 'package:step_app/bindings/forgot_password_binding.dart';
-import 'package:step_app/bindings/deposit_bindings.dart';
 import 'package:step_app/bindings/edit_profile_binding.dart';
 import 'package:step_app/bindings/faq_binding.dart';
 import 'package:step_app/bindings/forecast_bindings.dart';
@@ -51,8 +50,6 @@ import 'package:step_app/screens/challenger_ground/challenger_ground_screen/chal
 import 'package:step_app/screens/drawer_menu/alpha_package/alpha_package_screen.dart';
 import 'package:step_app/screens/drawer_menu/matching_bonus/business_expiry/business_expiry_screen.dart';
 import 'package:step_app/screens/drawer_menu/subsciption/subscription_page.dart';
-import 'package:step_app/screens/drawer_menu/community/community_screen.dart';
-import 'package:step_app/screens/drawer_menu/deposit/deposit_screen.dart';
 import 'package:step_app/screens/drawer_menu/edit_profile/edit_profile_screen.dart';
 import 'package:step_app/screens/drawer_menu/edit_profile/email_otp/otp_enter_screen.dart';
 import 'package:step_app/screens/drawer_menu/edit_profile/phone_otp_enter/phone_otp_enter_screen.dart';
@@ -211,13 +208,13 @@ class Routes {
       binding: WithdrawBindings(),
       showCupertinoParallax: true,
     ),
-    GetPage(
-      name: RouteName.depositScreen,
-      page: () => DepositScreen(),
-      popGesture: true,
-      binding: DepositBindings(),
-      showCupertinoParallax: true,
-    ),
+    // GetPage(
+    //   name: RouteName.depositScreen,
+    //   page: () => DepositScreen(),
+    //   popGesture: true,
+    //   binding: DepositBindings(),
+    //   showCupertinoParallax: true,
+    // ),
     // GetPage(
     //   name: RouteName.privacyPolicyScreen,
     //   page: () => const PrivacyPolicyScreen(),
@@ -302,13 +299,7 @@ class Routes {
       binding: ForecastBindings(),
       showCupertinoParallax: true,
     ),
-    GetPage(
-      name: RouteName.community,
-      page: () => CommunityScreen(),
-      popGesture: true,
-      // binding: SubscriptionBindings(),
-      // showCupertinoParallax: true,
-    ),
+    
     // GetPage(
     //   name: RouteName.doctorsPanel,
     //   page: () => DoctorsPanelScreen(),
@@ -621,9 +612,9 @@ class Routes {
     });
   }
 
-  static Future<void> depositScreen() async {
-    return await Get.toNamed(RouteName.depositScreen);
-  }
+  // static Future<void> depositScreen() async {
+  //   return await Get.toNamed(RouteName.depositScreen);
+  // }
 
   static Future<void> withdrawScreen() async {
     return await Get.toNamed(RouteName.withdrawScreen);
@@ -645,21 +636,9 @@ class Routes {
     return await Get.toNamed(RouteName.forecast);
   }
 
-  // static Future<void> consultDietition() async {
-  //   return await Get.toNamed(RouteName.consultDietition);
+  // static Future<void> community() async {
+  //   return await Get.toNamed(RouteName.community);
   // }
-
-  // static Future<void> doctorsPanel() async {
-  //   return await Get.toNamed(RouteName.doctorsPanel);
-  // }
-
-  // static Future<void> buyYourFitnessAccessories() async {
-  //   return await Get.toNamed(RouteName.buyYourFitnessAccessories);
-  // }
-
-  static Future<void> community() async {
-    return await Get.toNamed(RouteName.community);
-  }
 
   static Future<void> ticketRaiseScreen() async {
     return await Get.toNamed(RouteName.ticketRaiseScreen);

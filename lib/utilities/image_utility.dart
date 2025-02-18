@@ -15,13 +15,10 @@ class ImageUtility {
   static const String dashboardBg = 'assets/images/dashboard_bg_image.png';
   static const String detailBgImage = 'assets/images/detail_bg_image.png';
   static const String forecastImage = 'assets/images/Forecast.png';
-  static const String community = 'assets/images/Community.png';
-  static const String comingSoon = 'assets/images/coming_soon.png';
   static const String noDataImage = 'assets/icons/no_data.png';
   static const String walletBackgroundImage =
       'assets/images/wallet_background_image.png';
   static const String withdrawImage = 'assets/images/withdraw_image.png';
-  static const String depositImage = 'assets/images/deposit_image.png';
   static const String defaultNotificationImg = 'assets/images/default_notification_img.png';
   // Icons
   static const String selectDashboardIcon =

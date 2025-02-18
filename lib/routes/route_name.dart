@@ -16,13 +16,13 @@ class RouteName {
   static const String nftDetailScreen = "/NFTDetailScreen";
   static const String walletScreen = "/WalletScreen";
   static const String faqScreen = "/FaqScreen";
-  static const String depositScreen = "/DepositScreen";
+  // static const String depositScreen = "/DepositScreen";
   static const String withdrawScreen = "/WithdrawScreen";
   static const String claimRewardScreen = "/ClaimRewardScreen";
   static const String stepRewardHistory = "/StepRewardHistory";
   static const String subscription = "/Subscription";
   static const String forecast = "/Forecast";
-  static const String community = "/Community";
+  // static const String community = "/Community";
   static const String ticketRaiseScreen = "/TicketRaiseScreen";
   static const String imageViewerScreen = "/imageViewer";
   static const String videoViewerScreen = "/videoViewer";

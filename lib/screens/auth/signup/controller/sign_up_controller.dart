@@ -8,7 +8,6 @@ import 'package:step_app/routes/route_name.dart';
 import 'package:step_app/screens/auth/signup/controller/signup_email_controller.dart';
 import 'package:step_app/screens/auth/signup/controller/signup_mobile_controller.dart';
 import 'package:step_app/utilities/app_notifier.dart';
-import 'package:step_app/utilities/common_method.dart';
 import 'package:step_app/utilities/const_funtions.dart';
 
 class SignUpController extends GetxController {
@@ -32,17 +31,6 @@ class SignUpController extends GetxController {
   //  controller?.dispose();
     super.onClose();
   }
-
-  // void onQRViewCreated(QRViewController controller) {
-  //   this.controller = controller;
-  //   controller.scannedDataStream.listen((scanData) {
-  //     qrCode.value = scanData.code ?? '';
-  //     referralController.text = qrCode.value;
-  //     if (qrCode.value.isNotEmpty) {
-  //       Routes.signUpScreen();
-  //     }
-  //   });
-  // }
 
   final SignupMobileController mobileController = Get.find();
   final SignupEmailController emailController = Get.find();

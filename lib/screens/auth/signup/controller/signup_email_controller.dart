@@ -7,7 +7,6 @@ import 'package:step_app/routes/app_routes.dart';
 import 'package:step_app/screens/auth/signup/model/signup_email_model.dart';
 import 'package:step_app/screens/auth/signup/model/signup_email_otp_model.dart';
 import 'package:step_app/utilities/app_notifier.dart';
-import 'package:step_app/utilities/common_method.dart';
 import 'package:step_app/utilities/const_funtions.dart';
 
 class SignupEmailController extends GetxController {

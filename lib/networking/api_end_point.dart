@@ -2,7 +2,6 @@
 //  this is esp - mr mint app
 
 // -----------------------------
-import 'package:dio/dio.dart';
 import 'package:step_app/networking/api_config.dart';
 
 class ApiEndPoint {
