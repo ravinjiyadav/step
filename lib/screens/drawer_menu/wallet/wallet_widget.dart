@@ -27,7 +27,7 @@ Widget stepmintBalanceWalletContainer(WalletController controller) {
     decoration: BoxDecoration(
         borderRadius: BorderRadius.circular(8.0),
         image: DecorationImage(
-            image: ExactAssetImage(ImageUtility.walletBackgroundImage),
+            image: ExactAssetImage(ImageUtility.walletBg),
             fit: BoxFit.cover)),
     child: Padding(
       padding: EdgeInsets.all(8.w),
