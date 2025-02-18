@@ -2,8 +2,8 @@ import 'package:get/get.dart';
 import 'package:step_app/logger/app_logger.dart';
 import 'package:step_app/models/wallet_deposit_withdraw_history_model.dart';
 import 'package:step_app/models/wallet_statistics_model.dart';
-import 'package:step_app/networking/dio_api.dart';
-import 'package:step_app/networking/network_calls.dart';
+import 'package:step_app/networking/api_end_point.dart';
+import 'package:step_app/networking/api_service.dart';
 import 'package:step_app/user_controller/crypto_controller.dart';
 import 'package:step_app/user_controller/encrypt_hash.dart';
 import 'package:step_app/user_controller/user_controller.dart';
@@ -35,7 +35,7 @@ class WalletController extends GetxController {
   Future<void> getWalletStaticsApi() async {
     // isLoading.value = true;
 
-    final Map res = await NetworkCalls.walletStatistics();
+    final Map res = await ApiService.walletStatistics();
 
     WalletStatisticsModel walletStatisticsMap = WalletStatisticsModel();
 
@@ -56,7 +56,7 @@ class WalletController extends GetxController {
   Future<void> getWalletHistoryListApi() async {
     isLoading.value = true;
 
-    final Map res = await NetworkCalls.depositwithdrwalhistory();
+    final Map res = await ApiService.depositwithdrwalhistory();
 
     List<WalletHistoryDepoWithModel> walletHistoryDepoWithList =
         <WalletHistoryDepoWithModel>[];
@@ -77,7 +77,7 @@ class WalletController extends GetxController {
   Future<void> amountTransfer() async {
     isLoadingTranfer.value = true;
 
-    final Map res = await NetworkCalls.transfertomainwallet();
+    final Map res = await ApiService.transfertomainwallet();
     if (res["success"]) {
       // CommonMethod.showSuccessToast(msg: res["msg"] ?? "");
       AppNotifier.showSuccessSnackBar(message:res["msg"] ?? "" );
@@ -107,7 +107,7 @@ AppNotifier.showErrorSnackBar(message:"Please Re-connect");
     }
 
     String encryptedHash =
-        encryptAESCryptoJS(metamaskAddress, DioAPI.encryptHashKey);
+        encryptAESCryptoJS(metamaskAddress, ApiEndPoint.encryptHashKey);
 
     isLoadingMeta.value = true;
     // final Map<String, dynamic> rawData = {"hash": encryptedHash};
@@ -116,7 +116,7 @@ AppNotifier.showErrorSnackBar(message:"Please Re-connect");
     AppLogger.logD("Wallet address is ${metamaskAddress}");
     AppLogger.logD("Wallet address encryptedHash ${encryptedHash}");
 
-    final Map res = await NetworkCalls.addressUpdate(rawData);
+    final Map res = await ApiService.addressUpdate(rawData);
 
     if (res["success"]) {
       // CommonMethod.showSuccessToast(msg: res["msg"] ?? "");

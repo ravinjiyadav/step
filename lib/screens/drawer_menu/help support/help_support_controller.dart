@@ -1,7 +1,7 @@
 // ignore_for_file: avoid_print
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
-import 'package:step_app/networking/network_calls.dart';
+import 'package:step_app/networking/api_service.dart';
 import 'package:step_app/networking/uitil_function.dart';
 import 'package:step_app/routes/app_routes.dart';
 import 'package:step_app/utilities/app_notifier.dart';
@@ -69,7 +69,7 @@ class HelpSupportController extends GetxController {
     };
     printDebugCustom('rawData-->$rawData');
 
-    final Map res = await NetworkCalls.contactus(rawData);
+    final Map res = await ApiService.contactus(rawData);
 
     if (res["success"]) {
       // CommonMethod.showSuccessToast(msg: res["msg"] ?? "");

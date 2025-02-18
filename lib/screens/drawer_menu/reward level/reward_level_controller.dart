@@ -1,6 +1,6 @@
 import 'package:get/get.dart';
 import 'package:step_app/models/reward_level_model.dart';
-import 'package:step_app/networking/network_calls.dart';
+import 'package:step_app/networking/api_service.dart';
 
 class RewardlevelController extends GetxController {
   RxBool isLoading = false.obs;
@@ -16,7 +16,7 @@ class RewardlevelController extends GetxController {
   Future<void> getNodeListApi() async {
     isLoading.value = true;
 
-    final Map res = await NetworkCalls.showsteplevelreward();
+    final Map res = await ApiService.showsteplevelreward();
 
     List<RewardLevelModel> rewardLevelList = <RewardLevelModel>[];
 

@@ -2,8 +2,8 @@ import 'package:get/get.dart';
 import 'package:step_app/logger/app_logger.dart';
 import 'package:step_app/models/nft_package_detail_model.dart';
 import 'package:step_app/models/nftpackage_model.dart';
-import 'package:step_app/networking/dio_api.dart';
-import 'package:step_app/networking/network_calls.dart';
+import 'package:step_app/networking/api_end_point.dart';
+import 'package:step_app/networking/api_service.dart';
 import 'package:step_app/user_controller/crypto_controller.dart';
 import 'package:step_app/user_controller/encrypt_hash.dart';
 import 'package:step_app/user_controller/user_controller.dart';
@@ -35,7 +35,7 @@ class NFTDetailController extends GetxController {
     isLoading.value = true;
 
     final Map res =
-        await NetworkCalls.nftPackageDetail(nftPackageModelCome.value.id);
+        await ApiService.nftPackageDetail(nftPackageModelCome.value.id);
 
     List<NftPackageHistoryModel> packageHistoryList =
         <NftPackageHistoryModel>[];
@@ -88,7 +88,7 @@ class NFTDetailController extends GetxController {
     String base64Encoded = base64StringEncode(buyRowPerm);
     // String buyUrl =
     //     '${isMetamaskLogin ? DioAPI.buyNowNftBaseUrlMetamask : DioAPI.buyNowNftBaseUrlTrustWallet}$base64Encoded';
-    String buyUrl = '${DioAPI.buyNowNftBaseUrlMetamask}$base64Encoded';
+    String buyUrl = '${ApiEndPoint.buyNowNftBaseUrlMetamask}$base64Encoded';
     AppLogger.logD("Url is   $buyUrl");
     // printDebugCustom('buyUrl--->$buyUrl');
     launchUrlMetamask(buyUrl);
@@ -120,7 +120,7 @@ class NFTDetailController extends GetxController {
     }
 
     String encryptedHash =
-        encryptAESCryptoJS(metamaskAddress, DioAPI.encryptHashKey);
+        encryptAESCryptoJS(metamaskAddress, ApiEndPoint.encryptHashKey);
 
     isLoadingMeta.value = true;
     // final Map<String, dynamic> rawData = {"hash": encryptedHash};
@@ -129,7 +129,7 @@ class NFTDetailController extends GetxController {
     AppLogger.logD("Wallet address is ${metamaskAddress}");
     AppLogger.logD("Wallet address encryptedHash ${encryptedHash}");
 
-    final Map res = await NetworkCalls.addressUpdate(rawData);
+    final Map res = await ApiService.addressUpdate(rawData);
 
     if (res["success"]) {
       // CommonMethod.showSuccessToast(msg: res["msg"] ?? "");

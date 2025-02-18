@@ -10,7 +10,7 @@ import 'package:flutter/services.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
 import 'package:step_app/logger/app_logger.dart';
-import 'package:step_app/networking/dio_api.dart';
+import 'package:step_app/networking/api_end_point.dart';
 import 'package:step_app/utilities/app_notifier.dart';
 import 'package:step_app/utilities/color_utility.dart';
 import 'package:step_app/utilities/graident_text.dart';
@@ -125,8 +125,8 @@ Widget cachedNetworkImageCustom(String imgUrl,
     IconData errorIcon = Icons.error}) {
   return imgUrl == '' ||
           imgUrl == 'null' ||
-          imgUrl == DioAPI.imageBaseURLProfilePic ||
-          imgUrl == DioAPI.imageBaseURLNft
+          imgUrl == ApiEndPoint.imageBaseURLProfilePic ||
+          imgUrl == ApiEndPoint.imageBaseURLNft
       ? errorImgUrl == ''
           ? Icon(
               errorIcon,

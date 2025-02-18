@@ -5,8 +5,8 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:get/get.dart';
 import 'package:step_app/models/version_check_model.dart';
-import 'package:step_app/networking/dio_api.dart';
-import 'package:step_app/networking/network_calls.dart';
+import 'package:step_app/networking/api_end_point.dart';
+import 'package:step_app/networking/api_service.dart';
 import 'package:step_app/user_controller/user_controller.dart';
 import 'package:step_app/widgets/dialogs/update_app_avaliable_dialog.dart';
 import '../../../networking/common_show_dialogs.dart';
@@ -30,13 +30,13 @@ class SplashScreenController extends GetxController {
     isLoading.value = true;
 
     final Map<String, dynamic> rawData = deviceTypeIsIos()
-        ? {"id": DioAPI.appId, "ios_version": DioAPI.iosAppVersion}
+        ? {"id": ApiEndPoint.appId, "ios_version": ApiEndPoint.iosAppVersion}
         : {
-            "id": DioAPI.appId,
-            "android_version": DioAPI.androidAppVersion,
+            "id": ApiEndPoint.appId,
+            "android_version": ApiEndPoint.androidAppVersion,
           };
 
-    final Map res = await NetworkCalls.applicationstopflag(rawData);
+    final Map res = await ApiService.applicationstopflag(rawData);
 
     if (res["success"]) {
       final Map data = res["data"] ?? {};

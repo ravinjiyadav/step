@@ -2,7 +2,7 @@ import 'dart:async';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:step_app/networking/common_show_dialogs.dart';
-import 'package:step_app/networking/network_calls.dart';
+import 'package:step_app/networking/api_service.dart';
 import 'package:step_app/routes/app_routes.dart';
 import 'package:step_app/screens/auth/signup/model/signup_email_model.dart';
 import 'package:step_app/screens/auth/signup/model/signup_email_otp_model.dart';
@@ -62,7 +62,7 @@ class SignupEmailController extends GetxController {
     };
 
     printDebugCustom('signup raw data==>$rawData');
-    final Map res = await NetworkCalls.signUpEmailVerifyApi(rawData);
+    final Map res = await ApiService.signUpEmailVerifyApi(rawData);
 
     if (res["success"]==true) {
       emailDataModel.value = SignupEmailModel.fromJson(res);
@@ -89,7 +89,7 @@ class SignupEmailController extends GetxController {
       "otp": emailOTPController.text.trim()
     };
     final Map<String, dynamic> res =
-        await NetworkCalls.signUpEmailOtpVerifyAPi(rawData);
+        await ApiService.signUpEmailOtpVerifyAPi(rawData);
 
     if (res["success"] == true) {
       emailOTPDataModel.value = SignupEmailOTPModel.fromJson(res);
@@ -112,7 +112,7 @@ class SignupEmailController extends GetxController {
       "email": emailController.text.trim(),
     };
     printDebugCustom('resendOtp==>$rawData');
-    final Map res = await NetworkCalls.signUpEmailVerifyApi(rawData);
+    final Map res = await ApiService.signUpEmailVerifyApi(rawData);
     if (res["success"]==true) {
       emailDataModel.value = SignupEmailModel.fromJson(res);
       update();

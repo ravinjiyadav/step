@@ -5,8 +5,7 @@
 import 'package:dio/dio.dart';
 import 'package:step_app/networking/api_config.dart';
 
-class DioAPI {
-  static Dio? _dio;
+class ApiEndPoint {
 
   // --------- for crypto ------------------------------
   static String encryptHashKey = "ASZFGKJKLASDHGHJ";
@@ -40,16 +39,16 @@ class DioAPI {
 
 //------------------ Base Url End
 
-  static Dio? getDioInstance() {
-    try {
-      if (_dio == null) {
-        _dio = Dio();
-        _dio!.options.baseUrl = baseURL1;
-      }
-    } catch (err) {}
-
-    return _dio;
-  }
+  // static Dio? getDioInstance() {
+  //   try {
+  //     if (_dio == null) {
+  //       _dio = Dio();
+  //       _dio!.options.baseUrl = baseURL1;
+  //     }
+  //   } catch (err) {}
+  //
+  //   return _dio;
+  // }
 
   /// Do not comment it useFull
   static String termConditionUrl = "$webBaseUrl/termsandconditions";
@@ -87,4 +86,12 @@ class DioAPI {
   static String lDP1BaseUrlMetamaskq = "$metamaskDAppBaseUrl/ldp1.html?data=";
 
   static String lDP2BaseUrlMetamaskq = "$metamaskDAppBaseUrl/ldp2.html?data=";
+
+  //Notification module
+
+  static const notificationCount =
+      "/nnotification/getNotificationCountByUserId";
+  static const notificationList = "/nnotification/getNotificationByUser";
+  static const notificationRead = "/nnotification/updateNotificationByUserId";
+  static const businessExpiryList = "/v2/businessExpiryList";
 }

@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:step_app/models/withdraw_model.dart';
-import 'package:step_app/networking/network_calls.dart';
+import 'package:step_app/networking/api_service.dart';
 import 'package:step_app/networking/uitil_function.dart';
 import 'package:step_app/screens/drawer_menu/wallet/wallet_controller.dart';
 import 'package:step_app/user_controller/user_controller.dart';
@@ -71,7 +71,7 @@ class WithdrawController extends GetxController {
   Future<void> getWithdrawStaticAndHistoryApi() async {
     isLoading.value = true;
 
-    final Map res = await NetworkCalls.withdrawalhistory();
+    final Map res = await ApiService.withdrawalhistory();
 
     WithdrawStaticsModel withdrawStatisticsMap = WithdrawStaticsModel();
     List<WithdrawHistoryModel> withdrawHistoryList = [];
@@ -145,7 +145,7 @@ class WithdrawController extends GetxController {
       "unhold": true
     };
 
-    final Map res = await NetworkCalls.addWithdrawRequest(rawData);
+    final Map res = await ApiService.addWithdrawRequest(rawData);
 
     if (res["success"]) {
       // CommonMethod.showSuccessToast(msg: res["msg"] ?? "");
@@ -167,7 +167,7 @@ class WithdrawController extends GetxController {
   Future<void> checkIsEmailVerify() async {
     isWithdrawLoading.value = true;
     final Map<String, dynamic> rawData = {};
-    final Map res = await NetworkCalls.getEmailVerifyStatus(rawData);
+    final Map res = await ApiService.getEmailVerifyStatus(rawData);
     isWithdrawLoading.value = false;
     if (res["success"]) {
       Map data = res["data"] ?? {};

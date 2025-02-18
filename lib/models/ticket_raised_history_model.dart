@@ -1,4 +1,4 @@
-import 'package:step_app/networking/dio_api.dart';
+import 'package:step_app/networking/api_end_point.dart';
 import 'package:step_app/networking/uitil_function.dart';
 
 class TicketRaisedHistoryModel {
@@ -38,10 +38,10 @@ class TicketRaisedHistoryModel {
   String get dateTime => getDateWithSplit(_dateTime);
   String get imageName => _image;
  // String get imageWithBasUrl => DioAPI.imageBaseURLContactUs + _image;
-  String get imageWithBasUrl => DioAPI.imageBaseURLProfilePic + _image;
+  String get imageWithBasUrl => ApiEndPoint.imageBaseURLProfilePic + _image;
   String get videoName => _video;
 //  String get videoWithBaseUrl => DioAPI.imageBaseURLContactUs + _video;
-  String get videoWithBaseUrl => DioAPI.imageBaseURLProfilePic + _video;
+  String get videoWithBaseUrl => ApiEndPoint.imageBaseURLProfilePic + _video;
 }
 
 String getDateWithSplit(String dateTime) {

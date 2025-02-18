@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:step_app/models/ticket_raised_history_model.dart';
-import 'package:step_app/networking/network_calls.dart';
+import 'package:step_app/networking/api_service.dart';
 import 'package:step_app/networking/uitil_function.dart';
 import 'package:step_app/utilities/app_notifier.dart';
 import 'package:step_app/utilities/common_method.dart';
@@ -37,7 +37,7 @@ class TicketRaiseController extends GetxController {
   Future<void> getTicketRaisedHistoryApi() async {
     isLoading.value = true;
 
-    final Map res = await NetworkCalls.getlistofusertickets();
+    final Map res = await ApiService.getlistofusertickets();
 
     List<TicketRaisedHistoryModel> ticketRaisedHistoryList = [];
 
@@ -57,7 +57,7 @@ class TicketRaiseController extends GetxController {
     isLoading.value = true;
     Map request = {"ticket_id": ticketId};
 
-    final Map res = await NetworkCalls.closeTickets(request);
+    final Map res = await ApiService.closeTickets(request);
 
     if (res["success"]) {
      
@@ -135,7 +135,7 @@ class TicketRaiseController extends GetxController {
     };
     printDebugCustom('rawData-->$rawData');
 
-    final Map res = await NetworkCalls.generatenewticket(rawData);
+    final Map res = await ApiService.generatenewticket(rawData);
 
     if (res["success"]) {
       // CommonMethod.showSuccessToast(msg: res["msg"] ?? "");

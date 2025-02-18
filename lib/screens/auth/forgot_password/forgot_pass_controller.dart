@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:step_app/networking/common_show_dialogs.dart';
-import 'package:step_app/networking/network_calls.dart';
+import 'package:step_app/networking/api_service.dart';
 import 'package:step_app/utilities/app_notifier.dart';
 import 'package:step_app/utilities/common_method.dart';
 import 'package:step_app/utilities/const_funtions.dart';
@@ -18,7 +18,7 @@ class ForgotPasswordController extends GetxController {
       "contact": emailController.text.trim(),
     };
     isLoading.value = true;
-    final Map res = await NetworkCalls.forgotPasswordApi(rawData);
+    final Map res = await ApiService.forgotPasswordApi(rawData);
 
     if (res["success"]) {
       // CommonMethod.showSuccessToast(msg: res["msg"]);

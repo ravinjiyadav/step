@@ -1,6 +1,6 @@
 import 'package:get/get.dart';
 import 'package:step_app/models/country_model.dart';
-import 'package:step_app/networking/network_calls.dart';
+import 'package:step_app/networking/api_service.dart';
 import 'package:step_app/user_controller/user_controller.dart';
 import 'package:step_app/utilities/app_notifier.dart';
 import '../../../networking/common_show_dialogs.dart';
@@ -20,7 +20,7 @@ class SelectCountryController extends GetxController {
   Future<void> getCountryListApi() async {
     isLoading.value = true;
 
-    final Map res = await NetworkCalls.getcountrylist();
+    final Map res = await ApiService.getcountrylist();
 
     List<CountryModel> countryList = <CountryModel>[];
 
@@ -44,7 +44,7 @@ class SelectCountryController extends GetxController {
     //   return;
     // }
 
-    final Map res = await NetworkCalls.updatecountry(selectedCountyId.value);
+    final Map res = await ApiService.updatecountry(selectedCountyId.value);
 
     if (res["success"]) {
       // CommonMethod.showSuccessToast(msg: res["msg"] ?? "");

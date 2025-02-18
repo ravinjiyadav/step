@@ -2,7 +2,7 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:step_app/models/deposit_model.dart';
-import 'package:step_app/networking/network_calls.dart';
+import 'package:step_app/networking/api_service.dart';
 
 
 class DepositController extends GetxController {
@@ -26,7 +26,7 @@ class DepositController extends GetxController {
   Future<void> getDipositHistoryApi() async {
     isLoading.value = true;
 
-    final Map res = await NetworkCalls.mntdeposithistory();
+    final Map res = await ApiService.mntdeposithistory();
 
     List<DepositHistoryModel> dipositHistoryList = [];
 

@@ -1,6 +1,6 @@
 import 'package:get/get.dart';
 import 'package:step_app/models/matching_bonus_model.dart';
-import 'package:step_app/networking/network_calls.dart';
+import 'package:step_app/networking/api_service.dart';
 import 'package:step_app/networking/uitil_function.dart';
 
 class MatchingBonusController extends GetxController {
@@ -30,7 +30,7 @@ class MatchingBonusController extends GetxController {
   Future<void> getNodeListApi() async {
     isLoading.value = true;
 
-    final Map res = await NetworkCalls.matchingteamandnodelist();
+    final Map res = await ApiService.matchingteamandnodelist();
 
     List<MatchingBonusNodeModel> nodeList = <MatchingBonusNodeModel>[];
     List<MatchingBonusTeamModel> teamList = <MatchingBonusTeamModel>[];
@@ -59,7 +59,7 @@ class MatchingBonusController extends GetxController {
   Future<void> getbonusHistoryListApi() async {
     isLoading.value = true;
 
-    final Map res = await NetworkCalls.matichingBonusHistory();
+    final Map res = await ApiService.matichingBonusHistory();
 
     List<MatchingBonusHistoryModel> bonusHistoryList =
         <MatchingBonusHistoryModel>[];

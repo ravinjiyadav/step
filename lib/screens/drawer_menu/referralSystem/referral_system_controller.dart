@@ -1,8 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:step_app/models/referral_hisory_model.dart';
-import 'package:step_app/networking/dio_api.dart';
-import 'package:step_app/networking/network_calls.dart';
+import 'package:step_app/networking/api_end_point.dart';
+import 'package:step_app/networking/api_service.dart';
 import 'package:step_app/user_controller/user_controller.dart';
 import 'package:share_plus/share_plus.dart';
 import '../../../networking/uitil_function.dart';
@@ -27,7 +27,7 @@ class ReferralSystemController extends GetxController {
   referalLinkCreate() {
     final UserController userController = Get.find();
     referralLink.value =
-        "${DioAPI.referralLinkBaseUrl}${userController.userData.value.referralCode}";
+        "${ApiEndPoint.referralLinkBaseUrl}${userController.userData.value.referralCode}";
 
     referralCode.value = userController.userData.value.referralCode;
   }
@@ -38,7 +38,7 @@ class ReferralSystemController extends GetxController {
   Future<void> getReferralHistoryListApi() async {
     isLoading.value = true;
 
-    final Map res = await NetworkCalls.referralHistory();
+    final Map res = await ApiService.referralHistory();
 
     List<ReferralHistoryModel> referralHistoryList = <ReferralHistoryModel>[];
     num totalIncome = 0;
@@ -66,7 +66,7 @@ class ReferralSystemController extends GetxController {
   Future<void> getReferralUserListApi() async {
     isLoading.value = true;
 
-    final Map res = await NetworkCalls.referraluserlist();
+    final Map res = await ApiService.referraluserlist();
 
     List<ReferralUserModel> referralUserList = <ReferralUserModel>[];
 

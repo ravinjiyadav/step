@@ -1,6 +1,6 @@
 import 'package:get/get.dart';
 import 'package:step_app/models/user_forecast_model.dart';
-import 'package:step_app/networking/network_calls.dart';
+import 'package:step_app/networking/api_service.dart';
 
 class ForecastController extends GetxController {
   RxBool isLoading = false.obs;
@@ -17,7 +17,7 @@ class ForecastController extends GetxController {
     isLoading.value = true;
     UserforeCastModel userforecastModel = UserforeCastModel();
 
-    final Map res = await NetworkCalls.userforecast();
+    final Map res = await ApiService.userforecast();
     if (res["success"]) {
       userforecastModel = UserforeCastModel.fromMap(res["data"] ?? {});
     }

@@ -6,7 +6,7 @@ import 'package:get/get.dart';
 import 'package:path/path.dart';
 import 'package:step_app/logger/app_logger.dart';
 import 'package:step_app/models/user_profile_model.dart';
-import 'package:step_app/networking/network_calls.dart';
+import 'package:step_app/networking/api_service.dart';
 import 'package:step_app/routes/app_routes.dart';
 import 'package:step_app/user_controller/user_controller.dart';
 import 'package:step_app/utilities/app_notifier.dart';
@@ -37,7 +37,7 @@ class EditProfileController extends GetxController {
     // await Future.delayed(Duration(seconds: 4));
     final UserController userController = Get.find();
 
-    final Map res = await NetworkCalls.getUserProfileforstepmint(
+    final Map res = await ApiService.getUserProfileforstepmint(
         userController.userData.value.userId);
 
     UserProfileModel userProfileData = UserProfileModel();
@@ -138,7 +138,7 @@ class EditProfileController extends GetxController {
     printDebugCustom(
         'raw data multipartFileProfilePic?.filename--->${multipartFileProfilePic?.filename}');
 
-    final Map res = await NetworkCalls.updateUserProfileforstepmint(rawData);
+    final Map res = await ApiService.updateUserProfileforstepmint(rawData);
 
     if (res["success"]) {
       // await CommonMethod.showSuccessToast(msg: res["msg"]);
@@ -179,7 +179,7 @@ class EditProfileController extends GetxController {
       "email": emailController.text.trim(),
     };
 
-    final Map res = await NetworkCalls.sendEmailOtp(rawData);
+    final Map res = await ApiService.sendEmailOtp(rawData);
 
     if (res["success"]) {
       // CommonMethod.showSuccessToast(msg: res["msg"]);
@@ -211,7 +211,7 @@ class EditProfileController extends GetxController {
       };
       print("Raww  dataa $rawData");
 
-      final Map res = await NetworkCalls.sendPhoneOtp(rawData);
+      final Map res = await ApiService.sendPhoneOtp(rawData);
 
       if (res["success"]) {
         phoneOTPDataModel.value = PhoneOtpModel.fromJson(res);

@@ -1,6 +1,6 @@
 import 'package:get/get.dart';
 import 'package:step_app/logger/app_logger.dart';
-import 'package:step_app/networking/network_calls.dart';
+import 'package:step_app/networking/api_service.dart';
 
 import 'business_model.dart';
 
@@ -20,7 +20,7 @@ class BusinessExpiryController extends GetxController {
     };
 
     try {
-      await NetworkCalls.getBusinessList(rawData).then((value) async {
+      await ApiService.getBusinessList(rawData).then((value) async {
         if (value.success == true) {
           List<BusinessData> notificationList2 = value.data ?? [];
 

@@ -5,8 +5,8 @@ import 'package:get/get.dart';
 import 'package:step_app/logger/app_logger.dart';
 import 'package:step_app/models/ldp_otp_model.dart';
 import 'package:step_app/networking/common_show_dialogs.dart';
-import 'package:step_app/networking/dio_api.dart';
-import 'package:step_app/networking/network_calls.dart';
+import 'package:step_app/networking/api_end_point.dart';
+import 'package:step_app/networking/api_service.dart';
 import 'package:step_app/screens/bottomNavigation/ldp_module/ldp_qualify_dialog.dart';
 import 'package:step_app/user_controller/user_controller.dart';
 import 'package:step_app/utilities/app_notifier.dart';
@@ -38,7 +38,7 @@ class EventController extends GetxController {
   Future<void> getLdpOneQualifireDataApi() async {
     ldp1DataLoading.value = true;
     update();
-    final Map res = await NetworkCalls.getOtp();
+    final Map res = await ApiService.getOtp();
 
     LdpQualifierModel ldpOneQualifyUserModel = LdpQualifierModel();
 
@@ -147,7 +147,7 @@ class EventController extends GetxController {
       "updated": true,
     };
 
-    final Map res = await NetworkCalls.ldpOneUpdate(rawData);
+    final Map res = await ApiService.ldpOneUpdate(rawData);
 
     if (res["success"]) {
       Navigator.of(Get.context!).pop();
@@ -190,7 +190,7 @@ class EventController extends GetxController {
   Future<void> getLdpTwoQualifireDataApi() async {
     ldp2DataLoading.value = true;
     update();
-    final Map res = await NetworkCalls.getLdp2Users();
+    final Map res = await ApiService.getLdp2Users();
 
     LdpQualifierModel ldpTwoQualifyUserModel = LdpQualifierModel();
 
@@ -302,7 +302,7 @@ class EventController extends GetxController {
       "updated": true,
     };
 
-    final Map res = await NetworkCalls.ldpTwoUpdate(rawData);
+    final Map res = await ApiService.ldpTwoUpdate(rawData);
 
     if (res["success"]) {
       Navigator.of(Get.context!).pop();
@@ -357,7 +357,7 @@ class EventController extends GetxController {
       //  String buyUrl = '${DioAPI.lDP1BaseUrlMetamaskq}$base64Encoded';
 
       String buyUrl =
-          '${DioAPI.lDP1BaseUrlMetamaskq}$base64Encoded&formdata=$base64EncodedFromData';
+          '${ApiEndPoint.lDP1BaseUrlMetamaskq}$base64Encoded&formdata=$base64EncodedFromData';
 
       printDebugCustom('buyUrl is --->$buyUrl');
       launchUrlMetamask(buyUrl);
@@ -368,7 +368,7 @@ class EventController extends GetxController {
       printDebugCustom(
           'isAttending from Api  --->${ldpTwoQualifyUserModel.value.isAttending}');
       String buyUrl =
-          '${DioAPI.lDP2BaseUrlMetamaskq}$base64Encoded&formdata=$base64EncodedFromData';
+          '${ApiEndPoint.lDP2BaseUrlMetamaskq}$base64Encoded&formdata=$base64EncodedFromData';
 
       printDebugCustom('buyUrl is --->$buyUrl');
       launchUrlMetamask(buyUrl);

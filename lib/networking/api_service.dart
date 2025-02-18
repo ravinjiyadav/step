@@ -2,7 +2,6 @@
 import 'dart:convert';
 import 'package:dio/dio.dart';
 import 'package:get/instance_manager.dart';
-import 'package:step_app/networking/api_end_points.dart';
 import 'package:step_app/networking/connectivity_plus/connectivity_plus_controller.dart';
 import 'package:step_app/screens/bottomNavigation/dashboard/model/dashboard_data_model.dart';
 import 'package:step_app/screens/bottomNavigation/dashboard/model/start_walk_model.dart';
@@ -15,9 +14,9 @@ import 'package:step_app/user_controller/user_controller.dart';
 import 'package:step_app/utilities/app_notifier.dart';
 import 'package:step_app/utilities/const_funtions.dart';
 import 'package:step_app/utilities/enum.dart';
-import 'dio_api.dart';
+import 'api_end_point.dart';
 
-class NetworkCalls {
+class ApiService {
   static final UserController _userController = Get.find();
   static final ConnectivityPlusController connectivityPlusController =
       Get.find();
@@ -30,11 +29,26 @@ class NetworkCalls {
 
       // CommonMethod.showSuccessToast(
       //     msg: "Session Expire code ${res.statusCode}", isSuccess: false);
-      AppNotifier.showErrorSnackBar(message: "Session Expire code ${res.statusCode}");
+      AppNotifier.showErrorSnackBar(
+          message: "Session Expire code ${res.statusCode}");
       _userController.userLogout('Session Expired', isfcmApiRun: false);
       await Future.delayed(Duration(seconds: 100));
       isSessionExpire = false;
     }
+  }
+
+  static Dio? _dio;
+
+
+  static Dio? getDioInstance() {
+    try {
+      if (_dio == null) {
+        _dio = Dio();
+        _dio!.options.baseUrl = ApiEndPoint.baseURL1;
+      }
+    } catch (err) {}
+
+    return _dio;
   }
 
   static Future<dynamic> getRequest(String path,
@@ -99,7 +113,8 @@ class NetworkCalls {
           "msg": "Please check your internet connection and try again later.",
         };
       }
-      final Dio? dio = DioAPI.getDioInstance();
+    //  final Dio? dio = ApiEndPoint.getDioInstance();
+      final Dio? dio = getDioInstance();
       await Future.delayed(Duration(milliseconds: 50));
 
       Options options = Options(
@@ -149,10 +164,10 @@ class NetworkCalls {
         printDebugCustom(
             '$apiTypeString jwt token ==>${_userController.userData.value.jwtToken}');
         printDebugCustom(
-            '$apiTypeString api path ===> ${DioAPI.baseURL1}$path, peram ==> $perms, queryParam ==> $queryParam , response ===> ${response.data}');
+            '$apiTypeString api path ===> ${ApiEndPoint.baseURL1}$path, peram ==> $perms, queryParam ==> $queryParam , response ===> ${response.data}');
       } else {
         printDebugCustom(
-            '$apiTypeString api run in loop path ===> ${DioAPI.baseURL1}$path,');
+            '$apiTypeString api run in loop path ===> ${ApiEndPoint.baseURL1}$path,');
       }
 
       res = response.data;
@@ -163,7 +178,7 @@ class NetworkCalls {
     return res;
   }
 
- static String getApiType(ApiType apiType) {
+  static String getApiType(ApiType apiType) {
     switch (apiType) {
       case ApiType.get:
         return "GET";
@@ -173,8 +188,6 @@ class NetworkCalls {
         return "PUT";
     }
   }
-
-
 
 // api call
 
@@ -428,12 +441,6 @@ class NetworkCalls {
     return getRequest(path).then((value) => StartWalkModel.fromJson(value));
   }
 
-  // static Future<StopWalkModel> stopWalkApi(Map<String, dynamic> data) {
-  //   String path = "/stopstepcount";
-  //   return postRequest(path, perms: jsonEncode(data))
-  //       .then((value) => StopWalkModel.fromJson(value));
-  // }
-
   static Future<StopWalkModel> updatestepcount(Map<String, dynamic> data) {
     String path = "/updatestepcount";
     return postRequest(path, perms: jsonEncode(data))
@@ -445,17 +452,6 @@ class NetworkCalls {
     return postRequest(path, perms: jsonEncode(data))
         .then((value) => StopWalkModel.fromJson(value));
   }
-
-  // static Future<StopWalkModel> syncStepApi(Map<String, dynamic> data) {
-  //   String path = "/lastdaysyncstepcount";
-  //   return postRequest(path, perms: jsonEncode(data))
-  //       .then((value) => StopWalkModel.fromJson(value));
-  // }
-
-  // static Future<Map> stopapplicationflag() async {
-  //   String path = "/stopapplicationflag";
-  //   return await getRequest(path);
-  // }
 
   static Future<Map> stopapplicationflag(int appId) async {
     String path = "/stopapplicationflag?id=$appId";
@@ -560,15 +556,9 @@ class NetworkCalls {
 
   static Future<BusinessModel> getBusinessList(Map req) async {
     String path = ApiEndPoint.businessExpiryList;
-    return await NetworkCalls.postRequest(path, perms: req)
+    return await ApiService.postRequest(path, perms: req)
         .then((value) => BusinessModel.fromJson(value));
   }
-
-// static Future<NotificationCountModel> getNotificationCount() {
-//   String path = ApiEndPoint.notificationCount;
-//   return getRequest(path)
-//       .then((value) => NotificationCountModel.fromJson(value));
-// }
 }
 
 enum ApiType { get, post, put }

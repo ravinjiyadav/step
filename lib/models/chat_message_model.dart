@@ -1,4 +1,4 @@
-import 'package:step_app/networking/dio_api.dart';
+import 'package:step_app/networking/api_end_point.dart';
 import 'package:step_app/networking/uitil_function.dart';
 
 class ChatMessageModel {
@@ -36,7 +36,7 @@ class ChatMessageModel {
 
   String get datetime => _datetime;
 
-  String get file => DioAPI.imageBaseURLProfilePic + _file;
+  String get file => ApiEndPoint.imageBaseURLProfilePic + _file;
   num get isFile => _isFile;
 
   bool get me => userId == sender;

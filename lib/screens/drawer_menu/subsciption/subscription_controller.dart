@@ -3,11 +3,10 @@ import 'package:intl/intl.dart';
 import 'package:step_app/logger/app_logger.dart';
 import 'package:step_app/models/my_subscription_plan.dart';
 import 'package:step_app/models/my_transaction_history.dart';
-import 'package:step_app/networking/dio_api.dart';
-import 'package:step_app/networking/network_calls.dart';
+import 'package:step_app/networking/api_end_point.dart';
+import 'package:step_app/networking/api_service.dart';
 import 'package:step_app/user_controller/user_controller.dart';
 import 'package:step_app/utilities/app_notifier.dart';
-import 'package:step_app/utilities/common_method.dart';
 import 'package:step_app/utilities/const_funtions.dart';
 import 'package:step_app/utilities/enum.dart';
 
@@ -29,7 +28,7 @@ class SubscriptionController extends GetxController {
   Future<void> getReferralHistoryListApi() async {
     isLoading.value = true;
 
-    final Map res = await NetworkCalls.userpurchasedplan();
+    final Map res = await ApiService.userpurchasedplan();
 
     List<MyplanSubscription> myPlanSubscriptionModelList = [];
     List<MyTransactionHistory> myTransactionHistoryList = [];
@@ -74,7 +73,7 @@ class SubscriptionController extends GetxController {
       // String subscriptionUrl =
       //     '${isMetamaskLogin ? DioAPI.subsciptionClaimBaseUrlUnMintedMetamask : DioAPI.subsciptionClaimBaseUrlUnMintedTrustWallet}$base64Encoded';
       String subscriptionUrl =
-          '${DioAPI.subsciptionClaimBaseUrlUnMintedMetamask}$base64Encoded';
+          '${ApiEndPoint.subsciptionClaimBaseUrlUnMintedMetamask}$base64Encoded';
       // printDebugCustom('subscriptionUrl--->$subscriptionUrl');
       launchUrlMetamask(subscriptionUrl);
 // --------

@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
-import 'package:step_app/networking/dio_api.dart';
+import 'package:step_app/networking/api_end_point.dart';
 import 'package:step_app/routes/app_routes.dart';
 import 'package:step_app/screens/bottomNavigation/dashboard/dashboard_controller.dart';
 import 'package:step_app/screens/drawer_menu/edit_profile/edit_profile_controller.dart';
@@ -118,7 +118,7 @@ class DashboardAppBar extends StatelessWidget {
                       Routes.editProfileScreen();
                     },
                     child: cachedNetworkImageCustom(
-                        DioAPI.imageBaseURLProfilePic +
+                        ApiEndPoint.imageBaseURLProfilePic +
                             editProfileController
                                 .userProfileData.value.profilePicName,
                         errorIcon: Icons.person),
