@@ -8,7 +8,7 @@ import 'package:get/get.dart';
 import 'package:gradient_borders/box_borders/gradient_box_border.dart';
 import 'package:step_app/models/matching_bonus_model.dart';
 import 'package:step_app/routes/app_routes.dart';
-import 'package:step_app/screens/drawer_menu/matching_bonus/matching_bonous_controller.dart';
+import 'package:step_app/screens/drawer_menu/community_reward/community_reward_controller.dart';
 import 'package:step_app/utilities/app_notifier.dart';
 import 'package:step_app/utilities/color_utility.dart';
 import 'package:step_app/utilities/const_funtions.dart';
@@ -18,15 +18,15 @@ import 'package:step_app/utilities/text_size_utility.dart';
 import 'package:step_app/widgets/appbars/common_appbar.dart';
 import 'package:step_app/widgets/no_data_found.dart';
 
-class MatchingBonusScreen extends StatefulWidget {
-  const MatchingBonusScreen({super.key});
+class CommunityRewardScreen extends StatefulWidget {
+  const CommunityRewardScreen({super.key});
 
   @override
-  State<MatchingBonusScreen> createState() => _MatchingBonusScreenState();
+  State<CommunityRewardScreen> createState() => _CommunityRewardScreenState();
 }
 
-class _MatchingBonusScreenState extends State<MatchingBonusScreen> {
-  final MatchingBonusController controller = Get.find();
+class _CommunityRewardScreenState extends State<CommunityRewardScreen> {
+  final CommunityRewardController controller = Get.find();
   int isSelect = 1;
   @override
   Widget build(BuildContext context) {

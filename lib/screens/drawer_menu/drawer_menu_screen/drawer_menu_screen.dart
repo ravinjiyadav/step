@@ -196,7 +196,7 @@ class _DrawerMenuScreenState extends State<DrawerMenuScreen> {
                         title: "Community Reward",
                         image: ImageUtility.matchingBonusIcon,
                         onTap: () {
-                          Routes.matchingBonusScreen();
+                          Routes.communityRewardScreen();
                         },
                       ),
                       DrawerTileWidget(

@@ -3,7 +3,7 @@ import 'package:step_app/models/matching_bonus_model.dart';
 import 'package:step_app/networking/api_service.dart';
 import 'package:step_app/networking/uitil_function.dart';
 
-class MatchingBonusController extends GetxController {
+class CommunityRewardController extends GetxController {
   RxBool isLoading = false.obs;
 
   RxnNum teamSize = RxnNum(0);

@@ -6,7 +6,7 @@ class ImageUtility {
       'assets/images/step_mint_text_image.png';
    static const String referralSystemImage =
       'assets/images/referral_system_image.png';
-  static const String matchingBonus = 'assets/images/matching_bonus.png';
+  static const String matchingBonus = 'assets/images/community_reward.png';
   static const String profileImage = 'assets/images/profile_image.png';
   static const String faqImage = 'assets/images/faq_image.png';
   static const String contactImage = 'assets/images/contact_image.png';

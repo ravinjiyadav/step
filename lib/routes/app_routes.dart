@@ -13,7 +13,7 @@ import 'package:step_app/bindings/forecast_bindings.dart';
 import 'package:step_app/bindings/helpsupport_binding.dart';
 import 'package:step_app/bindings/login_binding.dart';
 import 'package:step_app/bindings/loyalty_program_detail_binding.dart';
-import 'package:step_app/bindings/matching_bonous_binding.dart';
+import 'package:step_app/bindings/community_reward_binding.dart';
 import 'package:step_app/bindings/phone_verification_bindings.dart';
 import 'package:step_app/bindings/referral_system_bindings.dart';
 import 'package:step_app/bindings/nft_detail_binding.dart';
@@ -48,7 +48,8 @@ import 'package:step_app/screens/challenger_ground/challenger_ground_screen/chal
 import 'package:step_app/screens/challenger_ground/challenger_ground_screen/challenger_ground_detail_screen/ongoing_challenger_detail_screen/ongoing_challenge_detail_screen.dart';
 import 'package:step_app/screens/challenger_ground/challenger_ground_screen/challenger_ground_screen.dart';
 import 'package:step_app/screens/drawer_menu/alpha_package/alpha_package_screen.dart';
-import 'package:step_app/screens/drawer_menu/matching_bonus/business_expiry/business_expiry_screen.dart';
+import 'package:step_app/screens/drawer_menu/community_reward/business_expiry/business_expiry_screen.dart';
+import 'package:step_app/screens/drawer_menu/community_reward/community_reward_screen.dart';
 import 'package:step_app/screens/drawer_menu/subsciption/subscription_page.dart';
 import 'package:step_app/screens/drawer_menu/edit_profile/edit_profile_screen.dart';
 import 'package:step_app/screens/drawer_menu/edit_profile/email_otp/otp_enter_screen.dart';
@@ -57,7 +58,6 @@ import 'package:step_app/screens/drawer_menu/event/event_screen.dart';
 import 'package:step_app/screens/drawer_menu/faq/faq_screen.dart';
 import 'package:step_app/screens/bottomNavigation/forecast/forecast_screen.dart';
 import 'package:step_app/screens/drawer_menu/help%20support/help_and_support_screen.dart';
-import 'package:step_app/screens/drawer_menu/matching_bonus/matching_bonus_screen.dart';
 import 'package:step_app/screens/drawer_menu/referralSystem/referral_system_screen.dart';
 import 'package:step_app/screens/drawer_menu/review_rating_page/review_rating_screen.dart';
 import 'package:step_app/screens/drawer_menu/reward%20level/loyalty_program_detail/loyalty_program_detail_screen.dart';
@@ -230,10 +230,10 @@ class Routes {
       showCupertinoParallax: true,
     ),
     GetPage(
-      name: RouteName.matchingBonusScreen,
-      page: () => const MatchingBonusScreen(),
+      name: RouteName.communityRewardScreen,
+      page: () => const CommunityRewardScreen(),
       popGesture: true,
-      binding: MatchingBonousBinding(),
+      binding: CommunityRewardBinding(),
       showCupertinoParallax: true,
     ),
     GetPage(
@@ -556,8 +556,8 @@ class Routes {
     return await Get.toNamed(RouteName.referralSystemScreen);
   }
 
-  static Future<void> matchingBonusScreen() async {
-    return await Get.toNamed(RouteName.matchingBonusScreen);
+  static Future<void> communityRewardScreen() async {
+    return await Get.toNamed(RouteName.communityRewardScreen);
   }
 
   static Future<void> editProfileScreen() async {

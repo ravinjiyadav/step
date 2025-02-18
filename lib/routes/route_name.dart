@@ -10,7 +10,7 @@ class RouteName {
   static const String loyaltyProgramDetailScreen =
       "/loyaltyProgramDetailScreen";
   static const String referralSystemScreen = "/ReferralSystemScreen";
-  static const String matchingBonusScreen = "/matchingBonusScreen";
+  static const String communityRewardScreen = "/communityRewardScreen";
   static const String editProfileScreen = "/editProfileScreen";
   static const String helpAndSupportScreen = "/HelpAndSupportScreen";
   static const String nftDetailScreen = "/NFTDetailScreen";
