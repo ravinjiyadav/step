@@ -15,32 +15,6 @@ import '../widgets/buttons/button.dart';
 import 'style_utility.dart';
 
 class CommonMethod {
- 
-
-  // static showErrorMsg({required String msg}) {
-  //   final snackBar = SnackBar(
-  //     content: Text(
-  //       msg,
-  //       style: TextStyle(color: Colors.white, fontSize: 16),
-  //     ),
-  //     backgroundColor: Colors.red,
-  //     duration: Duration(seconds: 3),
-  //     behavior: SnackBarBehavior
-  //         .floating, // Makes the SnackBar float above other widgets
-  //     // margin: EdgeInsets.only(
-  //     //   bottom: 30.0,    // Margin from the bottom
-  //     //   left: 20.0,      // Margin from the left
-  //     //   right: 20.0,     // Margin from the right
-  //     // ),
-  //     // shape: RoundedRectangleBorder(
-  //     //   borderRadius: BorderRadius.circular(10), // Optional: Rounded corners
-  //     // ),
-  //   );
-  //   // ScaffoldMessenger.of(Get.context!).hideCurrentSnackBar();
-  //   ScaffoldMessenger.of(Get.context!).clearSnackBars();
-  //   ScaffoldMessenger.of(Get.context!).showSnackBar(snackBar);
-  // }
-
   //Show loading dialog
   static showLoadingDialog(BuildContext ctx, {String? text}) {
     showDialog(
@@ -235,17 +209,6 @@ class CommonMethod {
     FocusScope.of(context).unfocus();
   }
 
-  // static showErrorSnackBar(BuildContext context, String message) {
-  //   ScaffoldMessenger.of(context).clearSnackBars();
-  //   return ScaffoldMessenger.of(context).showSnackBar(SnackBar(
-  //     duration: const Duration(seconds: 3),
-  //     backgroundColor: Colors.red,
-  //     content: Text(
-  //       message,
-  //     ),
-  //   ));
-  // }
-
   static showSignUpReferralConfirm(
     VoidCallback onYesTab,
     BuildContext context,
@@ -314,13 +277,4 @@ BoxDecoration commonDecorationImageBg() {
           image: AssetImage(ImageUtility.signUplatestBg), fit: BoxFit.cover));
 }
 
-// import 'package:flutter/material.dart';
 
-// class CommonMethod {
-
-//   CommonMethod._();
-//   static hideKeyBoard(BuildContext context) {
-//     FocusScope.of(context).unfocus();
-//   }
-
-// }

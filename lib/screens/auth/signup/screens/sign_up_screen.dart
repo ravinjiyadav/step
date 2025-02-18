@@ -19,7 +19,6 @@ import 'package:step_app/widgets/appbars/common_appbar.dart';
 import 'package:step_app/widgets/buttons/button.dart';
 import 'package:step_app/widgets/buttons/custom_button.dart';
 import 'package:step_app/widgets/checkbox.dart';
-import 'package:step_app/widgets/snakbar_toast.dart';
 import 'package:step_app/widgets/textfield/blacktextfield.dart';
 import 'package:step_app/widgets/textfield/validations_field.dart';
 

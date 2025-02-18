@@ -52,9 +52,7 @@ import 'package:step_app/screens/drawer_menu/alpha_package/alpha_package_screen.
 import 'package:step_app/screens/drawer_menu/matching_bonus/business_expiry/business_expiry_screen.dart';
 import 'package:step_app/screens/drawer_menu/subsciption/subscription_page.dart';
 import 'package:step_app/screens/drawer_menu/community/community_screen.dart';
-import 'package:step_app/screens/drawer_menu/consultDietition/consult_dietition_screen.dart';
 import 'package:step_app/screens/drawer_menu/deposit/deposit_screen.dart';
-import 'package:step_app/screens/drawer_menu/doctorsPanel/doctors_panel_screen.dart';
 import 'package:step_app/screens/drawer_menu/edit_profile/edit_profile_screen.dart';
 import 'package:step_app/screens/drawer_menu/edit_profile/email_otp/otp_enter_screen.dart';
 import 'package:step_app/screens/drawer_menu/edit_profile/phone_otp_enter/phone_otp_enter_screen.dart';
@@ -311,16 +309,16 @@ class Routes {
       // binding: SubscriptionBindings(),
       // showCupertinoParallax: true,
     ),
-    GetPage(
-      name: RouteName.doctorsPanel,
-      page: () => DoctorsPanelScreen(),
-      popGesture: true,
-    ),
-    GetPage(
-      name: RouteName.consultDietition,
-      page: () => ConsultDietitionScreen(),
-      popGesture: true,
-    ),
+    // GetPage(
+    //   name: RouteName.doctorsPanel,
+    //   page: () => DoctorsPanelScreen(),
+    //   popGesture: true,
+    // ),
+    // GetPage(
+    //   name: RouteName.consultDietition,
+    //   page: () => ConsultDietitionScreen(),
+    //   popGesture: true,
+    // ),
     // GetPage(
     //   name: RouteName.buyYourFitnessAccessories,
     //   page: () => BuyYouFitnessScreen(),
@@ -647,13 +645,13 @@ class Routes {
     return await Get.toNamed(RouteName.forecast);
   }
 
-  static Future<void> consultDietition() async {
-    return await Get.toNamed(RouteName.consultDietition);
-  }
+  // static Future<void> consultDietition() async {
+  //   return await Get.toNamed(RouteName.consultDietition);
+  // }
 
-  static Future<void> doctorsPanel() async {
-    return await Get.toNamed(RouteName.doctorsPanel);
-  }
+  // static Future<void> doctorsPanel() async {
+  //   return await Get.toNamed(RouteName.doctorsPanel);
+  // }
 
   // static Future<void> buyYourFitnessAccessories() async {
   //   return await Get.toNamed(RouteName.buyYourFitnessAccessories);
