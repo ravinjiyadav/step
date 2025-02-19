@@ -92,8 +92,6 @@ class BlacktextField extends StatelessWidget {
           child: Focus(
             onFocusChange: onFocusChange,
             child: TextFormField(
-              // readOnly: readonly ,
-
               maxLength: maxLength,
               enabled: isEnable ?? true,
               obscureText: passwordObscure ?? false,
