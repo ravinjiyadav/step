@@ -1,10 +1,7 @@
 import 'dart:io';
 import 'package:flutter/material.dart';
-import 'package:flutter/services.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
-import 'package:intl_phone_field/intl_phone_field.dart';
-import 'package:intl_phone_field/phone_number.dart';
 import 'package:step_app/logger/app_logger.dart';
 import 'package:step_app/networking/api_end_point.dart';
 import 'package:step_app/screens/drawer_menu/edit_profile/edit_profile_controller.dart';
@@ -13,9 +10,9 @@ import 'package:step_app/utilities/const_funtions.dart';
 import 'package:step_app/utilities/image_utility.dart';
 import 'package:step_app/utilities/style_utility.dart';
 import 'package:step_app/utilities/text_size_utility.dart';
-import 'package:step_app/widgets/textfield/textfield.dart';
 import 'package:step_app/widgets/no_data_found.dart';
 import 'package:step_app/widgets/textfield/phone_number_field.dart';
+import 'package:step_app/widgets/textfield/textfield.dart';
 import 'package:step_app/widgets/textfield/validations_field.dart';
 
 Widget profileContainer(EditProfileController controller) {
@@ -157,11 +154,7 @@ Widget mobileNumberTextFieldEditProfile(EditProfileController controller) {
         title: "Whatsapp Number",
         isEnable: controller.userProfileData.value.isPhoneVerify ? false : true,
         controller: controller.mobileNumber,
-        inputFormatter: [
-          FilteringTextInputFormatter.digitsOnly, // Allows only digits
-        ],
-        style: StyleUtility.ts14white400SoroFBF8FF.copyWith(
-          fontSize: TextSizeUtility.textSize16.sp,
+        style: StyleUtility.ts16white400SoroFBF8FF.copyWith(
           color: controller.userProfileData.value.isPhoneVerify == false
               ? Colors.white
               : Colors.grey,
@@ -170,7 +163,7 @@ Widget mobileNumberTextFieldEditProfile(EditProfileController controller) {
             ? Colors.transparent
             : Colors.grey.withOpacity(0.2),
         hintText: "Enter your whatsapp number",
-        suffixIcon: controller.userProfileData.value.isPhoneVerify == false
+         suffixIcon: controller.userProfileData.value.isPhoneVerify == false
             ? null
             : const Icon(
                 Icons.verified,
@@ -182,7 +175,6 @@ Widget mobileNumberTextFieldEditProfile(EditProfileController controller) {
               : Colors.grey,
           fontSize: TextSizeUtility.textSize16.sp,
         ),
-        borderRadius: BorderRadius.circular(4.r),
         disabledBorderRadius: BorderRadius.circular(10.r),
         onChanged: (value) {
           AppLogger.logD("Value number${value!.completeNumber}");
@@ -195,8 +187,7 @@ Widget mobileNumberTextFieldEditProfile(EditProfileController controller) {
         onCountryChanged: (country) {
           controller.mobileNumber.clear();
         },
-        dropdownTextStyle: StyleUtility.ts14white400SoroFBF8FF.copyWith(
-          fontSize: TextSizeUtility.textSize16.sp,
+        dropdownTextStyle: StyleUtility.ts16white400SoroFBF8FF.copyWith(
           color: controller.userProfileData.value.isPhoneVerify == false
               ? Colors.white
               : Colors.grey,

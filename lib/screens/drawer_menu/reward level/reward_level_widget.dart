@@ -4,6 +4,7 @@ import 'package:get/get_state_manager/src/rx_flutter/rx_obx_widget.dart';
 import 'package:step_app/models/reward_level_model.dart';
 import 'package:step_app/routes/app_routes.dart';
 import 'package:step_app/screens/drawer_menu/reward%20level/reward_level_controller.dart';
+import 'package:step_app/utilities/app_strings.dart';
 import 'package:step_app/utilities/color_utility.dart';
 import 'package:step_app/utilities/style_utility.dart';
 import 'package:step_app/utilities/text_size_utility.dart';
@@ -174,7 +175,7 @@ Widget rewardLevelListview(RewardlevelController controller) {
                             ],
                           ),
                           CustomButton(
-                            buttonText: "View Detail",
+                            buttonText: AppStrings.buttonViewDetail,
                             onTap: () {
                               Routes.loyaltyProgramDetailScreen(data.date);
                             },

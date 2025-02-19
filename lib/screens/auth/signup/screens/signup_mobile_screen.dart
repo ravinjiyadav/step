@@ -1,19 +1,16 @@
 import 'package:flutter/material.dart';
-import 'package:flutter/services.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
-import 'package:intl_phone_field/intl_phone_field.dart';
-import 'package:intl_phone_field/phone_number.dart';
 import 'package:step_app/logger/app_logger.dart';
 import 'package:step_app/routes/route_name.dart';
 import 'package:step_app/screens/auth/signup/controller/signup_mobile_controller.dart';
 import 'package:step_app/utilities/app_notifier.dart';
+import 'package:step_app/utilities/app_strings.dart';
 import 'package:step_app/utilities/color_utility.dart';
 import 'package:step_app/utilities/common_method.dart';
 import 'package:step_app/utilities/const_funtions.dart';
 import 'package:step_app/utilities/image_utility.dart';
 import 'package:step_app/utilities/style_utility.dart';
-import 'package:step_app/utilities/text_size_utility.dart';
 import 'package:step_app/widgets/appbars/common_appbar.dart';
 import 'package:step_app/widgets/buttons/custom_button.dart';
 import 'package:step_app/widgets/textfield/phone_number_field.dart';
@@ -81,18 +78,6 @@ class _SignupMobileFieldScreenState extends State<SignupMobileFieldScreen> {
                                       PhoneNumberTextField(
                                         controller:
                                             controller.phoneNumberController,
-                                        validators: (phone) {
-                                          // Custom validation logic
-                                          if (phone == null ||
-                                              phone.number.isEmpty) {
-                                            return 'Phone number is required';
-                                          }
-                                          return null; // If validation passes
-                                        },
-                                        inputFormatter: [
-                                          FilteringTextInputFormatter.deny(
-                                              RegExp(r'\s')), // Denies spaces
-                                        ],
                                         title: "Whatsapp Number",
                                         hintText: "Enter your whatsapp number",
                                         initialCountryCode: 'IN',
@@ -101,8 +86,6 @@ class _SignupMobileFieldScreenState extends State<SignupMobileFieldScreen> {
                                         focusedBorderColor:
                                             ColorUtility.color202020,
                                         fillColor: ColorUtility.color202020,
-                                        borderRadius:
-                                            BorderRadius.circular(5.r),
                                         onCountryChanged: (country) {
                                           controller.phoneNumberController
                                               .clear();
@@ -261,7 +244,7 @@ class _SignupMobileFieldScreenState extends State<SignupMobileFieldScreen> {
                                   height: 150.h,
                                 ),
                                 CustomButton(
-                                  buttonText: "Continue",
+                                  buttonText: AppStrings.buttonContinue,
                                   isLoading: controller.isLoading,
                                   onTap: () {
                                     if (controller
@@ -282,7 +265,7 @@ class _SignupMobileFieldScreenState extends State<SignupMobileFieldScreen> {
                                 ),
                                 CustomButton(
                                   buttonType: ButtonType.borderType,
-                                  buttonText: "Skip",
+                                  buttonText: AppStrings.buttonSkip,
                                   onTap: () {
                                     Get.toNamed(RouteName.signUpScreen,
                                         arguments: {"isMobileSkip": true});

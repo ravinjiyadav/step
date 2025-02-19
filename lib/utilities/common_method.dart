@@ -6,6 +6,7 @@ import 'package:get/get.dart';
 import 'package:intl/intl.dart';
 import 'package:step_app/logger/app_logger.dart';
 import 'package:step_app/utilities/app_notifier.dart';
+import 'package:step_app/utilities/app_strings.dart';
 import 'package:step_app/utilities/color_utility.dart';
 import 'package:step_app/utilities/const_funtions.dart';
 import 'package:step_app/utilities/image_utility.dart';
@@ -98,8 +99,7 @@ class CommonMethod {
     } else if (Platform.isIOS) {
       IosDeviceInfo iosInfo = await deviceInfo.iosInfo;
       deviceName = iosInfo.utsname.machine;
-      AppLogger.logD(
-          'Running on ${iosInfo.utsname.machine}'); // e.g. "iPod7,1"
+      AppLogger.logD('Running on ${iosInfo.utsname.machine}'); // e.g. "iPod7,1"
       // iOS-specific code
     }
 
@@ -241,20 +241,19 @@ class CommonMethod {
           actionsAlignment: MainAxisAlignment.center,
           actions: <Widget>[
             CustomButton(
-              buttonText: "Yes",
+              buttonText: AppStrings.buttonYes,
               width: getWidth(0.2),
               height: 30.h,
               fontsize: 12.sp,
               borderRadius: 4.r,
               onTap: () {
                 Navigator.of(context).pop(true);
-
                 onYesTab.call();
               },
             ),
             SizedBox(width: 10.w),
             CustomButton(
-              buttonText: "No",
+              buttonText: AppStrings.buttonNo,
               width: getWidth(0.2),
               height: 30.h,
               fontsize: 12.sp,
@@ -277,5 +276,3 @@ BoxDecoration commonDecorationImageBg() {
       image: DecorationImage(
           image: AssetImage(ImageUtility.signUplatestBg), fit: BoxFit.cover));
 }
-
-

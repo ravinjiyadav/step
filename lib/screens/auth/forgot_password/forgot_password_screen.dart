@@ -3,6 +3,7 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
 import 'package:step_app/networking/common_show_dialogs.dart';
 import 'package:step_app/screens/auth/forgot_password/forgot_pass_controller.dart';
+import 'package:step_app/utilities/app_strings.dart';
 import 'package:step_app/utilities/color_utility.dart';
 import 'package:step_app/utilities/common_method.dart';
 import 'package:step_app/utilities/image_utility.dart';
@@ -111,7 +112,7 @@ class ForgotPasswordScreen extends StatelessWidget {
                       child: Obx(() => CustomButton(
                             isLoading: controller.isLoading.value,
                             // isLoading: true,
-                            buttonText: "Continue",
+                            buttonText: AppStrings.buttonContinue,
                             onTap: () {
                               CommonMethod.hideKeyBoard(Get.context!);
                               if (controller.formKey.currentState!.validate()) {

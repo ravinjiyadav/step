@@ -4,6 +4,7 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
 import 'package:step_app/screens/drawer_menu/referralSystem/referral_system_controller.dart';
 import 'package:step_app/screens/drawer_menu/referralSystem/referral_system_widget.dart';
+import 'package:step_app/utilities/app_strings.dart';
 import 'package:step_app/utilities/color_utility.dart';
 import 'package:step_app/utilities/const_funtions.dart';
 import 'package:step_app/utilities/image_utility.dart';
@@ -59,7 +60,7 @@ class ReferralSystemScreen extends StatelessWidget {
 
                               sizedboxheight(24),
                               CustomButton(
-                                buttonText: "Refer Now",
+                                buttonText: AppStrings.buttonReferNow,
                                 onTap: () {
                                   controller.shareBtnClick();
                                 },

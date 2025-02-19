@@ -3,6 +3,7 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
 import 'package:step_app/routes/app_routes.dart';
 import 'package:step_app/routes/route_name.dart';
+import 'package:step_app/utilities/app_strings.dart';
 import 'package:step_app/utilities/color_utility.dart';
 import 'package:step_app/utilities/common_method.dart';
 import 'package:step_app/utilities/const_funtions.dart';
@@ -150,7 +151,7 @@ class LoginScreen extends StatelessWidget {
                             Obx(
                               () => CustomButton(
                                 isLoading: controller.isLoading.value,
-                                buttonText: "Login",
+                                buttonText: AppStrings.buttonLogin,
                                 height: 48.h,
                                 onTap: () async {
                                   CommonMethod.hideKeyBoard(Get.context!);
@@ -200,7 +201,8 @@ class LoginScreen extends StatelessWidget {
                                         height: 16.h,
                                       ),
                                       CustomButton(
-                                        buttonText: "Connect Wallet",
+                                        buttonText:
+                                            AppStrings.buttonConnectWallet,
                                         buttonType: ButtonType.borderType,
                                         onTap: () {
                                           controller
@@ -221,7 +223,6 @@ class LoginScreen extends StatelessWidget {
                                 ),
                                 InkWell(
                                   onTap: () {
-                                    // Routes.signupEmailScreen();
                                     Get.offNamed(
                                       RouteName.signupEmailScreen,
                                     );
@@ -256,5 +257,4 @@ class LoginScreen extends StatelessWidget {
       )),
     );
   }
-
 }

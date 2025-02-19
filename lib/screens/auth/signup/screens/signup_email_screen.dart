@@ -5,6 +5,7 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
 import 'package:step_app/routes/route_name.dart';
 import 'package:step_app/screens/auth/signup/controller/signup_email_controller.dart';
+import 'package:step_app/utilities/app_strings.dart';
 import 'package:step_app/utilities/color_utility.dart';
 import 'package:step_app/utilities/common_method.dart';
 import 'package:step_app/utilities/const_funtions.dart';
@@ -103,7 +104,8 @@ class SignupEmailScreen extends StatelessWidget {
                                         Align(
                                           alignment: Alignment.bottomCenter,
                                           child: CustomButton(
-                                            buttonText: "Continue",
+                                            buttonText:
+                                                AppStrings.buttonContinue,
                                             isLoading: controller.isLoading,
                                             onTap: () {
                                               if (controller

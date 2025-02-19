@@ -10,6 +10,7 @@ import 'package:step_app/networking/api_end_point.dart';
 import 'package:step_app/routes/app_routes.dart';
 import 'package:step_app/screens/drawer_menu/subsciption/subscription_controller.dart';
 import 'package:step_app/utilities/app_notifier.dart';
+import 'package:step_app/utilities/app_strings.dart';
 import 'package:step_app/utilities/color_utility.dart';
 import 'package:step_app/utilities/const_funtions.dart';
 import 'package:step_app/utilities/enum.dart';
@@ -392,7 +393,7 @@ Widget subscriptionWidget(
                                                     buttonType:
                                                         mySubscriptionModel
                                                             .viewMinTrx1BtnType,
-                                                    buttonText: "Review Terms",
+                                                    buttonText: AppStrings.buttonReviewTerms,
                                                     onTap: () {
                                                       Routes
                                                           .subscriptionTermConditionScreen();

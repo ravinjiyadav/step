@@ -15,7 +15,6 @@ class PhoneNumberTextField extends StatelessWidget {
       {super.key,
       this.controller,
       this.initialValue,
-      // this.enabled = true,
       this.style,
       this.initialCountryCode,
       this.dropdownTextStyle,
@@ -41,7 +40,6 @@ class PhoneNumberTextField extends StatelessWidget {
 
   final TextEditingController? controller;
   final String? initialValue;
-  // final bool? enabled;
   final TextStyle? style;
   final TextStyle? dropdownTextStyle;
   final String? initialCountryCode;
@@ -77,159 +75,100 @@ class PhoneNumberTextField extends StatelessWidget {
                     .copyWith(fontSize: TextSizeUtility.textSize16.sp),
               ))
           : SizedBox(),
-      GestureDetector(
-          onTap: isEnable == true ? null : onTapTextField,
-          child: Focus(
-            onFocusChange: onFocusChange,
-            child: IntlPhoneField(
-              controller: controller,
-              enabled: isEnable ?? true,
-              inputFormatters: inputFormatter,
-              keyboardType: TextInputType.number,
-              showCursor: false,
-              cursorColor: ColorUtility.colorFBF8FF,
-              textAlign: TextAlign.start,
-              style: style ??
-                  StyleUtility.ts14white400SoroFBF8FF
-                      .copyWith(fontSize: TextSizeUtility.textSize16.sp),
-              decoration: InputDecoration(
-                hintText: hintText,
-                hintStyle: hintTextStyle ??
-                    StyleUtility.hintTextStyle.copyWith(
-                      color: ColorUtility.color999999,
-                      fontSize: TextSizeUtility.textSize14.sp,
-                    ),
-                contentPadding:
-                    EdgeInsets.only(top: 10.h, bottom: 10.h, right: 8.w),
-                filled: true,
-                counterText: "",
-                fillColor: fillColor ?? ColorUtility.color202020,
-                suffixIcon: suffixIcon,
-                border: OutlineInputBorder(
-                  borderRadius: borderRadius ?? BorderRadius.circular(8.r),
-                  borderSide: BorderSide(
-                    width: 1,
-                    color: borderColor ??
-                        ColorUtility.color999999.withOpacity(0.25),
-                  ),
-                ),
-                disabledBorder: OutlineInputBorder(
-                  borderRadius: disabledBorderRadius ?? BorderRadius.circular(10.r),
-                  borderSide: BorderSide(
-                    width: 1,
-                    color: disabledBorderColor ??
-                        ColorUtility.color999999.withOpacity(0.25),
-                  ),
-                ),
-                enabledBorder: OutlineInputBorder(
-                  borderRadius: borderRadius ?? BorderRadius.circular(8.r),
-                  borderSide: BorderSide(
-                    width: 1,
-                    color: enabledBorderColor ??
-                        ColorUtility.color999999.withOpacity(0.25),
-                  ),
-                ),
-                focusedBorder: OutlineInputBorder(
-                  borderRadius: borderRadius ?? BorderRadius.circular(8.r),
-                  borderSide: BorderSide(
-                    width: 1,
-                    color: focusedBorderColor ??
-                        ColorUtility.color999999
-                            .withOpacity(0.25), // focused color
-                  ),
-                ),
-                focusedErrorBorder: OutlineInputBorder(
-                  borderRadius: borderRadius ?? BorderRadius.circular(8.r),
-                  borderSide: BorderSide(
-                    width: 1,
-                    color: ColorUtility.color999999.withOpacity(0.25),
-                  ),
-                ),
-                errorBorder: OutlineInputBorder(
-                  borderRadius: borderRadius ?? BorderRadius.circular(8.r),
-                  borderSide: BorderSide(
-                    width: 1,
-                    color: ColorUtility.colorC80000,
-                  ),
-                ),
-                // border: OutlineInputBorder(
-                //   borderRadius: BorderRadius.circular(4.r),
-                //   borderSide: BorderSide(
-                //       color: ColorUtility.colorFBF8FF.withOpacity(0.30),
-                //       width: 1),
-                // ),
-                // disabledBorder: OutlineInputBorder(
-                //   borderRadius: BorderRadius.circular(10.r),
-                //   borderSide: BorderSide(
-                //       color: ColorUtility.colorFBF8FF.withOpacity(0.30),
-                //       width: 1),
-                // ),
-                // enabledBorder: OutlineInputBorder(
-                //   borderRadius: BorderRadius.circular(4.r),
-                //   borderSide: BorderSide(
-                //       color: ColorUtility.colorFBF8FF.withOpacity(0.30),
-                //       width: 1),
-                // ),
-                // focusedBorder: OutlineInputBorder(
-                //   borderRadius: BorderRadius.circular(4.r),
-                //   borderSide: BorderSide(
-                //       color: ColorUtility.colorFBF8FF.withOpacity(0.30),
-                //       width: 1),
-                // ),
-                // focusedErrorBorder: OutlineInputBorder(
-                //   borderRadius: BorderRadius.circular(4.r),
-                //   borderSide: BorderSide(
-                //       color: ColorUtility.colorFBF8FF.withOpacity(0.30),
-                //       width: 1),
-                // ),
-                // errorBorder: OutlineInputBorder(
-                //   borderRadius: BorderRadius.circular(4.r),
-                //   borderSide: BorderSide(
-                //     color: ColorUtility.color999999,
-                //   ),
-                // ),
+      IntlPhoneField(
+        controller: controller,
+        enabled: isEnable ?? true,
+        inputFormatters: inputFormatter ??
+            [
+              FilteringTextInputFormatter.deny(RegExp(r'\s')), // Denies spaces
+            ],
+        keyboardType: TextInputType.number,
+        showCursor: true,
+        cursorColor: ColorUtility.colorFBF8FF,
+        textAlign: TextAlign.start,
+        style: style ??
+            StyleUtility.ts14white400SoroFBF8FF
+                .copyWith(fontSize: TextSizeUtility.textSize16.sp),
+        decoration: InputDecoration(
+          hintText: hintText,
+          hintStyle: hintTextStyle ??
+              StyleUtility.hintTextStyle.copyWith(
+                color: ColorUtility.color999999,
+                fontSize: TextSizeUtility.textSize14.sp,
               ),
-              validator: validators
-                  //  (phone) {
-                  //       // Custom validation logic
-                  //       if (phone == null || phone.number.isEmpty) {
-                  //         return 'Phone number is required';
-                  //       }
-                  //       return null; // If validation passes
-                  //     }
-                  ??
-                  null,
-              initialValue: initialValue,
-              // initialCountryCode: 'IN',
-              initialCountryCode: initialCountryCode,
-              languageCode: "en",
-              dropdownIcon: const Icon(
-                Icons.keyboard_arrow_down_outlined,
-                color: ColorUtility.colorFBF8FF,
-              ),
-              dropdownIconPosition: IconPosition.trailing,
-              dropdownTextStyle: dropdownTextStyle ??
-                  StyleUtility.ts14white400SoroFBF8FF
-                      .copyWith(fontSize: TextSizeUtility.textSize16.sp),
-              onChanged: onChanged,
-              onCountryChanged: onCountryChanged,
-
-              // onCountryChanged: (country) {
-              //   controller.phoneNumberController
-              //       .clear();
-              // },
-              // onChanged: (PhoneNumber value) {
-              //   AppLogger.logD(
-              //       "Value number${value.completeNumber}");
-              //   controller.countryCode =
-
-              //   AppLogger.logD(
-              //       "country code is from input number ${controller.countryCode}");
-              //   controller.update();
-              // },
-              flagsButtonPadding: EdgeInsets.only(left: 5.h),
+          contentPadding: EdgeInsets.only(top: 10.h, bottom: 10.h, right: 8.w),
+          filled: true,
+          counterText: "",
+          fillColor: fillColor ?? ColorUtility.color202020,
+          suffixIcon: suffixIcon,
+          border: OutlineInputBorder(
+            borderRadius: borderRadius ?? BorderRadius.circular(5.r),
+            borderSide: BorderSide(
+              width: 1,
+              color: borderColor ?? ColorUtility.color999999.withValues(alpha:0.25),
             ),
-          ))
+          ),
+          disabledBorder: OutlineInputBorder(
+            borderRadius: disabledBorderRadius ?? BorderRadius.circular(10.r),
+            borderSide: BorderSide(
+              width: 1,
+              color: disabledBorderColor ??
+                  ColorUtility.color999999.withValues(alpha: 0.25),
+            ),
+          ),
+          enabledBorder: OutlineInputBorder(
+            borderRadius: borderRadius ?? BorderRadius.circular(5.r),
+            borderSide: BorderSide(
+              width: 1,
+              color: enabledBorderColor ??
+                  ColorUtility.color999999.withValues(alpha:0.25),
+            ),
+          ),
+          focusedBorder: OutlineInputBorder(
+            borderRadius: borderRadius ?? BorderRadius.circular(5.r),
+            borderSide: BorderSide(
+              width: 1,
+              color: focusedBorderColor ??
+                  ColorUtility.color999999.withValues(alpha:0.25), // focused color
+            ),
+          ),
+          focusedErrorBorder: OutlineInputBorder(
+            borderRadius: borderRadius ?? BorderRadius.circular(5.r),
+            borderSide: BorderSide(
+              width: 1,
+              color: ColorUtility.color999999.withValues(alpha:0.25),
+            ),
+          ),
+          errorBorder: OutlineInputBorder(
+            borderRadius: borderRadius ?? BorderRadius.circular(8.r),
+            borderSide: BorderSide(
+              width: 1,
+              color: ColorUtility.colorC80000,
+            ),
+          ),
+        ),
+        validator: (phone) {
+          // Custom validation logic
+          if (phone == null || phone.number.isEmpty) {
+            return 'Phone number is required';
+          }
+          return null; // If validation passes
+        },
+        initialValue: initialValue,
+        initialCountryCode: initialCountryCode,
+        languageCode: "en",
+        dropdownIcon: const Icon(
+          Icons.keyboard_arrow_down_outlined,
+          color: ColorUtility.colorFBF8FF,
+        ),
+        dropdownIconPosition: IconPosition.trailing,
+        dropdownTextStyle: dropdownTextStyle ??
+            StyleUtility.ts14white400SoroFBF8FF
+                .copyWith(fontSize: TextSizeUtility.textSize16.sp),
+        onChanged: onChanged,
+        onCountryChanged: onCountryChanged,
+        flagsButtonPadding: EdgeInsets.only(left: 5.h),
+      )
     ]);
   }
 }

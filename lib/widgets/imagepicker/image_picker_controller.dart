@@ -11,6 +11,7 @@ import 'package:path/path.dart' as p;
 import 'package:path_provider/path_provider.dart';
 import 'package:permission_handler/permission_handler.dart';
 import 'package:step_app/utilities/app_notifier.dart';
+import 'package:step_app/utilities/app_strings.dart';
 import 'package:step_app/utilities/color_utility.dart';
 import 'package:step_app/utilities/const_funtions.dart';
 import 'package:step_app/utilities/style_utility.dart';
@@ -334,7 +335,7 @@ Future<int> showdialogImagePickerSelect({String title = 'Photo'}) async {
             mainAxisAlignment: MainAxisAlignment.center,
             children: [
               CustomButton(
-                buttonText: "Camera",
+                buttonText: AppStrings.buttonCamera,
                 width: getWidth(0.3),
                 height: 40.h,
                 onTap: () {
@@ -351,7 +352,7 @@ Future<int> showdialogImagePickerSelect({String title = 'Photo'}) async {
               //     )),
               sizedboxGetheight(0.025),
               CustomButton(
-                buttonText: "Gallery",
+                buttonText: AppStrings.buttonGallery,
                 width: getWidth(0.3),
                 height: 40.h,
                 onTap: () {

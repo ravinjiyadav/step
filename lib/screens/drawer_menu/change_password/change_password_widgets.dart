@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
+import 'package:step_app/utilities/app_strings.dart';
 import '../../../../utilities/style_utility.dart';
 import '../../../widgets/textfield/textfield.dart';
 import '../../../../widgets/buttons/custom_button.dart';
@@ -52,7 +53,7 @@ Widget cnfPasswordTextFieldChangePassword(ChangePasswordController controller) {
 Widget connectWalletBtnChangePassword(
     BuildContext context, ChangePasswordController controller) {
   return CustomButton(
-    buttonText: "Submit",
+    buttonText: AppStrings.buttonSubmit,
     onTap: () async {
       await controller.changePasswordBtnClick(context);
     },
