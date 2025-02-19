@@ -259,7 +259,7 @@ class _DashBoardScreenState extends State<DashBoardScreen> {
                 Navigator.pop(context);
                 onYes.call("");
               },
-              buttonName: 'Yes',
+              buttonName: AppStrings.buttonYes,
               btnWidth: getWidth(0.23),
               btnHeight: getHeight(0.045),
               btnfontsize: 12.sp,
@@ -270,7 +270,7 @@ class _DashBoardScreenState extends State<DashBoardScreen> {
               onPressed: () {
                 Navigator.pop(context);
               },
-              buttonName: 'No',
+              buttonName: AppStrings.buttonNo,
               btnWidth: getWidth(0.23),
               btnHeight: getHeight(0.045),
               btnfontsize: 12.sp,

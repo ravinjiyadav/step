@@ -3,6 +3,7 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
 import 'package:pinput/pinput.dart';
 import 'package:step_app/logger/app_logger.dart';
+import 'package:step_app/utilities/app_strings.dart';
 import 'package:step_app/utilities/color_utility.dart';
 import 'package:step_app/utilities/style_utility.dart';
 import '../../../../widgets/buttons/button.dart';
@@ -59,7 +60,7 @@ Widget verifyOtpEmailVerifyBtn(OtpEnterForEmailVerifyController controller) {
           await controller.verifyOtpBtnClick();
         },
         isLoading: controller.isLoading.value,
-        buttonName: 'Verify OTP',
+        buttonName: AppStrings.buttonVerifyOTP,
       ));
 }
 

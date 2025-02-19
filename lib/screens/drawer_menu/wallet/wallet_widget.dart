@@ -10,6 +10,7 @@ import 'package:step_app/routes/app_routes.dart';
 import 'package:step_app/screens/drawer_menu/wallet/wallet_controller.dart';
 import 'package:step_app/user_controller/user_controller.dart';
 import 'package:step_app/utilities/app_notifier.dart';
+import 'package:step_app/utilities/app_strings.dart';
 import 'package:step_app/utilities/color_utility.dart';
 import 'package:step_app/utilities/const_funtions.dart';
 import 'package:step_app/utilities/image_utility.dart';
@@ -665,7 +666,7 @@ Future<bool> showdialogDConfirmationTransactiondialog(
               controller.amountTransfer();
               Navigator.of(context).pop(true);
             },
-            buttonName: 'Confirm',
+            buttonName: AppStrings.buttonConfirm,
             btnWidth: getWidth(0.23),
             btnHeight: getHeight(0.045),
             btnfontsize: 12.sp,
@@ -676,7 +677,7 @@ Future<bool> showdialogDConfirmationTransactiondialog(
             onPressed: () {
               Navigator.of(context).pop(false);
             },
-            buttonName: 'No',
+            buttonName: AppStrings.buttonNo,
             btnWidth: getWidth(0.23),
             btnHeight: getHeight(0.045),
             btnfontsize: 12.sp,

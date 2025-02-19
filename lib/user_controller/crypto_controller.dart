@@ -8,6 +8,7 @@ import 'package:step_app/logger/app_logger.dart';
 import 'package:step_app/networking/api_end_point.dart';
 import 'package:step_app/user_controller/user_controller.dart';
 import 'package:step_app/utilities/app_notifier.dart';
+import 'package:step_app/utilities/app_strings.dart';
 import 'package:step_app/utilities/color_utility.dart';
 import 'package:step_app/utilities/const_funtions.dart';
 import 'package:step_app/utilities/style_utility.dart';
@@ -171,7 +172,7 @@ showDialogDownloadMetamask() {
                     "https://apps.apple.com/in/app/metamask-blockchain-wallet/id1438144202");
               }
             },
-            buttonName: 'Download Now',
+            buttonName: AppStrings.buttonDownloadNow,
             btnWidth: getWidth(0.4),
             btnHeight: getHeight(0.05),
             btnfontsize: 12.sp,

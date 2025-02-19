@@ -6,6 +6,7 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
 import 'package:step_app/routes/route_name.dart';
 import 'package:step_app/screens/drawer_menu/drawer_menu_screen/drawer_menu_controller.dart';
+import 'package:step_app/utilities/app_strings.dart';
 import 'package:step_app/utilities/style_utility.dart';
 import 'package:step_app/widgets/buttons/button.dart';
 import '../utilities/color_utility.dart';
@@ -50,7 +51,7 @@ showdialogApiError(String erroText, {String title = 'Error'}) {
             onPressed: () {
               Get.back();
             },
-            buttonName: 'Ok',
+            buttonName: AppStrings.buttonOk,
             btnWidth: getWidth(0.15),
             btnHeight: getHeight(0.05),
             btnfontsize: 12.sp,
@@ -61,7 +62,6 @@ showdialogApiError(String erroText, {String title = 'Error'}) {
     },
   );
 }
-
 
 showdialogApiInfo(String erroText, {String title = 'Error'}) {
   return showDialog(
@@ -101,7 +101,7 @@ showdialogApiInfo(String erroText, {String title = 'Error'}) {
             onPressed: () {
               Get.back();
             },
-            buttonName: 'Ok',
+            buttonName: AppStrings.buttonOk,
             btnWidth: getWidth(0.15),
             btnHeight: getHeight(0.05),
             btnfontsize: 12.sp,
@@ -112,7 +112,6 @@ showdialogApiInfo(String erroText, {String title = 'Error'}) {
     },
   );
 }
-
 
 // deleteAccount
 Future<bool> showdialogDeleteAccount() async {
@@ -150,7 +149,7 @@ Future<bool> showdialogDeleteAccount() async {
             onPressed: () {
               Navigator.of(context).pop(true);
             },
-            buttonName: 'Yes',
+            buttonName: AppStrings.buttonYes,
             btnWidth: getWidth(0.15),
             btnHeight: getHeight(0.045),
             btnfontsize: 12.sp,
@@ -161,7 +160,7 @@ Future<bool> showdialogDeleteAccount() async {
             onPressed: () {
               Navigator.of(context).pop(false);
             },
-            buttonName: 'No',
+            buttonName: AppStrings.buttonNo,
             btnWidth: getWidth(0.15),
             btnHeight: getHeight(0.045),
             btnfontsize: 12.sp,
@@ -211,7 +210,10 @@ Future<bool> showdialogDeleteAccount2(
               Navigator.of(context).pop(true);
             },
             buttonName:
-                dialogType == DialogType.deleteAcountConf ? "Proceed " : 'Yes',
+                // dialogType == DialogType.deleteAcountConf ? "Proceed " : 'Yes',
+                dialogType == DialogType.deleteAcountConf
+                    ? AppStrings.buttonProceed
+                    : AppStrings.buttonYes,
             btnWidth: getWidth(0.23),
             btnHeight: getHeight(0.045),
             btnfontsize: 12.sp,
@@ -222,8 +224,10 @@ Future<bool> showdialogDeleteAccount2(
             onPressed: () {
               Navigator.of(context).pop(false);
             },
-            buttonName:
-                dialogType == DialogType.deleteAcountConf ? "Cancel " : 'No',
+            buttonName: dialogType == DialogType.deleteAcountConf
+                ? AppStrings.buttonCancel
+                : AppStrings.buttonNo,
+            // dialogType == DialogType.deleteAcountConf ? "Cancel " : 'No',
             btnWidth: getWidth(0.23),
             btnHeight: getHeight(0.045),
             btnfontsize: 12.sp,
@@ -277,7 +281,7 @@ showDialogExitAppForTime({required String title, required String description}) {
               onPressed: () {
                 SystemNavigator.pop();
               },
-              buttonName: 'Ok',
+              buttonName: AppStrings.buttonOk,
               btnWidth: getWidth(0.15),
               btnHeight: getHeight(0.05),
               btnfontsize: 12.sp,
@@ -341,7 +345,7 @@ showDialogForFreeSignup(String title, description) {
               onPressed: () {
                 Get.offAllNamed(RouteName.loginScreen);
               },
-              buttonName: 'Ok',
+              buttonName: AppStrings.buttonOk,
               btnWidth: getWidth(0.15),
               btnHeight: getHeight(0.05),
               btnfontsize: 12.sp,
@@ -371,7 +375,9 @@ Future<bool> showdialogForRedirectingAppStorePlayStore(
             crossAxisAlignment: CrossAxisAlignment.start,
             mainAxisAlignment: MainAxisAlignment.start,
             children: [
-              SizedBox(height: 10.h,),
+              SizedBox(
+                height: 10.h,
+              ),
               Expanded(
                   child: Platform.isAndroid
                       ? Text(
@@ -392,7 +398,7 @@ Future<bool> showdialogForRedirectingAppStorePlayStore(
               controller.openStoreListing();
               Get.back();
             },
-            buttonName: 'Ok',
+            buttonName: AppStrings.buttonOk,
             btnWidth: getWidth(0.17),
             btnHeight: getHeight(0.045),
             btnfontsize: 12.sp,
@@ -403,7 +409,7 @@ Future<bool> showdialogForRedirectingAppStorePlayStore(
             onPressed: () {
               Navigator.of(context).pop(false);
             },
-            buttonName: 'Cancel',
+            buttonName: AppStrings.buttonCancel,
             btnWidth: getWidth(0.17),
             btnHeight: getHeight(0.045),
             btnfontsize: 12.sp,

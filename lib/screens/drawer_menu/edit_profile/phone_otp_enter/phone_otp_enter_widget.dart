@@ -5,6 +5,7 @@ import 'package:otp_timer_button/otp_timer_button.dart';
 import 'package:pinput/pinput.dart';
 import 'package:step_app/logger/app_logger.dart';
 import 'package:step_app/screens/drawer_menu/edit_profile/phone_otp_enter/phone_otp_enter_controller.dart';
+import 'package:step_app/utilities/app_strings.dart';
 import 'package:step_app/utilities/color_utility.dart';
 import 'package:step_app/utilities/style_utility.dart';
 import 'package:step_app/widgets/buttons/button.dart';
@@ -59,7 +60,7 @@ Widget verifyOtpPhoneNoVerifyBtn(PhoneNoOtpEnterController controller) {
           await controller.verifyOtpBtnClick();
         },
         isLoading: controller.isLoading.value,
-        buttonName: 'Verify OTP',
+        buttonName: AppStrings.buttonVerifyOTP,
       ));
 }
 

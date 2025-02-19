@@ -351,7 +351,7 @@ Future<bool> showDialogForWithoutReferral(SignUpController controller) async {
               Navigator.of(context).pop(true);
               controller.signupBtnClick();
             },
-            buttonName: 'Proceed',
+            buttonName: AppStrings.buttonProceed,
             btnWidth: getWidth(0.23),
             btnHeight: getHeight(0.045),
             btnfontsize: 12.sp,
@@ -362,7 +362,7 @@ Future<bool> showDialogForWithoutReferral(SignUpController controller) async {
             onPressed: () {
               Navigator.of(context).pop(false);
             },
-            buttonName: "Cancel ",
+            buttonName: AppStrings.buttonCancel,
             btnWidth: getWidth(0.23),
             btnHeight: getHeight(0.045),
             btnfontsize: 12.sp,

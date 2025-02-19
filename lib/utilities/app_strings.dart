@@ -21,5 +21,19 @@ class AppStrings {
 
   ////////////////2.Button Name 
   static const String buttonOk = 'Ok';
+  static const String buttonProceed = "Proceed";
+  static const String buttonCancel = "Cancel";
+  static const String buttonAgreeSave = 'Agree & Save';
+  static const String buttonDownloadNow = 'Download Now';
+  static const String buttonWithdraw = "Withdraw";
+  static const String buttonVerify = 'Verify';
+  static const String buttonConfirm = 'Confirm';
+  static const String buttonGetQRCode = 'Get QR Code';
+  static const String buttonVerifyOTP = 'Verify OTP';
+  static const String buttonDisagree = 'Disagree';
+  static const String buttonPayNow = 'Pay Now';
+  static const String buttonDiscard = 'Discard';
+  static const String buttonShare = 'Share';
+  static const String buttonConnect = 'Connect';
   
 }

@@ -183,7 +183,7 @@ class CommonMethod {
                 userController.userLogout("Logout Successful",
                     isTostShow: false);
               },
-              buttonName: 'Yes',
+              buttonName: AppStrings.buttonYes,
               btnWidth: getWidth(0.15),
               btnHeight: getHeight(0.045),
               btnfontsize: 12.sp,
@@ -194,7 +194,7 @@ class CommonMethod {
               onPressed: () {
                 Navigator.pop(context);
               },
-              buttonName: 'No',
+              buttonName: AppStrings.buttonNo,
               btnWidth: getWidth(0.15),
               btnHeight: getHeight(0.045),
               btnfontsize: 12.sp,

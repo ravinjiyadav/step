@@ -6,6 +6,7 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
 import 'package:step_app/logger/app_logger.dart';
 import 'package:step_app/utilities/app_notifier.dart';
+import 'package:step_app/utilities/app_strings.dart';
 import 'package:step_app/utilities/const_funtions.dart';
 import 'package:step_app/utilities/text_size_utility.dart';
 import '../../../utilities/color_utility.dart';
@@ -224,7 +225,7 @@ Future<bool> showdialogLdpQualify(
                                 agreeBtnCallBack();
                               },
                               isLoading: agreeBtnLoading.value,
-                              buttonName: 'Agree & Save',
+                              buttonName: AppStrings.buttonAgreeSave,
                               btnWidth: 120.w,
                               btnHeight: getHeight(0.045),
                               btnfontsize: 11.5.sp,
@@ -238,7 +239,7 @@ Future<bool> showdialogLdpQualify(
                                 disAgreeBtnCallBack();
                               },
                               isLoading: disagreeBtnLoading.value,
-                              buttonName: 'Disagree',
+                              buttonName: AppStrings.buttonDisagree,
                               btnWidth: 105.w,
                               btnHeight: getHeight(0.045),
                               btnfontsize: 11.5.sp,
@@ -349,7 +350,7 @@ Future<bool> showPaymentConfirmLdpDialog(
                               payBtnCallBack();
                             },
                             isLoading: payBtnLoading.value,
-                            buttonName: 'Pay Now',
+                            buttonName: AppStrings.buttonPayNow,
                             btnWidth: 105.w,
                             btnHeight: getHeight(0.045),
                             btnfontsize: 11.5.sp,

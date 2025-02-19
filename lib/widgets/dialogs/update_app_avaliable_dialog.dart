@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
 import 'package:step_app/logger/app_logger.dart';
+import 'package:step_app/utilities/app_strings.dart';
 import 'package:step_app/utilities/color_utility.dart';
 import 'package:step_app/utilities/const_funtions.dart';
 import 'package:step_app/utilities/style_utility.dart';
@@ -53,7 +54,7 @@ Future<bool> showdialogUpdateAppAvilable(
                         AppLogger.logD('app link--->$link');
                         await launchUrlBrowser(link);
                       },
-                      buttonName: 'Confirm',
+                      buttonName: AppStrings.buttonConfirm,
                       btnWidth: getWidth(0.4),
                       btnHeight: getHeight(0.045),
                       btnfontsize: 12.sp,
@@ -178,7 +179,7 @@ Future<bool> showDialogMaintenance(
                           Navigator.pop(context);
                           onTap();
                         },
-                        buttonName: 'Ok',
+                        buttonName:AppStrings.buttonOk,
                         btnWidth: getWidth(0.4),
                         btnHeight: getHeight(0.045),
                         btnfontsize: 12.sp,
