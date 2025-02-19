@@ -14,6 +14,11 @@ class PhoneNumberTextField extends StatelessWidget {
   const PhoneNumberTextField(
       {super.key,
       this.controller,
+      this.initialValue,
+      this.enabled = true,
+      this.style,
+      this.initialCountryCode,
+      this.dropdownTextStyle,
       required this.hintText,
       this.hintTextStyle,
       this.textInputType,
@@ -27,12 +32,19 @@ class PhoneNumberTextField extends StatelessWidget {
       this.focusedBorderColor,
       this.disabledBorderColor,
       this.borderColor,
+      this.suffixIcon,
       this.borderRadius,
       this.validators,
       this.onChanged,
+      this.disabledBorderRadius,
       this.onCountryChanged});
 
   final TextEditingController? controller;
+  final String? initialValue;
+  final bool? enabled;
+  final TextStyle? style;
+  final TextStyle? dropdownTextStyle;
+  final String? initialCountryCode;
   final String hintText;
   final Color? fillColor;
   final TextStyle? hintTextStyle;
@@ -41,9 +53,11 @@ class PhoneNumberTextField extends StatelessWidget {
   final Color? borderColor;
   final Color? focusedBorderColor;
   final Color? disabledBorderColor;
+  final BorderRadius? disabledBorderRadius;
   final List<TextInputFormatter>? inputFormatter;
   final VoidCallback? onTapTextField;
   final bool? isEnable;
+  final Widget? suffixIcon;
   final ValueChanged<bool>? onFocusChange;
   final String? title;
   final BorderRadius? borderRadius;
@@ -69,13 +83,15 @@ class PhoneNumberTextField extends StatelessWidget {
             onFocusChange: onFocusChange,
             child: IntlPhoneField(
               controller: controller,
+              enabled: isEnable ?? true,
               inputFormatters: inputFormatter,
               keyboardType: TextInputType.number,
               showCursor: false,
               cursorColor: ColorUtility.colorFBF8FF,
               textAlign: TextAlign.start,
-              style: StyleUtility.ts14white400SoroFBF8FF
-                  .copyWith(fontSize: TextSizeUtility.textSize16.sp),
+              style: style ??
+                  StyleUtility.ts14white400SoroFBF8FF
+                      .copyWith(fontSize: TextSizeUtility.textSize16.sp),
               decoration: InputDecoration(
                 hintText: hintText,
                 hintStyle: hintTextStyle ??
@@ -88,6 +104,7 @@ class PhoneNumberTextField extends StatelessWidget {
                 filled: true,
                 counterText: "",
                 fillColor: fillColor ?? ColorUtility.color202020,
+                suffixIcon: suffixIcon,
                 border: OutlineInputBorder(
                   borderRadius: borderRadius ?? BorderRadius.circular(8.r),
                   borderSide: BorderSide(
@@ -97,7 +114,7 @@ class PhoneNumberTextField extends StatelessWidget {
                   ),
                 ),
                 disabledBorder: OutlineInputBorder(
-                  borderRadius: borderRadius ?? BorderRadius.circular(8.r),
+                  borderRadius: disabledBorderRadius ?? BorderRadius.circular(10.r),
                   borderSide: BorderSide(
                     width: 1,
                     color: disabledBorderColor ??
@@ -135,6 +152,42 @@ class PhoneNumberTextField extends StatelessWidget {
                     color: ColorUtility.colorC80000,
                   ),
                 ),
+                // border: OutlineInputBorder(
+                //   borderRadius: BorderRadius.circular(4.r),
+                //   borderSide: BorderSide(
+                //       color: ColorUtility.colorFBF8FF.withOpacity(0.30),
+                //       width: 1),
+                // ),
+                // disabledBorder: OutlineInputBorder(
+                //   borderRadius: BorderRadius.circular(10.r),
+                //   borderSide: BorderSide(
+                //       color: ColorUtility.colorFBF8FF.withOpacity(0.30),
+                //       width: 1),
+                // ),
+                // enabledBorder: OutlineInputBorder(
+                //   borderRadius: BorderRadius.circular(4.r),
+                //   borderSide: BorderSide(
+                //       color: ColorUtility.colorFBF8FF.withOpacity(0.30),
+                //       width: 1),
+                // ),
+                // focusedBorder: OutlineInputBorder(
+                //   borderRadius: BorderRadius.circular(4.r),
+                //   borderSide: BorderSide(
+                //       color: ColorUtility.colorFBF8FF.withOpacity(0.30),
+                //       width: 1),
+                // ),
+                // focusedErrorBorder: OutlineInputBorder(
+                //   borderRadius: BorderRadius.circular(4.r),
+                //   borderSide: BorderSide(
+                //       color: ColorUtility.colorFBF8FF.withOpacity(0.30),
+                //       width: 1),
+                // ),
+                // errorBorder: OutlineInputBorder(
+                //   borderRadius: BorderRadius.circular(4.r),
+                //   borderSide: BorderSide(
+                //     color: ColorUtility.color999999,
+                //   ),
+                // ),
               ),
               validator: validators
                   //  (phone) {
@@ -146,16 +199,19 @@ class PhoneNumberTextField extends StatelessWidget {
                   //     }
                   ??
                   null,
-              initialCountryCode: 'IN',
+              initialValue: initialValue,
+              // initialCountryCode: 'IN',
+              initialCountryCode: initialCountryCode,
               languageCode: "en",
               dropdownIcon: const Icon(
                 Icons.keyboard_arrow_down_outlined,
                 color: ColorUtility.colorFBF8FF,
               ),
               dropdownIconPosition: IconPosition.trailing,
-              dropdownTextStyle: StyleUtility.ts14white400SoroFBF8FF
-                  .copyWith(fontSize: TextSizeUtility.textSize16.sp),
-              onChanged: onChanged ?? null,
+              dropdownTextStyle: dropdownTextStyle ??
+                  StyleUtility.ts14white400SoroFBF8FF
+                      .copyWith(fontSize: TextSizeUtility.textSize16.sp),
+              onChanged: onChanged,
               onCountryChanged: onCountryChanged,
 
               // onCountryChanged: (country) {

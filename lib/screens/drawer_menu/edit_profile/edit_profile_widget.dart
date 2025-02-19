@@ -15,6 +15,7 @@ import 'package:step_app/utilities/style_utility.dart';
 import 'package:step_app/utilities/text_size_utility.dart';
 import 'package:step_app/utilities/textfield.dart';
 import 'package:step_app/widgets/no_data_found.dart';
+import 'package:step_app/widgets/textfield/phone_number_field.dart';
 import 'package:step_app/widgets/textfield/validations_field.dart';
 
 Widget profileContainer(EditProfileController controller) {
@@ -162,127 +163,162 @@ Widget mobileNumberTextFieldEditProfile(EditProfileController controller) {
           ],
         ),
         sizedboxheight(6.h),
-        Material(
-          borderRadius: BorderRadius.circular(5.0),
-          color: Colors.transparent,
-          elevation: 0,
-         
-          child: IntlPhoneField(
-            enabled:
-                 controller.userProfileData.value.isPhoneVerify ? false : true,
-              //  false,
-            controller: controller.mobileNumber,
-            inputFormatters: [
-              FilteringTextInputFormatter.digitsOnly, // Allows only digits
-            ],
-            keyboardType: TextInputType.number,
-            showCursor: false,
-            cursorColor: ColorUtility.colorFBF8FF,
-            textAlign: TextAlign.start,
-            style: StyleUtility.ts14white400SoroFBF8FF.copyWith(
-              fontSize: TextSizeUtility.textSize16.sp,
-              color:
-               controller.userProfileData.value.isPhoneVerify == false
-                  ? Colors.white
-                  :
-                   Colors.grey,
-            ),
-            // validator: (phone) {
-            //   if (phone == null || phone.number.isEmpty) {
-            //     return 'Please enter a valid whatsapp number';
-            //   }
-            //   return null;
-            // },
-            decoration: InputDecoration(
-              fillColor: 
-              controller.userProfileData.value.isPhoneVerify == false
-                  ? Colors.transparent
-                  :
-                  
-                   Colors.grey.withOpacity(0.2),
-              hintText: "Enter your whatsapp number",
-              suffixIcon:
-                  controller.userProfileData.value.isPhoneVerify == false
-                      ? null
-                      : const Icon(
-                          Icons.verified,
-                          color: Colors.green,
-                        ),
-              hintStyle: StyleUtility.hintTextStyle.copyWith(
-                color:
-                 controller.userProfileData.value.isPhoneVerify == false
-                    ? Colors.white
-                    : 
-                    Colors.grey,
-                fontSize: TextSizeUtility.textSize16.sp,
-              ),
-              contentPadding:
-                  EdgeInsets.only(top: 10.h, bottom: 10.h, right: 8.w),
-              filled: true,
-              counterText: "",
-              border: OutlineInputBorder(
-                borderRadius: BorderRadius.circular(4.r),
-                borderSide: BorderSide(
-                    color: ColorUtility.colorFBF8FF.withOpacity(0.30),
-                    width: 1),
-              ),
-              disabledBorder: OutlineInputBorder(
-                borderRadius: BorderRadius.circular(10.r),
-                borderSide: BorderSide(
-                    color: ColorUtility.colorFBF8FF.withOpacity(0.30),
-                    width: 1),
-              ),
-              errorStyle: TextStyle(color: Colors.red),
-              enabledBorder: OutlineInputBorder(
-                borderRadius: BorderRadius.circular(4.r),
-                borderSide: BorderSide(
-                    color: ColorUtility.colorFBF8FF.withOpacity(0.30),
-                    width: 1),
-              ),
-              focusedBorder: OutlineInputBorder(
-                borderRadius: BorderRadius.circular(4.r),
-                borderSide: BorderSide(
-                    color: ColorUtility.colorFBF8FF.withOpacity(0.30),
-                    width: 1),
-              ),
-              focusedErrorBorder: OutlineInputBorder(
-                borderRadius: BorderRadius.circular(4.r),
-                borderSide: BorderSide(
-                    color: ColorUtility.colorFBF8FF.withOpacity(0.30),
-                    width: 1),
-              ),
-              errorBorder: OutlineInputBorder(
-                borderRadius: BorderRadius.circular(4.r),
-                borderSide: const BorderSide(
-                  color: ColorUtility.color999999,
-                ),
-              ),
-            ),
-            onChanged: (PhoneNumber value) {
-              AppLogger.logD("Value number${value.completeNumber}");
-              controller.countryCode.value = value.countryCode;
-              AppLogger.logD(
-                  "country code is from input number ${controller.countryCode}");
-              controller.update();
-            },
-            initialValue: controller.countryCode.value,
-            dropdownIcon: const Icon(
-              Icons.keyboard_arrow_down_outlined,
-              color: ColorUtility.colorFBF8FF,
-            ),
-            onCountryChanged: (country){
-              controller.mobileNumber.clear();
-            },
-            dropdownIconPosition: IconPosition.trailing,
-            dropdownTextStyle: StyleUtility.ts14white400SoroFBF8FF.copyWith(
-              fontSize: TextSizeUtility.textSize16.sp,
-              color: controller.userProfileData.value.isPhoneVerify == false
-                  ? Colors.white
-                  : Colors.grey,
-            ),
-            flagsButtonPadding: EdgeInsets.only(left: 5.h),
+        PhoneNumberTextField(
+          enabled:
+              controller.userProfileData.value.isPhoneVerify ? false : true,
+          controller: controller.mobileNumber,
+          inputFormatter: [
+            FilteringTextInputFormatter.digitsOnly, // Allows only digits
+          ],
+          style: StyleUtility.ts14white400SoroFBF8FF.copyWith(
+            fontSize: TextSizeUtility.textSize16.sp,
+            color: controller.userProfileData.value.isPhoneVerify == false
+                ? Colors.white
+                : Colors.grey,
           ),
-        )
+          fillColor: controller.userProfileData.value.isPhoneVerify == false
+              ? Colors.transparent
+              : Colors.grey.withOpacity(0.2),
+          hintText: "Enter your whatsapp number",
+          suffixIcon: controller.userProfileData.value.isPhoneVerify == false
+              ? null
+              : const Icon(
+                  Icons.verified,
+                  color: Colors.green,
+                ),
+          hintTextStyle: StyleUtility.hintTextStyle.copyWith(
+            color: controller.userProfileData.value.isPhoneVerify == false
+                ? Colors.white
+                : Colors.grey,
+            fontSize: TextSizeUtility.textSize16.sp,
+          ),
+          borderRadius: BorderRadius.circular(4.r),
+          disabledBorderRadius: BorderRadius.circular(10.r),
+          onChanged: (value) {
+            AppLogger.logD("Value number${value!.completeNumber}");
+            controller.countryCode.value = value.countryCode;
+            AppLogger.logD(
+                "country code is from input number ${controller.countryCode}");
+            controller.update();
+          },
+          initialValue: controller.countryCode.value,
+          onCountryChanged: (country) {
+            controller.mobileNumber.clear();
+          },
+          dropdownTextStyle: StyleUtility.ts14white400SoroFBF8FF.copyWith(
+            fontSize: TextSizeUtility.textSize16.sp,
+            color: controller.userProfileData.value.isPhoneVerify == false
+                ? Colors.white
+                : Colors.grey,
+          ),
+        ),
+
+        // Material(
+        //   borderRadius: BorderRadius.circular(5.0),
+        //   color: Colors.transparent,
+        //   elevation: 0,
+        //   child: IntlPhoneField(
+        //     enabled:
+        //         controller.userProfileData.value.isPhoneVerify ? false : true,
+        //     controller: controller.mobileNumber,
+        //     inputFormatters: [
+        //       FilteringTextInputFormatter.digitsOnly, // Allows only digits
+        //     ],
+        //     keyboardType: TextInputType.number,
+        //     showCursor: false,
+        //     cursorColor: ColorUtility.colorFBF8FF,
+        //     textAlign: TextAlign.start,
+        //     style: StyleUtility.ts14white400SoroFBF8FF.copyWith(
+        //       fontSize: TextSizeUtility.textSize16.sp,
+        //       color: controller.userProfileData.value.isPhoneVerify == false
+        //           ? Colors.white
+        //           : Colors.grey,
+        //     ),
+        //     decoration: InputDecoration(
+        //       fillColor: controller.userProfileData.value.isPhoneVerify == false
+        //           ? Colors.transparent
+        //           : Colors.grey.withOpacity(0.2),
+        //       hintText: "Enter your whatsapp number",
+        //       suffixIcon:
+        //           controller.userProfileData.value.isPhoneVerify == false
+        //               ? null
+        //               : const Icon(
+        //                   Icons.verified,
+        //                   color: Colors.green,
+        //                 ),
+        //       hintStyle: StyleUtility.hintTextStyle.copyWith(
+        //         color: controller.userProfileData.value.isPhoneVerify == false
+        //             ? Colors.white
+        //             : Colors.grey,
+        //         fontSize: TextSizeUtility.textSize16.sp,
+        //       ),
+        //       contentPadding:
+        //           EdgeInsets.only(top: 10.h, bottom: 10.h, right: 8.w),
+        //       filled: true,
+        //       counterText: "",
+        //       border: OutlineInputBorder(
+        //         borderRadius: BorderRadius.circular(4.r),
+        //         borderSide: BorderSide(
+        //             color: ColorUtility.colorFBF8FF.withOpacity(0.30),
+        //             width: 1),
+        //       ),
+        //       disabledBorder: OutlineInputBorder(
+        //         borderRadius: BorderRadius.circular(10.r),
+        //         borderSide: BorderSide(
+        //             color: ColorUtility.colorFBF8FF.withOpacity(0.30),
+        //             width: 1),
+        //       ),
+        //       errorStyle: TextStyle(color: Colors.red),
+        //       enabledBorder: OutlineInputBorder(
+        //         borderRadius: BorderRadius.circular(4.r),
+        //         borderSide: BorderSide(
+        //             color: ColorUtility.colorFBF8FF.withOpacity(0.30),
+        //             width: 1),
+        //       ),
+        //       focusedBorder: OutlineInputBorder(
+        //         borderRadius: BorderRadius.circular(4.r),
+        //         borderSide: BorderSide(
+        //             color: ColorUtility.colorFBF8FF.withOpacity(0.30),
+        //             width: 1),
+        //       ),
+        //       focusedErrorBorder: OutlineInputBorder(
+        //         borderRadius: BorderRadius.circular(4.r),
+        //         borderSide: BorderSide(
+        //             color: ColorUtility.colorFBF8FF.withOpacity(0.30),
+        //             width: 1),
+        //       ),
+        //       errorBorder: OutlineInputBorder(
+        //         borderRadius: BorderRadius.circular(4.r),
+        //         borderSide: const BorderSide(
+        //           color: ColorUtility.color999999,
+        //         ),
+        //       ),
+        //     ),
+        //     onChanged: (PhoneNumber value) {
+        //       AppLogger.logD("Value number${value.completeNumber}");
+        //       controller.countryCode.value = value.countryCode;
+        //       AppLogger.logD(
+        //           "country code is from input number ${controller.countryCode}");
+        //       controller.update();
+        //     },
+        //     initialValue: controller.countryCode.value,
+        //     dropdownIcon: const Icon(
+        //       Icons.keyboard_arrow_down_outlined,
+        //       color: ColorUtility.colorFBF8FF,
+        //     ),
+        //     onCountryChanged: (country) {
+        //       controller.mobileNumber.clear();
+        //     },
+        //     dropdownIconPosition: IconPosition.trailing,
+        //     dropdownTextStyle: StyleUtility.ts14white400SoroFBF8FF.copyWith(
+        //       fontSize: TextSizeUtility.textSize16.sp,
+        //       color: controller.userProfileData.value.isPhoneVerify == false
+        //           ? Colors.white
+        //           : Colors.grey,
+        //     ),
+        //     flagsButtonPadding: EdgeInsets.only(left: 5.h),
+        //   ),
+        // )
       ]));
 }
 
@@ -295,4 +331,3 @@ Widget referralNumberField(EditProfileController controller) {
       inputTextStyle: StyleUtility.inputTextStyle.copyWith(color: Colors.grey),
       hintText: controller.referredBy.text);
 }
-

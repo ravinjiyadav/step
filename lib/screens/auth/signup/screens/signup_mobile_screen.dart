@@ -95,6 +95,7 @@ class _SignupMobileFieldScreenState extends State<SignupMobileFieldScreen> {
                                         ],
                                         title: "Whatsapp Number",
                                         hintText: "Enter your whatsapp number",
+                                        initialCountryCode: 'IN',
                                         enabledBorderColor:
                                             ColorUtility.color202020,
                                         focusedBorderColor:
