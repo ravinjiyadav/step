@@ -155,7 +155,7 @@ Widget emailTextFieldEditProfile(EditProfileController controller) {
 Widget mobileNumberTextFieldEditProfile(EditProfileController controller) {
   return Obx(() => PhoneNumberTextField(
         title: "Whatsapp Number",
-        enabled: controller.userProfileData.value.isPhoneVerify ? false : true,
+        isEnable: controller.userProfileData.value.isPhoneVerify ? false : true,
         controller: controller.mobileNumber,
         inputFormatter: [
           FilteringTextInputFormatter.digitsOnly, // Allows only digits

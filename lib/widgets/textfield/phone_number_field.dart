@@ -15,7 +15,7 @@ class PhoneNumberTextField extends StatelessWidget {
       {super.key,
       this.controller,
       this.initialValue,
-      this.enabled = true,
+      // this.enabled = true,
       this.style,
       this.initialCountryCode,
       this.dropdownTextStyle,
@@ -41,7 +41,7 @@ class PhoneNumberTextField extends StatelessWidget {
 
   final TextEditingController? controller;
   final String? initialValue;
-  final bool? enabled;
+  // final bool? enabled;
   final TextStyle? style;
   final TextStyle? dropdownTextStyle;
   final String? initialCountryCode;
