@@ -37,25 +37,27 @@ class TicketRaiseController extends GetxController {
     refreshPage();
 
     ticketTypeList.clear();
-    ticketTypeList.add(
-        DropdownModel.fromMap("Balance/Wallet Issue", "Balance/Wallet Issue"));
-    ticketTypeList
-        .add(DropdownModel.fromMap("Country change", "Country change"));
-    ticketTypeList
-        .add(DropdownModel.fromMap("General Inquiry", "General Inquiry"));
-    ticketTypeList
-        .add(DropdownModel.fromMap("Level Income Issue", "Level Income Issue"));
-    ticketTypeList.add(
-        DropdownModel.fromMap("Login/ Signup Issue", "Login/ Signup Issue"));
-    ticketTypeList.add(
-        DropdownModel.fromMap("Matching Bonus Issue", "Matching Bonus Issue"));
-    ticketTypeList.add(DropdownModel.fromMap("Other Issue", "Other Issue"));
-    ticketTypeList
-        .add(DropdownModel.fromMap("Step Count issue", "Step Count issue"));
-    ticketTypeList
-        .add(DropdownModel.fromMap("Step reward issue", "Step reward issue"));
-    ticketTypeList
-        .add(DropdownModel.fromMap("Withdrawal Issue", "Withdrawal Issue"));
+
+    getIssueTypeApi();
+    // ticketTypeList.add(
+    //     DropdownModel.fromMap("Balance/Wallet Issue", "Balance/Wallet Issue"));
+    // ticketTypeList
+    //     .add(DropdownModel.fromMap("Country change", "Country change"));
+    // ticketTypeList
+    //     .add(DropdownModel.fromMap("General Inquiry", "General Inquiry"));
+    // ticketTypeList
+    //     .add(DropdownModel.fromMap("Level Income Issue", "Level Income Issue"));
+    // ticketTypeList.add(
+    //     DropdownModel.fromMap("Login/ Signup Issue", "Login/ Signup Issue"));
+    // ticketTypeList.add(
+    //     DropdownModel.fromMap("Matching Bonus Issue", "Matching Bonus Issue"));
+    // ticketTypeList.add(DropdownModel.fromMap("Other Issue", "Other Issue"));
+    // ticketTypeList
+    //     .add(DropdownModel.fromMap("Step Count issue", "Step Count issue"));
+    // ticketTypeList
+    //     .add(DropdownModel.fromMap("Step reward issue", "Step reward issue"));
+    // ticketTypeList
+    //     .add(DropdownModel.fromMap("Withdrawal Issue", "Withdrawal Issue"));
 
     //  selectTicketType.value = ticketTypeList[1];
   }
@@ -85,6 +87,29 @@ class TicketRaiseController extends GetxController {
 
     isLoading.value = false;
   }
+
+
+  Future<void> getIssueTypeApi() async {
+    final Map res = await NetworkCalls.ticketIssueTypes();
+
+    List<TicketRaisedHistoryModel> ticketRaisedHistoryList = [];
+
+    // RxList<DropdownModel> ticketTypeList = <DropdownModel>[].obs;
+
+    List<DropdownModel> ticketTypeList = <DropdownModel>[];
+
+
+    if (res["success"]) {
+      final List data = res["data"] ?? [];
+      for (Map d in data) {
+        ticketTypeList.add(
+            DropdownModel.fromMap(d["issue_title"] ?? '', "${d["id"] ?? 0}"));
+      }
+    }
+
+    this.ticketTypeList.assignAll(ticketTypeList);
+  }
+
 
   Future<void> closeTicketApi(num ticketId) async {
     isLoading.value = true;
@@ -138,7 +163,7 @@ class TicketRaiseController extends GetxController {
   Future<bool> checkTerCondition() async {
     if (termCondCheckBox.value == false) {
       CommonMethod.showSuccessToast(
-          // msg: "Please check the Terms & Condition", isSuccess: false);
+        // msg: "Please check the Terms & Condition", isSuccess: false);
           msg: "Please check terms & conditions before moving further",
           isSuccess: false);
       return true;
@@ -149,7 +174,7 @@ class TicketRaiseController extends GetxController {
   Future<bool> isTitleFill() async {
     if (selectTicketType.value.name == "") {
       CommonMethod.showErrorMsg(
-          msg: "Please select issue type",
+        msg: "Please select issue type",
       );
       return false;
     }
@@ -180,11 +205,18 @@ class TicketRaiseController extends GetxController {
     isLoading.value = true;
     await removeFocusTwo();
     final Map<String, dynamic> rawData = {
-    //  "title": titleController.text.trim(),
-      "title": selectTicketType.value.name,
+      //  "title": titleController.text.trim(),
+
+      "title": titleController.text.trim(),
       "description": queryController.text.trim(),
       "image": imagePart,
       "video": videoPart,
+
+      "name": nameController.text.trim(),
+      "issue_id": selectTicketType.value.value,
+      "email": emailController.text.trim(),
+      "whatsappNumber": mobileNumber.text.trim(),
+      "country_code": countryCode,
     };
     printDebugCustom('rawData-->$rawData');
 
@@ -211,7 +243,16 @@ class TicketRaiseController extends GetxController {
     queryController.clear();
     imagePath.value = '';
     videoPath.value = '';
-  }
+
+
+    nameController.clear();
+    selectTicketType = DropdownModel().obs;
+    emailController.clear();
+    mobileNumber.clear();
+    countryCode = ''.obs;
+
+
+    }
 
   @override
   void dispose() {

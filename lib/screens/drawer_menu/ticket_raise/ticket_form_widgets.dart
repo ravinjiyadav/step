@@ -49,8 +49,8 @@ Widget generateTicketFormWidget(TicketRaiseController controller) {
             SizedBox(height: 12.h),
             emailTextFieldTicketWidget(controller),
             SizedBox(height: 12.h),
-           // titleTextFieldTicketWidget(controller),
-
+            titleTextFieldTicketWidget(controller),
+            SizedBox(height: 12.h),
             ticketType(controller),
             SizedBox(height: 10.h),
             whatsappNumberTextFieldEditProfile(controller),
@@ -335,6 +335,8 @@ Widget ticketType(TicketRaiseController controller) {
                 if (dropdownModel == null) return;
                 controller.selectTicketType.value = dropdownModel; // Ensure it's updated
 
+                AppLogger.logD('Selected value is ${controller.selectTicketType.value.name}');
+                AppLogger.logD('Selected Id is ${controller.selectTicketType.value.value}');
               },
             ),
           ),

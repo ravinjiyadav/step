@@ -37,8 +37,8 @@ class DioAPI {
 
   // -------========------------- SERVER-1 ----For Testing New docker ------------------ API URL
 
-  // static String baseURL1 = "https://stepsmints.espsofttechnologies.com/stepApi/user"; // server ec2
-   static String baseURL1 = "https://wciz2akeay.us-east-1.awsapprunner.com/stepApi/user"; // Staging server
+   static String baseURL1 = "https://stepsmints.espsofttechnologies.com/stepApi/user"; // server ec2
+  // static String baseURL1 = "https://wciz2akeay.us-east-1.awsapprunner.com/stepApi/user"; // Staging server
 
 
    static String baseURL2 = baseURL1;
