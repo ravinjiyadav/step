@@ -10,7 +10,7 @@ import 'package:step_app/utilities/const_funtions.dart';
 import 'package:step_app/utilities/text_size_utility.dart';
 import '../../../utilities/color_utility.dart';
 import '../../../utilities/style_utility.dart';
-import '../../../utilities/textfield.dart';
+import '../../../widgets/textfield/textfield.dart';
 import '../../../widgets/buttons/button.dart';
 import '../../../widgets/textfield/validations_field.dart';
 

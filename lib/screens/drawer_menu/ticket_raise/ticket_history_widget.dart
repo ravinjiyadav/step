@@ -8,7 +8,7 @@ import 'package:step_app/routes/app_routes.dart';
 import 'package:step_app/screens/drawer_menu/ticket_raise/ticket_raise_controller.dart';
 import 'package:step_app/utilities/color_utility.dart';
 import 'package:step_app/utilities/const_funtions.dart';
-import 'package:step_app/utilities/graident_text.dart';
+import 'package:step_app/widgets/graident_text.dart';
 import 'package:step_app/utilities/style_utility.dart';
 import 'package:step_app/utilities/text_size_utility.dart';
 import 'package:step_app/widgets/buttons/button.dart';

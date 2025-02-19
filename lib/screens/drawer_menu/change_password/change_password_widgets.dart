@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
 import '../../../../utilities/style_utility.dart';
-import '../../../../utilities/textfield.dart';
+import '../../../widgets/textfield/textfield.dart';
 import '../../../../widgets/buttons/custom_button.dart';
 import '../../../../widgets/textfield/validations_field.dart';
 import 'change_password_controller.dart';
