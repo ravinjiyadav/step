@@ -11,13 +11,13 @@ class FireBaseMessage{
       },
     );
 
-    NotificationSettings settings =
-    await FirebaseMessaging.instance.requestPermission(
-      alert: true,
-      badge: true,
-      provisional: false,
-      sound: true,
-    );
+    // NotificationSettings settings =
+    // await FirebaseMessaging.instance.requestPermission(
+    //   alert: true,
+    //   badge: true,
+    //   provisional: false,
+    //   sound: true,
+    // );
 
     FirebaseMessaging.onMessage.listen(
           (message) async {

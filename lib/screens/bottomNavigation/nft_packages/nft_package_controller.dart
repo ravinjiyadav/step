@@ -44,7 +44,7 @@ class NftPackagesController extends GetxController {
 
     this.packageListBasic.assignAll(packageListBasic);
 
-    this.packageListAlpha.assignAll(alphaPlan);
+    packageListAlpha.assignAll(alphaPlan);
 
     isLoading.value = false;
   }

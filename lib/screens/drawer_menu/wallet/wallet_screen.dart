@@ -75,10 +75,10 @@ class WalletScreen extends StatelessWidget {
                                     InkWell(
                                       onTap: () {
                                         AppLogger.logD(
-                                            "${controller.walletStatisticsMap.value.stepReward}");
+                                            controller.walletStatisticsMap.value.stepReward);
                                       },
                                       child: statics(
-                                          "${controller.walletStatisticsMap.value.stepReward}",
+                                          controller.walletStatisticsMap.value.stepReward,
                                           "Step Rewards",
                                           1),
                                     ),
@@ -88,7 +88,7 @@ class WalletScreen extends StatelessWidget {
                                         //     ? controller.walletStatisticsMap
                                         //         .value.referralAmount
                                         //     : "\$${controller.walletStatisticsMap.value.referralAmount}",
-                                        "${controller.walletStatisticsMap.value.referralAmount}",
+                                        controller.walletStatisticsMap.value.referralAmount,
                                         "Referral Rewards",
                                         2),
                                     sizedboxWidth(5),

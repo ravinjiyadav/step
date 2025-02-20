@@ -68,9 +68,11 @@ class SplashScreenController extends GetxController {
             "Update App", newVersionModelData.msg, newVersionModelData.appLink);
       } else if (newVersionModelData.showMaintenancePopup &&
           newVersionModelData.isAppInMaintenance) {
-        showDialogMaintenance(newVersionModelData.maintenanceTitle,newVersionModelData.maintenanceMsg, () {});
+        showDialogMaintenance(newVersionModelData.maintenanceTitle,
+            newVersionModelData.maintenanceMsg, () {});
       } else if (newVersionModelData.showMaintenancePopup) {
-        showDialogMaintenance(newVersionModelData.maintenanceTitle,newVersionModelData.maintenanceMsg, () {
+        showDialogMaintenance(newVersionModelData.maintenanceTitle,
+            newVersionModelData.maintenanceMsg, () {
           _redirect(2000);
         });
       } else {

@@ -1,5 +1,4 @@
 import 'package:flutter/material.dart';
-import 'package:flutter/widgets.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:step_app/utilities/color_utility.dart';
 import 'package:step_app/utilities/const_funtions.dart';
@@ -29,7 +28,7 @@ class WinningCompletedChallengeScreen extends StatelessWidget {
                     "Winnings",
                     style: StyleUtility.soraRegularFFFFFTextStyle.copyWith(
                         fontSize: 12.sp,
-                        color: ColorUtility.colorFFFFF.withOpacity(0.5)),
+                        color: ColorUtility.colorFFFFF .withValues(alpha:0.5)),
                   ),
                   Row(
                     children: [
@@ -41,7 +40,7 @@ class WinningCompletedChallengeScreen extends StatelessWidget {
                         "17500 MNT",
                         style: StyleUtility.soraRegularFFFFFTextStyle.copyWith(
                             fontSize: 12.sp,
-                            color: ColorUtility.colorFFFFF.withOpacity(0.5)),
+                            color: ColorUtility.colorFFFFF .withValues(alpha:0.5)),
                       ),
                     ],
                   )
@@ -54,13 +53,13 @@ class WinningCompletedChallengeScreen extends StatelessWidget {
                     "Winners",
                     style: StyleUtility.soraRegularFFFFFTextStyle.copyWith(
                         fontSize: 12.sp,
-                        color: ColorUtility.colorFFFFF.withOpacity(0.5)),
+                        color: ColorUtility.colorFFFFF .withValues(alpha:0.5)),
                   ),
                   Text(
                     "Winning",
                     style: StyleUtility.soraRegularFFFFFTextStyle.copyWith(
                         fontSize: 12.sp,
-                        color: ColorUtility.colorFFFFF.withOpacity(0.5)),
+                        color: ColorUtility.colorFFFFF .withValues(alpha:0.5)),
                   )
                 ],
               ),
@@ -71,13 +70,13 @@ class WinningCompletedChallengeScreen extends StatelessWidget {
                     "Entry Fee",
                     style: StyleUtility.soraRegularFFFFFTextStyle.copyWith(
                         fontSize: 12.sp,
-                        color: ColorUtility.colorFFFFF.withOpacity(0.5)),
+                        color: ColorUtility.colorFFFFF .withValues(alpha:0.5)),
                   ),
                   Text(
                     "Winning",
                     style: StyleUtility.soraRegularFFFFFTextStyle.copyWith(
                         fontSize: 12.sp,
-                        color: ColorUtility.colorFFFFF.withOpacity(0.5)),
+                        color: ColorUtility.colorFFFFF .withValues(alpha:0.5)),
                   )
                 ],
               ),
@@ -86,7 +85,7 @@ class WinningCompletedChallengeScreen extends StatelessWidget {
         ),
         sizedboxheight(6.h),
         Divider(
-          color: ColorUtility.color7D7D7D.withOpacity(0.50),
+          color: ColorUtility.color7D7D7D .withValues(alpha:0.50),
           height: 1.h,
         ),
         Row(
@@ -100,7 +99,7 @@ class WinningCompletedChallengeScreen extends StatelessWidget {
             ),
             Container(
               height: 30.h,
-              color: ColorUtility.color7D7D7D.withOpacity(0.50),
+              color: ColorUtility.color7D7D7D .withValues(alpha:0.50),
               width: 1.w,
             ),
             Text(
@@ -112,7 +111,7 @@ class WinningCompletedChallengeScreen extends StatelessWidget {
           ],
         ),
         Divider(
-          color: ColorUtility.color7D7D7D.withOpacity(0.50),
+          color: ColorUtility.color7D7D7D .withValues(alpha:0.50),
           height: 1.h,
         ),
         Expanded(
@@ -160,7 +159,7 @@ class WinningCompletedChallengeScreen extends StatelessWidget {
                                     .copyWith(
                                         fontSize: 12.sp,
                                         color: ColorUtility.colorFFFFF
-                                            .withOpacity(0.5)),
+                                             .withValues(alpha:0.5)),
                               ),
                             ],
                           )
@@ -168,7 +167,7 @@ class WinningCompletedChallengeScreen extends StatelessWidget {
                       ),
                       sizedboxheight(10.h),
                       Divider(
-                        color: ColorUtility.color787880.withOpacity(0.20),
+                        color: ColorUtility.color787880 .withValues(alpha:0.20),
                         height: 1.h,
                       ),
                     ],

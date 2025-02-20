@@ -1,5 +1,4 @@
 import 'dart:async';
-import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
@@ -120,7 +119,7 @@ class _SignupEmailOTPScreenState extends State<SignupEmailOTPScreen> {
                                                   ),
                                                   TextSpan(
                                                       text:
-                                                          "${controller.emailController.text}",
+                                                          controller.emailController.text,
                                                       style: StyleUtility
                                                           .ts16white400SoroFBF8FF)
                                                 ]),
@@ -180,7 +179,7 @@ class _SignupEmailOTPScreenState extends State<SignupEmailOTPScreen> {
                                                   .copyWith(
                                                       color: ColorUtility
                                                           .color999999
-                                                          .withOpacity(0.4)),
+                                                           .withValues(alpha:0.4)),
                                             ),
                                             Column(
                                               mainAxisAlignment:
@@ -200,7 +199,7 @@ class _SignupEmailOTPScreenState extends State<SignupEmailOTPScreen> {
                                                                       .enableResendEmail
                                                                   ? Colors.white
                                                                   : Colors.grey
-                                                                      .withOpacity(
+                                                                       .withValues(alpha:
                                                                           0.8))),
                                                 ),
                                               ],

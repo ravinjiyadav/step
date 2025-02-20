@@ -109,7 +109,7 @@ Widget countryNameField(EditProfileController controller) {
       inputTextHeader: "Country",
       enabled: false,
       controller: controller.countryName,
-      fillColor: Colors.grey.withOpacity(0.2),
+      fillColor: Colors.grey .withValues(alpha:0.2),
       inputTextStyle: StyleUtility.inputTextStyle.copyWith(color: Colors.grey),
       hintText: controller.countryName.text);
 }
@@ -121,7 +121,7 @@ Widget countryNameField(EditProfileController controller) {
 //       validators: validateEmail,
 //       fillColor: controller.userProfileData.value.editEmailEnable
 //           ? Colors.transparent
-//           : Colors.grey.withOpacity(0.2),
+//           : Colors.grey .withValues(alpha:0.2),
 //       controller: controller.emailController,
 //       inputTextStyle: StyleUtility.inputTextStyle.copyWith(
 //           color: controller.userProfileData.value.editEmailEnable
@@ -138,7 +138,7 @@ Widget emailTextFieldEditProfile(EditProfileController controller) {
       validators: validateEmail,
       fillColor: controller.userProfileData.value.isEmailVerify == false
           ? Colors.transparent
-          : Colors.grey.withOpacity(0.2),
+          : Colors.grey .withValues(alpha:0.2),
       controller: controller.emailController,
       inputTextStyle: StyleUtility.inputTextStyle.copyWith(
           color: controller.userProfileData.value.isEmailVerify == false
@@ -161,7 +161,7 @@ Widget mobileNumberTextFieldEditProfile(EditProfileController controller) {
         ),
         fillColor: controller.userProfileData.value.isPhoneVerify == false
             ? Colors.transparent
-            : Colors.grey.withOpacity(0.2),
+            : Colors.grey .withValues(alpha:0.2),
         hintText: "Enter your whatsapp number",
          suffixIcon: controller.userProfileData.value.isPhoneVerify == false
             ? null
@@ -182,10 +182,12 @@ Widget mobileNumberTextFieldEditProfile(EditProfileController controller) {
           AppLogger.logD(
               "country code is from input number ${controller.countryCode}");
           controller.update();
+          return null;
         },
         initialValue: controller.countryCode.value,
         onCountryChanged: (country) {
           controller.mobileNumber.clear();
+          return null;
         },
         dropdownTextStyle: StyleUtility.ts16white400SoroFBF8FF.copyWith(
           color: controller.userProfileData.value.isPhoneVerify == false
@@ -199,7 +201,7 @@ Widget referralNumberField(EditProfileController controller) {
   return SimpleTextField(
       enabled: false,
       inputTextHeader: "Referred By",
-      fillColor: Colors.grey.withOpacity(0.2),
+      fillColor: Colors.grey .withValues(alpha:0.2),
       controller: controller.referredBy,
       inputTextStyle: StyleUtility.inputTextStyle.copyWith(color: Colors.grey),
       hintText: controller.referredBy.text);

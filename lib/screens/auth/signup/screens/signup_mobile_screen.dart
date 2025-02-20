@@ -89,6 +89,7 @@ class _SignupMobileFieldScreenState extends State<SignupMobileFieldScreen> {
                                         onCountryChanged: (country) {
                                           controller.phoneNumberController
                                               .clear();
+                                          return null;
                                         },
                                         onChanged: (value) {
                                           AppLogger.logD(
@@ -100,6 +101,7 @@ class _SignupMobileFieldScreenState extends State<SignupMobileFieldScreen> {
                                           AppLogger.logD(
                                               "country code is from input number ${controller.countryCode}");
                                           controller.update();
+                                          return null;
                                         },
                                       )
                                       // Text('Whatsapp Number',
@@ -195,7 +197,7 @@ class _SignupMobileFieldScreenState extends State<SignupMobileFieldScreen> {
                                       //           borderSide: BorderSide(
                                       //             width: 1,
                                       //             color: ColorUtility.colorC80000
-                                      //                 .withOpacity(0.50),
+                                      //                  .withValues(alpha:0.50),
                                       //           ),
                                       //         ),
                                       //       ),

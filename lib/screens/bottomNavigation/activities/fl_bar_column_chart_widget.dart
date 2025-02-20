@@ -31,7 +31,7 @@ Widget flBarColumnChartWidget(ActivitiesController controller) {
                         drawVerticalLine: false,
                         getDrawingHorizontalLine: (v) {
                           return FlLine(
-                              color: Colors.grey.withOpacity(0.2),
+                              color: Colors.grey .withValues(alpha:0.2),
                               strokeWidth: 1.0);
                         }),
                     titlesData: FlTitlesData(
@@ -75,7 +75,7 @@ List<BarChartGroupData> getBarGroups(List<double> barChartValue) {
             backDrawRodData: BackgroundBarChartRodData(
                 show: true,
                 toY: barChartValue.reduce(max),
-                color: ColorUtility.colorE8E8E8.withOpacity(0.2))),
+                color: ColorUtility.colorE8E8E8 .withValues(alpha:0.2))),
       ],
     ));
   }

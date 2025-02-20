@@ -175,7 +175,7 @@ class _SignupMobileFieldOTPScreenState
                                               .copyWith(
                                                   color: ColorUtility
                                                       .color999999
-                                                      .withOpacity(0.4)),
+                                                       .withValues(alpha:0.4)),
                                         ),
                                         Row(
                                           mainAxisAlignment:
@@ -194,7 +194,7 @@ class _SignupMobileFieldOTPScreenState
                                                                   .enableResendMobile
                                                               ? Colors.white
                                                               : Colors.grey
-                                                                  .withOpacity(
+                                                                   .withValues(alpha:
                                                                       0.8))),
                                             ),
                                           ],

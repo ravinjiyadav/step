@@ -10,7 +10,7 @@ import 'package:step_app/widgets/buttons/custom_button.dart';
 import 'package:step_app/widgets/no_data_found.dart';
 
 class SelectCountryScreen extends StatelessWidget {
-  SelectCountryScreen({Key? key}) : super(key: key);
+  SelectCountryScreen({super.key});
 
   final SelectCountryController controller = Get.find();
   @override

@@ -1,8 +1,6 @@
-// ignore_for_file: avoid_print
-import 'package:flutter/cupertino.dart';
+// ignore_for_file: avoid_print, unrelated_type_equality_checks
 import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter/widgets.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
 import 'package:step_app/logger/app_logger.dart';
@@ -136,7 +134,7 @@ class _SignUpScreenState extends State<SignUpScreen> {
                       Text(
                         "The password should contain 1 Special character, 1 Uppercase Letter, at least 8 characters, at least 1 number",
                         style: StyleUtility.soraRegular2F3034TextStyle.copyWith(
-                            color: ColorUtility.colorE8E8E8.withOpacity(0.7)),
+                            color: ColorUtility.colorE8E8E8 .withValues(alpha:0.7)),
                       ),
                       sizedboxheight(10.h),
 

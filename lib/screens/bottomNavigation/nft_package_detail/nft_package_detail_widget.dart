@@ -152,7 +152,7 @@ Widget nftDetailData(NFTDetailController controller) {
                 Container(
                   padding: EdgeInsets.all(8.w),
                   decoration: BoxDecoration(
-                      color: ColorUtility.color999999.withOpacity(0.10)),
+                      color: ColorUtility.color999999 .withValues(alpha:0.10)),
                   child: Text(
                     "\$${controller.packageData.value.price}~${controller.packageData.value.priceEquivalntMnt} MNT",
                     style: StyleUtility.ts12white400Soro
@@ -254,7 +254,7 @@ Widget commanDataContainer(firstText, secondText) {
     decoration: BoxDecoration(
         borderRadius: BorderRadius.circular(4.r),
         border: Border.all(
-            color: ColorUtility.colorFFFFF.withOpacity(0.50), width: 0.2),
+            color: ColorUtility.colorFFFFF .withValues(alpha:0.50), width: 0.2),
         gradient: LinearGradient(colors: ColorUtility.borderButtonColor)),
     child: Row(
       mainAxisAlignment: MainAxisAlignment.spaceBetween,
@@ -298,7 +298,7 @@ Widget recentPurchase(List<NftPackageHistoryModel> dataList) {
               padding: EdgeInsets.all(8.w),
               margin: EdgeInsets.only(bottom: 10.h),
               decoration: BoxDecoration(
-                  border: Border.all(color: Colors.white.withOpacity(0.2)),
+                  border: Border.all(color: Colors.white .withValues(alpha:0.2)),
                   borderRadius: BorderRadius.circular(8.0),
                   gradient:
                       LinearGradient(colors: ColorUtility.borderButtonColor)),
@@ -350,7 +350,7 @@ Widget recentPurchase(List<NftPackageHistoryModel> dataList) {
                     ],
                   ),
                   Divider(
-                    color: ColorUtility.color999999.withOpacity(0.20),
+                    color: ColorUtility.color999999 .withValues(alpha:0.20),
                   ),
                   Row(
                     mainAxisAlignment: MainAxisAlignment.spaceBetween,
@@ -396,7 +396,7 @@ Widget recentPurchase(List<NftPackageHistoryModel> dataList) {
                     ],
                   ),
                   Divider(
-                    color: ColorUtility.color999999.withOpacity(0.20),
+                    color: ColorUtility.color999999 .withValues(alpha:0.20),
                   ),
                   Row(
                     mainAxisAlignment: MainAxisAlignment.spaceBetween,
@@ -468,7 +468,7 @@ Widget recentPurchase(List<NftPackageHistoryModel> dataList) {
                     ],
                   ),
                   Divider(
-                    color: ColorUtility.color999999.withOpacity(0.20),
+                    color: ColorUtility.color999999 .withValues(alpha:0.20),
                   )
                 ],
               ),

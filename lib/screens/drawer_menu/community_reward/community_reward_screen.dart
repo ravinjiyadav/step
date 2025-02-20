@@ -73,7 +73,7 @@ class _CommunityRewardScreenState extends State<CommunityRewardScreen> {
                                       borderRadius: BorderRadius.circular(4.0),
                                       border: Border.all(
                                           color: ColorUtility.colorFFFFF
-                                              .withOpacity(0.50),
+                                               .withValues(alpha:0.50),
                                           width: 0.5)),
                                   child: Row(
                                     mainAxisAlignment:
@@ -112,7 +112,7 @@ class _CommunityRewardScreenState extends State<CommunityRewardScreen> {
                                       borderRadius: BorderRadius.circular(4.0),
                                       border: Border.all(
                                           color: ColorUtility.colorFFFFF
-                                              .withOpacity(0.50),
+                                               .withValues(alpha:0.50),
                                           width: 0.5)),
                                   child: Row(
                                     mainAxisAlignment:
@@ -152,7 +152,7 @@ class _CommunityRewardScreenState extends State<CommunityRewardScreen> {
                                       borderRadius: BorderRadius.circular(4.0),
                                       border: Border.all(
                                           color: ColorUtility.colorFFFFF
-                                              .withOpacity(0.50),
+                                               .withValues(alpha:0.50),
                                           width: 0.5)),
                                   child: Row(
                                     mainAxisAlignment:
@@ -200,7 +200,7 @@ class _CommunityRewardScreenState extends State<CommunityRewardScreen> {
                                             borderRadius: BorderRadius.circular(4.0),
                                             border: Border.all(
                                                 color: ColorUtility.colorFFFFF
-                                                    .withOpacity(0.50),
+                                                     .withValues(alpha:0.50),
                                                 width: 0.5)),
                                         child: Row(
                                           mainAxisAlignment:
@@ -292,7 +292,7 @@ class _CommunityRewardScreenState extends State<CommunityRewardScreen> {
                                       //     ? ColorUtility
                                       //         .colorFBF8FF // Selected color
                                       //     : ColorUtility.color999999
-                                      //         .withOpacity(
+                                      //          .withValues(alpha:
                                       //             0.10), // Non-selected color
                                     ),
                                     child: Text(
@@ -305,7 +305,7 @@ class _CommunityRewardScreenState extends State<CommunityRewardScreen> {
                                               color: isSelect == 1
                                                   ? ColorUtility.whiteColor
                                                   : ColorUtility.colorDBDBDB
-                                                      .withOpacity(
+                                                       .withValues(alpha:
                                                           0.9)), // Non-selected text style
                                     ),
                                   ),
@@ -333,7 +333,7 @@ class _CommunityRewardScreenState extends State<CommunityRewardScreen> {
                                       //     ? ColorUtility
                                       //         .colorFBF8FF // Selected color
                                       //     : ColorUtility.color999999
-                                      //         .withOpacity(
+                                      //          .withValues(alpha:
                                       //             0.10), // Non-selected color
                                     ),
                                     child: Text(
@@ -346,7 +346,7 @@ class _CommunityRewardScreenState extends State<CommunityRewardScreen> {
                                               color: isSelect == 2
                                                   ? ColorUtility.whiteColor
                                                   : ColorUtility.colorDBDBDB
-                                                      .withOpacity(0.9)),
+                                                       .withValues(alpha:0.9)),
 
                                       /// Non-selected text style
                                     ),
@@ -375,7 +375,7 @@ class _CommunityRewardScreenState extends State<CommunityRewardScreen> {
                                       //     ? ColorUtility
                                       //         .colorFBF8FF // Selected color
                                       //     : ColorUtility.color999999
-                                      //         .withOpacity(
+                                      //          .withValues(alpha:
                                       //             0.10), // Non-selected color
                                     ),
                                     child: Text(
@@ -389,7 +389,7 @@ class _CommunityRewardScreenState extends State<CommunityRewardScreen> {
                                               color: isSelect == 3
                                                   ? ColorUtility.whiteColor
                                                   : ColorUtility.colorDBDBDB
-                                                      .withOpacity(
+                                                       .withValues(alpha:
                                                           0.9)), // Non-selected text style
                                     ),
                                   ),
@@ -432,7 +432,7 @@ Widget teamList(List<MatchingBonusTeamModel> dataList) {
         padding: EdgeInsets.all(10.0),
         margin: EdgeInsets.only(top: 20.0),
         decoration: BoxDecoration(
-            border: Border.all(color: Colors.white.withOpacity(0.2)),
+            border: Border.all(color: Colors.white .withValues(alpha:0.2)),
             borderRadius: BorderRadius.circular(8.0),
             gradient: LinearGradient(colors: ColorUtility.borderButtonColor)),
         child: Column(
@@ -460,11 +460,11 @@ Widget teamList(List<MatchingBonusTeamModel> dataList) {
             //   ],
             // ),
             Divider(
-              color: ColorUtility.color999999.withOpacity(0.20),
+              color: ColorUtility.color999999 .withValues(alpha:0.20),
             ),
             emailTextValueRowWidget("Referred By", data.referredBy),
             Divider(
-              color: ColorUtility.color999999.withOpacity(0.20),
+              color: ColorUtility.color999999 .withValues(alpha:0.20),
             ),
             Row(
               mainAxisAlignment: MainAxisAlignment.spaceBetween,
@@ -484,7 +484,7 @@ Widget teamList(List<MatchingBonusTeamModel> dataList) {
               ],
             ),
             Divider(
-              color: ColorUtility.color999999.withOpacity(0.20),
+              color: ColorUtility.color999999 .withValues(alpha:0.20),
             ),
             Row(
               mainAxisAlignment: MainAxisAlignment.spaceBetween,
@@ -530,14 +530,14 @@ Widget nodes(List<MatchingBonusNodeModel> dataList) {
             // height: 168,
             padding: EdgeInsets.all(8.0),
             decoration: BoxDecoration(
-              //  border: Border.all(color: Colors.white.withOpacity(0.2)),
+              //  border: Border.all(color: Colors.white .withValues(alpha:0.2)),
 
                border: data.remainingBalance > 0 ? const GradientBoxBorder(
             gradient: LinearGradient(colors: ColorUtility.blueGradientColor),
             width: 1,
-          ): Border.all(color: Colors.white.withOpacity(0.2)),
+          ): Border.all(color: Colors.white .withValues(alpha:0.2)),
               //   border: Border.all(color: data.remainingBalance > 0 ?
-              //   ColorUtility.colorF00EFB.withValues(alpha: 0.7) : Colors.white.withOpacity(0.2)),
+              //   ColorUtility.colorF00EFB.withValues(alpha: 0.7) : Colors.white .withValues(alpha:0.2)),
                 borderRadius: BorderRadius.circular(8.0),
                 gradient: LinearGradient(colors: ColorUtility.borderButtonColor)),
             child: Column(
@@ -561,7 +561,7 @@ Widget nodes(List<MatchingBonusNodeModel> dataList) {
                   ],
                 ),
                 Divider(
-                  color: ColorUtility.color999999.withOpacity(0.20),
+                  color: ColorUtility.color999999 .withValues(alpha:0.20),
                 ),
                 Row(
                   mainAxisAlignment: MainAxisAlignment.spaceBetween,
@@ -600,7 +600,7 @@ Widget nodes(List<MatchingBonusNodeModel> dataList) {
                   ],
                 ),
                 Divider(
-                  color: ColorUtility.color999999.withOpacity(0.20),
+                  color: ColorUtility.color999999 .withValues(alpha:0.20),
                 ),
                 Row(
                   mainAxisAlignment: MainAxisAlignment.spaceBetween,
@@ -651,7 +651,7 @@ Widget nodes(List<MatchingBonusNodeModel> dataList) {
                   ],
                 ),
                 Divider(
-                  color: ColorUtility.color999999.withOpacity(0.20),
+                  color: ColorUtility.color999999 .withValues(alpha:0.20),
                 ),
                 Row(
                   mainAxisAlignment: MainAxisAlignment.spaceBetween,
@@ -691,7 +691,7 @@ Widget bonusHistory(List<MatchingBonusHistoryModel> dataList) {
         padding: EdgeInsets.all(8.0),
         margin: EdgeInsets.only(top: 20.0),
         decoration: BoxDecoration(
-            border: Border.all(color: Colors.white.withOpacity(0.2)),
+            border: Border.all(color: Colors.white .withValues(alpha:0.2)),
             borderRadius: BorderRadius.circular(8.0),
             gradient: LinearGradient(colors: ColorUtility.borderButtonColor)),
         child: Column(
@@ -750,7 +750,7 @@ Widget bonusHistory(List<MatchingBonusHistoryModel> dataList) {
               ],
             ),
             Divider(
-              color: ColorUtility.color999999.withOpacity(0.20),
+              color: ColorUtility.color999999 .withValues(alpha:0.20),
             ),
             Row(
               mainAxisAlignment: MainAxisAlignment.spaceBetween,
@@ -789,7 +789,7 @@ Widget bonusHistory(List<MatchingBonusHistoryModel> dataList) {
               ],
             ),
             Divider(
-              color: ColorUtility.color999999.withOpacity(0.20),
+              color: ColorUtility.color999999 .withValues(alpha:0.20),
             ),
             Row(
               mainAxisAlignment: MainAxisAlignment.spaceBetween,
@@ -809,7 +809,7 @@ Widget bonusHistory(List<MatchingBonusHistoryModel> dataList) {
               ],
             ),
             Divider(
-              color: ColorUtility.color999999.withOpacity(0.20),
+              color: ColorUtility.color999999 .withValues(alpha:0.20),
             ),
             Row(
               mainAxisAlignment: MainAxisAlignment.spaceBetween,

@@ -1,3 +1,5 @@
+// ignore_for_file: prefer_collection_literals
+
 class PhoneOtpModel {
   bool? success;
   int? status;
@@ -22,10 +24,10 @@ class PhoneOtpModel {
 
   Map<String, dynamic> toJson() {
     final Map<String, dynamic> data =  Map<String, dynamic>();
-    data['success'] = this.success;
-    data['status'] = this.status;
-    data['msg'] = this.msg;
-    data['epoch'] = this.epoch;
+    data['success'] = success;
+    data['status'] = status;
+    data['msg'] = msg;
+    data['epoch'] = epoch;
     if (this.data != null) {
       data['data'] = this.data!.map((v) => v.toJson()).toList();
     }
@@ -49,11 +51,11 @@ class Data {
   }
 
   Map<String, dynamic> toJson() {
-    final Map<String, dynamic> data = new Map<String, dynamic>();
-    data['orderId'] = this.orderId;
-    data['countryCode'] = this.countryCode;
-    data['phone'] = this.phone;
-    data['phoneVerified'] = this.phoneVerified;
+    final Map<String, dynamic> data = Map<String, dynamic>();
+    data['orderId'] = orderId;
+    data['countryCode'] = countryCode;
+    data['phone'] = phone;
+    data['phoneVerified'] = phoneVerified;
     return data;
   }
 }

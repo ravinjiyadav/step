@@ -365,11 +365,11 @@ Widget recentPurchase(WalletController controller) {
         decoration: BoxDecoration(
             border: Border(
           bottom: BorderSide(
-            color: ColorUtility.color999999.withOpacity(0.25),
+            color: ColorUtility.color999999 .withValues(alpha:0.25),
             width: 1.0,
           ),
           top: BorderSide(
-            color: ColorUtility.color999999.withOpacity(0.25),
+            color: ColorUtility.color999999 .withValues(alpha:0.25),
             width: 1.0,
           ),
         )),

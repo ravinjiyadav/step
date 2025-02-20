@@ -224,7 +224,7 @@ class CompletedChallengeDetailScreen extends StatelessWidget {
                         ),
                         sizedboxheight(10.h),
                         Divider(
-                          color: ColorUtility.colorD9D9D9.withOpacity(0.20),
+                          color: ColorUtility.colorD9D9D9 .withValues(alpha:0.20),
                         ),
                       ],
                     ),

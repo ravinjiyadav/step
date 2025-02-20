@@ -1,3 +1,5 @@
+// ignore_for_file: deprecated_member_use
+
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
@@ -74,7 +76,7 @@ class LoginScreen extends StatelessWidget {
                                     .copyWith(
                                         fontSize: TextSizeUtility.textSize16.sp,
                                         color: ColorUtility.colorFFFFF
-                                            .withOpacity(0.70)),
+                                             .withValues(alpha:0.70)),
                                 textAlign: TextAlign.center,
                               ),
                             ),
@@ -175,7 +177,7 @@ class LoginScreen extends StatelessWidget {
                                               child: Container(
                                             height: 1.h,
                                             color: ColorUtility.colorD0D0D0
-                                                .withOpacity(0.30),
+                                                 .withValues(alpha:0.30),
                                           )),
                                           Padding(
                                             padding: EdgeInsets.symmetric(
@@ -193,7 +195,7 @@ class LoginScreen extends StatelessWidget {
                                               child: Container(
                                             height: 1.h,
                                             color: ColorUtility.colorD0D0D0
-                                                .withOpacity(0.30),
+                                                 .withValues(alpha:0.30),
                                           )),
                                         ],
                                       ),

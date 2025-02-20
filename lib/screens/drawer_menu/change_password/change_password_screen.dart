@@ -54,7 +54,7 @@ class ChangePasswordScreen extends StatelessWidget {
                               style: StyleUtility.soraRegular2F3034TextStyle
                                   .copyWith(
                                       color: ColorUtility.colorE8E8E8
-                                          .withOpacity(0.7)),
+                                           .withValues(alpha:0.7)),
                             ),
                             sizedboxheight(16),
                             cnfPasswordTextFieldChangePassword(controller),

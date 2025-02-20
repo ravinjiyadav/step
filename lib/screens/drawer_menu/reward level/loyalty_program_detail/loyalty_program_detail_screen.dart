@@ -105,7 +105,7 @@ class _LoyaltyProgramDetailScreenState
                                   top: 10.0, left: 16.w, right: 16.w),
                               decoration: BoxDecoration(
                                   border: Border.all(
-                                      color: Colors.white.withOpacity(0.2)),
+                                      color: Colors.white .withValues(alpha:0.2)),
                                   borderRadius: BorderRadius.circular(8.0),
                                   gradient: LinearGradient(
                                       colors: ColorUtility.borderButtonColor)),
@@ -173,7 +173,7 @@ class _LoyaltyProgramDetailScreenState
                                   ),
                                   Divider(
                                       color: ColorUtility.color999999
-                                          .withOpacity(0.20)),
+                                           .withValues(alpha:0.20)),
                                   Row(
                                     mainAxisAlignment:
                                         MainAxisAlignment.spaceBetween,
@@ -236,7 +236,7 @@ class _LoyaltyProgramDetailScreenState
                                   ),
                                   // Divider(
                                   //     color: ColorUtility.color999999
-                                  //         .withOpacity(0.20)),
+                                  //          .withValues(alpha:0.20)),
                                   // Row(
                                   //   mainAxisAlignment:
                                   //       MainAxisAlignment.spaceBetween,
@@ -272,7 +272,7 @@ class _LoyaltyProgramDetailScreenState
                                   // ),
                                   Divider(
                                       color: ColorUtility.color999999
-                                          .withOpacity(0.20))
+                                           .withValues(alpha:0.20))
                                 ],
                               ),
                             );

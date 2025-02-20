@@ -28,7 +28,7 @@ Widget ticketRaisedHistoryWidget(TicketRaiseController controller) {
               padding: EdgeInsets.all(8.0),
               margin: EdgeInsets.only(top: 20.0),
               decoration: BoxDecoration(
-                  border: Border.all(color: Colors.white.withOpacity(0.2)),
+                  border: Border.all(color: Colors.white .withValues(alpha:0.2)),
                   borderRadius: BorderRadius.circular(8.0),
                   gradient:
                       LinearGradient(colors: ColorUtility.borderButtonColor)),
@@ -124,7 +124,7 @@ Widget rowTitleValueDividerImageVideoWidget(
               ],
             ),
             Divider(
-              color: ColorUtility.color999999.withOpacity(0.20),
+              color: ColorUtility.color999999 .withValues(alpha:0.20),
             ),
           ],
         );
@@ -194,7 +194,7 @@ Widget rowTitleValueDividerWidget(
         ],
       ),
       Divider(
-        color: ColorUtility.color999999.withOpacity(0.20),
+        color: ColorUtility.color999999 .withValues(alpha:0.20),
       ),
     ],
   );
@@ -250,7 +250,7 @@ Widget chatSupportBtn(
         ),
       ),
       Divider(
-        color: ColorUtility.color999999.withOpacity(0.20),
+        color: ColorUtility.color999999 .withValues(alpha:0.20),
       ),
     ],
   );
@@ -296,7 +296,7 @@ Widget closeTicketBtn(
         ),
       ),
       Divider(
-        color: ColorUtility.color999999.withOpacity(0.20),
+        color: ColorUtility.color999999 .withValues(alpha:0.20),
       ),
     ],
   );

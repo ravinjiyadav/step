@@ -1,3 +1,5 @@
+// ignore_for_file: deprecated_member_use
+
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
@@ -21,7 +23,7 @@ Future<bool> showdialogUpdateAppAvilable(
             return Future(() => false);
           },
           child: AlertDialog(
-            backgroundColor: ColorUtility.bgColor.withOpacity(0.1),
+            backgroundColor: ColorUtility.bgColor .withValues(alpha:0.1),
             titlePadding: EdgeInsets.all(22.h).copyWith(bottom: 5.h),
             contentPadding: EdgeInsets.all(16.h),
             shape:
@@ -89,7 +91,7 @@ Future<bool> showdialogUpdateAppAvilable(
 //             return Future(() => false);
 //           },
 //           child: AlertDialog(
-//             backgroundColor: ColorUtility.bgColor.withOpacity(0.1),
+//             backgroundColor: ColorUtility.bgColor .withValues(alpha:0.1),
 //             titlePadding: EdgeInsets.all(22.h).copyWith(bottom: 5.h),
 //             contentPadding: EdgeInsets.all(16.h),
 //             shape:
@@ -142,13 +144,13 @@ Future<bool> showDialogMaintenance(
       return WillPopScope(
         onWillPop: () async => false,
         child: Dialog(
-          backgroundColor: ColorUtility.bgColor.withOpacity(0.1),
+          backgroundColor: ColorUtility.bgColor .withValues(alpha:0.1),
           shape:
               RoundedRectangleBorder(borderRadius: borderRadiuscircular(8.r)),
           child: Container(
             padding: EdgeInsets.all(16.h),
             decoration: BoxDecoration(
-              color: ColorUtility.bgColor.withOpacity(0.1),
+              color: ColorUtility.bgColor .withValues(alpha:0.1),
               // Adjust background color
               borderRadius: BorderRadius.circular(8.r),
             ),

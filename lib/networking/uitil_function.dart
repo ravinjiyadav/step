@@ -55,7 +55,9 @@ String dateTimeFormatedDMMHHMMAm(dynamic datetime) {
   if (datetime == null ||
       datetime == "" ||
       datetime == "null" ||
-      datetime == Null) return '';
+      datetime == Null) {
+    return '';
+  }
 
   DateTime dateCome = DateTime.parse(datetime);
 

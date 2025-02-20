@@ -70,7 +70,7 @@ Widget messageViewBox(
                                 ColorUtility.colorC8219C,
                               ])
                             : LinearGradient(colors: [
-                                ColorUtility.color53CFD2.withOpacity(0.8),
+                                ColorUtility.color53CFD2 .withValues(alpha:0.8),
                                 ColorUtility.color5C65E1,
                               ]),
                       ),

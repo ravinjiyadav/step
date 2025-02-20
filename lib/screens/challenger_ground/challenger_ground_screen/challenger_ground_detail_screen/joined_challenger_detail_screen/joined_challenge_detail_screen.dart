@@ -1,5 +1,4 @@
 import 'package:flutter/material.dart';
-import 'package:flutter/widgets.dart';
 import 'package:flutter_image_stack/flutter_image_stack.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
@@ -226,7 +225,7 @@ class JoinedChallengeDetailScreen extends StatelessWidget {
                         ),
                         sizedboxheight(10.h),
                         Divider(
-                          color: ColorUtility.colorD9D9D9.withOpacity(0.20),
+                          color: ColorUtility.colorD9D9D9 .withValues(alpha:0.20),
                         ),
                       ],
                     ),

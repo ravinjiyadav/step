@@ -132,7 +132,7 @@ Widget imageUploadTicketWidget(TicketRaiseController controller) {
           height: 130.h,
           decoration: BoxDecoration(
             border: Border.all(
-                color: ColorUtility.colorFBF8FF.withOpacity(0.30), width: 1),
+                color: ColorUtility.colorFBF8FF .withValues(alpha:0.30), width: 1),
             borderRadius: borderRadiuscircular(4.r),
           ),
           child: controller.isLoadingImage.value
@@ -268,7 +268,7 @@ Widget videoUploadTicketWidget(TicketRaiseController controller) {
 //             height: 150.h,
 //             decoration: BoxDecoration(
 //               border: Border.all(
-//                   color: ColorUtility.colorFBF8FF.withOpacity(0.30), width: 1),
+//                   color: ColorUtility.colorFBF8FF .withValues(alpha:0.30), width: 1),
 //               borderRadius: borderRadiuscircular(4.r),
 //             ),
 //             child: controller.isLoadingVideo.value

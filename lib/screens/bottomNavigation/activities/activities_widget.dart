@@ -58,7 +58,7 @@ Widget tabRowactivity(ActivitiesController controller) {
       //         color: controller.tabSelected.value == ActivityTab.everyday
       //             ? ColorUtility.colorFBF8FF // Selected color
       //             : ColorUtility.color999999
-      //                 .withOpacity(0.10), // Non-selected color
+      //                  .withValues(alpha:0.10), // Non-selected color
       //       ),
       //       child: Text(
       //         "Every day",
@@ -91,7 +91,7 @@ Widget tabRowactivity(ActivitiesController controller) {
               // color: controller.tabSelected.value == ActivityTab.week
               //     ? ColorUtility.colorFBF8FF // Selected color
               //     : ColorUtility.color999999
-              //         .withOpacity(0.10), // Non-selected color
+              //          .withValues(alpha:0.10), // Non-selected color
             ),
             child: Obx(() {
               return Text(
@@ -104,7 +104,7 @@ Widget tabRowactivity(ActivitiesController controller) {
                     color: controller.tabSelected.value == ActivityTab.week
                         ? ColorUtility.whiteColor
                         : ColorUtility.colorDBDBDB
-                            .withOpacity(0.9)), // Non-selected text style
+                             .withValues(alpha:0.9)), // Non-selected text style
               );
             }),
           ),
@@ -130,7 +130,7 @@ Widget tabRowactivity(ActivitiesController controller) {
               // color: controller.tabSelected.value == ActivityTab.month
               //     ? ColorUtility.colorFBF8FF // Selected color
               //     : ColorUtility.color999999
-              //         .withOpacity(0.10), // Non-selected color
+              //          .withValues(alpha:0.10), // Non-selected color
             ),
             child: Text(
               "Month",
@@ -141,7 +141,7 @@ Widget tabRowactivity(ActivitiesController controller) {
                   color: controller.tabSelected.value == ActivityTab.month
                       ? ColorUtility.whiteColor
                       : ColorUtility.colorDBDBDB
-                          .withOpacity(0.9)), // Non-selected text style
+                           .withValues(alpha:0.9)), // Non-selected text style
             ),
           ),
         ),
@@ -178,7 +178,7 @@ Widget barChart(ActivitiesController controller) {
           ),
           // sizedboxheight(10),
           Divider(
-            color: ColorUtility.color999999.withOpacity(0.20),
+            color: ColorUtility.color999999 .withValues(alpha:0.20),
           ),
           sizedboxheight(10),
           Row(

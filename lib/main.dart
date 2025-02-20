@@ -1,6 +1,5 @@
 // ignore_for_file: prefer_const_constructors
 
-import 'package:firebase_analytics/firebase_analytics.dart';
 import 'package:firebase_core/firebase_core.dart';
 import 'package:firebase_messaging/firebase_messaging.dart';
 import 'package:flutter/material.dart';
@@ -34,9 +33,9 @@ void main() async {
   FireBaseMessage.initFirebase();
   LocalNotificationService.initialize();
 
-  FirebaseAnalytics analytics = FirebaseAnalytics.instance;
-  FirebaseAnalyticsObserver observer =
-  FirebaseAnalyticsObserver(analytics: analytics);
+  // FirebaseAnalytics analytics = FirebaseAnalytics.instance;
+  // FirebaseAnalyticsObserver observer =
+  // FirebaseAnalyticsObserver(analytics: analytics);
 
 
   await SystemChrome.setPreferredOrientations([DeviceOrientation.portraitUp]);
@@ -85,7 +84,7 @@ class _MyAppState extends State<MyApp> {
 
   prefcall() async {
     await Preference().instance();
-    var fcmToken;
+    String? fcmToken;
     try{
       fcmToken  = await FirebaseMessaging.instance.getToken();
 

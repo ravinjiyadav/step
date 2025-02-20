@@ -24,7 +24,7 @@ class LeaderBoardCompletedChallengeScreen extends StatelessWidget {
                 "Rank",
                 style: StyleUtility.soraRegularFFFFFTextStyle.copyWith(
                     fontSize: 12.sp,
-                    color: ColorUtility.colorFFFFF.withOpacity(0.5)),
+                    color: ColorUtility.colorFFFFF .withValues(alpha:0.5)),
               ),
             ],
           ),
@@ -47,7 +47,7 @@ class LeaderBoardCompletedChallengeScreen extends StatelessWidget {
                               .copyWith(
                                   fontSize: 11.sp,
                                   color:
-                                      ColorUtility.colorFFFFF.withOpacity(0.8)),
+                                      ColorUtility.colorFFFFF .withValues(alpha:0.8)),
                         ),
                         sizedboxWidth(5.w),
                         Image.asset(

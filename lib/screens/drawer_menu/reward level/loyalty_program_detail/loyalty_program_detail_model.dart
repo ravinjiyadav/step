@@ -1,3 +1,5 @@
+// ignore_for_file: prefer_collection_literals
+
 class LoyaltyProgramDetailModel {
   bool? success;
   int? status;
@@ -18,10 +20,10 @@ class LoyaltyProgramDetailModel {
 
   Map<String, dynamic> toJson() {
     final Map<String, dynamic> data = new Map<String, dynamic>();
-    data['success'] = this.success;
-    data['status'] = this.status;
-    data['msg'] = this.msg;
-    data['epoch'] = this.epoch;
+    data['success'] = success;
+    data['status'] = status;
+    data['msg'] = msg;
+    data['epoch'] = epoch;
     if (this.data != null) {
       data['data'] = this.data!.toJson();
     }
@@ -51,11 +53,11 @@ class Data {
 
   Map<String, dynamic> toJson() {
     final Map<String, dynamic> data = new Map<String, dynamic>();
-    data['totalCount'] = this.totalCount;
-    data['totalPages'] = this.totalPages;
-    data['currentPage'] = this.currentPage;
-    if (this.rows != null) {
-      data['rows'] = this.rows!.map((v) => v.toJson()).toList();
+    data['totalCount'] = totalCount;
+    data['totalPages'] = totalPages;
+    data['currentPage'] = currentPage;
+    if (rows != null) {
+      data['rows'] = rows!.map((v) => v.toJson()).toList();
     }
     return data;
   }
@@ -87,13 +89,13 @@ class Rows {
   }
 
   Map<String, dynamic> toJson() {
-    final Map<String, dynamic> data = new Map<String, dynamic>();
-    data['amount'] = this.amount;
-    data['level'] = this.level;
-    data['percent'] = this.percent;
-    data['date'] = this.date;
-    data['date2'] = this.date2;
-    data['uniqueid'] = this.uniqueid;
+    final Map<String, dynamic> data = Map<String, dynamic>();
+    data['amount'] = amount;
+    data['level'] = level;
+    data['percent'] = percent;
+    data['date'] = date;
+    data['date2'] = date2;
+    data['uniqueid'] = uniqueid;
     return data;
   }
 }

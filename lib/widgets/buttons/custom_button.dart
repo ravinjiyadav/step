@@ -53,7 +53,7 @@ class CustomButton extends StatelessWidget {
         gradient: gradient,
         borderRadius: BorderRadius.circular(borderRadius ?? 8),
         border: buttonType == ButtonType.borderType
-            ? Border.all(color: ColorUtility.colorD0D0D0.withOpacity(0.30))
+            ? Border.all(color: ColorUtility.colorD0D0D0 .withValues(alpha:0.30))
             : null,
       ),
       child: ElevatedButton(
@@ -61,7 +61,7 @@ class CustomButton extends StatelessWidget {
           style: ElevatedButton.styleFrom(
             backgroundColor: Colors.transparent,
             // shadowColor: Colors.transparent,
-            shadowColor: Colors.transparent.withOpacity(0.1),
+            shadowColor: Colors.transparent .withValues(alpha:0.1),
             padding: const EdgeInsets.symmetric(horizontal: 8),
             shape:
                 RoundedRectangleBorder(borderRadius: BorderRadius.circular(8)),

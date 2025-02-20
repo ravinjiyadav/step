@@ -71,7 +71,7 @@ Future<bool> showdialogLdpQualify(
                 ),
                 sizedboxheight(10),
                 Divider(
-                  color: ColorUtility.color999999.withOpacity(0.20),
+                  color: ColorUtility.color999999 .withValues(alpha:0.20),
                 ),
               ],
             ),
@@ -163,7 +163,7 @@ Future<bool> showdialogLdpQualify(
                                       // Rounded corners
                                       border: Border.all(
                                         color: ColorUtility.colorFBF8FF
-                                            .withOpacity(0.30),
+                                             .withValues(alpha:0.30),
                                         width: 1.0, // Border width
                                       ),
                                     ),
@@ -313,7 +313,7 @@ Future<bool> showPaymentConfirmLdpDialog(
                 // ),
                 // sizedboxheight(10),
                 // Divider(
-                //   color: ColorUtility.color999999.withOpacity(0.20),
+                //   color: ColorUtility.color999999 .withValues(alpha:0.20),
                 // ),
               ],
             ),
@@ -490,7 +490,7 @@ Future<bool> showIosPaymentLdPDialogForOpenWeb(
                 // ),
                 sizedboxheight(10),
                 Divider(
-                  color: ColorUtility.color999999.withOpacity(0.20),
+                  color: ColorUtility.color999999 .withValues(alpha:0.20),
                 ),
               ],
             ),

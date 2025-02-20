@@ -131,7 +131,7 @@ Widget subscriptionWidget(
                                               ? LinearGradient(colors: [
                                                   Colors.green,
                                                   ColorUtility.color20CA3B
-                                                      .withOpacity(0.50),
+                                                       .withValues(alpha:0.50),
                                                 ])
                                               : mySubscriptionModel
                                                               .nearExpiry ==
@@ -141,9 +141,9 @@ Widget subscriptionWidget(
                                                           true
                                                   ? LinearGradient(colors: [
                                                       ColorUtility.colorFC2E2E
-                                                          .withOpacity(0.50),
+                                                           .withValues(alpha:0.50),
                                                       ColorUtility.colorFC2E2E
-                                                          .withOpacity(0.50),
+                                                           .withValues(alpha:0.50),
                                                     ])
                                                   : LinearGradient(
                                                       // colors: ColorUtility.blueGradientColor
@@ -231,7 +231,7 @@ Widget subscriptionWidget(
                                                                       14.sp,
                                                                   color: ColorUtility
                                                                       .colorD0D0D0
-                                                                      .withOpacity(
+                                                                       .withValues(alpha:
                                                                           0.50)),
                                                         ),
                                                         Text(
@@ -264,7 +264,7 @@ Widget subscriptionWidget(
                                                         fontSize: 14.sp,
                                                         color: ColorUtility
                                                             .colorD0D0D0
-                                                            .withOpacity(0.50)),
+                                                             .withValues(alpha:0.50)),
                                               ),
                                               Text(
                                                 mySubscriptionModel.freeSignup
@@ -310,7 +310,7 @@ Widget subscriptionWidget(
                                       children: [
                                         Divider(
                                           color: ColorUtility.colorFFFFF
-                                              .withOpacity(0.2),
+                                               .withValues(alpha:0.2),
                                         ),
                                         SizedBox(
                                           height: 12.h,
@@ -569,7 +569,7 @@ Widget commanDataContainerSubscription(String firstText, String secondText,
     decoration: BoxDecoration(
         borderRadius: BorderRadius.circular(4.r),
         border: Border.all(
-            color: ColorUtility.colorFFFFF.withOpacity(0.50), width: 0.2),
+            color: ColorUtility.colorFFFFF .withValues(alpha:0.50), width: 0.2),
         gradient: LinearGradient(colors: ColorUtility.borderButtonColor)),
     child: Row(
       mainAxisAlignment: MainAxisAlignment.spaceBetween,

@@ -126,8 +126,8 @@ class NFTDetailController extends GetxController {
     // final Map<String, dynamic> rawData = {"hash": encryptedHash};
     final Map<String, dynamic> rawData = {"bnb_address": metamaskAddress};
 
-    AppLogger.logD("Wallet address is ${metamaskAddress}");
-    AppLogger.logD("Wallet address encryptedHash ${encryptedHash}");
+    AppLogger.logD("Wallet address is $metamaskAddress");
+    AppLogger.logD("Wallet address encryptedHash $encryptedHash");
 
     final Map res = await ApiService.addressUpdate(rawData);
 

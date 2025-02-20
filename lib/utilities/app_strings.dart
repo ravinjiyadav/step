@@ -19,7 +19,7 @@ class AppStrings {
   static const String buttonViewDetail = "View Detail";
   static const String buttonReviewTerms = "Review Terms";
 
-  ////////////////2.Button Name 
+  ///2.Button Name 
   static const String buttonOk = 'Ok';
   static const String buttonProceed = "Proceed";
   static const String buttonCancel = "Cancel";
@@ -35,5 +35,8 @@ class AppStrings {
   static const String buttonDiscard = 'Discard';
   static const String buttonShare = 'Share';
   static const String buttonConnect = 'Connect';
+
+  //////////////////Hint Text
+  
   
 }
