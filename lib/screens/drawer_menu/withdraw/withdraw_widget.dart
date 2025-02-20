@@ -10,8 +10,10 @@ import 'package:step_app/screens/drawer_menu/withdraw/withdraw_controller.dart';
 import 'package:step_app/utilities/app_strings.dart';
 import 'package:step_app/utilities/color_utility.dart';
 import 'package:step_app/utilities/const_funtions.dart';
+import 'package:step_app/utilities/enum.dart';
 import 'package:step_app/utilities/style_utility.dart';
 import 'package:step_app/utilities/text_size_utility.dart';
+import 'package:step_app/widgets/buttons/custom_button.dart';
 import 'package:step_app/widgets/textfield/textfield.dart';
 import 'package:step_app/widgets/buttons/button.dart';
 import 'package:step_app/widgets/no_data_found.dart';
@@ -339,14 +341,29 @@ Widget text(text) {
 }
 
 Widget withdrawBtn(WithdrawController controller) {
-  return Obx(() => Button(
-        onPressed: () {
-          controller.withdrawBtnClick();
-        },
-        buttonName: AppStrings.buttonWithdraw,
-        borderRadius: BorderRadius.circular(8.0),
-        isLoading: controller.isWithdrawLoading.value,
-      ));
+  return Obx(() =>
+
+      // Button(
+      //   onPressed: () {
+      //     controller.withdrawBtnClick();
+      //   },
+      //   buttonName: AppStrings.buttonWithdraw,
+      //   borderRadius: BorderRadius.circular(8.0),
+      //   isLoading: controller.isWithdrawLoading.value,
+      // )
+
+    CustomButton(
+      onTap: () {
+        controller.withdrawBtnClick();
+      },
+      isLoading: controller.isWithdrawLoading.value,
+      buttonText: AppStrings.buttonWithdraw,
+   //   buttonType: ButtonType.disableType,
+    )
+
+
+
+  );
 }
 
 Widget textNote() {
