@@ -89,7 +89,7 @@ class _SignUpScreenState extends State<SignUpScreen> {
                             child: BlacktextField(
                               controller: controller.firstNameController,
                               title: "First Name",
-                              hintText: "First name",
+                              hintText: AppStrings.hintFirstname,
                               validators: validateFirstName,
                               enabledBorderColor: ColorUtility.color202020,
                               focusedBorderColor: ColorUtility.color202020,
@@ -103,7 +103,7 @@ class _SignUpScreenState extends State<SignUpScreen> {
                               controller: controller.lastNameController,
                               title: "Last Name",
                               validators: validateLastName,
-                              hintText: "Last name",
+                              hintText: AppStrings.hintLastName,
                               enabledBorderColor: ColorUtility.color202020,
                               focusedBorderColor: ColorUtility.color202020,
                               fillColor: ColorUtility.color202020,
@@ -115,7 +115,7 @@ class _SignUpScreenState extends State<SignUpScreen> {
                       sizedboxheight(5.h),
                       BlacktextField(
                         title: "Password",
-                        hintText: "*******",
+                        hintText:AppStrings.hintAstrik,
                         suffixImage: 'password',
                         validators: validatePassword,
                         controller: controller.passwordController,
@@ -141,7 +141,7 @@ class _SignUpScreenState extends State<SignUpScreen> {
                       BlacktextField(
                         controller: controller.confirmPasswordController,
                         title: "Confirm Password",
-                        hintText: "*******",
+                        hintText: AppStrings.hintAstrik,
                         suffixImage: 'password',
                         validators: (val) {
                           return validateCnfPassword(
@@ -184,7 +184,7 @@ class _SignUpScreenState extends State<SignUpScreen> {
                           sizedboxheight(6.h),
                           BlacktextField(
                             controller: controller.referralController,
-                            hintText: "Enter referral code",
+                            hintText:AppStrings.hintEnterReferralCode,
                             enabledBorderColor: ColorUtility.color202020,
                             focusedBorderColor: ColorUtility.color202020,
                             fillColor: ColorUtility.color202020,

@@ -79,7 +79,7 @@ class _SignupMobileFieldScreenState extends State<SignupMobileFieldScreen> {
                                         controller:
                                             controller.phoneNumberController,
                                         title: "Whatsapp Number",
-                                        hintText: "Enter your whatsapp number",
+                                        hintText:AppStrings.hintEnterYourWhatsappNumber,
                                         initialCountryCode: 'IN',
                                         enabledBorderColor:
                                             ColorUtility.color202020,

@@ -19,7 +19,7 @@ class AppStrings {
   static const String buttonViewDetail = "View Detail";
   static const String buttonReviewTerms = "Review Terms";
 
-  ///2.Button Name 
+  ///2.Button Name
   static const String buttonOk = 'Ok';
   static const String buttonProceed = "Proceed";
   static const String buttonCancel = "Cancel";
@@ -37,6 +37,20 @@ class AppStrings {
   static const String buttonConnect = 'Connect';
 
   //////////////////Hint Text
-  
-  
+  // Enter your email address
+  static const String hintEnterYourEmailAddress = 'Enter your email address';
+  static const String hintAstrik = '*******';
+  static const String hintFirstname = "Enter your first name ";
+  static const String hintLastName = "Enter your last name";
+  static const String hintEnterReferralCode = "Enter referral code";
+  static const String hintEnterYourWhatsappNumber = "Enter your whatsapp number";
+  static const String hintEnterMobileNumber = "Enter mobile number";
+  static const String hintEnterPostalAddress = "Enter postal address";
+  static const String hintEnterConfirmPassword = "Enter confirm password";
+  static const String hintEnterAmount = "Enter amount";
+  static const String hintDescription = "Description";
+  static const String hintEnterPassword = "Enter password";
+  static const String hintEnterWalletAddress = 'Enter wallet address';
+  static const String hintTypeAMessage = 'Type a message..';
+  static const String hintEnterTitle = "Enter title";
 }

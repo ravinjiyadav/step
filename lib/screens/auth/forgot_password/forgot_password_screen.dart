@@ -91,7 +91,7 @@ class ForgotPasswordScreen extends StatelessWidget {
                                       controller: controller.emailController,
                                       validator: validateEmail,
                                       title: "Email Address",
-                                      hintText: "Enter your email address",
+                                      hintText: AppStrings.hintEnterYourEmailAddress,
                                       validators: validateEmail,
                                       enabledBorderColor:
                                           ColorUtility.color202020,

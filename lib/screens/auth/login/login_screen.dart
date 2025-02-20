@@ -96,7 +96,7 @@ class LoginScreen extends StatelessWidget {
                             BlacktextField(
                               title: "Email",
                               controller: controller.emailController,
-                              hintText: "Enter your email",
+                              hintText: AppStrings.hintEnterYourEmailAddress,
                               validators: validateEmail,
                               enabledBorderColor: ColorUtility.color202020,
                               focusedBorderColor: ColorUtility.color202020,
@@ -110,7 +110,7 @@ class LoginScreen extends StatelessWidget {
                               title: "Password",
                               controller: controller.passwordController,
                               validators: validaterequiredPass,
-                              hintText: "*******",
+                              hintText:AppStrings.hintAstrik,
                               suffixImage: 'password',
                               enabledBorderColor: ColorUtility.color202020,
                               focusedBorderColor: ColorUtility.color202020,

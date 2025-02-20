@@ -165,7 +165,7 @@ Widget withdrawAddress(WithdrawController controller) {
         controller: controller.withdrawAddressController,
         readOnly: true,
 
-        hintText: 'Enter wallet address',
+        hintText: AppStrings.hintEnterWalletAddress,
         inputTextHeader: "Withdraw Address",
         // validators: validateAddressWallet,
       ),
@@ -241,7 +241,7 @@ Widget amountField(WithdrawController controller) {
                   filled: true,
                   fillColor: Colors.transparent,
                   hintStyle: StyleUtility.hintTextStyle,
-                  hintText: "Enter amount",
+                  hintText: AppStrings.hintEnterAmount,
                   // label: Text(hintText),
                   labelStyle: StyleUtility.hintTextStyle,
 

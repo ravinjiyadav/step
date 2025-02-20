@@ -100,7 +100,7 @@ Widget titleTextFieldTicketWidget(TicketRaiseController controller) {
     star: true,
     validators: validateTitlerequired,
     controller: controller.titleController,
-    hintText: "Enter title",
+    hintText: AppStrings.hintEnterTitle,
   );
 }
 

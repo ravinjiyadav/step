@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
 import 'package:step_app/screens/drawer_menu/ticket_raise/chat/chat_controller.dart';
+import 'package:step_app/utilities/app_strings.dart';
 import 'package:step_app/utilities/color_utility.dart';
 import 'package:step_app/utilities/const_funtions.dart';
 import 'package:step_app/utilities/image_utility.dart';
@@ -41,7 +42,7 @@ Widget typingTextField(ChatController controller) {
         contentPadding: EdgeInsets.symmetric(horizontal: 10.sp, vertical: 7.sp),
         fillColor: Colors.transparent,
         hintStyle: StyleUtility.ts14white400Soro,
-        hintText: "Type a message..",
+        hintText: AppStrings.hintTypeAMessage,
         border: InputBorder.none,
         suffixIcon: InkWell(
           onTap: () async {

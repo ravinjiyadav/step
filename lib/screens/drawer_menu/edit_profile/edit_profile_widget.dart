@@ -5,6 +5,7 @@ import 'package:get/get.dart';
 import 'package:step_app/logger/app_logger.dart';
 import 'package:step_app/networking/api_end_point.dart';
 import 'package:step_app/screens/drawer_menu/edit_profile/edit_profile_controller.dart';
+import 'package:step_app/utilities/app_strings.dart';
 import 'package:step_app/utilities/color_utility.dart';
 import 'package:step_app/utilities/const_funtions.dart';
 import 'package:step_app/utilities/image_utility.dart';
@@ -93,7 +94,7 @@ Widget firstNameTextFieldEditProfile(EditProfileController controller) {
       validators: validateName,
       controller: controller.firstNameController,
       // hintText: "Enter Your First Name");
-      hintText: "Enter your first name ");
+      hintText: AppStrings.hintFirstname);
 }
 
 Widget lastNameTextFieldEditProfile(EditProfileController controller) {
@@ -101,7 +102,7 @@ Widget lastNameTextFieldEditProfile(EditProfileController controller) {
       inputTextHeader: "Last Name",
       // validators: validateName,
       controller: controller.lastNameController,
-      hintText: "Enter your last name");
+      hintText: AppStrings.hintLastName);
 }
 
 Widget countryNameField(EditProfileController controller) {
@@ -162,7 +163,7 @@ Widget mobileNumberTextFieldEditProfile(EditProfileController controller) {
         fillColor: controller.userProfileData.value.isPhoneVerify == false
             ? Colors.transparent
             : Colors.grey .withValues(alpha:0.2),
-        hintText: "Enter your whatsapp number",
+        hintText:AppStrings.hintEnterYourWhatsappNumber,
          suffixIcon: controller.userProfileData.value.isPhoneVerify == false
             ? null
             : const Icon(
