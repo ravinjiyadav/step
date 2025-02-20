@@ -94,20 +94,27 @@ class WithdrawController extends GetxController {
   }
 
 // -------------------------------------------------------
-  dropdownToggel() {
-    resetVariable();
-    getAvalibleBalance();
-  }
+//   dropdownToggel() {
+//     resetVariable();
+//     getAvalibleBalance();
+//   }
 
   RxString balanceAvaliable = ''.obs;
 
   String getAvalibleBalance() {
-    if (dropdownWalletTypeSelect.value.value == '1') {
-      balanceAvaliable.value = withdrawStatisticsMap.value.mainBalance;
-    } else {
-      balanceAvaliable.value = withdrawStatisticsMap.value.stepBalance;
-    }
+    // if (dropdownWalletTypeSelect.value.value == '1') {
+    //   balanceAvaliable.value = withdrawStatisticsMap.value.mainBalance;
+    // } else {
+    //   balanceAvaliable.value = withdrawStatisticsMap.value.stepBalance;
+    // }
+
+    balanceAvaliable.value = withdrawStatisticsMap.value.stepBalance;
+
+
+
+
     AppLogger.logD('getAvalibleBalance-->${balanceAvaliable.value}');
+
     return balanceAvaliable.value;
   }
 
@@ -131,7 +138,8 @@ class WithdrawController extends GetxController {
         apiPeramDouble(balanceAvaliable.value)) {
       // CommonMethod.showSuccessToast(
       //     msg: "Insufficient funds in your Wallet", isSuccess: false);
-      AppNotifier.showErrorSnackBar(message: "Insufficient funds in your Wallet");
+      AppNotifier.showErrorSnackBar(
+          message: "Insufficient funds in your Wallet");
       return;
     }
 

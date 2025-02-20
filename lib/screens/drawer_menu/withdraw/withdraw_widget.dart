@@ -50,10 +50,10 @@ Widget withdrawContainer(WithdrawController controller) {
           sizedboxheight(25),
           amountField(controller),
           sizedboxheight(15),
-         // text("Withdraw Fee 2%"),
+          // text("Withdraw Fee 2%"),
           text("Withdraw Fee 4%"),
           sizedboxheight(7),
-         // text("Tax Fee 1%"),
+          // text("Tax Fee 1%"),
           text("Burning Fee 1%"),
           sizedboxheight(7),
           Obx(
@@ -66,81 +66,81 @@ Widget withdrawContainer(WithdrawController controller) {
         ])),
   );
 }
-
-Widget dropdownWalletTypeWithdraw(WithdrawController controller) {
-  return Obx(() => SizedBox(
-        child: Column(
-          mainAxisAlignment: MainAxisAlignment.start,
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            Text(
-              "Wallet Type",
-              style: StyleUtility.soraRegularWhiteTextStyle.copyWith(
-                  fontSize: TextSizeUtility.textSize16.sp,
-                  fontWeight: FontWeight.w400),
-            ),
-            sizedboxheight(5),
-            Container(
-              width: getWidth(),
-              height: 48,
-              decoration: BoxDecoration(
-                  border: borderCustom(
-                      color: ColorUtility.colorFBF8FF .withValues(alpha:0.30),
-                      width: 1),
-                  borderRadius: BorderRadius.circular(4.r)),
-              child: Center(
-                child: DropdownButton2(
-                  // isDense: true,
-                  isExpanded: true,
-                  buttonStyleData: ButtonStyleData(
-                      padding: EdgeInsets.only(left: 0.w, right: 8.w)),
-                  alignment: AlignmentDirectional.centerStart,
-                  barrierColor: ColorUtility.color0D0D0E .withValues(alpha:0.1),
-                  // dropdownColor: ColorUtility.color0D0D0E,
-                  // itemHeight: 50,
-                  // iconEnabledColor: ColorUtility.colorFBF8FF,
-                  // menuMaxHeight: getHeight(0.5),
-                  iconStyleData: IconStyleData(
-                      icon: Icon(Icons.keyboard_arrow_down_outlined),
-                      iconEnabledColor: Colors.white),
-                  underline: Container(height: 0, color: Colors.transparent),
-                  // borderRadius: borderRadiuscircular(8.r),
-                  // elevation: 0,
-                  // padding: EdgeInsets.only(
-                  //   right: 8.w,
-                  // ),
-                  value: controller.dropdownWalletTypeSelect.value,
-                  // icon: const Icon(Icons.keyboard_arrow_down),
-                  dropdownStyleData: DropdownStyleData(
-                      elevation: 0,
-                      decoration:
-                          BoxDecoration(color: ColorUtility.color0D0D0E)),
-                  items: controller.dropdownWallatTypeList
-                      .map((DropdownModel dropdownModel) {
-                    return DropdownMenuItem(
-                        value: dropdownModel,
-                        child: Text(
-                          dropdownModel.name,
-                          // overflow: TextOverflow.ellipsis,
-                          style: StyleUtility.soraRegularWhiteTextStyle
-                              .copyWith(
-                                  fontSize: TextSizeUtility.textSize16.sp,
-                                  fontWeight: FontWeight.w400),
-                        ));
-                  }).toList(),
-                  onChanged: (dropdownModel) {
-                    if (dropdownModel == null) return;
-                    controller.dropdownWalletTypeSelect.value = dropdownModel;
-
-                    controller.dropdownToggel();
-                  },
-                ),
-              ),
-            ),
-          ],
-        ),
-      ));
-}
+//
+// Widget dropdownWalletTypeWithdraw(WithdrawController controller) {
+//   return Obx(() => SizedBox(
+//         child: Column(
+//           mainAxisAlignment: MainAxisAlignment.start,
+//           crossAxisAlignment: CrossAxisAlignment.start,
+//           children: [
+//             Text(
+//               "Wallet Type",
+//               style: StyleUtility.soraRegularWhiteTextStyle.copyWith(
+//                   fontSize: TextSizeUtility.textSize16.sp,
+//                   fontWeight: FontWeight.w400),
+//             ),
+//             sizedboxheight(5),
+//             Container(
+//               width: getWidth(),
+//               height: 48,
+//               decoration: BoxDecoration(
+//                   border: borderCustom(
+//                       color: ColorUtility.colorFBF8FF .withValues(alpha:0.30),
+//                       width: 1),
+//                   borderRadius: BorderRadius.circular(4.r)),
+//               child: Center(
+//                 child: DropdownButton2(
+//                   // isDense: true,
+//                   isExpanded: true,
+//                   buttonStyleData: ButtonStyleData(
+//                       padding: EdgeInsets.only(left: 0.w, right: 8.w)),
+//                   alignment: AlignmentDirectional.centerStart,
+//                   barrierColor: ColorUtility.color0D0D0E .withValues(alpha:0.1),
+//                   // dropdownColor: ColorUtility.color0D0D0E,
+//                   // itemHeight: 50,
+//                   // iconEnabledColor: ColorUtility.colorFBF8FF,
+//                   // menuMaxHeight: getHeight(0.5),
+//                   iconStyleData: IconStyleData(
+//                       icon: Icon(Icons.keyboard_arrow_down_outlined),
+//                       iconEnabledColor: Colors.white),
+//                   underline: Container(height: 0, color: Colors.transparent),
+//                   // borderRadius: borderRadiuscircular(8.r),
+//                   // elevation: 0,
+//                   // padding: EdgeInsets.only(
+//                   //   right: 8.w,
+//                   // ),
+//                   value: controller.dropdownWalletTypeSelect.value,
+//                   // icon: const Icon(Icons.keyboard_arrow_down),
+//                   dropdownStyleData: DropdownStyleData(
+//                       elevation: 0,
+//                       decoration:
+//                           BoxDecoration(color: ColorUtility.color0D0D0E)),
+//                   items: controller.dropdownWallatTypeList
+//                       .map((DropdownModel dropdownModel) {
+//                     return DropdownMenuItem(
+//                         value: dropdownModel,
+//                         child: Text(
+//                           dropdownModel.name,
+//                           // overflow: TextOverflow.ellipsis,
+//                           style: StyleUtility.soraRegularWhiteTextStyle
+//                               .copyWith(
+//                                   fontSize: TextSizeUtility.textSize16.sp,
+//                                   fontWeight: FontWeight.w400),
+//                         ));
+//                   }).toList(),
+//                   onChanged: (dropdownModel) {
+//                     if (dropdownModel == null) return;
+//                     controller.dropdownWalletTypeSelect.value = dropdownModel;
+//
+//                     controller.dropdownToggel();
+//                   },
+//                 ),
+//               ),
+//             ),
+//           ],
+//         ),
+//       ));
+// }
 
 Widget walletType(WithdrawController controller) {
   return Column(
@@ -247,12 +247,20 @@ Widget amountField(WithdrawController controller) {
 
                   suffixIcon: InkWell(
                     onTap: () {
-                      if (apiPeramDouble(controller.getAvalibleBalance()) <=
+                      controller.getAvalibleBalance();
+                      if (apiPeramDouble(controller.balanceAvaliable.value) <=
                           0) {
+                        controller.amountcontroller.clear();
                         return;
+                      } else if (apiPeramDouble(
+                              controller.balanceAvaliable.value) >=
+                          1500) {
+                        controller.amountcontroller.text = "1500";
+                      } else {
+                        controller.amountcontroller.text =
+                            controller.balanceAvaliable.value;
                       }
-                      controller.amountcontroller.text =
-                          controller.getAvalibleBalance();
+
                       controller.maxBtnClick(controller.amountcontroller.text);
                     },
                     child: Container(
@@ -275,31 +283,31 @@ Widget amountField(WithdrawController controller) {
                   border: OutlineInputBorder(
                     borderRadius: BorderRadius.circular(4.r),
                     borderSide: BorderSide(
-                        color: ColorUtility.colorFBF8FF .withValues(alpha:0.30),
+                        color: ColorUtility.colorFBF8FF.withValues(alpha: 0.30),
                         width: 1),
                   ),
                   disabledBorder: OutlineInputBorder(
                     borderRadius: BorderRadius.circular(10.r),
                     borderSide: BorderSide(
-                        color: ColorUtility.colorFBF8FF .withValues(alpha:0.30),
+                        color: ColorUtility.colorFBF8FF.withValues(alpha: 0.30),
                         width: 1),
                   ),
                   enabledBorder: OutlineInputBorder(
                     borderRadius: BorderRadius.circular(4.r),
                     borderSide: BorderSide(
-                        color: ColorUtility.colorFBF8FF .withValues(alpha:0.30),
+                        color: ColorUtility.colorFBF8FF.withValues(alpha: 0.30),
                         width: 1),
                   ),
                   focusedBorder: OutlineInputBorder(
                     borderRadius: BorderRadius.circular(4.r),
                     borderSide: BorderSide(
-                        color: ColorUtility.colorFBF8FF .withValues(alpha:0.30),
+                        color: ColorUtility.colorFBF8FF.withValues(alpha: 0.30),
                         width: 1),
                   ),
                   focusedErrorBorder: OutlineInputBorder(
                     borderRadius: BorderRadius.circular(4.r),
                     borderSide: BorderSide(
-                        color: ColorUtility.colorFBF8FF .withValues(alpha:0.30),
+                        color: ColorUtility.colorFBF8FF.withValues(alpha: 0.30),
                         width: 1),
                   ),
                   errorBorder: OutlineInputBorder(
@@ -335,7 +343,7 @@ Widget withdrawBtn(WithdrawController controller) {
         onPressed: () {
           controller.withdrawBtnClick();
         },
-        buttonName:AppStrings.buttonWithdraw,
+        buttonName: AppStrings.buttonWithdraw,
         borderRadius: BorderRadius.circular(8.0),
         isLoading: controller.isWithdrawLoading.value,
       ));
@@ -346,7 +354,7 @@ Widget textNote() {
     crossAxisAlignment: CrossAxisAlignment.start,
     children: [
       Text(
-       // "Note: Withdrawal requests will be approved at 12 PM and 7 PM Everyday.",
+        // "Note: Withdrawal requests will be approved at 12 PM and 7 PM Everyday.",
         "Note: Withdrawal requests will be approved within 24 to 48 Hours.",
         style: StyleUtility.ts12white400Soro
             .copyWith(color: ColorUtility.color999999),
@@ -383,7 +391,8 @@ Widget withdrawHistory(List<WithdrawHistoryModel> dataList) {
                   padding: EdgeInsets.all(12.0),
                   margin: EdgeInsets.only(top: 20.0),
                   decoration: BoxDecoration(
-                      border: Border.all(color: Colors.white .withValues(alpha:0.2)),
+                      border: Border.all(
+                          color: Colors.white.withValues(alpha: 0.2)),
                       borderRadius: BorderRadius.circular(8.0),
                       gradient: LinearGradient(
                           colors: ColorUtility.borderButtonColor)),
@@ -448,7 +457,7 @@ Widget withdrawHistory(List<WithdrawHistoryModel> dataList) {
                         ],
                       ),
                       Divider(
-                        color: ColorUtility.color999999 .withValues(alpha:0.20),
+                        color: ColorUtility.color999999.withValues(alpha: 0.20),
                       ),
                       Row(
                         mainAxisAlignment: MainAxisAlignment.spaceBetween,
