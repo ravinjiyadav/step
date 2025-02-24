@@ -114,7 +114,7 @@ class NFTDetailController extends GetxController {
 
     if (metamaskAddress == null) {
       // CommonMethod.showSuccessToast(msg: "Please Re-connect", isSuccess: false);
-      AppNotifier.showErrorSnackBar(message: "Please Re-connect");
+      AppNotifier.showErrorSnackBar(message:AppStrings.toastPleaseReconnect);
       isLoadingMeta.value = false;
       //  Get.back();
       return;
@@ -152,7 +152,7 @@ class NFTDetailController extends GetxController {
       // CommonMethod.showSuccessToast(
       //     msg: "Please check terms & conditions before moving further", isSuccess: false);
       AppNotifier.showErrorSnackBar(
-          message: "Please check terms & conditions before moving further");
+          message: AppStrings.toastPleaseCheckTermsConditionsBeforeMovingFurther);
       return true;
     }
     return false;

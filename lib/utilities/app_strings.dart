@@ -65,7 +65,7 @@ class AppStrings {
   static const String toastCopied = "Copied";
   static const String toastSuccessfullyLoggedIn = "Successfully logged in";
   static const String toastCopiedStepMintIo = "Copied StepMint.io";
-  static const String toastStepMintIo = "StepMint.io";
+//   static const String toastStepMintIo = "StepMint.io";
   static const String toastTextCopied = "Text Copied";
   static const String toastComingSoon = "Coming Soon";
   static const String toastOTPResent = "OTP Resent";

@@ -13,6 +13,7 @@ import 'package:step_app/screens/drawer_menu/community_reward/business_expiry/bu
 import 'package:step_app/screens/drawer_menu/reward%20level/loyalty_program_detail/loyalty_program_detail_model.dart';
 import 'package:step_app/user_controller/user_controller.dart';
 import 'package:step_app/utilities/app_notifier.dart';
+import 'package:step_app/utilities/app_strings.dart';
 import 'package:step_app/utilities/enum.dart';
 import 'api_end_point.dart';
 
@@ -30,7 +31,7 @@ class ApiService {
       // CommonMethod.showSuccessToast(
       //     msg: "Session Expire code ${res.statusCode}", isSuccess: false);
       AppNotifier.showErrorSnackBar(
-          message: "Session Expire code ${res.statusCode}");
+          message: "${AppStrings.toastSessionExpireCode} ${res.statusCode}");
       _userController.userLogout('Session Expired', isfcmApiRun: false);
       await Future.delayed(Duration(seconds: 100));
       isSessionExpire = false;

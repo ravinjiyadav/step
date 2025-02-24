@@ -1,6 +1,5 @@
 // ignore_for_file: prefer_const_constructors, avoid_print
 
-import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
@@ -10,6 +9,7 @@ import 'package:step_app/models/matching_bonus_model.dart';
 import 'package:step_app/routes/app_routes.dart';
 import 'package:step_app/screens/drawer_menu/community_reward/community_reward_controller.dart';
 import 'package:step_app/utilities/app_notifier.dart';
+import 'package:step_app/utilities/app_strings.dart';
 import 'package:step_app/utilities/color_utility.dart';
 import 'package:step_app/utilities/const_funtions.dart';
 import 'package:step_app/utilities/image_utility.dart';
@@ -587,7 +587,7 @@ Widget nodes(List<MatchingBonusNodeModel> dataList) {
                                   ClipboardData(text: data.bnbAddress));
                               // showToast("Copied ${data.bnbAddress}",
                               //     color: Colors.green);
-                              AppNotifier.showSuccessSnackBar(message: "Copied ${data.bnbAddress}");
+                              AppNotifier.showSuccessSnackBar(message: "${AppStrings.toastCopied} ${data.bnbAddress}");
                               // copied successfully
                             },
                             child: Icon(

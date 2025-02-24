@@ -11,6 +11,7 @@ import 'package:get/get.dart';
 import 'package:step_app/logger/app_logger.dart';
 import 'package:step_app/networking/api_end_point.dart';
 import 'package:step_app/utilities/app_notifier.dart';
+import 'package:step_app/utilities/app_strings.dart';
 import 'package:step_app/utilities/color_utility.dart';
 import 'package:step_app/widgets/graident_text.dart';
 import 'package:step_app/utilities/style_utility.dart';
@@ -181,7 +182,8 @@ Widget titleValueRowWidget(String title, String value,
                     onTap: () {
                       Clipboard.setData(
                           ClipboardData(text: isShortView ? value : value));
-                      AppNotifier.showSuccessSnackBar(message: "Text Copied");
+                      AppNotifier.showSuccessSnackBar(
+                          message: AppStrings.toastTextCopied);
                     },
                     child: SizedBox(
                       height: getHeight(0.028),

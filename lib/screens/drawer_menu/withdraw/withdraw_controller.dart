@@ -7,6 +7,7 @@ import 'package:step_app/networking/uitil_function.dart';
 import 'package:step_app/screens/drawer_menu/wallet/wallet_controller.dart';
 import 'package:step_app/user_controller/user_controller.dart';
 import 'package:step_app/utilities/app_notifier.dart';
+import 'package:step_app/utilities/app_strings.dart';
 import 'package:step_app/utilities/const_funtions.dart';
 import '../../../models/dropdown_model.dart';
 import '../../../networking/common_show_dialogs.dart';
@@ -131,7 +132,7 @@ class WithdrawController extends GetxController {
         apiPeramDouble(balanceAvaliable.value)) {
       // CommonMethod.showSuccessToast(
       //     msg: "Insufficient funds in your Wallet", isSuccess: false);
-      AppNotifier.showErrorSnackBar(message: "Insufficient funds in your Wallet");
+      AppNotifier.showErrorSnackBar(message: AppStrings.toastInsufficientFundsInYourWallet);
       return;
     }
 

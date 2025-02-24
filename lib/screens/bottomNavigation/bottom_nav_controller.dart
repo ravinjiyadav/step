@@ -17,9 +17,7 @@ import 'forecast/forecast_controller.dart';
 import 'forecast/forecast_screen.dart';
 
 class BottomNavBarController extends GetxController {
-
-
-  BottomNavBarController(){
+  BottomNavBarController() {
     bottomNavBarCurrentIndex.value = Get.arguments?["index"] ?? 0;
   }
   RxInt bottomNavBarCurrentIndex = 0.obs;
@@ -75,10 +73,6 @@ class BottomNavBarController extends GetxController {
   String deviceName = "";
   String deviceId = "";
 
-
-
-
-
   Future<void> updateFcmToken() async {
     deviceName = await CommonMethod.getDeviceName();
     deviceId = await CommonMethod.getUniqueDeviceId();
@@ -92,15 +86,15 @@ class BottomNavBarController extends GetxController {
 
         AppLogger.logD('fcm Token -->$fcmToken');
 
-        var res =
-            await ApiService.updateFcmToken({"fcm_token": fcmToken,
-
-              "deviceName": deviceName,
-              "deviceType": deviceTypeIsIos() ? "ios" : "android",
-              "deviceId": deviceId,
-              "appVersion":
-              deviceTypeIsIos() ? ApiEndPoint.iosAppVersion : ApiEndPoint.androidAppVersion,
-            });
+        var res = await ApiService.updateFcmToken({
+          "fcm_token": fcmToken,
+          "deviceName": deviceName,
+          "deviceType": deviceTypeIsIos() ? "ios" : "android",
+          "deviceId": deviceId,
+          "appVersion": deviceTypeIsIos()
+              ? ApiEndPoint.iosAppVersion
+              : ApiEndPoint.androidAppVersion,
+        });
         AppLogger.logD('FCM Token update res -->$res');
       });
     } catch (e) {

@@ -43,7 +43,7 @@ class ScreenShotCaptureController extends GetxController {
         if (screenShotFile.value.path == "") {
           // CommonMethod.showSuccessToast(
           //     msg: "Please Try Again!", isSuccess: false);
-          AppNotifier.showErrorSnackBar(message: "Please Try Again!");
+          AppNotifier.showErrorSnackBar(message: AppStrings.toastPleaseTryAgain);
           isLoading.value = false;
           return;
         }

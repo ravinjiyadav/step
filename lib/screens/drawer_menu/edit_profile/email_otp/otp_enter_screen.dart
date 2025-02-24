@@ -61,7 +61,7 @@ class OtpEnterForVerifyScreen extends StatelessWidget {
                           sizedboxheight(40),
                           verifyOtpEmailVerifyBtn(controller),
                           sizedboxheight(5),
-                        //  resentOtpBtn(controller),
+                          //  resentOtpBtn(controller),
                           SizedBox(
                             height: 35.h,
                           )

@@ -129,7 +129,7 @@ class LoginController extends GetxController {
 
     if (metamaskAddress == null) {
       // CommonMethod.showSuccessToast(msg: "Please Re-connect", isSuccess: false);
-     AppNotifier.showErrorSnackBar(message: "Please Re-connect");
+     AppNotifier.showErrorSnackBar(message: AppStrings.toastPleaseReconnect);
       isLoadingMeta.value = false;
       return;
     }

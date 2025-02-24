@@ -51,8 +51,10 @@ Widget subscriptionWidget(
                                   AppLogger.logD("Tapped");
                                   await Clipboard.setData(
                                       ClipboardData(text: "StepMint.io"));
+                                  // AppNotifier.showSuccessSnackBar(
+                                  //     message: "Copied StepMint.io");
                                   AppNotifier.showSuccessSnackBar(
-                                      message: "Copied StepMint.io");
+                                      message: AppStrings.toastCopiedStepMintIo);
                                 },
                             ),
                             TextSpan(
@@ -599,7 +601,7 @@ Widget commanDataContainerSubscription(String firstText, String secondText,
                             // showToast("Copied $secondText",
                             //     color: Colors.green);
                             AppNotifier.showSuccessSnackBar(
-                                      message:"Copied $secondText");
+                                      message:"${AppStrings.toastCopied} $secondText");
                             // copied successfully
                           },
                           child: Icon(
@@ -638,7 +640,7 @@ Widget noteSubscriptionText(
                 onTap: () async {
                   await Clipboard.setData(ClipboardData(text: address));
                   // showToast("Copied $address", color: Colors.green);
-                  AppNotifier.showSuccessSnackBar(message: "Copied $address");
+                  AppNotifier.showSuccessSnackBar(message: "${AppStrings.toastCopied} $address");
                 },
                 child: Padding(
                   padding: const EdgeInsets.symmetric(horizontal: 2.0),

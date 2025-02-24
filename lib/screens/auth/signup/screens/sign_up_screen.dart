@@ -302,7 +302,7 @@ Widget signupBtn(SignUpController controller, formKey) {
     onTap: () {
       if (formKey.currentState!.validate()) {
         if (controller.termCondCheckBox == false) {
-          AppNotifier.showErrorSnackBar(message: "Please check terms & conditions and Privacy Policy before moving further.");
+          AppNotifier.showErrorSnackBar(message: AppStrings.toastPleaseCheckTermsConditionsAndPrivacyPolicyBeforeMovingFurther);
           // showToast(
           //     "Please check terms & conditions and Privacy Policy before moving further.");
         } else if (controller.referralController.text.isEmpty) {

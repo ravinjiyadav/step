@@ -184,7 +184,7 @@ class _EditProfileScreenState extends State<EditProfileScreen> {
                                                               AppNotifier
                                                                   .showErrorSnackBar(
                                                                       message:
-                                                                          "Please enter whatsapp number.");
+                                                                          AppStrings.toastPleaseEnterWhatsappNumber);
                                                               CommonMethod
                                                                   .hideKeyBoard(
                                                                       Get.context!);

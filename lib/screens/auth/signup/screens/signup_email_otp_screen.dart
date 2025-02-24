@@ -118,8 +118,8 @@ class _SignupEmailOTPScreenState extends State<SignupEmailOTPScreen> {
                                                                 .color646466),
                                                   ),
                                                   TextSpan(
-                                                      text:
-                                                          controller.emailController.text,
+                                                      text: controller
+                                                          .emailController.text,
                                                       style: StyleUtility
                                                           .ts16white400SoroFBF8FF)
                                                 ]),
@@ -179,7 +179,8 @@ class _SignupEmailOTPScreenState extends State<SignupEmailOTPScreen> {
                                                   .copyWith(
                                                       color: ColorUtility
                                                           .color999999
-                                                           .withValues(alpha:0.4)),
+                                                          .withValues(
+                                                              alpha: 0.4)),
                                             ),
                                             Column(
                                               mainAxisAlignment:
@@ -199,27 +200,29 @@ class _SignupEmailOTPScreenState extends State<SignupEmailOTPScreen> {
                                                                       .enableResendEmail
                                                                   ? Colors.white
                                                                   : Colors.grey
-                                                                       .withValues(alpha:
-                                                                          0.8))),
+                                                                      .withValues(
+                                                                          alpha:
+                                                                              0.8))),
                                                 ),
                                               ],
                                             ),
-
                                             SizedBox(
                                               height: 100.h,
                                             ),
                                             CustomButton(
-                                              buttonText: AppStrings.buttonContinue,
+                                              buttonText:
+                                                  AppStrings.buttonContinue,
                                               isLoading: controller.isLoading,
                                               onTap: () {
-                                                if (controler
-                                                    .emailOTPController
-                                                    .length ==
+                                                if (controler.emailOTPController
+                                                        .length ==
                                                     6) {
                                                   controller
                                                       .signupEmailOTPVerifyBtnClick();
                                                 } else {
-                                                  AppNotifier.showErrorSnackBar(message:  "Please fill Required field");
+                                                  AppNotifier.showErrorSnackBar(
+                                                      message: AppStrings
+                                                          .toastPleaseFillRequiredField);
                                                   // CommonMethod.showErrorMsg(
                                                   //    msg:
                                                   //     "Please fill Required field");
@@ -229,41 +232,39 @@ class _SignupEmailOTPScreenState extends State<SignupEmailOTPScreen> {
                                             SizedBox(
                                               height: 25.h,
                                             ),
-
-
                                           ]),
                                         ),
-                                      //  sizedboxGetheight(0.20),
-                                      //   Column(
-                                      //     children: [
-                                      //       SizedBox(
-                                      //         height: 15.h,
-                                      //       ),
-                                      //       Align(
-                                      //         alignment: Alignment.bottomCenter,
-                                      //         child: CustomButton(
-                                      //           buttonText: "Continue",
-                                      //           isLoading: controller.isLoading,
-                                      //           onTap: () {
-                                      //             if (controler
-                                      //                     .emailOTPController
-                                      //                     .length ==
-                                      //                 6) {
-                                      //               controller
-                                      //                   .signupEmailOTPVerifyBtnClick();
-                                      //             } else {
-                                      //               CommonMethod.showErrorSnackBar(
-                                      //                   Get.context!,
-                                      //                   "Please fill Required field");
-                                      //             }
-                                      //           },
-                                      //         ),
-                                      //       ),
-                                      //       SizedBox(
-                                      //         height: 25.h,
-                                      //       ),
-                                      //     ],
-                                      //   )
+                                        //  sizedboxGetheight(0.20),
+                                        //   Column(
+                                        //     children: [
+                                        //       SizedBox(
+                                        //         height: 15.h,
+                                        //       ),
+                                        //       Align(
+                                        //         alignment: Alignment.bottomCenter,
+                                        //         child: CustomButton(
+                                        //           buttonText: "Continue",
+                                        //           isLoading: controller.isLoading,
+                                        //           onTap: () {
+                                        //             if (controler
+                                        //                     .emailOTPController
+                                        //                     .length ==
+                                        //                 6) {
+                                        //               controller
+                                        //                   .signupEmailOTPVerifyBtnClick();
+                                        //             } else {
+                                        //               CommonMethod.showErrorSnackBar(
+                                        //                   Get.context!,
+                                        //                   "Please fill Required field");
+                                        //             }
+                                        //           },
+                                        //         ),
+                                        //       ),
+                                        //       SizedBox(
+                                        //         height: 25.h,
+                                        //       ),
+                                        //     ],
+                                        //   )
                                       ])),
                             ),
                           )

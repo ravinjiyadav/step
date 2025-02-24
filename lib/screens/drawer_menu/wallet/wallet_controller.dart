@@ -8,6 +8,7 @@ import 'package:step_app/user_controller/crypto_controller.dart';
 import 'package:step_app/user_controller/encrypt_hash.dart';
 import 'package:step_app/user_controller/user_controller.dart';
 import 'package:step_app/utilities/app_notifier.dart';
+import 'package:step_app/utilities/app_strings.dart';
 import '../../../networking/common_show_dialogs.dart';
 
 class WalletController extends GetxController {
@@ -100,7 +101,7 @@ class WalletController extends GetxController {
 
     if (metamaskAddress == null) {
       // CommonMethod.showSuccessToast(msg: "Please Re-connect", isSuccess: false);
-AppNotifier.showErrorSnackBar(message:"Please Re-connect");
+AppNotifier.showErrorSnackBar(message:AppStrings.toastPleaseReconnect);
       isLoadingMeta.value = false;
       //  Get.back();
       return;

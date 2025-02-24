@@ -254,7 +254,7 @@ class _SignupMobileFieldScreenState extends State<SignupMobileFieldScreen> {
                                         6) {
                                       AppNotifier.showErrorSnackBar(
                                           message:
-                                              "Please fill Required field");
+                                              AppStrings.toastPleaseFillRequiredField);
                                       CommonMethod.hideKeyBoard(Get.context!);
                                     } else {
                                       controller.phoneBtnClick();

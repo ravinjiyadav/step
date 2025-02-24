@@ -90,7 +90,7 @@ Widget stepmintBalanceWalletContainer(WalletController controller) {
                             // CommonMethod.showSuccessToast(
                             //     msg:
                             //         '${userController.userData.value.bnbAddress} Copied');
-                            AppNotifier.showSuccessSnackBar(message:'${userController.userData.value.bnbAddress} Copied');
+                            AppNotifier.showSuccessSnackBar(message:'${userController.userData.value.bnbAddress} ${AppStrings.toastCopied}');
                           },
                           child: Container(
                             width: 38.w,
