@@ -43,7 +43,8 @@ class AppStrings {
   static const String hintFirstname = "Enter your first name ";
   static const String hintLastName = "Enter your last name";
   static const String hintEnterReferralCode = "Enter referral code";
-  static const String hintEnterYourWhatsappNumber = "Enter your whatsapp number";
+  static const String hintEnterYourWhatsappNumber =
+      "Enter your whatsapp number";
   static const String hintEnterMobileNumber = "Enter mobile number";
   static const String hintEnterPostalAddress = "Enter postal address";
   static const String hintEnterConfirmPassword = "Enter confirm password";
@@ -53,4 +54,41 @@ class AppStrings {
   static const String hintEnterWalletAddress = 'Enter wallet address';
   static const String hintTypeAMessage = 'Type a message..';
   static const String hintEnterTitle = "Enter title";
+
+  //////////////////////////////////App Toaster
+  static const String
+      toastPleaseCheckTermsConditionsAndPrivacyPolicyBeforeMovingFurther =
+      "Please check terms & conditions and Privacy Policy before moving further.";
+  static const String
+      toastGoToYourAppSettingandAllowPhysicalActivityPermissionToStartWalk =
+      "Go to Your App Setting and allow physical activity permission to start walk.";
+  static const String toastCopied = "Copied";
+  static const String toastSuccessfullyLoggedIn = "Successfully logged in";
+  static const String toastCopiedStepMintIo = "Copied StepMint.io";
+  static const String toastStepMintIo = "StepMint.io";
+  static const String toastTextCopied = "Text Copied";
+  static const String toastComingSoon = "Coming Soon";
+  static const String toastOTPResent = "OTP Resent";
+  static const String toastThisPackageIsCurrentlyInactiveForPurchase =
+      "This package is currently Inactive for purchase. Please explore other packages.";
+  static const String toastAlreadyPurchased = "Already Purchased";
+  static const String toastSessionExpireCode = "Session Expire code";
+  static const String toastPleaseReconnect = "Please Re-connect";
+  static const String toastInsufficientFundsInYourWallet =
+      "Insufficient funds in your Wallet";
+  static const String toastPleaseEnterWhatsappNumber =
+      "Please enter whatsapp number.";
+  static const String toastPleaseTurnOnYourWifiOrMobileData =
+      "Please turn on your wifi or mobile data";
+  static const String toastPleaseFillRequiredField =
+      "Please fill Required field";
+  static const String toastNowYouCantBegintheWalktheTimeisOverforToday =
+      "Now, you can't begin the walk; the time is over for today.";
+  static const String toastPleaseCheckTermsConditionsBeforeMovingFurther =
+      "Please check terms & conditions before moving further";
+  static const String toastFileSizeMustBeLessThan8MB =
+      "File Size must be less than 8 MB";
+  static const String toastFileSizeMustBeLessThan5MB =
+      "File Size must be less than 5 MB";
+  static const String toastPleaseTryAgain = "Please Try Again!";
 }

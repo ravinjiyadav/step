@@ -195,7 +195,7 @@ class _DashBoardScreenState extends State<DashBoardScreen> {
                                                         AppNotifier
                                                             .showErrorSnackBar(
                                                                 message:
-                                                                    "Go to Your App Setting and allow physical activity permission to start walk.");
+                                                                  AppStrings.toastGoToYourAppSettingandAllowPhysicalActivityPermissionToStartWalk);
                                                         // showToast(
                                                         //     "Go to Your App Setting and allow physical activity permission to start walk.");
                                                       }
@@ -204,7 +204,7 @@ class _DashBoardScreenState extends State<DashBoardScreen> {
                                                     } else {
                                                       AppNotifier.showErrorSnackBar(
                                                           message:
-                                                              "Now, you can't begin the walk; the time is over for today.");
+                                                             AppStrings.toastNowYouCantBegintheWalktheTimeisOverforToday);
                                                       // showToast(
                                                       //     "Now, you can't begin the walk; the time is over for today.");
                                                     }

@@ -66,7 +66,7 @@ class CryptoController extends GetxController {
     //   return session.namespaces['eip155']!.accounts[0].split(':')[2]; // address
     // }
     // CommonMethod.showSuccessToast(msg: "Please Re-connect", isSuccess: false);
-    AppNotifier.showErrorSnackBar(message: "Please Re-connect");
+    AppNotifier.showErrorSnackBar(message: AppStrings.toastPleaseReconnect);
     return null;
   }
 

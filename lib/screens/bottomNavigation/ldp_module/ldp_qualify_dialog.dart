@@ -544,7 +544,7 @@ Future<bool> showIosPaymentLdPDialogForOpenWeb(
                             // showToast("Copied StepMint.io", color: Colors.green);
 
                             AppNotifier.showSuccessSnackBar(
-                                message: "Copied StepMint.io");
+                                message: AppStrings.toastCopiedStepMintIo);
                           },
                       ),
                       TextSpan(

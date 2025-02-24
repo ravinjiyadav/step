@@ -10,6 +10,7 @@ import 'package:step_app/user_controller/crypto_controller.dart';
 import 'package:step_app/user_controller/encrypt_hash.dart';
 import 'package:step_app/user_controller/user_controller.dart';
 import 'package:step_app/utilities/app_notifier.dart';
+import 'package:step_app/utilities/app_strings.dart';
 import 'package:step_app/utilities/common_method.dart';
 import 'package:step_app/utilities/const_funtions.dart';
 import 'package:step_app/utilities/shared_preference.dart';
@@ -167,7 +168,7 @@ class LoginController extends GetxController {
       }
 
       // CommonMethod.showSuccessToast(msg: "Successfully logged in");
-      AppNotifier.showSuccessSnackBar(message: "Successfully logged in");
+      AppNotifier.showSuccessSnackBar(message: AppStrings.toastSuccessfullyLoggedIn);
 
       Routes.bottomBarScreen();
       resetVariable();
