@@ -111,6 +111,7 @@ dependencies:
   flutter_local_notifications: ^18.0.1
   rate_my_app: ^2.2.0
   gradient_borders: ^1.0.1
+  date_count_down: ^3.0.0
 #  wakelock: ^0.4.0
 
 

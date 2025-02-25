@@ -25,7 +25,7 @@ class WithdrawScreen extends StatelessWidget {
           appBar: appbarOnlyTitleCenter("Withdraw",
               centerTitle: false, isBackBtnShow: true),
           body: SafeArea(
-              child: Obx(() => controller.isLoading.value
+              child: Obx(() => controller.isLoading.value || controller.isLoadingTimer.value
                   ? circleProgressIndCustom()
                   : SingleChildScrollView(
                     //  keyboardDismissBehavior: ScrollViewKeyboardDismissBehavior.onDrag,

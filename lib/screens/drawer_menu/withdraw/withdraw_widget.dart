@@ -1,5 +1,6 @@
 // ignore_for_file: prefer_const_constructors
 
+import 'package:date_count_down/date_count_down.dart';
 import 'package:dropdown_button2/dropdown_button2.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
@@ -15,11 +16,8 @@ import 'package:step_app/utilities/style_utility.dart';
 import 'package:step_app/utilities/text_size_utility.dart';
 import 'package:step_app/widgets/buttons/custom_button.dart';
 import 'package:step_app/widgets/textfield/textfield.dart';
-import 'package:step_app/widgets/buttons/button.dart';
 import 'package:step_app/widgets/no_data_found.dart';
 import 'package:step_app/widgets/textfield/validations_field.dart';
-
-import '../../../models/dropdown_model.dart';
 import '../../../networking/uitil_function.dart';
 
 Widget withdrawContainer(WithdrawController controller) {
@@ -33,7 +31,7 @@ Widget withdrawContainer(WithdrawController controller) {
         decoration: BoxDecoration(
             borderRadius: BorderRadius.circular(12.w),
             gradient: LinearGradient(colors: ColorUtility.borderButtonColor)),
-        child: Column(children: [
+        child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
           sizedboxheight(10),
           Text(
             "Withdraw",
@@ -64,7 +62,42 @@ Widget withdrawContainer(WithdrawController controller) {
           sizedboxheight(20),
           withdrawBtn(controller),
           sizedboxheight(10),
-          textNote()
+
+          if(controller.withdrawTimeData.showTimer == true)
+          Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            mainAxisAlignment: MainAxisAlignment.start,
+            children: [
+              Text(
+                // "Note: Withdrawal requests will be approved at 12 PM and 7 PM Everyday.",
+                "Next Withdrawal After : ",
+                style: StyleUtility.soraRegularWhiteTextStyle.copyWith(
+  fontSize: TextSizeUtility.textSize14.sp,
+      fontWeight: FontWeight.w400),
+              ),
+              CountDownText(
+                due: controller.withdrawTimeData.timeDuration != null
+                    ? DateTime.parse(controller.withdrawTimeData.timeDuration!)
+                    : DateTime.now().add(Duration(days: 1)),
+                // fallback: 1 day from now
+                //  due: DateTime.parse(controller.withdrawTimeData.timeDuration ?? ""),
+                finishedText: "Done",
+                showLabel: true,
+                longDateName: true,
+                daysTextLong: " Days ",
+                hoursTextLong: " Hours ",
+                minutesTextLong: " Minutes ",
+                secondsTextLong: " Second ",
+                style: TextStyle(color: Colors.blue,
+                fontSize: TextSizeUtility.textSize14.sp,),
+              ),
+            ],
+          ),
+
+          SizedBox(
+            height: 10.h,
+          ),
+          textNote(controller)
         ])),
   );
 }
@@ -352,33 +385,33 @@ Widget withdrawBtn(WithdrawController controller) {
       //   isLoading: controller.isWithdrawLoading.value,
       // )
 
-    CustomButton(
-      onTap: () {
-        controller.withdrawBtnClick();
-      },
-      isLoading: controller.isWithdrawLoading.value,
-      buttonText: AppStrings.buttonWithdraw,
-   //   buttonType: ButtonType.disableType,
-    )
+      CustomButton(
+        onTap: () {
+          if(controller.withdrawTimeData.showTimer == false){
+            controller.withdrawBtnClick();
 
-
-
-  );
+          }
+        },
+        isLoading: controller.isWithdrawLoading.value,
+        buttonText: AppStrings.buttonWithdraw,
+          buttonType: controller.withdrawTimeData.showTimer == true ? ButtonType.disableType : null,
+      ));
 }
 
-Widget textNote() {
+Widget textNote(WithdrawController controller) {
   return Column(
     crossAxisAlignment: CrossAxisAlignment.start,
     children: [
       Text(
-        // "Note: Withdrawal requests will be approved at 12 PM and 7 PM Everyday.",
-        "Note: Withdrawal requests will be approved within 24 to 48 Hours.",
+       // "Note: Withdrawal requests will be approved within 24 to 48 Hours.",
+        controller.withdrawTimeData.note ?? "",
         style: StyleUtility.ts12white400Soro
             .copyWith(color: ColorUtility.color999999),
       ),
       sizedboxheight(10),
       Text(
-        "Daily Withdrawal Limit : 1500 MNT",
+       // "Daily Withdrawal Limit : 1500 MNT",
+        controller.withdrawTimeData.withdrwalLimit ?? "",
         style: StyleUtility.ts12white400Soro
             .copyWith(color: ColorUtility.color999999),
       ),

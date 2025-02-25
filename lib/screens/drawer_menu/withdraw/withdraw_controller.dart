@@ -5,9 +5,11 @@ import 'package:step_app/models/withdraw_model.dart';
 import 'package:step_app/networking/api_service.dart';
 import 'package:step_app/networking/uitil_function.dart';
 import 'package:step_app/screens/drawer_menu/wallet/wallet_controller.dart';
+import 'package:step_app/screens/drawer_menu/withdraw/withdrawal_time_model.dart';
 import 'package:step_app/user_controller/user_controller.dart';
 import 'package:step_app/utilities/app_notifier.dart';
 import 'package:step_app/utilities/const_funtions.dart';
+import 'package:step_app/utilities/constants.dart';
 import '../../../models/dropdown_model.dart';
 import '../../../networking/common_show_dialogs.dart';
 import 'email_not_verified_dialog.dart';
@@ -32,37 +34,39 @@ class WithdrawController extends GetxController {
   refreshPage() async {
     await getWithdrawStaticAndHistoryApi();
 
-    await getDropdownWalletList();
+    //  await getDropdownWalletList();
     getAvalibleBalance();
+
+    await getWithdrawalTime();
   }
 
   // dropdown wallet type
-  RxList<DropdownModel> dropdownWallatTypeList = <DropdownModel>[].obs;
-  Rx<DropdownModel> dropdownWalletTypeSelect = DropdownModel().obs;
+  // RxList<DropdownModel> dropdownWallatTypeList = <DropdownModel>[].obs;
+//  Rx<DropdownModel> dropdownWalletTypeSelect = DropdownModel().obs;
 
-  getDropdownWalletList() {
-    List walletTypeList =
-        apiPeramNumber(withdrawStatisticsMap.value.mainBalance) > 0
-            ? [
-                {"name": "Main Wallet", "value": "1"},
-                {"name": "Stepmint Wallet", "value": "2"},
-              ]
-            : [
-                {"name": "Stepmint Wallet", "value": "2"},
-              ];
-
-    AppLogger.logD(
-        'mainBalance-->${apiPeramNumber(withdrawStatisticsMap.value.mainBalance)} , type list--->$walletTypeList');
-
-    List<DropdownModel> dropdownWallatTypeList = <DropdownModel>[];
-    for (Map wallet in walletTypeList) {
-      dropdownWallatTypeList.add(
-          DropdownModel.fromMap(wallet["name"] ?? "", wallet["value"] ?? ""));
-    }
-    this.dropdownWallatTypeList.assignAll(dropdownWallatTypeList);
-
-    dropdownWalletTypeSelect.value = this.dropdownWallatTypeList.first;
-  }
+  // getDropdownWalletList() {
+  //   List walletTypeList =
+  //       apiPeramNumber(withdrawStatisticsMap.value.mainBalance) > 0
+  //           ? [
+  //               {"name": "Main Wallet", "value": "1"},
+  //               {"name": "Stepmint Wallet", "value": "2"},
+  //             ]
+  //           : [
+  //               {"name": "Stepmint Wallet", "value": "2"},
+  //             ];
+  //
+  //   AppLogger.logD(
+  //       'mainBalance-->${apiPeramNumber(withdrawStatisticsMap.value.mainBalance)} , type list--->$walletTypeList');
+  //
+  //   List<DropdownModel> dropdownWallatTypeList = <DropdownModel>[];
+  //   for (Map wallet in walletTypeList) {
+  //     dropdownWallatTypeList.add(
+  //         DropdownModel.fromMap(wallet["name"] ?? "", wallet["value"] ?? ""));
+  //   }
+  //   // this.dropdownWallatTypeList.assignAll(dropdownWallatTypeList);
+  //   //
+  //   // dropdownWalletTypeSelect.value = this.dropdownWallatTypeList.first;
+  // }
 
 // --------------------- history get---------
   Rx<WithdrawStaticsModel> withdrawStatisticsMap = WithdrawStaticsModel().obs;
@@ -109,9 +113,6 @@ class WithdrawController extends GetxController {
     // }
 
     balanceAvaliable.value = withdrawStatisticsMap.value.stepBalance;
-
-
-
 
     AppLogger.logD('getAvalibleBalance-->${balanceAvaliable.value}');
 
@@ -192,6 +193,47 @@ class WithdrawController extends GetxController {
         withdrawApi();
       }
       AppLogger.logD('isEmailVerify-->$isEmailVerify');
+    }
+  }
+
+  RxBool isLoadingTimer = false.obs;
+
+  // WithdrawTimeData data = WithdrawTimeData();
+  //
+  // Future<void> getNotificationList() async {
+  //   try {
+  //     final value = await ApiService.getWithdrawalTime();
+  //     if (value.success) {
+  //       if (value.data != null) {
+  //         data = value.data!;
+  //       }
+  //     } else {
+  //       AppLogger.logD(value.msg ?? "");
+  //     }
+  //   } catch (e) {
+  //     AppLogger.logD("Error: $e");
+  //   } finally {
+  //     isLoadingTimer.value = false;
+  //   }
+  // }
+  //
+
+  WithdrawTimeData withdrawTimeData = WithdrawTimeData();
+
+  Future<void> getWithdrawalTime() async {
+    isLoadingTimer.value = true;
+    try {
+      await ApiService.getWithdrawalTime().then((value) async {
+        if (value.success == true && value.data != null) {
+          withdrawTimeData = value.data!;
+        }
+      }).onError((error, stackTrace) async {
+        AppLogger.logD(error.toString());
+      });
+    } catch (e) {
+      AppLogger.logD("Error: $e");
+    } finally {
+      isLoadingTimer.value = false;
     }
   }
 
