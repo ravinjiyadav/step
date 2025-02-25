@@ -63,29 +63,23 @@ Widget withdrawContainer(WithdrawController controller) {
 
           if (controller.withdrawTimeData.showTimer == true)
             Wrap(
-
               children: [
                 Text(
-                  // "Note: Withdrawal requests will be approved at 12 PM and 7 PM Everyday.",
                   "Next Withdrawal Available In : ",
                   style: StyleUtility.soraRegularWhiteTextStyle.copyWith(
                       fontSize: TextSizeUtility.textSize14.sp,
                       fontWeight: FontWeight.w400),
                 ),
-
                 CustomCountDownWidget(
                   endTime: controller.withdrawTimeData.timeDuration != null
                       ? DateTime.parse(
-                      controller.withdrawTimeData.timeDuration!)
-
+                          controller.withdrawTimeData.timeDuration!)
                       : DateTime.now().add(Duration(days: 1)),
                   textStyle: TextStyle(
                     color: Colors.blue,
                     fontSize: TextSizeUtility.textSize14.sp,
                   ),
                 )
-
-
               ],
             ),
 
