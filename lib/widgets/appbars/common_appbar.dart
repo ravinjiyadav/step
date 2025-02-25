@@ -7,37 +7,13 @@ import 'package:step_app/screens/drawer_menu/edit_profile/edit_profile_controlle
 import 'package:step_app/utilities/color_utility.dart';
 import 'package:step_app/utilities/const_funtions.dart';
 import 'package:step_app/utilities/image_utility.dart';
-
 import '../../utilities/style_utility.dart';
-
-AppBar backBtnAppbar() {
-  return AppBar(
-    backgroundColor: Colors.transparent,
-    leading: InkWell(
-      onTap: () {
-        Get.back();
-      },
-      child: Icon(
-        Icons.arrow_back_ios,
-        size: 20.h,
-        color: ColorUtility.whiteColor,
-      ),
-    ),
-  );
-}
-
 
 AppBar appbarOnlyTitleCenter(String titleText,
     {bool centerTitle = true, bool isBackBtnShow = false}) {
   return AppBar(
     centerTitle: centerTitle,
     backgroundColor: Colors.transparent,
-    // flexibleSpace: Container(
-    //   decoration: BoxDecoration(
-    //     gradient:
-    //         LinearGradient(colors: ColorUtility.borderButtonColor20opacity),
-    //   ),
-    // ),
     leading: !isBackBtnShow
         ? Container()
         : InkWell(
@@ -52,7 +28,6 @@ AppBar appbarOnlyTitleCenter(String titleText,
           ),
     title: Text(
       titleText,
-      // style: StyleUtility.soraRegularWhiteTextStyle,
       style: StyleUtility.ts24white400SoroFBF8FF.copyWith(fontSize: 18.sp),
     ),
   );

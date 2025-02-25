@@ -285,7 +285,6 @@ class _DrawerMenuScreenState extends State<DrawerMenuScreen> {
                   image: ImageUtility.ratingIcon,
                   onTap: () {
                     showdialogForRedirectingAppStorePlayStore(controller);
-                    // Routes.appRatingReviewScreen();
                   },
                 ),
                 deviceTypeIsIos()

@@ -25,7 +25,7 @@ class PhoneNoOtpEnterScreen extends StatelessWidget {
         removeFocusTwo();
       },
       child: Scaffold(
-        appBar: backBtnAppbar(),
+        appBar: onlyBackBtnappbar(),
         body: Stack(
           children: [
             SingleChildScrollView(

@@ -16,13 +16,7 @@ Future<bool> onWillPopExistApp(context) async {
             insetPadding: const EdgeInsets.all(0),
             shape: RoundedRectangleBorder(
                 borderRadius: borderRadiuscircular(10.r)),
-            // title: Text(
-            //   'Are you sure?',
-            //   textAlign: TextAlign.center,
-            //   style: StyleUtility.ts16white700SoroFBF8FF,
-            // ),
             content: Text(
-              // 'Do you want to Exit App',
               'Are you sure you want to close the Stepmint?',
               textAlign: TextAlign.center,
               style: StyleUtility.ts14white400Soro,

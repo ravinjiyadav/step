@@ -69,7 +69,6 @@ import 'package:step_app/screens/drawer_menu/wallet/wallet_screen.dart';
 import 'package:step_app/screens/drawer_menu/withdraw/withdraw_screen.dart';
 import 'package:step_app/utilities/enum.dart';
 import 'package:step_app/widgets/imagepicker/image_viewer_screen.dart';
-import 'package:step_app/widgets/imagepicker/video_viewer_screen.dart';
 import 'package:step_app/widgets/webview/webview_screen.dart';
 import '../bindings/change_password_bindings.dart';
 import '../bindings/email_verification_bindings.dart';
@@ -267,11 +266,11 @@ class Routes {
       page: () => ImageViewerScreen(),
       popGesture: true,
     ),
-    GetPage(
-      name: RouteName.videoViewerScreen,
-      page: () => VideoViewerPlayerScreen(),
-      popGesture: true,
-    ),
+    // GetPage(
+    //   name: RouteName.videoViewerScreen,
+    //   page: () => VideoViewerPlayerScreen(),
+    //   popGesture: true,
+    // ),
     GetPage(
       name: RouteName.chatScreen,
       page: () => ChatScreen(),
