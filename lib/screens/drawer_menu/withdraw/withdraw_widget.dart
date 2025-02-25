@@ -76,8 +76,8 @@ Widget withdrawContainer(WithdrawController controller) {
                 CustomCountDownWidget(
                   endTime: controller.withdrawTimeData.timeDuration != null
                       ? DateTime.parse(
-                     // controller.withdrawTimeData.timeDuration!)
-                      "2025-02-25T13:10:05.576Z")
+                      controller.withdrawTimeData.timeDuration!)
+
                       : DateTime.now().add(Duration(days: 1)),
                   textStyle: TextStyle(
                     color: Colors.blue,
