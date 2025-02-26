@@ -173,7 +173,7 @@ class _CommunityRewardScreenState extends State<CommunityRewardScreen> {
                                             //     : "\$${controller.teamIncome.value}",
 
                                             deviceTypeIsIos()
-                                                ? "${controller.totalMatchingEarning.value}"
+                                                ? controller.totalMatchingEarning.value
                                                 : "\$${controller.totalMatchingEarning.value}",
                                             style: StyleUtility
                                                 .soraRegularWhiteTextStyle
@@ -216,7 +216,7 @@ class _CommunityRewardScreenState extends State<CommunityRewardScreen> {
                                                       .textSize14.sp),
                                             ),
                                             Obx(() => Text(
-                                              "${controller.businessValidity.value}",
+                                              controller.businessValidity.value,
 
                                               style: StyleUtility
                                                   .soraRegularWhiteTextStyle
@@ -722,7 +722,7 @@ Widget bonusHistory(List<MatchingBonusHistoryModel> dataList) {
                           fontSize: TextSizeUtility.textSize12.sp),
                     ),
                     Text(
-                      "${data.uniqueid ?? ""}",
+                      data.uniqueid ?? "",
                       style: StyleUtility.soraRegular2F3034TextStyle.copyWith(
                           color: ColorUtility.colorFBF8FF,
                           fontSize: TextSizeUtility.textSize14.sp),

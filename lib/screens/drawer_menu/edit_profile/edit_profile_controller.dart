@@ -20,7 +20,6 @@ import 'phone_otp_enter/phone_no_otp_model.dart';
 
 class EditProfileController extends GetxController {
   RxBool isLoading = false.obs;
-
   @override
   void onInit() {
     super.onInit();
@@ -34,9 +33,7 @@ class EditProfileController extends GetxController {
   Future<void> getUserProfileDataApi() async {
     isLoadingPage.value = true;
 
-    // await Future.delayed(Duration(seconds: 4));
     final UserController userController = Get.find();
-
     final Map res = await ApiService.getUserProfileforstepmint(
         userController.userData.value.userId);
 
@@ -67,7 +64,7 @@ class EditProfileController extends GetxController {
     countryCode.value = userProfileData.value.countryCode;
     print("Initialized country code: ${countryCode.value}");
 
-    if(countryCode.value == ""){
+    if (countryCode.value == "") {
       countryCode.value = "+91";
     }
 
@@ -142,7 +139,7 @@ class EditProfileController extends GetxController {
 
     if (res["success"]) {
       // await CommonMethod.showSuccessToast(msg: res["msg"]);
-      AppNotifier.showSuccessSnackBar(message:res["msg"]);
+      AppNotifier.showSuccessSnackBar(message: res["msg"]);
       // await refreshPage();
 
       // if (oldEmail.value != emailController.text.trim()) {
@@ -183,7 +180,7 @@ class EditProfileController extends GetxController {
 
     if (res["success"]) {
       // CommonMethod.showSuccessToast(msg: res["msg"]);
-      AppNotifier.showSuccessSnackBar(message:res["msg"] );
+      AppNotifier.showSuccessSnackBar(message: res["msg"]);
       Routes.otpEnterForVerifyScreen(emailController.text.trim()).then((value) {
         if (value == true) {
           getUserProfileDataApi();
@@ -217,7 +214,7 @@ class EditProfileController extends GetxController {
         phoneOTPDataModel.value = PhoneOtpModel.fromJson(res);
         update();
         // CommonMethod.showSuccessToast(msg: res["msg"]);
-        AppNotifier.showSuccessSnackBar(message:res["msg"] );
+        AppNotifier.showSuccessSnackBar(message: res["msg"]);
         Routes.phoneNoOtpVerifySreen().then((dynamic value) {
           if (value == true) {
             getUserProfileDataApi();

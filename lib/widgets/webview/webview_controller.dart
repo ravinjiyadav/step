@@ -42,8 +42,7 @@ class WebViewScreenController extends GetxController {
     } else if (pageType == PageType.nftDetailTermConditionWebViewScreen) {
       appbarTitle.value = "Purchase Terms & Conditions";
       webviewUrl = ApiEndPoint.plantermsandconditions;
-    }
-    else if (pageType == PageType.alphaNftTermConditionWebViewScreen) {
+    } else if (pageType == PageType.alphaNftTermConditionWebViewScreen) {
       appbarTitle.value = "Alpha Terms & Conditions";
       webviewUrl = ApiEndPoint.alphaPlanTermsConditions;
     }

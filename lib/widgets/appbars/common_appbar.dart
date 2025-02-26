@@ -156,25 +156,3 @@ AppBar onlyBackBtnappbar() {
     ),
   );
 }
-
-AppBar onlyBackBtnWithRouteappbar(String titleText, onTap,
-    {bool centerTitle = true, bool isBackBtnShow = false}) {
-  return AppBar(
-    centerTitle: centerTitle,
-    backgroundColor: Colors.black,
-    leading: !isBackBtnShow
-        ? Container()
-        : InkWell(
-            onTap: onTap,
-            child: Icon(
-              Icons.arrow_back_ios,
-              color: ColorUtility.whiteColor,
-              size: 20.h,
-            ),
-          ),
-    title: Text(
-      titleText,
-      style: StyleUtility.soraRegularWhiteTextStyle,
-    ),
-  );
-}

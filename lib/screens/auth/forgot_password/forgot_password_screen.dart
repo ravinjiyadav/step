@@ -67,15 +67,16 @@ class ForgotPasswordScreen extends StatelessWidget {
                                                 fontSize: TextSizeUtility
                                                     .textSize16.sp,
                                                 color: ColorUtility.colorFFFFF
-                                                     .withValues(alpha:0.70)),
+                                                    .withValues(alpha: 0.70)),
                                         textAlign: TextAlign.center,
                                       ),
                                     ),
 
                                     SizedBox(height: 24.h),
                                     GestureDetector(
-                                      onTap: (){
-                                        showDialogForFreeSignup("hello","description is");
+                                      onTap: () {
+                                        showDialogForFreeSignup(
+                                            "hello", "description is");
                                       },
                                       child: Text(
                                         "Forgot Password",
@@ -91,7 +92,8 @@ class ForgotPasswordScreen extends StatelessWidget {
                                       controller: controller.emailController,
                                       validator: validateEmail,
                                       title: "Email Address",
-                                      hintText: AppStrings.hintEnterYourEmailAddress,
+                                      hintText:
+                                          AppStrings.hintEnterYourEmailAddress,
                                       validators: validateEmail,
                                       enabledBorderColor:
                                           ColorUtility.color202020,

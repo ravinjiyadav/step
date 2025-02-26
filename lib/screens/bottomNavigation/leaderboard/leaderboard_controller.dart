@@ -5,12 +5,6 @@ import 'package:step_app/networking/api_service.dart';
 class LeaderBoardController extends GetxController {
   RxBool isLoading = false.obs;
 
-  // @override
-  // void onInit() {
-  //   super.onInit();
-  //   getLeaderBoardListApi();
-  // }
-
   refreshPage() async {
     await getLeaderBoardListApi();
   }

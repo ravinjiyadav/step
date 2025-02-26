@@ -11,7 +11,6 @@ class DrawerTileWidget extends StatelessWidget {
   final bool isBgTypeBtn;
   final String image;
   final VoidCallback onTap;
-
   const DrawerTileWidget({
     super.key,
     this.isBgTypeBtn = false,
