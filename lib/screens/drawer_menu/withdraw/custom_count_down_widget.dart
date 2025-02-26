@@ -1,6 +1,9 @@
 import 'dart:async';
 
 import 'package:flutter/material.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:step_app/utilities/style_utility.dart';
+import 'package:step_app/widgets/graident_text.dart';
 
 class CustomCountDownWidget extends StatefulWidget {
   final DateTime endTime;
@@ -62,9 +65,24 @@ class _CustomCountDownWidgetState extends State<CustomCountDownWidget> {
       //  "$hours : ${_twoDigits(minutes)} : ${_twoDigits(seconds)}";
         "${_twoDigits(hours)} : ${_twoDigits(minutes)} : ${_twoDigits(seconds)}";
 
-    return Text(
-      formattedTime,
-      style: widget.textStyle,
-    );
+    return
+
+    //   Text(
+    //   formattedTime,
+    //   style: widget.textStyle,
+    // )
+
+      GradientText(
+        formattedTime,
+        style: StyleUtility.soraRegular2F3034TextStyle
+            .copyWith(fontSize: 14.sp),
+        gradient: const LinearGradient(colors: [
+          Color(0xFF53CFD2),
+          Color(0xFFC8219C),
+          Color(0xFF5C65E1),
+        ]),
+      )
+
+    ;
   }
 }
