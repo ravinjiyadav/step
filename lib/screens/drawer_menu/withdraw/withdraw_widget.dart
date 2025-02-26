@@ -79,6 +79,9 @@ Widget withdrawContainer(WithdrawController controller) {
                     color: Colors.blue,
                     fontSize: TextSizeUtility.textSize14.sp,
                   ),
+                  onEnd: () async {
+                    Get.back();
+                  },
                 )
               ],
             ),

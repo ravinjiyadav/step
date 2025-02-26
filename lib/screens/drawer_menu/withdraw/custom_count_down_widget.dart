@@ -1,8 +1,6 @@
-
 import 'dart:async';
 
 import 'package:flutter/material.dart';
-import 'package:step_app/logger/app_logger.dart';
 
 class CustomCountDownWidget extends StatefulWidget {
   final DateTime endTime;
@@ -61,7 +59,8 @@ class _CustomCountDownWidgetState extends State<CustomCountDownWidget> {
     final seconds = _remaining.inSeconds.remainder(60);
 
     final formattedTime =
-        "$hours : ${_twoDigits(minutes)} : ${_twoDigits(seconds)}";
+      //  "$hours : ${_twoDigits(minutes)} : ${_twoDigits(seconds)}";
+        "${_twoDigits(hours)} : ${_twoDigits(minutes)} : ${_twoDigits(seconds)}";
 
     return Text(
       formattedTime,
