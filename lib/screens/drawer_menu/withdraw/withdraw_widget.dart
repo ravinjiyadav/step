@@ -16,7 +16,6 @@ import 'package:step_app/widgets/textfield/textfield.dart';
 import 'package:step_app/widgets/buttons/button.dart';
 import 'package:step_app/widgets/no_data_found.dart';
 import 'package:step_app/widgets/textfield/validations_field.dart';
-
 import '../../../models/dropdown_model.dart';
 import '../../../networking/uitil_function.dart';
 
@@ -50,10 +49,10 @@ Widget withdrawContainer(WithdrawController controller) {
           sizedboxheight(25),
           amountField(controller),
           sizedboxheight(15),
-         // text("Withdraw Fee 2%"),
+          // text("Withdraw Fee 2%"),
           text("Withdraw Fee 4%"),
           sizedboxheight(7),
-         // text("Tax Fee 1%"),
+          // text("Tax Fee 1%"),
           text("Burning Fee 1%"),
           sizedboxheight(7),
           Obx(
@@ -85,7 +84,7 @@ Widget dropdownWalletTypeWithdraw(WithdrawController controller) {
               height: 48,
               decoration: BoxDecoration(
                   border: borderCustom(
-                      color: ColorUtility.colorFBF8FF .withValues(alpha:0.30),
+                      color: ColorUtility.colorFBF8FF.withValues(alpha: 0.30),
                       width: 1),
                   borderRadius: BorderRadius.circular(4.r)),
               child: Center(
@@ -95,7 +94,7 @@ Widget dropdownWalletTypeWithdraw(WithdrawController controller) {
                   buttonStyleData: ButtonStyleData(
                       padding: EdgeInsets.only(left: 0.w, right: 8.w)),
                   alignment: AlignmentDirectional.centerStart,
-                  barrierColor: ColorUtility.color0D0D0E .withValues(alpha:0.1),
+                  barrierColor: ColorUtility.color0D0D0E.withValues(alpha: 0.1),
                   // dropdownColor: ColorUtility.color0D0D0E,
                   // itemHeight: 50,
                   // iconEnabledColor: ColorUtility.colorFBF8FF,
@@ -275,31 +274,31 @@ Widget amountField(WithdrawController controller) {
                   border: OutlineInputBorder(
                     borderRadius: BorderRadius.circular(4.r),
                     borderSide: BorderSide(
-                        color: ColorUtility.colorFBF8FF .withValues(alpha:0.30),
+                        color: ColorUtility.colorFBF8FF.withValues(alpha: 0.30),
                         width: 1),
                   ),
                   disabledBorder: OutlineInputBorder(
                     borderRadius: BorderRadius.circular(10.r),
                     borderSide: BorderSide(
-                        color: ColorUtility.colorFBF8FF .withValues(alpha:0.30),
+                        color: ColorUtility.colorFBF8FF.withValues(alpha: 0.30),
                         width: 1),
                   ),
                   enabledBorder: OutlineInputBorder(
                     borderRadius: BorderRadius.circular(4.r),
                     borderSide: BorderSide(
-                        color: ColorUtility.colorFBF8FF .withValues(alpha:0.30),
+                        color: ColorUtility.colorFBF8FF.withValues(alpha: 0.30),
                         width: 1),
                   ),
                   focusedBorder: OutlineInputBorder(
                     borderRadius: BorderRadius.circular(4.r),
                     borderSide: BorderSide(
-                        color: ColorUtility.colorFBF8FF .withValues(alpha:0.30),
+                        color: ColorUtility.colorFBF8FF.withValues(alpha: 0.30),
                         width: 1),
                   ),
                   focusedErrorBorder: OutlineInputBorder(
                     borderRadius: BorderRadius.circular(4.r),
                     borderSide: BorderSide(
-                        color: ColorUtility.colorFBF8FF .withValues(alpha:0.30),
+                        color: ColorUtility.colorFBF8FF.withValues(alpha: 0.30),
                         width: 1),
                   ),
                   errorBorder: OutlineInputBorder(
@@ -335,7 +334,7 @@ Widget withdrawBtn(WithdrawController controller) {
         onPressed: () {
           controller.withdrawBtnClick();
         },
-        buttonName:AppStrings.buttonWithdraw,
+        buttonName: AppStrings.buttonWithdraw,
         borderRadius: BorderRadius.circular(8.0),
         isLoading: controller.isWithdrawLoading.value,
       ));
@@ -346,7 +345,7 @@ Widget textNote() {
     crossAxisAlignment: CrossAxisAlignment.start,
     children: [
       Text(
-       // "Note: Withdrawal requests will be approved at 12 PM and 7 PM Everyday.",
+        // "Note: Withdrawal requests will be approved at 12 PM and 7 PM Everyday.",
         "Note: Withdrawal requests will be approved within 24 to 48 Hours.",
         style: StyleUtility.ts12white400Soro
             .copyWith(color: ColorUtility.color999999),
@@ -383,7 +382,8 @@ Widget withdrawHistory(List<WithdrawHistoryModel> dataList) {
                   padding: EdgeInsets.all(12.0),
                   margin: EdgeInsets.only(top: 20.0),
                   decoration: BoxDecoration(
-                      border: Border.all(color: Colors.white .withValues(alpha:0.2)),
+                      border: Border.all(
+                          color: Colors.white.withValues(alpha: 0.2)),
                       borderRadius: BorderRadius.circular(8.0),
                       gradient: LinearGradient(
                           colors: ColorUtility.borderButtonColor)),
@@ -448,7 +448,7 @@ Widget withdrawHistory(List<WithdrawHistoryModel> dataList) {
                         ],
                       ),
                       Divider(
-                        color: ColorUtility.color999999 .withValues(alpha:0.20),
+                        color: ColorUtility.color999999.withValues(alpha: 0.20),
                       ),
                       Row(
                         mainAxisAlignment: MainAxisAlignment.spaceBetween,

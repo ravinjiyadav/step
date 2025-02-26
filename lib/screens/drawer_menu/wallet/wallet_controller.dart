@@ -16,6 +16,7 @@ class WalletController extends GetxController {
 
   RxBool isLoading = false.obs;
   RxBool isLoadingTranfer = false.obs;
+  RxInt selectedTabIndex = 1.obs;
 
   @override
   void onInit() {
