@@ -1,7 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
-import 'package:step_app/logger/app_logger.dart';
 import 'package:step_app/screens/drawer_menu/wallet/wallet_controller.dart';
 import 'package:step_app/screens/drawer_menu/wallet/wallet_widget.dart';
 import 'package:step_app/utilities/const_funtions.dart';
@@ -30,37 +29,7 @@ class WalletScreen extends StatelessWidget {
                             children: [
                               sizedboxheight(10),
                               stepmintBalanceWalletContainer(controller),
-
                               mainBalanceWalletContainer(controller),
-                              // sizedboxheight(24.h),
-                              sizedboxheight(4.h),
-                              const SingleChildScrollView(
-                                scrollDirection: Axis.horizontal,
-                                child: Row(
-                                  mainAxisAlignment:
-                                      MainAxisAlignment.spaceEvenly,
-                                  children: [
-                                    // comanContainerTransferWithdrawDeposit(
-                                    //     "Transfer",
-                                    //     ImageUtility.transferIcon,
-                                    //     1,
-                                    //     controller),
-                                    // sizedboxWidth(5),
-                                    // comanContainerTransferWithdrawDeposit(
-                                    //     "Withdraw",
-                                    //     ImageUtility.withdraw,
-                                    //     2,
-                                    //     controller),
-                                    // sizedboxWidth(5),
-                                    // sizedboxWidth(25),
-                                    // comanContainerTransferWithdrawDeposit(
-                                    //     "Deposit",
-                                    //     ImageUtility.depositIcon,
-                                    //     3,
-                                    //     controller),
-                                  ],
-                                ),
-                              ),
                               sizedboxheight(24.h),
                               Text(
                                 "Statistics",
@@ -72,31 +41,19 @@ class WalletScreen extends StatelessWidget {
                                 scrollDirection: Axis.horizontal,
                                 child: Row(
                                   children: [
-                                    InkWell(
-                                      onTap: () {
-                                        AppLogger.logD(
-                                            controller.walletStatisticsMap.value.stepReward);
-                                      },
-                                      child: statics(
-                                          controller.walletStatisticsMap.value.stepReward,
-                                          "Step Rewards",
-                                          1),
-                                    ),
+                                    statics(
+                                        controller.walletStatisticsMap.value
+                                            .stepReward,
+                                        "Step Rewards",
+                                        1),
                                     sizedboxWidth(5),
                                     statics(
-                                        // deviceTypeIsIos()
-                                        //     ? controller.walletStatisticsMap
-                                        //         .value.referralAmount
-                                        //     : "\$${controller.walletStatisticsMap.value.referralAmount}",
-                                        controller.walletStatisticsMap.value.referralAmount,
+                                        controller.walletStatisticsMap.value
+                                            .referralAmount,
                                         "Referral Rewards",
                                         2),
                                     sizedboxWidth(5),
                                     statics(
-                                        // deviceTypeIsIos()
-                                        //     ? controller.walletStatisticsMap
-                                        //         .value.matchingAmount
-                                        //     : "\$${controller.walletStatisticsMap.value.matchingAmount}",
                                         controller.walletStatisticsMap.value
                                             .matchingAmount,
                                         "Community Rewards",
@@ -111,7 +68,6 @@ class WalletScreen extends StatelessWidget {
                                     statics(
                                         controller.walletStatisticsMap.value
                                             .totalWithdraw,
-                                        // "Total Matching\nBonus",
                                         "Total Withdrawals",
                                         5),
                                     sizedboxWidth(5),

@@ -6,6 +6,7 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
 import 'package:step_app/models/wallet_deposit_withdraw_history_model.dart';
 import 'package:step_app/networking/uitil_function.dart';
+import 'package:step_app/routes/app_routes.dart';
 import 'package:step_app/screens/drawer_menu/wallet/wallet_controller.dart';
 import 'package:step_app/screens/drawer_menu/wallet/wallet_select_widget.dart';
 import 'package:step_app/user_controller/user_controller.dart';
@@ -16,7 +17,6 @@ import 'package:step_app/utilities/const_funtions.dart';
 import 'package:step_app/utilities/image_utility.dart';
 import 'package:step_app/utilities/style_utility.dart';
 import 'package:step_app/utilities/text_size_utility.dart';
-import 'package:step_app/widgets/buttons/button.dart';
 import 'package:step_app/widgets/dialogs/common_dialog.dart';
 import 'package:step_app/widgets/no_data_found.dart';
 
@@ -188,58 +188,6 @@ Widget mainBalanceWalletContainer(WalletController controller) {
           : Container());
 }
 
-// Widget comanContainerTransferWithdrawDeposit(
-//     buttonText, image, int type, WalletController controller) {
-//   return Container(
-//     height: 50.h,
-//     // width: 115.w,
-//     decoration: BoxDecoration(
-//       gradient: LinearGradient(
-//           colors: type == 3
-//               ? ColorUtility.btnDisableGradient
-//               : ColorUtility.blueGradientColor),
-//       borderRadius: BorderRadius.circular(8),
-//     ),
-//     child: ElevatedButton(
-//         onPressed: () {
-//           switch (type) {
-//             case 1:
-//               showdialogDConfirmationTransactiondialog(
-//                   controller, "Message", "Do you want to confirm the Transfer");
-//
-//               break;
-//             case 2:
-//               Routes.withdrawScreen();
-//               break;
-//             case 3:
-//               // Routes.depositScreen();
-//               break;
-//             default:
-//           }
-//         },
-//         style: ElevatedButton.styleFrom(
-//           backgroundColor: Colors.transparent,
-//           shadowColor: const Color.fromARGB(0, 89, 51, 51),
-//           shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(8)),
-//         ),
-//         child: Row(
-//           children: [
-//             SizedBox(
-//               height: 24.h,
-//               child: Image.asset(image),
-//             ),
-//             sizedboxWidth(3),
-//             Text(
-//               buttonText,
-//               maxLines: 1,
-//               style: StyleUtility.soraRegularWhiteTextStyle
-//                   .copyWith(fontSize: TextSizeUtility.textSize14.sp),
-//             ),
-//           ],
-//         )),
-//   );
-// }
-
 Widget transferBtnWidget(
     buttonText, image, int type, WalletController controller) {
   return Container(
@@ -260,20 +208,6 @@ Widget transferBtnWidget(
             withdrawBottomSheet();
             // Routes.withdrawScreen();
           }
-          // switch (type) {
-          //   case 1:
-          //     showdialogDConfirmationTransactiondialog(controller, "Message",
-          //         "Do you want to confirm the transfer?");
-          //
-          //     break;
-          //   case 2:
-          //     Routes.withdrawScreen();
-          //     break;
-          //   case 3:
-          //     // Routes.depositScreen();
-          //     break;
-          //   default:
-          // }
         },
         child: Row(
           children: [
@@ -305,6 +239,7 @@ withdrawBottomSheet() {
                   topLeft: const Radius.circular(12.0),
                   topRight: const Radius.circular(12.0))),
           child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               Container(
                 decoration: BoxDecoration(
@@ -334,35 +269,23 @@ withdrawBottomSheet() {
                 height: 15.h,
               ),
               SelectWalletWidget(
-                title: "Main Wallet",
+                onTap: () {
+                  Routes.withdrawScreen();
+                },
+                title: "Step Wallet",
                 balance: "135668678.09787",
                 withdrawButtonShow: true,
               ),
               SizedBox(
                 height: 5.h,
               ),
-              Padding(
-                padding: EdgeInsets.symmetric(horizontal: 16.w),
-                child: Row(
-                  // mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                  children: [
-                    Text(
-                      "Next Withdrawal Available In :",
-                      style: StyleUtility.soraRegular999999TextStyle
-                          .copyWith(fontSize: 10.sp),
-                    ),
-                    Text(
-                      "168:48:52",
-                      style: StyleUtility.soraRegular999999TextStyle
-                          .copyWith(fontSize: 10.sp),
-                    ),
-                  ],
-                ),
-              ),
               SizedBox(
                 height: 15.h,
               ),
               SelectWalletWidget(
+                onTap: () {
+                  Routes.withdrawScreen();
+                },
                 title: "Referral Wallet",
                 balance: "135668678.09787",
                 withdrawButtonShow: true,
@@ -370,28 +293,13 @@ withdrawBottomSheet() {
               SizedBox(
                 height: 5.h,
               ),
-              Padding(
-                padding: EdgeInsets.symmetric(horizontal: 16.w),
-                child: Row(
-                  // mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                  children: [
-                    Text(
-                      "Next Withdrawal Available In :",
-                      style: StyleUtility.soraRegular999999TextStyle
-                          .copyWith(fontSize: 10.sp),
-                    ),
-                    Text(
-                      "168:48:52",
-                      style: StyleUtility.soraRegular999999TextStyle
-                          .copyWith(fontSize: 10.sp),
-                    ),
-                  ],
-                ),
-              ),
               SizedBox(
                 height: 15.h,
               ),
               SelectWalletWidget(
+                onTap: () {
+                  Routes.withdrawScreen();
+                },
                 title: "Vesting Wallet",
                 balance: "135668678.09787",
                 withdrawButtonShow: false,
@@ -399,49 +307,19 @@ withdrawBottomSheet() {
               SizedBox(
                 height: 5.h,
               ),
-              Text(
-                "Note :- This amount will transfer to your main wallet after 365 day.",
-                style: StyleUtility.soraRegular999999TextStyle
-                    .copyWith(fontSize: 10.sp),
+              Padding(
+                padding: EdgeInsets.symmetric(horizontal: 16.w),
+                child: Text(
+                  "Note :- 100 MNT will be Released on 25th Feb 2026",
+                  style: StyleUtility.soraRegular999999TextStyle
+                      .copyWith(fontSize: 12.sp),
+                ),
               ),
             ],
           ));
     },
   );
 }
-
-// ElevatedButton(
-//     onPressed: () {
-//       switch (type) {
-//         case 1:
-//           showdialogDConfirmationTransactiondialog(controller, "Message",
-//               "Do you want to confirm the transfer?");
-
-//           break;
-//       }
-//     },
-//     style: ElevatedButton.styleFrom(
-//       padding: EdgeInsets.symmetric(horizontal: 15.w),
-//       backgroundColor: Colors.transparent,
-//       shadowColor: const Color.fromARGB(0, 89, 51, 51),
-//       shape:
-//           RoundedRectangleBorder(borderRadius: BorderRadius.circular(8)),
-//     ),
-//     child: Row(
-//       children: [
-//         SizedBox(
-//           height: 22.h,
-//           child: Image.asset(image),
-//         ),
-//         sizedboxWidth(3),
-//         Text(
-//           buttonText,
-//           maxLines: 1,
-//           style: StyleUtility.soraRegularWhiteTextStyle
-//               .copyWith(fontSize: TextSizeUtility.textSize14.sp),
-//         ),
-//       ],
-//     )),
 
 Widget statics(text, buttonText, index) {
   return Container(
@@ -519,7 +397,7 @@ Widget recentPurchase(WalletController controller) {
                               colors: ColorUtility.borderButtonColor),
                       borderRadius: BorderRadius.circular(4.w)),
                   child: Text(
-                    'Main Wallet',
+                    'Step Wallet',
                     style: StyleUtility.ts12white400SoroFBF8FF.copyWith(
                         fontWeight: controller.selectedTabIndex.value == 1
                             ? FontWeight.w600
@@ -1162,7 +1040,7 @@ Widget vestingWalletHistory(WalletController controller) {
                               height: 7.h,
                             ),
                             Text(
-                              "\$500",
+                              "\$500 MNT",
                               style: StyleUtility.soraBoldFFFFFTextStyle
                                   .copyWith(
                                       color: ColorUtility.colorFBF8FF,
@@ -1198,64 +1076,4 @@ Widget vestingWalletHistory(WalletController controller) {
               ),
             );
           });
-}
-
-Future<bool> showdialogDConfirmationTransactiondialog(
-    WalletController controller, String title, String text) async {
-  final showPopUp = await showDialog(
-    context: Get.context!,
-    builder: (BuildContext context) {
-      return AlertDialog(
-        backgroundColor: ColorUtility.bgColor,
-        titlePadding: EdgeInsets.all(22.h).copyWith(bottom: 5.h),
-        contentPadding: EdgeInsets.all(16.h),
-        shape: RoundedRectangleBorder(borderRadius: borderRadiuscircular(8.r)),
-        title: Text(
-          title,
-          style: StyleUtility.ts16white700SoroFBF8FF,
-        ),
-        content: SizedBox(
-          width: double.infinity,
-          child: Row(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            mainAxisAlignment: MainAxisAlignment.start,
-            children: [
-              Expanded(
-                child: Text(text,
-                    textAlign: TextAlign.center,
-                    style: StyleUtility.ts14white400Soro),
-              ),
-            ],
-          ),
-        ),
-        actionsAlignment: MainAxisAlignment.center,
-        actions: <Widget>[
-          Button(
-            onPressed: () {
-              controller.amountTransfer();
-              Navigator.of(context).pop(true);
-            },
-            buttonName: AppStrings.buttonConfirm,
-            btnWidth: getWidth(0.23),
-            btnHeight: getHeight(0.045),
-            btnfontsize: 12.sp,
-            borderRadius: borderRadiuscircular(3.r),
-          ),
-          sizedboxWidth(10),
-          Button(
-            onPressed: () {
-              Navigator.of(context).pop(false);
-            },
-            buttonName: AppStrings.buttonNo,
-            btnWidth: getWidth(0.23),
-            btnHeight: getHeight(0.045),
-            btnfontsize: 12.sp,
-            borderRadius: borderRadiuscircular(3.r),
-          ),
-        ],
-      );
-    },
-  );
-
-  return showPopUp ?? false;
 }

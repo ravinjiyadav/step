@@ -1,4 +1,6 @@
 
+// ignore_for_file: unnecessary_brace_in_string_interps
+
 import 'dart:io';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
