@@ -4,7 +4,6 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
-import 'package:step_app/models/wallet_deposit_withdraw_history_model.dart';
 import 'package:step_app/networking/uitil_function.dart';
 import 'package:step_app/routes/app_routes.dart';
 import 'package:step_app/screens/drawer_menu/wallet/controller/wallet_controller.dart';
@@ -18,7 +17,6 @@ import 'package:step_app/utilities/image_utility.dart';
 import 'package:step_app/utilities/style_utility.dart';
 import 'package:step_app/utilities/text_size_utility.dart';
 import 'package:step_app/widgets/dialogs/common_dialog.dart';
-import 'package:step_app/widgets/no_data_found.dart';
 
 Widget stepmintBalanceWalletContainer(WalletController controller) {
   final UserController userController = Get.find();
@@ -129,64 +127,6 @@ Widget stepmintBalanceWalletContainer(WalletController controller) {
   );
 }
 
-Widget mainBalanceWalletContainer(WalletController controller) {
-  return Obx(
-      () => apiPeramNumber(controller.walletStatisticsMap.value.mainBalance) > 0
-          ? Container(
-              margin: EdgeInsets.only(top: 24.h),
-              padding: EdgeInsets.all(8.w),
-              width: getWidth(),
-              decoration: BoxDecoration(
-                  borderRadius: BorderRadius.circular(8.r),
-                  gradient: LinearGradient(
-                      colors: ColorUtility.borderButtonColor20opacity)),
-              child: Padding(
-                padding: const EdgeInsets.all(8.0),
-                child: Row(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                  children: [
-                    Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        sizedboxheight(10),
-                        Text(
-                          "Main Wallet",
-                          style: StyleUtility.ts16white400SoroFBF8FF,
-                        ),
-                        sizedboxheight(10),
-                        Row(
-                          children: [
-                            SizedBox(
-                              width: getWidth(0.07),
-                              child: Image.asset(ImageUtility.coinIcon),
-                            ),
-                            RichText(
-                                text: TextSpan(
-                              text:
-                                  ' ${controller.walletStatisticsMap.value.mainBalance}',
-                              style: StyleUtility.ts24white600SoroFBF8FF,
-                              children: <TextSpan>[
-                                TextSpan(
-                                    text: ' MNT',
-                                    style: TextStyle(
-                                        fontWeight: FontWeight.w300,
-                                        fontSize: TextSizeUtility.textSize16)),
-                              ],
-                            )),
-                          ],
-                        ),
-                        sizedboxheight(15),
-                      ],
-                    ),
-                    // transferBtnWidget(
-                    //     "Transfer", ImageUtility.transferIcon, 1, controller),
-                  ],
-                ),
-              ),
-            )
-          : Container());
-}
 
 Widget transferBtnWidget(
     buttonText, image, int type, WalletController controller) {

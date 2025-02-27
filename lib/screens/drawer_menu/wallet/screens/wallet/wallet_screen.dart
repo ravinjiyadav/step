@@ -30,7 +30,6 @@ class WalletScreen extends StatelessWidget {
                             children: [
                               sizedboxheight(10),
                               stepmintBalanceWalletContainer(controller),
-                              mainBalanceWalletContainer(controller),
                               sizedboxheight(24.h),
                               Text(
                                 "Statistics",
@@ -77,7 +76,9 @@ class WalletScreen extends StatelessWidget {
                               ),
                               sizedboxheight(25.h),
                               //recentPurchase(controller)
-                              WalletTabView(controller: controller,)
+                              WalletTabView(
+                                controller: controller,
+                              )
                             ])))),
             Obx(() => controller.isLoadingMeta.value
                 ? circleProgressIndCustomDialogBehv()
