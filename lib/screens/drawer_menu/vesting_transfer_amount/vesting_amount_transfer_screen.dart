@@ -40,7 +40,7 @@ class VestingAmountTransferScreen extends StatelessWidget {
                 ),
                 Expanded(
                   child: ListView.builder(
-                      itemCount: 10,
+                      itemCount: 20,
                       shrinkWrap: true,
                       padding: EdgeInsets.only(top: 10.0),
                       itemBuilder: (context, i) {
@@ -51,10 +51,24 @@ class VestingAmountTransferScreen extends StatelessWidget {
                               color: ColorUtility.color151515,
                               borderRadius: BorderRadius.circular(8.0),
                             ),
-                            child: Text(
-                              "100 MNT will be Released on 25th Feb 2026",
-                              style: StyleUtility.soraRegular999999TextStyle
-                                  .copyWith(fontSize: 14.sp),
+                            child: RichText(
+                              text: TextSpan(
+                                style: StyleUtility.soraRegular999999TextStyle
+                                    .copyWith(
+                                  fontSize: 14.sp,
+                                ),
+                                children: const <TextSpan>[
+                                  TextSpan(
+                                      text: '100',
+                                      style: TextStyle(
+                                        color: ColorUtility.colorFBF8FF,
+                                      )),
+                                  TextSpan(
+                                    text:
+                                        ' MNT will be Released on 25th Feb 2026',
+                                  ),
+                                ],
+                              ),
                             ));
                       }),
                 )
