@@ -1,0 +1,147 @@
+import 'package:flutter/material.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:step_app/screens/drawer_menu/wallet/controller/wallet_controller.dart';
+import 'package:step_app/screens/drawer_menu/wallet/screens/history/step_wallet_history_screen.dart';
+import 'package:step_app/screens/drawer_menu/wallet/screens/history/vesting_wallet_history_screen.dart';
+import 'package:step_app/utilities/color_utility.dart';
+import 'package:step_app/utilities/const_funtions.dart';
+import 'package:step_app/utilities/style_utility.dart';
+
+class WalletTabView extends StatelessWidget {
+  final WalletController controller;
+
+  const WalletTabView({super.key, required this.controller});
+
+  @override
+  Widget build(BuildContext context) {
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Container(
+          width: getWidth(),
+          padding: EdgeInsets.all(8.sp),
+          decoration: BoxDecoration(
+              border: Border(
+            bottom: BorderSide(
+              color: ColorUtility.color999999.withValues(alpha: 0.25),
+              width: 1.0,
+            ),
+            top: BorderSide(
+              color: ColorUtility.color999999.withValues(alpha: 0.25),
+              width: 1.0,
+            ),
+          )),
+          child: Text(
+            "Wallet History",
+            textAlign: TextAlign.center,
+            style: StyleUtility.ts16white400SoroFBF8FF,
+          ),
+        ),
+        Padding(
+          padding: EdgeInsets.only(left: 8.w, top: 10.h),
+          child: Row(
+            children: [
+              Expanded(
+                child: GestureDetector(
+                  onTap: () {
+                    controller.selectedTabIndex.value = 1;
+                    // controller.update();
+                  },
+                  child: Container(
+                    padding: EdgeInsets.all(8.w),
+                    width: 70.w,
+                    alignment: Alignment.center,
+                    decoration: BoxDecoration(
+                        gradient: controller.selectedTabIndex.value == 1
+                            ? const LinearGradient(
+                                colors: ColorUtility.blueGradientColor)
+                            : LinearGradient(
+                                colors: ColorUtility.borderButtonColor),
+                        borderRadius: BorderRadius.circular(4.w)),
+                    child: Text(
+                      'Step Wallet',
+                      style: StyleUtility.ts12white400SoroFBF8FF.copyWith(
+                          fontWeight: controller.selectedTabIndex.value == 1
+                              ? FontWeight.w600
+                              : FontWeight.w400,
+                          color: controller.selectedTabIndex.value == 1
+                              ? ColorUtility.colorFFFFF
+                              : ColorUtility.colorDBDBDB),
+                    ),
+                  ),
+                ),
+              ),
+              SizedBox(width: 8.w),
+              Expanded(
+                child: GestureDetector(
+                  onTap: () {
+                    controller.selectedTabIndex.value = 2;
+                    controller.update();
+                  },
+                  child: Container(
+                    padding: EdgeInsets.all(8.w),
+                    alignment: Alignment.center,
+                    decoration: BoxDecoration(
+                        gradient: controller.selectedTabIndex.value == 2
+                            ? const LinearGradient(
+                                colors: ColorUtility.blueGradientColor)
+                            : LinearGradient(
+                                colors: ColorUtility.borderButtonColor),
+                        borderRadius: BorderRadius.circular(4.w)),
+                    child: Text(
+                      'Referral Wallet',
+                      style: StyleUtility.ts12white400SoroFBF8FF.copyWith(
+                          fontWeight: controller.selectedTabIndex.value == 2
+                              ? FontWeight.w600
+                              : FontWeight.w400,
+                          color: controller.selectedTabIndex.value == 2
+                              ? ColorUtility.colorFFFFF
+                              : ColorUtility.colorDBDBDB),
+                    ),
+                  ),
+                ),
+              ),
+              SizedBox(width: 8.w),
+              Expanded(
+                child: GestureDetector(
+                  onTap: () {
+                    controller.selectedTabIndex.value = 3;
+                    controller.update();
+                  },
+                  child: Container(
+                    padding: EdgeInsets.all(8.w),
+                    alignment: Alignment.center,
+                    decoration: BoxDecoration(
+                        gradient: controller.selectedTabIndex.value == 3
+                            ? const LinearGradient(
+                                colors: ColorUtility.blueGradientColor)
+                            : LinearGradient(
+                                colors: ColorUtility.borderButtonColor),
+                        borderRadius: BorderRadius.circular(4.w)),
+                    child: Text(
+                      'Vesting Wallet',
+                      style: StyleUtility.ts12white400SoroFBF8FF.copyWith(
+                          fontWeight: controller.selectedTabIndex.value == 3
+                              ? FontWeight.w600
+                              : FontWeight.w400,
+                          color: controller.selectedTabIndex.value == 3
+                              ? ColorUtility.colorFFFFF
+                              : ColorUtility.colorDBDBDB),
+                    ),
+                  ),
+                ),
+              ),
+            ],
+          ),
+        ),
+        controller.selectedTabIndex.value == 1
+            ? StepWalletHistoryScreen(controller: controller)
+            : controller.selectedTabIndex.value == 2
+                ? StepWalletHistoryScreen(controller: controller)
+                : controller.selectedTabIndex.value == 3
+                    ? VestingWalletHistoryScreen()
+                    : Container()
+      ],
+    );
+  }
+}

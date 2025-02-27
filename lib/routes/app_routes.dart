@@ -67,7 +67,7 @@ import 'package:step_app/screens/bottomNavigation/nft_package_detail/nft_package
 import 'package:step_app/screens/drawer_menu/ticket_raise/chat/chat_screen.dart';
 import 'package:step_app/screens/drawer_menu/ticket_raise/ticket_raise_screen.dart';
 import 'package:step_app/screens/drawer_menu/vesting_transfer_amount/vesting_amount_transfer_screen.dart';
-import 'package:step_app/screens/drawer_menu/wallet/wallet_screen.dart';
+import 'package:step_app/screens/drawer_menu/wallet/screens/wallet/wallet_screen.dart';
 import 'package:step_app/screens/drawer_menu/withdraw/withdraw_screen.dart';
 import 'package:step_app/utilities/enum.dart';
 import 'package:step_app/widgets/imagepicker/image_viewer_screen.dart';

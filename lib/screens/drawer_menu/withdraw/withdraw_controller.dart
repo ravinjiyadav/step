@@ -4,7 +4,7 @@ import 'package:step_app/logger/app_logger.dart';
 import 'package:step_app/models/withdraw_model.dart';
 import 'package:step_app/networking/api_service.dart';
 import 'package:step_app/networking/uitil_function.dart';
-import 'package:step_app/screens/drawer_menu/wallet/wallet_controller.dart';
+import 'package:step_app/screens/drawer_menu/wallet/controller/wallet_controller.dart';
 import 'package:step_app/screens/drawer_menu/withdraw/withdrawal_time_model.dart';
 import 'package:step_app/user_controller/user_controller.dart';
 import 'package:step_app/utilities/app_notifier.dart';

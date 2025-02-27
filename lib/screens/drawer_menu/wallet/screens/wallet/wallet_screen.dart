@@ -1,7 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
-import 'package:step_app/screens/drawer_menu/wallet/wallet_controller.dart';
+import 'package:step_app/screens/drawer_menu/wallet/controller/wallet_controller.dart';
+import 'package:step_app/screens/drawer_menu/wallet/screens/wallet/wallet_tab_view.dart';
 import 'package:step_app/screens/drawer_menu/wallet/wallet_widget.dart';
 import 'package:step_app/utilities/const_funtions.dart';
 import 'package:step_app/utilities/style_utility.dart';
@@ -75,11 +76,9 @@ class WalletScreen extends StatelessWidget {
                                 ),
                               ),
                               sizedboxheight(25.h),
-                              recentPurchase(controller)
+                              //recentPurchase(controller)
+                              WalletTabView(controller: controller,)
                             ])))),
-            Obx(() => controller.isLoadingTranfer.value
-                ? circleProgressIndCustomDialogBehv()
-                : Container()),
             Obx(() => controller.isLoadingMeta.value
                 ? circleProgressIndCustomDialogBehv()
                 : Container())

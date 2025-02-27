@@ -11,13 +11,12 @@ import 'package:step_app/user_controller/encrypt_hash.dart';
 import 'package:step_app/user_controller/user_controller.dart';
 import 'package:step_app/utilities/app_notifier.dart';
 import 'package:step_app/utilities/app_strings.dart';
-import '../../../networking/common_show_dialogs.dart';
+import '../../../../networking/common_show_dialogs.dart';
 
 class WalletController extends GetxController {
   String text = "0x54fee345d9d0c10b946101f758e6e3c6c4a";
 
   RxBool isLoading = false.obs;
-  RxBool isLoadingTranfer = false.obs;
   RxInt selectedTabIndex = 1.obs;
 
   @override
@@ -26,7 +25,6 @@ class WalletController extends GetxController {
 
     getWalletStaticsApi();
     getWalletHistoryListApi();
-
   }
 
   refreshPage() async {
@@ -48,7 +46,7 @@ class WalletController extends GetxController {
       AppLogger.logD("walletStatisticsMap $walletStatisticsMap");
     }
 
-   // InAppReviewHandler.showInAppReview();
+    // InAppReviewHandler.showInAppReview();
     this.walletStatisticsMap.value = walletStatisticsMap;
 
     isLoading.value = false;
@@ -78,20 +76,6 @@ class WalletController extends GetxController {
     isLoading.value = false;
   }
 
-  Future<void> amountTransfer() async {
-    isLoadingTranfer.value = true;
-
-    final Map res = await ApiService.transfertomainwallet();
-    if (res["success"]) {
-      // CommonMethod.showSuccessToast(msg: res["msg"] ?? "");
-      AppNotifier.showSuccessSnackBar(message:res["msg"] ?? "" );
-      getWalletStaticsApi();
-    } else {
-      showdialogApiError(res["msg"] ?? "");
-    }
-    isLoadingTranfer.value = false;
-  }
-
   RxBool isLoadingMeta = false.obs;
 
   Future<void> connectWalletBtnClick() async {
@@ -104,7 +88,7 @@ class WalletController extends GetxController {
 
     if (metamaskAddress == null) {
       // CommonMethod.showSuccessToast(msg: "Please Re-connect", isSuccess: false);
-AppNotifier.showErrorSnackBar(message:AppStrings.toastPleaseReconnect);
+      AppNotifier.showErrorSnackBar(message: AppStrings.toastPleaseReconnect);
       isLoadingMeta.value = false;
       //  Get.back();
       return;
@@ -124,7 +108,7 @@ AppNotifier.showErrorSnackBar(message:AppStrings.toastPleaseReconnect);
 
     if (res["success"]) {
       // CommonMethod.showSuccessToast(msg: res["msg"] ?? "");
-      AppNotifier.showSuccessSnackBar(message:res["msg"] ?? "" );
+      AppNotifier.showSuccessSnackBar(message: res["msg"] ?? "");
       final UserController userController = Get.find();
       await userController.setOnConnectWallet(metamaskAddress);
     } else {
@@ -141,7 +125,6 @@ AppNotifier.showErrorSnackBar(message:AppStrings.toastPleaseReconnect);
   void dispose() {
     super.dispose();
     isLoading.close();
-    isLoadingTranfer.close();
     walletStatisticsMap.close();
   }
 }
