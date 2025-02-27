@@ -9,14 +9,14 @@ import 'package:step_app/utilities/style_utility.dart';
 class SelectWalletWidget extends StatelessWidget {
   final String title;
   final String balance;
-  final bool withdrawButtonShow;
-  final VoidCallback onTap;
 
-  const SelectWalletWidget(
-      {required this.title,
-      required this.balance,
-      required this.onTap,
-      required this.withdrawButtonShow});
+  final VoidCallback? onTap;
+
+  const SelectWalletWidget({
+    required this.title,
+    required this.balance,
+    this.onTap,
+  });
   @override
   Widget build(BuildContext context) {
     return GestureDetector(
@@ -34,7 +34,6 @@ class SelectWalletWidget extends StatelessWidget {
           children: [
             Container(
               height: 32.h,
-              // width: 32.w,
               padding: EdgeInsets.all(5.w),
               decoration: BoxDecoration(
                   shape: BoxShape.circle, color: ColorUtility.bgColor),

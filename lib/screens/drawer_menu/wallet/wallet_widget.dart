@@ -274,7 +274,6 @@ withdrawBottomSheet() {
                 },
                 title: "Step Wallet",
                 balance: "135668678.09787",
-                withdrawButtonShow: true,
               ),
               SizedBox(
                 height: 5.h,
@@ -288,7 +287,6 @@ withdrawBottomSheet() {
                 },
                 title: "Referral Wallet",
                 balance: "135668678.09787",
-                withdrawButtonShow: true,
               ),
               SizedBox(
                 height: 5.h,
@@ -297,22 +295,23 @@ withdrawBottomSheet() {
                 height: 15.h,
               ),
               SelectWalletWidget(
-                onTap: () {
-                  Routes.withdrawScreen();
-                },
                 title: "Vesting Wallet",
                 balance: "135668678.09787",
-                withdrawButtonShow: false,
               ),
               SizedBox(
                 height: 5.h,
               ),
               Padding(
                 padding: EdgeInsets.symmetric(horizontal: 16.w),
-                child: Text(
-                  "Note :- 100 MNT will be Released on 25th Feb 2026",
-                  style: StyleUtility.soraRegular999999TextStyle
-                      .copyWith(fontSize: 12.sp),
+                child: GestureDetector(
+                  onTap: () {
+                    Routes.vestingAmountTransferScreen();
+                  },
+                  child: Text(
+                    "Note :- 100 MNT will be Released on 25th Feb 2026",
+                    style: StyleUtility.soraRegular999999TextStyle
+                        .copyWith(fontSize: 12.sp),
+                  ),
                 ),
               ),
             ],

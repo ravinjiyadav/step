@@ -24,6 +24,7 @@ import 'package:step_app/bindings/splash_binding.dart';
 import 'package:step_app/bindings/step_reward_history_bindings.dart';
 import 'package:step_app/bindings/subscription_bindings.dart';
 import 'package:step_app/bindings/ticket_raise_bindings.dart';
+import 'package:step_app/bindings/vesting_amount_transfer_bindings.dart';
 import 'package:step_app/bindings/wallet_binding.dart';
 import 'package:step_app/bindings/webview_buinding.dart';
 import 'package:step_app/bindings/withdraw_bindings.dart';
@@ -65,6 +66,7 @@ import 'package:step_app/routes/route_name.dart';
 import 'package:step_app/screens/bottomNavigation/nft_package_detail/nft_package_detail_screen.dart';
 import 'package:step_app/screens/drawer_menu/ticket_raise/chat/chat_screen.dart';
 import 'package:step_app/screens/drawer_menu/ticket_raise/ticket_raise_screen.dart';
+import 'package:step_app/screens/drawer_menu/vesting_transfer_amount/vesting_amount_transfer_screen.dart';
 import 'package:step_app/screens/drawer_menu/wallet/wallet_screen.dart';
 import 'package:step_app/screens/drawer_menu/withdraw/withdraw_screen.dart';
 import 'package:step_app/utilities/enum.dart';
@@ -410,6 +412,15 @@ class Routes {
       binding: BusinessExpiryBindings(),
       popGesture: true,
     ),
+
+    /////Vesting amount transfer
+
+    GetPage(
+      name: RouteName.vestingAmountTransferScreen,
+      page: () => VestingAmountTransferScreen(),
+      binding: VestingAmountTransferBindings(),
+      popGesture: true,
+    ),
   ];
 
   static Future<void> splashScreen() async {
@@ -501,8 +512,6 @@ class Routes {
       "id": id,
     });
   }
-
-
 
   static Future<void> withdrawScreen() async {
     return await Get.toNamed(RouteName.withdrawScreen);
@@ -645,5 +654,10 @@ class Routes {
   static Future<void> businessExpiryScreen(MatchingBonusNodeModel data) async {
     return await Get.toNamed(RouteName.businessExpiryScreen,
         arguments: {"matchingBonusNodeModel": data});
+  }
+  //Amount transfer vesting
+
+  static Future<void> vestingAmountTransferScreen() async {
+    return await Get.toNamed(RouteName.vestingAmountTransferScreen);
   }
 }
