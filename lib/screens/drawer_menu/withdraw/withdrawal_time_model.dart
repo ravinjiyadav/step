@@ -1,3 +1,5 @@
+// ignore_for_file: prefer_collection_literals
+
 class WithdrawalTimeModel {
   bool? success;
   int? status;
@@ -13,15 +15,15 @@ class WithdrawalTimeModel {
     status = json['status'];
     msg = json['msg'];
     epoch = json['epoch'];
-    data = json['data'] != null ? new WithdrawTimeData.fromJson(json['data']) : null;
+    data = json['data'] != null ?  WithdrawTimeData.fromJson(json['data']) : null;
   }
 
   Map<String, dynamic> toJson() {
-    final Map<String, dynamic> data = new Map<String, dynamic>();
-    data['success'] = this.success;
-    data['status'] = this.status;
-    data['msg'] = this.msg;
-    data['epoch'] = this.epoch;
+    final Map<String, dynamic> data =  Map<String, dynamic>();
+    data['success'] = success;
+    data['status'] = status;
+    data['msg'] = msg;
+    data['epoch'] = epoch;
     if (this.data != null) {
       data['data'] = this.data!.toJson();
     }
@@ -45,11 +47,11 @@ class WithdrawTimeData {
   }
 
   Map<String, dynamic> toJson() {
-    final Map<String, dynamic> data = new Map<String, dynamic>();
-    data['time_duration'] = this.timeDuration;
-    data['show_timer'] = this.showTimer;
-    data['note'] = this.note;
-    data['withdrwal_limit'] = this.withdrwalLimit;
+    final Map<String, dynamic> data =  Map<String, dynamic>();
+    data['time_duration'] = timeDuration;
+    data['show_timer'] = showTimer;
+    data['note'] = note;
+    data['withdrwal_limit'] = withdrwalLimit;
     return data;
   }
 }
