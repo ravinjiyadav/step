@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
+import 'package:step_app/screens/drawer_menu/wallet/controller/step_wallet_history_controller.dart';
 import 'package:step_app/screens/drawer_menu/wallet/controller/wallet_controller.dart';
 import 'package:step_app/screens/drawer_menu/wallet/screens/history/step_wallet_history_screen.dart';
 import 'package:step_app/screens/drawer_menu/wallet/screens/history/vesting_wallet_history_screen.dart';
@@ -11,11 +12,11 @@ import 'package:step_app/utilities/style_utility.dart';
 class WalletTabView extends StatelessWidget {
   final WalletController controller;
 
-  const WalletTabView({super.key, required this.controller});
+  WalletTabView({super.key, required this.controller});
 
   @override
   Widget build(BuildContext context) {
-    return Obx((){
+    return Obx(() {
       return Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
@@ -24,15 +25,15 @@ class WalletTabView extends StatelessWidget {
             padding: EdgeInsets.all(8.sp),
             decoration: BoxDecoration(
                 border: Border(
-                  bottom: BorderSide(
-                    color: ColorUtility.color999999.withValues(alpha: 0.25),
-                    width: 1.0,
-                  ),
-                  top: BorderSide(
-                    color: ColorUtility.color999999.withValues(alpha: 0.25),
-                    width: 1.0,
-                  ),
-                )),
+              bottom: BorderSide(
+                color: ColorUtility.color999999.withValues(alpha: 0.25),
+                width: 1.0,
+              ),
+              top: BorderSide(
+                color: ColorUtility.color999999.withValues(alpha: 0.25),
+                width: 1.0,
+              ),
+            )),
             child: Text(
               "Wallet History",
               textAlign: TextAlign.center,
@@ -56,9 +57,9 @@ class WalletTabView extends StatelessWidget {
                       decoration: BoxDecoration(
                           gradient: controller.selectedTabIndex.value == 1
                               ? const LinearGradient(
-                              colors: ColorUtility.blueGradientColor)
+                                  colors: ColorUtility.blueGradientColor)
                               : LinearGradient(
-                              colors: ColorUtility.borderButtonColor),
+                                  colors: ColorUtility.borderButtonColor),
                           borderRadius: BorderRadius.circular(4.w)),
                       child: Text(
                         'Step Wallet',
@@ -86,9 +87,9 @@ class WalletTabView extends StatelessWidget {
                       decoration: BoxDecoration(
                           gradient: controller.selectedTabIndex.value == 2
                               ? const LinearGradient(
-                              colors: ColorUtility.blueGradientColor)
+                                  colors: ColorUtility.blueGradientColor)
                               : LinearGradient(
-                              colors: ColorUtility.borderButtonColor),
+                                  colors: ColorUtility.borderButtonColor),
                           borderRadius: BorderRadius.circular(4.w)),
                       child: Text(
                         'Referral Wallet',
@@ -116,9 +117,9 @@ class WalletTabView extends StatelessWidget {
                       decoration: BoxDecoration(
                           gradient: controller.selectedTabIndex.value == 3
                               ? const LinearGradient(
-                              colors: ColorUtility.blueGradientColor)
+                                  colors: ColorUtility.blueGradientColor)
                               : LinearGradient(
-                              colors: ColorUtility.borderButtonColor),
+                                  colors: ColorUtility.borderButtonColor),
                           borderRadius: BorderRadius.circular(4.w)),
                       child: Text(
                         'Vesting Wallet',
@@ -137,12 +138,15 @@ class WalletTabView extends StatelessWidget {
             ),
           ),
           controller.selectedTabIndex.value == 1
-              ? StepWalletHistoryScreen(controller: controller)
+              ? StepWalletHistoryScreen(key: ValueKey("1"))
               : controller.selectedTabIndex.value == 2
-              ? StepWalletHistoryScreen(controller: controller)
-              : controller.selectedTabIndex.value == 3
-              ? VestingWalletHistoryScreen()
-              : Container()
+                  ? StepWalletHistoryScreen(
+                      key: ValueKey("2"),
+                    )
+                  // ? Text("kg")
+                  : controller.selectedTabIndex.value == 3
+                      ? VestingWalletHistoryScreen()
+                      : Container()
         ],
       );
     });

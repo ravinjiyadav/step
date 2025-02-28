@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
+import 'package:step_app/logger/app_logger.dart';
+import 'package:step_app/screens/drawer_menu/wallet/controller/step_wallet_history_controller.dart';
 import 'package:step_app/screens/drawer_menu/wallet/controller/wallet_controller.dart';
 import 'package:step_app/screens/drawer_menu/wallet/screens/wallet/wallet_tab_view.dart';
 import 'package:step_app/screens/drawer_menu/wallet/wallet_widget.dart';
@@ -9,10 +11,47 @@ import 'package:step_app/utilities/style_utility.dart';
 import 'package:step_app/widgets/appbars/common_appbar.dart';
 import 'package:step_app/widgets/no_data_found.dart';
 
-class WalletScreen extends StatelessWidget {
+class WalletScreen extends StatefulWidget {
   WalletScreen({super.key});
 
+  @override
+  State<WalletScreen> createState() => _WalletScreenState();
+}
+
+class _WalletScreenState extends State<WalletScreen> {
   final WalletController controller = Get.find();
+
+  final StepWalletHistoryController stepWalletHistoryController = Get.find();
+  final ScrollController scrollController = ScrollController();
+
+  @override
+  void initState() {
+    super.initState();
+
+    scrollController.addListener(() {
+      if (scrollController.position.pixels ==
+              scrollController.position.maxScrollExtent &&
+          !controller.isLoading.value) {
+
+
+        AppLogger.logD("Fetch Next index ${controller.selectedTabIndex.value}");
+
+        // Check which tab is currently active and fetch the correct data
+        switch (controller.selectedTabIndex.value) {
+          case 1:
+            AppLogger.logD("Fetch Next 0 index");
+            stepWalletHistoryController.fetchWithdrawHistory(); // Step History
+            break;
+          case 2:
+            // controller.fetchReferralHistory(); // Referral History
+            break;
+          case 3:
+            //  controller.fetchVestingHistory(); // Vesting History
+            break;
+        }
+      }
+    });
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -23,6 +62,7 @@ class WalletScreen extends StatelessWidget {
             child: Stack(
           children: [
             SingleChildScrollView(
+                controller: scrollController,
                 child: Padding(
                     padding: EdgeInsets.all(8.w),
                     child: Obx(() => Column(
