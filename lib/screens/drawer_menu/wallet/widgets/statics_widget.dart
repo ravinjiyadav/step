@@ -1,0 +1,44 @@
+import 'package:flutter/material.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:step_app/utilities/color_utility.dart';
+import 'package:step_app/utilities/image_utility.dart';
+import 'package:step_app/utilities/style_utility.dart';
+import 'package:step_app/utilities/text_size_utility.dart';
+
+class StaticsWidget extends StatelessWidget {
+
+  final String text, buttonText;
+  final int index;
+   StaticsWidget({super.key, required this.text, required this.buttonText, required this.index});
+
+  @override
+  Widget build(BuildContext context) {
+    return  Container(
+      height: 109.h,
+      padding: EdgeInsets.all(20.w),
+      decoration: BoxDecoration(
+        image: DecorationImage(
+            image: ExactAssetImage(ImageUtility.staticsBgImg), fit: BoxFit.cover),
+        borderRadius: BorderRadius.circular(8.0),
+      ),
+      child: Column(
+        mainAxisAlignment: MainAxisAlignment.spaceBetween,
+        crossAxisAlignment: CrossAxisAlignment.center,
+        children: [
+          Text(text,
+              style: StyleUtility.soraBoldFBF8FFTextStyle.copyWith(
+                  fontSize: 12.sp,
+                  color: ColorUtility.colorFBF8FF,
+                  fontWeight: FontWeight.w700)),
+          Text(
+            index == 3 ? '$buttonText' : buttonText,
+            textAlign: TextAlign.center,
+            style: StyleUtility.soraRegularWhiteTextStyle.copyWith(
+                fontSize: TextSizeUtility.textSize14.sp,
+                color: ColorUtility.color999999),
+          ),
+        ],
+      ),
+    );
+  }
+}
