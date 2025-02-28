@@ -67,65 +67,69 @@ class _WalletScreenState extends State<WalletScreen> {
         body: SafeArea(
             child: Stack(
           children: [
-            SingleChildScrollView(
+
+            Obx(() =>     controller.isLoading.value
+                ? circleProgressIndCustom()
+                : SingleChildScrollView(
                 controller: scrollController,
                 child: Padding(
                     padding: EdgeInsets.all(8.w),
                     child: Obx(() => Column(
-                            crossAxisAlignment: CrossAxisAlignment.start,
-                            children: [
-                              sizedboxheight(10),
-                              stepmintBalanceWalletContainer(controller),
-                              sizedboxheight(24.h),
-                              Text(
-                                "Statistics",
-                                style: StyleUtility.soraBoldFBF8FFTextStyle
-                                    .copyWith(fontSize: 16.sp),
-                              ),
-                              sizedboxheight(15.h),
-                              SingleChildScrollView(
-                                scrollDirection: Axis.horizontal,
-                                child: Row(
-                                  children: [
-                                    statics(
-                                        controller.walletStatisticsMap.value
-                                            .stepReward,
-                                        "Step Rewards",
-                                        1),
-                                    sizedboxWidth(5),
-                                    statics(
-                                        controller.walletStatisticsMap.value
-                                            .referralAmount,
-                                        "Referral Rewards",
-                                        2),
-                                    sizedboxWidth(5),
-                                    statics(
-                                        controller.walletStatisticsMap.value
-                                            .matchingAmount,
-                                        "Community Rewards",
-                                        3),
-                                    sizedboxWidth(5),
-                                    statics(
-                                        controller.walletStatisticsMap.value
-                                            .loyaltyEarning,
-                                        "Walker Loyalty \nRewards",
-                                        4),
-                                    sizedboxWidth(5),
-                                    statics(
-                                        controller.walletStatisticsMap.value
-                                            .totalWithdraw,
-                                        "Total Withdrawals",
-                                        5),
-                                    sizedboxWidth(5),
-                                  ],
-                                ),
-                              ),
-                              sizedboxheight(25.h),
-                              //recentPurchase(controller)
-                              WalletTabView(
-                                controller: controller,
-                              )
-                            ])))),
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          sizedboxheight(10),
+                          stepmintBalanceWalletContainer(controller),
+                          sizedboxheight(24.h),
+                          Text(
+                            "Statistics",
+                            style: StyleUtility.soraBoldFBF8FFTextStyle
+                                .copyWith(fontSize: 16.sp),
+                          ),
+                          sizedboxheight(15.h),
+                          SingleChildScrollView(
+                            scrollDirection: Axis.horizontal,
+                            child: Row(
+                              children: [
+                                statics(
+                                    controller.walletStatisticsMap.value
+                                        .stepReward,
+                                    "Step Rewards",
+                                    1),
+                                sizedboxWidth(5),
+                                statics(
+                                    controller.walletStatisticsMap.value
+                                        .referralAmount,
+                                    "Referral Rewards",
+                                    2),
+                                sizedboxWidth(5),
+                                statics(
+                                    controller.walletStatisticsMap.value
+                                        .matchingAmount,
+                                    "Community Rewards",
+                                    3),
+                                sizedboxWidth(5),
+                                statics(
+                                    controller.walletStatisticsMap.value
+                                        .loyaltyEarning,
+                                    "Walker Loyalty \nRewards",
+                                    4),
+                                sizedboxWidth(5),
+                                statics(
+                                    controller.walletStatisticsMap.value
+                                        .totalWithdraw,
+                                    "Total Withdrawals",
+                                    5),
+                                sizedboxWidth(5),
+                              ],
+                            ),
+                          ),
+                          sizedboxheight(25.h),
+                          //recentPurchase(controller)
+                          WalletTabView(
+                            controller: controller,
+                          )
+                        ])))),),
+
             Obx(() => controller.isLoadingMeta.value
                 ? circleProgressIndCustomDialogBehv()
                 : Container())

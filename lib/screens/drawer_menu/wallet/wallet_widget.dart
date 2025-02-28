@@ -35,9 +35,7 @@ Widget stepmintBalanceWalletContainer(WalletController controller) {
           Padding(
             padding: const EdgeInsets.all(8.0),
             child: Text(
-              // "Main Wallet",
               "Wallet Balance",
-              // "Step Wallet",
               style: StyleUtility.ts16white400SoroFBF8FF,
             ),
           ),
@@ -50,7 +48,7 @@ Widget stepmintBalanceWalletContainer(WalletController controller) {
               RichText(
                   text: TextSpan(
                 // text: ' ${controller.walletStatisticsMap.value.mainBalance}',
-                text: ' ${controller.walletStatisticsMap.value.stepBalance}',
+                text: ' ${controller.walletStatisticsMap.value.totalBalance}',
                 style: StyleUtility.ts24white600SoroFBF8FF,
                 children: <TextSpan>[
                   TextSpan(
@@ -69,10 +67,8 @@ Widget stepmintBalanceWalletContainer(WalletController controller) {
                     children: [
                       Expanded(
                         child: Text(
-                          // userController.userData.value.bnbAddress,
                           getFormattedText(
                               userController.userData.value.bnbAddress),
-
                           style: StyleUtility.ts14white400Soro.copyWith(),
                         ),
                       ),
@@ -82,9 +78,6 @@ Widget stepmintBalanceWalletContainer(WalletController controller) {
                             Clipboard.setData(ClipboardData(
                               text: userController.userData.value.bnbAddress,
                             ));
-                            // CommonMethod.showSuccessToast(
-                            //     msg:
-                            //         '${userController.userData.value.bnbAddress} Copied');
                             AppNotifier.showSuccessSnackBar(
                                 message:
                                     '${userController.userData.value.bnbAddress} ${AppStrings.toastCopied}');
@@ -143,7 +136,7 @@ Widget transferBtnWidget(
             });
             return;
           } else {
-            withdrawBottomSheet();
+            withdrawBottomSheet(controller);
             // Routes.withdrawScreen();
           }
         },
@@ -165,7 +158,7 @@ Widget transferBtnWidget(
       ));
 }
 
-withdrawBottomSheet() {
+withdrawBottomSheet(WalletController controller) {
   return showModalBottomSheet(
     isDismissible: true,
     context: Get.context!,
@@ -211,7 +204,9 @@ withdrawBottomSheet() {
                   Routes.withdrawScreen();
                 },
                 title: "Step Wallet",
-                balance: "135668678.09787",
+                //  balance: "135668678.09787",
+                balance:
+                    "${controller.walletStatisticsMap.value.stepWalletBalance} MNT",
               ),
               SizedBox(
                 height: 5.h,
@@ -220,12 +215,13 @@ withdrawBottomSheet() {
                 height: 15.h,
               ),
               SelectWalletWidget(
-                onTap: () {
-                  Routes.withdrawScreen();
-                },
-                title: "Referral Wallet",
-                balance: "135668678.09787",
-              ),
+                  onTap: () {
+                    Routes.withdrawScreen();
+                  },
+                  title: "Referral Wallet",
+                  //  balance: "135668678.09787",
+                  balance:
+                      "${controller.walletStatisticsMap.value.referralWalletBalance} MNT"),
               SizedBox(
                 height: 5.h,
               ),
@@ -233,12 +229,13 @@ withdrawBottomSheet() {
                 height: 15.h,
               ),
               SelectWalletWidget(
-                title: "Vesting Wallet",
-                onTap: () {
-                  Routes.vestingAmountTransferScreen();
-                },
-                balance: "135668678.09787",
-              ),
+                  title: "Vesting Wallet",
+                  onTap: () {
+                    Routes.vestingAmountTransferScreen();
+                  },
+                  //  balance: "135668678.09787",
+                  balance:
+                      "${controller.walletStatisticsMap.value.vestingWalletBalance} MNT"),
               SizedBox(
                 height: 5.h,
               ),
