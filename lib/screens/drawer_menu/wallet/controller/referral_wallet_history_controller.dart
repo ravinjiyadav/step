@@ -1,7 +1,7 @@
 import 'package:get/get.dart';
 import 'package:step_app/logger/app_logger.dart';
 import 'package:step_app/networking/api_service.dart';
-import 'package:step_app/screens/drawer_menu/wallet/model/step_wallet_model.dart';
+import 'package:step_app/screens/drawer_menu/wallet/model/step_wallet_history_model.dart';
 
 class ReferralWalletHistoryController extends GetxController {
 
@@ -59,7 +59,6 @@ class ReferralWalletHistoryController extends GetxController {
     hasMore.value = true; // Observable boolean
     page = 1.obs; // Observable page counter
     walletHistoryList.value = [];
-    walletHistoryList = <History>[].obs;
   }
 
 

@@ -1,19 +1,56 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:get/get.dart';
+import 'package:step_app/screens/drawer_menu/wallet/controller/vesting_wallet_history_controller.dart';
+import 'package:step_app/screens/drawer_menu/wallet/model/vesting_wallet_history_model.dart';
 import 'package:step_app/utilities/color_utility.dart';
 import 'package:step_app/utilities/style_utility.dart';
 import 'package:step_app/utilities/text_size_utility.dart';
+import 'package:step_app/widgets/no_data_found.dart';
 
-class VestingWalletHistoryScreen extends StatelessWidget {
+class VestingWalletHistoryScreen extends StatefulWidget {
   const VestingWalletHistoryScreen({super.key});
 
   @override
+  State<VestingWalletHistoryScreen> createState() =>
+      _VestingWalletHistoryScreenState();
+}
+
+class _VestingWalletHistoryScreenState
+    extends State<VestingWalletHistoryScreen> {
+  VestingWalletHistoryController controller = Get.find();
+
+  @override
+  void initState() {
+    super.initState();
+    controller.fetchVestingWalletHistory();
+  }
+
+  @override
   Widget build(BuildContext context) {
-    return  ListView.builder(
-        itemCount: 10,
+    return Obx(() {
+      if (controller.isLoading.value &&
+          controller.vestingWalletHistoryList.isEmpty) {
+        return circleProgressIndCustom();
+      }
+
+      if (!controller.isLoading.value &&
+          controller.vestingWalletHistoryList.isEmpty) {
+        return noDataFound(topPadding: 20.h);
+      }
+
+      return ListView.builder(
         shrinkWrap: true,
         physics: NeverScrollableScrollPhysics(),
-        itemBuilder: (context, i) {
+        itemCount: controller.vestingWalletHistoryList.length +
+            (controller.hasMore.value ? 1 : 0),
+        itemBuilder: (context, index) {
+          if (index == controller.vestingWalletHistoryList.length &&
+              controller.vestingWalletHistoryList.isNotEmpty) {
+            return SizedBox(height: 200, child: circleProgressIndCustom());
+          }
+
+          History history = controller.vestingWalletHistoryList[index];
           return Container(
             margin: EdgeInsets.only(top: 20.0),
             decoration: BoxDecoration(
@@ -40,17 +77,15 @@ class VestingWalletHistoryScreen extends StatelessWidget {
                       Text(
                         "Type",
                         style: StyleUtility.soraRegular999999TextStyle
-                            .copyWith(
-                            fontSize: TextSizeUtility.textSize10.sp),
+                            .copyWith(fontSize: TextSizeUtility.textSize10.sp),
                       ),
                       SizedBox(
                         width: 4.w,
                       ),
                       Text(
-                        "--",
+                        history.type ?? "",
                         // data.txnType,
-                        style: StyleUtility.soraRegular2F3034TextStyle
-                            .copyWith(
+                        style: StyleUtility.soraRegular2F3034TextStyle.copyWith(
                             color: ColorUtility.colorFBF8FF,
                             fontSize: TextSizeUtility.textSize10.sp),
                       )
@@ -69,26 +104,21 @@ class VestingWalletHistoryScreen extends StatelessWidget {
                             "Transferred on",
                             style: StyleUtility.soraRegular999999TextStyle
                                 .copyWith(
-                                fontSize: TextSizeUtility.textSize10.sp),
+                                    fontSize: TextSizeUtility.textSize10.sp),
                           ),
                           SizedBox(
                             height: 2.h,
                           ),
                           Text(
-                            "10/08/23",
+                            history.transferDate ?? "",
                             // data.requestDate,
                             style: StyleUtility.soraRegular2F3034TextStyle
                                 .copyWith(
-                                color: ColorUtility.colorFBF8FF,
-                                fontSize: TextSizeUtility.textSize12.sp),
+                                    color: ColorUtility.colorFBF8FF,
+                                    fontSize: TextSizeUtility.textSize12.sp),
                           ),
                         ],
                       ),
-                      // data.status.toLowerCase() == 'rejected'
-                      //     ||
-                      //             data.status.toLowerCase() == 'pending'
-                      //     ? Container()
-                      //     :
                       Column(
                         crossAxisAlignment: CrossAxisAlignment.center,
                         children: [
@@ -96,15 +126,14 @@ class VestingWalletHistoryScreen extends StatelessWidget {
                             "Amount Transferred",
                             style: StyleUtility.soraRegular999999TextStyle
                                 .copyWith(
-                                fontSize: TextSizeUtility.textSize10.sp),
+                                    fontSize: TextSizeUtility.textSize10.sp),
                           ),
                           SizedBox(
                             height: 7.h,
                           ),
                           Text(
-                            "\$500 MNT",
-                            style: StyleUtility.soraBoldFFFFFTextStyle
-                                .copyWith(
+                            "${history.amount ?? ""} MNT",
+                            style: StyleUtility.soraBoldFFFFFTextStyle.copyWith(
                                 color: ColorUtility.colorFBF8FF,
                                 fontSize: TextSizeUtility.textSize12.sp),
                           )
@@ -117,7 +146,7 @@ class VestingWalletHistoryScreen extends StatelessWidget {
                             "Status",
                             style: StyleUtility.soraRegular999999TextStyle
                                 .copyWith(
-                                fontSize: TextSizeUtility.textSize12.sp),
+                                    fontSize: TextSizeUtility.textSize12.sp),
                           ),
                           SizedBox(
                             height: 7.h,
@@ -126,8 +155,8 @@ class VestingWalletHistoryScreen extends StatelessWidget {
                             "Success",
                             style: StyleUtility.soraRegular2F3034TextStyle
                                 .copyWith(
-                                color: ColorUtility.color20CA3B,
-                                fontSize: TextSizeUtility.textSize12.sp),
+                                    color: ColorUtility.color20CA3B,
+                                    fontSize: TextSizeUtility.textSize12.sp),
                           ),
                         ],
                       ),
@@ -137,6 +166,8 @@ class VestingWalletHistoryScreen extends StatelessWidget {
               ],
             ),
           );
-        });
+        },
+      );
+    });
   }
 }

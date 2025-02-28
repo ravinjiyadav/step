@@ -1,13 +1,14 @@
-class StepWalletModel {
+class VestingWalletHistoryModel {
   bool? success;
   int? status;
   String? msg;
   int? epoch;
   Data? data;
 
-  StepWalletModel({this.success, this.status, this.msg, this.epoch, this.data});
+  VestingWalletHistoryModel(
+      {this.success, this.status, this.msg, this.epoch, this.data});
 
-  StepWalletModel.fromJson(Map<String, dynamic> json) {
+  VestingWalletHistoryModel.fromJson(Map<String, dynamic> json) {
     success = json['success'];
     status = json['status'];
     msg = json['msg'];
@@ -57,48 +58,36 @@ class Data {
 class History {
   int? id;
   int? userId;
-  String? usdAmount;
+  String? amount;
+  String? transferDate;
+  String? transferTime;
   String? type;
-  String? status;
-  String? requestedDate;
-  String? requestedTime;
-  String? approvedDate;
-  String? approvedTime;
 
   History(
       {this.id,
         this.userId,
-        this.usdAmount,
-        this.type,
-        this.status,
-        this.requestedDate,
-        this.requestedTime,
-        this.approvedDate,
-        this.approvedTime});
+        this.amount,
+        this.transferDate,
+        this.transferTime,
+        this.type});
 
   History.fromJson(Map<String, dynamic> json) {
     id = json['id'];
     userId = json['user_id'];
-    usdAmount = json['usd_amount'];
+    amount = json['amount'];
+    transferDate = json['transfer_date'];
+    transferTime = json['transfer_time'];
     type = json['type'];
-    status = json['status'];
-    requestedDate = json['requested_date'];
-    requestedTime = json['requested_time'];
-    approvedDate = json['approved_date'];
-    approvedTime = json['approved_time'];
   }
 
   Map<String, dynamic> toJson() {
     final Map<String, dynamic> data = new Map<String, dynamic>();
     data['id'] = this.id;
     data['user_id'] = this.userId;
-    data['usd_amount'] = this.usdAmount;
+    data['amount'] = this.amount;
+    data['transfer_date'] = this.transferDate;
+    data['transfer_time'] = this.transferTime;
     data['type'] = this.type;
-    data['status'] = this.status;
-    data['requested_date'] = this.requestedDate;
-    data['requested_time'] = this.requestedTime;
-    data['approved_date'] = this.approvedDate;
-    data['approved_time'] = this.approvedTime;
     return data;
   }
 }

@@ -11,7 +11,8 @@ import 'package:step_app/screens/bottomNavigation/dashboard/model/verify_user_ti
 import 'package:step_app/screens/drawer_menu/drawer_menu_screen/check_free_user_model.dart';
 import 'package:step_app/screens/drawer_menu/community_reward/business_expiry/business_model.dart';
 import 'package:step_app/screens/drawer_menu/reward%20level/loyalty_program_detail/loyalty_program_detail_model.dart';
-import 'package:step_app/screens/drawer_menu/wallet/model/step_wallet_model.dart';
+import 'package:step_app/screens/drawer_menu/wallet/model/step_wallet_history_model.dart';
+import 'package:step_app/screens/drawer_menu/wallet/model/vesting_wallet_history_model.dart';
 import 'package:step_app/screens/drawer_menu/withdraw/withdrawal_time_model.dart';
 import 'package:step_app/user_controller/user_controller.dart';
 import 'package:step_app/utilities/app_notifier.dart';
@@ -286,12 +287,19 @@ class ApiService {
     return await getRequest(path);
   }
 
+//new api
 
-
-  static Future<StepWalletModel> withdrawalWalletHistory(Map req) async {
+  static Future<StepWalletHistoryModel> withdrawalWalletHistory(Map req) async {
     String path = "/withdrawalWallethistory";
     return await ApiService.postRequest(path, perms: req)
-        .then((value) => StepWalletModel.fromJson(value));
+        .then((value) => StepWalletHistoryModel.fromJson(value));
+  }
+
+
+  static Future<VestingWalletHistoryModel> vestingWalletHistory(Map req) async {
+    String path = "/vestingWalletHistory";
+    return await ApiService.postRequest(path, perms: req)
+        .then((value) => VestingWalletHistoryModel.fromJson(value));
   }
 
 
