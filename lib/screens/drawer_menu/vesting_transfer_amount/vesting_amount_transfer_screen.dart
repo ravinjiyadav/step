@@ -56,7 +56,7 @@ class VestingAmountTransferScreen extends StatelessWidget {
                               Container(
                                 height: 24.h,
                                 padding: EdgeInsets.symmetric(
-                                  horizontal: 10.w,
+                                  horizontal: 8.w,
                                 ),
                                 alignment: Alignment.center,
                                 decoration: BoxDecoration(
@@ -67,6 +67,17 @@ class VestingAmountTransferScreen extends StatelessWidget {
                                     gradient: LinearGradient(
                                         colors:
                                             ColorUtility.borderColor30opacity)),
+                                child: Row(
+                                  children: [
+                                    Text("Released MNT",
+                                        style: StyleUtility
+                                            .soraRegular999999TextStyle
+                                            .copyWith(
+                                                fontSize: TextSizeUtility
+                                                    .textSize12.sp)),
+                                    Container()
+                                  ],
+                                ),
                               ),
                               Padding(
                                 padding: EdgeInsets.all(8.w),
