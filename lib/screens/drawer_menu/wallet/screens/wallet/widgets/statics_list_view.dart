@@ -14,12 +14,9 @@ class StaticsListView extends StatelessWidget {
   Widget build(BuildContext context) {
     return Column(
       children: [
-
         Text(
           "Statistics",
-          style: StyleUtility
-              .soraBoldFBF8FFTextStyle
-              .copyWith(fontSize: 16.sp),
+          style: StyleUtility.soraBoldFBF8FFTextStyle.copyWith(fontSize: 16.sp),
         ),
         sizedboxheight(15.h),
         SingleChildScrollView(
@@ -27,45 +24,29 @@ class StaticsListView extends StatelessWidget {
           child: Row(
             children: [
               StaticsWidget(
-                  text: controller
-                      .walletStatisticsMap
-                      .value
-                      .stepReward,
-                  buttonText: "Step Rewards",
-                  index: 1),
+                text: controller.walletStatisticsMap.value.stepReward,
+                buttonText: "Step Rewards",
+              ),
               sizedboxWidth(5),
               StaticsWidget(
-                  text: controller
-                      .walletStatisticsMap
-                      .value
-                      .referralAmount,
-                  buttonText: "Referral Rewards",
-                  index: 2),
+                text: controller.walletStatisticsMap.value.referralAmount,
+                buttonText: "Referral Rewards",
+              ),
               sizedboxWidth(5),
               StaticsWidget(
-                  text: controller
-                      .walletStatisticsMap
-                      .value
-                      .matchingAmount,
-                  buttonText: "Community Rewards",
-                  index: 3),
+                text: controller.walletStatisticsMap.value.matchingAmount,
+                buttonText: "Community Rewards",
+              ),
               sizedboxWidth(5),
               StaticsWidget(
-                  text: controller
-                      .walletStatisticsMap
-                      .value
-                      .loyaltyEarning,
-                  buttonText:
-                  "Walker Loyalty \nRewards",
-                  index: 4),
+                text: controller.walletStatisticsMap.value.loyaltyEarning,
+                buttonText: "Walker Loyalty \nRewards",
+              ),
               sizedboxWidth(5),
               StaticsWidget(
-                  text: controller
-                      .walletStatisticsMap
-                      .value
-                      .totalWithdraw,
-                  buttonText: "Total Withdrawals",
-                  index: 5),
+                text: controller.walletStatisticsMap.value.totalWithdraw,
+                buttonText: "Total Withdrawals",
+              ),
               sizedboxWidth(5),
             ],
           ),

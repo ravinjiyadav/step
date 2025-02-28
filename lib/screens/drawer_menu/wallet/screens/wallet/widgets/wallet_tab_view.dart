@@ -1,7 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
-import 'package:step_app/screens/drawer_menu/wallet/controller/step_wallet_history_controller.dart';
 import 'package:step_app/screens/drawer_menu/wallet/controller/wallet_controller.dart';
 import 'package:step_app/screens/drawer_menu/wallet/screens/history/referral_wallet_history_screen.dart';
 import 'package:step_app/screens/drawer_menu/wallet/screens/history/step_wallet_history_screen.dart';

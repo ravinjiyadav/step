@@ -3,9 +3,8 @@ import 'package:step_app/logger/app_logger.dart';
 import 'package:step_app/networking/api_service.dart';
 import 'package:step_app/screens/drawer_menu/wallet/model/vesting_wallet_history_model.dart';
 
-class VestingTransferAmountController extends GetxController{
+class VestingTransferAmountController extends GetxController {
   RxList<History> vestingWalletHistoryList = <History>[].obs;
-
 
   RxBool isLoading = false.obs;
   RxBool hasMore = true.obs;
@@ -59,11 +58,4 @@ class VestingTransferAmountController extends GetxController{
     page = 1.obs; // Observable page counter
     vestingWalletHistoryList.value = [];
   }
-
-
-
-
-
-
-
 }

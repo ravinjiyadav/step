@@ -6,19 +6,23 @@ import 'package:step_app/utilities/style_utility.dart';
 import 'package:step_app/utilities/text_size_utility.dart';
 
 class StaticsWidget extends StatelessWidget {
-
   final String text, buttonText;
-  final int index;
-   StaticsWidget({super.key, required this.text, required this.buttonText, required this.index});
+  
+  StaticsWidget(
+      {super.key,
+      required this.text,
+      required this.buttonText,
+      });
 
   @override
   Widget build(BuildContext context) {
-    return  Container(
+    return Container(
       height: 109.h,
       padding: EdgeInsets.all(20.w),
       decoration: BoxDecoration(
         image: DecorationImage(
-            image: ExactAssetImage(ImageUtility.staticsBgImg), fit: BoxFit.cover),
+            image: ExactAssetImage(ImageUtility.staticsBgImg),
+            fit: BoxFit.cover),
         borderRadius: BorderRadius.circular(8.0),
       ),
       child: Column(
@@ -31,7 +35,7 @@ class StaticsWidget extends StatelessWidget {
                   color: ColorUtility.colorFBF8FF,
                   fontWeight: FontWeight.w700)),
           Text(
-            index == 3 ? '$buttonText' : buttonText,
+            buttonText,
             textAlign: TextAlign.center,
             style: StyleUtility.soraRegularWhiteTextStyle.copyWith(
                 fontSize: TextSizeUtility.textSize14.sp,

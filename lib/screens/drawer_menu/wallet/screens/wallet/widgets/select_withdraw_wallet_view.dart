@@ -7,13 +7,12 @@ import 'package:step_app/utilities/color_utility.dart';
 import 'package:step_app/utilities/style_utility.dart';
 
 class SelectWithdrawWalletView extends StatelessWidget {
-
- final WalletController controller;
+  final WalletController controller;
   const SelectWithdrawWalletView({super.key, required this.controller});
 
   @override
   Widget build(BuildContext context) {
-    return  Container(
+    return Container(
         decoration: BoxDecoration(
             color: ColorUtility.color0D0D0E,
             borderRadius: BorderRadius.only(
@@ -28,10 +27,9 @@ class SelectWithdrawWalletView extends StatelessWidget {
                       topLeft: const Radius.circular(12.0),
                       topRight: const Radius.circular(12.0)),
                   gradient:
-                  LinearGradient(colors: ColorUtility.blueGradientColor)),
+                      LinearGradient(colors: ColorUtility.blueGradientColor)),
               child: Padding(
-                padding:
-                EdgeInsets.symmetric(horizontal: 16.w, vertical: 12.h),
+                padding: EdgeInsets.symmetric(horizontal: 16.w, vertical: 12.h),
                 child: Row(
                   children: [
                     SizedBox(
@@ -54,9 +52,7 @@ class SelectWithdrawWalletView extends StatelessWidget {
                 Routes.withdrawScreen();
               },
               title: "Step Wallet",
-              //  balance: "135668678.09787",
-              balance:
-              "${controller.walletStatisticsMap.value.stepWalletBalance} MNT",
+              balance: controller.walletStatisticsMap.value.stepWalletBalance,
             ),
             SizedBox(
               height: 5.h,
@@ -69,9 +65,8 @@ class SelectWithdrawWalletView extends StatelessWidget {
                   Routes.withdrawScreen();
                 },
                 title: "Referral Wallet",
-                //  balance: "135668678.09787",
                 balance:
-                "${controller.walletStatisticsMap.value.referralWalletBalance} MNT"),
+                    controller.walletStatisticsMap.value.referralWalletBalance),
             SizedBox(
               height: 5.h,
             ),
@@ -83,9 +78,8 @@ class SelectWithdrawWalletView extends StatelessWidget {
                 onTap: () {
                   Routes.vestingAmountTransferScreen();
                 },
-                //  balance: "135668678.09787",
                 balance:
-                "${controller.walletStatisticsMap.value.vestingWalletBalance} MNT"),
+                    controller.walletStatisticsMap.value.vestingWalletBalance),
             SizedBox(
               height: 5.h,
             ),
