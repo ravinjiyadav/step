@@ -126,7 +126,6 @@ Widget stepmintBalanceWalletContainer(WalletController controller) {
   );
 }
 
-
 Widget transferBtnWidget(
     buttonText, image, int type, WalletController controller) {
   return Container(
@@ -235,23 +234,13 @@ withdrawBottomSheet() {
               ),
               SelectWalletWidget(
                 title: "Vesting Wallet",
+                onTap: () {
+                  Routes.vestingAmountTransferScreen();
+                },
                 balance: "135668678.09787",
               ),
               SizedBox(
                 height: 5.h,
-              ),
-              Padding(
-                padding: EdgeInsets.symmetric(horizontal: 16.w),
-                child: GestureDetector(
-                  onTap: () {
-                    Routes.vestingAmountTransferScreen();
-                  },
-                  child: Text(
-                    "Note :- 100 MNT will be Released on 25th Feb 2026",
-                    style: StyleUtility.soraRegular999999TextStyle
-                        .copyWith(fontSize: 12.sp),
-                  ),
-                ),
               ),
             ],
           ));
@@ -288,4 +277,3 @@ Widget statics(text, buttonText, index) {
     ),
   );
 }
-
