@@ -29,7 +29,7 @@ class _ReferralWalletHistoryScreenState extends State<ReferralWalletHistoryScree
   Widget build(BuildContext context) {
     return Obx(() {
       if (controller.isLoading.value && controller.walletHistoryList.isEmpty) {
-        return circleProgressIndCustom();
+        return SizedBox(height: 200,child: circleProgressIndCustom());
       }
 
       if (!controller.isLoading.value && controller.walletHistoryList.isEmpty) {

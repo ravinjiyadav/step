@@ -20,7 +20,6 @@ class VestingWalletHistoryController extends GetxController {
     final Map<String, dynamic> rawData = {
       "page": page.value,
       "limit": limit,
-      "withdraw_type": 3, // 3 for step, 4 for referral
     };
 
     try {
@@ -33,7 +32,8 @@ class VestingWalletHistoryController extends GetxController {
             if (history.length < 10) {
               hasMore.value = false; // No more posts to load
             }
-            vestingWalletHistoryList.addAll(history); // Add fetched posts to the list
+            vestingWalletHistoryList
+                .addAll(history); // Add fetched posts to the list
             page.value++; // Increment the page for next fetch
           }
         } else {

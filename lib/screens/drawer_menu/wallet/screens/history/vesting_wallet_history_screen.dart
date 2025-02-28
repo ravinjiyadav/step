@@ -31,7 +31,7 @@ class _VestingWalletHistoryScreenState
     return Obx(() {
       if (controller.isLoading.value &&
           controller.vestingWalletHistoryList.isEmpty) {
-        return circleProgressIndCustom();
+        return SizedBox(height: 200, child: circleProgressIndCustom());
       }
 
       if (!controller.isLoading.value &&
@@ -104,7 +104,7 @@ class _VestingWalletHistoryScreenState
                             "Transferred on",
                             style: StyleUtility.soraRegular999999TextStyle
                                 .copyWith(
-                                    fontSize: TextSizeUtility.textSize10.sp),
+                                fontSize: TextSizeUtility.textSize10.sp),
                           ),
                           SizedBox(
                             height: 2.h,
@@ -114,8 +114,8 @@ class _VestingWalletHistoryScreenState
                             // data.requestDate,
                             style: StyleUtility.soraRegular2F3034TextStyle
                                 .copyWith(
-                                    color: ColorUtility.colorFBF8FF,
-                                    fontSize: TextSizeUtility.textSize12.sp),
+                                color: ColorUtility.colorFBF8FF,
+                                fontSize: TextSizeUtility.textSize12.sp),
                           ),
                         ],
                       ),
@@ -126,7 +126,7 @@ class _VestingWalletHistoryScreenState
                             "Amount Transferred",
                             style: StyleUtility.soraRegular999999TextStyle
                                 .copyWith(
-                                    fontSize: TextSizeUtility.textSize10.sp),
+                                fontSize: TextSizeUtility.textSize10.sp),
                           ),
                           SizedBox(
                             height: 7.h,
@@ -146,7 +146,7 @@ class _VestingWalletHistoryScreenState
                             "Status",
                             style: StyleUtility.soraRegular999999TextStyle
                                 .copyWith(
-                                    fontSize: TextSizeUtility.textSize12.sp),
+                                fontSize: TextSizeUtility.textSize12.sp),
                           ),
                           SizedBox(
                             height: 7.h,
@@ -155,8 +155,8 @@ class _VestingWalletHistoryScreenState
                             "Success",
                             style: StyleUtility.soraRegular2F3034TextStyle
                                 .copyWith(
-                                    color: ColorUtility.color20CA3B,
-                                    fontSize: TextSizeUtility.textSize12.sp),
+                                color: ColorUtility.color20CA3B,
+                                fontSize: TextSizeUtility.textSize12.sp),
                           ),
                         ],
                       ),
@@ -168,6 +168,15 @@ class _VestingWalletHistoryScreenState
           );
         },
       );
+    });
+  }
+
+  @override
+  void dispose() {
+    super.dispose();
+
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      controller.resetData();
     });
   }
 }
