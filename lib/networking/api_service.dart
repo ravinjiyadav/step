@@ -313,11 +313,6 @@ class ApiService {
     return await getRequest(path);
   }
 
-  static Future<Map> mntdeposithistory() async {
-    const String path = "/mntdeposithistory";
-    return await getRequest(path);
-  }
-
   static Future<Map> getlistofusertickets() async {
     const String path = "/getlistofusertickets";
     return await getRequest(path);
