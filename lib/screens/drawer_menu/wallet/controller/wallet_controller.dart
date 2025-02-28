@@ -2,7 +2,6 @@
 
 import 'package:get/get.dart';
 import 'package:step_app/logger/app_logger.dart';
-import 'package:step_app/models/wallet_deposit_withdraw_history_model.dart';
 import 'package:step_app/models/wallet_statistics_model.dart';
 import 'package:step_app/networking/api_end_point.dart';
 import 'package:step_app/networking/api_service.dart';
@@ -14,28 +13,23 @@ import 'package:step_app/utilities/app_strings.dart';
 import '../../../../networking/common_show_dialogs.dart';
 
 class WalletController extends GetxController {
-  String text = "0x54fee345d9d0c10b946101f758e6e3c6c4a";
-
   RxBool isLoading = false.obs;
   RxInt selectedTabIndex = 1.obs;
 
   @override
   void onInit() {
     super.onInit();
-
     getWalletStaticsApi();
-    getWalletHistoryListApi();
   }
 
   refreshPage() async {
     getWalletStaticsApi();
-    getWalletHistoryListApi();
   }
 
   Rx<WalletStatisticsModel> walletStatisticsMap = WalletStatisticsModel().obs;
 
   Future<void> getWalletStaticsApi() async {
-    // isLoading.value = true;
+    isLoading.value = true;
 
     final Map res = await ApiService.walletStatistics();
 
@@ -48,30 +42,6 @@ class WalletController extends GetxController {
 
     // InAppReviewHandler.showInAppReview();
     this.walletStatisticsMap.value = walletStatisticsMap;
-
-    isLoading.value = false;
-  }
-
-  RxList<WalletHistoryDepoWithModel> walletHistoryDepoWithList =
-      <WalletHistoryDepoWithModel>[].obs;
-
-  Future<void> getWalletHistoryListApi() async {
-    isLoading.value = true;
-
-    final Map res = await ApiService.depositwithdrwalhistory();
-
-    List<WalletHistoryDepoWithModel> walletHistoryDepoWithList =
-        <WalletHistoryDepoWithModel>[];
-
-    if (res["success"]) {
-      final List data = res["data"] ?? [];
-
-      for (Map d in data) {
-        walletHistoryDepoWithList.add(WalletHistoryDepoWithModel.fromMap(d));
-      }
-    }
-
-    this.walletHistoryDepoWithList.assignAll(walletHistoryDepoWithList);
 
     isLoading.value = false;
   }
