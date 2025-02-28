@@ -6,12 +6,10 @@ import 'package:step_app/screens/drawer_menu/wallet/controller/referral_wallet_h
 import 'package:step_app/screens/drawer_menu/wallet/controller/step_wallet_history_controller.dart';
 import 'package:step_app/screens/drawer_menu/wallet/controller/vesting_wallet_history_controller.dart';
 import 'package:step_app/screens/drawer_menu/wallet/controller/wallet_controller.dart';
-import 'package:step_app/screens/drawer_menu/wallet/screens/wallet/statics_list_view.dart';
-import 'package:step_app/screens/drawer_menu/wallet/screens/wallet/wallet_tab_view.dart';
-import 'package:step_app/screens/drawer_menu/wallet/screens/wallet/wallet_view.dart';
-import 'package:step_app/screens/drawer_menu/wallet/widgets/statics_widget.dart';
+import 'package:step_app/screens/drawer_menu/wallet/screens/wallet/widgets/statics_list_view.dart';
+import 'package:step_app/screens/drawer_menu/wallet/screens/wallet/widgets/wallet_tab_view.dart';
+import 'package:step_app/screens/drawer_menu/wallet/screens/wallet/widgets/wallet_view.dart';
 import 'package:step_app/utilities/const_funtions.dart';
-import 'package:step_app/utilities/style_utility.dart';
 import 'package:step_app/widgets/appbars/common_appbar.dart';
 import 'package:step_app/widgets/no_data_found.dart';
 

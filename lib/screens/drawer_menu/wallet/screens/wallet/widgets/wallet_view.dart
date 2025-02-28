@@ -3,7 +3,7 @@ import 'package:flutter/services.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
 import 'package:step_app/screens/drawer_menu/wallet/controller/wallet_controller.dart';
-import 'package:step_app/screens/drawer_menu/wallet/widgets/select_withdraw_wallet_view.dart';
+import 'package:step_app/screens/drawer_menu/wallet/screens/wallet/widgets/select_withdraw_wallet_view.dart';
 import 'package:step_app/user_controller/user_controller.dart';
 import 'package:step_app/utilities/app_notifier.dart';
 import 'package:step_app/utilities/app_strings.dart';

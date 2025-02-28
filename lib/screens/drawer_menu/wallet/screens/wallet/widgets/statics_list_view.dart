@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:step_app/screens/drawer_menu/wallet/controller/wallet_controller.dart';
-import 'package:step_app/screens/drawer_menu/wallet/widgets/statics_widget.dart';
+import 'package:step_app/screens/drawer_menu/wallet/screens/wallet/widgets/statics_widget.dart';
 import 'package:step_app/utilities/const_funtions.dart';
 import 'package:step_app/utilities/style_utility.dart';
 
