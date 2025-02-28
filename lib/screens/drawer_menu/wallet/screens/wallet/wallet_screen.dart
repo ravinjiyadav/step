@@ -6,6 +6,7 @@ import 'package:step_app/screens/drawer_menu/wallet/controller/referral_wallet_h
 import 'package:step_app/screens/drawer_menu/wallet/controller/step_wallet_history_controller.dart';
 import 'package:step_app/screens/drawer_menu/wallet/controller/vesting_wallet_history_controller.dart';
 import 'package:step_app/screens/drawer_menu/wallet/controller/wallet_controller.dart';
+import 'package:step_app/screens/drawer_menu/wallet/screens/wallet/statics_list_view.dart';
 import 'package:step_app/screens/drawer_menu/wallet/screens/wallet/wallet_tab_view.dart';
 import 'package:step_app/screens/drawer_menu/wallet/screens/wallet/wallet_view.dart';
 import 'package:step_app/screens/drawer_menu/wallet/widgets/statics_widget.dart';
@@ -75,72 +76,18 @@ class _WalletScreenState extends State<WalletScreen> {
                       controller: scrollController,
                       child: Padding(
                           padding: EdgeInsets.all(8.w),
-                          child: Obx(() => Column(
-                                  crossAxisAlignment: CrossAxisAlignment.start,
-                                  children: [
-                                    sizedboxheight(10),
-                                    WalletView(controller: controller),
-                                    sizedboxheight(24.h),
-                                    Text(
-                                      "Statistics",
-                                      style: StyleUtility
-                                          .soraBoldFBF8FFTextStyle
-                                          .copyWith(fontSize: 16.sp),
-                                    ),
-                                    sizedboxheight(15.h),
-                                    SingleChildScrollView(
-                                      scrollDirection: Axis.horizontal,
-                                      child: Row(
-                                        children: [
-                                          StaticsWidget(
-                                              text: controller
-                                                  .walletStatisticsMap
-                                                  .value
-                                                  .stepReward,
-                                              buttonText: "Step Rewards",
-                                              index: 1),
-                                          sizedboxWidth(5),
-                                          StaticsWidget(
-                                              text: controller
-                                                  .walletStatisticsMap
-                                                  .value
-                                                  .referralAmount,
-                                              buttonText: "Referral Rewards",
-                                              index: 2),
-                                          sizedboxWidth(5),
-                                          StaticsWidget(
-                                              text: controller
-                                                  .walletStatisticsMap
-                                                  .value
-                                                  .matchingAmount,
-                                              buttonText: "Community Rewards",
-                                              index: 3),
-                                          sizedboxWidth(5),
-                                          StaticsWidget(
-                                              text: controller
-                                                  .walletStatisticsMap
-                                                  .value
-                                                  .loyaltyEarning,
-                                              buttonText:
-                                                  "Walker Loyalty \nRewards",
-                                              index: 4),
-                                          sizedboxWidth(5),
-                                          StaticsWidget(
-                                              text: controller
-                                                  .walletStatisticsMap
-                                                  .value
-                                                  .totalWithdraw,
-                                              buttonText: "Total Withdrawals",
-                                              index: 5),
-                                          sizedboxWidth(5),
-                                        ],
-                                      ),
-                                    ),
-                                    sizedboxheight(25.h),
-                                    WalletTabView(
-                                      controller: controller,
-                                    )
-                                  ])))),
+                          child: Column(
+                              crossAxisAlignment: CrossAxisAlignment.start,
+                              children: [
+                                sizedboxheight(10),
+                                WalletView(controller: controller),
+                                sizedboxheight(24.h),
+                                StaticsListView(controller: controller),
+                                sizedboxheight(25.h),
+                                WalletTabView(
+                                  controller: controller,
+                                )
+                              ]))),
             ),
             Obx(() => controller.isLoadingMeta.value
                 ? circleProgressIndCustomDialogBehv()
