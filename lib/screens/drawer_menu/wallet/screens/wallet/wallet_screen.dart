@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
 import 'package:step_app/logger/app_logger.dart';
+import 'package:step_app/screens/drawer_menu/wallet/controller/referral_wallet_history_controller.dart';
 import 'package:step_app/screens/drawer_menu/wallet/controller/step_wallet_history_controller.dart';
 import 'package:step_app/screens/drawer_menu/wallet/controller/wallet_controller.dart';
 import 'package:step_app/screens/drawer_menu/wallet/screens/wallet/wallet_tab_view.dart';
@@ -22,6 +23,8 @@ class _WalletScreenState extends State<WalletScreen> {
   final WalletController controller = Get.find();
 
   final StepWalletHistoryController stepWalletHistoryController = Get.find();
+  final ReferralWalletHistoryController referralWalletHistoryController =
+      Get.find();
   final ScrollController scrollController = ScrollController();
 
   @override
@@ -32,8 +35,6 @@ class _WalletScreenState extends State<WalletScreen> {
       if (scrollController.position.pixels ==
               scrollController.position.maxScrollExtent &&
           !controller.isLoading.value) {
-
-
         AppLogger.logD("Fetch Next index ${controller.selectedTabIndex.value}");
 
         // Check which tab is currently active and fetch the correct data
@@ -43,7 +44,8 @@ class _WalletScreenState extends State<WalletScreen> {
             stepWalletHistoryController.fetchWithdrawHistory(); // Step History
             break;
           case 2:
-            // controller.fetchReferralHistory(); // Referral History
+            referralWalletHistoryController
+                .fetchWithdrawHistory(); // Referral History
             break;
           case 3:
             //  controller.fetchVestingHistory(); // Vesting History

@@ -3,6 +3,7 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
 import 'package:step_app/screens/drawer_menu/wallet/controller/step_wallet_history_controller.dart';
 import 'package:step_app/screens/drawer_menu/wallet/controller/wallet_controller.dart';
+import 'package:step_app/screens/drawer_menu/wallet/screens/history/referral_wallet_history_screen.dart';
 import 'package:step_app/screens/drawer_menu/wallet/screens/history/step_wallet_history_screen.dart';
 import 'package:step_app/screens/drawer_menu/wallet/screens/history/vesting_wallet_history_screen.dart';
 import 'package:step_app/utilities/color_utility.dart';
@@ -138,11 +139,9 @@ class WalletTabView extends StatelessWidget {
             ),
           ),
           controller.selectedTabIndex.value == 1
-              ? StepWalletHistoryScreen(key: ValueKey("1"))
+              ? StepWalletHistoryScreen()
               : controller.selectedTabIndex.value == 2
-                  ? StepWalletHistoryScreen(
-                      key: ValueKey("2"),
-                    )
+                  ? ReferralWalletHistoryScreen()
                   // ? Text("kg")
                   : controller.selectedTabIndex.value == 3
                       ? VestingWalletHistoryScreen()
