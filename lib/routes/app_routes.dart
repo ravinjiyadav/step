@@ -69,6 +69,7 @@ import 'package:step_app/screens/drawer_menu/ticket_raise/ticket_raise_screen.da
 import 'package:step_app/screens/drawer_menu/vesting_transfer_amount/vesting_amount_transfer_screen.dart';
 import 'package:step_app/screens/drawer_menu/wallet/screens/wallet/wallet_screen.dart';
 import 'package:step_app/screens/drawer_menu/withdraw/withdraw_screen.dart';
+import 'package:step_app/screens/enums/wallet_withdrawal_type.dart';
 import 'package:step_app/utilities/enum.dart';
 import 'package:step_app/widgets/imagepicker/image_viewer_screen.dart';
 import 'package:step_app/widgets/webview/webview_screen.dart';
@@ -416,11 +417,10 @@ class Routes {
     /////Vesting amount transfer
 
     GetPage(
-      name: RouteName.vestingAmountTransferScreen,
-      page: () => VestingAmountTransferScreen(),
-      popGesture: true,
-      binding: VestingTransferAmountBindings()
-    ),
+        name: RouteName.vestingAmountTransferScreen,
+        page: () => VestingAmountTransferScreen(),
+        popGesture: true,
+        binding: VestingTransferAmountBindings()),
   ];
 
   static Future<void> splashScreen() async {
@@ -513,8 +513,8 @@ class Routes {
     });
   }
 
-  static Future<void> withdrawScreen() async {
-    return await Get.toNamed(RouteName.withdrawScreen);
+  static Future<void> withdrawScreen(WalletWithdrawalType type) async {
+    return await Get.toNamed(RouteName.withdrawScreen, arguments: type);
   }
 
   static Future<void> stepRewardHistory() async {

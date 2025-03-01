@@ -13,7 +13,7 @@ import 'package:step_app/screens/drawer_menu/community_reward/business_expiry/bu
 import 'package:step_app/screens/drawer_menu/reward%20level/loyalty_program_detail/loyalty_program_detail_model.dart';
 import 'package:step_app/screens/drawer_menu/wallet/model/step_wallet_history_model.dart';
 import 'package:step_app/screens/drawer_menu/wallet/model/vesting_wallet_history_model.dart';
-import 'package:step_app/screens/drawer_menu/withdraw/withdrawal_time_model.dart';
+import 'package:step_app/screens/drawer_menu/withdraw/withdrawal_info_model.dart';
 import 'package:step_app/user_controller/user_controller.dart';
 import 'package:step_app/utilities/app_notifier.dart';
 import 'package:step_app/utilities/app_strings.dart';
@@ -296,6 +296,15 @@ class ApiService {
         .then((value) => VestingWalletHistoryModel.fromJson(value));
   }
 
+  static Future<WithdrawalWalletInfoModel> withdrawWalletInfo(int type) async {
+    String path = "/withdrawWalletInfo/$type";
+    return await ApiService.getRequest(path)
+        .then((value) => WithdrawalWalletInfoModel.fromJson(value));
+  }
+
+
+
+  //end
   static Future<Map> userweeklyMonthlystatistics(
       ActivityTab activityTab) async {
     String path = activityTab == ActivityTab.week
@@ -349,16 +358,25 @@ class ApiService {
     return await postRequest(path, perms: FormData.fromMap(data));
   }
 
-  static Future<Map> addWithdrawRequest(Map<String, dynamic> data) async {
-    const String path = "/addWithdrawRequest";
+  // static Future<Map> addWithdrawRequest(Map<String, dynamic> data) async {
+  //   const String path = "/addWithdrawRequest";
+  //   return await postRequest(path, perms: jsonEncode(data));
+  // }
+
+  static Future<Map> stepWithdrawRequest(Map<String, dynamic> data) async {
+    const String path = "/stepWithdrawRequest";
     return await postRequest(path, perms: jsonEncode(data));
   }
 
-  static Future<WithdrawalTimeModel> getWithdrawalTime() async {
-    String path = "/getWithdrawalTime";
-    return await ApiService.getRequest(path)
-        .then((value) => WithdrawalTimeModel.fromJson(value));
+  static Future<Map> referralWithdrawRequest(Map<String, dynamic> data) async {
+    const String path = "/referralWithdrawRequest";
+    return await postRequest(path, perms: jsonEncode(data));
   }
+
+
+
+
+
 
   static Future<Map> changepassword(Map<String, dynamic> data) async {
     const String path = "/changepassword";

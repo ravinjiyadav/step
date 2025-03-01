@@ -10,7 +10,9 @@ import 'package:step_app/widgets/no_data_found.dart';
 
 class WithdrawScreen extends StatelessWidget {
   WithdrawScreen({super.key});
+
   final WithdrawController controller = Get.find();
+
   @override
   Widget build(BuildContext context) {
     return GestureDetector(
@@ -23,23 +25,15 @@ class WithdrawScreen extends StatelessWidget {
               centerTitle: false, isBackBtnShow: true),
           body: SafeArea(
               child: Obx(() =>
-                  controller.isLoading.value || controller.isLoadingTimer.value
+                  // controller.isLoading.value || controller.isLoadingTimer.value
+                  controller.isLoading.value
                       ? circleProgressIndCustom()
                       : SingleChildScrollView(
                           child: Padding(
                               padding: EdgeInsets.symmetric(horizontal: 16.w),
-                              child: Column(
-                                  crossAxisAlignment: CrossAxisAlignment.start,
-                                  children: [
-                                    SizedBox(
-                                      height: 24.h,
-                                    ),
-                                    withdrawContainer(controller),
-                                    // SizedBox(
-                                    //   height: 24.h,
-                                    // ),
-                                    // withdrawHistory(controller.withdrawHistoryList)
-                                  ])))))),
+                              child: Container(
+                                  margin: EdgeInsets.only(top: 24.h),
+                                  child: withdrawContainer(controller))))))),
     );
   }
 }
