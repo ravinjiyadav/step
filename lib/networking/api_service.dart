@@ -273,10 +273,7 @@ class ApiService {
     return await getRequest(path);
   }
 
-  static Future<Map> walletStatistics() async {
-    const String path = "/walletStatistics";
-    return await getRequest(path);
-  }
+
 
   static Future<Map> withdrawalhistory() async {
     const String path = "/withdrawalhistory";
@@ -285,30 +282,9 @@ class ApiService {
 
 //new api
 
-  static Future<StepWalletHistoryModel> withdrawalWalletHistory(Map req) async {
-    String path = "/withdrawalWallethistory";
-    return await ApiService.postRequest(path, perms: req)
-        .then((value) => StepWalletHistoryModel.fromJson(value));
-  }
 
-  static Future<VestingWalletHistoryModel> vestingWalletHistory(Map req) async {
-    String path = "/vestingWalletHistory";
-    return await ApiService.postRequest(path, perms: req)
-        .then((value) => VestingWalletHistoryModel.fromJson(value));
-  }
 
-  static Future<WithdrawalWalletInfoModel> withdrawWalletInfo(int type) async {
-    String path = "/withdrawWalletInfo/$type";
-    return await ApiService.getRequest(path)
-        .then((value) => WithdrawalWalletInfoModel.fromJson(value));
-  }
 
-  static Future<VestingWalletReleaseHistoryModel> vestingWalletReleaseHistory(
-      Map req) async {
-    String path = "/vestingWalletReleaseHistory";
-    return await ApiService.postRequest(path, perms: req)
-        .then((value) => VestingWalletReleaseHistoryModel.fromJson(value));
-  }
 
   //end
   static Future<Map> userweeklyMonthlystatistics(
@@ -362,16 +338,6 @@ class ApiService {
   static Future<Map> generatenewticket(Map<String, dynamic> data) async {
     const String path = "/generatenewticket";
     return await postRequest(path, perms: FormData.fromMap(data));
-  }
-
-  static Future<Map> stepWithdrawRequest(Map<String, dynamic> data) async {
-    const String path = "/stepWithdrawRequest";
-    return await postRequest(path, perms: jsonEncode(data));
-  }
-
-  static Future<Map> referralWithdrawRequest(Map<String, dynamic> data) async {
-    const String path = "/referralWithdrawRequest";
-    return await postRequest(path, perms: jsonEncode(data));
   }
 
   static Future<Map> changepassword(Map<String, dynamic> data) async {

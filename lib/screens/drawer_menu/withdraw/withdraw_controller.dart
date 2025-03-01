@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:step_app/logger/app_logger.dart';
-import 'package:step_app/networking/api_service.dart';
+import 'package:step_app/networking/repository/withdraw_wallet_repository.dart';
 import 'package:step_app/networking/uitil_function.dart';
 import 'package:step_app/screens/drawer_menu/wallet/controller/wallet_controller.dart';
 import 'package:step_app/screens/drawer_menu/withdraw/withdrawal_info_model.dart';
@@ -48,7 +48,8 @@ class WithdrawController extends GetxController {
         ? 3
         : 4; // 3 for step and 4 for referral
     try {
-      await ApiService.withdrawWalletInfo(type).then((value) async {
+      await WithdrawWalletRepository.withdrawWalletInfo(type)
+          .then((value) async {
         if (value.success == true && value.data != null) {
           withdrawalInfo.value = value.data!;
 
@@ -104,7 +105,7 @@ class WithdrawController extends GetxController {
       "usd_amount": amountcontroller.text,
     };
 
-    final Map res = await ApiService.stepWithdrawRequest(rawData);
+    final Map res = await WithdrawWalletRepository.stepWithdrawRequest(rawData);
 
     if (res["success"]) {
       AppNotifier.showSuccessSnackBar(message: res["msg"] ?? "");
@@ -127,7 +128,8 @@ class WithdrawController extends GetxController {
       "usd_amount": amountcontroller.text,
     };
 
-    final Map res = await ApiService.referralWithdrawRequest(rawData);
+    final Map res =
+        await WithdrawWalletRepository.referralWithdrawRequest(rawData);
 
     if (res["success"]) {
       AppNotifier.showSuccessSnackBar(message: res["msg"] ?? "");

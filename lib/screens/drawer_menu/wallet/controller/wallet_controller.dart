@@ -5,6 +5,7 @@ import 'package:step_app/logger/app_logger.dart';
 import 'package:step_app/models/wallet_statistics_model.dart';
 import 'package:step_app/networking/api_end_point.dart';
 import 'package:step_app/networking/api_service.dart';
+import 'package:step_app/networking/repository/withdraw_wallet_repository.dart';
 import 'package:step_app/user_controller/crypto_controller.dart';
 import 'package:step_app/user_controller/encrypt_hash.dart';
 import 'package:step_app/user_controller/user_controller.dart';
@@ -31,7 +32,7 @@ class WalletController extends GetxController {
   Future<void> getWalletStaticsApi() async {
     isLoading.value = true;
 
-    final Map res = await ApiService.walletStatistics();
+    final Map res = await WithdrawWalletRepository.walletStatistics();
 
     WalletStatisticsModel walletStatisticsMap = WalletStatisticsModel();
 

@@ -1,6 +1,6 @@
 import 'package:get/get.dart';
 import 'package:step_app/logger/app_logger.dart';
-import 'package:step_app/networking/api_service.dart';
+import 'package:step_app/networking/repository/withdraw_wallet_repository.dart';
 import 'package:step_app/screens/drawer_menu/wallet/vesting_transfer_amount/vesting_wallet_release_history_model.dart';
 
 class VestingTransferAmountController extends GetxController {
@@ -23,7 +23,8 @@ class VestingTransferAmountController extends GetxController {
     };
 
     try {
-      await ApiService.vestingWalletReleaseHistory(rawData).then((value) async {
+      await WithdrawWalletRepository.vestingWalletReleaseHistory(rawData)
+          .then((value) async {
         if (value.success == true) {
           List<History> history = value.data?.history ?? [];
           if (history.isEmpty) {
