@@ -302,8 +302,6 @@ class ApiService {
         .then((value) => WithdrawalWalletInfoModel.fromJson(value));
   }
 
-
-
   //end
   static Future<Map> userweeklyMonthlystatistics(
       ActivityTab activityTab) async {
@@ -358,11 +356,6 @@ class ApiService {
     return await postRequest(path, perms: FormData.fromMap(data));
   }
 
-  // static Future<Map> addWithdrawRequest(Map<String, dynamic> data) async {
-  //   const String path = "/addWithdrawRequest";
-  //   return await postRequest(path, perms: jsonEncode(data));
-  // }
-
   static Future<Map> stepWithdrawRequest(Map<String, dynamic> data) async {
     const String path = "/stepWithdrawRequest";
     return await postRequest(path, perms: jsonEncode(data));
@@ -372,11 +365,6 @@ class ApiService {
     const String path = "/referralWithdrawRequest";
     return await postRequest(path, perms: jsonEncode(data));
   }
-
-
-
-
-
 
   static Future<Map> changepassword(Map<String, dynamic> data) async {
     const String path = "/changepassword";
@@ -430,11 +418,6 @@ class ApiService {
 
   static Future<Map> applicationstopflag(Map<String, dynamic> data) async {
     const String path = "/applicationstopflag";
-    return await postRequest(path, perms: jsonEncode(data));
-  }
-
-  static Future<Map> getEmailVerifyStatus(Map<String, dynamic> data) async {
-    const String path = "/verifyEmailStatus";
     return await postRequest(path, perms: jsonEncode(data));
   }
 
