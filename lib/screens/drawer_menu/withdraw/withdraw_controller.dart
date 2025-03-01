@@ -34,8 +34,6 @@ class WithdrawController extends GetxController {
     withdrawAddressController.text = userController.userData.value.bnbAddress;
     walletTypeController.text = "Stepmint Wallet";
 
-    // refreshPage();
-
     await getWithdrawalInfo();
   }
 
