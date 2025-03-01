@@ -5,7 +5,6 @@
 import 'package:step_app/networking/api_config.dart';
 
 class ApiEndPoint {
-
   // --------- for crypto ------------------------------
   static String encryptHashKey = "ASZFGKJKLASDHGHJ";
   static String rpcURLMumbaiTestnet = 'https://bsc-dataseed1.binance.org/';
@@ -96,4 +95,13 @@ class ApiEndPoint {
   static const notificationList = "/nnotification/getNotificationByUser";
   static const notificationRead = "/nnotification/updateNotificationByUserId";
   static const businessExpiryList = "/v2/businessExpiryList";
+
+  //wallet withdraw module
+  static const walletStatistics = "/walletStatistics";
+  static const withdrawalWallethistory = "/withdrawalWallethistory";
+  static const vestingWalletHistory = "/vestingWalletHistory";
+  static const withdrawWalletInfo = "/withdrawWalletInfo/";
+  static const stepWithdrawRequest = "/stepWithdrawRequest";
+  static const referralWithdrawRequest = "/referralWithdrawRequest";
+  static const vestingWalletReleaseHistory = "/vestingWalletReleaseHistory";
 }
