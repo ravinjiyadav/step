@@ -13,6 +13,7 @@ import 'package:step_app/screens/drawer_menu/community_reward/business_expiry/bu
 import 'package:step_app/screens/drawer_menu/reward%20level/loyalty_program_detail/loyalty_program_detail_model.dart';
 import 'package:step_app/screens/drawer_menu/wallet/model/step_wallet_history_model.dart';
 import 'package:step_app/screens/drawer_menu/wallet/model/vesting_wallet_history_model.dart';
+import 'package:step_app/screens/drawer_menu/wallet/vesting_transfer_amount/vesting_wallet_release_history_model.dart';
 import 'package:step_app/screens/drawer_menu/withdraw/withdrawal_info_model.dart';
 import 'package:step_app/user_controller/user_controller.dart';
 import 'package:step_app/utilities/app_notifier.dart';
@@ -300,6 +301,13 @@ class ApiService {
     String path = "/withdrawWalletInfo/$type";
     return await ApiService.getRequest(path)
         .then((value) => WithdrawalWalletInfoModel.fromJson(value));
+  }
+
+  static Future<VestingWalletReleaseHistoryModel> vestingWalletReleaseHistory(
+      Map req) async {
+    String path = "/vestingWalletReleaseHistory";
+    return await ApiService.postRequest(path, perms: req)
+        .then((value) => VestingWalletReleaseHistoryModel.fromJson(value));
   }
 
   //end

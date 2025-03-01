@@ -1,7 +1,7 @@
 import 'package:get/get.dart';
 import 'package:step_app/logger/app_logger.dart';
 import 'package:step_app/networking/api_service.dart';
-import 'package:step_app/screens/drawer_menu/wallet/model/vesting_wallet_history_model.dart';
+import 'package:step_app/screens/drawer_menu/wallet/vesting_transfer_amount/vesting_wallet_release_history_model.dart';
 
 class VestingTransferAmountController extends GetxController {
   RxList<History> vestingWalletHistoryList = <History>[].obs;
@@ -11,7 +11,7 @@ class VestingTransferAmountController extends GetxController {
   RxInt page = 1.obs;
   final int limit = 10;
 
-  Future<void> fetchVestingWalletHistory() async {
+  Future<void> fetchVestingWalletReleaseHistory() async {
     if (isLoading.value || !hasMore.value) return;
 
     AppLogger.logD("Fetch Next 2");
@@ -23,7 +23,7 @@ class VestingTransferAmountController extends GetxController {
     };
 
     try {
-      await ApiService.vestingWalletHistory(rawData).then((value) async {
+      await ApiService.vestingWalletReleaseHistory(rawData).then((value) async {
         if (value.success == true) {
           List<History> history = value.data?.history ?? [];
           if (history.isEmpty) {

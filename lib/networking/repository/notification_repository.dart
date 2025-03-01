@@ -14,7 +14,7 @@ class NotificationRepository {
 
   static Future<NotificationListModel> getNotificationList(Map req) async {
     String path = ApiEndPoint.notificationList;
-    return await ApiService.postRequest(path,perms: req)
+    return await ApiService.postRequest(path, perms: req)
         .then((value) => NotificationListModel.fromJson(value));
   }
 
