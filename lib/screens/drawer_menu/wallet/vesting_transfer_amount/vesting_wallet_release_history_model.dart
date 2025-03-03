@@ -13,15 +13,15 @@ class VestingWalletReleaseHistoryModel {
     status = json['status'];
     msg = json['msg'];
     epoch = json['epoch'];
-    data = json['data'] != null ? new Data.fromJson(json['data']) : null;
+    data = json['data'] != null ?  Data.fromJson(json['data']) : null;
   }
 
   Map<String, dynamic> toJson() {
-    final Map<String, dynamic> data = new Map<String, dynamic>();
-    data['success'] = this.success;
-    data['status'] = this.status;
-    data['msg'] = this.msg;
-    data['epoch'] = this.epoch;
+    final Map<String, dynamic> data =  <String, dynamic>{};
+    data['success'] = success;
+    data['status'] = status;
+    data['msg'] = msg;
+    data['epoch'] = epoch;
     if (this.data != null) {
       data['data'] = this.data!.toJson();
     }
@@ -40,16 +40,16 @@ class Data {
     if (json['history'] != null) {
       history = <History>[];
       json['history'].forEach((v) {
-        history!.add(new History.fromJson(v));
+        history!.add( History.fromJson(v));
       });
     }
   }
 
   Map<String, dynamic> toJson() {
-    final Map<String, dynamic> data = new Map<String, dynamic>();
-    data['currentPage'] = this.currentPage;
-    if (this.history != null) {
-      data['history'] = this.history!.map((v) => v.toJson()).toList();
+    final Map<String, dynamic> data = <String, dynamic>{};
+    data['currentPage'] = currentPage;
+    if (history != null) {
+      data['history'] = history!.map((v) => v.toJson()).toList();
     }
     return data;
   }
@@ -73,12 +73,12 @@ class History {
   }
 
   Map<String, dynamic> toJson() {
-    final Map<String, dynamic> data = new Map<String, dynamic>();
-    data['id'] = this.id;
-    data['userid'] = this.userid;
-    data['amount'] = this.amount;
-    data['release_date'] = this.releaseDate;
-    data['status'] = this.status;
+    final Map<String, dynamic> data =  <String, dynamic>{};
+    data['id'] = id;
+    data['userid'] = userid;
+    data['amount'] = amount;
+    data['release_date'] = releaseDate;
+    data['status'] = status;
     return data;
   }
 }
