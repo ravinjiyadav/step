@@ -101,7 +101,8 @@ class _VestingWalletHistoryScreenState
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
                           Text(
-                            "Transferred on",
+                           // "Transferred on",
+                            "Date",
                             style: StyleUtility.soraRegular999999TextStyle
                                 .copyWith(
                                 fontSize: TextSizeUtility.textSize10.sp),
@@ -123,7 +124,7 @@ class _VestingWalletHistoryScreenState
                         crossAxisAlignment: CrossAxisAlignment.center,
                         children: [
                           Text(
-                            "Amount Transferred",
+                            "Amount",
                             style: StyleUtility.soraRegular999999TextStyle
                                 .copyWith(
                                 fontSize: TextSizeUtility.textSize10.sp),

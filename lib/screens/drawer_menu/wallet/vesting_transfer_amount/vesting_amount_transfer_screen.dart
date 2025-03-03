@@ -31,33 +31,33 @@ class _VestingAmountTransferScreenState
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-        appBar: appbarOnlyTitleCenter("Vesting Wallet",
+        appBar: appbarOnlyTitleCenter("Vesting Wallet Details",
             centerTitle: false, isBackBtnShow: true),
         body: Padding(
             padding: const EdgeInsets.all(16.0),
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Container(
-                  width: getWidth(),
-                  padding: EdgeInsets.all(8.sp),
-                  decoration: BoxDecoration(
-                      border: Border(
-                    bottom: BorderSide(
-                      color: ColorUtility.color999999.withValues(alpha: 0.25),
-                      width: 1.0,
-                    ),
-                    top: BorderSide(
-                      color: ColorUtility.color999999.withValues(alpha: 0.25),
-                      width: 1.0,
-                    ),
-                  )),
-                  child: Text(
-                    "Transfer amount",
-                    textAlign: TextAlign.center,
-                    style: StyleUtility.ts16white400SoroFBF8FF,
-                  ),
-                ),
+                // Container(
+                //   width: getWidth(),
+                //   padding: EdgeInsets.all(8.sp),
+                //   decoration: BoxDecoration(
+                //       border: Border(
+                //     bottom: BorderSide(
+                //       color: ColorUtility.color999999.withValues(alpha: 0.25),
+                //       width: 1.0,
+                //     ),
+                //     top: BorderSide(
+                //       color: ColorUtility.color999999.withValues(alpha: 0.25),
+                //       width: 1.0,
+                //     ),
+                //   )),
+                //   child: Text(
+                //     "Transfer amount",
+                //     textAlign: TextAlign.center,
+                //     style: StyleUtility.ts16white400SoroFBF8FF,
+                //   ),
+                // ),
                 Expanded(
                   child: Obx(() {
                     if (controller.isLoading.value &&
@@ -114,17 +114,18 @@ class _VestingAmountTransferScreenState
                                       gradient: LinearGradient(
                                           colors: ColorUtility
                                               .borderColor30opacity)),
-                                  child: Row(
-                                    children: [
-                                      Text("Released MNT",
-                                          style: StyleUtility
-                                              .soraRegular999999TextStyle
-                                              .copyWith(
-                                                  fontSize: TextSizeUtility
-                                                      .textSize12.sp)),
-                                      Container()
-                                    ],
-                                  ),
+                                  // child: Row(
+                                  //   children: [
+                                  //     Text(
+                                  //         "Released MNT",
+                                  //         style: StyleUtility
+                                  //             .soraRegular999999TextStyle
+                                  //             .copyWith(
+                                  //                 fontSize: TextSizeUtility
+                                  //                     .textSize12.sp)),
+                                  //     Container()
+                                  //   ],
+                                  // ),
                                 ),
                                 Padding(
                                   padding: EdgeInsets.all(8.w),
@@ -164,7 +165,7 @@ class _VestingAmountTransferScreenState
                                             CrossAxisAlignment.start,
                                         children: [
                                           Text(
-                                            "Date",
+                                            "Released Date",
                                             style: StyleUtility
                                                 .soraRegular999999TextStyle
                                                 .copyWith(
