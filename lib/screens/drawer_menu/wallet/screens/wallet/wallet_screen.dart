@@ -84,7 +84,7 @@ class _WalletScreenState extends State<WalletScreen> {
 
                                 sizedboxheight(24.h),
                                 StaticsListView(controller: controller),
-                                sizedboxheight(10),
+                                sizedboxheight(25),
                                 Text(controller.walletStatisticsMap.value.termsCondition,
                                   style: StyleUtility.ts12white400Soro
                                       .copyWith(color: ColorUtility.color999999),
