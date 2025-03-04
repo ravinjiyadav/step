@@ -55,7 +55,7 @@ class SelectWithdrawWalletView extends StatelessWidget {
                 Get.back();
                 Routes.withdrawScreen(WalletWithdrawalType.stepWallet);
               },
-              title: "Step Wallet",
+              title: "StepMint Wallet",
               balance: controller.walletStatisticsMap.value.stepWalletBalance,
             ),
             SizedBox(
@@ -69,7 +69,7 @@ class SelectWithdrawWalletView extends StatelessWidget {
                   Get.back();
                   Routes.withdrawScreen(WalletWithdrawalType.referralWallet);
                 },
-                title: "Referral Wallet",
+                title: "Business Wallet ",
                 balance:
                     controller.walletStatisticsMap.value.referralWalletBalance),
             SizedBox(

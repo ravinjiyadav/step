@@ -12,6 +12,7 @@ class WalletStatisticsModel {
   String _stepWalletBalance = '0.00';
   String _referralWalletBalance = '0.00';
   String _vestingWalletBalance = '0.00';
+  String _termsCondition = '';
   WalletStatisticsModel();
 
   WalletStatisticsModel.fromMap(Map data) {
@@ -26,6 +27,7 @@ class WalletStatisticsModel {
     _stepWalletBalance = apiPeramString(data['step_wallet_balance']);
     _referralWalletBalance = apiPeramString(data['referral_wallet_balance']);
     _vestingWalletBalance = apiPeramString(data['vesting_wallet_balance']);
+    _termsCondition = apiPeramString(data['termsCondition']);
   }
 
 //  String get stepBalance => _stepBalance;
@@ -39,4 +41,5 @@ class WalletStatisticsModel {
   String get stepWalletBalance => _stepWalletBalance;
   String get referralWalletBalance => _referralWalletBalance;
   String get vestingWalletBalance => _vestingWalletBalance;
+  String get termsCondition => _termsCondition;
 }

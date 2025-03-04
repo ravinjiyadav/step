@@ -8,6 +8,7 @@ import 'package:step_app/screens/drawer_menu/wallet/screens/history/vesting_wall
 import 'package:step_app/utilities/color_utility.dart';
 import 'package:step_app/utilities/const_funtions.dart';
 import 'package:step_app/utilities/style_utility.dart';
+import 'package:step_app/utilities/text_size_utility.dart';
 
 class WalletTabView extends StatelessWidget {
   final WalletController controller;
@@ -51,7 +52,7 @@ class WalletTabView extends StatelessWidget {
                       controller.update();
                     },
                     child: Container(
-                      padding: EdgeInsets.all(8.w),
+                      padding: EdgeInsets.symmetric(horizontal: 2, vertical: 8),
                       width: 70.w,
                       alignment: Alignment.center,
                       decoration: BoxDecoration(
@@ -62,8 +63,9 @@ class WalletTabView extends StatelessWidget {
                                   colors: ColorUtility.borderButtonColor),
                           borderRadius: BorderRadius.circular(4.w)),
                       child: Text(
-                        'Step Wallet',
+                        'StepMint Wallet',
                         style: StyleUtility.ts12white400SoroFBF8FF.copyWith(
+                            fontSize: TextSizeUtility.textSize11.sp,
                             fontWeight: controller.selectedTabIndex.value == 1
                                 ? FontWeight.w600
                                 : FontWeight.w400,
@@ -82,7 +84,7 @@ class WalletTabView extends StatelessWidget {
                       controller.update();
                     },
                     child: Container(
-                      padding: EdgeInsets.all(8.w),
+                      padding: EdgeInsets.symmetric(horizontal: 2, vertical: 8),
                       alignment: Alignment.center,
                       decoration: BoxDecoration(
                           gradient: controller.selectedTabIndex.value == 2
@@ -92,8 +94,9 @@ class WalletTabView extends StatelessWidget {
                                   colors: ColorUtility.borderButtonColor),
                           borderRadius: BorderRadius.circular(4.w)),
                       child: Text(
-                        'Referral Wallet',
+                        'Business Wallet',
                         style: StyleUtility.ts12white400SoroFBF8FF.copyWith(
+                            fontSize: TextSizeUtility.textSize11.sp,
                             fontWeight: controller.selectedTabIndex.value == 2
                                 ? FontWeight.w600
                                 : FontWeight.w400,
@@ -112,7 +115,7 @@ class WalletTabView extends StatelessWidget {
                       controller.update();
                     },
                     child: Container(
-                      padding: EdgeInsets.all(8.w),
+                      padding: EdgeInsets.symmetric(horizontal: 2, vertical: 8),
                       alignment: Alignment.center,
                       decoration: BoxDecoration(
                           gradient: controller.selectedTabIndex.value == 3
@@ -124,6 +127,7 @@ class WalletTabView extends StatelessWidget {
                       child: Text(
                         'Vesting Wallet',
                         style: StyleUtility.ts12white400SoroFBF8FF.copyWith(
+                            fontSize: TextSizeUtility.textSize11.sp,
                             fontWeight: controller.selectedTabIndex.value == 3
                                 ? FontWeight.w600
                                 : FontWeight.w400,

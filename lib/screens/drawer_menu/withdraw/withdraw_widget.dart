@@ -29,7 +29,7 @@ Widget withdrawContainer(WithdrawController controller) {
         child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
           sizedboxheight(10),
           Text(
-            "${controller.walletTpe == WalletWithdrawalType.stepWallet ? "Step" :"Referral"} Withdraw",
+            "${controller.walletTpe == WalletWithdrawalType.stepWallet ? "StepMint" :"Business"} Withdraw",
             style: StyleUtility.ts24white400SoroFBF8FF,
           ),
           Text(

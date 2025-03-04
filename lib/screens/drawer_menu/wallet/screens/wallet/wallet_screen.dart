@@ -9,7 +9,9 @@ import 'package:step_app/screens/drawer_menu/wallet/controller/wallet_controller
 import 'package:step_app/screens/drawer_menu/wallet/screens/wallet/widgets/statics_list_view.dart';
 import 'package:step_app/screens/drawer_menu/wallet/screens/wallet/widgets/wallet_tab_view.dart';
 import 'package:step_app/screens/drawer_menu/wallet/screens/wallet/widgets/wallet_view.dart';
+import 'package:step_app/utilities/color_utility.dart';
 import 'package:step_app/utilities/const_funtions.dart';
+import 'package:step_app/utilities/style_utility.dart';
 import 'package:step_app/widgets/appbars/common_appbar.dart';
 import 'package:step_app/widgets/no_data_found.dart';
 
@@ -79,8 +81,14 @@ class _WalletScreenState extends State<WalletScreen> {
                               children: [
                                 sizedboxheight(10),
                                 WalletView(controller: controller),
+
                                 sizedboxheight(24.h),
                                 StaticsListView(controller: controller),
+                                sizedboxheight(10),
+                                Text(controller.walletStatisticsMap.value.termsCondition,
+                                  style: StyleUtility.ts12white400Soro
+                                      .copyWith(color: ColorUtility.color999999),
+                                ),
                                 sizedboxheight(25.h),
                                 WalletTabView(
                                   controller: controller,
