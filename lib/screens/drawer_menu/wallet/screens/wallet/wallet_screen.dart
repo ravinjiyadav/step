@@ -12,6 +12,7 @@ import 'package:step_app/screens/drawer_menu/wallet/screens/wallet/widgets/walle
 import 'package:step_app/utilities/color_utility.dart';
 import 'package:step_app/utilities/const_funtions.dart';
 import 'package:step_app/utilities/style_utility.dart';
+import 'package:step_app/utilities/text_size_utility.dart';
 import 'package:step_app/widgets/appbars/common_appbar.dart';
 import 'package:step_app/widgets/no_data_found.dart';
 
@@ -85,6 +86,16 @@ class _WalletScreenState extends State<WalletScreen> {
                                 sizedboxheight(24.h),
                                 StaticsListView(controller: controller),
                                 sizedboxheight(25),
+
+                                Text(
+                                  "Terms & Conditions ",
+                                  textAlign: TextAlign.center,
+                                  style: StyleUtility.soraRegularWhiteTextStyle.copyWith(
+                                      fontSize: TextSizeUtility.textSize14.sp,
+                                      ),
+                                ),
+                                sizedboxheight(10),
+
                                 Text(controller.walletStatisticsMap.value.termsCondition,
                                   style: StyleUtility.ts12white400Soro
                                       .copyWith(color: ColorUtility.color999999),
