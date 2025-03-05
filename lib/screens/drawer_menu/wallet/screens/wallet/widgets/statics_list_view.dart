@@ -45,7 +45,7 @@ class StaticsListView extends StatelessWidget {
               sizedboxWidth(5),
               StaticsWidget(
                 text: controller.walletStatisticsMap.value.totalWithdraw,
-                buttonText: "Total Withdrawals",
+                buttonText: "Total Withdrawn",
               ),
               sizedboxWidth(5),
             ],
