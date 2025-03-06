@@ -1,3 +1,5 @@
+// ignore_for_file: prefer_collection_literals
+
 class SignupMobileOTPModel {
   bool? success;
   int? status;
@@ -16,17 +18,17 @@ class SignupMobileOTPModel {
     if (json['data'] != null) {
       data = <Data>[];
       json['data'].forEach((v) {
-        data!.add(new Data.fromJson(v));
+        data!.add(Data.fromJson(v));
       });
     }
   }
 
   Map<String, dynamic> toJson() {
-    final Map<String, dynamic> data = new Map<String, dynamic>();
-    data['success'] = this.success;
-    data['status'] = this.status;
-    data['msg'] = this.msg;
-    data['epoch'] = this.epoch;
+    final Map<String, dynamic> data = Map<String, dynamic>();
+    data['success'] = success;
+    data['status'] = status;
+    data['msg'] = msg;
+    data['epoch'] = epoch;
     if (this.data != null) {
       data['data'] = this.data!.map((v) => v.toJson()).toList();
     }
@@ -48,10 +50,10 @@ class Data {
   }
 
   Map<String, dynamic> toJson() {
-    final Map<String, dynamic> data = new Map<String, dynamic>();
-    data['token'] = this.token;
-    data['emailVerified'] = this.emailVerified;
-    data['phoneVerified'] = this.phoneVerified;
+    final Map<String, dynamic> data = Map<String, dynamic>();
+    data['token'] = token;
+    data['emailVerified'] = emailVerified;
+    data['phoneVerified'] = phoneVerified;
     return data;
   }
 }

@@ -1,7 +1,5 @@
-import 'package:firebase_core/firebase_core.dart';
 import 'package:firebase_messaging/firebase_messaging.dart';
 import 'package:step_app/firebase/flutter_local_notification.dart';
-import 'package:step_app/firebase_options.dart';
 import 'package:step_app/logger/app_logger.dart';
 
 class FireBaseMessage{
@@ -13,13 +11,13 @@ class FireBaseMessage{
       },
     );
 
-    NotificationSettings settings =
-    await FirebaseMessaging.instance.requestPermission(
-      alert: true,
-      badge: true,
-      provisional: false,
-      sound: true,
-    );
+    // NotificationSettings settings =
+    // await FirebaseMessaging.instance.requestPermission(
+    //   alert: true,
+    //   badge: true,
+    //   provisional: false,
+    //   sound: true,
+    // );
 
     FirebaseMessaging.onMessage.listen(
           (message) async {

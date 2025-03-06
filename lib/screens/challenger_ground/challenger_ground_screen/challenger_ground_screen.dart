@@ -47,7 +47,7 @@ class _ChallengerGroundScreenState extends State<ChallengerGroundScreen>
                                       color: controller.selectedTabIndex == 0
                                           ? ColorUtility.colorFBF8FF
                                           : ColorUtility.color999999
-                                              .withOpacity(0.10),
+                                               .withValues(alpha:0.10),
                                       borderRadius: BorderRadius.circular(4.w)),
                                   child: Text(
                                     'All ',
@@ -74,7 +74,7 @@ class _ChallengerGroundScreenState extends State<ChallengerGroundScreen>
                                       color: controller.selectedTabIndex == 1
                                           ? ColorUtility.colorFBF8FF
                                           : ColorUtility.color999999
-                                              .withOpacity(0.10),
+                                               .withValues(alpha:0.10),
                                       borderRadius: BorderRadius.circular(4.w)),
                                   child: Text(
                                     'Ongoing',
@@ -101,7 +101,7 @@ class _ChallengerGroundScreenState extends State<ChallengerGroundScreen>
                                       color: controller.selectedTabIndex == 2
                                           ? ColorUtility.colorFBF8FF
                                           : ColorUtility.color999999
-                                              .withOpacity(0.10),
+                                               .withValues(alpha:0.10),
                                       borderRadius: BorderRadius.circular(4.w)),
                                   child: Text(
                                     'Joined',
@@ -128,7 +128,7 @@ class _ChallengerGroundScreenState extends State<ChallengerGroundScreen>
                                       color: controller.selectedTabIndex == 3
                                           ? ColorUtility.colorFBF8FF
                                           : ColorUtility.color999999
-                                              .withOpacity(0.10),
+                                               .withValues(alpha:0.10),
                                       borderRadius: BorderRadius.circular(4.w)),
                                   child: Text(
                                     'Completed',

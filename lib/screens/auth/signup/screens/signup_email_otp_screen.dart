@@ -1,5 +1,4 @@
 import 'dart:async';
-import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
@@ -7,6 +6,8 @@ import 'package:otp_timer_button/otp_timer_button.dart';
 import 'package:pinput/pinput.dart';
 import 'package:step_app/logger/app_logger.dart';
 import 'package:step_app/screens/auth/signup/controller/signup_email_controller.dart';
+import 'package:step_app/utilities/app_notifier.dart';
+import 'package:step_app/utilities/app_strings.dart';
 import 'package:step_app/utilities/color_utility.dart';
 import 'package:step_app/utilities/common_method.dart';
 import 'package:step_app/utilities/const_funtions.dart';
@@ -118,7 +119,7 @@ class _SignupEmailOTPScreenState extends State<SignupEmailOTPScreen> {
                                                   ),
                                                   TextSpan(
                                                       text:
-                                                          "${controller.emailController.text}",
+                                                          controller.emailController.text,
                                                       style: StyleUtility
                                                           .ts16white400SoroFBF8FF)
                                                 ]),
@@ -140,11 +141,11 @@ class _SignupEmailOTPScreenState extends State<SignupEmailOTPScreen> {
                                                     .text = pin;
                                               },
                                               onCompleted: (pin) {
-                                                printDebugCustom(
+                                                AppLogger.logD(
                                                     'onCompleted: $pin');
                                               },
                                               onChanged: (value) {
-                                                printDebugCustom(
+                                                AppLogger.logD(
                                                     'onChanged: $value');
                                               },
                                               focusedPinTheme: defaultPinTheme
@@ -178,7 +179,7 @@ class _SignupEmailOTPScreenState extends State<SignupEmailOTPScreen> {
                                                   .copyWith(
                                                       color: ColorUtility
                                                           .color999999
-                                                          .withOpacity(0.4)),
+                                                           .withValues(alpha:0.4)),
                                             ),
                                             Column(
                                               mainAxisAlignment:
@@ -198,7 +199,7 @@ class _SignupEmailOTPScreenState extends State<SignupEmailOTPScreen> {
                                                                       .enableResendEmail
                                                                   ? Colors.white
                                                                   : Colors.grey
-                                                                      .withOpacity(
+                                                                       .withValues(alpha:
                                                                           0.8))),
                                                 ),
                                               ],
@@ -208,7 +209,7 @@ class _SignupEmailOTPScreenState extends State<SignupEmailOTPScreen> {
                                               height: 100.h,
                                             ),
                                             CustomButton(
-                                              buttonText: "Continue",
+                                              buttonText: AppStrings.buttonContinue,
                                               isLoading: controller.isLoading,
                                               onTap: () {
                                                 if (controler
@@ -218,9 +219,10 @@ class _SignupEmailOTPScreenState extends State<SignupEmailOTPScreen> {
                                                   controller
                                                       .signupEmailOTPVerifyBtnClick();
                                                 } else {
-                                                  CommonMethod.showErrorMsg(
-                                                     msg:
-                                                      "Please fill Required field");
+                                                  AppNotifier.showErrorSnackBar(message:  "Please fill Required field");
+                                                  // CommonMethod.showErrorMsg(
+                                                  //    msg:
+                                                  //     "Please fill Required field");
                                                 }
                                               },
                                             ),

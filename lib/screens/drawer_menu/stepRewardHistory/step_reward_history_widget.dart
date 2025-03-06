@@ -26,7 +26,7 @@ Widget stepRewardList(StepRewardHistoryController controller) {
                     margin: EdgeInsets.only(top: 15.h),
                     decoration: BoxDecoration(
                         border:
-                            Border.all(color: Colors.white.withOpacity(0.2)),
+                            Border.all(color: Colors.white .withValues(alpha:0.2)),
                         borderRadius: BorderRadius.circular(8.0),
                         gradient: LinearGradient(
                             colors: ColorUtility.borderButtonColor)),
@@ -87,7 +87,7 @@ Widget stepRewardList(StepRewardHistoryController controller) {
                           ],
                         ),
                         Divider(
-                          color: ColorUtility.color999999.withOpacity(0.20),
+                          color: ColorUtility.color999999 .withValues(alpha:0.20),
                         ),
                         Row(
                           mainAxisAlignment: MainAxisAlignment.spaceBetween,
@@ -143,7 +143,7 @@ Widget stepRewardList(StepRewardHistoryController controller) {
                           ],
                         ),
                         Divider(
-                          color: ColorUtility.color999999.withOpacity(0.20),
+                          color: ColorUtility.color999999 .withValues(alpha:0.20),
                         ),
                       ],
                     ),

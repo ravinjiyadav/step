@@ -4,7 +4,6 @@ import 'package:get/get.dart';
 import 'package:step_app/logger/app_logger.dart';
 import 'package:step_app/screens/drawer_menu/wallet/wallet_controller.dart';
 import 'package:step_app/screens/drawer_menu/wallet/wallet_widget.dart';
-import 'package:step_app/utilities/color_utility.dart';
 import 'package:step_app/utilities/const_funtions.dart';
 import 'package:step_app/utilities/style_utility.dart';
 import 'package:step_app/widgets/appbars/common_appbar.dart';
@@ -76,10 +75,10 @@ class WalletScreen extends StatelessWidget {
                                     InkWell(
                                       onTap: () {
                                         AppLogger.logD(
-                                            "${controller.walletStatisticsMap.value.stepReward}");
+                                            controller.walletStatisticsMap.value.stepReward);
                                       },
                                       child: statics(
-                                          "${controller.walletStatisticsMap.value.stepReward}",
+                                          controller.walletStatisticsMap.value.stepReward,
                                           "Step Rewards",
                                           1),
                                     ),
@@ -89,7 +88,7 @@ class WalletScreen extends StatelessWidget {
                                         //     ? controller.walletStatisticsMap
                                         //         .value.referralAmount
                                         //     : "\$${controller.walletStatisticsMap.value.referralAmount}",
-                                        "${controller.walletStatisticsMap.value.referralAmount}",
+                                        controller.walletStatisticsMap.value.referralAmount,
                                         "Referral Rewards",
                                         2),
                                     sizedboxWidth(5),

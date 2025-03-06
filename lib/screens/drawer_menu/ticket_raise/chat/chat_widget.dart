@@ -1,5 +1,4 @@
 // ignore_for_file: prefer_const_constructors, avoid_print, prefer_const_literals_to_create_immutables
-import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_linkify/flutter_linkify.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
@@ -9,7 +8,6 @@ import 'package:step_app/routes/app_routes.dart';
 import 'package:step_app/screens/drawer_menu/ticket_raise/chat/chat_controller.dart';
 import 'package:step_app/utilities/color_utility.dart';
 import 'package:step_app/utilities/const_funtions.dart';
-import 'package:step_app/utilities/image_utility.dart';
 import 'package:step_app/utilities/style_utility.dart';
 import 'package:url_launcher/url_launcher.dart';
 
@@ -72,7 +70,7 @@ Widget messageViewBox(
                                 ColorUtility.colorC8219C,
                               ])
                             : LinearGradient(colors: [
-                                ColorUtility.color53CFD2.withOpacity(0.8),
+                                ColorUtility.color53CFD2 .withValues(alpha:0.8),
                                 ColorUtility.color5C65E1,
                               ]),
                       ),

@@ -3,7 +3,7 @@ import 'dart:async';
 import 'package:flutter/widgets.dart';
 import 'package:get/get.dart';
 import 'package:step_app/models/chat_message_model.dart';
-import 'package:step_app/networking/network_calls.dart';
+import 'package:step_app/networking/api_service.dart';
 import 'package:step_app/user_controller/user_controller.dart';
 import 'package:step_app/utilities/const_funtions.dart';
 
@@ -40,7 +40,7 @@ class ChatController extends GetxController {
       "ticket_number": ticketNumberCome.value
     };
 
-    final Map res = await NetworkCalls.getchatofusertickets(rawData);
+    final Map res = await ApiService.getchatofusertickets(rawData);
 
     List<ChatMessageModel> messageList = <ChatMessageModel>[];
 
@@ -74,7 +74,7 @@ class ChatController extends GetxController {
       "message": messageController.text.trim()
     };
 
-    final Map res = await NetworkCalls.userreplyonticket(rawData);
+    final Map res = await ApiService.userreplyonticket(rawData);
 
     if (res["success"]) {
       resetVariable();

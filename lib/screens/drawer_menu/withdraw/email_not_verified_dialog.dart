@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
 import 'package:step_app/routes/app_routes.dart';
+import 'package:step_app/utilities/app_strings.dart';
 import 'package:step_app/utilities/const_funtions.dart';
 
 import '../../../utilities/color_utility.dart';
@@ -45,7 +46,7 @@ Future<bool> showdialogEmailNotVerified() async {
                       Navigator.of(context).pop(true);
                       Routes.editProfileScreen();
                     },
-                    buttonName: 'Verify',
+                    buttonName:  AppStrings.buttonVerify,
                     btnWidth: getWidth(0.2),
                     btnHeight: getHeight(0.045),
                     btnfontsize: 12.sp,
@@ -58,7 +59,7 @@ Future<bool> showdialogEmailNotVerified() async {
                     onPressed: () {
                       Navigator.of(context).pop(false);
                     },
-                    buttonName: 'Cancel',
+                    buttonName:  AppStrings.buttonCancel,
                     btnWidth: getWidth(0.2),
                     btnHeight: getHeight(0.045),
                     btnfontsize: 12.sp,
@@ -120,7 +121,7 @@ Future<bool> showDialogPhoneNotVerified() async {
                       Navigator.of(context).pop(true);
                       Routes.editProfileScreen();
                     },
-                    buttonName: 'Verify',
+                    buttonName:  AppStrings.buttonVerify,
                     btnWidth: getWidth(0.2),
                     btnHeight: getHeight(0.045),
                     btnfontsize: 12.sp,
@@ -133,7 +134,7 @@ Future<bool> showDialogPhoneNotVerified() async {
                     onPressed: () {
                       Navigator.of(context).pop(false);
                     },
-                    buttonName: 'Cancel',
+                    buttonName:  AppStrings.buttonCancel,
                     btnWidth: getWidth(0.2),
                     btnHeight: getHeight(0.045),
                     btnfontsize: 12.sp,

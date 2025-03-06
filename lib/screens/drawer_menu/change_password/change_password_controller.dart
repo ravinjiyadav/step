@@ -2,7 +2,8 @@
 
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
-import '../../../../networking/network_calls.dart';
+import 'package:step_app/utilities/app_notifier.dart';
+import '../../../../networking/api_service.dart';
 import '../../../../utilities/common_method.dart';
 import '../../../../utilities/const_funtions.dart';
 import '../../../networking/common_show_dialogs.dart';
@@ -28,10 +29,11 @@ class ChangePasswordController extends GetxController {
       "confirm_password": cnfPasswordController.text.trim(),
     };
 
-    final Map res = await NetworkCalls.changepassword(rawData);
+    final Map res = await ApiService.changepassword(rawData);
 
     if (res["success"]) {
-      CommonMethod.showSuccessToast(msg: res["msg"] ?? "");
+      // CommonMethod.showSuccessToast(msg: res["msg"] ?? "");
+      AppNotifier.showSuccessSnackBar(message:res["msg"] ?? "" );
       resetVariable();
       // Get.back();
       // Get.back();

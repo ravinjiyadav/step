@@ -7,12 +7,12 @@ import 'package:get/get.dart';
 import 'package:step_app/models/referral_hisory_model.dart';
 import 'package:step_app/screens/drawer_menu/referralSystem/referral_system_controller.dart';
 import 'package:step_app/user_controller/user_controller.dart';
+import 'package:step_app/utilities/app_notifier.dart';
 import 'package:step_app/utilities/color_utility.dart';
 import 'package:step_app/utilities/const_funtions.dart';
 import 'package:step_app/utilities/image_utility.dart';
 import 'package:step_app/utilities/style_utility.dart';
 import 'package:step_app/utilities/text_size_utility.dart';
-import 'package:step_app/widgets/snakbar_toast.dart';
 
 Widget rowGradientContainer(textnumber, text) {
   return Container(
@@ -84,7 +84,8 @@ Widget referralLinkWidget(ReferralSystemController controller) {
                 Clipboard.setData(
                     ClipboardData(text: controller.referralLink.value));
 
-                showToast("Copied", color: Colors.green);
+                // showToast("Copied", color: Colors.green);
+                AppNotifier.showSuccessSnackBar(message: "Copied");
               },
               child: Container(
                 height: 32,
@@ -139,7 +140,8 @@ Widget referralCodeWidget(ReferralSystemController controller) {
                 Clipboard.setData(
                     ClipboardData(text: controller.referralCode.value));
 
-                showToast("Copied", color: Colors.green);
+                // showToast("Copied", color: Colors.green);
+                AppNotifier.showSuccessSnackBar(message: "Copied");
               },
               child: Container(
                 height: 32,
@@ -195,7 +197,7 @@ Widget detailsContainerReferral(ReferralSystemController controller) {
             ),
             sizedboxheight(5),
             Divider(
-              color: ColorUtility.colorFBF8FF.withOpacity(0.10),
+              color: ColorUtility.colorFBF8FF .withValues(alpha:0.10),
             ),
             sizedboxheight(5),
             Row(
@@ -220,7 +222,7 @@ Widget detailsContainerReferral(ReferralSystemController controller) {
             ),
             sizedboxheight(5),
             Divider(
-              color: ColorUtility.colorFBF8FF.withOpacity(0.10),
+              color: ColorUtility.colorFBF8FF .withValues(alpha:0.10),
             ),
             sizedboxheight(5),
             Row(
@@ -250,7 +252,7 @@ Widget detailsContainerReferral(ReferralSystemController controller) {
             ),
             sizedboxheight(5),
             Divider(
-              color: ColorUtility.colorFBF8FF.withOpacity(0.10),
+              color: ColorUtility.colorFBF8FF .withValues(alpha:0.10),
             ),
             sizedboxheight(5),
             Row(
@@ -273,7 +275,7 @@ Widget detailsContainerReferral(ReferralSystemController controller) {
             ),
             sizedboxheight(5),
             Divider(
-              color: ColorUtility.colorFBF8FF.withOpacity(0.10),
+              color: ColorUtility.colorFBF8FF .withValues(alpha:0.10),
             ),
           ],
         )),
@@ -300,7 +302,7 @@ Widget tabRowReferral(ReferralSystemController controller) {
               // color: controller.tabSelectedIndex.value == 0
               //     ? ColorUtility.colorFBF8FF // Selected color
               //     : ColorUtility.color999999
-              //         .withOpacity(0.10), // Non-selected color
+              //          .withValues(alpha:0.10), // Non-selected color
             ),
             child: Text(
               "History",
@@ -310,7 +312,7 @@ Widget tabRowReferral(ReferralSystemController controller) {
                   color: controller.tabSelectedIndex.value == 0
                       ? ColorUtility.whiteColor
                       : ColorUtility.colorDBDBDB
-                          .withOpacity(0.9)), // Non-selected text style
+                           .withValues(alpha:0.9)), // Non-selected text style
             ),
           ),
         ),
@@ -334,7 +336,7 @@ Widget tabRowReferral(ReferralSystemController controller) {
                 // color: controller.tabSelectedIndex.value == 1
                 //     ? ColorUtility.colorFBF8FF // Selected color
                 //     : ColorUtility.color999999
-                //         .withOpacity(0.10), // Non-selected color
+                //          .withValues(alpha:0.10), // Non-selected color
               ),
               child: Text(
                 "Referral User List",
@@ -343,7 +345,7 @@ Widget tabRowReferral(ReferralSystemController controller) {
                     fontWeight: FontWeight.w600,
                     color: controller.tabSelectedIndex.value == 1
                         ? ColorUtility.whiteColor
-                        : ColorUtility.colorDBDBDB.withOpacity(0.9)),
+                        : ColorUtility.colorDBDBDB .withValues(alpha:0.9)),
               )),
         ),
       ),
@@ -364,7 +366,7 @@ Widget tabViewReferralHistoryWidget(List<ReferralHistoryModel> dataList) {
         padding: EdgeInsets.all(8.0),
         margin: EdgeInsets.only(top: 20.0),
         decoration: BoxDecoration(
-            border: Border.all(color: Colors.white.withOpacity(0.2)),
+            border: Border.all(color: Colors.white .withValues(alpha:0.2)),
             borderRadius: BorderRadius.circular(8.0),
             gradient: LinearGradient(colors: ColorUtility.borderButtonColor)),
         child: Column(
@@ -421,7 +423,7 @@ Widget tabViewReferralHistoryWidget(List<ReferralHistoryModel> dataList) {
               height: 7.h,
             ),
             Divider(
-              color: ColorUtility.color999999.withOpacity(0.20),
+              color: ColorUtility.color999999 .withValues(alpha:0.20),
             ),
             Row(
               mainAxisAlignment: MainAxisAlignment.spaceBetween,
@@ -472,7 +474,7 @@ Widget tabViewReferralHistoryWidget(List<ReferralHistoryModel> dataList) {
               height: 7.h,
             ),
             Divider(
-              color: ColorUtility.color999999.withOpacity(0.20),
+              color: ColorUtility.color999999 .withValues(alpha:0.20),
             ),
             Row(
               mainAxisAlignment: MainAxisAlignment.spaceBetween,
@@ -520,7 +522,7 @@ Widget tabViewReferralHistoryWidget(List<ReferralHistoryModel> dataList) {
               height: 7.h,
             ),
             // Divider(
-            //   color: ColorUtility.color999999.withOpacity(0.20),
+            //   color: ColorUtility.color999999 .withValues(alpha:0.20),
             // ),
             // Row(
             //   mainAxisAlignment: MainAxisAlignment.spaceBetween,
@@ -565,7 +567,7 @@ Widget tabViewReferralHistoryWidget(List<ReferralHistoryModel> dataList) {
             //   ],
             // ),
             Divider(
-              color: ColorUtility.color999999.withOpacity(0.20),
+              color: ColorUtility.color999999 .withValues(alpha:0.20),
             )
           ],
         ),
@@ -587,7 +589,7 @@ Widget tabViewReferralUserWidget(List<ReferralUserModel> dataList) {
         padding: EdgeInsets.all(8.0),
         margin: EdgeInsets.only(top: 20.0),
         decoration: BoxDecoration(
-            border: Border.all(color: Colors.white.withOpacity(0.2)),
+            border: Border.all(color: Colors.white .withValues(alpha:0.2)),
             borderRadius: BorderRadius.circular(8.0),
             gradient: LinearGradient(colors: ColorUtility.borderButtonColor)),
         child: Column(
@@ -644,7 +646,7 @@ Widget tabViewReferralUserWidget(List<ReferralUserModel> dataList) {
               height: 7.h,
             ),
             Divider(
-              color: ColorUtility.color999999.withOpacity(0.20),
+              color: ColorUtility.color999999 .withValues(alpha:0.20),
             ),
             Column(
               crossAxisAlignment: CrossAxisAlignment.start,
@@ -667,7 +669,7 @@ Widget tabViewReferralUserWidget(List<ReferralUserModel> dataList) {
               ],
             ),
             Divider(
-              color: ColorUtility.color999999.withOpacity(0.20),
+              color: ColorUtility.color999999 .withValues(alpha:0.20),
             ),
             Row(
               mainAxisAlignment: MainAxisAlignment.spaceBetween,
@@ -733,7 +735,7 @@ Widget tabViewReferralUserWidget(List<ReferralUserModel> dataList) {
             //   ],
             // ),
             Divider(
-              color: ColorUtility.color999999.withOpacity(0.20),
+              color: ColorUtility.color999999 .withValues(alpha:0.20),
             )
           ],
         ),

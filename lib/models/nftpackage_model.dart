@@ -1,4 +1,4 @@
-import 'package:step_app/networking/dio_api.dart';
+import 'package:step_app/networking/api_end_point.dart';
 import 'package:step_app/networking/uitil_function.dart';
 
 class NftPackageModel {
@@ -33,7 +33,7 @@ class NftPackageModel {
 
   String get name => _name;
 
-  String get image => _image == "" ? "" : DioAPI.imageBaseURLNft + _image;
+  String get image => _image == "" ? "" : ApiEndPoint.imageBaseURLNft + _image;
 
   String get price => _price;
 

@@ -46,27 +46,27 @@ Widget messageBoxQueryTextField(
           border: OutlineInputBorder(
             borderRadius: BorderRadius.circular(4.r),
             borderSide: BorderSide(
-                color: ColorUtility.colorFBF8FF.withOpacity(0.30), width: 1),
+                color: ColorUtility.colorFBF8FF .withValues(alpha:0.30), width: 1),
           ),
           disabledBorder: OutlineInputBorder(
             borderRadius: BorderRadius.circular(10.r),
             borderSide: BorderSide(
-                color: ColorUtility.colorFBF8FF.withOpacity(0.30), width: 1),
+                color: ColorUtility.colorFBF8FF .withValues(alpha:0.30), width: 1),
           ),
           enabledBorder: OutlineInputBorder(
             borderRadius: BorderRadius.circular(4.r),
             borderSide: BorderSide(
-                color: ColorUtility.colorFBF8FF.withOpacity(0.30), width: 1),
+                color: ColorUtility.colorFBF8FF .withValues(alpha:0.30), width: 1),
           ),
           focusedBorder: OutlineInputBorder(
             borderRadius: BorderRadius.circular(4.r),
             borderSide: BorderSide(
-                color: ColorUtility.colorFBF8FF.withOpacity(0.30), width: 1),
+                color: ColorUtility.colorFBF8FF .withValues(alpha:0.30), width: 1),
           ),
           focusedErrorBorder: OutlineInputBorder(
             borderRadius: BorderRadius.circular(4.r),
             borderSide: BorderSide(
-                color: ColorUtility.colorFBF8FF.withOpacity(0.30), width: 1),
+                color: ColorUtility.colorFBF8FF .withValues(alpha:0.30), width: 1),
           ),
           errorBorder: OutlineInputBorder(
             borderRadius: BorderRadius.circular(4.r),

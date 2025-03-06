@@ -4,10 +4,12 @@ import 'dart:io';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
-import 'package:step_app/networking/dio_api.dart';
+import 'package:step_app/logger/app_logger.dart';
+import 'package:step_app/networking/api_end_point.dart';
 import 'package:step_app/user_controller/user_controller.dart';
+import 'package:step_app/utilities/app_notifier.dart';
+import 'package:step_app/utilities/app_strings.dart';
 import 'package:step_app/utilities/color_utility.dart';
-import 'package:step_app/utilities/common_method.dart';
 import 'package:step_app/utilities/const_funtions.dart';
 import 'package:step_app/utilities/style_utility.dart';
 import 'package:step_app/widgets/buttons/button.dart';
@@ -25,7 +27,7 @@ class CryptoController extends GetxController {
     Web3App wcClient = await Web3App.createInstance(
       relayUrl:
           'wss://relay.walletconnect.com', // The relay websocket URL, leave blank to use the default
-      projectId: DioAPI.projectIdWalletConnect,
+      projectId: ApiEndPoint.projectIdWalletConnect,
       metadata: const PairingMetadata(
         name: 'dApp (Requester)',
         description: 'A dapp that can request that transactions be signed',
@@ -36,7 +38,7 @@ class CryptoController extends GetxController {
 
     ConnectResponse resp1 = await wcClient.connect(requiredNamespaces: {
       'eip155': RequiredNamespace(
-        chains: ['eip155:${DioAPI.chainNo}'], // Ethereum chain
+        chains: ['eip155:${ApiEndPoint.chainNo}'], // Ethereum chain
         methods: ['eth_signTransaction'], // Requestable Methods
         events: ['eth_sendTransaction'], // Requestable Events
       )
@@ -63,8 +65,8 @@ class CryptoController extends GetxController {
     // if (session.namespaces['eip155']!.accounts.isNotEmpty) {
     //   return session.namespaces['eip155']!.accounts[0].split(':')[2]; // address
     // }
-    CommonMethod.showSuccessToast(msg: "Please Re-connect", isSuccess: false);
-
+    // CommonMethod.showSuccessToast(msg: "Please Re-connect", isSuccess: false);
+    AppNotifier.showErrorSnackBar(message: "Please Re-connect");
     return null;
   }
 
@@ -76,7 +78,7 @@ class CryptoController extends GetxController {
       if (Platform.isIOS == true && res == false) {
         showDialogDownloadMetamask();
       }
-      printDebugCustom(res);
+      AppLogger.logD(res);
     } catch (e) {
       showDialogDownloadMetamask();
     }
@@ -170,7 +172,7 @@ showDialogDownloadMetamask() {
                     "https://apps.apple.com/in/app/metamask-blockchain-wallet/id1438144202");
               }
             },
-            buttonName: 'Download Now',
+            buttonName: AppStrings.buttonDownloadNow,
             btnWidth: getWidth(0.4),
             btnHeight: getHeight(0.05),
             btnfontsize: 12.sp,

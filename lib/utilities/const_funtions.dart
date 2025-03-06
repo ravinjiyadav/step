@@ -4,18 +4,17 @@ import 'dart:convert';
 import 'dart:io';
 
 import 'package:cached_network_image/cached_network_image.dart';
-import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
 import 'package:step_app/logger/app_logger.dart';
-import 'package:step_app/networking/dio_api.dart';
+import 'package:step_app/networking/api_end_point.dart';
+import 'package:step_app/utilities/app_notifier.dart';
 import 'package:step_app/utilities/color_utility.dart';
-import 'package:step_app/utilities/graident_text.dart';
+import 'package:step_app/widgets/graident_text.dart';
 import 'package:step_app/utilities/style_utility.dart';
 import 'package:step_app/utilities/text_size_utility.dart';
-import 'package:step_app/widgets/snakbar_toast.dart';
 import 'package:url_launcher/url_launcher_string.dart';
 import 'package:device_info_plus/device_info_plus.dart';
 
@@ -58,14 +57,6 @@ double heightwithoutAppbar(context) {
 
 BorderRadius borderRadiuscircular(var radius) {
   return BorderRadius.circular(double.parse(radius.toString()));
-}
-
-printDebugCustom(dynamic text) {
-  if (kDebugMode) {
-    // print("printVk --> $text");
-
-    AppLogger.logD("printVk --> $text");
-  }
 }
 
 DecorationImage decorationAssetImage(String assetPath) {
@@ -125,9 +116,8 @@ Widget cachedNetworkImageCustom(String imgUrl,
     IconData errorIcon = Icons.error}) {
   return imgUrl == '' ||
           imgUrl == 'null' ||
-          imgUrl == DioAPI.imageBaseURLMedia ||
-          imgUrl == DioAPI.imageBaseURLProfilePic ||
-          imgUrl == DioAPI.imageBaseURLNft
+          imgUrl == ApiEndPoint.imageBaseURLProfilePic ||
+          imgUrl == ApiEndPoint.imageBaseURLNft
       ? errorImgUrl == ''
           ? Icon(
               errorIcon,
@@ -191,7 +181,7 @@ Widget titleValueRowWidget(String title, String value,
                     onTap: () {
                       Clipboard.setData(
                           ClipboardData(text: isShortView ? value : value));
-                      showToast("Text Copied");
+                      AppNotifier.showSuccessSnackBar(message: "Text Copied");
                     },
                     child: SizedBox(
                       height: getHeight(0.028),
@@ -254,7 +244,7 @@ Widget getAddreeLast4digitWidget(String fullText) {
       GestureDetector(
           onTap: () async {
             await Clipboard.setData(ClipboardData(text: fullText));
-            showToast("Copied $fullText", color: Colors.green);
+            AppNotifier.showSuccessSnackBar(message: "Copied $fullText");
           },
           child: Icon(
             Icons.copy,
@@ -265,21 +255,13 @@ Widget getAddreeLast4digitWidget(String fullText) {
   );
 }
 
-// String getAddreeLast4digit(String fullText) {
-//   if (fullText.length >= 8) {
-//     String lastFour = fullText.substring(fullText.length - 4);
-//     return lastFour;
-//   }
-//   return 'xxxx';
-// }
-
 Future<void> launchUrlMetamask(String url) async {
   try {
     if (await launchUrlString(url, mode: LaunchMode.externalApplication)) {
       await launchUrlString(url, mode: LaunchMode.externalApplication);
     }
   } catch (err) {
-    printDebugCustom('err --->$err');
+    AppLogger.logD('err --->$err');
   }
 }
 
@@ -289,7 +271,7 @@ Future<void> launchUrlBrowser(String url) async {
       await launchUrlString(url);
     }
   } catch (err) {
-    printDebugCustom('err --->$err');
+    AppLogger.logD('err --->$err');
   }
 }
 
@@ -305,8 +287,6 @@ Future<int> deviceVersionAndroid() async {
     final androidInfo = await deviceInfoPlugin.androidInfo;
     return androidInfo.version.sdkInt;
   } else {
-    // IosDeviceInfo iosInfo = await DeviceInfoPlugin().iosInfo;
-    // String version = iosInfo.systemVersion; // 13.1
     return 0;
   }
 }
@@ -319,11 +299,11 @@ Future<String> deviceNameGet() async {
 
     AndroidDeviceInfo androidInfo = await deviceInfo.androidInfo;
     deviceName = androidInfo.model;
-    printDebugCustom('Running on ${androidInfo.model}'); // e.g. "Moto G (4)"
+    AppLogger.logD('Running on ${androidInfo.model}'); // e.g. "Moto G (4)"
   } else if (Platform.isIOS) {
     IosDeviceInfo iosInfo = await deviceInfo.iosInfo;
     deviceName = iosInfo.utsname.machine;
-    printDebugCustom('Running on ${iosInfo.utsname.machine}'); // e.g. "iPod7,1"
+    AppLogger.logD('Running on ${iosInfo.utsname.machine}'); // e.g. "iPod7,1"
     // iOS-specific code
   }
 
@@ -396,7 +376,7 @@ Widget textValueOnlyForAddressCopyIconWidget(String address) {
       GestureDetector(
           onTap: () async {
             await Clipboard.setData(ClipboardData(text: address));
-            showToast("Copied $address", color: Colors.green);
+            AppNotifier.showSuccessSnackBar(message: "Copied $address");
             // copied successfully
           },
           child: Icon(

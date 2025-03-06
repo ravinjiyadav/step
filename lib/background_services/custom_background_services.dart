@@ -3,12 +3,9 @@
 import 'dart:async';
 import 'dart:io';
 import 'dart:ui';
-
 import 'package:flutter/material.dart';
 import 'package:flutter_background_service/flutter_background_service.dart';
 import 'package:flutter_local_notifications/flutter_local_notifications.dart';
-//import 'package:flutter_background_service_android/flutter_background_service_android.dart';
-import 'package:flutter_background_service_android/flutter_background_service_android.dart';
 import 'package:provider/provider.dart';
 import 'package:step_app/screens/bottomNavigation/dashboard/dashboard_screen_provider.dart';
 import 'package:step_app/background_services/navigation_service.dart';

@@ -1,6 +1,6 @@
 import 'package:get/get.dart';
 import 'package:step_app/logger/app_logger.dart';
-import 'package:step_app/networking/dio_api.dart';
+import 'package:step_app/networking/api_end_point.dart';
 import 'package:step_app/utilities/color_utility.dart';
 import 'package:step_app/utilities/enum.dart';
 import 'package:webview_flutter/webview_flutter.dart';
@@ -26,36 +26,36 @@ class WebViewScreenController extends GetxController {
     // ---- Term condition webview
     if (pageType == PageType.termcondWebview) {
       appbarTitle.value = "Terms & Conditions";
-      webviewUrl = DioAPI.termConditionUrl;
+      webviewUrl = ApiEndPoint.termConditionUrl;
     } else if (pageType == PageType.privecyPolicyWebview) {
       appbarTitle.value = "Privacy Policy";
-      webviewUrl = DioAPI.privacyPolicyUrl;
+      webviewUrl = ApiEndPoint.privacyPolicyUrl;
     } else if (pageType == PageType.howItIsWork) {
       appbarTitle.value = "How it works";
-      webviewUrl = DioAPI.howItIsWorkUrl;
+      webviewUrl = ApiEndPoint.howItIsWorkUrl;
     } else if (pageType == PageType.ticketTermCondition) {
       appbarTitle.value = "Terms & Conditions";
-      webviewUrl = DioAPI.ticketTermConditionUrl;
+      webviewUrl = ApiEndPoint.ticketTermConditionUrl;
     } else if (pageType == PageType.freeSignupTermCondition) {
       appbarTitle.value = "Terms & Conditions";
-      webviewUrl = DioAPI.freeSignupTermConditionUrl;
+      webviewUrl = ApiEndPoint.freeSignupTermConditionUrl;
     } else if (pageType == PageType.nftDetailTermConditionWebViewScreen) {
       appbarTitle.value = "Purchase Terms & Conditions";
-      webviewUrl = DioAPI.plantermsandconditions;
+      webviewUrl = ApiEndPoint.plantermsandconditions;
     }
     else if (pageType == PageType.alphaNftTermConditionWebViewScreen) {
       appbarTitle.value = "Alpha Terms & Conditions";
-      webviewUrl = DioAPI.alphaPlanTermsConditions;
+      webviewUrl = ApiEndPoint.alphaPlanTermsConditions;
     }
     //PageType.alphaNftTermConditionWebViewScreen
 
     else if (pageType == PageType.termConditionSignupWebViewScreen) {
       appbarTitle.value = "App Terms & Conditions";
-      webviewUrl = DioAPI.signupTermsAndConditionsUrl;
+      webviewUrl = ApiEndPoint.signupTermsAndConditionsUrl;
     } else {
       // default
       appbarTitle.value = "Privacy Policy";
-      webviewUrl = DioAPI.termConditionUrl;
+      webviewUrl = ApiEndPoint.termConditionUrl;
     }
 
     AppLogger.logD(webviewUrl);

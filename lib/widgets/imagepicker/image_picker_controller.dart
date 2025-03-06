@@ -10,10 +10,10 @@ import 'package:image_picker/image_picker.dart';
 import 'package:path/path.dart' as p;
 import 'package:path_provider/path_provider.dart';
 import 'package:permission_handler/permission_handler.dart';
+import 'package:step_app/utilities/app_notifier.dart';
+import 'package:step_app/utilities/app_strings.dart';
 import 'package:step_app/utilities/color_utility.dart';
-import 'package:step_app/utilities/common_method.dart';
 import 'package:step_app/utilities/const_funtions.dart';
-import 'package:step_app/utilities/snakbar.dart';
 import 'package:step_app/utilities/style_utility.dart';
 import 'package:step_app/widgets/buttons/custom_button.dart';
 import 'package:step_app/widgets/permission_handler/permission_handler.dart';
@@ -53,7 +53,8 @@ class ImagePickerController extends GetxController {
     double fileSizeInMb = getFileSizeInMB(pickedFile.path);
     if (fileSizeInMb > 8) {
      // showSnakBarBottomCustomRed('File Size must be less than 8 MB');
-      CommonMethod.showErrorMsg(msg: "File Size must be less than 8 MB");
+      // CommonMethod.showErrorMsg(msg: "File Size must be less than 8 MB");
+      AppNotifier.showErrorSnackBar(message: "File Size must be less than 8 MB");
       isLoad.value = false;
       return '';
     }
@@ -180,7 +181,8 @@ class ImagePickerController extends GetxController {
     double fileSizeInMb = getFileSizeInMB(pickedFile.path);
     if (fileSizeInMb > 8) {
      // showSnakBarBottomCustomRed('File Size must be less than 8 MB');
-      CommonMethod.showErrorMsg(msg: "File Size must be less than 8 MB");
+      // CommonMethod.showErrorMsg(msg: "File Size must be less than 8 MB");
+      AppNotifier.showErrorSnackBar(message: "File Size must be less than 8 MB");
       isLoad.value = false;
       return '';
     }
@@ -292,7 +294,8 @@ class ImagePickerController extends GetxController {
 
     if (filesizeCheckInMB != 0.0 && fileSizeInMb > filesizeCheckInMB) {
     //  showSnakBarBottomCustomRed('File Size must be less than 5 MB');
-      CommonMethod.showErrorMsg(msg: "File Size must be less than 5 MB");
+      // CommonMethod.showErrorMsg(msg: "File Size must be less than 5 MB");
+      AppNotifier.showErrorSnackBar(message: "File Size must be less than 5 MB");
       isLoad.value = false;
       return '';
     }
@@ -332,7 +335,7 @@ Future<int> showdialogImagePickerSelect({String title = 'Photo'}) async {
             mainAxisAlignment: MainAxisAlignment.center,
             children: [
               CustomButton(
-                buttonText: "Camera",
+                buttonText: AppStrings.buttonCamera,
                 width: getWidth(0.3),
                 height: 40.h,
                 onTap: () {
@@ -349,7 +352,7 @@ Future<int> showdialogImagePickerSelect({String title = 'Photo'}) async {
               //     )),
               sizedboxGetheight(0.025),
               CustomButton(
-                buttonText: "Gallery",
+                buttonText: AppStrings.buttonGallery,
                 width: getWidth(0.3),
                 height: 40.h,
                 onTap: () {

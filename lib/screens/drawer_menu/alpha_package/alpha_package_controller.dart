@@ -1,6 +1,6 @@
 import 'package:get/get.dart';
 import 'package:step_app/models/nftpackage_model.dart';
-import 'package:step_app/networking/network_calls.dart';
+import 'package:step_app/networking/api_service.dart';
 
 class AlphaPackageController extends GetxController {
   RxBool isLoading = false.obs;
@@ -18,7 +18,7 @@ class AlphaPackageController extends GetxController {
     isLoading.value = true;
 
     Map req = {"renewedFor": id};
-    final Map res = await NetworkCalls.getAlphaPackage(req);
+    final Map res = await ApiService.getAlphaPackage(req);
 
     List<NftPackageModel> alphaPackageList = <NftPackageModel>[];
 

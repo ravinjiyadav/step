@@ -9,8 +9,9 @@ import 'package:step_app/networking/uitil_function.dart';
 import 'package:step_app/routes/app_routes.dart';
 import 'package:step_app/screens/drawer_menu/wallet/wallet_controller.dart';
 import 'package:step_app/user_controller/user_controller.dart';
+import 'package:step_app/utilities/app_notifier.dart';
+import 'package:step_app/utilities/app_strings.dart';
 import 'package:step_app/utilities/color_utility.dart';
-import 'package:step_app/utilities/common_method.dart';
 import 'package:step_app/utilities/const_funtions.dart';
 import 'package:step_app/utilities/image_utility.dart';
 import 'package:step_app/utilities/style_utility.dart';
@@ -27,7 +28,7 @@ Widget stepmintBalanceWalletContainer(WalletController controller) {
     decoration: BoxDecoration(
         borderRadius: BorderRadius.circular(8.0),
         image: DecorationImage(
-            image: ExactAssetImage(ImageUtility.walletBackgroundImage),
+            image: ExactAssetImage(ImageUtility.walletBg),
             fit: BoxFit.cover)),
     child: Padding(
       padding: EdgeInsets.all(8.w),
@@ -86,9 +87,10 @@ Widget stepmintBalanceWalletContainer(WalletController controller) {
                             Clipboard.setData(ClipboardData(
                               text: userController.userData.value.bnbAddress,
                             ));
-                            CommonMethod.showSuccessToast(
-                                msg:
-                                    '${userController.userData.value.bnbAddress} Copied');
+                            // CommonMethod.showSuccessToast(
+                            //     msg:
+                            //         '${userController.userData.value.bnbAddress} Copied');
+                            AppNotifier.showSuccessSnackBar(message:'${userController.userData.value.bnbAddress} Copied');
                           },
                           child: Container(
                             width: 38.w,
@@ -363,11 +365,11 @@ Widget recentPurchase(WalletController controller) {
         decoration: BoxDecoration(
             border: Border(
           bottom: BorderSide(
-            color: ColorUtility.color999999.withOpacity(0.25),
+            color: ColorUtility.color999999 .withValues(alpha:0.25),
             width: 1.0,
           ),
           top: BorderSide(
-            color: ColorUtility.color999999.withOpacity(0.25),
+            color: ColorUtility.color999999 .withValues(alpha:0.25),
             width: 1.0,
           ),
         )),
@@ -392,7 +394,6 @@ Widget recentPurchase(WalletController controller) {
                     return Container(
                       margin: EdgeInsets.only(top: 20.0),
                       decoration: BoxDecoration(
-                        // border: Border.all(color: ColorUtility.color151515),
                         color: ColorUtility.color151515,
                         borderRadius: BorderRadius.circular(8.0),
                       ),
@@ -665,7 +666,7 @@ Future<bool> showdialogDConfirmationTransactiondialog(
               controller.amountTransfer();
               Navigator.of(context).pop(true);
             },
-            buttonName: 'Confirm',
+            buttonName: AppStrings.buttonConfirm,
             btnWidth: getWidth(0.23),
             btnHeight: getHeight(0.045),
             btnfontsize: 12.sp,
@@ -676,7 +677,7 @@ Future<bool> showdialogDConfirmationTransactiondialog(
             onPressed: () {
               Navigator.of(context).pop(false);
             },
-            buttonName: 'No',
+            buttonName: AppStrings.buttonNo,
             btnWidth: getWidth(0.23),
             btnHeight: getHeight(0.045),
             btnfontsize: 12.sp,

@@ -1,24 +1,18 @@
 // ignore_for_file: prefer_const_constructors
-import 'dart:io';
-
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
 import 'package:rate_my_app/rate_my_app.dart';
-import 'package:step_app/logger/app_logger.dart';
 import 'package:step_app/networking/common_show_dialogs.dart';
 import 'package:step_app/routes/app_routes.dart';
 import 'package:step_app/screens/drawer_menu/drawer_menu_screen/drawer_menu_controller.dart';
-import 'package:step_app/user_controller/user_controller.dart';
 import 'package:step_app/utilities/color_utility.dart';
 import 'package:step_app/utilities/common_method.dart';
 import 'package:step_app/utilities/const_funtions.dart';
 import 'package:step_app/utilities/image_utility.dart';
-import 'package:step_app/utilities/in_app_review_handler.dart';
 import 'package:step_app/utilities/style_utility.dart';
 import 'package:step_app/utilities/text_size_utility.dart';
 import 'package:step_app/widgets/appbars/common_appbar.dart';
-import 'package:step_app/widgets/dialogs/common_dialog.dart';
 import 'package:step_app/widgets/no_data_found.dart';
 import 'custom_expansion_tile.dart';
 import 'drawer_menu_widgets.dart';
@@ -202,7 +196,7 @@ class _DrawerMenuScreenState extends State<DrawerMenuScreen> {
                         title: "Community Reward",
                         image: ImageUtility.matchingBonusIcon,
                         onTap: () {
-                          Routes.matchingBonusScreen();
+                          Routes.communityRewardScreen();
                         },
                       ),
                       DrawerTileWidget(
@@ -247,38 +241,6 @@ class _DrawerMenuScreenState extends State<DrawerMenuScreen> {
                   ],
                 ),
 
-                // ExpansionTile(
-                //   tilePadding: EdgeInsets.symmetric(horizontal: 30.w),
-                //   leading: Image.asset(ImageUtility.myProfileIcon,
-                //       width: 24.w, height: 24.h),
-                //   title: Text("My Account",
-                //       style: StyleUtility.soraRegular2F3034TextStyle.copyWith(
-                //           fontSize: TextSizeUtility.textSize16.sp,
-                //           color: ColorUtility.whiteColor)),
-                //   children: [
-                //     DrawerTileWidget(
-                //       title: "My Profile",
-                //       image: ImageUtility.profileIcon,
-                //       onTap: () {
-                //         Routes.editProfileScreen();
-                //       },
-                //     ),
-                //     DrawerTileWidget(
-                //       title: "Change Password",
-                //       image: ImageUtility.changePasswordIcon,
-                //       onTap: () {
-                //         Routes.changePasswordScreen();
-                //       },
-                //     ),
-                //     DrawerTileWidget(
-                //       title: "Delete Account Request",
-                //       image: ImageUtility.deleteRequestIcon,
-                //       onTap: () {
-                //         controller.deleteAccountApi();
-                //       },
-                //     ),
-                //   ],
-                // ),
                 DrawerTileWidget(
                   title: "Wallet",
                   image: ImageUtility.walletIcon,
@@ -336,48 +298,6 @@ class _DrawerMenuScreenState extends State<DrawerMenuScreen> {
                         },
                       ),
 
-                // ExpansionTile(
-                //   tilePadding: EdgeInsets.symmetric(horizontal: 30.w),
-                //   leading: Image.asset(ImageUtility.appGuideIcon,
-                //       width: 24.w, height: 24.h),
-                //   title: Text(
-                //     "App Guide",
-                //     style: StyleUtility.soraRegular2F3034TextStyle.copyWith(
-                //         fontSize: TextSizeUtility.textSize16.sp,
-                //         color: ColorUtility.whiteColor),
-                //   ),
-                //   children: [
-                //     DrawerTileWidget(
-                //       title: "How it works",
-                //       image: ImageUtility.howToStartIcon,
-                //       onTap: () {
-                //         Routes.howItWorkScreen();
-                //       },
-                //     ),
-                //     DrawerTileWidget(
-                //       title: "Terms & Conditions",
-                //       image: ImageUtility.termConditionIcon,
-                //       onTap: () {
-                //         Routes.termConditionWebViewScreen();
-                //       },
-                //     ),
-                //     DrawerTileWidget(
-                //       title: "Privacy Policy",
-                //       image: ImageUtility.privacyPolicyIcon,
-                //       onTap: () {
-                //         Routes.privacyPolicyWebViewScreen();
-                //       },
-                //     ),
-                //     DrawerTileWidget(
-                //       title: "FAQs",
-                //       image: ImageUtility.faqIcon,
-                //       onTap: () {
-                //         Routes.faqScreen();
-                //       },
-                //     ),
-                //   ],
-                // ),
-
                 CustomExpansionTile(
                   expandedItem: _expanded,
                   leading: Image.asset(ImageUtility.appGuideIcon,
@@ -425,7 +345,7 @@ class _DrawerMenuScreenState extends State<DrawerMenuScreen> {
                   title: "Logout",
                   image: ImageUtility.logOutIcon,
                   onTap: () async {
-                  //  InAppReviewHandler.showInAppReview();
+                    //  InAppReviewHandler.showInAppReview();
                     await CommonMethod.logoutApp(context);
                   },
                 ),

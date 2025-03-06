@@ -2,12 +2,12 @@ import 'package:get/get.dart';
 import 'package:step_app/logger/app_logger.dart';
 import 'package:step_app/models/nft_package_detail_model.dart';
 import 'package:step_app/models/nftpackage_model.dart';
-import 'package:step_app/networking/dio_api.dart';
-import 'package:step_app/networking/network_calls.dart';
+import 'package:step_app/networking/api_end_point.dart';
+import 'package:step_app/networking/api_service.dart';
 import 'package:step_app/user_controller/crypto_controller.dart';
 import 'package:step_app/user_controller/encrypt_hash.dart';
 import 'package:step_app/user_controller/user_controller.dart';
-import 'package:step_app/utilities/common_method.dart';
+import 'package:step_app/utilities/app_notifier.dart';
 import 'package:step_app/utilities/const_funtions.dart';
 import 'package:step_app/utilities/enum.dart';
 import '../../../networking/common_show_dialogs.dart';
@@ -16,7 +16,6 @@ class NFTDetailController extends GetxController {
   RxBool isLoading = false.obs;
   RxBool isLoading1 = false.obs;
   Rx<NftPackageModel> nftPackageModelCome = NftPackageModel().obs;
-
 
   RxBool termCondCheckBox = false.obs;
 
@@ -36,7 +35,7 @@ class NFTDetailController extends GetxController {
     isLoading.value = true;
 
     final Map res =
-        await NetworkCalls.nftPackageDetail(nftPackageModelCome.value.id);
+        await ApiService.nftPackageDetail(nftPackageModelCome.value.id);
 
     List<NftPackageHistoryModel> packageHistoryList =
         <NftPackageHistoryModel>[];
@@ -45,7 +44,7 @@ class NFTDetailController extends GetxController {
       packageData.value =
           NftPackageDetailModel.fromMap(res["data"]["nftdetail"] ?? {});
 
-    //  termCondCheckBox.value = nftPackageModelCome.value.purchased;
+      //  termCondCheckBox.value = nftPackageModelCome.value.purchased;
       termCondCheckBox.value = packageData.value.tncchecked;
 
       final List data = res["data"]["history"] ?? [];
@@ -61,12 +60,12 @@ class NFTDetailController extends GetxController {
   }
 
   Future<void> buyBtnClick() async {
-
     int renewedId = Get.arguments?["id"] ?? 0;
 
     AppLogger.logD("renewedId is $renewedId");
     if (nftPackageModelCome.value.purchased) {
-      CommonMethod.showSuccessToast(msg: "Already Purchased");
+      // CommonMethod.showSuccessToast(msg: "Already Purchased");
+      AppNotifier.showSuccessSnackBar(message: "Already Purchased");
       return;
     }
 
@@ -80,7 +79,8 @@ class NFTDetailController extends GetxController {
 
     // bool isMetamaskLogin = await userController.isMetamaskLoginGet();
     //String buyRowPerm = '{"id":${userController.userData.value.userId},"email":"${userController.userData.value.email}","bnb_address":"${userController.userData.value.bnbAddress}","authToken":"${userController.userData.value.jwtToken}"}&nftDetailId=${nftPackageModelCome.value.id}';
-    String buyRowPerm = '{"id":${userController.userData.value.userId},"email":"${userController.userData.value.email}","bnb_address":"${userController.userData.value.bnbAddress}","authToken":"${userController.userData.value.jwtToken}"}&nftDetailId=${nftPackageModelCome.value.id}&renewedId=$renewedId';
+    String buyRowPerm =
+        '{"id":${userController.userData.value.userId},"email":"${userController.userData.value.email}","bnb_address":"${userController.userData.value.bnbAddress}","authToken":"${userController.userData.value.jwtToken}"}&nftDetailId=${nftPackageModelCome.value.id}&renewedId=$renewedId';
 
     // String depositUrl =
     //     '${DioAPI.buyNowNftBaseUrlMetamask}';
@@ -88,7 +88,7 @@ class NFTDetailController extends GetxController {
     String base64Encoded = base64StringEncode(buyRowPerm);
     // String buyUrl =
     //     '${isMetamaskLogin ? DioAPI.buyNowNftBaseUrlMetamask : DioAPI.buyNowNftBaseUrlTrustWallet}$base64Encoded';
-    String buyUrl = '${DioAPI.buyNowNftBaseUrlMetamask}$base64Encoded';
+    String buyUrl = '${ApiEndPoint.buyNowNftBaseUrlMetamask}$base64Encoded';
     AppLogger.logD("Url is   $buyUrl");
     // printDebugCustom('buyUrl--->$buyUrl');
     launchUrlMetamask(buyUrl);
@@ -101,7 +101,6 @@ class NFTDetailController extends GetxController {
     // isLoading1.value = false;
   }
 
-
   RxBool isLoadingMeta = false.obs;
 
   Future<void> connectWalletBtnClick() async {
@@ -113,26 +112,28 @@ class NFTDetailController extends GetxController {
         await cryptoPaymentController.metamaskConnect(isLoadingMeta);
 
     if (metamaskAddress == null) {
-      CommonMethod.showSuccessToast(msg: "Please Re-connect", isSuccess: false);
+      // CommonMethod.showSuccessToast(msg: "Please Re-connect", isSuccess: false);
+      AppNotifier.showErrorSnackBar(message: "Please Re-connect");
       isLoadingMeta.value = false;
       //  Get.back();
       return;
     }
 
     String encryptedHash =
-        encryptAESCryptoJS(metamaskAddress, DioAPI.encryptHashKey);
+        encryptAESCryptoJS(metamaskAddress, ApiEndPoint.encryptHashKey);
 
     isLoadingMeta.value = true;
     // final Map<String, dynamic> rawData = {"hash": encryptedHash};
     final Map<String, dynamic> rawData = {"bnb_address": metamaskAddress};
 
-    AppLogger.logD("Wallet address is ${metamaskAddress}");
-    AppLogger.logD("Wallet address encryptedHash ${encryptedHash}");
+    AppLogger.logD("Wallet address is $metamaskAddress");
+    AppLogger.logD("Wallet address encryptedHash $encryptedHash");
 
-    final Map res = await NetworkCalls.addressUpdate(rawData);
+    final Map res = await ApiService.addressUpdate(rawData);
 
     if (res["success"]) {
-      CommonMethod.showSuccessToast(msg: res["msg"] ?? "");
+      // CommonMethod.showSuccessToast(msg: res["msg"] ?? "");
+      AppNotifier.showSuccessSnackBar(message: res["msg"] ?? "");
       final UserController userController = Get.find();
       await userController.setOnConnectWallet(metamaskAddress);
     } else {
@@ -147,11 +148,12 @@ class NFTDetailController extends GetxController {
 
   Future<bool> checkTerCondition() async {
     if (termCondCheckBox.value == false) {
-      CommonMethod.showSuccessToast(
-          msg: "Please check terms & conditions before moving further", isSuccess: false);
+      // CommonMethod.showSuccessToast(
+      //     msg: "Please check terms & conditions before moving further", isSuccess: false);
+      AppNotifier.showErrorSnackBar(
+          message: "Please check terms & conditions before moving further");
       return true;
     }
     return false;
   }
-
 }

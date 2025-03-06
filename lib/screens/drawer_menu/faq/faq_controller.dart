@@ -1,6 +1,6 @@
 import 'package:get/get.dart';
 import 'package:step_app/models/faq_model.dart';
-import 'package:step_app/networking/network_calls.dart';
+import 'package:step_app/networking/api_service.dart';
 
 class FaqController extends GetxController {
   RxBool isLoading = false.obs;
@@ -17,7 +17,7 @@ class FaqController extends GetxController {
   Future<void> getFaqListApi() async {
     isLoading.value = true;
 
-    final Map res = await NetworkCalls.getFAQslist();
+    final Map res = await ApiService.getFAQslist();
 
     List<FaqModel> faqList = <FaqModel>[];
 

@@ -1,3 +1,5 @@
+// ignore_for_file: deprecated_member_use
+
 import 'dart:io';
 import 'dart:typed_data';
 import 'package:flutter/material.dart';
@@ -7,8 +9,9 @@ import 'package:get/get.dart';
 import 'package:path_provider/path_provider.dart';
 import 'package:screenshot/screenshot.dart';
 import 'package:share_plus/share_plus.dart';
+import 'package:step_app/utilities/app_notifier.dart';
+import 'package:step_app/utilities/app_strings.dart';
 import 'package:step_app/utilities/color_utility.dart';
-import 'package:step_app/utilities/common_method.dart';
 import 'package:step_app/utilities/const_funtions.dart';
 import 'package:step_app/utilities/style_utility.dart';
 import 'package:step_app/widgets/buttons/button.dart';
@@ -38,8 +41,9 @@ class ScreenShotCaptureController extends GetxController {
         Future.delayed(const Duration(milliseconds: 50));
         isLoading.value = false;
         if (screenShotFile.value.path == "") {
-          CommonMethod.showSuccessToast(
-              msg: "Please Try Again!", isSuccess: false);
+          // CommonMethod.showSuccessToast(
+          //     msg: "Please Try Again!", isSuccess: false);
+          AppNotifier.showErrorSnackBar(message: "Please Try Again!");
           isLoading.value = false;
           return;
         }
@@ -95,13 +99,12 @@ Future<int> showdialogScreenShot(Rx<File> screenShotFile) async {
           child: Obx(() => Image.file(screenShotFile.value)),
         ),
         actionsAlignment: MainAxisAlignment.spaceBetween,
-
         actions: <Widget>[
           Button(
             onPressed: () {
               Navigator.of(context).pop(1);
             },
-            buttonName: 'Share',
+            buttonName: AppStrings.buttonShare,
             btnHeight: 35.h,
             btnWidth: 103.w,
             // btnWidth: getWidth(0.28),
@@ -113,8 +116,8 @@ Future<int> showdialogScreenShot(Rx<File> screenShotFile) async {
             onPressed: () {
               Navigator.of(context).pop(2);
             },
-            buttonName: 'Discard',
-             btnHeight: 35.h,
+            buttonName: AppStrings.buttonDiscard,
+            btnHeight: 35.h,
             btnWidth: 103.w,
             // btnWidth: getWidth(0.28),
             // btnHeight: getHeight(0.045),

@@ -1,4 +1,4 @@
-import 'package:step_app/networking/dio_api.dart';
+import 'package:step_app/networking/api_end_point.dart';
 import 'package:step_app/networking/uitil_function.dart';
 
 class LeaderBoardModel {
@@ -24,7 +24,7 @@ class LeaderBoardModel {
   String get firstName => _firstName;
   String get lastName => _lastName;
   String get profilePic =>
-      _profilePic == "" ? "" : DioAPI.imageBaseURLProfilePic + _profilePic;
+      _profilePic == "" ? "" : ApiEndPoint.imageBaseURLProfilePic + _profilePic;
   String get name => "$firstName $lastName";
   String get bnbAddress => _bnbAddress;
   String get totalSteps => _totalSteps;

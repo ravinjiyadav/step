@@ -1,6 +1,6 @@
 import 'package:get/get.dart';
 import 'package:step_app/models/nftpackage_model.dart';
-import 'package:step_app/networking/network_calls.dart';
+import 'package:step_app/networking/api_service.dart';
 
 class NftPackagesController extends GetxController {
   RxBool isLoading = false.obs;
@@ -23,7 +23,7 @@ class NftPackagesController extends GetxController {
   Future<void> getNftPackageListApi() async {
     isLoading.value = true;
 
-    final Map res = await NetworkCalls.displayallsubscriptionplanforuser();
+    final Map res = await ApiService.displayallsubscriptionplanforuser();
 
     List<NftPackageModel> packageListBasic = <NftPackageModel>[];
     List<NftPackageModel> alphaPlan = <NftPackageModel>[];
@@ -44,7 +44,7 @@ class NftPackagesController extends GetxController {
 
     this.packageListBasic.assignAll(packageListBasic);
 
-    this.packageListAlpha.assignAll(alphaPlan);
+    packageListAlpha.assignAll(alphaPlan);
 
     isLoading.value = false;
   }

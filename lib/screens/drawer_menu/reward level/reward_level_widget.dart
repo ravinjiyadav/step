@@ -4,6 +4,7 @@ import 'package:get/get_state_manager/src/rx_flutter/rx_obx_widget.dart';
 import 'package:step_app/models/reward_level_model.dart';
 import 'package:step_app/routes/app_routes.dart';
 import 'package:step_app/screens/drawer_menu/reward%20level/reward_level_controller.dart';
+import 'package:step_app/utilities/app_strings.dart';
 import 'package:step_app/utilities/color_utility.dart';
 import 'package:step_app/utilities/style_utility.dart';
 import 'package:step_app/utilities/text_size_utility.dart';
@@ -23,7 +24,7 @@ Widget rewardLevelListview(RewardlevelController controller) {
                   padding: const EdgeInsets.all(8.0),
                   margin: EdgeInsets.only(top: 10.0, left: 16.w, right: 16.w),
                   decoration: BoxDecoration(
-                      border: Border.all(color: Colors.white.withOpacity(0.2)),
+                      border: Border.all(color: Colors.white .withValues(alpha:0.2)),
                       borderRadius: BorderRadius.circular(8.0),
                       gradient: LinearGradient(
                           colors: ColorUtility.borderButtonColor)),
@@ -83,7 +84,7 @@ Widget rewardLevelListview(RewardlevelController controller) {
                         ],
                       ),
                       Divider(
-                        color: ColorUtility.color999999.withOpacity(0.20),
+                        color: ColorUtility.color999999 .withValues(alpha:0.20),
                       ),
                       Row(
                         mainAxisAlignment: MainAxisAlignment.spaceBetween,
@@ -144,7 +145,7 @@ Widget rewardLevelListview(RewardlevelController controller) {
                         ],
                       ),
                       Divider(
-                        color: ColorUtility.color999999.withOpacity(0.20),
+                        color: ColorUtility.color999999 .withValues(alpha:0.20),
                       ),
                       Row(
                         mainAxisAlignment: MainAxisAlignment.spaceBetween,
@@ -174,7 +175,7 @@ Widget rewardLevelListview(RewardlevelController controller) {
                             ],
                           ),
                           CustomButton(
-                            buttonText: "View Detail",
+                            buttonText: AppStrings.buttonViewDetail,
                             onTap: () {
                               Routes.loyaltyProgramDetailScreen(data.date);
                             },
@@ -206,7 +207,7 @@ Widget rewardLevelListview(RewardlevelController controller) {
                         ],
                       ),
                       Divider(
-                        color: ColorUtility.color999999.withOpacity(0.20),
+                        color: ColorUtility.color999999 .withValues(alpha:0.20),
                       )
                     ],
                   ),

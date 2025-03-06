@@ -49,7 +49,7 @@ import '../../../utilities/style_utility.dart';
 //                 ),
 //                 sizedboxheight(10),
 //                 Divider(
-//                   color: ColorUtility.color999999.withOpacity(0.20),
+//                   color: ColorUtility.color999999 .withValues(alpha:0.20),
 //                 ),
 //               ],
 //             ),
@@ -139,7 +139,7 @@ Future<bool> showdialogLdpQrCodeViewNew(
                 // ),
                 sizedboxheight(10),
                 Divider(
-                  color: ColorUtility.color999999.withOpacity(0.20),
+                  color: ColorUtility.color999999 .withValues(alpha:0.20),
                 ),
               ],
             ),

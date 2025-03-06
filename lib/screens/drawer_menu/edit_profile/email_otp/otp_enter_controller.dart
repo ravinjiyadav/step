@@ -1,8 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
+import 'package:step_app/utilities/app_notifier.dart';
 import '../../../../networking/common_show_dialogs.dart';
-import '../../../../networking/network_calls.dart';
-import '../../../../utilities/common_method.dart';
+import '../../../../networking/api_service.dart';
 import '../../../../utilities/const_funtions.dart';
 
 class OtpEnterForEmailVerifyController extends GetxController {
@@ -34,15 +34,16 @@ class OtpEnterForEmailVerifyController extends GetxController {
       "otp": otpController.text.trim(),
     };
 
-    final Map res = await NetworkCalls.verifyEmailAndOtp(rawData);
+    final Map res = await ApiService.verifyEmailAndOtp(rawData);
 
     if (res["success"]) {
-      CommonMethod.showSuccessToast(msg: res["msg"]);
+      // CommonMethod.showSuccessToast(msg: res["msg"]);
+      AppNotifier.showSuccessSnackBar(message: res["msg"]);
       // --------- do logout or update email and jwt token in local storage---
 
-      Navigator.pop(Get.context!,true);
+      Navigator.pop(Get.context!, true);
 
-     // await CommonMethod.logoutApp(Get.context!, isLogoutDialogShow: false);
+      // await CommonMethod.logoutApp(Get.context!, isLogoutDialogShow: false);
 
       // GlobalController globalController = Get.find();
       // bool isUserDataUpdated =
@@ -73,10 +74,11 @@ class OtpEnterForEmailVerifyController extends GetxController {
       "email": emailEnterByUser.value,
     };
 
-    final Map res = await NetworkCalls.sendEmailOtp(rawData);
+    final Map res = await ApiService.sendEmailOtp(rawData);
 
     if (res["success"]) {
-      CommonMethod.showSuccessToast(msg: "OTP Resent");
+      // CommonMethod.showSuccessToast(msg: "OTP Resent");
+      AppNotifier.showSuccessSnackBar(message: "OTP Resent");
     } else {
       showdialogApiError(res["msg"]);
     }

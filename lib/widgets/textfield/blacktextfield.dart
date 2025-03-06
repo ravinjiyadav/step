@@ -92,8 +92,6 @@ class BlacktextField extends StatelessWidget {
           child: Focus(
             onFocusChange: onFocusChange,
             child: TextFormField(
-              // readOnly: readonly ,
-
               maxLength: maxLength,
               enabled: isEnable ?? true,
               obscureText: passwordObscure ?? false,
@@ -128,7 +126,7 @@ class BlacktextField extends StatelessWidget {
                   borderSide: BorderSide(
                     width: 1,
                     color: borderColor ??
-                        ColorUtility.color999999.withOpacity(0.25),
+                        ColorUtility.color999999 .withValues(alpha:0.25),
                   ),
                 ),
                 disabledBorder: OutlineInputBorder(
@@ -136,7 +134,7 @@ class BlacktextField extends StatelessWidget {
                   borderSide: BorderSide(
                     width: 1,
                     color: disabledBorderColor ??
-                        ColorUtility.color999999.withOpacity(0.25),
+                        ColorUtility.color999999 .withValues(alpha:0.25),
                   ),
                 ),
                 enabledBorder: OutlineInputBorder(
@@ -144,7 +142,7 @@ class BlacktextField extends StatelessWidget {
                   borderSide: BorderSide(
                     width: 1,
                     color: enabledBorderColor ??
-                        ColorUtility.color999999.withOpacity(0.25),
+                        ColorUtility.color999999 .withValues(alpha:0.25),
                   ),
                 ),
                 focusedBorder: OutlineInputBorder(
@@ -153,14 +151,14 @@ class BlacktextField extends StatelessWidget {
                     width: 1,
                     color: focusedBorderColor ??
                         ColorUtility.color999999
-                            .withOpacity(0.25), // focused color
+                             .withValues(alpha:0.25), // focused color
                   ),
                 ),
                 focusedErrorBorder: OutlineInputBorder(
                   borderRadius: borderRadius ?? BorderRadius.circular(8.r),
                   borderSide: BorderSide(
                     width: 1,
-                    color: ColorUtility.color999999.withOpacity(0.25),
+                    color: ColorUtility.color999999 .withValues(alpha:0.25),
                   ),
                 ),
                 errorBorder: OutlineInputBorder(
@@ -187,7 +185,7 @@ class BlacktextField extends StatelessWidget {
                               child: Icon(
                                 Icons.visibility_outlined,
                                 color:
-                                    ColorUtility.color737373.withOpacity(0.50),
+                                    ColorUtility.color737373 .withValues(alpha:0.50),
                                 weight: 1.0,
                               ),
                             ),
@@ -199,7 +197,7 @@ class BlacktextField extends StatelessWidget {
                               child: Icon(
                                 Icons.visibility_off_outlined,
                                 color:
-                                    ColorUtility.color737373.withOpacity(0.50),
+                                    ColorUtility.color737373 .withValues(alpha:0.50),
                                 weight: 1.0,
                               ),
                             ),

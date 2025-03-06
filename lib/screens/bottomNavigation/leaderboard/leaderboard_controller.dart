@@ -1,6 +1,6 @@
 import 'package:get/get.dart';
 import 'package:step_app/models/leaderboard_model.dart';
-import 'package:step_app/networking/network_calls.dart';
+import 'package:step_app/networking/api_service.dart';
 
 class LeaderBoardController extends GetxController {
   RxBool isLoading = false.obs;
@@ -20,7 +20,7 @@ class LeaderBoardController extends GetxController {
   Future<void> getLeaderBoardListApi() async {
     isLoading.value = true;
 
-    final Map res = await NetworkCalls.getleaderboard();
+    final Map res = await ApiService.getleaderboard();
 
     List<LeaderBoardModel> leaderboardList = <LeaderBoardModel>[];
 

@@ -1,22 +1,20 @@
+// ignore_for_file: deprecated_member_use
+
 import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
-import 'package:step_app/logger/app_logger.dart';
-import 'package:step_app/routes/app_routes.dart';
 import 'package:step_app/routes/route_name.dart';
-import 'package:step_app/screens/auth/signup/controller/sign_up_controller.dart';
 import 'package:step_app/screens/auth/signup/controller/signup_email_controller.dart';
+import 'package:step_app/utilities/app_strings.dart';
 import 'package:step_app/utilities/color_utility.dart';
 import 'package:step_app/utilities/common_method.dart';
 import 'package:step_app/utilities/const_funtions.dart';
 import 'package:step_app/utilities/image_utility.dart';
 import 'package:step_app/utilities/style_utility.dart';
-import 'package:step_app/widgets/appbars/common_appbar.dart';
 import 'package:step_app/widgets/buttons/custom_button.dart';
 import 'package:step_app/widgets/dialogs.dart';
-import 'package:step_app/widgets/snakbar_toast.dart';
 import 'package:step_app/widgets/textfield/blacktextfield.dart';
 import 'package:step_app/widgets/textfield/validations_field.dart';
 
@@ -108,7 +106,8 @@ class SignupEmailScreen extends StatelessWidget {
                                         Align(
                                           alignment: Alignment.bottomCenter,
                                           child: CustomButton(
-                                            buttonText: "Continue",
+                                            buttonText:
+                                                AppStrings.buttonContinue,
                                             isLoading: controller.isLoading,
                                             onTap: () {
                                               if (controller

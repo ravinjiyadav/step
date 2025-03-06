@@ -9,7 +9,7 @@ import 'package:pedometer/pedometer.dart';
 import 'package:permission_handler/permission_handler.dart';
 import 'package:step_app/helper/database_helper.dart';
 import 'package:step_app/logger/app_logger.dart';
-import 'package:step_app/networking/network_calls.dart';
+import 'package:step_app/networking/api_service.dart';
 import 'package:step_app/screens/bottomNavigation/dashboard/model/start_walk_model.dart';
 import 'package:step_app/screens/bottomNavigation/dashboard/model/verify_user_time_model.dart';
 import 'package:step_app/user_controller/user_controller.dart';
@@ -195,7 +195,7 @@ class DashBoardScreenProvider extends ChangeNotifier {
       type = "android";
     }
 
-    await NetworkCalls.dashboardDataApi(queryParameter: {
+    await ApiService.dashboardDataApi(queryParameter: {
       "epoch": epochTime,
       "timezone": dateTime.timeZoneOffset.inMinutes,
       "type": type
@@ -266,7 +266,7 @@ class DashBoardScreenProvider extends ChangeNotifier {
     startWalkModel = StartWalkModel();
     startTime = DateTime.now();
 
-    await NetworkCalls.startWalkApi().then((value) {
+    await ApiService.startWalkApi().then((value) {
       if (value.success == true) {
         startWalkModel = value;
 
@@ -294,7 +294,7 @@ class DashBoardScreenProvider extends ChangeNotifier {
     List<Map<String, dynamic>> getRecord =
         await databaseHelper.getRecordsForToday();
 
-    await NetworkCalls.updatestepcount({
+    await ApiService.updatestepcount({
       "walkId": walkId,
       "deviceName": deviceName,
       "totalSteps": totalSteps,
@@ -330,7 +330,7 @@ class DashBoardScreenProvider extends ChangeNotifier {
     List<Map<String, dynamic>> getRecord =
         await databaseHelper.getRecordsForToday();
 
-    await NetworkCalls.syncfinalstepcount({
+    await ApiService.syncfinalstepcount({
       "walkId": walkId,
       "deviceName": deviceName,
       "totalSteps": totalSteps,
@@ -589,7 +589,7 @@ class DashBoardScreenProvider extends ChangeNotifier {
     } else {
       type = "android";
     }
-    await NetworkCalls.verifyTimeApi({
+    await ApiService.verifyTimeApi({
       "timezone": dateTime.timeZoneOffset.inMinutes,
       "epoch": epochTime,
       "type": type

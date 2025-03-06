@@ -1,13 +1,13 @@
-// ignore_for_file: avoid_print
-import 'package:flutter/cupertino.dart';
+// ignore_for_file: avoid_print, unrelated_type_equality_checks
 import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter/widgets.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
 import 'package:step_app/logger/app_logger.dart';
 import 'package:step_app/routes/app_routes.dart';
 import 'package:step_app/screens/auth/signup/controller/sign_up_controller.dart';
+import 'package:step_app/utilities/app_notifier.dart';
+import 'package:step_app/utilities/app_strings.dart';
 import 'package:step_app/utilities/color_utility.dart';
 import 'package:step_app/utilities/common_method.dart';
 import 'package:step_app/utilities/const_funtions.dart';
@@ -18,7 +18,6 @@ import 'package:step_app/widgets/appbars/common_appbar.dart';
 import 'package:step_app/widgets/buttons/button.dart';
 import 'package:step_app/widgets/buttons/custom_button.dart';
 import 'package:step_app/widgets/checkbox.dart';
-import 'package:step_app/widgets/snakbar_toast.dart';
 import 'package:step_app/widgets/textfield/blacktextfield.dart';
 import 'package:step_app/widgets/textfield/validations_field.dart';
 
@@ -135,7 +134,7 @@ class _SignUpScreenState extends State<SignUpScreen> {
                       Text(
                         "The password should contain 1 Special character, 1 Uppercase Letter, at least 8 characters, at least 1 number",
                         style: StyleUtility.soraRegular2F3034TextStyle.copyWith(
-                            color: ColorUtility.colorE8E8E8.withOpacity(0.7)),
+                            color: ColorUtility.colorE8E8E8 .withValues(alpha:0.7)),
                       ),
                       sizedboxheight(10.h),
 
@@ -298,13 +297,14 @@ class _SignUpScreenState extends State<SignUpScreen> {
 
 Widget signupBtn(SignUpController controller, formKey) {
   return CustomButton(
-    buttonText: "Continue",
+    buttonText: AppStrings.buttonContinue,
     isLoading: controller.isLoading,
     onTap: () {
       if (formKey.currentState!.validate()) {
         if (controller.termCondCheckBox == false) {
-          showToast(
-              "Please check terms & conditions and Privacy Policy before moving further.");
+          AppNotifier.showErrorSnackBar(message: "Please check terms & conditions and Privacy Policy before moving further.");
+          // showToast(
+          //     "Please check terms & conditions and Privacy Policy before moving further.");
         } else if (controller.referralController.text.isEmpty) {
           showDialogForWithoutReferral(controller);
         } else if (controller.referralController.text.isNotEmpty) {
@@ -349,7 +349,7 @@ Future<bool> showDialogForWithoutReferral(SignUpController controller) async {
               Navigator.of(context).pop(true);
               controller.signupBtnClick();
             },
-            buttonName: 'Proceed',
+            buttonName: AppStrings.buttonProceed,
             btnWidth: getWidth(0.23),
             btnHeight: getHeight(0.045),
             btnfontsize: 12.sp,
@@ -360,7 +360,7 @@ Future<bool> showDialogForWithoutReferral(SignUpController controller) async {
             onPressed: () {
               Navigator.of(context).pop(false);
             },
-            buttonName: "Cancel ",
+            buttonName: AppStrings.buttonCancel,
             btnWidth: getWidth(0.23),
             btnHeight: getHeight(0.045),
             btnfontsize: 12.sp,

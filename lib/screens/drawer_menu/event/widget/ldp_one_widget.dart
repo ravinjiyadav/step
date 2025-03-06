@@ -3,6 +3,7 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get_state_manager/src/rx_flutter/rx_obx_widget.dart';
 import 'package:step_app/screens/bottomNavigation/ldp_module/ldp_qrcode_showing_dialog.dart';
 import 'package:step_app/screens/drawer_menu/event/event_controller.dart';
+import 'package:step_app/utilities/app_strings.dart';
 import 'package:step_app/utilities/const_funtions.dart';
 import 'package:step_app/widgets/buttons/button.dart';
 import 'package:step_app/widgets/no_data_found.dart';
@@ -29,7 +30,7 @@ class LDPOneWidget extends StatelessWidget {
                           controller.ldpOneQualifyUserModel.value.qrCode,controller.ldpOneQualifyUserModel.value.qrGenratedDate
                         );
                       },
-                      buttonName: 'Get QR Code',
+                      buttonName: AppStrings.buttonGetQRCode,
                       // btnWidth: 105.w,
                       // btnHeight: 35.h,
                       // btnfontsize: 11.5.sp,

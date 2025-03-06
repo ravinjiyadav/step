@@ -1,8 +1,5 @@
 // ignore_for_file: prefer_const_constructors
-import 'dart:io';
 
-import 'package:firebase_analytics/firebase_analytics.dart';
-import 'package:firebase_analytics/observer.dart';
 import 'package:firebase_core/firebase_core.dart';
 import 'package:firebase_messaging/firebase_messaging.dart';
 import 'package:flutter/material.dart';
@@ -16,15 +13,12 @@ import 'package:step_app/networking/connectivity_plus/connectivity_plus_controll
 import 'package:step_app/routes/app_routes.dart';
 import 'package:provider/provider.dart';
 import 'package:step_app/routes/route_name.dart';
-import 'package:step_app/screens/auth/authSelection/auth_selection%20_screen.dart';
 import 'package:step_app/screens/bottomNavigation/dashboard/dashboard_screen_provider.dart';
 import 'package:step_app/background_services/navigation_service.dart';
 import 'package:step_app/background_services/custom_background_services.dart';
-import 'package:step_app/screens/bottomNavigation/notification/list/notification_list_screen.dart';
 import 'package:step_app/user_controller/global_controller.dart';
 import 'package:step_app/user_controller/user_controller.dart';
 import 'package:step_app/utilities/shared_preference.dart';
-
 import 'firebase/flutter_local_notification.dart';
 import 'firebase_options.dart';
 
@@ -39,9 +33,9 @@ void main() async {
   FireBaseMessage.initFirebase();
   LocalNotificationService.initialize();
 
-  FirebaseAnalytics analytics = FirebaseAnalytics.instance;
-  FirebaseAnalyticsObserver observer =
-  FirebaseAnalyticsObserver(analytics: analytics);
+  // FirebaseAnalytics analytics = FirebaseAnalytics.instance;
+  // FirebaseAnalyticsObserver observer =
+  // FirebaseAnalyticsObserver(analytics: analytics);
 
 
   await SystemChrome.setPreferredOrientations([DeviceOrientation.portraitUp]);
@@ -90,7 +84,7 @@ class _MyAppState extends State<MyApp> {
 
   prefcall() async {
     await Preference().instance();
-    var fcmToken;
+    String? fcmToken;
     try{
       fcmToken  = await FirebaseMessaging.instance.getToken();
 

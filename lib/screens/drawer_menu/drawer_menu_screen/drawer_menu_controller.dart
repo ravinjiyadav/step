@@ -1,9 +1,7 @@
-import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:in_app_review/in_app_review.dart';
-import 'package:step_app/logger/app_logger.dart';
-import 'package:step_app/networking/dio_api.dart';
-import 'package:step_app/networking/network_calls.dart';
+import 'package:step_app/networking/api_end_point.dart';
+import 'package:step_app/networking/api_service.dart';
 import 'package:step_app/routes/app_routes.dart';
 import 'package:step_app/screens/drawer_menu/drawer_menu_screen/check_free_user_model.dart';
 import 'package:step_app/user_controller/user_controller.dart';
@@ -35,7 +33,7 @@ class DrawerMenuController extends GetxController {
 // web view
     final UserController userController = Get.find();
     String deleteUrl =
-        '${DioAPI.deleteUserBaseUrl}{"id":${userController.userData.value.userId},"email":"${userController.userData.value.email}","bnb_address":"${userController.userData.value.bnbAddress}","authToken":"${userController.userData.value.jwtToken}"}';
+        '${ApiEndPoint.deleteUserBaseUrl}{"id":${userController.userData.value.userId},"email":"${userController.userData.value.email}","bnb_address":"${userController.userData.value.bnbAddress}","authToken":"${userController.userData.value.jwtToken}"}';
     isLoading.value = false;
     await launchUrlBrowser(deleteUrl);
 // -------------
@@ -82,7 +80,7 @@ class DrawerMenuController extends GetxController {
   helpSupportClick() async {
     CommonMethod.showLoadingDialog(Get.context!);
 
-    await NetworkCalls.checkFreeUser().then((value) async {
+    await ApiService.checkFreeUser().then((value) async {
       Get.back();
       if (value.success == true) {
         checkFreeSignUpModel = value;
@@ -96,7 +94,7 @@ class DrawerMenuController extends GetxController {
         await showdialogApiError(value.msg ?? "");
       }
     }).onError((error, stackTrace) async {
-      await showdialogApiError(error.toString() ?? "");
+      await showdialogApiError(error.toString());
       Get.back();
     });
   }

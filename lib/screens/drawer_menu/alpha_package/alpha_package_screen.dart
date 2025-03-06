@@ -4,6 +4,7 @@ import 'package:get/get.dart';
 import 'package:step_app/models/nftpackage_model.dart';
 import 'package:step_app/routes/app_routes.dart';
 import 'package:step_app/screens/drawer_menu/alpha_package/alpha_package_controller.dart';
+import 'package:step_app/utilities/app_strings.dart';
 import 'package:step_app/utilities/color_utility.dart';
 import 'package:step_app/utilities/const_funtions.dart';
 import 'package:step_app/utilities/enum.dart';
@@ -92,8 +93,8 @@ class AlphaPackageScreen extends StatelessWidget {
                                                     : null,
                                             buttonText:
                                                 nftPackageModel.purchased
-                                                    ? "Subscribed"
-                                                    : "Buy",
+                                                    ? AppStrings.buttonSubscribed
+                                                    : AppStrings.buttonBuy,
                                             width: getWidth(0.38),
                                             height: 32.h,
                                             fontsize: 14.sp,

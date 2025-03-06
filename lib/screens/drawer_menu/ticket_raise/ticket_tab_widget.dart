@@ -41,7 +41,7 @@ Widget tabWidgetTicket(
               fontWeight: FontWeight.w600,
               color: isCurrentTab
                   ? ColorUtility.whiteColor
-                  : ColorUtility.colorDBDBDB.withOpacity(0.9)),
+                  : ColorUtility.colorDBDBDB .withValues(alpha:0.9)),
         ),
       ),
     ),

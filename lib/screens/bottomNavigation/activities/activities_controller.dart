@@ -1,6 +1,6 @@
 import 'package:get/get.dart';
 import 'package:step_app/models/activity_week_static_model.dart';
-import 'package:step_app/networking/network_calls.dart';
+import 'package:step_app/networking/api_service.dart';
 import 'package:step_app/utilities/enum.dart';
 
 class ActivitiesController extends GetxController {
@@ -39,7 +39,7 @@ class ActivitiesController extends GetxController {
     isLoading.value = true;
 
     final Map res =
-        await NetworkCalls.userweeklyMonthlystatistics(tabSelected.value);
+        await ApiService.userweeklyMonthlystatistics(tabSelected.value);
 
     ActivityWeekMonthStaticModel activityWeekMonthModel =
         ActivityWeekMonthStaticModel();

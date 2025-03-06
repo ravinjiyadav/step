@@ -1,18 +1,17 @@
-import 'package:firebase_messaging/firebase_messaging.dart';
+// ignore_for_file: deprecated_member_use
+
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
-import 'package:step_app/firebase/flutter_local_notification.dart';
-import 'package:step_app/logger/app_logger.dart';
 import 'package:step_app/routes/app_routes.dart';
 import 'package:step_app/routes/route_name.dart';
+import 'package:step_app/utilities/app_strings.dart';
 import 'package:step_app/utilities/color_utility.dart';
 import 'package:step_app/utilities/common_method.dart';
 import 'package:step_app/utilities/const_funtions.dart';
 import 'package:step_app/utilities/image_utility.dart';
 import 'package:step_app/utilities/style_utility.dart';
 import 'package:step_app/utilities/text_size_utility.dart';
-import 'package:step_app/widgets/appbars/common_appbar.dart';
 import 'package:step_app/widgets/buttons/custom_button.dart';
 import 'package:step_app/widgets/dialogs.dart';
 import 'package:step_app/widgets/no_data_found.dart';
@@ -77,7 +76,7 @@ class LoginScreen extends StatelessWidget {
                                     .copyWith(
                                         fontSize: TextSizeUtility.textSize16.sp,
                                         color: ColorUtility.colorFFFFF
-                                            .withOpacity(0.70)),
+                                             .withValues(alpha:0.70)),
                                 textAlign: TextAlign.center,
                               ),
                             ),
@@ -154,7 +153,7 @@ class LoginScreen extends StatelessWidget {
                             Obx(
                               () => CustomButton(
                                 isLoading: controller.isLoading.value,
-                                buttonText: "Login",
+                                buttonText: AppStrings.buttonLogin,
                                 height: 48.h,
                                 onTap: () async {
                                   CommonMethod.hideKeyBoard(Get.context!);
@@ -178,7 +177,7 @@ class LoginScreen extends StatelessWidget {
                                               child: Container(
                                             height: 1.h,
                                             color: ColorUtility.colorD0D0D0
-                                                .withOpacity(0.30),
+                                                 .withValues(alpha:0.30),
                                           )),
                                           Padding(
                                             padding: EdgeInsets.symmetric(
@@ -196,7 +195,7 @@ class LoginScreen extends StatelessWidget {
                                               child: Container(
                                             height: 1.h,
                                             color: ColorUtility.colorD0D0D0
-                                                .withOpacity(0.30),
+                                                 .withValues(alpha:0.30),
                                           )),
                                         ],
                                       ),
@@ -204,7 +203,8 @@ class LoginScreen extends StatelessWidget {
                                         height: 16.h,
                                       ),
                                       CustomButton(
-                                        buttonText: "Connect Wallet",
+                                        buttonText:
+                                            AppStrings.buttonConnectWallet,
                                         buttonType: ButtonType.borderType,
                                         onTap: () {
                                           controller
@@ -225,7 +225,6 @@ class LoginScreen extends StatelessWidget {
                                 ),
                                 InkWell(
                                   onTap: () {
-                                    // Routes.signupEmailScreen();
                                     Get.offNamed(
                                       RouteName.signupEmailScreen,
                                     );
@@ -260,5 +259,4 @@ class LoginScreen extends StatelessWidget {
       )),
     );
   }
-
 }

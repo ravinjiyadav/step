@@ -1,5 +1,4 @@
 import 'package:flutter/material.dart';
-import 'package:flutter/widgets.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:getwidget/components/progress_bar/gf_progress_bar.dart';
 import 'package:getwidget/types/gf_progress_type.dart';
@@ -10,7 +9,6 @@ import 'package:step_app/utilities/style_utility.dart';
 
 class LeaderBoardOngoingChallengerScreen extends StatelessWidget {
   const LeaderBoardOngoingChallengerScreen({super.key});
-
   @override
   Widget build(BuildContext context) {
     return Column(
@@ -24,13 +22,13 @@ class LeaderBoardOngoingChallengerScreen extends StatelessWidget {
                 "Rank",
                 style: StyleUtility.soraRegularFFFFFTextStyle.copyWith(
                     fontSize: 12.sp,
-                    color: ColorUtility.colorFFFFF.withOpacity(0.5)),
+                    color: ColorUtility.colorFFFFF.withValues(alpha: 0.5)),
               ),
               Text(
                 "Winning",
                 style: StyleUtility.soraRegularFFFFFTextStyle.copyWith(
                     fontSize: 12.sp,
-                    color: ColorUtility.colorFFFFF.withOpacity(0.5)),
+                    color: ColorUtility.colorFFFFF.withValues(alpha: 0.5)),
               )
             ],
           ),
@@ -51,8 +49,8 @@ class LeaderBoardOngoingChallengerScreen extends StatelessWidget {
                           style: StyleUtility.soraSemiBoldFFFFFTextStyle
                               .copyWith(
                                   fontSize: 11.sp,
-                                  color:
-                                      ColorUtility.colorFFFFF.withOpacity(0.8)),
+                                  color: ColorUtility.colorFFFFF
+                                      .withValues(alpha: 0.8)),
                         ),
                         sizedboxWidth(10.w),
                         SizedBox(

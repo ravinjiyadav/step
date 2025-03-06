@@ -1,17 +1,15 @@
-import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
-import 'package:provider/provider.dart';
 import 'package:step_app/helper/database_helper.dart';
 import 'package:step_app/logger/app_logger.dart';
 import 'package:step_app/networking/common_show_dialogs.dart';
-import 'package:step_app/networking/dio_api.dart';
-import 'package:step_app/networking/network_calls.dart';
+import 'package:step_app/networking/api_end_point.dart';
+import 'package:step_app/networking/api_service.dart';
 import 'package:step_app/routes/app_routes.dart';
-import 'package:step_app/screens/bottomNavigation/dashboard/dashboard_screen_provider.dart';
 import 'package:step_app/user_controller/crypto_controller.dart';
 import 'package:step_app/user_controller/encrypt_hash.dart';
 import 'package:step_app/user_controller/user_controller.dart';
+import 'package:step_app/utilities/app_notifier.dart';
 import 'package:step_app/utilities/common_method.dart';
 import 'package:step_app/utilities/const_funtions.dart';
 import 'package:step_app/utilities/shared_preference.dart';
@@ -33,7 +31,6 @@ class LoginController extends GetxController {
   @override
   void onInit() {
     super.onInit();
-    print("Controller Initialized");
     getDeviceName();
   }
 
@@ -60,10 +57,10 @@ class LoginController extends GetxController {
       "deviceType": deviceTypeIsIos() ? "ios" : "android",
       "deviceId": deviceId,
       "appVersion":
-          deviceTypeIsIos() ? DioAPI.iosAppVersion : DioAPI.androidAppVersion,
+          deviceTypeIsIos() ? ApiEndPoint.iosAppVersion : ApiEndPoint.androidAppVersion,
     };
 
-    final Map res = await NetworkCalls.loginApi(rawData);
+    final Map res = await ApiService.loginApi(rawData);
 
     if (res["success"]) {
       var records = res["data"]["logs"];
@@ -130,13 +127,14 @@ class LoginController extends GetxController {
         await cryptoPaymentController.metamaskConnect(isLoadingMeta);
 
     if (metamaskAddress == null) {
-      CommonMethod.showSuccessToast(msg: "Please Re-connect", isSuccess: false);
+      // CommonMethod.showSuccessToast(msg: "Please Re-connect", isSuccess: false);
+     AppNotifier.showErrorSnackBar(message: "Please Re-connect");
       isLoadingMeta.value = false;
       return;
     }
 
     String encryptedHash =
-        encryptAESCryptoJS(metamaskAddress, DioAPI.encryptHashKey);
+        encryptAESCryptoJS(metamaskAddress, ApiEndPoint.encryptHashKey);
 
     isLoadingMeta.value = true;
     final Map<String, dynamic> rawData = {
@@ -145,10 +143,10 @@ class LoginController extends GetxController {
       "deviceType": deviceTypeIsIos() ? "ios" : "android",
       "deviceId": deviceId,
       "appVersion":
-          deviceTypeIsIos() ? DioAPI.iosAppVersion : DioAPI.androidAppVersion,
+          deviceTypeIsIos() ? ApiEndPoint.iosAppVersion : ApiEndPoint.androidAppVersion,
     };
 
-    final Map res = await NetworkCalls.applogin(rawData);
+    final Map res = await ApiService.applogin(rawData);
 
     if (res["success"]) {
       var records = res["data"]["logs"];
@@ -168,7 +166,8 @@ class LoginController extends GetxController {
         return;
       }
 
-      CommonMethod.showSuccessToast(msg: "Successfully logged in");
+      // CommonMethod.showSuccessToast(msg: "Successfully logged in");
+      AppNotifier.showSuccessSnackBar(message: "Successfully logged in");
 
       Routes.bottomBarScreen();
       resetVariable();

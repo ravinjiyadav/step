@@ -1,16 +1,16 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
+import 'package:step_app/utilities/app_strings.dart';
 import 'package:step_app/utilities/color_utility.dart';
 import 'package:step_app/utilities/const_funtions.dart';
 import 'package:step_app/utilities/style_utility.dart';
 import 'package:step_app/utilities/text_size_utility.dart';
 import 'package:step_app/widgets/buttons/button.dart';
 
-class CommonDialogs{
-
-
- static Future<bool> connectWalletDialog({required VoidCallback onConnect}) async {
+class CommonDialogs {
+  static Future<bool> connectWalletDialog(
+      {required VoidCallback onConnect}) async {
     final showPopUp = await showDialog(
       context: Get.context!,
       builder: (BuildContext context) {
@@ -18,20 +18,19 @@ class CommonDialogs{
           backgroundColor: ColorUtility.bgColor,
           titlePadding: EdgeInsets.all(22.h).copyWith(bottom: 5.h),
           contentPadding: EdgeInsets.all(16.h),
-          shape: RoundedRectangleBorder(borderRadius: borderRadiuscircular(8.r)),
-          title:SizedBox(
+          shape:
+              RoundedRectangleBorder(borderRadius: borderRadiuscircular(8.r)),
+          title: SizedBox(
             width: double.infinity,
-            child: Text(
-                "Connect Wallet",
+            child: Text("Connect Wallet",
                 textAlign: TextAlign.center,
-                style: StyleUtility.ts16white700SoroFBF8FF.copyWith(
-                  fontSize: TextSizeUtility.textSize16.sp
-                )),
+                style: StyleUtility.ts16white700SoroFBF8FF
+                    .copyWith(fontSize: TextSizeUtility.textSize16.sp)),
           ),
           content: SizedBox(
             width: double.infinity,
             child: Text(
-               // "You have to connect your wallet.",
+                // "You have to connect your wallet.",
                 "⚠️ Warning: This is your final wallet address. Once saved, it cannot be changed. Please ensure it's correct before continuing.",
                 textAlign: TextAlign.center,
                 style: StyleUtility.ts14white400Soro),
@@ -42,9 +41,8 @@ class CommonDialogs{
               onPressed: () async {
                 Get.back();
                 onConnect();
-
               },
-              buttonName: 'Connect',
+              buttonName: AppStrings.buttonConnect,
               btnWidth: getWidth(0.23),
               btnHeight: getHeight(0.045),
               btnfontsize: 12.sp,
@@ -55,7 +53,7 @@ class CommonDialogs{
               onPressed: () {
                 Navigator.of(context).pop(false);
               },
-              buttonName: "Cancel",
+              buttonName: AppStrings.buttonCancel,
               btnWidth: getWidth(0.23),
               btnHeight: getHeight(0.045),
               btnfontsize: 12.sp,
@@ -68,6 +66,4 @@ class CommonDialogs{
 
     return showPopUp ?? false;
   }
-
-
 }

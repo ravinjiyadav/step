@@ -8,8 +8,8 @@ import 'package:step_app/models/nft_package_detail_model.dart';
 import 'package:step_app/routes/app_routes.dart';
 import 'package:step_app/screens/bottomNavigation/nft_package_detail/nft_package_detail_controller.dart';
 import 'package:step_app/user_controller/user_controller.dart';
+import 'package:step_app/utilities/app_notifier.dart';
 import 'package:step_app/utilities/color_utility.dart';
-import 'package:step_app/utilities/common_method.dart';
 import 'package:step_app/utilities/const_funtions.dart';
 import 'package:step_app/utilities/enum.dart';
 import 'package:step_app/utilities/image_utility.dart';
@@ -17,7 +17,6 @@ import 'package:step_app/utilities/style_utility.dart';
 import 'package:step_app/utilities/text_size_utility.dart';
 import 'package:step_app/widgets/buttons/custom_button.dart';
 import 'package:step_app/widgets/dialogs/common_dialog.dart';
-import 'package:step_app/widgets/snakbar_toast.dart';
 
 Widget nftDetailData(NFTDetailController controller) {
   return Container(
@@ -153,7 +152,7 @@ Widget nftDetailData(NFTDetailController controller) {
                 Container(
                   padding: EdgeInsets.all(8.w),
                   decoration: BoxDecoration(
-                      color: ColorUtility.color999999.withOpacity(0.10)),
+                      color: ColorUtility.color999999 .withValues(alpha:0.10)),
                   child: Text(
                     "\$${controller.packageData.value.price}~${controller.packageData.value.priceEquivalntMnt} MNT",
                     style: StyleUtility.ts12white400Soro
@@ -207,8 +206,10 @@ Widget buyBtn(NFTDetailController controller) {
 
     buttonType: !controller.nftPackageModelCome.value.purchased &&
             controller.nftPackageModelCome.value.isDisable
-        ? ButtonType.disableType : controller.nftPackageModelCome.value.purchased ? ButtonType.greenButton
-        : null,
+        ? ButtonType.disableType
+        : controller.nftPackageModelCome.value.purchased
+            ? ButtonType.greenButton
+            : null,
 
     buttonText:
         controller.nftPackageModelCome.value.purchased ? "Subscribed" : "Buy",
@@ -219,13 +220,16 @@ Widget buyBtn(NFTDetailController controller) {
     onTap: () async {
       if (!controller.nftPackageModelCome.value.purchased &&
           controller.nftPackageModelCome.value.isDisable) {
-        CommonMethod.showSuccessToast(
-            msg:
-                "This package is currently Inactive for purchase. Please explore other packages.");
+        // CommonMethod.showSuccessToast(
+        //     msg:
+        //         "This package is currently Inactive for purchase. Please explore other packages.");
+      AppNotifier.showSuccessSnackBar(message:"This package is currently Inactive for purchase. Please explore other packages.");
+      
         return;
       }
       if (controller.nftPackageModelCome.value.purchased) {
-        CommonMethod.showSuccessToast(msg: "Already Purchased");
+        // CommonMethod.showSuccessToast(msg: "Already Purchased");
+        AppNotifier.showSuccessSnackBar(message:"Already Purchased" );
         return;
       }
 
@@ -250,7 +254,7 @@ Widget commanDataContainer(firstText, secondText) {
     decoration: BoxDecoration(
         borderRadius: BorderRadius.circular(4.r),
         border: Border.all(
-            color: ColorUtility.colorFFFFF.withOpacity(0.50), width: 0.2),
+            color: ColorUtility.colorFFFFF .withValues(alpha:0.50), width: 0.2),
         gradient: LinearGradient(colors: ColorUtility.borderButtonColor)),
     child: Row(
       mainAxisAlignment: MainAxisAlignment.spaceBetween,
@@ -294,7 +298,7 @@ Widget recentPurchase(List<NftPackageHistoryModel> dataList) {
               padding: EdgeInsets.all(8.w),
               margin: EdgeInsets.only(bottom: 10.h),
               decoration: BoxDecoration(
-                  border: Border.all(color: Colors.white.withOpacity(0.2)),
+                  border: Border.all(color: Colors.white .withValues(alpha:0.2)),
                   borderRadius: BorderRadius.circular(8.0),
                   gradient:
                       LinearGradient(colors: ColorUtility.borderButtonColor)),
@@ -346,7 +350,7 @@ Widget recentPurchase(List<NftPackageHistoryModel> dataList) {
                     ],
                   ),
                   Divider(
-                    color: ColorUtility.color999999.withOpacity(0.20),
+                    color: ColorUtility.color999999 .withValues(alpha:0.20),
                   ),
                   Row(
                     mainAxisAlignment: MainAxisAlignment.spaceBetween,
@@ -392,7 +396,7 @@ Widget recentPurchase(List<NftPackageHistoryModel> dataList) {
                     ],
                   ),
                   Divider(
-                    color: ColorUtility.color999999.withOpacity(0.20),
+                    color: ColorUtility.color999999 .withValues(alpha:0.20),
                   ),
                   Row(
                     mainAxisAlignment: MainAxisAlignment.spaceBetween,
@@ -418,8 +422,6 @@ Widget recentPurchase(List<NftPackageHistoryModel> dataList) {
                           ],
                         ),
                       ),
-                      // titleValueRowWidget(
-                      //     "Purchased By", data.purchaseBy.toString()),
                       Expanded(
                         child: Column(
                           crossAxisAlignment: CrossAxisAlignment.end,
@@ -447,8 +449,10 @@ Widget recentPurchase(List<NftPackageHistoryModel> dataList) {
                                     onTap: () async {
                                       await Clipboard.setData(
                                           ClipboardData(text: data.purchaseBy));
-                                      showToast("Copied ${data.purchaseBy}",
-                                          color: Colors.green);
+                                      // showToast("Copied ${data.purchaseBy}",
+                                      //     color: Colors.green);
+                                      AppNotifier.showSuccessSnackBar(
+                                          message: "Copied ${data.purchaseBy}");
                                       // copied successfully
                                     },
                                     child: Icon(
@@ -464,7 +468,7 @@ Widget recentPurchase(List<NftPackageHistoryModel> dataList) {
                     ],
                   ),
                   Divider(
-                    color: ColorUtility.color999999.withOpacity(0.20),
+                    color: ColorUtility.color999999 .withValues(alpha:0.20),
                   )
                 ],
               ),

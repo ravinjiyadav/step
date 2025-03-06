@@ -11,12 +11,13 @@ import 'package:step_app/logger/app_logger.dart';
 import 'package:step_app/models/dropdown_model.dart';
 import 'package:step_app/routes/app_routes.dart';
 import 'package:step_app/screens/drawer_menu/ticket_raise/ticket_raise_controller.dart';
+import 'package:step_app/utilities/app_strings.dart';
 import 'package:step_app/utilities/color_utility.dart';
 import 'package:step_app/utilities/const_funtions.dart';
 import 'package:step_app/utilities/image_utility.dart';
 import 'package:step_app/utilities/style_utility.dart';
 import 'package:step_app/utilities/text_size_utility.dart';
-import 'package:step_app/utilities/textfield.dart';
+import 'package:step_app/widgets/textfield/textfield.dart';
 import 'package:step_app/widgets/buttons/custom_button.dart';
 import 'package:step_app/widgets/checkbox.dart';
 import 'package:step_app/widgets/no_data_found.dart';
@@ -36,14 +37,6 @@ Widget generateTicketFormWidget(TicketRaiseController controller) {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            // SizedBox(height: 7.h),
-            // Text("Generate Ticket",
-            //     style: StyleUtility.soraRegularWhiteTextStyle.copyWith(
-            //       fontSize: TextSizeUtility.textSize24.sp,
-            //     )),
-
-            // ticketRule(),
-
             SizedBox(height: 12.h),
             nameTextFieldTicketWidget(controller),
             SizedBox(height: 12.h),
@@ -63,7 +56,6 @@ Widget generateTicketFormWidget(TicketRaiseController controller) {
             SizedBox(height: 15.h),
             videoUploadTicketWidget(controller),
             SizedBox(height: 15.h),
-
             Row(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
@@ -92,7 +84,6 @@ Widget generateTicketFormWidget(TicketRaiseController controller) {
                             decorationColor: ColorUtility.color5C65E1,
                           ),
                         ),
-                        
                       ],
                     ),
                   ),
@@ -108,7 +99,6 @@ Widget generateTicketFormWidget(TicketRaiseController controller) {
                 )
               ],
             ),
-
             SizedBox(height: 25.h),
             submitBtnTicket(controller),
             SizedBox(height: 15.h),
@@ -377,7 +367,7 @@ Widget imageUploadTicketWidget(TicketRaiseController controller) {
           height: 130.h,
           decoration: BoxDecoration(
             border: Border.all(
-                color: ColorUtility.colorFBF8FF.withOpacity(0.30), width: 1),
+                color: ColorUtility.colorFBF8FF .withValues(alpha:0.30), width: 1),
             borderRadius: borderRadiuscircular(4.r),
           ),
           child: controller.isLoadingImage.value
@@ -513,7 +503,7 @@ Widget videoUploadTicketWidget(TicketRaiseController controller) {
 //             height: 150.h,
 //             decoration: BoxDecoration(
 //               border: Border.all(
-//                   color: ColorUtility.colorFBF8FF.withOpacity(0.30), width: 1),
+//                   color: ColorUtility.colorFBF8FF .withValues(alpha:0.30), width: 1),
 //               borderRadius: borderRadiuscircular(4.r),
 //             ),
 //             child: controller.isLoadingVideo.value
@@ -570,7 +560,7 @@ Widget videoUploadTicketWidget(TicketRaiseController controller) {
 
 Widget submitBtnTicket(TicketRaiseController controller) {
   return CustomButton(
-    buttonText: "Submit",
+    buttonText: AppStrings.buttonSubmit,
     onTap: () {
       controller.submitBtnClick();
     },

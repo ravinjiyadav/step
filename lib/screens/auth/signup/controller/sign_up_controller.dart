@@ -3,12 +3,11 @@ import 'package:get/get.dart';
 //import 'package:qr_code_scanner/qr_code_scanner.dart';
 import 'package:step_app/logger/app_logger.dart';
 import 'package:step_app/networking/common_show_dialogs.dart';
-import 'package:step_app/networking/network_calls.dart';
-import 'package:step_app/routes/app_routes.dart';
+import 'package:step_app/networking/api_service.dart';
 import 'package:step_app/routes/route_name.dart';
 import 'package:step_app/screens/auth/signup/controller/signup_email_controller.dart';
 import 'package:step_app/screens/auth/signup/controller/signup_mobile_controller.dart';
-import 'package:step_app/utilities/common_method.dart';
+import 'package:step_app/utilities/app_notifier.dart';
 import 'package:step_app/utilities/const_funtions.dart';
 
 class SignUpController extends GetxController {
@@ -32,17 +31,6 @@ class SignUpController extends GetxController {
   //  controller?.dispose();
     super.onClose();
   }
-
-  // void onQRViewCreated(QRViewController controller) {
-  //   this.controller = controller;
-  //   controller.scannedDataStream.listen((scanData) {
-  //     qrCode.value = scanData.code ?? '';
-  //     referralController.text = qrCode.value;
-  //     if (qrCode.value.isNotEmpty) {
-  //       Routes.signUpScreen();
-  //     }
-  //   });
-  // }
 
   final SignupMobileController mobileController = Get.find();
   final SignupEmailController emailController = Get.find();
@@ -69,8 +57,8 @@ class SignUpController extends GetxController {
       "confirmPassword": confirmPasswordController.text.trim(),
     };
 
-    printDebugCustom('signup raw data==>$rawData');
-    final Map res = await NetworkCalls.signupApi(rawData);
+    AppLogger.logD('signup raw data==>$rawData');
+    final Map res = await ApiService.signupApi(rawData);
 
     if (res["success"] == true) {
       // emailDataModel.value = SignupEmailModel.fromJson(res);
@@ -81,7 +69,8 @@ class SignUpController extends GetxController {
       if (res["is_popup_show"] ?? false == true) {
         showDialogForFreeSignup(res["title"] ?? "", res["description"] ?? "");
       } else {
-        CommonMethod.showSuccessToast(msg: res["msg"] ?? "");
+        // CommonMethod.showSuccessToast(msg: res["msg"] ?? "");
+        AppNotifier.showSuccessSnackBar(message: res["msg"] ?? "");
         Get.offAllNamed(RouteName.loginScreen);
       }
 

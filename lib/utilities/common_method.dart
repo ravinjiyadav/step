@@ -2,116 +2,21 @@ import 'dart:io';
 import 'package:device_info_plus/device_info_plus.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:fluttertoast/fluttertoast.dart';
 import 'package:get/get.dart';
 import 'package:intl/intl.dart';
+import 'package:step_app/logger/app_logger.dart';
+import 'package:step_app/utilities/app_notifier.dart';
+import 'package:step_app/utilities/app_strings.dart';
 import 'package:step_app/utilities/color_utility.dart';
 import 'package:step_app/utilities/const_funtions.dart';
 import 'package:step_app/utilities/image_utility.dart';
-import 'package:step_app/utilities/textfield.dart';
 import 'package:step_app/widgets/buttons/custom_button.dart';
-
 import '../screens/bottomNavigation/dashboard/dashboard_screen.dart';
 import '../user_controller/user_controller.dart';
 import '../widgets/buttons/button.dart';
 import 'style_utility.dart';
 
 class CommonMethod {
-
-
-  static showSuccessToast({required String msg, bool isSuccess = true}) {
-    // Fluttertoast.cancel();
-    // Fluttertoast.showToast(
-    //     msg: msg,
-    //     toastLength: Toast.LENGTH_LONG,
-    //     // gravity: ToastGravity.CENTER,
-    //     gravity: ToastGravity.TOP,
-    //     timeInSecForIosWeb: 1,
-    //     backgroundColor: isSuccess ? Colors.green : Colors.red,
-    //     textColor: Colors.white,
-    //     fontSize: 16.0);
-
-    // Flushbar(
-    //   message:
-    //   msg,
-    //   titleSize: 18,
-    //   // messageSize: 16,
-    //   duration: Duration(seconds: 3),
-    //   flushbarPosition: FlushbarPosition.TOP,
-    //   backgroundColor: isSuccess ? Colors.green : Colors.red,
-    //   borderRadius: BorderRadius.circular(10.r),
-    //   margin: EdgeInsets.symmetric(horizontal: 16.w,vertical: 10.h),
-    //   icon: Icon(
-    //     Icons.info_outline,
-    //     color: Colors.white,
-    //   ),
-    // ).show(Get.context!);
-
-    // final snackBar = SnackBar(
-    //   content: Text(
-    //     msg,
-    //     style: TextStyle(color: Colors.white, fontSize: 16),
-    //   ),
-    //   backgroundColor: isSuccess ? Colors.green : Colors.red,
-    //   duration: Duration(seconds: 3), // Duration the snackbar will be visible
-    // );
-
-    final snackBar = SnackBar(
-      content: Text(
-        msg,
-        style: TextStyle(color: Colors.white, fontSize: 16),
-      ),
-      backgroundColor: isSuccess ? Colors.green : Colors.red,
-      duration: Duration(seconds: 3),
-      behavior: SnackBarBehavior.floating, // Makes the SnackBar float above other widgets
-      margin: EdgeInsets.only(
-        bottom: 30.0,    // Margin from the bottom
-        left: 20.0,      // Margin from the left
-        right: 20.0,     // Margin from the right
-      ),
-      shape: RoundedRectangleBorder(
-        borderRadius: BorderRadius.circular(10), // Optional: Rounded corners
-      ),
-    );
-
-   // ScaffoldMessenger.of(Get.context!).hideCurrentSnackBar();
-    ScaffoldMessenger.of(Get.context!).clearSnackBars();
-    ScaffoldMessenger.of(Get.context!).showSnackBar(snackBar);
-
-
-
-  }
-
-
-
-
-  static showErrorMsg({required String msg}) {
-
-
-    final snackBar = SnackBar(
-      content: Text(
-        msg,
-        style: TextStyle(color: Colors.white, fontSize: 16),
-      ),
-      backgroundColor: Colors.red,
-      duration: Duration(seconds: 3),
-      behavior: SnackBarBehavior.floating, // Makes the SnackBar float above other widgets
-      // margin: EdgeInsets.only(
-      //   bottom: 30.0,    // Margin from the bottom
-      //   left: 20.0,      // Margin from the left
-      //   right: 20.0,     // Margin from the right
-      // ),
-      // shape: RoundedRectangleBorder(
-      //   borderRadius: BorderRadius.circular(10), // Optional: Rounded corners
-      // ),
-    );
-   // ScaffoldMessenger.of(Get.context!).hideCurrentSnackBar();
-    ScaffoldMessenger.of(Get.context!).clearSnackBars();
-    ScaffoldMessenger.of(Get.context!).showSnackBar(snackBar);
-
-
-  }
-
   //Show loading dialog
   static showLoadingDialog(BuildContext ctx, {String? text}) {
     showDialog(
@@ -190,12 +95,11 @@ class CommonMethod {
 
       AndroidDeviceInfo androidInfo = await deviceInfo.androidInfo;
       deviceName = androidInfo.model;
-      printDebugCustom('Running on ${androidInfo.model}'); // e.g. "Moto G (4)"
+      AppLogger.logD('Running on ${androidInfo.model}'); // e.g. "Moto G (4)"
     } else if (Platform.isIOS) {
       IosDeviceInfo iosInfo = await deviceInfo.iosInfo;
       deviceName = iosInfo.utsname.machine;
-      printDebugCustom(
-          'Running on ${iosInfo.utsname.machine}'); // e.g. "iPod7,1"
+      AppLogger.logD('Running on ${iosInfo.utsname.machine}'); // e.g. "iPod7,1"
       // iOS-specific code
     }
 
@@ -213,12 +117,11 @@ class CommonMethod {
         IosDeviceInfo iosInfo = await deviceInfo.iosInfo;
         return iosInfo.identifierForVendor ?? ""; // Unique per vendor
       }
-    } catch(e) {
+    } catch (e) {
       return "";
     }
     return "";
   }
-
 
   static logoutApp(BuildContext context,
       {bool isLogoutDialogShow = true}) async {
@@ -226,7 +129,8 @@ class CommonMethod {
       CommonMethod.showLoadingDialog(context, text: "Syncing...please wait.");
       dashBoardScreenProviderGlobal.sendDataAfter6HourApi(onFailure: (msg) {
         Navigator.pop(context);
-        CommonMethod.showSuccessToast(msg: msg, isSuccess: false);
+        // CommonMethod.showSuccessToast(msg: msg, isSuccess: false);
+        AppNotifier.showErrorSnackBar(message: msg);
       }, onSuccess: (msg) {
         Navigator.pop(context);
         if (isLogoutDialogShow) {
@@ -279,7 +183,7 @@ class CommonMethod {
                 userController.userLogout("Logout Successful",
                     isTostShow: false);
               },
-              buttonName: 'Yes',
+              buttonName: AppStrings.buttonYes,
               btnWidth: getWidth(0.15),
               btnHeight: getHeight(0.045),
               btnfontsize: 12.sp,
@@ -290,7 +194,7 @@ class CommonMethod {
               onPressed: () {
                 Navigator.pop(context);
               },
-              buttonName: 'No',
+              buttonName: AppStrings.buttonNo,
               btnWidth: getWidth(0.15),
               btnHeight: getHeight(0.045),
               btnfontsize: 12.sp,
@@ -305,17 +209,6 @@ class CommonMethod {
   static hideKeyBoard(BuildContext context) {
     FocusScope.of(context).unfocus();
   }
-
-  // static showErrorSnackBar(BuildContext context, String message) {
-  //   ScaffoldMessenger.of(context).clearSnackBars();
-  //   return ScaffoldMessenger.of(context).showSnackBar(SnackBar(
-  //     duration: const Duration(seconds: 3),
-  //     backgroundColor: Colors.red,
-  //     content: Text(
-  //       message,
-  //     ),
-  //   ));
-  // }
 
   static showSignUpReferralConfirm(
     VoidCallback onYesTab,
@@ -348,20 +241,19 @@ class CommonMethod {
           actionsAlignment: MainAxisAlignment.center,
           actions: <Widget>[
             CustomButton(
-              buttonText: "Yes",
+              buttonText: AppStrings.buttonYes,
               width: getWidth(0.2),
               height: 30.h,
               fontsize: 12.sp,
               borderRadius: 4.r,
               onTap: () {
                 Navigator.of(context).pop(true);
-
                 onYesTab.call();
               },
             ),
             SizedBox(width: 10.w),
             CustomButton(
-              buttonText: "No",
+              buttonText: AppStrings.buttonNo,
               width: getWidth(0.2),
               height: 30.h,
               fontsize: 12.sp,
@@ -377,12 +269,6 @@ class CommonMethod {
 
     return showPopUp ?? false;
   }
-
-
-
-
-
-
 }
 
 BoxDecoration commonDecorationImageBg() {
@@ -390,14 +276,3 @@ BoxDecoration commonDecorationImageBg() {
       image: DecorationImage(
           image: AssetImage(ImageUtility.signUplatestBg), fit: BoxFit.cover));
 }
-
-// import 'package:flutter/material.dart';
-
-// class CommonMethod {
-
-//   CommonMethod._();
-//   static hideKeyBoard(BuildContext context) {
-//     FocusScope.of(context).unfocus();
-//   }
-
-// }

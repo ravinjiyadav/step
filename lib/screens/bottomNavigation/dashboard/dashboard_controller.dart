@@ -3,10 +3,8 @@ import 'package:flutter/widgets.dart';
 import 'package:get/get.dart';
 import 'package:step_app/logger/app_logger.dart';
 import 'package:step_app/models/ldp_otp_model.dart';
-import 'package:step_app/networking/common_show_dialogs.dart';
 import 'package:step_app/networking/repository/notification_repository.dart';
-import 'package:step_app/utilities/constants.dart';
-import '../../../networking/network_calls.dart';
+import '../../../networking/api_service.dart';
 
 class DashboardController extends GetxController {
   @override
@@ -20,7 +18,7 @@ class DashboardController extends GetxController {
   Rx<LdpQualifierModel> ldpOneQualifyUserModel = LdpQualifierModel().obs;
 
   Future<void> getLdpOneQualifireDataApi() async {
-    final Map res = await NetworkCalls.getOtp();
+    final Map res = await ApiService.getOtp();
 
     LdpQualifierModel ldpOneQualifyUserModel = LdpQualifierModel();
 
@@ -49,7 +47,7 @@ class DashboardController extends GetxController {
   Rx<LdpQualifierModel> ldpTwoQualifyUserModel = LdpQualifierModel().obs;
 
   Future<void> getLdpTwoQualifireDataApi() async {
-    final Map res = await NetworkCalls.getLdp2Users();
+    final Map res = await ApiService.getLdp2Users();
 
     LdpQualifierModel ldpTwoQualifyUserModel = LdpQualifierModel();
 

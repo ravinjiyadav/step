@@ -2,9 +2,10 @@ import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
 import 'package:pinput/pinput.dart';
+import 'package:step_app/logger/app_logger.dart';
+import 'package:step_app/utilities/app_strings.dart';
 import 'package:step_app/utilities/color_utility.dart';
 import 'package:step_app/utilities/style_utility.dart';
-import '../../../../utilities/const_funtions.dart';
 import '../../../../widgets/buttons/button.dart';
 import 'package:otp_timer_button/otp_timer_button.dart';
 import 'otp_enter_controller.dart';
@@ -22,10 +23,10 @@ Widget enterOtpPinCodeFiledWidget(OtpEnterForEmailVerifyController controller) {
       controller.otpController.text = pin;
     },
     onCompleted: (pin) {
-      printDebugCustom('onCompleted: $pin');
+      AppLogger.logD('onCompleted: $pin');
     },
     onChanged: (value) {
-      printDebugCustom('onChanged: $value');
+      AppLogger.logD('onChanged: $value');
     },
     focusedPinTheme: defaultPinTheme.copyDecorationWith(
         border: Border.all(color: ColorUtility.colorC8219C, width: 2.0)),
@@ -59,7 +60,7 @@ Widget verifyOtpEmailVerifyBtn(OtpEnterForEmailVerifyController controller) {
           await controller.verifyOtpBtnClick();
         },
         isLoading: controller.isLoading.value,
-        buttonName: 'Verify OTP',
+        buttonName: AppStrings.buttonVerifyOTP,
       ));
 }
 
@@ -86,7 +87,7 @@ Widget verifyOtpEmailVerifyBtn(OtpEnterForEmailVerifyController controller) {
 Widget resentOtpBtn(OtpEnterForEmailVerifyController controller) {
   return OtpTimerButton(
     onPressed: () {
-      printDebugCustom('resent btn click');
+      AppLogger.logD('resent btn click');
       controller.reSendOtpBtnClick();
     },
     buttonType: ButtonType.text_button,

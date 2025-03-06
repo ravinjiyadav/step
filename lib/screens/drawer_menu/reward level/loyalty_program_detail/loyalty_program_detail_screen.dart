@@ -1,6 +1,4 @@
-import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter/widgets.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
 import 'package:step_app/logger/app_logger.dart';
@@ -65,8 +63,7 @@ class _LoyaltyProgramDetailScreenState
                           ),
                           SizedBox(height: 7.h),
                           Text(
-                            dateTimeFormatedDMMHHMMAm(Get.arguments["date"]) ??
-                                "",
+                            dateTimeFormatedDMMHHMMAm(Get.arguments["date"]),
                             style: StyleUtility.soraRegular2F3034TextStyle
                                 .copyWith(
                                     color: ColorUtility.colorFBF8FF,
@@ -108,7 +105,7 @@ class _LoyaltyProgramDetailScreenState
                                   top: 10.0, left: 16.w, right: 16.w),
                               decoration: BoxDecoration(
                                   border: Border.all(
-                                      color: Colors.white.withOpacity(0.2)),
+                                      color: Colors.white .withValues(alpha:0.2)),
                                   borderRadius: BorderRadius.circular(8.0),
                                   gradient: LinearGradient(
                                       colors: ColorUtility.borderButtonColor)),
@@ -176,7 +173,7 @@ class _LoyaltyProgramDetailScreenState
                                   ),
                                   Divider(
                                       color: ColorUtility.color999999
-                                          .withOpacity(0.20)),
+                                           .withValues(alpha:0.20)),
                                   Row(
                                     mainAxisAlignment:
                                         MainAxisAlignment.spaceBetween,
@@ -239,7 +236,7 @@ class _LoyaltyProgramDetailScreenState
                                   ),
                                   // Divider(
                                   //     color: ColorUtility.color999999
-                                  //         .withOpacity(0.20)),
+                                  //          .withValues(alpha:0.20)),
                                   // Row(
                                   //   mainAxisAlignment:
                                   //       MainAxisAlignment.spaceBetween,
@@ -275,7 +272,7 @@ class _LoyaltyProgramDetailScreenState
                                   // ),
                                   Divider(
                                       color: ColorUtility.color999999
-                                          .withOpacity(0.20))
+                                           .withValues(alpha:0.20))
                                 ],
                               ),
                             );

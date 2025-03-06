@@ -3,13 +3,14 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
 import 'package:step_app/screens/auth/selectCountry/select_country_controller.dart';
 import 'package:step_app/screens/auth/selectCountry/selectcounty_widget.dart';
+import 'package:step_app/utilities/app_strings.dart';
 import 'package:step_app/utilities/color_utility.dart';
 import 'package:step_app/utilities/const_funtions.dart';
 import 'package:step_app/widgets/buttons/custom_button.dart';
 import 'package:step_app/widgets/no_data_found.dart';
 
 class SelectCountryScreen extends StatelessWidget {
-  SelectCountryScreen({Key? key}) : super(key: key);
+  SelectCountryScreen({super.key});
 
   final SelectCountryController controller = Get.find();
   @override
@@ -37,7 +38,7 @@ class SelectCountryScreen extends StatelessWidget {
             onTap: () {
               controller.continueBtnClick();
             },
-            buttonText: "Continue"),
+            buttonText: AppStrings.buttonContinue),
       ),
     );
   }

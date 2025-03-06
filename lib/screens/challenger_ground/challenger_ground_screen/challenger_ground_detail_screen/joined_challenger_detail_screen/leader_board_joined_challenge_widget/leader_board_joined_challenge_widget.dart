@@ -1,5 +1,4 @@
 import 'package:flutter/material.dart';
-import 'package:flutter/widgets.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:getwidget/components/progress_bar/gf_progress_bar.dart';
 import 'package:getwidget/types/gf_progress_type.dart';
@@ -24,7 +23,7 @@ class LeaderBoardJoinedChallengeScreen extends StatelessWidget {
                 "Rank",
                 style: StyleUtility.soraRegularFFFFFTextStyle.copyWith(
                     fontSize: 12.sp,
-                    color: ColorUtility.colorFFFFF.withOpacity(0.5)),
+                    color: ColorUtility.colorFFFFF .withValues(alpha:0.5)),
               ),
             ],
           ),
@@ -46,7 +45,7 @@ class LeaderBoardJoinedChallengeScreen extends StatelessWidget {
                               .copyWith(
                                   fontSize: 11.sp,
                                   color:
-                                      ColorUtility.colorFFFFF.withOpacity(0.8)),
+                                      ColorUtility.colorFFFFF .withValues(alpha:0.8)),
                         ),
                         sizedboxWidth(5.w),
                         Image.asset(

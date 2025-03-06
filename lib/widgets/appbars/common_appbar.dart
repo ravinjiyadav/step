@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
-import 'package:step_app/networking/dio_api.dart';
+import 'package:step_app/networking/api_end_point.dart';
 import 'package:step_app/routes/app_routes.dart';
 import 'package:step_app/screens/drawer_menu/edit_profile/edit_profile_controller.dart';
 import 'package:step_app/utilities/color_utility.dart';
@@ -9,6 +9,23 @@ import 'package:step_app/utilities/const_funtions.dart';
 import 'package:step_app/utilities/image_utility.dart';
 
 import '../../utilities/style_utility.dart';
+
+AppBar backBtnAppbar() {
+  return AppBar(
+    backgroundColor: Colors.transparent,
+    leading: InkWell(
+      onTap: () {
+        Get.back();
+      },
+      child: Icon(
+        Icons.arrow_back_ios,
+        size: 20.h,
+        color: ColorUtility.whiteColor,
+      ),
+    ),
+  );
+}
+
 
 AppBar appbarOnlyTitleCenter(String titleText,
     {bool centerTitle = true, bool isBackBtnShow = false}) {
@@ -135,7 +152,7 @@ AppBar appbarLogoWithNotificationLeaderboardProfile() {
                         Routes.editProfileScreen();
                       },
                       child: cachedNetworkImageCustom(
-                          DioAPI.imageBaseURLProfilePic +
+                          ApiEndPoint.imageBaseURLProfilePic +
                               editProfileController
                                   .userProfileData.value.profilePicName,
                           errorIcon: Icons.person),

@@ -7,6 +7,7 @@ import 'package:get/get_state_manager/src/rx_flutter/rx_obx_widget.dart';
 import 'package:step_app/models/nftpackage_model.dart';
 import 'package:step_app/routes/app_routes.dart';
 import 'package:step_app/screens/bottomNavigation/nft_packages/nft_package_controller.dart';
+import 'package:step_app/utilities/app_strings.dart';
 import 'package:step_app/utilities/color_utility.dart';
 import 'package:step_app/utilities/const_funtions.dart';
 import 'package:step_app/utilities/enum.dart';
@@ -53,7 +54,7 @@ mixin NFTWidgets {
                 fontWeight: FontWeight.w600,
                 color: isCurrentTab
                     ? ColorUtility.whiteColor
-                    : ColorUtility.colorDBDBDB.withOpacity(0.9)),
+                    : ColorUtility.colorDBDBDB .withValues(alpha:0.9)),
           ),
         ),
       ),
@@ -61,7 +62,7 @@ mixin NFTWidgets {
   }
 
 // --- tabview
-  Widget tabViewWidgetNFT(List<NftPackageModel> packageList,int id) {
+  Widget tabViewWidgetNFT(List<NftPackageModel> packageList, int id) {
     return Obx(
       () => Expanded(
         child: packageList.isEmpty
@@ -83,8 +84,7 @@ mixin NFTWidgets {
                                 borderRadius: borderRadiuscircular(8.r)),
                             child: InkWell(
                               onTap: () {
-                                Routes.nftDetailScreen(nftPackageModel,
-                                    id);
+                                Routes.nftDetailScreen(nftPackageModel, id);
                               },
                               child: Column(
                                 mainAxisAlignment:
@@ -129,20 +129,24 @@ mixin NFTWidgets {
                                       sizedboxGetheight(0.03),
                                       CustomButton(
                                         buttonType:
-                                        !nftPackageModel.purchased && nftPackageModel.isDisable
-                                            ? ButtonType.disableType : nftPackageModel.purchased ? ButtonType.greenButton
-                                            : null,
-
+                                            !nftPackageModel.purchased &&
+                                                    nftPackageModel.isDisable
+                                                ? ButtonType.disableType
+                                                : nftPackageModel.purchased
+                                                    ? ButtonType.greenButton
+                                                    : null,
                                         buttonText: nftPackageModel.purchased
-                                            ? "Subscribed"
-                                            : "Buy",
+                                            // ? "Subscribed"
+                                            // : "Buy",
+                                            ? AppStrings.buttonSubscribed
+                                            : AppStrings.buttonBuy,
                                         width: getWidth(0.38),
                                         height: 32.h,
                                         fontsize: 14.sp,
                                         borderRadius: 4.r,
                                         onTap: () {
                                           Routes.nftDetailScreen(
-                                              nftPackageModel,id);
+                                              nftPackageModel, id);
                                         },
                                       )
                                     ],

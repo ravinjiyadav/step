@@ -1,7 +1,7 @@
 import 'package:get/get.dart';
 import 'package:step_app/logger/app_logger.dart';
 import 'package:step_app/networking/common_show_dialogs.dart';
-import 'package:step_app/networking/network_calls.dart';
+import 'package:step_app/networking/api_service.dart';
 
 import 'loyalty_program_detail_model.dart';
 
@@ -40,7 +40,7 @@ class LoyaltyProgramDetailController extends GetxController {
 
       String date = Get.arguments["date"] ?? "";
       AppLogger.logD("date is ${date}");
-      var response = await NetworkCalls.getLoyaltyBonusDetails(perms: {
+      var response = await ApiService.getLoyaltyBonusDetails(perms: {
        // "date": "2024-09-10T18:30:00.000Z",
         "date": date,
         "limit": 10,

@@ -1,6 +1,6 @@
 import 'package:get/get.dart';
 import 'package:step_app/models/step_reawrd_history_model.dart';
-import 'package:step_app/networking/network_calls.dart';
+import 'package:step_app/networking/api_service.dart';
 
 class StepRewardHistoryController extends GetxController {
   RxBool isLoading = false.obs;
@@ -21,7 +21,7 @@ class StepRewardHistoryController extends GetxController {
   Future<void> getStepRewardHistoryApi() async {
     isLoading.value = true;
 
-    final Map res = await NetworkCalls.steprewardhistory();
+    final Map res = await ApiService.steprewardhistory();
 
     List<StepRewardHistoryModel> stepRewardHistoryList = [];
 

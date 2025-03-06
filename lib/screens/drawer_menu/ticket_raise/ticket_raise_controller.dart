@@ -3,9 +3,9 @@ import 'package:get/get.dart';
 import 'package:step_app/logger/app_logger.dart';
 import 'package:step_app/models/dropdown_model.dart';
 import 'package:step_app/models/ticket_raised_history_model.dart';
-import 'package:step_app/networking/network_calls.dart';
+import 'package:step_app/networking/api_service.dart';
 import 'package:step_app/networking/uitil_function.dart';
-import 'package:step_app/utilities/common_method.dart';
+import 'package:step_app/utilities/app_notifier.dart';
 import 'package:step_app/utilities/const_funtions.dart';
 import 'package:step_app/widgets/imagepicker/image_picker_controller.dart';
 
@@ -72,7 +72,7 @@ class TicketRaiseController extends GetxController {
   Future<void> getTicketRaisedHistoryApi() async {
     isLoading.value = true;
 
-    final Map res = await NetworkCalls.getlistofusertickets();
+    final Map res = await ApiService.getlistofusertickets();
 
     List<TicketRaisedHistoryModel> ticketRaisedHistoryList = [];
 
@@ -88,16 +88,14 @@ class TicketRaiseController extends GetxController {
     isLoading.value = false;
   }
 
-
   Future<void> getIssueTypeApi() async {
-    final Map res = await NetworkCalls.ticketIssueTypes();
+    final Map res = await ApiService.ticketIssueTypes();
 
     List<TicketRaisedHistoryModel> ticketRaisedHistoryList = [];
 
     // RxList<DropdownModel> ticketTypeList = <DropdownModel>[].obs;
 
     List<DropdownModel> ticketTypeList = <DropdownModel>[];
-
 
     if (res["success"]) {
       final List data = res["data"] ?? [];
@@ -110,17 +108,18 @@ class TicketRaiseController extends GetxController {
     this.ticketTypeList.assignAll(ticketTypeList);
   }
 
-
   Future<void> closeTicketApi(num ticketId) async {
     isLoading.value = true;
     Map request = {"ticket_id": ticketId};
 
-    final Map res = await NetworkCalls.closeTickets(request);
+    final Map res = await ApiService.closeTickets(request);
 
     if (res["success"]) {
-      CommonMethod.showSuccessToast(msg: res["msg"] ?? "", isSuccess: true);
+      // CommonMethod.showSuccessToast(msg: res["msg"] ?? "", isSuccess: true);
+      AppNotifier.showSuccessSnackBar(message: res["msg"] ?? "");
     } else {
-      CommonMethod.showErrorMsg(msg: res["msg"] ?? "");
+      // CommonMethod.showErrorMsg(msg: res["msg"] ?? "");
+      AppNotifier.showErrorSnackBar(message: res["msg"] ?? "");
     }
 
     isLoading.value = false;
@@ -162,10 +161,9 @@ class TicketRaiseController extends GetxController {
 
   Future<bool> checkTerCondition() async {
     if (termCondCheckBox.value == false) {
-      CommonMethod.showSuccessToast(
-        // msg: "Please check the Terms & Condition", isSuccess: false);
-          msg: "Please check terms & conditions before moving further",
-          isSuccess: false);
+
+      AppNotifier.showErrorSnackBar(
+          message: "Please check terms & conditions before moving further");
       return true;
     }
     return false;
@@ -173,8 +171,8 @@ class TicketRaiseController extends GetxController {
 
   Future<bool> isTitleFill() async {
     if (selectTicketType.value.name == "") {
-      CommonMethod.showErrorMsg(
-        msg: "Please select issue type",
+      AppNotifier.showErrorSnackBar(
+        message: "Please select issue type",
       );
       return false;
     }
@@ -218,12 +216,13 @@ class TicketRaiseController extends GetxController {
       "whatsappNumber": mobileNumber.text.trim(),
       "country_code": countryCode,
     };
-    printDebugCustom('rawData-->$rawData');
+    AppLogger.logD('rawData-->$rawData');
 
-    final Map res = await NetworkCalls.generatenewticket(rawData);
+    final Map res = await ApiService.generatenewticket(rawData);
 
     if (res["success"]) {
-      CommonMethod.showSuccessToast(msg: res["msg"] ?? "");
+      // CommonMethod.showSuccessToast(msg: res["msg"] ?? "");
+      AppNotifier.showSuccessSnackBar(message: res["msg"] ?? "");
 
       await resetVariable();
       tabCurrentIndex.value = 1;
@@ -244,15 +243,12 @@ class TicketRaiseController extends GetxController {
     imagePath.value = '';
     videoPath.value = '';
 
-
     nameController.clear();
     selectTicketType = DropdownModel().obs;
     emailController.clear();
     mobileNumber.clear();
     countryCode = ''.obs;
-
-
-    }
+  }
 
   @override
   void dispose() {

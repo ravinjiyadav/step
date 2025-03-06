@@ -43,7 +43,7 @@ Widget faqWidget(FaqController controller) {
                         ),
                         children: <Widget>[
                           // Divider(
-                          //   color: ColorUtility.colorFBF8FF.withOpacity(0.2),
+                          //   color: ColorUtility.colorFBF8FF .withValues(alpha:0.2),
                           //   thickness: 0.7,
                           // ),
                           ListTile(

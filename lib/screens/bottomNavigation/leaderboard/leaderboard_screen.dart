@@ -1,3 +1,5 @@
+// ignore_for_file: use_super_parameters
+
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:step_app/screens/bottomNavigation/leaderboard/leaderboard_controller.dart';

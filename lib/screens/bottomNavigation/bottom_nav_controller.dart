@@ -2,19 +2,17 @@
 import 'package:firebase_messaging/firebase_messaging.dart';
 import 'package:get/get.dart';
 import 'package:step_app/logger/app_logger.dart';
-import 'package:step_app/networking/dio_api.dart';
-import 'package:step_app/networking/network_calls.dart';
+import 'package:step_app/networking/api_end_point.dart';
+import 'package:step_app/networking/api_service.dart';
 import 'package:step_app/screens/bottomNavigation/activities/activities_controller.dart';
 import 'package:step_app/screens/bottomNavigation/activities/activities_screen.dart';
 import 'package:step_app/screens/bottomNavigation/dashboard/dashboard_screen.dart';
 import 'package:step_app/screens/bottomNavigation/leaderboard/leaderboard_controller.dart';
 import 'package:step_app/screens/bottomNavigation/leaderboard/leaderboard_screen.dart';
-import 'package:step_app/screens/bottomNavigation/nft_packages/nft_package_controller.dart';
 import 'package:step_app/screens/bottomNavigation/nft_packages/nft_packages_screen.dart';
 import 'package:step_app/utilities/common_method.dart';
 import 'package:step_app/utilities/const_funtions.dart';
 import 'package:step_app/widgets/dialogs.dart';
-
 import 'forecast/forecast_controller.dart';
 import 'forecast/forecast_screen.dart';
 
@@ -95,13 +93,13 @@ class BottomNavBarController extends GetxController {
         AppLogger.logD('fcm Token -->$fcmToken');
 
         var res =
-            await NetworkCalls.updateFcmToken({"fcm_token": fcmToken,
+            await ApiService.updateFcmToken({"fcm_token": fcmToken,
 
               "deviceName": deviceName,
               "deviceType": deviceTypeIsIos() ? "ios" : "android",
               "deviceId": deviceId,
               "appVersion":
-              deviceTypeIsIos() ? DioAPI.iosAppVersion : DioAPI.androidAppVersion,
+              deviceTypeIsIos() ? ApiEndPoint.iosAppVersion : ApiEndPoint.androidAppVersion,
             });
         AppLogger.logD('FCM Token update res -->$res');
       });

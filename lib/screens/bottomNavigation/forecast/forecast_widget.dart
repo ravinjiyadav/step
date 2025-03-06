@@ -37,7 +37,7 @@ Widget forecastContainercomman(image, text, termsText) {
         ),
         sizedboxheight(10.h),
         Divider(
-          color: ColorUtility.color999999.withOpacity(0.50),
+          color: ColorUtility.color999999 .withValues(alpha:0.50),
           thickness: 1.0,
         )
       ],

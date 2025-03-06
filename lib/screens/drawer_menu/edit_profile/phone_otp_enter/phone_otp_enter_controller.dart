@@ -2,9 +2,9 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:step_app/logger/app_logger.dart';
 import 'package:step_app/networking/common_show_dialogs.dart';
-import 'package:step_app/networking/network_calls.dart';
+import 'package:step_app/networking/api_service.dart';
 import 'package:step_app/screens/drawer_menu/edit_profile/edit_profile_controller.dart';
-import 'package:step_app/utilities/common_method.dart';
+import 'package:step_app/utilities/app_notifier.dart';
 import 'package:step_app/utilities/const_funtions.dart';
 
 class PhoneNoOtpEnterController extends GetxController {
@@ -43,10 +43,11 @@ class PhoneNoOtpEnterController extends GetxController {
     };
     AppLogger.logD("RawData $rawData");
 
-    final Map res = await NetworkCalls.verifyPhoneAndOtp(rawData);
+    final Map res = await ApiService.verifyPhoneAndOtp(rawData);
 
     if (res["success"]) {
-      CommonMethod.showSuccessToast(msg: res["msg"]);
+      // CommonMethod.showSuccessToast(msg: res["msg"]);
+      AppNotifier.showSuccessSnackBar(message: res["msg"]);
       // --------- do logout or update email and jwt token in local storage---
 
       Navigator.pop(Get.context!, true);
