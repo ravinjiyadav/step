@@ -146,7 +146,7 @@ class _DrawerMenuScreenState extends State<DrawerMenuScreen> {
                   },
                 ),
                 DrawerTileWidget(
-                  title: "Vesting Wallet",
+                  title: "Vesting",
                   image: ImageUtility.walletIcon,
                   onTap: () {
                     Routes.vestingWalletScreen();

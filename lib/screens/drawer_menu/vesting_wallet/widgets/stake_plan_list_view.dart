@@ -13,7 +13,7 @@ class StakePlanListView extends StatelessWidget {
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         Text(
-          "Stake Plan",
+          "Stake Plans",
           style: StyleUtility.soraBoldFBF8FFTextStyle.copyWith(fontSize: 16.sp),
         ),
         sizedboxheight(15.h),
