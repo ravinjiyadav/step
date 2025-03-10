@@ -1,8 +1,10 @@
 // ignore_for_file: prefer_const_constructors
+import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
+import 'package:step_app/routes/app_routes.dart';
 import 'package:step_app/screens/drawer_menu/withdraw/custom_count_down_widget.dart';
 import 'package:step_app/screens/drawer_menu/withdraw/withdraw_controller.dart';
 import 'package:step_app/screens/enums/wallet_withdrawal_type.dart';
@@ -13,6 +15,7 @@ import 'package:step_app/utilities/enum.dart';
 import 'package:step_app/utilities/style_utility.dart';
 import 'package:step_app/utilities/text_size_utility.dart';
 import 'package:step_app/widgets/buttons/custom_button.dart';
+import 'package:step_app/widgets/checkbox.dart';
 import 'package:step_app/widgets/textfield/textfield.dart';
 import 'package:step_app/widgets/textfield/validations_field.dart';
 import '../../../networking/uitil_function.dart';
@@ -50,6 +53,48 @@ Widget withdrawContainer(WithdrawController controller) {
             () => text("You will get : ${controller.receivedAmount.value} MNT"),
           ),
           sizedboxheight(20),
+           Row(
+            crossAxisAlignment: CrossAxisAlignment.center,
+            mainAxisAlignment: MainAxisAlignment.start,
+            children: [
+              checkboxCustom(controller.termCondCheckBox),
+             SizedBox(width: 2.w,),
+              Expanded(
+                child: RichText(
+                  textAlign: TextAlign.start,
+                  text: TextSpan(
+                    text: "Please read ",
+                    style: StyleUtility.soraRegularWhiteTextStyle
+                        .copyWith(
+                      fontSize: TextSizeUtility.textSize13.sp,
+                    ),
+                    children: <TextSpan>[
+                      TextSpan(
+                        text: "Terms & Conditions",
+                        style: StyleUtility
+                            .soraRegularWhiteTextStyle
+                            .copyWith(
+                          fontSize: TextSizeUtility.textSize13.sp,
+                          decoration: TextDecoration.underline,
+                          color: ColorUtility.color5C65E1,
+                          decorationColor: ColorUtility.color5C65E1,
+                        ),
+                        recognizer: TapGestureRecognizer()
+                          ..onTap = () {
+                          //  Routes.termConditionSignupWebViewScreen();
+                          },
+                      ),
+
+
+                    ],
+                  ),
+                ),
+              ),
+              sizedboxWidth(25.w)
+            ],
+          ),
+          sizedboxheight(20),
+
           withdrawBtn(controller),
           sizedboxheight(10),
           if (controller.withdrawalInfo.value.showTimer == true)

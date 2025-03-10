@@ -22,6 +22,9 @@ class WithdrawController extends GetxController {
 
   WalletWithdrawalType? walletTpe;
 
+  RxBool termCondCheckBox = false.obs;
+
+
   @override
   Future<void> onInit() async {
     super.onInit();
@@ -85,6 +88,11 @@ class WithdrawController extends GetxController {
     if (!formKey.currentState!.validate()) return;
 
     removeFocusTwo();
+
+    if (termCondCheckBox == false) {
+      AppNotifier.showErrorSnackBar(message: "Please check terms & conditions");
+      return;
+    }
 
     if (apiPeramDouble(amountcontroller.text) >
         apiPeramDouble(balanceAvaliable.value)) {
