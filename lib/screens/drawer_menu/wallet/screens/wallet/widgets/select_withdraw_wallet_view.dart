@@ -39,7 +39,7 @@ class SelectWithdrawWalletView extends StatelessWidget {
                       width: 5.w,
                     ),
                     Text(
-                      'Select Withdraw Wallet',
+                      'Select Wallet',
                       style: StyleUtility.soraBoldFBF8FFTextStyle
                           .copyWith(fontSize: 16.sp),
                     ),

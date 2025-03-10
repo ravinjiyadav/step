@@ -26,7 +26,7 @@ class _VestingWalletScreenState extends State<VestingWalletScreen> {
     final VestingWalletController controller = Get.find();
 
     return Scaffold(
-        appBar: appbarOnlyTitleCenter("Vesting Wallet",
+        appBar: appbarOnlyTitleCenter("Vesting",
             centerTitle: false, isBackBtnShow: true),
         body: SafeArea(
             child: SingleChildScrollView(
