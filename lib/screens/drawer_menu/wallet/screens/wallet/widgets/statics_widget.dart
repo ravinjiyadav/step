@@ -16,7 +16,9 @@ class StaticsWidget extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Container(
+    return 
+    
+    Container(
       height: 109.h,
       padding: EdgeInsets.all(20.w),
       decoration: BoxDecoration(

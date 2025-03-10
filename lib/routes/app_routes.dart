@@ -25,6 +25,7 @@ import 'package:step_app/bindings/step_reward_history_bindings.dart';
 import 'package:step_app/bindings/subscription_bindings.dart';
 import 'package:step_app/bindings/ticket_raise_bindings.dart';
 import 'package:step_app/bindings/vesting_transfer_amount_bindings.dart';
+import 'package:step_app/bindings/vesting_wallet_bindings.dart';
 import 'package:step_app/bindings/wallet_binding.dart';
 import 'package:step_app/bindings/webview_buinding.dart';
 import 'package:step_app/bindings/withdraw_bindings.dart';
@@ -66,6 +67,7 @@ import 'package:step_app/routes/route_name.dart';
 import 'package:step_app/screens/bottomNavigation/nft_package_detail/nft_package_detail_screen.dart';
 import 'package:step_app/screens/drawer_menu/ticket_raise/chat/chat_screen.dart';
 import 'package:step_app/screens/drawer_menu/ticket_raise/ticket_raise_screen.dart';
+import 'package:step_app/screens/drawer_menu/vesting_wallet/vesting_wallet_screen.dart';
 import 'package:step_app/screens/drawer_menu/wallet/screens/wallet/wallet_screen.dart';
 import 'package:step_app/screens/drawer_menu/wallet/vesting_transfer_amount/vesting_amount_transfer_screen.dart';
 import 'package:step_app/screens/drawer_menu/withdraw/withdraw_screen.dart';
@@ -421,6 +423,11 @@ class Routes {
         page: () => VestingAmountTransferScreen(),
         popGesture: true,
         binding: VestingTransferAmountBindings()),
+    GetPage(
+        name: RouteName.vestingWalletScreen,
+        page: () => VestingWalletScreen(),
+        popGesture: true,
+        binding: VestingWalletBindings()),
   ];
 
   static Future<void> splashScreen() async {
@@ -660,5 +667,8 @@ class Routes {
 
   static Future<void> vestingAmountTransferScreen() async {
     return await Get.toNamed(RouteName.vestingAmountTransferScreen);
+  }
+  static Future<void> vestingWalletScreen() async {
+    return await Get.toNamed(RouteName.vestingWalletScreen);
   }
 }

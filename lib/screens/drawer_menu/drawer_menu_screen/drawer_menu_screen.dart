@@ -41,75 +41,6 @@ class _DrawerMenuScreenState extends State<DrawerMenuScreen> {
   @override
   void initState() {
     super.initState();
-
-    // rateMyApp.init().then((_) {
-    //   rateMyApp.conditions.forEach((condition) {
-    //     if (condition is DebuggableCondition) {
-    //       AppLogger.logD("Condition Value ${condition.toString()}");
-    //     }
-    //   });
-    //   if (rateMyApp.shouldOpenDialog) {
-    //     AppLogger.logD("In 2");
-    //     rateMyApp.showRateDialog(
-    //       dialogStyle: const DialogStyle(
-    //         titleAlign: TextAlign.center,
-    //         messageAlign: TextAlign.center,
-    //         titleStyle: TextStyle(fontSize: 20, fontWeight: FontWeight.bold),
-    //         messageStyle: TextStyle(fontSize: 16),
-    //         dialogShape: RoundedRectangleBorder(
-    //           borderRadius: BorderRadius.all(Radius.circular(16.0)),
-    //         ),
-    //       ),
-    //       context,
-    //       title: 'Enjoy Our App', // The dialog title.
-    //       message: Platform.isAndroid
-    //           ? 'If you like our app, please rate in Google Play Store'
-    //           : 'If you like our app, please rate in App Store', // The dialog message.
-    //       rateButton: 'RATE NOW', // The dialog "rate" button text.
-    //       // noButton: 'NO THANKS', // The dialog "no" button text.
-    //       laterButton: 'REMIND ME LATER', // The dialog "later" button text.
-    //       // listener: (button) {
-    //       //   AppLogger.logD("In 3");
-    //
-    //       //   // The button click listener (useful if you want to cancel the click event).
-    //       //   switch (button) {
-    //       //     case RateMyAppDialogButton.rate:
-    //       //       AppLogger.logD('Clicked on "Rate".');
-    //       //       break;
-    //       //     case RateMyAppDialogButton.later:
-    //       //       AppLogger.logD('Clicked on "Later".');
-    //       //       break;
-    //       //     case RateMyAppDialogButton.no:
-    //       //       AppLogger.logD('Clicked on "No".');
-    //       //       break;
-    //       //   }
-    //
-    //       //   return true; // Return false if you want to cancel the click event.
-    //       // },
-    //       actionsBuilder: (context) => [
-    //         TextButton(
-    //           onPressed: () {
-    //             rateMyApp.launchStore();
-    //           },
-    //           child: Text('RATE NOW'),
-    //         ),
-    //         TextButton(
-    //           onPressed: () {
-    //             Navigator.of(context).pop();
-    //           },
-    //           child: Text('REMIND ME LATER'),
-    //         ),
-    //       ],
-    //       ignoreNativeDialog:
-    //           true, // Set to false if you want to show the Apple's native app rating dialog on iOS or Google's native app rating dialog (depends on the current Platform).
-    //       // dialogStyle: const DialogStyle(), // Custom dialog styles.
-    //       onDismissed: () => rateMyApp.callEvent(RateMyAppEventType
-    //           .laterButtonPressed), // Called when the user dismissed the dialog (either by taping outside or by pressing the "back" button).
-    //       // contentBuilder: (context, defaultContent) => content, // This one allows you to change the default dialog content.
-    //       // actionsBuilder: (context) => [], // This one allows you to use your own buttons.
-    //     );
-    //   }
-    // });
   }
 
   @override
@@ -124,48 +55,6 @@ class _DrawerMenuScreenState extends State<DrawerMenuScreen> {
           SingleChildScrollView(
             child: Column(
               children: [
-                // ExpansionTile(
-                //   tilePadding: EdgeInsets.symmetric(horizontal: 30.w),
-                //   leading: Image.asset(ImageUtility.myAccountIcon,
-                //       width: 24.w, height: 24.h),
-                //   title: Text(
-                //     "My Earnings",
-                //     style: StyleUtility.soraRegular2F3034TextStyle.copyWith(
-                //         fontSize: TextSizeUtility.textSize16.sp,
-                //         color: ColorUtility.whiteColor),
-                //   ),
-                //   children: [
-                //     DrawerTileWidget(
-                //       title: "Step Reward",
-                //       image: ImageUtility.stepRewardIcon,
-                //       onTap: () {
-                //         Routes.stepRewardHistory();
-                //       },
-                //     ),
-                //     DrawerTileWidget(
-                //       title: "Referral Reward",
-                //       image: ImageUtility.referIcon,
-                //       onTap: () {
-                //         Routes.referralSystemScreen();
-                //       },
-                //     ),
-                //     DrawerTileWidget(
-                //       title: "Community Reward",
-                //       image: ImageUtility.matchingBonusIcon,
-                //       onTap: () {
-                //         Routes.matchingBonusScreen();
-                //       },
-                //     ),
-                //     DrawerTileWidget(
-                //       title: "Walkers Loyalty Reward",
-                //       image: ImageUtility.walkersLoyaltyProgram,
-                //       onTap: () {
-                //         Routes.rewardLevelShow();
-                //       },
-                //     ),
-                //   ],
-                // ),
-
                 CustomExpansionTile(
                     expandedItem: _expanded,
                     leading: Image.asset(ImageUtility.myAccountIcon,
@@ -240,7 +129,6 @@ class _DrawerMenuScreenState extends State<DrawerMenuScreen> {
                     ),
                   ],
                 ),
-
                 DrawerTileWidget(
                   title: "Wallet",
                   image: ImageUtility.walletIcon,
@@ -255,6 +143,13 @@ class _DrawerMenuScreenState extends State<DrawerMenuScreen> {
                     //   Routes.walletScreen();
                     // }
                     Routes.walletScreen();
+                  },
+                ),
+                DrawerTileWidget(
+                  title: "Vesting Wallet",
+                  image: ImageUtility.walletIcon,
+                  onTap: () {
+                    Routes.vestingWalletScreen();
                   },
                 ),
                 DrawerTileWidget(
@@ -296,7 +191,6 @@ class _DrawerMenuScreenState extends State<DrawerMenuScreen> {
                           Routes.forecast();
                         },
                       ),
-
                 CustomExpansionTile(
                   expandedItem: _expanded,
                   leading: Image.asset(ImageUtility.appGuideIcon,
@@ -339,7 +233,6 @@ class _DrawerMenuScreenState extends State<DrawerMenuScreen> {
                     ),
                   ],
                 ),
-
                 DrawerTileWidget(
                   title: "Logout",
                   image: ImageUtility.logOutIcon,
