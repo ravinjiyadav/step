@@ -31,7 +31,7 @@ class SelectWalletWidget extends StatelessWidget {
           // Ensures ripple effect follows the border
 
           onTap: onTap,
-          child: Ink(
+          child: Container(
             padding: EdgeInsets.symmetric(horizontal: 12.w, vertical: 16.h),
             decoration: BoxDecoration(
                 borderRadius: BorderRadius.circular(8.0),
