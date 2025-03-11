@@ -4,6 +4,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
+import 'package:step_app/routes/app_routes.dart';
 import 'package:step_app/screens/drawer_menu/withdraw/custom_count_down_widget.dart';
 import 'package:step_app/screens/drawer_menu/withdraw/withdraw_controller.dart';
 import 'package:step_app/screens/enums/wallet_withdrawal_type.dart';
@@ -80,7 +81,7 @@ Widget withdrawContainer(WithdrawController controller) {
                         ),
                         recognizer: TapGestureRecognizer()
                           ..onTap = () {
-                          //  Routes.termConditionSignupWebViewScreen();
+                            Routes.termConditionSignupWebViewScreen();
                           },
                       ),
 
