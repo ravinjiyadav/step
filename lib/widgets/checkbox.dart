@@ -8,14 +8,17 @@ Widget checkboxCustom(RxBool checkboxValue, {bool? clickDisable}) {
           checkboxValue.value = !checkboxValue.value;
         },
         child: SizedBox(
-          width: 26.w,
-          height: 20.h,
-          child: Checkbox(
-              value: checkboxValue.value,
-              onChanged: (val) {
-                if (val == null) return;
-                checkboxValue.value = val;
-              }),
+          width: 32.w,
+          height: 32.h,
+          child: Transform.scale(
+            scale: 1.2, // Adjust the scale factor to increase size
+            child: Checkbox(
+                value: checkboxValue.value,
+                onChanged: (val) {
+                  if (val == null) return;
+                  checkboxValue.value = val;
+                }),
+          ),
         ),
       ));
 }
