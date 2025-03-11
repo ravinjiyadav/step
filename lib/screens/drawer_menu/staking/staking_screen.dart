@@ -6,6 +6,7 @@ import 'package:step_app/utilities/const_funtions.dart';
 import 'package:step_app/utilities/image_utility.dart';
 import 'package:step_app/utilities/style_utility.dart';
 import 'package:step_app/widgets/appbars/common_appbar.dart';
+import 'package:step_app/widgets/bullet_points.dart';
 
 class StakingScreen extends StatefulWidget {
   const StakingScreen({super.key});
@@ -409,40 +410,37 @@ class _StakingScreenState extends State<StakingScreen> {
             children: [
               Platform.isIOS
                   ? Container()
-                  : SizedBox(
-                      height: 45.h,
-                      width: getWidth(),
-                      child: Image.asset(ImageUtility.comingSoonImage),
-                    ),
-              SizedBox(height: 15.h),
+                  :
+              SizedBox(
+                height: 60.h,
+                width: getWidth(),
+                child: Image.asset(ImageUtility.comingSoonImage),
+              ),
+              SizedBox(height: 25.h),
               Text("Terms & Conditions : ",
                   style: StyleUtility.soraRegularFFFFFTextStyle
                       .copyWith(fontSize: 16.sp)),
               SizedBox(height: 15.h),
-              Text(
-                  "1. Users can stake funds from the Vesting Wallet to earn additional rewards based on the selected staking period.",
-                  style: StyleUtility.soraRegularFFFFFTextStyle
-                      .copyWith(fontSize: 16.sp)),
-              SizedBox(height: 15.h),
-              Text(
-                  "2. Staking Plans & Rates  -  12 Months - 5% APR, 24 Months - 7% APR, and for 36 Months - 12% APR. ",
-                  style: StyleUtility.soraRegularFFFFFTextStyle
-                      .copyWith(fontSize: 16.sp)),
-              SizedBox(height: 15.h),
-              Text(
-                  "3. To participate, users must stake at least the minimum amount set by the admin. ",
-                  style: StyleUtility.soraRegularFFFFFTextStyle
-                      .copyWith(fontSize: 16.sp)),
-              SizedBox(height: 15.h),
-              Text(
-                  "4. Once the staking period ends, the original amount along with staking rewards amount will be transferred to the StepMint Wallet once claimed by the user.",
-                  style: StyleUtility.soraRegularFFFFFTextStyle
-                      .copyWith(fontSize: 16.sp)),
-              SizedBox(height: 15.h),
-              Text(
-                  "5. If the user does not stake, the balance will remain locked in the Vesting Wallet for 365 days.",
-                  style: StyleUtility.soraRegularFFFFFTextStyle
-                      .copyWith(fontSize: 16.sp)),
+              BulletPoints(
+                text:
+                    "Users can stake funds from the Vesting Wallet to earn additional rewards based on the selected staking period.",
+              ),
+              BulletPoints(
+                text:
+                    "Staking Plans & Rates  -  12 Months - 5% APR, 24 Months - 7% APR, and for 36 Months - 12% APR.",
+              ),
+              BulletPoints(
+                text:
+                    "To participate, users must stake at least the minimum amount set by the admin.",
+              ),
+              BulletPoints(
+                text:
+                    "Once the staking period ends, the original amount along with staking rewards amount will be transferred to the StepMint Wallet once claimed by the user.",
+              ),
+              BulletPoints(
+                text:
+                    "If the user does not stake, the balance will remain locked in the Vesting Wallet for 365 days.",
+              )
             ],
           ),
         ),
@@ -450,3 +448,4 @@ class _StakingScreenState extends State<StakingScreen> {
     );
   }
 }
+
