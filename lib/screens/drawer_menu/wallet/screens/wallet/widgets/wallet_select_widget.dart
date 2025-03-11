@@ -10,6 +10,7 @@ import 'package:step_app/widgets/buttons/custom_button.dart';
 class SelectWalletWidget extends StatelessWidget {
   final String title;
   final String balance;
+  final int? index;
 
   final VoidCallback? onTap;
 
@@ -17,6 +18,7 @@ class SelectWalletWidget extends StatelessWidget {
     required this.title,
     required this.balance,
     this.onTap,
+    this.index,
   });
 
   @override
@@ -95,7 +97,7 @@ class SelectWalletWidget extends StatelessWidget {
                 height: 10.h,
               ),
               CustomButton(
-                buttonText: "Withdraw",
+                buttonText: index == 3 ? "View Detail" : "Withdraw",
                 onTap: onTap,
                 fontsize: 12.sp,
                 height: 30.h,

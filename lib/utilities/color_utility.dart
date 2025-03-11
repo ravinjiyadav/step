@@ -68,6 +68,10 @@ class ColorUtility {
     ColorUtility.color5E55E4,
     ColorUtility.color80DADE,
   ];
+  static List<Color> gradientColorStakingInner = [
+    ColorUtility.color5E55E4,
+    ColorUtility.color80DADE,
+  ];
 
   static const Color bgColor = Color(0xFF0E0E0F);
   static const Color whiteColor = Colors.white;
