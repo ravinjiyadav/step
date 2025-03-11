@@ -1,19 +1,11 @@
-import 'package:flutter/gestures.dart';
+import 'dart:io';
+
 import 'package:flutter/material.dart';
-import 'package:flutter/services.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:get/get.dart';
-import 'package:step_app/screens/drawer_menu/staking/staking_controller.dart';
-import 'package:step_app/screens/drawer_menu/staking/widgets/stake_plan_list_view.dart';
-import 'package:step_app/utilities/app_strings.dart';
-import 'package:step_app/utilities/color_utility.dart';
 import 'package:step_app/utilities/const_funtions.dart';
+import 'package:step_app/utilities/image_utility.dart';
 import 'package:step_app/utilities/style_utility.dart';
-import 'package:step_app/utilities/text_size_utility.dart';
 import 'package:step_app/widgets/appbars/common_appbar.dart';
-import 'package:step_app/widgets/buttons/custom_button.dart';
-import 'package:step_app/widgets/textfield/textfield.dart';
-import 'package:step_app/widgets/textfield/validations_field.dart';
 
 class StakingScreen extends StatefulWidget {
   const StakingScreen({super.key});
@@ -415,35 +407,42 @@ class _StakingScreenState extends State<StakingScreen> {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              Row(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Text("• ",
-                      style: StyleUtility.soraRegularFFFFFTextStyle
-                          .copyWith(fontSize: 20.sp)),
-                  Expanded(
-                    child: Text(
-                        "This is first point of staking note This is first point of staking note  This is first point of staking note .",
-                        style: StyleUtility.soraRegularFFFFFTextStyle
-                            .copyWith(fontSize: 16.sp)),
-                  ),
-                ],
-              ),
-              SizedBox(height: 12.h),
-              Row(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Text("• ",
-                      style: StyleUtility.soraRegularFFFFFTextStyle
-                          .copyWith(fontSize: 20.sp)),
-                  Expanded(
-                    child: Text(
-                        "Second bullet point with more text, which can wrap into multiple lines.",
-                        style: StyleUtility.soraRegularFFFFFTextStyle
-                            .copyWith(fontSize: 16.sp)),
-                  ),
-                ],
-              ),
+              Platform.isIOS
+                  ? Container()
+                  : SizedBox(
+                      height: 45.h,
+                      width: getWidth(),
+                      child: Image.asset(ImageUtility.comingSoonImage),
+                    ),
+              SizedBox(height: 15.h),
+              Text("Terms & Conditions : ",
+                  style: StyleUtility.soraRegularFFFFFTextStyle
+                      .copyWith(fontSize: 16.sp)),
+              SizedBox(height: 15.h),
+              Text(
+                  "1. Users can stake funds from the Vesting Wallet to earn additional rewards based on the selected staking period.",
+                  style: StyleUtility.soraRegularFFFFFTextStyle
+                      .copyWith(fontSize: 16.sp)),
+              SizedBox(height: 15.h),
+              Text(
+                  "2. Staking Plans & Rates  -  12 Months - 5% APR, 24 Months - 7% APR, and for 36 Months - 12% APR. ",
+                  style: StyleUtility.soraRegularFFFFFTextStyle
+                      .copyWith(fontSize: 16.sp)),
+              SizedBox(height: 15.h),
+              Text(
+                  "3. To participate, users must stake at least the minimum amount set by the admin. ",
+                  style: StyleUtility.soraRegularFFFFFTextStyle
+                      .copyWith(fontSize: 16.sp)),
+              SizedBox(height: 15.h),
+              Text(
+                  "4. Once the staking period ends, the original amount along with staking rewards amount will be transferred to the StepMint Wallet once claimed by the user.",
+                  style: StyleUtility.soraRegularFFFFFTextStyle
+                      .copyWith(fontSize: 16.sp)),
+              SizedBox(height: 15.h),
+              Text(
+                  "5. If the user does not stake, the balance will remain locked in the Vesting Wallet for 365 days.",
+                  style: StyleUtility.soraRegularFFFFFTextStyle
+                      .copyWith(fontSize: 16.sp)),
             ],
           ),
         ),

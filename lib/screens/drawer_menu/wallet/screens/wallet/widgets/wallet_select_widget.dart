@@ -97,7 +97,7 @@ class SelectWalletWidget extends StatelessWidget {
                 height: 10.h,
               ),
               CustomButton(
-                buttonText: index == 3 ? "View Detail" : "Withdraw",
+                buttonText: index == 3 ? "View Details" : "Withdraw",
                 onTap: onTap,
                 fontsize: 12.sp,
                 height: 30.h,

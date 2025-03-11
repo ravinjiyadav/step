@@ -4,7 +4,7 @@ class ImageUtility {
   static const String logo = 'assets/images/logo.png';
   static const String stepMintTextImage =
       'assets/images/step_mint_text_image.png';
-   static const String referralSystemImage =
+  static const String referralSystemImage =
       'assets/images/referral_system_image.png';
   static const String matchingBonus = 'assets/images/community_reward.png';
   static const String profileImage = 'assets/images/profile_image.png';
@@ -17,8 +17,11 @@ class ImageUtility {
   static const String forecastImage = 'assets/images/Forecast.png';
   static const String noDataImage = 'assets/icons/no_data.png';
   static const String walletBg = 'assets/images/wallet_bg.png';
-  static const String defaultNotificationImg = 'assets/images/default_notification_img.png';
-  static const String selectWalletBgImage = 'assets/images/select_wallet_bg_image.png';
+  static const String defaultNotificationImg =
+      'assets/images/default_notification_img.png';
+  static const String selectWalletBgImage =
+      'assets/images/select_wallet_bg_image.png';
+  static const String comingSoonImage = 'assets/images/coming_soon_img.png';
   // Icons
   static const String selectDashboardIcon =
       'assets/icons/select_dashboard_icon.png';
@@ -84,7 +87,7 @@ class ImageUtility {
   static const String stepMintLogoText =
       'assets/images/step_mint_logo_text.png';
   static String successImage = 'assets/images/success_image.png';
- static String staticsBgImg = 'assets/images/statics_bg_img.png';
+  static String staticsBgImg = 'assets/images/statics_bg_img.png';
 
 ////icons
   static const String notificationIcon = 'assets/icons/notification_icon.png';
