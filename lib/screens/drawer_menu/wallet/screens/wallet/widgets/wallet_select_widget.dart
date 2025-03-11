@@ -33,7 +33,7 @@ class SelectWalletWidget extends StatelessWidget {
               borderRadius: BorderRadius.circular(8.0),
               image: DecorationImage(
                   image: ExactAssetImage(ImageUtility.selectWalletBgImage),
-                  fit: BoxFit.cover)),
+                  fit: BoxFit.fill)),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
