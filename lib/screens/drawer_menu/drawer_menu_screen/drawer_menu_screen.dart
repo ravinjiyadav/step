@@ -146,7 +146,7 @@ class _DrawerMenuScreenState extends State<DrawerMenuScreen> {
                 ),
                 DrawerTileWidget(
                   title: "Staking",
-                  image: ImageUtility.walletIcon,
+                  image: ImageUtility.stakeIcon,
                   onTap: () {
                     Routes.stakingScreen();
                   },
