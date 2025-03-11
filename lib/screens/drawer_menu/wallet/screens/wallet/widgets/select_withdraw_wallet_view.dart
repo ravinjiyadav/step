@@ -80,6 +80,7 @@ class SelectWithdrawWalletView extends StatelessWidget {
             ),
             SelectWalletWidget(
                 title: "Vesting Wallet",
+                index: 3,
                 onTap: () {
                   Get.back();
                   Routes.vestingAmountTransferScreen();

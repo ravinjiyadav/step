@@ -7,8 +7,12 @@ import 'package:step_app/utilities/text_size_utility.dart';
 
 class StakePlanContainer extends StatelessWidget {
   final String monthText, percentText;
+  final LinearGradient gradient;
   const StakePlanContainer(
-      {super.key, required this.monthText, required this.percentText});
+      {super.key,
+      required this.monthText,
+      required this.percentText,
+      required this.gradient});
 
   @override
   Widget build(BuildContext context) {
@@ -17,6 +21,7 @@ class StakePlanContainer extends StatelessWidget {
       width: 90.w,
       padding: EdgeInsets.all(20.w),
       decoration: BoxDecoration(
+        gradient: gradient,
         image: DecorationImage(
             image: ExactAssetImage(ImageUtility.staticsBgImg),
             fit: BoxFit.cover),

@@ -1,12 +1,12 @@
 // ignore_for_file: avoid_print
 import 'package:get/get_utils/get_utils.dart';
 
-String? validaterequired(value) {
-  if (value.isEmpty) {
-    return 'Required.'.tr;
-  }
-  return restrictSpecialChar(value);
-}
+// String? validaterequired(value) {
+//   if (value.isEmpty) {
+//     return 'Required.'.tr;
+//   }
+//   return restrictSpecialChar(value);
+// }
 
 //  ------------------- signup ------------------------
 
@@ -49,26 +49,26 @@ String? validateEmail(value) {
   return restrictSpecialChar(value);
 }
 
-String? validateSubjectrequired(value) {
-  if (value.isEmpty) {
-    return 'Subject is required.'.tr;
-  }
-  return restrictSpecialChar(value);
-}
+// String? validateSubjectrequired(value) {
+//   if (value.isEmpty) {
+//     return 'Subject is required.'.tr;
+//   }
+//   return restrictSpecialChar(value);
+// }
 
-String? validateDeviceNameRequired(value) {
-  if (value.isEmpty) {
-    return 'Device name is required.'.tr;
-  }
-  return restrictSpecialChar(value);
-}
+// String? validateDeviceNameRequired(value) {
+//   if (value.isEmpty) {
+//     return 'Device name is required.'.tr;
+//   }
+//   return restrictSpecialChar(value);
+// }
 
-String? validateMessagerequired(value) {
-  if (value.isEmpty) {
-    return 'Message is required.'.tr;
-  }
-  return restrictSpecialChar(value);
-}
+// String? validateMessagerequired(value) {
+//   if (value.isEmpty) {
+//     return 'Message is required.'.tr;
+//   }
+//   return restrictSpecialChar(value);
+// }
 
 String? validateTitlerequired(value) {
   if (value.isEmpty) {
@@ -125,15 +125,15 @@ String? validateCnfPassword(String value1, String value2) {
   return null;
 }
 
-String? validateAddressWallet(value) {
-  if (value.isEmpty) {
-    return 'Address is required.';
-  } else if (value.length != 42) {
-    return 'Invalid characters';
-  }
+// String? validateAddressWallet(value) {
+//   if (value.isEmpty) {
+//     return 'Address is required.';
+//   } else if (value.length != 42) {
+//     return 'Invalid characters';
+//   }
 
-  return restrictSpecialChar(value);
-}
+//   return restrictSpecialChar(value);
+// }
 
 String? validateWithdrawAmountrequired(value) {
   if (value.isEmpty) {

@@ -16,7 +16,7 @@ Future<bool> showdialogEmailNotVerified() async {
     builder: (BuildContext context) {
       return AlertDialog(
         backgroundColor: ColorUtility.bgColor,
-         contentPadding: EdgeInsets.all(16.h),
+        contentPadding: EdgeInsets.all(16.h),
         shape: RoundedRectangleBorder(borderRadius: borderRadiuscircular(8.r)),
         content: SizedBox(
           width: double.infinity,
@@ -25,7 +25,6 @@ Future<bool> showdialogEmailNotVerified() async {
             mainAxisAlignment: MainAxisAlignment.center,
             mainAxisSize: MainAxisSize.min,
             children: [
-
               SizedBox(
                 height: 25.h,
               ),
@@ -33,7 +32,6 @@ Future<bool> showdialogEmailNotVerified() async {
                   "Email Verification Required.Please verify your email address to continue.\nImportant: Once your email is verified, it cannot be changed later.Thank you for your cooperation!",
                   textAlign: TextAlign.center,
                   style: StyleUtility.ts14white400Soro),
-
               SizedBox(
                 height: 25.h,
               ),
@@ -46,7 +44,7 @@ Future<bool> showdialogEmailNotVerified() async {
                       Navigator.of(context).pop(true);
                       Routes.editProfileScreen();
                     },
-                    buttonName:  AppStrings.buttonVerify,
+                    buttonName: AppStrings.buttonVerify,
                     btnWidth: getWidth(0.2),
                     btnHeight: getHeight(0.045),
                     btnfontsize: 12.sp,
@@ -59,19 +57,14 @@ Future<bool> showdialogEmailNotVerified() async {
                     onPressed: () {
                       Navigator.of(context).pop(false);
                     },
-                    buttonName:  AppStrings.buttonCancel,
+                    buttonName: AppStrings.buttonCancel,
                     btnWidth: getWidth(0.2),
                     btnHeight: getHeight(0.045),
                     btnfontsize: 12.sp,
                     borderRadius: borderRadiuscircular(3.r),
                   ),
-
-
-
-
                 ],
               ),
-
               SizedBox(
                 height: 25.h,
               ),
@@ -100,7 +93,6 @@ Future<bool> showDialogPhoneNotVerified() async {
             mainAxisAlignment: MainAxisAlignment.center,
             mainAxisSize: MainAxisSize.min,
             children: [
-
               SizedBox(
                 height: 25.h,
               ),
@@ -108,7 +100,6 @@ Future<bool> showDialogPhoneNotVerified() async {
                   "Whatsapp Number Verification Required.Please verify your whatsapp number to continue.\nImportant: Once your whatsapp number is verified, it cannot be changed later.Thank you for your cooperation!",
                   textAlign: TextAlign.center,
                   style: StyleUtility.ts14white400Soro),
-
               SizedBox(
                 height: 25.h,
               ),
@@ -121,7 +112,7 @@ Future<bool> showDialogPhoneNotVerified() async {
                       Navigator.of(context).pop(true);
                       Routes.editProfileScreen();
                     },
-                    buttonName:  AppStrings.buttonVerify,
+                    buttonName: AppStrings.buttonVerify,
                     btnWidth: getWidth(0.2),
                     btnHeight: getHeight(0.045),
                     btnfontsize: 12.sp,
@@ -134,19 +125,14 @@ Future<bool> showDialogPhoneNotVerified() async {
                     onPressed: () {
                       Navigator.of(context).pop(false);
                     },
-                    buttonName:  AppStrings.buttonCancel,
+                    buttonName: AppStrings.buttonCancel,
                     btnWidth: getWidth(0.2),
                     btnHeight: getHeight(0.045),
                     btnfontsize: 12.sp,
                     borderRadius: borderRadiuscircular(3.r),
                   ),
-
-
-
-
                 ],
               ),
-
               SizedBox(
                 height: 25.h,
               ),
@@ -159,5 +145,3 @@ Future<bool> showDialogPhoneNotVerified() async {
 
   return showPopUp ?? false;
 }
-
-

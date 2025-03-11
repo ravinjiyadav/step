@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
-class VestingWalletController extends GetxController {
+class StakingController extends GetxController {
   GlobalKey<FormState> formKey = GlobalKey();
   TextEditingController amountController = TextEditingController();
 
