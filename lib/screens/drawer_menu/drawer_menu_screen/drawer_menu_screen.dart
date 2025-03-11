@@ -2,7 +2,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
-import 'package:rate_my_app/rate_my_app.dart';
 import 'package:step_app/networking/common_show_dialogs.dart';
 import 'package:step_app/routes/app_routes.dart';
 import 'package:step_app/screens/drawer_menu/drawer_menu_screen/drawer_menu_controller.dart';
@@ -27,14 +26,14 @@ class DrawerMenuScreen extends StatefulWidget {
 class _DrawerMenuScreenState extends State<DrawerMenuScreen> {
   final DrawerMenuController controller = Get.find();
 
-  final RateMyApp rateMyApp = RateMyApp(
-      preferencesPrefix: "rateMyApp_",
-      minDays: 0,
-      minLaunches: 2,
-      remindDays: 0,
-      remindLaunches: 3,
-      googlePlayIdentifier: "com.espsofttech.stepmint",
-      appStoreIdentifier: "6473780792");
+  // final RateMyApp rateMyApp = RateMyApp(
+  //     preferencesPrefix: "rateMyApp_",
+  //     minDays: 0,
+  //     minLaunches: 2,
+  //     remindDays: 0,
+  //     remindLaunches: 3,
+  //     googlePlayIdentifier: "com.espsofttech.stepmint",
+  //     appStoreIdentifier: "6473780792");
 
   final ValueNotifier<Key?> _expanded = ValueNotifier(null);
 

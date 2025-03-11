@@ -110,7 +110,7 @@ Widget countryNameField(EditProfileController controller) {
       inputTextHeader: "Country",
       enabled: false,
       controller: controller.countryName,
-      fillColor: Colors.grey .withValues(alpha:0.2),
+      fillColor: Colors.grey.withValues(alpha: 0.2),
       inputTextStyle: StyleUtility.inputTextStyle.copyWith(color: Colors.grey),
       hintText: controller.countryName.text);
 }
@@ -139,7 +139,7 @@ Widget emailTextFieldEditProfile(EditProfileController controller) {
       validators: validateEmail,
       fillColor: controller.userProfileData.value.isEmailVerify == false
           ? Colors.transparent
-          : Colors.grey .withValues(alpha:0.2),
+          : Colors.grey.withValues(alpha: 0.2),
       controller: controller.emailController,
       inputTextStyle: StyleUtility.inputTextStyle.copyWith(
           color: controller.userProfileData.value.isEmailVerify == false
@@ -162,9 +162,9 @@ Widget mobileNumberTextFieldEditProfile(EditProfileController controller) {
         ),
         fillColor: controller.userProfileData.value.isPhoneVerify == false
             ? Colors.transparent
-            : Colors.grey .withValues(alpha:0.2),
-        hintText:AppStrings.hintEnterYourWhatsappNumber,
-         suffixIcon: controller.userProfileData.value.isPhoneVerify == false
+            : Colors.grey.withValues(alpha: 0.2),
+        hintText: AppStrings.hintEnterYourWhatsappNumber,
+        suffixIcon: controller.userProfileData.value.isPhoneVerify == false
             ? null
             : const Icon(
                 Icons.verified,
@@ -202,7 +202,7 @@ Widget referralNumberField(EditProfileController controller) {
   return SimpleTextField(
       enabled: false,
       inputTextHeader: "Referred By",
-      fillColor: Colors.grey .withValues(alpha:0.2),
+      fillColor: Colors.grey.withValues(alpha: 0.2),
       controller: controller.referredBy,
       inputTextStyle: StyleUtility.inputTextStyle.copyWith(color: Colors.grey),
       hintText: controller.referredBy.text);

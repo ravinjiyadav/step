@@ -12,6 +12,7 @@ import 'package:step_app/utilities/text_size_utility.dart';
 import 'package:step_app/widgets/appbars/common_appbar.dart';
 import 'package:step_app/widgets/buttons/custom_button.dart';
 import 'package:step_app/widgets/textfield/textfield.dart';
+import 'package:step_app/widgets/textfield/validations_field.dart';
 
 class VestingWalletScreen extends StatefulWidget {
   const VestingWalletScreen({super.key});
@@ -33,47 +34,54 @@ class _VestingWalletScreenState extends State<VestingWalletScreen> {
           child: Padding(
               padding: const EdgeInsets.all(16.0),
               child: Column(children: [
-                Row(
-                  children: [
-                    Text(
-                      "Vesting Balance",
-                      style: StyleUtility.soraBoldE8E8E8TextStyle
-                          .copyWith(fontSize: 14.sp),
+                Form(
+                  key: controller.formKey,
+                  child: Column(children: [
+                    Row(
+                      children: [
+                        Text(
+                          "Vesting Balance",
+                          style: StyleUtility.soraBoldE8E8E8TextStyle
+                              .copyWith(fontSize: 14.sp),
+                        ),
+                        SizedBox(
+                          width: 20.w,
+                        ),
+                        Text(
+                          "1000",
+                          style: StyleUtility.soraBoldE8E8E8TextStyle
+                              .copyWith(fontSize: 14.sp),
+                        ),
+                      ],
                     ),
                     SizedBox(
-                      width: 20.w,
+                      height: 20.h,
                     ),
-                    Text(
-                      "1000",
-                      style: StyleUtility.soraBoldE8E8E8TextStyle
-                          .copyWith(fontSize: 14.sp),
+                    SimpleTextField(
+                      controller: controller.amountController,
+                      hintText: AppStrings.hintEnterAmount,
+                      textInputType: TextInputType.number,
+                      inputTextHeader: "Amount",
+                      validators: (val) {
+                        return validateVestingAmountrequired(val);
+                      },
                     ),
-                  ],
-                ),
-                SizedBox(
-                  height: 20.h,
-                ),
-                SimpleTextField(
-                  controller: controller.amountController,
-                  hintText: AppStrings.hintEnterAmount,
-                  textInputType: TextInputType.number,
-                  inputTextHeader: "Amount",
-                ),
-                SizedBox(
-                  height: 25.h,
-                ),
-                StakePlanListView(),
-                SizedBox(
-                  height: 30.h,
-                ),
-                CustomButton(
-                  buttonText: "Stake Now",
-                  onTap: () {
-                    if (controller.amountController.text == "") {
-                      AppNotifier.showErrorSnackBar(
-                          message: "Please enter amount");
-                    }
-                  },
+                    SizedBox(
+                      height: 25.h,
+                    ),
+                    StakePlanListView(),
+                    SizedBox(
+                      height: 30.h,
+                    ),
+                    CustomButton(
+                      buttonText: "Stake Now",
+                      onTap: () {
+                        if (!controller.formKey.currentState!.validate()) {
+                         
+                        }
+                      },
+                    ),
+                  ]),
                 ),
                 SizedBox(
                   height: 30.h,
