@@ -65,7 +65,7 @@ Widget withdrawContainer(WithdrawController controller) {
                 child: RichText(
                   textAlign: TextAlign.start,
                   text: TextSpan(
-                    text: "I agree to ",
+                    text: "I Agree To ",
                     style: StyleUtility.soraRegularWhiteTextStyle.copyWith(
                       fontSize: TextSizeUtility.textSize13.sp,
                     ),
