@@ -36,15 +36,15 @@ class CustomButton extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     Gradient gradient = LinearGradient(
-        colors:
-        buttonType == ButtonType.borderType
+        colors: buttonType == ButtonType.borderType
             ? ColorUtility.borderButtonColor
             : buttonType == ButtonType.disableType
                 ? ColorUtility.btnDisableGradient
-        :buttonType == ButtonType.greenButton
-            ? ColorUtility.greenButtonColor
-                : ColorUtility.blueGradientColor
-    );
+                : buttonType == ButtonType.greenButton
+                    ? ColorUtility.greenButtonColor
+                    : buttonType == ButtonType.enabledBorder
+                        ? ColorUtility.borderEnabledButtonColor
+                        : ColorUtility.blueGradientColor);
 
     return Container(
       height: height ?? 50.h,
@@ -52,8 +52,9 @@ class CustomButton extends StatelessWidget {
       decoration: BoxDecoration(
         gradient: gradient,
         borderRadius: BorderRadius.circular(borderRadius ?? 8),
-        border: buttonType == ButtonType.borderType
-            ? Border.all(color: ColorUtility.colorD0D0D0 .withValues(alpha:0.30))
+        border: buttonType == ButtonType.borderType || buttonType == ButtonType.enabledBorder
+            ? Border.all(
+                color: ColorUtility.colorD0D0D0.withValues(alpha: 0.30))
             : null,
       ),
       child: ElevatedButton(
@@ -61,7 +62,7 @@ class CustomButton extends StatelessWidget {
           style: ElevatedButton.styleFrom(
             backgroundColor: Colors.transparent,
             // shadowColor: Colors.transparent,
-            shadowColor: Colors.transparent .withValues(alpha:0.1),
+            shadowColor: Colors.transparent.withValues(alpha: 0.1),
             padding: const EdgeInsets.symmetric(horizontal: 8),
             shape:
                 RoundedRectangleBorder(borderRadius: BorderRadius.circular(8)),

@@ -74,4 +74,5 @@ class RouteName {
   static const String vestingAmountTransferScreen =
       "/vestingAmountTransferScreen";
   static const String stakingScreen = "/stakingScreen";
+  static const String transferScreen = "/transferScreen";
 }

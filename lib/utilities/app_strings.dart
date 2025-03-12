@@ -26,6 +26,7 @@ class AppStrings {
   static const String buttonAgreeSave = 'Agree & Save';
   static const String buttonDownloadNow = 'Download Now';
   static const String buttonWithdraw = "Withdraw";
+  static const String buttonTransfer = "Transfer";
   static const String buttonVerify = 'Verify';
   static const String buttonConfirm = 'Confirm';
   static const String buttonGetQRCode = 'Get QR Code';
@@ -91,4 +92,5 @@ class AppStrings {
   static const String toastFileSizeMustBeLessThan5MB =
       "File Size must be less than 5 MB";
   static const String toastPleaseTryAgain = "Please Try Again!";
+  static const String toastPleaseCheckTermsConditions = "Please check terms & conditions";
 }

@@ -1,113 +1,178 @@
+import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:get/get.dart';
+import 'package:step_app/routes/app_routes.dart';
+import 'package:step_app/screens/drawer_menu/wallet/screens/transfer/transfer_controller.dart';
+import 'package:step_app/screens/drawer_menu/wallet/screens/transfer/transfer_widget.dart';
+import 'package:step_app/utilities/app_notifier.dart';
+import 'package:step_app/utilities/app_strings.dart';
 import 'package:step_app/utilities/color_utility.dart';
 import 'package:step_app/utilities/const_funtions.dart';
-import 'package:step_app/utilities/image_utility.dart';
 import 'package:step_app/utilities/style_utility.dart';
 import 'package:step_app/utilities/text_size_utility.dart';
+import 'package:step_app/widgets/appbars/common_appbar.dart';
+import 'package:step_app/widgets/buttons/custom_button.dart';
+import 'package:step_app/widgets/checkbox.dart';
 
 class TransferScreen extends StatelessWidget {
   const TransferScreen({super.key});
 
   @override
   Widget build(BuildContext context) {
+    final TransferController controller = Get.find();
     return Scaffold(
-        body: Container(
-      width: getWidth(),
-      padding: EdgeInsets.all(8.w),
-      decoration: BoxDecoration(
-          borderRadius: BorderRadius.circular(8.0),
-          image: DecorationImage(
-              image: ExactAssetImage(ImageUtility.walletBg),
-              fit: BoxFit.cover)),
-      child: Padding(
-        padding: EdgeInsets.all(8.w),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          mainAxisAlignment: MainAxisAlignment.spaceAround,
-          children: [
-            Padding(
-              padding: const EdgeInsets.all(8.0),
-              child: Text(
-                // "Wallet Balance",
-                "Total Balance",
-                style: StyleUtility.ts16white400SoroFBF8FF,
-              ),
-            ),
-            Row(
-              children: [
-                SizedBox(
-                  width: getWidth(0.07),
-                  child: Image.asset(ImageUtility.coinIcon),
-                ),
-                RichText(
-                    text: TextSpan(
-                  // text: ' ${controller.walletStatisticsMap.value.mainBalance}',
-                  text: ' ',
-                  style: StyleUtility.ts24white600SoroFBF8FF,
-                  children: <TextSpan>[
-                    TextSpan(
-                        text: ' MNT',
-                        style: TextStyle(
-                            fontWeight: FontWeight.w300,
-                            fontSize: TextSizeUtility.textSize16)),
-                  ],
-                )),
-              ],
-            ),
-
-            Padding(
-              padding: const EdgeInsets.all(8.0),
-              child: Row(
-                children: [
-                  Expanded(
-                    child: Text(
-                      getFormattedText(
-                         " userController.userData.value.bnbAddress"),
-                      style: StyleUtility.ts14white400Soro.copyWith(),
-                    ),
-                  ),
-                  sizedboxWidth(50),
-                  GestureDetector(
-                      onTap: () {
-                        // Clipboard.setData(ClipboardData(
-                        //   text: userController.userData.value.bnbAddress,
-                        // ));
-                        // AppNotifier.showSuccessSnackBar(
-                        //     message:
-                        //         '${userController.userData.value.bnbAddress} ${AppStrings.toastCopied}');
-                      },
-                      child: Container(
-                        width: 38.w,
-                        height: 32.h,
-                        alignment: Alignment.center,
-                        decoration: BoxDecoration(
-                            borderRadius: BorderRadius.circular(8.0),
-                            color: ColorUtility.colorE8E8E8),
-                        child: SizedBox(
-                          width: 16,
-                          height: 16,
-                          child: Image.asset(
-                            ImageUtility.copy,
-                            color: Colors.black,
-                          ),
-                        ),
-                      ))
-                ],
-              ),
-            ),
-            sizedboxheight(10),
-            // Row(
-            //   mainAxisAlignment: MainAxisAlignment.start,
-            //   children: [
-            //     transferBtnWidget(
-            //         "Show Wallets", ImageUtility.withdraw, 2, controller),
-            //   ],
-            // ),
-            sizedboxheight(10),
-          ],
-        ),
-      ),
-    ));
+        appBar: appbarOnlyTitleCenter("Transfer",
+            centerTitle: false, isBackBtnShow: true),
+        body: SafeArea(
+            child: Padding(
+                padding: EdgeInsets.all(8.w),
+                child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      SizedBox(
+                        height: 20.h,
+                      ),
+                      Form(
+                        key: controller.formKey,
+                        child: Container(
+                            width: getWidth(),
+                            padding: EdgeInsets.all(10.w),
+                            decoration: BoxDecoration(
+                                border: Border.all(
+                                    color: ColorUtility.colorFFFFF.withValues(
+                                      alpha: 0.2,
+                                    ),
+                                    width: 2.0),
+                                borderRadius: BorderRadius.circular(12.w),
+                                gradient: LinearGradient(
+                                    colors: ColorUtility.borderButtonColor)),
+                            child: Column(
+                                crossAxisAlignment: CrossAxisAlignment.center,
+                                children: [
+                                  SizedBox(
+                                    height: 10.h,
+                                  ),
+                                  Text(
+                                    "Business Wallet Transfer",
+                                    style: StyleUtility.soraBoldFBF8FFTextStyle
+                                        .copyWith(fontSize: 24.sp),
+                                  ),
+                                  Text(
+                                    "Transfer amount in your vesting wallet",
+                                    style: StyleUtility.ts14white400Soro
+                                        .copyWith(
+                                            color: ColorUtility.color999999),
+                                  ),
+                                  SizedBox(
+                                    height: 25.h,
+                                  ),
+                                  amountTransferField(controller),
+                                  SizedBox(
+                                    height: 25.h,
+                                  ),
+                                  Row(
+                                    crossAxisAlignment:
+                                        CrossAxisAlignment.center,
+                                    mainAxisAlignment: MainAxisAlignment.start,
+                                    children: [
+                                      checkboxCustom(
+                                          controller.termCondCheckBox),
+                                      SizedBox(
+                                        width: 2.w,
+                                      ),
+                                      Expanded(
+                                        child: RichText(
+                                          textAlign: TextAlign.start,
+                                          text: TextSpan(
+                                            text: "Please read ",
+                                            style: StyleUtility
+                                                .soraRegularWhiteTextStyle
+                                                .copyWith(
+                                              fontSize:
+                                                  TextSizeUtility.textSize13.sp,
+                                            ),
+                                            children: <TextSpan>[
+                                              TextSpan(
+                                                text: "Terms & Conditions",
+                                                style: StyleUtility
+                                                    .soraRegularWhiteTextStyle
+                                                    .copyWith(
+                                                  fontSize: TextSizeUtility
+                                                      .textSize13.sp,
+                                                  decoration:
+                                                      TextDecoration.underline,
+                                                  color:
+                                                      ColorUtility.color5C65E1,
+                                                  decorationColor:
+                                                      ColorUtility.color5C65E1,
+                                                ),
+                                                recognizer:
+                                                    TapGestureRecognizer()
+                                                      ..onTap = () {
+                                                        Routes
+                                                            .termConditionSignupWebViewScreen();
+                                                      },
+                                              ),
+                                            ],
+                                          ),
+                                        ),
+                                      ),
+                                      sizedboxWidth(25.w)
+                                    ],
+                                  ),
+                                  SizedBox(
+                                    height: 20.h,
+                                  ),
+                                  CustomButton(
+                                    onTap: () {
+                                      if (!controller.formKey.currentState!
+                                          .validate()) {
+                                      } else if (!controller
+                                          .termCondCheckBox.value) {
+                                        AppNotifier.showErrorSnackBar(
+                                            message: AppStrings
+                                                .toastPleaseCheckTermsConditions);
+                                      }
+                                    },
+                                    // isLoading: controller.isWithdrawLoading.value,
+                                    buttonText: AppStrings.buttonTransfer,
+                                  ),
+                                  SizedBox(
+                                    height: 10.h,
+                                  ),
+                                  Column(
+                                    crossAxisAlignment:
+                                        CrossAxisAlignment.start,
+                                    children: [
+                                      Text(
+                                        "Terms & Condition",
+                                        style: StyleUtility
+                                            .soraSemiBoldFBF8FFTextStyle
+                                            .copyWith(fontSize: 14.sp),
+                                      ),
+                                      SizedBox(
+                                        height: 10.h,
+                                      ),
+                                      Text(
+                                        "Note: Withdrawal requests will be approved within 24 to 48 Hours.",
+                                        style: StyleUtility.ts12white400Soro
+                                            .copyWith(
+                                                color:
+                                                    ColorUtility.color999999),
+                                      ),
+                                      Text(
+                                        "Daily Withdrawal Limit : 1500 MNT",
+                                        style: StyleUtility.ts12white400Soro
+                                            .copyWith(
+                                                color:
+                                                    ColorUtility.color999999),
+                                      ),
+                                    ],
+                                  )
+                                  // textNote(controller)
+                                ])),
+                      )
+                    ]))));
   }
 }

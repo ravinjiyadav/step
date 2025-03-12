@@ -69,7 +69,10 @@ class SelectWithdrawWalletView extends StatelessWidget {
                   Get.back();
                   Routes.withdrawScreen(WalletWithdrawalType.referralWallet);
                 },
-                onButtonTap2: () {},
+                onButtonTap2: () {
+                   Get.back();
+                  Routes.transferScreen();
+                },
                 title: "Business Wallet ",
                 balance:
                     controller.walletStatisticsMap.value.referralWalletBalance),
@@ -84,9 +87,12 @@ class SelectWithdrawWalletView extends StatelessWidget {
                 index: 3,
                 onButtonTap1: () {
                   Get.back();
+                  Routes.stakingScreen();
+                },
+                onButtonTap2: () {
+                  Get.back();
                   Routes.vestingAmountTransferScreen();
                 },
-                onButtonTap2: () {},
                 balance:
                     controller.walletStatisticsMap.value.vestingWalletBalance),
             SizedBox(

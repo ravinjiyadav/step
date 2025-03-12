@@ -102,21 +102,21 @@ class SelectWalletWidget extends StatelessWidget {
                 mainAxisAlignment: MainAxisAlignment.spaceBetween,
                 children: [
                   CustomButton(
-                    buttonText: index == 3 ? "Stack" : "Withdraw",
+                    buttonText: index == 3 ? "Stake" : "Withdraw",
                     onTap: onButtonTap1,
                     fontsize: 12.sp,
                     height: 30.h,
-                    width: 120,
+                    width: 150.w,
                   ),
                   index == 1
                       ? Container()
                       : CustomButton(
                           buttonText: index == 3 ? "View Details" : "Transfer",
                           onTap: onButtonTap2,
-                          buttonType: ButtonType.disableType,
+                          buttonType: ButtonType.enabledBorder,
                           fontsize: 12.sp,
                           height: 30.h,
-                          width: 120,
+                          width: 150.w,
                         ),
                 ],
               )
