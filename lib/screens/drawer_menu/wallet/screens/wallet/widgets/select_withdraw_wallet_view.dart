@@ -10,7 +10,6 @@ import 'package:step_app/utilities/style_utility.dart';
 
 class SelectWithdrawWalletView extends StatelessWidget {
   final WalletController controller;
-
   const SelectWithdrawWalletView({super.key, required this.controller});
 
   @override
@@ -51,7 +50,8 @@ class SelectWithdrawWalletView extends StatelessWidget {
               height: 15.h,
             ),
             SelectWalletWidget(
-              onTap: () {
+              index: 1,
+              onButtonTap1: () {
                 Get.back();
                 Routes.withdrawScreen(WalletWithdrawalType.stepWallet);
               },
@@ -65,10 +65,11 @@ class SelectWithdrawWalletView extends StatelessWidget {
               height: 15.h,
             ),
             SelectWalletWidget(
-                onTap: () {
+                onButtonTap1: () {
                   Get.back();
                   Routes.withdrawScreen(WalletWithdrawalType.referralWallet);
                 },
+                onButtonTap2: () {},
                 title: "Business Wallet ",
                 balance:
                     controller.walletStatisticsMap.value.referralWalletBalance),
@@ -81,10 +82,11 @@ class SelectWithdrawWalletView extends StatelessWidget {
             SelectWalletWidget(
                 title: "Vesting Wallet",
                 index: 3,
-                onTap: () {
+                onButtonTap1: () {
                   Get.back();
                   Routes.vestingAmountTransferScreen();
                 },
+                onButtonTap2: () {},
                 balance:
                     controller.walletStatisticsMap.value.vestingWalletBalance),
             SizedBox(

@@ -26,15 +26,6 @@ class DrawerMenuScreen extends StatefulWidget {
 class _DrawerMenuScreenState extends State<DrawerMenuScreen> {
   final DrawerMenuController controller = Get.find();
 
-  // final RateMyApp rateMyApp = RateMyApp(
-  //     preferencesPrefix: "rateMyApp_",
-  //     minDays: 0,
-  //     minLaunches: 2,
-  //     remindDays: 0,
-  //     remindLaunches: 3,
-  //     googlePlayIdentifier: "com.espsofttech.stepmint",
-  //     appStoreIdentifier: "6473780792");
-
   final ValueNotifier<Key?> _expanded = ValueNotifier(null);
 
   @override

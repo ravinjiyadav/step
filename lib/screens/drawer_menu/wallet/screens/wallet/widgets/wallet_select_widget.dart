@@ -3,6 +3,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:step_app/utilities/color_utility.dart';
+import 'package:step_app/utilities/enum.dart';
 import 'package:step_app/utilities/image_utility.dart';
 import 'package:step_app/utilities/style_utility.dart';
 import 'package:step_app/widgets/buttons/custom_button.dart';
@@ -11,13 +12,14 @@ class SelectWalletWidget extends StatelessWidget {
   final String title;
   final String balance;
   final int? index;
-
-  final VoidCallback? onTap;
+  final VoidCallback? onButtonTap1;
+  final VoidCallback? onButtonTap2;
 
   const SelectWalletWidget({
     required this.title,
     required this.balance,
-    this.onTap,
+    this.onButtonTap1,
+    this.onButtonTap2,
     this.index,
   });
 
@@ -96,12 +98,27 @@ class SelectWalletWidget extends StatelessWidget {
               SizedBox(
                 height: 10.h,
               ),
-              CustomButton(
-                buttonText: index == 3 ? "View Details" : "Withdraw",
-                onTap: onTap,
-                fontsize: 12.sp,
-                height: 30.h,
-                width: 120,
+              Row(
+                mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                children: [
+                  CustomButton(
+                    buttonText: index == 3 ? "Stack" : "Withdraw",
+                    onTap: onButtonTap1,
+                    fontsize: 12.sp,
+                    height: 30.h,
+                    width: 120,
+                  ),
+                  index == 1
+                      ? Container()
+                      : CustomButton(
+                          buttonText: index == 3 ? "View Details" : "Transfer",
+                          onTap: onButtonTap2,
+                          buttonType: ButtonType.disableType,
+                          fontsize: 12.sp,
+                          height: 30.h,
+                          width: 120,
+                        ),
+                ],
               )
             ],
           ),

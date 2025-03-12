@@ -95,7 +95,6 @@ class _WalletScreenState extends State<WalletScreen> {
                                       ),
                                 ),
                                 sizedboxheight(10),
-
                                 Text(controller.walletStatisticsMap.value.termsCondition,
                                   style: StyleUtility.ts12white400Soro
                                       .copyWith(color: ColorUtility.color999999),

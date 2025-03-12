@@ -88,6 +88,8 @@ class ImageUtility {
       'assets/images/step_mint_logo_text.png';
   static String successImage = 'assets/images/success_image.png';
   static String staticsBgImg = 'assets/images/statics_bg_img.png';
+  static String stakingImg = 'assets/images/staking_img.png';
+  static String stakingGradientImg = 'assets/images/staking_gradient.png';
 
 ////icons
   static const String notificationIcon = 'assets/icons/notification_icon.png';
