@@ -92,6 +92,17 @@ Widget withdrawContainer(WithdrawController controller) {
           ),
           sizedboxheight(20),
           withdrawBtn(controller),
+          if (controller.withdrawalInfo.value.isWithdrawAllow == false)
+            Padding(
+              padding:  EdgeInsets.only(top: 10.h),
+              child: Text(
+                controller.withdrawalInfo.value.message ?? "",
+                style: StyleUtility.soraRegularWhiteTextStyle.copyWith(
+                    fontSize: TextSizeUtility.textSize14.sp,
+                    fontWeight: FontWeight.w400),
+              ),
+            ),
+
           sizedboxheight(10),
           if (controller.withdrawalInfo.value.showTimer == true)
             Wrap(
@@ -302,13 +313,13 @@ Widget text(text) {
 Widget withdrawBtn(WithdrawController controller) {
   return Obx(() => CustomButton(
         onTap: () {
-          if (controller.withdrawalInfo.value.showTimer == false) {
+          if (controller.withdrawalInfo.value.showTimer == false && controller.withdrawalInfo.value.isWithdrawAllow == true) {
             controller.withdrawBtnClick();
           }
         },
         isLoading: controller.isWithdrawLoading.value,
         buttonText: AppStrings.buttonWithdraw,
-        buttonType: controller.withdrawalInfo.value.showTimer == true
+        buttonType: controller.withdrawalInfo.value.showTimer == true || controller.withdrawalInfo.value.isWithdrawAllow == false
             ? ButtonType.disableType
             : null,
       ));

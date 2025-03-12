@@ -85,7 +85,7 @@ class TransferScreen extends StatelessWidget {
                                         child: RichText(
                                           textAlign: TextAlign.start,
                                           text: TextSpan(
-                                            text: "Please read ",
+                                            text: "I Agree To ",
                                             style: StyleUtility
                                                 .soraRegularWhiteTextStyle
                                                 .copyWith(
