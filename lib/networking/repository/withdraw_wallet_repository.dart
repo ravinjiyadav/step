@@ -3,6 +3,7 @@ import 'package:step_app/networking/api_service.dart';
 import 'package:step_app/screens/drawer_menu/wallet/model/step_wallet_history_model.dart';
 import 'package:step_app/screens/drawer_menu/wallet/model/vesting_wallet_history_model.dart';
 import 'package:step_app/screens/drawer_menu/wallet/screens/transfer/model/business_wallet_detail_model.dart';
+import 'package:step_app/screens/drawer_menu/wallet/screens/transfer/model/business_wallet_transfer_history_model.dart';
 import 'package:step_app/screens/drawer_menu/wallet/vesting_transfer_amount/vesting_wallet_release_history_model.dart';
 import 'package:step_app/screens/drawer_menu/withdraw/withdrawal_info_model.dart';
 
@@ -51,20 +52,21 @@ class WithdrawWalletRepository {
         .then((value) => VestingWalletReleaseHistoryModel.fromJson(value));
   }
 
-  static Future<BusinessWalletDetailModel> businessWalletDetails(
-      ) async {
+  static Future<BusinessWalletDetailModel> businessWalletDetails() async {
     String path = "/transfer";
     return await ApiService.getRequest(path)
         .then((value) => BusinessWalletDetailModel.fromJson(value));
   }
 
-
-  static Future<Map> transferAmount(Map req
-      ) async {
+  static Future<Map> transferAmount(Map req) async {
     String path = "/businessTransfer";
-    return await ApiService.postRequest(path,perms: req);
+    return await ApiService.postRequest(path, perms: req);
   }
 
-
-
+  static Future<BusinessWalletTransferHistoryModel> businessWalletTransferHistory(
+      Map req) async {
+    String path = "/businessTransferHistory";
+    return await ApiService.postRequest(path, perms: req)
+        .then((value) => BusinessWalletTransferHistoryModel.fromJson(value));
+  }
 }

@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:step_app/networking/uitil_function.dart';
 import 'package:step_app/screens/drawer_menu/wallet/screens/transfer/transfer_controller.dart';
 import 'package:step_app/utilities/app_strings.dart';
 import 'package:step_app/utilities/color_utility.dart';
@@ -10,7 +11,6 @@ import 'package:step_app/utilities/text_size_utility.dart';
 import 'package:step_app/widgets/textfield/validations_field.dart';
 
 Widget amountTransferField(TransferController controller) {
-
   return Column(
     children: [
       Row(
@@ -57,21 +57,7 @@ Widget amountTransferField(TransferController controller) {
                   labelStyle: StyleUtility.hintTextStyle,
                   suffixIcon: InkWell(
                     onTap: () {
-                      //   controller.getAvalibleBalance();
-                      // if (apiPeramDouble(controller.balanceAvaliable.value) <=
-                      //     0) {
-                      //   controller.amountcontroller.clear();
-                      //   return;
-                      // } else if (apiPeramDouble(
-                      //         controller.balanceAvaliable.value) >=
-                      //     1500) {
-                      //   controller.amountcontroller.text = "1500";
-                      // } else {
-                      //   controller.amountcontroller.text =
-                      //       controller.balanceAvaliable.value;
-                      // }
-
-                      // controller.maxBtnClick(controller.amountcontroller.text);
+                      controller.onMaxClick();
                     },
                     child: Container(
                       width: 83.w,

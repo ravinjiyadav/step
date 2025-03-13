@@ -3,7 +3,7 @@ class BusinessWalletDetailModel {
   int? status;
   String? msg;
   int? epoch;
-  Data? data;
+  BusinessDetails? data;
 
   BusinessWalletDetailModel(
       {this.success, this.status, this.msg, this.epoch, this.data});
@@ -13,7 +13,7 @@ class BusinessWalletDetailModel {
     status = json['status'];
     msg = json['msg'];
     epoch = json['epoch'];
-    data = json['data'] != null ? new Data.fromJson(json['data']) : null;
+    data = json['data'] != null ? new BusinessDetails.fromJson(json['data']) : null;
   }
 
   Map<String, dynamic> toJson() {
@@ -29,14 +29,14 @@ class BusinessWalletDetailModel {
   }
 }
 
-class Data {
+class BusinessDetails {
   String? heading;
   String? content;
   String? businessWalletBalance;
 
-  Data({this.heading, this.content, this.businessWalletBalance});
+  BusinessDetails({this.heading, this.content, this.businessWalletBalance});
 
-  Data.fromJson(Map<String, dynamic> json) {
+  BusinessDetails.fromJson(Map<String, dynamic> json) {
     heading = json['heading'];
     content = json['content'];
     businessWalletBalance = json['business_wallet_balance'];
