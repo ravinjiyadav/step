@@ -25,6 +25,7 @@ class TransferController extends GetxController {
   void onInit() {
     super.onInit();
     getBusinessDetails();
+    fetchTransferHistory();
   }
 
   Future<void> getBusinessDetails() async {
@@ -83,6 +84,54 @@ class TransferController extends GetxController {
     });
   }
 
+  RxList<History> walletHistoryList = <History>[].obs;
+
+  RxBool isLoadingHistory = false.obs;
+  RxBool hasMore = true.obs;
+  RxInt page = 1.obs;
+  final int limit = 10;
+
+  Future<void> fetchTransferHistory() async {
+    AppLogger.logD("har more ${hasMore.value}");
+    if (isLoadingHistory.value || !hasMore.value) return;
+
+    AppLogger.logD("Fetch Next 2");
+    isLoadingHistory.value = true;
+
+    final Map<String, dynamic> rawData = {
+      "page": page.value,
+      "limit": limit,
+    };
+
+    try {
+      await WithdrawWalletRepository.businessWalletTransferHistory(rawData)
+          .then((value) async {
+        if (value.success == true) {
+          List<History> history = value.data?.history ?? [];
+          if (history.isEmpty) {
+            hasMore.value = false; // No more posts to load
+          } else {
+            if (history.length < 10) {
+              hasMore.value = false; // No more posts to load
+            }
+            walletHistoryList.addAll(history); // Add fetched posts to the list
+            page.value++; // Increment the page for next fetch
+          }
+        } else {
+          AppLogger.logD(value.msg ?? "");
+        }
+        isLoadingHistory.value = false;
+      }).onError((error, stackTrace) async {
+        AppLogger.logD(error.toString());
+        isLoadingHistory.value = false;
+      });
+    } catch (e) {
+      AppLogger.logD("Error: $e");
+    } finally {
+      isLoadingHistory.value = false;
+    }
+  }
+
   onMaxClick() {
     amountController.text =
         apiPeramInt(businessWalletDetail.value.businessWalletBalance ?? "")
@@ -90,10 +139,17 @@ class TransferController extends GetxController {
   }
 
   resetScreen() {
+    isLoadingHistory = false.obs;
+    hasMore = true.obs;
+    page = 1.obs;
+    walletHistoryList.clear();
+
     amountController.clear();
+
     businessWalletDetail = BusinessDetails().obs;
     final WalletController walletController = Get.find();
     getBusinessDetails();
+    fetchTransferHistory();
     walletController.refreshPage();
   }
 }
