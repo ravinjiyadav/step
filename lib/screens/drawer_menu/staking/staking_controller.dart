@@ -19,10 +19,12 @@ class StakingController extends GetxController {
 
   RxBool hasMore = true.obs;
   RxInt page = 1.obs;
-  final int limit = 10;
+  final int limit = 5;
   RxInt receivedAmount = 0.obs;
   // RxString balanceAvaliable = ''.obs;
 
+
+void 
 // --------- MAX BUTTON CLICK ---------------
   maxBtnClick(int value) {
     final vestingBalanceString = stakingModel.value.data?.vestingBalance ?? "0";
@@ -91,7 +93,7 @@ class StakingController extends GetxController {
     AppLogger.logD("has more ${hasMore.value}");
 
     if (isHistoryLoading.value || !hasMore.value) return;
-    AppLogger.logD("Fetch Next 2");
+    // AppLogger.logD("Fetch Next 2");
     isHistoryLoading.value = true;
 
     final Map<String, dynamic> rawData = {
@@ -106,7 +108,7 @@ class StakingController extends GetxController {
           if (history.isEmpty) {
             hasMore.value = false; // No more posts to load
           } else {
-            if (history.length < 10) {
+            if (history.length < limit) {
               hasMore.value = false; // No more posts to load
             }
             historyList.addAll(history); // Add fetched posts to the list

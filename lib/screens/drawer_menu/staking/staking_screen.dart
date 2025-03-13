@@ -1,8 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
+import 'package:step_app/logger/app_logger.dart';
 import 'package:step_app/screens/drawer_menu/staking/staking_controller.dart';
-import 'package:step_app/screens/drawer_menu/staking/widgets/stake_history_listview.dart';
 import 'package:step_app/screens/drawer_menu/staking/widgets/stake_view.dart';
 import 'package:step_app/utilities/color_utility.dart';
 import 'package:step_app/utilities/const_funtions.dart';
@@ -21,9 +21,10 @@ class StakingScreen extends StatefulWidget {
 
 class _StakingScreenState extends State<StakingScreen> {
   final StakingController controller = Get.find();
-
+// final ScrollController _controller = ScrollController();
   @override
   void initState() {
+    
     super.initState();
     controller.getStakingListApi();
     controller.fetchStakingHistory();
@@ -46,6 +47,7 @@ class _StakingScreenState extends State<StakingScreen> {
                   height: 30.h,
                 ),
                 Obx(() {
+                  AppLogger.logD("mahima");
                   if (controller.isHistoryLoading.value &&
                       controller.historyList.isEmpty) {
                     return SizedBox(
@@ -60,6 +62,7 @@ class _StakingScreenState extends State<StakingScreen> {
                         if (scrollNotification.metrics.pixels ==
                                 scrollNotification.metrics.maxScrollExtent &&
                             !controller.isHistoryLoading.value) {
+                          AppLogger.logD("Fetch Next");
                           controller.fetchStakingHistory();
                         }
                         return false;
