@@ -108,7 +108,8 @@ class ApiEndPoint {
   static const referralWithdrawRequest = "/referralWithdrawRequest";
   static const vestingWalletReleaseHistory = "/vestingWalletReleaseHistory";
 
-
   //Staking Module
-    static const staking = "/staking";
+  static const staking = "/staking";
+  static const submitStaking = "/submitStaking";
+  static const stakingHistory = "/stakingHistory";
 }

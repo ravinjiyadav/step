@@ -14,9 +14,17 @@ class StakingScreen extends StatefulWidget {
 }
 
 class _StakingScreenState extends State<StakingScreen> {
+  final StakingController controller = Get.find();
+
+  @override
+  void initState() {
+    super.initState();
+    controller.getStakingListApi();
+    controller.fetchStakingHistory();
+  }
+
   @override
   Widget build(BuildContext context) {
-    final StakingController controller = Get.find();
     return Scaffold(
         appBar: appbarOnlyTitleCenter("Staking",
             centerTitle: false, isBackBtnShow: true),
@@ -31,20 +39,16 @@ class _StakingScreenState extends State<StakingScreen> {
                 SizedBox(
                   height: 30.h,
                 ),
-                StakeHistoryListview()
+                StakeHistoryListview(
+                  controller: controller,
+                )
               ])),
         )));
   }
+
+  @override
+  void dispose() {
+    super.dispose();
+    controller.resetData();
+  }
 }
-
-
- // SimpleTextField(
-                      //   controller: controller.amountController,
-                      //   hintText: AppStrings.hintEnterAmount,
-                      //   textInputType: TextInputType.number,
-                      //   inputTextHeader: "",
-                      //   validators: (val) {
-                      //     return validateVestingAmountrequired(val);
-                      //   },
-                      // ),
-                    

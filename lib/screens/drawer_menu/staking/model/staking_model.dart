@@ -7,7 +7,7 @@ class StakingModel {
 
   StakingModel({this.success, this.status, this.msg, this.epoch, this.data});
 
-  StakingModel.fromJson(Map<String, dynamic> json) {
+  StakingModel.fromJson(Map json) {
     success = json['success'];
     status = json['status'];
     msg = json['msg'];
