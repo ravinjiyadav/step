@@ -45,7 +45,7 @@ class SelectWalletWidget extends StatelessWidget {
                 children: [
                   Container(
                     height: 32.h,
-                    padding: EdgeInsets.all(5.w),
+                    padding: EdgeInsets.all(8.w),
                     decoration: BoxDecoration(
                         shape: BoxShape.circle, color: ColorUtility.bgColor),
                     child: Image.asset(ImageUtility.walletIcon),
@@ -96,7 +96,7 @@ class SelectWalletWidget extends StatelessWidget {
                 ],
               ),
               SizedBox(
-                height: 10.h,
+                height: 40.h,
               ),
               Row(
                 mainAxisAlignment: MainAxisAlignment.spaceBetween,
