@@ -111,6 +111,7 @@ Future<bool> showDialogMaintenance(
                     data: title,
                   ),
 
+
                   // Description
                   CustomHtmlWidget(
                     data: desc,

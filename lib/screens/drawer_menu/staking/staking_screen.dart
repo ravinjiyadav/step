@@ -62,7 +62,6 @@ class _StakingScreenState extends State<StakingScreen> {
                         if (scrollNotification.metrics.pixels ==
                                 scrollNotification.metrics.maxScrollExtent &&
                             !controller.isHistoryLoading.value) {
-                          AppLogger.logD("Fetch Next");
                           controller.fetchStakingHistory();
                         }
                         return false;
