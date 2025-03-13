@@ -92,16 +92,6 @@ Widget withdrawContainer(WithdrawController controller) {
           ),
           sizedboxheight(20),
           withdrawBtn(controller),
-          if (controller.withdrawalInfo.value.isWithdrawAllow == false)
-            Padding(
-              padding:  EdgeInsets.only(top: 10.h),
-              child: Text(
-                controller.withdrawalInfo.value.message ?? "",
-                style: StyleUtility.soraRegularWhiteTextStyle.copyWith(
-                    fontSize: TextSizeUtility.textSize14.sp,
-                    fontWeight: FontWeight.w400),
-              ),
-            ),
 
           sizedboxheight(10),
           if (controller.withdrawalInfo.value.showTimer == true)

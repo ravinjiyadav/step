@@ -10,6 +10,7 @@ import 'package:step_app/utilities/text_size_utility.dart';
 import 'package:step_app/widgets/textfield/validations_field.dart';
 
 Widget amountTransferField(TransferController controller) {
+
   return Column(
     children: [
       Row(
@@ -22,7 +23,7 @@ Widget amountTransferField(TransferController controller) {
                 fontWeight: FontWeight.w400),
           ),
           Text(
-            "Balance: 40.00000 MNT",
+            "Balance: ${controller.businessWalletDetail.value.businessWalletBalance ?? 0} MNT",
             style: StyleUtility.ts14white400Soro
                 .copyWith(color: ColorUtility.colorE8E8E8),
           ),
@@ -42,14 +43,9 @@ Widget amountTransferField(TransferController controller) {
                 textAlignVertical: TextAlignVertical.center,
                 readOnly: false,
                 validator: validateVestingAmountrequired,
-                onChanged: (String val) {
-                  // controller.maxBtnClick(val);
-                },
-                keyboardType: TextInputType.numberWithOptions(decimal: true),
-                inputFormatters: [
-                  FilteringTextInputFormatter.allow(
-                      RegExp(r'^(\d+)?\.?\d{0,2}'))
-                ],
+                onChanged: (String val) {},
+                keyboardType: TextInputType.numberWithOptions(),
+                inputFormatters: [FilteringTextInputFormatter.digitsOnly],
                 decoration: InputDecoration(
                   floatingLabelBehavior: FloatingLabelBehavior.never,
                   contentPadding:
