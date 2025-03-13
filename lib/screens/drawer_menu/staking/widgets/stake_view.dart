@@ -266,18 +266,17 @@ class StakeView extends StatelessWidget {
                   ),
                   CustomButton(
                       buttonText: "Stake Now",
+                      isLoading: controller.isLoading.value,
                       onTap: () {
                         if (controller.formKey.currentState!.validate()) {
                           if (controller.termCondCheckBox.value == true) {
                             final selectedIndex = controller.selectIndex.value;
                             final selectedPlan = controller.stakingModel.value
                                 .data?.stakingPlans?[selectedIndex];
-
                             if (selectedPlan != null &&
                                 selectedPlan.status == 1) {
                               controller.submitStakingApi(selectedPlan.id);
                             } else {
-                              // AppNotifier.showErrorSnackBar(message: "You can only select the same staking plan once in a day.");
                               AppLogger.logD(
                                   'No valid plan selected or plan is disabled');
                             }
@@ -289,7 +288,7 @@ class StakeView extends StatelessWidget {
                         }
                       }),
                   SizedBox(
-                    height: 15.h,
+                    height: 5.h,
                   ),
                   CustomHtmlWidget(
                     data: controller.stakingModel.value.data?.terms ?? "",

@@ -4,6 +4,7 @@ import 'package:step_app/logger/app_logger.dart';
 import 'package:step_app/networking/repository/staking_repository.dart';
 import 'package:step_app/screens/drawer_menu/staking/model/staking_history_model.dart';
 import 'package:step_app/screens/drawer_menu/staking/model/staking_model.dart';
+import 'package:step_app/utilities/app_notifier.dart';
 
 class StakingController extends GetxController {
   Rx<StakingModel> stakingModel = StakingModel().obs;
@@ -12,6 +13,7 @@ class StakingController extends GetxController {
   RxBool termCondCheckBox = false.obs;
 
   RxBool isLoading = false.obs;
+  RxBool isBtnLoading = false.obs;
   RxBool isHistoryLoading = false.obs;
   RxInt selectIndex = 1.obs;
 
@@ -19,7 +21,7 @@ class StakingController extends GetxController {
   RxInt page = 1.obs;
   final int limit = 10;
   RxInt receivedAmount = 0.obs;
-  RxString balanceAvaliable = ''.obs;
+  // RxString balanceAvaliable = ''.obs;
 
 // --------- MAX BUTTON CLICK ---------------
   maxBtnClick(int value) {
@@ -43,7 +45,7 @@ class StakingController extends GetxController {
       final Map res = await StakingRepository.getStakingPlanList();
       if (res["success"]) {
         stakingModel.value = StakingModel.fromJson(res);
-        balanceAvaliable.value = stakingModel.value.data?.vestingBalance ?? "0";
+        // balanceAvaliable.value = stakingModel.value.data?.vestingBalance ?? "0";
         update();
       } else {
         AppLogger.logD("API call failed: ${res['error']}");
@@ -59,7 +61,7 @@ class StakingController extends GetxController {
   ////
   Future<void> submitStakingApi(stakingPlanId) async {
     AppLogger.logD("Fetch Next 2");
-    isLoading.value = true;
+    isBtnLoading.value = true;
 
     final Map<String, dynamic> rawData = {
       'amount': int.parse(amountController.text),
@@ -71,13 +73,15 @@ class StakingController extends GetxController {
       if (res["success"]) {
         getStakingListApi();
       } else {
+        AppNotifier.showErrorSnackBar(message: res['msg']);
         AppLogger.logD("API call failed: ${res['error']}");
         // update();
       }
+      isBtnLoading.value = false;
     } catch (e) {
       AppLogger.logD("Error: $e");
     } finally {
-      isLoading.value = false;
+      isBtnLoading.value = false;
     }
   }
 
@@ -89,7 +93,6 @@ class StakingController extends GetxController {
     if (isHistoryLoading.value || !hasMore.value) return;
     AppLogger.logD("Fetch Next 2");
     isHistoryLoading.value = true;
-
 
     final Map<String, dynamic> rawData = {
       "page": page.value,
@@ -124,6 +127,8 @@ class StakingController extends GetxController {
     }
   }
 
+
+
   void resetData() {
     AppLogger.logD("Reset Data");
     isLoading.value = false; // Observable boolean
@@ -132,6 +137,5 @@ class StakingController extends GetxController {
     historyList.value = [];
     isHistoryLoading.value = false;
     amountController.text = "0";
-    
   }
 }
