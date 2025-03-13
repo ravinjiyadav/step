@@ -19,7 +19,7 @@ class StakingController extends GetxController {
 
   RxBool hasMore = true.obs;
   RxInt page = 1.obs;
-  final int limit = 5;
+  final int limit = 10;
   RxInt receivedAmount = 0.obs;
   // RxString balanceAvaliable = ''.obs;
 
