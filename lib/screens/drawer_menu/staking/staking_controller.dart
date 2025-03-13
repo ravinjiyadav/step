@@ -6,6 +6,11 @@ import 'package:step_app/screens/drawer_menu/staking/model/staking_history_model
 import 'package:step_app/screens/drawer_menu/staking/model/staking_model.dart';
 
 class StakingController extends GetxController {
+  Rx<StakingModel> stakingModel = StakingModel().obs;
+  RxList<History> historyList = <History>[].obs;
+
+  RxBool termCondCheckBox = false.obs;
+
   RxBool isLoading = false.obs;
   RxBool isHistoryLoading = false.obs;
   RxInt selectIndex = 1.obs;
@@ -31,9 +36,6 @@ class StakingController extends GetxController {
 
   GlobalKey<FormState> formKey = GlobalKey();
   TextEditingController amountController = TextEditingController();
-  int amount = 0;
-
-  Rx<StakingModel> stakingModel = StakingModel().obs;
 
   Future<void> getStakingListApi() async {
     isLoading.value = true;
@@ -80,13 +82,14 @@ class StakingController extends GetxController {
   }
 
   ////////History Api
-  RxList<History> historyList = <History>[].obs;
 
   Future<void> fetchStakingHistory() async {
-    AppLogger.logD("har more ${hasMore.value}");
+    AppLogger.logD("has more ${hasMore.value}");
+
     if (isHistoryLoading.value || !hasMore.value) return;
     AppLogger.logD("Fetch Next 2");
     isHistoryLoading.value = true;
+
 
     final Map<String, dynamic> rawData = {
       "page": page.value,
@@ -127,5 +130,8 @@ class StakingController extends GetxController {
     hasMore.value = true; // Observable boolean
     page = 1.obs; // Observable page counter
     historyList.value = [];
+    isHistoryLoading.value = false;
+    amountController.text = "0";
+    
   }
 }

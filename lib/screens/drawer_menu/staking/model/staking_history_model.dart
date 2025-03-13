@@ -65,7 +65,7 @@ class History {
   String? date;
   String? releaseDate;
   int? claim;
-  int? releaseAmount;
+  String? releaseAmount;
 
   History(
       {this.stakeAmount,

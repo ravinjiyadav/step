@@ -30,12 +30,14 @@ class StakingModel {
 
 class Data {
   String? vestingBalance;
+  String? terms;
   List<StakingPlans>? stakingPlans;
 
-  Data({this.vestingBalance, this.stakingPlans});
+  Data({this.vestingBalance, this.terms, this.stakingPlans});
 
   Data.fromJson(Map<String, dynamic> json) {
     vestingBalance = json['vesting_balance'];
+    terms = json['terms'];
     if (json['staking_plans'] != null) {
       stakingPlans = <StakingPlans>[];
       json['staking_plans'].forEach((v) {
@@ -47,6 +49,7 @@ class Data {
   Map<String, dynamic> toJson() {
     final Map<String, dynamic> data = new Map<String, dynamic>();
     data['vesting_balance'] = this.vestingBalance;
+    data['terms'] = this.terms;
     if (this.stakingPlans != null) {
       data['staking_plans'] =
           this.stakingPlans!.map((v) => v.toJson()).toList();
