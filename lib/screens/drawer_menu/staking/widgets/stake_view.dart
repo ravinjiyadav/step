@@ -266,7 +266,7 @@ class StakeView extends StatelessWidget {
                   ),
                   CustomButton(
                       buttonText: "Stake Now",
-                      isLoading: controller.isLoading.value,
+                      isLoading: controller.isBtnLoading.value,
                       onTap: () {
                         if (controller.formKey.currentState!.validate()) {
                           if (controller.termCondCheckBox.value == true) {

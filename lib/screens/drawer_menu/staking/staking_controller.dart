@@ -6,27 +6,24 @@ import 'package:step_app/screens/drawer_menu/staking/model/staking_history_model
 import 'package:step_app/screens/drawer_menu/staking/model/staking_model.dart';
 import 'package:step_app/utilities/app_notifier.dart';
 
+import '../wallet/controller/wallet_controller.dart';
+
 class StakingController extends GetxController {
   Rx<StakingModel> stakingModel = StakingModel().obs;
-  RxList<History> historyList = <History>[].obs;
 
   RxBool termCondCheckBox = false.obs;
 
+  final ScrollController scrollController = ScrollController();
+
   RxBool isLoading = false.obs;
   RxBool isBtnLoading = false.obs;
-  RxBool isHistoryLoading = false.obs;
   RxInt selectIndex = 1.obs;
 
-  RxBool hasMore = true.obs;
-  RxInt page = 1.obs;
-  final int limit = 10;
   RxInt receivedAmount = 0.obs;
-  // RxString balanceAvaliable = ''.obs;
 
 
-void 
 // --------- MAX BUTTON CLICK ---------------
-  maxBtnClick(int value) {
+  void maxBtnClick(int value) {
     final vestingBalanceString = stakingModel.value.data?.vestingBalance ?? "0";
 
     // Parse string to double first, then convert to int
@@ -41,13 +38,24 @@ void
   GlobalKey<FormState> formKey = GlobalKey();
   TextEditingController amountController = TextEditingController();
 
+  @override
+  void onInit() {
+    super.onInit();
+    scrollController.addListener(() {
+      if (scrollController.position.pixels ==
+              scrollController.position.maxScrollExtent &&
+          !isLoading.value) {
+        fetchStakingHistory(); // Step History
+      }
+    });
+  }
+
   Future<void> getStakingListApi() async {
     isLoading.value = true;
     try {
       final Map res = await StakingRepository.getStakingPlanList();
       if (res["success"]) {
         stakingModel.value = StakingModel.fromJson(res);
-        // balanceAvaliable.value = stakingModel.value.data?.vestingBalance ?? "0";
         update();
       } else {
         AppLogger.logD("API call failed: ${res['error']}");
@@ -62,7 +70,6 @@ void
 
   ////
   Future<void> submitStakingApi(stakingPlanId) async {
-    AppLogger.logD("Fetch Next 2");
     isBtnLoading.value = true;
 
     final Map<String, dynamic> rawData = {
@@ -73,11 +80,10 @@ void
     try {
       final Map res = await StakingRepository.submitStaking(rawData);
       if (res["success"]) {
-        getStakingListApi();
+        resetScreen();
       } else {
         AppNotifier.showErrorSnackBar(message: res['msg']);
         AppLogger.logD("API call failed: ${res['error']}");
-        // update();
       }
       isBtnLoading.value = false;
     } catch (e) {
@@ -87,14 +93,17 @@ void
     }
   }
 
-  ////////History Api
+  RxList<History> historyList = <History>[].obs;
+
+  RxBool isLoadingHistory = false.obs;
+  RxBool hasMore = true.obs;
+  RxInt page = 1.obs;
+  final int limit = 10;
 
   Future<void> fetchStakingHistory() async {
-    AppLogger.logD("has more ${hasMore.value}");
+    if (isLoadingHistory.value || !hasMore.value) return;
 
-    if (isHistoryLoading.value || !hasMore.value) return;
-    // AppLogger.logD("Fetch Next 2");
-    isHistoryLoading.value = true;
+    isLoadingHistory.value = true;
 
     final Map<String, dynamic> rawData = {
       "page": page.value,
@@ -108,7 +117,7 @@ void
           if (history.isEmpty) {
             hasMore.value = false; // No more posts to load
           } else {
-            if (history.length < limit) {
+            if (history.length < 10) {
               hasMore.value = false; // No more posts to load
             }
             historyList.addAll(history); // Add fetched posts to the list
@@ -117,27 +126,31 @@ void
         } else {
           AppLogger.logD(value.msg ?? "");
         }
-        isHistoryLoading.value = false;
+        isLoadingHistory.value = false;
       }).onError((error, stackTrace) async {
         AppLogger.logD(error.toString());
-        isHistoryLoading.value = false;
+        isLoadingHistory.value = false;
       });
     } catch (e) {
       AppLogger.logD("Error: $e");
     } finally {
-      isHistoryLoading.value = false;
+      isLoadingHistory.value = false;
     }
   }
 
+  resetScreen() {
+    isLoadingHistory = false.obs;
+    hasMore = true.obs;
+    page = 1.obs;
+    historyList.clear();
 
+    amountController.clear();
 
-  void resetData() {
-    AppLogger.logD("Reset Data");
-    isLoading.value = false; // Observable boolean
-    hasMore.value = true; // Observable boolean
-    page = 1.obs; // Observable page counter
-    historyList.value = [];
-    isHistoryLoading.value = false;
-    amountController.text = "0";
+    stakingModel = StakingModel().obs;
+    final WalletController walletController  = Get.put(WalletController());
+
+    getStakingListApi();
+    fetchStakingHistory();
+    walletController.refreshPage();
   }
 }

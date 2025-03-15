@@ -23,6 +23,7 @@ class SelectWithdrawWalletView extends StatelessWidget {
                   topRight: const Radius.circular(12.0))),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
+            mainAxisSize: MainAxisSize.max,
             children: [
               Container(
                 decoration: BoxDecoration(
@@ -97,7 +98,7 @@ class SelectWithdrawWalletView extends StatelessWidget {
                   balance:
                       controller.walletStatisticsMap.value.vestingWalletBalance),
               SizedBox(
-                height: 5.h,
+                height: 45.h,
               ),
             ],
           )),
