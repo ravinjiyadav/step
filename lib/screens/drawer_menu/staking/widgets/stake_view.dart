@@ -4,6 +4,7 @@ import 'package:flutter/services.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
 import 'package:step_app/logger/app_logger.dart';
+import 'package:step_app/networking/uitil_function.dart';
 import 'package:step_app/routes/app_routes.dart';
 import 'package:step_app/screens/drawer_menu/staking/staking_controller.dart';
 import 'package:step_app/screens/drawer_menu/staking/widgets/stake_plan_list_view.dart';
@@ -101,16 +102,9 @@ class StakeView extends StatelessWidget {
                             readOnly: false,
                             validator: validateVestingAmountrequired,
                             keyboardType:
-                                TextInputType.numberWithOptions(decimal: true),
-                            inputFormatters: [
-                              FilteringTextInputFormatter.allow(
-                                  RegExp(r'^(\d+)?\.?\d{0,2}'))
-                            ],
-                            onChanged: (val) {
-                              final double parsedVal =
-                                  double.tryParse(val) ?? 0.0;
-                              controller.maxBtnClick(parsedVal.toInt());
-                            },
+                                TextInputType.number,
+                             inputFormatters: [FilteringTextInputFormatter.digitsOnly],
+                            onChanged: (val) {},
                             decoration: InputDecoration(
                               floatingLabelBehavior:
                                   FloatingLabelBehavior.never,
@@ -123,29 +117,11 @@ class StakeView extends StatelessWidget {
                               labelStyle: StyleUtility.hintTextStyle,
                               suffixIcon: InkWell(
                                 onTap: () {
-                                  final vestingBalanceStr = controller
-                                          .stakingModel
-                                          .value
-                                          .data
-                                          ?.vestingBalance ??
-                                      "0";
-
-                                  final double vestingBalanceDouble =
-                                      double.tryParse(vestingBalanceStr) ?? 0.0;
-
-                                  // Convert to int (automatically removes any decimal part)
-                                  final int vestingBalanceInt =
-                                      vestingBalanceDouble.toInt();
-
-                                  // Update the amountController with int (no decimals)
                                   controller.amountController.text =
-                                      vestingBalanceInt.toString();
-
-                                  // Optional: Call your existing method if it needs int
-                                  controller.maxBtnClick(vestingBalanceInt);
-
-                                  // AppLogger.logD(
-                                  //     "Max button clicked. Vesting Balance : $vestingBalanceInt");
+                                      apiPeramInt(controller.stakingModel.value
+                                                  .data?.vestingBalance ??
+                                              "0")
+                                          .toString();
                                 },
                                 child: Container(
                                   width: 83.w,
@@ -277,8 +253,8 @@ class StakeView extends StatelessWidget {
                                 selectedPlan.status == 1) {
                               controller.submitStakingApi(selectedPlan.id);
                             } else {
-                              AppLogger.logD(
-                                  'No valid plan selected or plan is disabled');
+                              AppNotifier.showErrorSnackBar(message: "Please select stack plan");
+
                             }
                           } else {
                             AppNotifier.showErrorSnackBar(

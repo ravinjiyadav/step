@@ -73,13 +73,16 @@ class StakingController extends GetxController {
     isBtnLoading.value = true;
 
     final Map<String, dynamic> rawData = {
-      'amount': int.parse(amountController.text),
+      //'amount': int.parse(amountController.text),
+      'amount': amountController.text,
       'staking_plan_id': stakingPlanId
     };
     AppLogger.logD("rawData $rawData");
     try {
       final Map res = await StakingRepository.submitStaking(rawData);
       if (res["success"]) {
+        AppNotifier.showSuccessSnackBar(message: res['msg']);
+
         resetScreen();
       } else {
         AppNotifier.showErrorSnackBar(message: res['msg']);
