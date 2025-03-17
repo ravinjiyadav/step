@@ -99,4 +99,5 @@ class ImageUtility {
   static const String winDesignIcon = 'assets/icons/win_design_icon.png';
   static const String greenUpwardIcon = 'assets/icons/green_upward_icon.png';
   static const String stakeIcon = 'assets/icons/stake_icon.png';
+  static const String walletIconWithBg = 'assets/icons/wallet_icon_with_bg.png';
 }

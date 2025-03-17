@@ -115,7 +115,7 @@ class WalletView extends StatelessWidget {
               mainAxisAlignment: MainAxisAlignment.start,
               children: [
                 transferBtnWidget(
-                    "Show Wallets", ImageUtility.withdraw, 2, controller),
+                    "Wallets", ImageUtility.walletIconWithBg, 2, controller),
               ],
             ),
             sizedboxheight(10),

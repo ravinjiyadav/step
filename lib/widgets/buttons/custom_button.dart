@@ -10,7 +10,7 @@ import 'package:step_app/utilities/style_utility.dart';
 class CustomButton extends StatelessWidget {
   final String buttonText;
   final bool isLoading;
-  String? icon;
+  String? image;
   double? width;
   double? height;
   double? fontsize;
@@ -23,7 +23,7 @@ class CustomButton extends StatelessWidget {
       {Key? key,
       required this.buttonText,
       this.onTap,
-      this.icon,
+      this.image,
       this.width,
       this.height,
       this.fontsize,
@@ -52,7 +52,8 @@ class CustomButton extends StatelessWidget {
       decoration: BoxDecoration(
         gradient: gradient,
         borderRadius: BorderRadius.circular(borderRadius ?? 8),
-        border: buttonType == ButtonType.borderType || buttonType == ButtonType.enabledBorder
+        border: buttonType == ButtonType.borderType ||
+                buttonType == ButtonType.enabledBorder
             ? Border.all(
                 color: ColorUtility.colorD0D0D0.withValues(alpha: 0.30))
             : null,
@@ -71,6 +72,11 @@ class CustomButton extends StatelessWidget {
               ? Row(
                   mainAxisAlignment: MainAxisAlignment.center,
                   children: [
+                    image != null
+                        ? SizedBox(
+                            width: 25.w,
+                            child: Image.asset(image!))
+                        : Container(),
                     Text(
                       buttonText,
                       maxLines: 1,
@@ -90,11 +96,24 @@ class CustomButton extends StatelessWidget {
                     ),
                   ],
                 )
-              : Text(
-                  buttonText,
-                  maxLines: 1,
-                  style: StyleUtility.soraRegularWhiteTextStyle.copyWith(
-                      fontSize: fontsize ?? 16.sp, fontWeight: FontWeight.w600),
+              : Row(
+                mainAxisAlignment: MainAxisAlignment.center,
+                  children: [
+                    image != null
+                        ? SizedBox(
+                            width: 25.w,
+                            height: 20.h,
+                            child: Image.asset(image!))
+                        : Container(),
+                        sizedboxWidth(2.w),
+                    Text(
+                      buttonText,
+                      maxLines: 1,
+                      style: StyleUtility.soraRegularWhiteTextStyle.copyWith(
+                          fontSize: fontsize ?? 16.sp,
+                          fontWeight: FontWeight.w600),
+                    ),
+                  ],
                 )),
     );
   }
