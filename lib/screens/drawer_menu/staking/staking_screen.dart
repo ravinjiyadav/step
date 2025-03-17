@@ -91,7 +91,7 @@ class _StakingScreenState extends State<StakingScreen> {
                                         ),
                                       )),
                                       child: Text(
-                                        "Stake History",
+                                        "Staking History",
                                         textAlign: TextAlign.center,
                                         style:
                                             StyleUtility.ts16white400SoroFBF8FF,

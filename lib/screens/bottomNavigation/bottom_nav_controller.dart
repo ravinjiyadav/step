@@ -27,7 +27,6 @@ class BottomNavBarController extends GetxController {
   RxList bottombarScreensList = [
     DashBoardScreen(),
     ActivitiesScreen(),
-   // LeaderBoardScreen(),
     WalletScreen(),
     deviceTypeIsIos()
         ? ForecastScreen(isComeFromBottomNavBar: true)
@@ -41,16 +40,11 @@ class BottomNavBarController extends GetxController {
   Future<void> onTapBottomNavItem(int index) async {
     bottomNavBarCurrentIndex.value = index;
     if (bottomNavBarCurrentIndex.value == 0) {
-      // final DashboardController dashboardController = Get.find();
-      // dashboardController.refreshPage();
 
-      //   closeTimers('closeAll');
     } else if (bottomNavBarCurrentIndex.value == 1) {
       final ActivitiesController activitiesController = Get.find();
       await activitiesController.refreshPage();
     } else if (bottomNavBarCurrentIndex.value == 2) {
-      // final LeaderBoardController leaderBoardController = Get.find();
-      // await leaderBoardController.refreshPage();
       final WalletController walletController = Get.find();
       await walletController.refreshPage();
     } else if (bottomNavBarCurrentIndex.value == 3) {
@@ -58,8 +52,6 @@ class BottomNavBarController extends GetxController {
         final ForecastController forecastController = Get.find();
         await forecastController.userforecast();
       } else {
-        // final NftPackagesController nftPackagesController = Get.find();
-        // await nftPackagesController.refreshPage();
       }
     }
   }

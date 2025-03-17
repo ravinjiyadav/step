@@ -136,22 +136,7 @@ class _DrawerMenuScreenState extends State<DrawerMenuScreen> {
                 //   },
                 // ),
 
-                DrawerTileWidget(
-                  title: "Leaderboard",
-                  image: ImageUtility.selectLeaderboardIcon,
-                  onTap: () {
-                    // final UserController userController = Get.find();
-                    // if (userController.userData.value.bnbAddress == "") {
-                    //   CommonDialogs.connectWalletDialog(onConnect: () {
-                    //     controller.connectWalletBtnClick();
-                    //   });
-                    //   return;
-                    // }else{
-                    //   Routes.walletScreen();
-                    // }
-                    Routes.leaderBoardScreen();
-                  },
-                ),
+
 
                 DrawerTileWidget(
                   title: "Staking",
@@ -165,6 +150,14 @@ class _DrawerMenuScreenState extends State<DrawerMenuScreen> {
                   image: ImageUtility.mysubscriptionIcon,
                   onTap: () {
                     Routes.subscription();
+                  },
+                ),
+
+                DrawerTileWidget(
+                  title: "Leaderboard",
+                  image: ImageUtility.selectLeaderboardIcon,
+                  onTap: () {
+                    Routes.leaderBoardScreen();
                   },
                 ),
                 DrawerTileWidget(
