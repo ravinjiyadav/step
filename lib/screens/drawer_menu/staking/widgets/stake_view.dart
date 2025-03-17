@@ -3,7 +3,6 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
-import 'package:step_app/logger/app_logger.dart';
 import 'package:step_app/networking/uitil_function.dart';
 import 'package:step_app/routes/app_routes.dart';
 import 'package:step_app/screens/drawer_menu/staking/staking_controller.dart';

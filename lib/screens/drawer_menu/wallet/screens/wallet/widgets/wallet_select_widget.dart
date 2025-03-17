@@ -103,7 +103,7 @@ class SelectWalletWidget extends StatelessWidget {
                 children: [
                   CustomButton(
                     buttonText: index == 3 ? "Stake" : "Withdraw",
-                    image: ImageUtility.withdraw,
+                    image: index == 3 ? null : ImageUtility.withdraw,
                     onTap: onButtonTap1,
                     fontsize: 12.sp,
                     height: 30.h,
