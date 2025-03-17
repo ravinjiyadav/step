@@ -17,11 +17,7 @@ class WalletController extends GetxController {
   RxBool isLoading = false.obs;
   RxInt selectedTabIndex = 1.obs;
 
-  @override
-  void onInit() {
-    super.onInit();
-    getWalletStaticsApi();
-  }
+
 
   refreshPage() async {
     getWalletStaticsApi();

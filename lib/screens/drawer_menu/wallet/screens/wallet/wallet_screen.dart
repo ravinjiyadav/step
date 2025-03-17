@@ -38,6 +38,9 @@ class _WalletScreenState extends State<WalletScreen> {
   void initState() {
     super.initState();
 
+    controller.refreshPage();
+
+
     scrollController.addListener(() {
       if (scrollController.position.pixels ==
               scrollController.position.maxScrollExtent &&
