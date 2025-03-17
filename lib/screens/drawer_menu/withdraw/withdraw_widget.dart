@@ -32,8 +32,11 @@ Widget withdrawContainer(WithdrawController controller) {
         child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
           sizedboxheight(10),
           Text(
-            "${controller.walletTpe == WalletWithdrawalType.stepWallet ? "StepMint" : "Business"} Withdraw",
-            style: StyleUtility.ts24white400SoroFBF8FF,
+            "${controller.walletTpe == WalletWithdrawalType.stepWallet ? "StepMint" : "Business"} Wallet Withdraw",
+           // style: StyleUtility.ts24white400SoroFBF8FF,
+            style: StyleUtility
+                .soraBoldFBF8FFTextStyle
+                .copyWith(fontSize: 22.sp),
           ),
           Text(
             "Get your balance in your registered Wallet",
@@ -150,6 +153,11 @@ Widget withdrawAddress(WithdrawController controller) {
         readOnly: true,
         hintText: AppStrings.hintEnterWalletAddress,
         inputTextHeader: "Withdraw Address",
+        inputTextStyle: StyleUtility.inputTextStyle.copyWith(
+          fontSize: TextSizeUtility.textSize10.sp
+        ),
+        maxLine: 2,
+
       ),
       sizedboxheight(5),
     ],

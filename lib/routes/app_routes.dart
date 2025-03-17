@@ -41,6 +41,7 @@ import 'package:step_app/screens/auth/signup/screens/signup_email_screen.dart';
 import 'package:step_app/screens/auth/signup/screens/signup_mobile_otp_screen.dart';
 import 'package:step_app/screens/auth/signup/screens/signup_mobile_screen.dart';
 import 'package:step_app/screens/bottomNavigation/bottom_navigation.dart';
+import 'package:step_app/screens/bottomNavigation/leaderboard/leaderboard_screen.dart';
 import 'package:step_app/screens/bottomNavigation/notification/details/notofication_detail_screen.dart';
 import 'package:step_app/screens/bottomNavigation/notification/list/notification_list_binding.dart';
 import 'package:step_app/screens/bottomNavigation/notification/list/notification_list_screen.dart';
@@ -232,6 +233,15 @@ class Routes {
       binding: WalletBinding(),
       showCupertinoParallax: true,
     ),
+
+    GetPage(
+      name: RouteName.leaderBoardScreen,
+      page: () => LeaderBoardScreen(),
+      popGesture: true,
+      binding: LeaderBoardBinding(),
+      showCupertinoParallax: true,
+    ),
+
 
     GetPage(
       name: RouteName.stepRewardHistory,
@@ -513,6 +523,10 @@ class Routes {
 
   static Future<void> walletScreen() async {
     return await Get.toNamed(RouteName.walletScreen);
+  }
+
+  static Future<void> leaderBoardScreen() async {
+    return await Get.toNamed(RouteName.leaderBoardScreen);
   }
 
   static Future<void> faqScreen() async {

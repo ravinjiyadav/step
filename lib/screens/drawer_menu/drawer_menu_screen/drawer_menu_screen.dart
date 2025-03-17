@@ -119,9 +119,26 @@ class _DrawerMenuScreenState extends State<DrawerMenuScreen> {
                     ),
                   ],
                 ),
+                // DrawerTileWidget(
+                //   title: "Wallet",
+                //   image: ImageUtility.walletIcon,
+                //   onTap: () {
+                //     // final UserController userController = Get.find();
+                //     // if (userController.userData.value.bnbAddress == "") {
+                //     //   CommonDialogs.connectWalletDialog(onConnect: () {
+                //     //     controller.connectWalletBtnClick();
+                //     //   });
+                //     //   return;
+                //     // }else{
+                //     //   Routes.walletScreen();
+                //     // }
+                //     Routes.walletScreen();
+                //   },
+                // ),
+
                 DrawerTileWidget(
-                  title: "Wallet",
-                  image: ImageUtility.walletIcon,
+                  title: "Leaderboard",
+                  image: ImageUtility.selectLeaderboardIcon,
                   onTap: () {
                     // final UserController userController = Get.find();
                     // if (userController.userData.value.bnbAddress == "") {
@@ -132,9 +149,10 @@ class _DrawerMenuScreenState extends State<DrawerMenuScreen> {
                     // }else{
                     //   Routes.walletScreen();
                     // }
-                    Routes.walletScreen();
+                    Routes.leaderBoardScreen();
                   },
                 ),
+
                 DrawerTileWidget(
                   title: "Staking",
                   image: ImageUtility.stakeIcon,

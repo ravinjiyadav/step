@@ -35,8 +35,10 @@ class ImageUtility {
       'assets/icons/select_activity_icon.png';
   static const String unselectLeaderboardIcon =
       'assets/icons/unselect_leaderboard_icon.png';
-  static const String selectLeaderboardIcon =
-      'assets/icons/select_leaderboard_icon.png';
+  static const String selectLeaderboardIcon = 'assets/icons/select_leaderboard_icon.png';
+
+  static const String selectWalletIcon = 'assets/icons/select_wallet_icon.png';
+  static const String unSelectWalletIcon = 'assets/icons/unselect_wallet_icon.png';
   static const String unselectNftPackageIcon =
       'assets/icons/unselect_nft_package_icon.png';
   static const String selectNftPackageIcon =

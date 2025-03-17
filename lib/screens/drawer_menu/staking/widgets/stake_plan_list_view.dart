@@ -44,7 +44,7 @@ class StakePlanListView extends StatelessWidget {
                           if (plan?.status == 1) {
                             controller.selectIndex.value = i;
                           } else {
-                            AppNotifier.showErrorSnackBar(
+                            AppNotifier.showInfoSnackBar(
                                 message:
                                     "You can only select the same staking plan once in a day.");
                           }
@@ -53,7 +53,7 @@ class StakePlanListView extends StatelessWidget {
                           final isSelected = controller.selectIndex.value == i;
                           return StakePlanContainer(
                             monthText: "${plan?.durationMonth ?? "0"}\nMonths",
-                            percentText: "${plan?.apy ?? ""} %",
+                            percentText: "${plan?.apy ?? ""}%",
                             selectImg: plan?.status == 1
                                 ? (isSelected
                                     ? ImageUtility.stakingGradientImg

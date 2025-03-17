@@ -65,8 +65,10 @@ class _WalletScreenState extends State<WalletScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-        appBar: appbarOnlyTitleCenter("Wallet",
-            centerTitle: false, isBackBtnShow: true),
+      //  appBar: appbarOnlyTitleCenter("Wallet",
+         //   centerTitle: false, isBackBtnShow: true),
+        appBar: appbarOnlyTitleCenter("Wallet"),
+
         body: SafeArea(
             child: Stack(
           children: [

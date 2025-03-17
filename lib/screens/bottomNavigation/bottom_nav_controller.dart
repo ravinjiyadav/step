@@ -10,6 +10,8 @@ import 'package:step_app/screens/bottomNavigation/dashboard/dashboard_screen.dar
 import 'package:step_app/screens/bottomNavigation/leaderboard/leaderboard_controller.dart';
 import 'package:step_app/screens/bottomNavigation/leaderboard/leaderboard_screen.dart';
 import 'package:step_app/screens/bottomNavigation/nft_packages/nft_packages_screen.dart';
+import 'package:step_app/screens/drawer_menu/wallet/controller/wallet_controller.dart';
+import 'package:step_app/screens/drawer_menu/wallet/screens/wallet/wallet_screen.dart';
 import 'package:step_app/utilities/common_method.dart';
 import 'package:step_app/utilities/const_funtions.dart';
 import 'package:step_app/widgets/dialogs.dart';
@@ -25,7 +27,8 @@ class BottomNavBarController extends GetxController {
   RxList bottombarScreensList = [
     DashBoardScreen(),
     ActivitiesScreen(),
-    LeaderBoardScreen(),
+   // LeaderBoardScreen(),
+    WalletScreen(),
     deviceTypeIsIos()
         ? ForecastScreen(isComeFromBottomNavBar: true)
         : NftPackagesScreen() //  ios -- android
@@ -46,8 +49,10 @@ class BottomNavBarController extends GetxController {
       final ActivitiesController activitiesController = Get.find();
       await activitiesController.refreshPage();
     } else if (bottomNavBarCurrentIndex.value == 2) {
-      final LeaderBoardController leaderBoardController = Get.find();
-      await leaderBoardController.refreshPage();
+      // final LeaderBoardController leaderBoardController = Get.find();
+      // await leaderBoardController.refreshPage();
+      final WalletController walletController = Get.find();
+      await walletController.refreshPage();
     } else if (bottomNavBarCurrentIndex.value == 3) {
       if (deviceTypeIsIos()) {
         final ForecastController forecastController = Get.find();
