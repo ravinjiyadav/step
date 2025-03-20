@@ -10,87 +10,98 @@ import 'package:step_app/utilities/style_utility.dart';
 
 class SelectWithdrawWalletView extends StatelessWidget {
   final WalletController controller;
-
   const SelectWithdrawWalletView({super.key, required this.controller});
 
   @override
   Widget build(BuildContext context) {
-    return Container(
-        decoration: BoxDecoration(
-            color: ColorUtility.color0D0D0E,
-            borderRadius: BorderRadius.only(
-                topLeft: const Radius.circular(12.0),
-                topRight: const Radius.circular(12.0))),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            Container(
-              decoration: BoxDecoration(
-                  borderRadius: BorderRadius.only(
-                      topLeft: const Radius.circular(12.0),
-                      topRight: const Radius.circular(12.0)),
-                  gradient:
-                      LinearGradient(colors: ColorUtility.blueGradientColor)),
-              child: Padding(
-                padding: EdgeInsets.symmetric(horizontal: 16.w, vertical: 12.h),
-                child: Row(
-                  children: [
-                    SizedBox(
-                      width: 5.w,
-                    ),
-                    Text(
-                      'Select Wallet',
-                      style: StyleUtility.soraBoldFBF8FFTextStyle
-                          .copyWith(fontSize: 16.sp),
-                    ),
-                  ],
+    return SingleChildScrollView(
+      child: Container(
+          decoration: BoxDecoration(
+              color: ColorUtility.color0D0D0E,
+              borderRadius: BorderRadius.only(
+                  topLeft: const Radius.circular(12.0),
+                  topRight: const Radius.circular(12.0))),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            mainAxisSize: MainAxisSize.max,
+            children: [
+              Container(
+                decoration: BoxDecoration(
+                    borderRadius: BorderRadius.only(
+                        topLeft: const Radius.circular(12.0),
+                        topRight: const Radius.circular(12.0)),
+                    gradient:
+                        LinearGradient(colors: ColorUtility.blueGradientColor)),
+                child: Padding(
+                  padding: EdgeInsets.symmetric(horizontal: 16.w, vertical: 12.h),
+                  child: Row(
+                    children: [
+                      SizedBox(
+                        width: 5.w,
+                      ),
+                      Text(
+                        'Select Wallet',
+                        style: StyleUtility.soraBoldFBF8FFTextStyle
+                            .copyWith(fontSize: 16.sp),
+                      ),
+                    ],
+                  ),
                 ),
               ),
-            ),
-            SizedBox(
-              height: 15.h,
-            ),
-            SelectWalletWidget(
-              onTap: () {
-                Get.back();
-                Routes.withdrawScreen(WalletWithdrawalType.stepWallet);
-              },
-              title: "StepMint Wallet",
-              balance: controller.walletStatisticsMap.value.stepWalletBalance,
-            ),
-            SizedBox(
-              height: 5.h,
-            ),
-            SizedBox(
-              height: 15.h,
-            ),
-            SelectWalletWidget(
-                onTap: () {
+              SizedBox(
+                height: 15.h,
+              ),
+              SelectWalletWidget(
+                index: 1,
+                onButtonTap1: () {
                   Get.back();
-                  Routes.withdrawScreen(WalletWithdrawalType.referralWallet);
+                  Routes.withdrawScreen(WalletWithdrawalType.stepWallet);
                 },
-                title: "Business Wallet ",
-                balance:
-                    controller.walletStatisticsMap.value.referralWalletBalance),
-            SizedBox(
-              height: 5.h,
-            ),
-            SizedBox(
-              height: 15.h,
-            ),
-            SelectWalletWidget(
-                title: "Vesting Wallet",
-                index: 3,
-                onTap: () {
-                  Get.back();
-                  Routes.vestingAmountTransferScreen();
-                },
-                balance:
-                    controller.walletStatisticsMap.value.vestingWalletBalance),
-            SizedBox(
-              height: 5.h,
-            ),
-          ],
-        ));
+                title: "StepMint Wallet",
+                balance: controller.walletStatisticsMap.value.stepWalletBalance,
+              ),
+              SizedBox(
+                height: 5.h,
+              ),
+              SizedBox(
+                height: 15.h,
+              ),
+              SelectWalletWidget(
+                  onButtonTap1: () {
+                    Get.back();
+                    Routes.withdrawScreen(WalletWithdrawalType.referralWallet);
+                  },
+                  onButtonTap2: () {
+                     Get.back();
+                    Routes.transferScreen();
+                  },
+                  title: "Business Wallet ",
+                  balance:
+                      controller.walletStatisticsMap.value.referralWalletBalance),
+              SizedBox(
+                height: 5.h,
+              ),
+              SizedBox(
+                height: 15.h,
+              ),
+              SelectWalletWidget(
+                  title: "Vesting Wallet",
+                  index: 3,
+                  onButtonTap1: () {
+                    Get.back();
+                    Routes.stakingScreen();
+                  },
+                  onButtonTap2: () {
+                    Get.back();
+                    Routes.vestingAmountTransferScreen();
+                  },
+                  balance:
+                      controller.walletStatisticsMap.value.vestingWalletBalance),
+              SizedBox(
+                height: 45.h,
+              ),
+            ],
+          )),
+    );
   }
 }

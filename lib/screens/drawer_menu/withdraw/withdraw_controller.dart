@@ -92,7 +92,7 @@ class WithdrawController extends GetxController {
     removeFocusTwo();
 
     if (termCondCheckBox == false) {
-      AppNotifier.showErrorSnackBar(message: "Please check terms & conditions");
+      AppNotifier.showErrorSnackBar(message: AppStrings.toastPleaseCheckTermsConditions);
       return;
     }
 

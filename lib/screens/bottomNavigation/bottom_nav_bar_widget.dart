@@ -34,8 +34,11 @@ bottomNavBarPagewidget(BottomNavBarController controller) {
               controller.bottomNavBarCurrentIndex.value, 0, "Dashboard"),
           bottomNavBarItem(
               controller.bottomNavBarCurrentIndex.value, 1, "Activity"),
+          // bottomNavBarItem(
+          //     controller.bottomNavBarCurrentIndex.value, 2, "Leaderboard"),
+
           bottomNavBarItem(
-              controller.bottomNavBarCurrentIndex.value, 2, "Leaderboard"),
+              controller.bottomNavBarCurrentIndex.value, 2, "Wallet"),
           bottomNavBarItem(controller.bottomNavBarCurrentIndex.value, 3,
               deviceTypeIsIos() ? "Forecast" : "Subscriptions")
         ]),
@@ -66,7 +69,8 @@ String getBottomNavSelectedItemImage(int itemIndex) {
     case 1:
       return ImageUtility.selectActivityIcon;
     case 2:
-      return ImageUtility.selectLeaderboardIcon;
+    //  return ImageUtility.selectLeaderboardIcon;
+      return ImageUtility.selectWalletIcon;
     case 3:
       return deviceTypeIsIos()
           ? ImageUtility.b4ss
@@ -83,7 +87,8 @@ String getBottomNavUnSelectedItemImage(int itemIndex) {
     case 1:
       return ImageUtility.unselectActivityIcon;
     case 2:
-      return ImageUtility.unselectLeaderboardIcon;
+    //  return ImageUtility.unselectLeaderboardIcon;
+      return ImageUtility.unSelectWalletIcon;
     case 3:
       return deviceTypeIsIos()
           ? ImageUtility.b4us

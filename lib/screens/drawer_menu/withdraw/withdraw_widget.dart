@@ -32,8 +32,11 @@ Widget withdrawContainer(WithdrawController controller) {
         child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
           sizedboxheight(10),
           Text(
-            "${controller.walletTpe == WalletWithdrawalType.stepWallet ? "StepMint" :"Business"} Withdraw",
-            style: StyleUtility.ts24white400SoroFBF8FF,
+            "${controller.walletTpe == WalletWithdrawalType.stepWallet ? "StepMint" : "Business"} Wallet Withdraw",
+           // style: StyleUtility.ts24white400SoroFBF8FF,
+            style: StyleUtility
+                .soraBoldFBF8FFTextStyle
+                .copyWith(fontSize: 22.sp),
           ),
           Text(
             "Get your balance in your registered Wallet",
@@ -53,27 +56,26 @@ Widget withdrawContainer(WithdrawController controller) {
             () => text("You will get : ${controller.receivedAmount.value} MNT"),
           ),
           sizedboxheight(20),
-           Row(
+          Row(
             crossAxisAlignment: CrossAxisAlignment.center,
             mainAxisAlignment: MainAxisAlignment.start,
             children: [
               checkboxCustom(controller.termCondCheckBox),
-             SizedBox(width: 2.w,),
+              SizedBox(
+                width: 2.w,
+              ),
               Expanded(
                 child: RichText(
                   textAlign: TextAlign.start,
                   text: TextSpan(
-                    text: "Please read ",
-                    style: StyleUtility.soraRegularWhiteTextStyle
-                        .copyWith(
+                    text: "I Agree To ",
+                    style: StyleUtility.soraRegularWhiteTextStyle.copyWith(
                       fontSize: TextSizeUtility.textSize13.sp,
                     ),
                     children: <TextSpan>[
                       TextSpan(
                         text: "Terms & Conditions",
-                        style: StyleUtility
-                            .soraRegularWhiteTextStyle
-                            .copyWith(
+                        style: StyleUtility.soraRegularWhiteTextStyle.copyWith(
                           fontSize: TextSizeUtility.textSize13.sp,
                           decoration: TextDecoration.underline,
                           color: ColorUtility.color5C65E1,
@@ -84,20 +86,16 @@ Widget withdrawContainer(WithdrawController controller) {
                             Routes.termConditionSignupWebViewScreen();
                           },
                       ),
-
-
                     ],
                   ),
                 ),
               ),
-            
-            
               sizedboxWidth(25.w)
             ],
           ),
           sizedboxheight(20),
-
           withdrawBtn(controller),
+
           sizedboxheight(10),
           if (controller.withdrawalInfo.value.showTimer == true)
             Wrap(
@@ -131,20 +129,20 @@ Widget withdrawContainer(WithdrawController controller) {
   );
 }
 
-Widget walletType(WithdrawController controller) {
-  return Column(
-    crossAxisAlignment: CrossAxisAlignment.end,
-    children: [
-      SimpleTextField(
-        controller: controller.walletTypeController,
-        readOnly: true,
-        hintText: '',
-        inputTextHeader: "Wallet Type",
-      ),
-      sizedboxheight(5),
-    ],
-  );
-}
+// Widget walletType(WithdrawController controller) {
+//   return Column(
+//     crossAxisAlignment: CrossAxisAlignment.end,
+//     children: [
+//       SimpleTextField(
+//         controller: controller.walletTypeController,
+//         readOnly: true,
+//         hintText: '',
+//         inputTextHeader: "Wallet Type",
+//       ),
+//       sizedboxheight(5),
+//     ],
+//   );
+// }
 
 Widget withdrawAddress(WithdrawController controller) {
   return Column(
@@ -155,6 +153,11 @@ Widget withdrawAddress(WithdrawController controller) {
         readOnly: true,
         hintText: AppStrings.hintEnterWalletAddress,
         inputTextHeader: "Withdraw Address",
+        inputTextStyle: StyleUtility.inputTextStyle.copyWith(
+          fontSize: TextSizeUtility.textSize10.sp
+        ),
+        maxLine: 2,
+
       ),
       sizedboxheight(5),
     ],
@@ -214,7 +217,7 @@ Widget amountField(WithdrawController controller) {
                   labelStyle: StyleUtility.hintTextStyle,
                   suffixIcon: InkWell(
                     onTap: () {
-                   //   controller.getAvalibleBalance();
+                      //   controller.getAvalibleBalance();
                       if (apiPeramDouble(controller.balanceAvaliable.value) <=
                           0) {
                         controller.amountcontroller.clear();
@@ -308,13 +311,13 @@ Widget text(text) {
 Widget withdrawBtn(WithdrawController controller) {
   return Obx(() => CustomButton(
         onTap: () {
-          if (controller.withdrawalInfo.value.showTimer == false) {
+          if (controller.withdrawalInfo.value.showTimer == false && controller.withdrawalInfo.value.isWithdrawAllow == true) {
             controller.withdrawBtnClick();
           }
         },
         isLoading: controller.isWithdrawLoading.value,
         buttonText: AppStrings.buttonWithdraw,
-        buttonType: controller.withdrawalInfo.value.showTimer == true
+        buttonType: controller.withdrawalInfo.value.showTimer == true || controller.withdrawalInfo.value.isWithdrawAllow == false
             ? ButtonType.disableType
             : null,
       ));
@@ -340,4 +343,3 @@ Widget textNote(WithdrawController controller) {
     ],
   );
 }
-

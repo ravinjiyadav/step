@@ -5,6 +5,11 @@ import 'package:step_app/screens/bottomNavigation/dashboard/dashboard_controller
 import 'package:step_app/screens/bottomNavigation/leaderboard/leaderboard_controller.dart';
 import 'package:step_app/screens/bottomNavigation/nft_packages/nft_package_controller.dart';
 import 'package:step_app/screens/drawer_menu/edit_profile/edit_profile_controller.dart';
+import 'package:step_app/screens/drawer_menu/wallet/controller/referral_wallet_history_controller.dart';
+import 'package:step_app/screens/drawer_menu/wallet/controller/step_wallet_history_controller.dart';
+import 'package:step_app/screens/drawer_menu/wallet/controller/vesting_wallet_history_controller.dart';
+import 'package:step_app/screens/drawer_menu/wallet/controller/wallet_controller.dart';
+import 'package:step_app/user_controller/crypto_controller.dart';
 import 'package:step_app/widgets/screenshot/screenshot_controller.dart';
 
 import '../screens/bottomNavigation/forecast/forecast_controller.dart';
@@ -16,9 +21,21 @@ class BottomNavBarBindings implements Bindings {
     Get.lazyPut(() => DashboardController());
     Get.lazyPut(() => ActivitiesController());
     Get.lazyPut(() => ScreenShotCaptureController());
-    Get.lazyPut(() => LeaderBoardController());
+  //  Get.lazyPut(() => LeaderBoardController());
     Get.lazyPut(() => NftPackagesController());
     Get.lazyPut(() => ForecastController());
     Get.lazyPut(() => EditProfileController());
+
+    //wallet module
+
+    Get.lazyPut(() => WalletController());
+
+    Get.lazyPut(() => CryptoController());
+
+    Get.lazyPut(() => StepWalletHistoryController());
+    Get.lazyPut(() => ReferralWalletHistoryController());
+    Get.lazyPut(() => VestingWalletHistoryController());
+
+
   }
 }

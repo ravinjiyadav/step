@@ -40,7 +40,7 @@ class WalletView extends StatelessWidget {
             Padding(
               padding: const EdgeInsets.all(8.0),
               child: Text(
-               // "Wallet Balance",
+                // "Wallet Balance",
                 "Total Balance",
                 style: StyleUtility.ts16white400SoroFBF8FF,
               ),
@@ -115,7 +115,7 @@ class WalletView extends StatelessWidget {
               mainAxisAlignment: MainAxisAlignment.start,
               children: [
                 transferBtnWidget(
-                    "Show Wallets", ImageUtility.withdraw, 2, controller),
+                    "Wallets", ImageUtility.walletIconWithBg, 2, controller),
               ],
             ),
             sizedboxheight(10),
@@ -167,9 +167,14 @@ class WalletView extends StatelessWidget {
   withdrawBottomSheet(WalletController controller) {
     return showModalBottomSheet(
       isDismissible: true,
+      useSafeArea: true,
+      isScrollControlled: true,
+      backgroundColor: Colors.transparent,
       context: Get.context!,
       builder: (BuildContext context) {
-        return SelectWithdrawWalletView(controller: controller);
+        return SizedBox(
+            height: 550.h,
+            child: SelectWithdrawWalletView(controller: controller));
       },
     );
   }

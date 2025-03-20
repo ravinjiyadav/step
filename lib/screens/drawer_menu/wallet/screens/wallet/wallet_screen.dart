@@ -38,6 +38,9 @@ class _WalletScreenState extends State<WalletScreen> {
   void initState() {
     super.initState();
 
+    controller.refreshPage();
+
+
     scrollController.addListener(() {
       if (scrollController.position.pixels ==
               scrollController.position.maxScrollExtent &&
@@ -65,8 +68,10 @@ class _WalletScreenState extends State<WalletScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-        appBar: appbarOnlyTitleCenter("Wallet",
-            centerTitle: false, isBackBtnShow: true),
+      //  appBar: appbarOnlyTitleCenter("Wallet",
+         //   centerTitle: false, isBackBtnShow: true),
+        appBar: appbarOnlyTitleCenter("Wallet"),
+
         body: SafeArea(
             child: Stack(
           children: [
@@ -95,7 +100,6 @@ class _WalletScreenState extends State<WalletScreen> {
                                       ),
                                 ),
                                 sizedboxheight(10),
-
                                 Text(controller.walletStatisticsMap.value.termsCondition,
                                   style: StyleUtility.ts12white400Soro
                                       .copyWith(color: ColorUtility.color999999),

@@ -1,4 +1,4 @@
-enum ButtonType { enableType, borderType, disableType,greenButton }
+enum ButtonType { enableType, borderType, disableType,greenButton,enabledBorder }
 
 enum PageType { termcondWebview, privecyPolicyWebview, howItIsWork ,ticketTermCondition,freeSignupTermCondition,nftDetailTermConditionWebViewScreen,alphaNftTermConditionWebViewScreen,termConditionSignupWebViewScreen}
 

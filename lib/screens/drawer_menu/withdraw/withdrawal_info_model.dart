@@ -36,6 +36,8 @@ class Data {
   bool? showTimer;
   String? note;
   int? isEmailVerify;
+  bool? isWithdrawAllow;
+  String? message;
 
   Data(
       {this.walletBalance,
@@ -43,7 +45,9 @@ class Data {
       this.withdrawalLimitMsg,
       this.showTimer,
       this.note,
-      this.isEmailVerify});
+      this.isEmailVerify,
+      this.isWithdrawAllow,
+      this.message});
 
   Data.fromJson(Map<String, dynamic> json) {
     walletBalance = json['wallet_balance'];
@@ -52,6 +56,8 @@ class Data {
     showTimer = json['show_timer'];
     note = json['note'];
     isEmailVerify = json['is_email_verify'];
+    isWithdrawAllow = json['is_withdraw_allow'];
+    message = json['message'];
   }
 
   Map<String, dynamic> toJson() {
@@ -62,6 +68,8 @@ class Data {
     data['show_timer'] = showTimer;
     data['note'] = note;
     data['is_email_verify'] = isEmailVerify;
+    data['is_withdraw_allow'] = isWithdrawAllow;
+    data['message'] = message;
     return data;
   }
 }

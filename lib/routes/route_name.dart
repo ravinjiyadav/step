@@ -14,6 +14,7 @@ class RouteName {
   static const String editProfileScreen = "/editProfileScreen";
   static const String nftDetailScreen = "/NFTDetailScreen";
   static const String walletScreen = "/WalletScreen";
+  static const String leaderBoardScreen = "/leaderBoardScreen";
   static const String faqScreen = "/FaqScreen";
   static const String withdrawScreen = "/WithdrawScreen";
   static const String claimRewardScreen = "/ClaimRewardScreen";
@@ -74,4 +75,5 @@ class RouteName {
   static const String vestingAmountTransferScreen =
       "/vestingAmountTransferScreen";
   static const String stakingScreen = "/stakingScreen";
+  static const String transferScreen = "/transferScreen";
 }

@@ -148,9 +148,6 @@ String? validateVestingAmountrequired(value) {
   if (value.isEmpty) {
     return 'Amount is required.';
   }
-  if (double.parse(value) < 100) {
-    return 'Minimum amount is 100';
-  }
   return restrictSpecialChar(value);
 }
 

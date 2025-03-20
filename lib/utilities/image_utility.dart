@@ -1,6 +1,8 @@
 class ImageUtility {
   // Cast Images
   static const String splashBgImage = 'assets/images/splash_bg_image.png';
+  static const String splashImage = 'assets/images/splash_image.png';
+  static const String splashGif = 'assets/images/splash_gif.gif';
   static const String logo = 'assets/images/logo.png';
   static const String stepMintTextImage =
       'assets/images/step_mint_text_image.png';
@@ -33,8 +35,10 @@ class ImageUtility {
       'assets/icons/select_activity_icon.png';
   static const String unselectLeaderboardIcon =
       'assets/icons/unselect_leaderboard_icon.png';
-  static const String selectLeaderboardIcon =
-      'assets/icons/select_leaderboard_icon.png';
+  static const String selectLeaderboardIcon = 'assets/icons/select_leaderboard_icon.png';
+
+  static const String selectWalletIcon = 'assets/icons/select_wallet_icon.png';
+  static const String unSelectWalletIcon = 'assets/icons/unselect_wallet_icon.png';
   static const String unselectNftPackageIcon =
       'assets/icons/unselect_nft_package_icon.png';
   static const String selectNftPackageIcon =
@@ -88,6 +92,8 @@ class ImageUtility {
       'assets/images/step_mint_logo_text.png';
   static String successImage = 'assets/images/success_image.png';
   static String staticsBgImg = 'assets/images/statics_bg_img.png';
+  static String stakingImg = 'assets/images/staking_img.png';
+  static String stakingGradientImg = 'assets/images/staking_gradient.png';
 
 ////icons
   static const String notificationIcon = 'assets/icons/notification_icon.png';
@@ -95,4 +101,5 @@ class ImageUtility {
   static const String winDesignIcon = 'assets/icons/win_design_icon.png';
   static const String greenUpwardIcon = 'assets/icons/green_upward_icon.png';
   static const String stakeIcon = 'assets/icons/stake_icon.png';
+  static const String walletIconWithBg = 'assets/icons/wallet_icon_with_bg.png';
 }

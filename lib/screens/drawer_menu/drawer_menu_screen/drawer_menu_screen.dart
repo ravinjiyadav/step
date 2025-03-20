@@ -26,15 +26,6 @@ class DrawerMenuScreen extends StatefulWidget {
 class _DrawerMenuScreenState extends State<DrawerMenuScreen> {
   final DrawerMenuController controller = Get.find();
 
-  // final RateMyApp rateMyApp = RateMyApp(
-  //     preferencesPrefix: "rateMyApp_",
-  //     minDays: 0,
-  //     minLaunches: 2,
-  //     remindDays: 0,
-  //     remindLaunches: 3,
-  //     googlePlayIdentifier: "com.espsofttech.stepmint",
-  //     appStoreIdentifier: "6473780792");
-
   final ValueNotifier<Key?> _expanded = ValueNotifier(null);
 
   @override
@@ -128,22 +119,25 @@ class _DrawerMenuScreenState extends State<DrawerMenuScreen> {
                     ),
                   ],
                 ),
-                DrawerTileWidget(
-                  title: "Wallet",
-                  image: ImageUtility.walletIcon,
-                  onTap: () {
-                    // final UserController userController = Get.find();
-                    // if (userController.userData.value.bnbAddress == "") {
-                    //   CommonDialogs.connectWalletDialog(onConnect: () {
-                    //     controller.connectWalletBtnClick();
-                    //   });
-                    //   return;
-                    // }else{
-                    //   Routes.walletScreen();
-                    // }
-                    Routes.walletScreen();
-                  },
-                ),
+                // DrawerTileWidget(
+                //   title: "Wallet",
+                //   image: ImageUtility.walletIcon,
+                //   onTap: () {
+                //     // final UserController userController = Get.find();
+                //     // if (userController.userData.value.bnbAddress == "") {
+                //     //   CommonDialogs.connectWalletDialog(onConnect: () {
+                //     //     controller.connectWalletBtnClick();
+                //     //   });
+                //     //   return;
+                //     // }else{
+                //     //   Routes.walletScreen();
+                //     // }
+                //     Routes.walletScreen();
+                //   },
+                // ),
+
+
+
                 DrawerTileWidget(
                   title: "Staking",
                   image: ImageUtility.stakeIcon,
@@ -156,6 +150,14 @@ class _DrawerMenuScreenState extends State<DrawerMenuScreen> {
                   image: ImageUtility.mysubscriptionIcon,
                   onTap: () {
                     Routes.subscription();
+                  },
+                ),
+
+                DrawerTileWidget(
+                  title: "Leaderboard",
+                  image: ImageUtility.selectLeaderboardIcon,
+                  onTap: () {
+                    Routes.leaderBoardScreen();
                   },
                 ),
                 DrawerTileWidget(

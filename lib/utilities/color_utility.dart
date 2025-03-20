@@ -9,27 +9,32 @@ class ColorUtility {
     ColorUtility.colorC8219C,
   ];
   static List<Color> circleGradientColor = [
-    ColorUtility.color53CFD2.withValues(alpha:1.0),
-    ColorUtility.color5C65E1.withValues(alpha:0.7),
-    ColorUtility.colorC8219C.withValues(alpha:0.3),
+    ColorUtility.color53CFD2.withValues(alpha: 1.0),
+    ColorUtility.color5C65E1.withValues(alpha: 0.7),
+    ColorUtility.colorC8219C.withValues(alpha: 0.3),
   ];
 
   static List<Color> blueGradientColorDisable = [
-    ColorUtility.color53CFD2.withValues(alpha:0.5),
-    ColorUtility.color5C65E1.withValues(alpha:0.5),
-    ColorUtility.colorC8219C.withValues(alpha:0.5)
+    ColorUtility.color53CFD2.withValues(alpha: 0.5),
+    ColorUtility.color5C65E1.withValues(alpha: 0.5),
+    ColorUtility.colorC8219C.withValues(alpha: 0.5)
   ];
 
   static List<Color> btnDisableGradient = [
-    ColorUtility.color53CFD2.withValues(alpha:0.5),
-    ColorUtility.color5C65E1.withValues(alpha:0.5),
-    ColorUtility.colorC8219C.withValues(alpha:0.5)
+    ColorUtility.color53CFD2.withValues(alpha: 0.5),
+    ColorUtility.color5C65E1.withValues(alpha: 0.5),
+    ColorUtility.colorC8219C.withValues(alpha: 0.5)
   ];
 
   static List<Color> borderButtonColor = [
-    ColorUtility.color53CFD2.withValues(alpha:0.10),
-    ColorUtility.color5C65E1.withValues(alpha:0.10),
-    ColorUtility.colorC8219C.withValues(alpha:0.10),
+    ColorUtility.color53CFD2.withValues(alpha: 0.10),
+    ColorUtility.color5C65E1.withValues(alpha: 0.10),
+    ColorUtility.colorC8219C.withValues(alpha: 0.10),
+  ];
+  static List<Color> borderEnabledButtonColor = [
+    ColorUtility.color304A59,
+    ColorUtility.color35365A,
+    ColorUtility.color472E5F,
   ];
 
   static const List<Color> greenButtonColor = [
@@ -38,30 +43,30 @@ class ColorUtility {
   ];
 
   static List<Color> borderColor30opacity = [
-    ColorUtility.color53CFD2.withValues(alpha:0.25),
-    ColorUtility.color5C65E1.withValues(alpha:0.25),
-    ColorUtility.colorC8219C.withValues(alpha:0.25),
+    ColorUtility.color53CFD2.withValues(alpha: 0.25),
+    ColorUtility.color5C65E1.withValues(alpha: 0.25),
+    ColorUtility.colorC8219C.withValues(alpha: 0.25),
   ];
   static List<Color> borderButtonColor20opacity = [
-    ColorUtility.color53CFD2.withValues(alpha:0.20),
-    ColorUtility.color5C65E1.withValues(alpha:0.20),
-    ColorUtility.colorC8219C.withValues(alpha:0.20),
+    ColorUtility.color53CFD2.withValues(alpha: 0.20),
+    ColorUtility.color5C65E1.withValues(alpha: 0.20),
+    ColorUtility.colorC8219C.withValues(alpha: 0.20),
   ];
   static List<Color> borderButtonColor10opacity = [
-    ColorUtility.color53CFD2.withValues(alpha:0.10),
-    ColorUtility.color5C65E1.withValues(alpha:0.10),
-    ColorUtility.colorC8219C.withValues(alpha:0.10),
+    ColorUtility.color53CFD2.withValues(alpha: 0.10),
+    ColorUtility.color5C65E1.withValues(alpha: 0.10),
+    ColorUtility.colorC8219C.withValues(alpha: 0.10),
   ];
   static List<Color> borderButtonColor80opacity = [
-    ColorUtility.color53CFD2.withValues(alpha:0.80),
-    ColorUtility.color5C65E1.withValues(alpha:0.80),
-    ColorUtility.colorC8219C.withValues(alpha:0.80),
+    ColorUtility.color53CFD2.withValues(alpha: 0.80),
+    ColorUtility.color5C65E1.withValues(alpha: 0.80),
+    ColorUtility.colorC8219C.withValues(alpha: 0.80),
   ];
 
   ///////////////Phase 2
   static List<Color> twoGradientColor = [
-    ColorUtility.color19C5DC.withValues(alpha:0.20),
-    ColorUtility.colorF00EFB.withValues(alpha:0.20),
+    ColorUtility.color19C5DC.withValues(alpha: 0.20),
+    ColorUtility.colorF00EFB.withValues(alpha: 0.20),
   ];
 
   static List<Color> gradientColor80DADE5E55E4 = [
@@ -109,8 +114,11 @@ class ColorUtility {
   static const Color color5E55E4 = Color(0xFF5E55E4);
   static const Color color80DADE = Color(0xFF80DADE);
   static const Color color1D1D1E = Color(0xFF1D1D1E);
+  static const Color color304A59 = Color(0xFF304A59);
+  static const Color color35365A = Color(0xFF35365A);
+  static const Color color472E5F = Color(0xFF472E5F);
 
-  static Color borderColor = Colors.grey.withValues(alpha:0.5);
+  static Color borderColor = Colors.grey.withValues(alpha: 0.5);
 
   static Shader linearGradientText = const LinearGradient(
     colors: <Color>[Color(0xFF53CFD2), Color(0xFF5C65E1), Color(0xFFC8219C)],

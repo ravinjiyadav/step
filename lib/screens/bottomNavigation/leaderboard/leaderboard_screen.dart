@@ -15,7 +15,8 @@ class LeaderBoardScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: appbarOnlyTitleCenter("Leaderboard"),
+      appBar: appbarOnlyTitleCenter("Leaderboard",
+          isBackBtnShow: true, centerTitle: false),
       body: Container(
         padding:
             EdgeInsets.symmetric(horizontal: TextSizeUtility.scafoldPadding),
