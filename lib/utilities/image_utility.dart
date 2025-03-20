@@ -94,6 +94,7 @@ class ImageUtility {
   static String staticsBgImg = 'assets/images/statics_bg_img.png';
   static String stakingImg = 'assets/images/staking_img.png';
   static String stakingGradientImg = 'assets/images/staking_gradient.png';
+  static String warningImage= 'assets/images/warning_image.png';
 
 ////icons
   static const String notificationIcon = 'assets/icons/notification_icon.png';

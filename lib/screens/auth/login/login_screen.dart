@@ -5,6 +5,7 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
 import 'package:step_app/routes/app_routes.dart';
 import 'package:step_app/routes/route_name.dart';
+import 'package:step_app/screens/auth/warning_screen/warning_message_screen.dart';
 import 'package:step_app/utilities/app_strings.dart';
 import 'package:step_app/utilities/color_utility.dart';
 import 'package:step_app/utilities/common_method.dart';
@@ -76,16 +77,21 @@ class LoginScreen extends StatelessWidget {
                                     .copyWith(
                                         fontSize: TextSizeUtility.textSize16.sp,
                                         color: ColorUtility.colorFFFFF
-                                             .withValues(alpha:0.70)),
+                                            .withValues(alpha: 0.70)),
                                 textAlign: TextAlign.center,
                               ),
                             ),
                             SizedBox(
                               height: 24.h,
                             ),
-                            Text(
-                              "Login",
-                              style: StyleUtility.ts24white600SoroFBF8FF,
+                            GestureDetector(
+                              onTap: () {
+                                Get.to(WarningMessageScreen());
+                              },
+                              child: Text(
+                                "Login",
+                                style: StyleUtility.ts24white600SoroFBF8FF,
+                              ),
                             ),
                             SizedBox(
                               height: 5.h,
@@ -110,7 +116,7 @@ class LoginScreen extends StatelessWidget {
                               title: "Password",
                               controller: controller.passwordController,
                               validators: validaterequiredPass,
-                              hintText:AppStrings.hintAstrik,
+                              hintText: AppStrings.hintAstrik,
                               suffixImage: 'password',
                               enabledBorderColor: ColorUtility.color202020,
                               focusedBorderColor: ColorUtility.color202020,
@@ -177,7 +183,7 @@ class LoginScreen extends StatelessWidget {
                                               child: Container(
                                             height: 1.h,
                                             color: ColorUtility.colorD0D0D0
-                                                 .withValues(alpha:0.30),
+                                                .withValues(alpha: 0.30),
                                           )),
                                           Padding(
                                             padding: EdgeInsets.symmetric(
@@ -195,7 +201,7 @@ class LoginScreen extends StatelessWidget {
                                               child: Container(
                                             height: 1.h,
                                             color: ColorUtility.colorD0D0D0
-                                                 .withValues(alpha:0.30),
+                                                .withValues(alpha: 0.30),
                                           )),
                                         ],
                                       ),
