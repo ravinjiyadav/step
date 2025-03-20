@@ -45,8 +45,8 @@ class SplashScreenController extends GetxController {
           NewVersionModel.fromMap(data, res['msg'] ?? "");
 
       if (!newVersionModelData.approval) {
-        await showdialogUpdateAppAvilable(
-            "Update App", newVersionModelData.msg, newVersionModelData.appLink);
+        await showDialogForUpdateApp("New Update Available",
+            newVersionModelData.msg, newVersionModelData.appLink);
       } else if (newVersionModelData.showMaintenancePopup &&
           newVersionModelData.isAppInMaintenance) {
         showDialogMaintenance(newVersionModelData.maintenanceTitle,

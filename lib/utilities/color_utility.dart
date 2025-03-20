@@ -63,9 +63,9 @@ class ColorUtility {
     ColorUtility.colorC8219C.withValues(alpha: 0.80),
   ];
   static List<Color> gardientWarningBgColor = [
-    ColorUtility.color1B4245.withValues(alpha: 0.60),
-    ColorUtility.color1F254E.withValues(alpha: 0.60),
-    ColorUtility.color400B33.withValues(alpha: 0.60),
+    ColorUtility.color1B4245.withValues(alpha: 0.50),
+    ColorUtility.color1F254E.withValues(alpha: 0.50),
+    ColorUtility.color400B33.withValues(alpha: 0.50),
   ];
 
   ///////////////Phase 2
@@ -125,6 +125,7 @@ class ColorUtility {
   static const Color color1B4245 = Color(0xFF1B4245);
   static const Color color1F254E = Color(0xFF1F254E);
   static const Color color400B33 = Color(0xFF400B33);
+  static const Color color565656 = Color(0xFF565656);
 
   static Color borderColor = Colors.grey.withValues(alpha: 0.5);
 
