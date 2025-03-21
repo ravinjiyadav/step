@@ -79,7 +79,7 @@ class _SignupMobileFieldScreenState extends State<SignupMobileFieldScreen> {
                                         controller:
                                             controller.phoneNumberController,
                                         title: "Whatsapp Number",
-                                        hintText: "Enter your whatsapp number",
+                                        hintText:AppStrings.hintEnterYourWhatsappNumber,
                                         initialCountryCode: 'IN',
                                         enabledBorderColor:
                                             ColorUtility.color202020,
@@ -254,7 +254,7 @@ class _SignupMobileFieldScreenState extends State<SignupMobileFieldScreen> {
                                         6) {
                                       AppNotifier.showErrorSnackBar(
                                           message:
-                                              "Please fill Required field");
+                                              AppStrings.toastPleaseFillRequiredField);
                                       CommonMethod.hideKeyBoard(Get.context!);
                                     } else {
                                       controller.phoneBtnClick();

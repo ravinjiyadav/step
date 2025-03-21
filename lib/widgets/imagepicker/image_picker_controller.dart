@@ -54,7 +54,7 @@ class ImagePickerController extends GetxController {
     if (fileSizeInMb > 8) {
      // showSnakBarBottomCustomRed('File Size must be less than 8 MB');
       // CommonMethod.showErrorMsg(msg: "File Size must be less than 8 MB");
-      AppNotifier.showErrorSnackBar(message: "File Size must be less than 8 MB");
+      AppNotifier.showErrorSnackBar(message: AppStrings.toastFileSizeMustBeLessThan8MB);
       isLoad.value = false;
       return '';
     }
@@ -182,7 +182,7 @@ class ImagePickerController extends GetxController {
     if (fileSizeInMb > 8) {
      // showSnakBarBottomCustomRed('File Size must be less than 8 MB');
       // CommonMethod.showErrorMsg(msg: "File Size must be less than 8 MB");
-      AppNotifier.showErrorSnackBar(message: "File Size must be less than 8 MB");
+      AppNotifier.showErrorSnackBar(message: AppStrings.toastFileSizeMustBeLessThan8MB);
       isLoad.value = false;
       return '';
     }
@@ -295,7 +295,7 @@ class ImagePickerController extends GetxController {
     if (filesizeCheckInMB != 0.0 && fileSizeInMb > filesizeCheckInMB) {
     //  showSnakBarBottomCustomRed('File Size must be less than 5 MB');
       // CommonMethod.showErrorMsg(msg: "File Size must be less than 5 MB");
-      AppNotifier.showErrorSnackBar(message: "File Size must be less than 5 MB");
+      AppNotifier.showErrorSnackBar(message: AppStrings.toastFileSizeMustBeLessThan5MB);
       isLoad.value = false;
       return '';
     }

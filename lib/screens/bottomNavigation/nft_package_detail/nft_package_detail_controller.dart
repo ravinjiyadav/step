@@ -8,6 +8,7 @@ import 'package:step_app/user_controller/crypto_controller.dart';
 import 'package:step_app/user_controller/encrypt_hash.dart';
 import 'package:step_app/user_controller/user_controller.dart';
 import 'package:step_app/utilities/app_notifier.dart';
+import 'package:step_app/utilities/app_strings.dart';
 import 'package:step_app/utilities/const_funtions.dart';
 import 'package:step_app/utilities/enum.dart';
 import '../../../networking/common_show_dialogs.dart';
@@ -65,7 +66,7 @@ class NFTDetailController extends GetxController {
     AppLogger.logD("renewedId is $renewedId");
     if (nftPackageModelCome.value.purchased) {
       // CommonMethod.showSuccessToast(msg: "Already Purchased");
-      AppNotifier.showSuccessSnackBar(message: "Already Purchased");
+      AppNotifier.showSuccessSnackBar(message: AppStrings.toastAlreadyPurchased);
       return;
     }
 
@@ -113,7 +114,7 @@ class NFTDetailController extends GetxController {
 
     if (metamaskAddress == null) {
       // CommonMethod.showSuccessToast(msg: "Please Re-connect", isSuccess: false);
-      AppNotifier.showErrorSnackBar(message: "Please Re-connect");
+      AppNotifier.showErrorSnackBar(message:AppStrings.toastPleaseReconnect);
       isLoadingMeta.value = false;
       //  Get.back();
       return;
@@ -151,7 +152,7 @@ class NFTDetailController extends GetxController {
       // CommonMethod.showSuccessToast(
       //     msg: "Please check terms & conditions before moving further", isSuccess: false);
       AppNotifier.showErrorSnackBar(
-          message: "Please check terms & conditions before moving further");
+          message: AppStrings.toastPleaseCheckTermsConditionsBeforeMovingFurther);
       return true;
     }
     return false;

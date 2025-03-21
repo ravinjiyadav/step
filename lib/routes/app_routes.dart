@@ -24,6 +24,9 @@ import 'package:step_app/bindings/splash_binding.dart';
 import 'package:step_app/bindings/step_reward_history_bindings.dart';
 import 'package:step_app/bindings/subscription_bindings.dart';
 import 'package:step_app/bindings/ticket_raise_bindings.dart';
+import 'package:step_app/bindings/transfer_bindings.dart';
+import 'package:step_app/bindings/vesting_transfer_amount_bindings.dart';
+import 'package:step_app/bindings/staking_bindings.dart';
 import 'package:step_app/bindings/wallet_binding.dart';
 import 'package:step_app/bindings/webview_buinding.dart';
 import 'package:step_app/bindings/withdraw_bindings.dart';
@@ -38,6 +41,7 @@ import 'package:step_app/screens/auth/signup/screens/signup_email_screen.dart';
 import 'package:step_app/screens/auth/signup/screens/signup_mobile_otp_screen.dart';
 import 'package:step_app/screens/auth/signup/screens/signup_mobile_screen.dart';
 import 'package:step_app/screens/bottomNavigation/bottom_navigation.dart';
+import 'package:step_app/screens/bottomNavigation/leaderboard/leaderboard_screen.dart';
 import 'package:step_app/screens/bottomNavigation/notification/details/notofication_detail_screen.dart';
 import 'package:step_app/screens/bottomNavigation/notification/list/notification_list_binding.dart';
 import 'package:step_app/screens/bottomNavigation/notification/list/notification_list_screen.dart';
@@ -65,11 +69,14 @@ import 'package:step_app/routes/route_name.dart';
 import 'package:step_app/screens/bottomNavigation/nft_package_detail/nft_package_detail_screen.dart';
 import 'package:step_app/screens/drawer_menu/ticket_raise/chat/chat_screen.dart';
 import 'package:step_app/screens/drawer_menu/ticket_raise/ticket_raise_screen.dart';
-import 'package:step_app/screens/drawer_menu/wallet/wallet_screen.dart';
+import 'package:step_app/screens/drawer_menu/staking/staking_screen.dart';
+import 'package:step_app/screens/drawer_menu/wallet/screens/transfer/transfer_screen.dart';
+import 'package:step_app/screens/drawer_menu/wallet/screens/wallet/wallet_screen.dart';
+import 'package:step_app/screens/drawer_menu/wallet/vesting_transfer_amount/vesting_amount_transfer_screen.dart';
 import 'package:step_app/screens/drawer_menu/withdraw/withdraw_screen.dart';
+import 'package:step_app/screens/enums/wallet_withdrawal_type.dart';
 import 'package:step_app/utilities/enum.dart';
 import 'package:step_app/widgets/imagepicker/image_viewer_screen.dart';
-import 'package:step_app/widgets/imagepicker/video_viewer_screen.dart';
 import 'package:step_app/widgets/webview/webview_screen.dart';
 import '../bindings/change_password_bindings.dart';
 import '../bindings/email_verification_bindings.dart';
@@ -228,6 +235,15 @@ class Routes {
     ),
 
     GetPage(
+      name: RouteName.leaderBoardScreen,
+      page: () => LeaderBoardScreen(),
+      popGesture: true,
+      binding: LeaderBoardBinding(),
+      showCupertinoParallax: true,
+    ),
+
+
+    GetPage(
       name: RouteName.stepRewardHistory,
       page: () => StepRewardHistoryScreen(),
       popGesture: true,
@@ -267,11 +283,11 @@ class Routes {
       page: () => ImageViewerScreen(),
       popGesture: true,
     ),
-    GetPage(
-      name: RouteName.videoViewerScreen,
-      page: () => VideoViewerPlayerScreen(),
-      popGesture: true,
-    ),
+    // GetPage(
+    //   name: RouteName.videoViewerScreen,
+    //   page: () => VideoViewerPlayerScreen(),
+    //   popGesture: true,
+    // ),
     GetPage(
       name: RouteName.chatScreen,
       page: () => ChatScreen(),
@@ -411,6 +427,24 @@ class Routes {
       binding: BusinessExpiryBindings(),
       popGesture: true,
     ),
+
+    /////Vesting amount transfer
+
+    GetPage(
+        name: RouteName.vestingAmountTransferScreen,
+        page: () => VestingAmountTransferScreen(),
+        popGesture: true,
+        binding: VestingTransferAmountBindings()),
+    GetPage(
+        name: RouteName.stakingScreen,
+        page: () => StakingScreen(),
+        popGesture: true,
+        binding: StakingBindings()),
+    GetPage(
+        name: RouteName.transferScreen,
+        page: () => TransferScreen(),
+        popGesture: true,
+        binding: TransferBindings()),
   ];
 
   static Future<void> splashScreen() async {
@@ -491,6 +525,10 @@ class Routes {
     return await Get.toNamed(RouteName.walletScreen);
   }
 
+  static Future<void> leaderBoardScreen() async {
+    return await Get.toNamed(RouteName.leaderBoardScreen);
+  }
+
   static Future<void> faqScreen() async {
     return await Get.toNamed(RouteName.faqScreen);
   }
@@ -503,10 +541,8 @@ class Routes {
     });
   }
 
-
-
-  static Future<void> withdrawScreen() async {
-    return await Get.toNamed(RouteName.withdrawScreen);
+  static Future<void> withdrawScreen(WalletWithdrawalType type) async {
+    return await Get.toNamed(RouteName.withdrawScreen, arguments: type);
   }
 
   static Future<void> stepRewardHistory() async {
@@ -646,5 +682,18 @@ class Routes {
   static Future<void> businessExpiryScreen(MatchingBonusNodeModel data) async {
     return await Get.toNamed(RouteName.businessExpiryScreen,
         arguments: {"matchingBonusNodeModel": data});
+  }
+
+  //Amount transfer vesting
+
+  static Future<void> vestingAmountTransferScreen() async {
+    return await Get.toNamed(RouteName.vestingAmountTransferScreen);
+  }
+
+  static Future<void> stakingScreen() async {
+    return await Get.toNamed(RouteName.stakingScreen);
+  }
+  static Future<void> transferScreen() async {
+    return await Get.toNamed(RouteName.transferScreen);
   }
 }

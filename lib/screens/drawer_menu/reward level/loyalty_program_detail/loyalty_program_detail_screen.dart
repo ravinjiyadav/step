@@ -12,6 +12,7 @@ import 'loyalty_program_detail_controller.dart';
 import 'loyalty_program_detail_model.dart';
 
 class LoyaltyProgramDetailScreen extends StatefulWidget {
+  // ignore: prefer_const_constructors_in_immutables
   LoyaltyProgramDetailScreen({Key? key}) : super(key: key);
 
   @override
@@ -50,7 +51,7 @@ class _LoyaltyProgramDetailScreenState
                   children: [
                     Padding(
                       padding: EdgeInsets.only(
-                         left: 16.w, right: 16.w,bottom: 10.h),
+                          left: 16.w, right: 16.w, bottom: 10.h),
                       child: Row(
                         mainAxisAlignment: MainAxisAlignment.end,
                         children: [
@@ -58,8 +59,8 @@ class _LoyaltyProgramDetailScreenState
                             "Date : ",
                             style: StyleUtility.soraRegular2F3034TextStyle
                                 .copyWith(
-                                color: ColorUtility.colorFBF8FF,
-                                fontSize: TextSizeUtility.textSize14.sp),
+                                    color: ColorUtility.colorFBF8FF,
+                                    fontSize: TextSizeUtility.textSize14.sp),
                           ),
                           SizedBox(height: 7.h),
                           Text(
@@ -105,7 +106,8 @@ class _LoyaltyProgramDetailScreenState
                                   top: 10.0, left: 16.w, right: 16.w),
                               decoration: BoxDecoration(
                                   border: Border.all(
-                                      color: Colors.white .withValues(alpha:0.2)),
+                                      color:
+                                          Colors.white.withValues(alpha: 0.2)),
                                   borderRadius: BorderRadius.circular(8.0),
                                   gradient: LinearGradient(
                                       colors: ColorUtility.borderButtonColor)),
@@ -173,7 +175,7 @@ class _LoyaltyProgramDetailScreenState
                                   ),
                                   Divider(
                                       color: ColorUtility.color999999
-                                           .withValues(alpha:0.20)),
+                                          .withValues(alpha: 0.20)),
                                   Row(
                                     mainAxisAlignment:
                                         MainAxisAlignment.spaceBetween,
@@ -272,7 +274,7 @@ class _LoyaltyProgramDetailScreenState
                                   // ),
                                   Divider(
                                       color: ColorUtility.color999999
-                                           .withValues(alpha:0.20))
+                                          .withValues(alpha: 0.20))
                                 ],
                               ),
                             );

@@ -5,7 +5,6 @@
 import 'package:step_app/networking/api_config.dart';
 
 class ApiEndPoint {
-
   // --------- for crypto ------------------------------
   static String encryptHashKey = "ASZFGKJKLASDHGHJ";
   static String rpcURLMumbaiTestnet = 'https://bsc-dataseed1.binance.org/';
@@ -25,8 +24,11 @@ class ApiEndPoint {
   // static int androidAppVersion = 24; // 5 feb 2025
   // static int iosAppVersion = 24; // 5 feb 2025
 
-  static int androidAppVersion = 25; // 26 feb
-  static int iosAppVersion = 25; // 26 feb
+  // static int androidAppVersion = 25; // 26 feb
+  // static int iosAppVersion = 25; // 26 feb
+
+  static int androidAppVersion = 27; // 17 march
+  static int iosAppVersion = 27; // 17 march
 
   // Date 9 sept 2024
   //   New data base url
@@ -96,4 +98,18 @@ class ApiEndPoint {
   static const notificationList = "/nnotification/getNotificationByUser";
   static const notificationRead = "/nnotification/updateNotificationByUserId";
   static const businessExpiryList = "/v2/businessExpiryList";
+
+  //wallet withdraw module
+  static const walletStatistics = "/walletStatistics";
+  static const withdrawalWallethistory = "/withdrawalWallethistory";
+  static const vestingWalletHistory = "/vestingWalletHistory";
+  static const withdrawWalletInfo = "/withdrawWalletInfo/";
+  static const stepWithdrawRequest = "/stepWithdrawRequest";
+  static const referralWithdrawRequest = "/referralWithdrawRequest";
+  static const vestingWalletReleaseHistory = "/vestingWalletReleaseHistory";
+
+  //Staking Module
+  static const staking = "/staking";
+  static const submitStaking = "/submitStaking";
+  static const stakingHistory = "/stakingHistory";
 }

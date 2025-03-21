@@ -6,6 +6,7 @@ import 'package:step_app/models/ticket_raised_history_model.dart';
 import 'package:step_app/networking/api_service.dart';
 import 'package:step_app/networking/uitil_function.dart';
 import 'package:step_app/utilities/app_notifier.dart';
+import 'package:step_app/utilities/app_strings.dart';
 import 'package:step_app/utilities/const_funtions.dart';
 import 'package:step_app/widgets/imagepicker/image_picker_controller.dart';
 
@@ -161,9 +162,12 @@ class TicketRaiseController extends GetxController {
 
   Future<bool> checkTerCondition() async {
     if (termCondCheckBox.value == false) {
-
+      // CommonMethod.showSuccessToast(
+      //    // msg: "Please check the Terms & Condition", isSuccess: false);
+      //     msg: "Please check terms & conditions before moving further", isSuccess: false);
       AppNotifier.showErrorSnackBar(
-          message: "Please check terms & conditions before moving further");
+          message:
+              AppStrings.toastPleaseCheckTermsConditionsBeforeMovingFurther);
       return true;
     }
     return false;

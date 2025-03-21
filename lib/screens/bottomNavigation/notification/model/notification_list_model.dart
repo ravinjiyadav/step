@@ -1,3 +1,5 @@
+// ignore_for_file: prefer_collection_literals
+
 class NotificationListModel {
   bool? success;
   int? status;
@@ -16,17 +18,17 @@ class NotificationListModel {
     if (json['data'] != null) {
       data = <Data>[];
       json['data'].forEach((v) {
-        data!.add(new Data.fromJson(v));
+        data!.add(Data.fromJson(v));
       });
     }
   }
 
   Map<String, dynamic> toJson() {
-    final Map<String, dynamic> data = new Map<String, dynamic>();
-    data['success'] = this.success;
-    data['status'] = this.status;
-    data['msg'] = this.msg;
-    data['epoch'] = this.epoch;
+    final Map<String, dynamic> data = Map<String, dynamic>();
+    data['success'] = success;
+    data['status'] = status;
+    data['msg'] = msg;
+    data['epoch'] = epoch;
     if (this.data != null) {
       data['data'] = this.data!.map((v) => v.toJson()).toList();
     }
@@ -55,21 +57,21 @@ class Data {
     if (json['users'] != null) {
       users = <Users>[];
       json['users'].forEach((v) {
-        users!.add(new Users.fromJson(v));
+        users!.add(Users.fromJson(v));
       });
     }
     date = json['date'];
   }
 
   Map<String, dynamic> toJson() {
-    final Map<String, dynamic> data = new Map<String, dynamic>();
-    data['_id'] = this.sId;
-    data['notifi_title'] = this.notifiTitle;
-    data['notifi_description'] = this.notifiDescription;
-    if (this.users != null) {
-      data['users'] = this.users!.map((v) => v.toJson()).toList();
+    final Map<String, dynamic> data = Map<String, dynamic>();
+    data['_id'] = sId;
+    data['notifi_title'] = notifiTitle;
+    data['notifi_description'] = notifiDescription;
+    if (users != null) {
+      data['users'] = users!.map((v) => v.toJson()).toList();
     }
-    data['date'] = this.date;
+    data['date'] = date;
     return data;
   }
 }
@@ -86,9 +88,9 @@ class Users {
   }
 
   Map<String, dynamic> toJson() {
-    final Map<String, dynamic> data = new Map<String, dynamic>();
-    data['read_date'] = this.readDate;
-    data['_id'] = this.sId;
+    final Map<String, dynamic> data = Map<String, dynamic>();
+    data['read_date'] = readDate;
+    data['_id'] = sId;
     return data;
   }
 }

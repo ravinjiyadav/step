@@ -90,7 +90,7 @@ class SignupEmailScreen extends StatelessWidget {
                                         textInputType:
                                             TextInputType.emailAddress,
                                         title: "Email",
-                                        hintText: "Enter your email address",
+                                        hintText: AppStrings.hintEnterYourEmailAddress,
                                         validators: validateEmail,
                                         enabledBorderColor:
                                             ColorUtility.color202020,

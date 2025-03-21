@@ -10,6 +10,8 @@ import 'package:step_app/screens/bottomNavigation/dashboard/dashboard_screen.dar
 import 'package:step_app/screens/bottomNavigation/leaderboard/leaderboard_controller.dart';
 import 'package:step_app/screens/bottomNavigation/leaderboard/leaderboard_screen.dart';
 import 'package:step_app/screens/bottomNavigation/nft_packages/nft_packages_screen.dart';
+import 'package:step_app/screens/drawer_menu/wallet/controller/wallet_controller.dart';
+import 'package:step_app/screens/drawer_menu/wallet/screens/wallet/wallet_screen.dart';
 import 'package:step_app/utilities/common_method.dart';
 import 'package:step_app/utilities/const_funtions.dart';
 import 'package:step_app/widgets/dialogs.dart';
@@ -17,9 +19,7 @@ import 'forecast/forecast_controller.dart';
 import 'forecast/forecast_screen.dart';
 
 class BottomNavBarController extends GetxController {
-
-
-  BottomNavBarController(){
+  BottomNavBarController() {
     bottomNavBarCurrentIndex.value = Get.arguments?["index"] ?? 0;
   }
   RxInt bottomNavBarCurrentIndex = 0.obs;
@@ -27,7 +27,7 @@ class BottomNavBarController extends GetxController {
   RxList bottombarScreensList = [
     DashBoardScreen(),
     ActivitiesScreen(),
-    LeaderBoardScreen(),
+    WalletScreen(),
     deviceTypeIsIos()
         ? ForecastScreen(isComeFromBottomNavBar: true)
         : NftPackagesScreen() //  ios -- android
@@ -40,23 +40,18 @@ class BottomNavBarController extends GetxController {
   Future<void> onTapBottomNavItem(int index) async {
     bottomNavBarCurrentIndex.value = index;
     if (bottomNavBarCurrentIndex.value == 0) {
-      // final DashboardController dashboardController = Get.find();
-      // dashboardController.refreshPage();
 
-      //   closeTimers('closeAll');
     } else if (bottomNavBarCurrentIndex.value == 1) {
       final ActivitiesController activitiesController = Get.find();
       await activitiesController.refreshPage();
     } else if (bottomNavBarCurrentIndex.value == 2) {
-      final LeaderBoardController leaderBoardController = Get.find();
-      await leaderBoardController.refreshPage();
+      // final WalletController walletController = Get.find();
+      // await walletController.refreshPage();
     } else if (bottomNavBarCurrentIndex.value == 3) {
       if (deviceTypeIsIos()) {
         final ForecastController forecastController = Get.find();
         await forecastController.userforecast();
       } else {
-        // final NftPackagesController nftPackagesController = Get.find();
-        // await nftPackagesController.refreshPage();
       }
     }
   }
@@ -75,10 +70,6 @@ class BottomNavBarController extends GetxController {
   String deviceName = "";
   String deviceId = "";
 
-
-
-
-
   Future<void> updateFcmToken() async {
     deviceName = await CommonMethod.getDeviceName();
     deviceId = await CommonMethod.getUniqueDeviceId();
@@ -92,15 +83,15 @@ class BottomNavBarController extends GetxController {
 
         AppLogger.logD('fcm Token -->$fcmToken');
 
-        var res =
-            await ApiService.updateFcmToken({"fcm_token": fcmToken,
-
-              "deviceName": deviceName,
-              "deviceType": deviceTypeIsIos() ? "ios" : "android",
-              "deviceId": deviceId,
-              "appVersion":
-              deviceTypeIsIos() ? ApiEndPoint.iosAppVersion : ApiEndPoint.androidAppVersion,
-            });
+        var res = await ApiService.updateFcmToken({
+          "fcm_token": fcmToken,
+          "deviceName": deviceName,
+          "deviceType": deviceTypeIsIos() ? "ios" : "android",
+          "deviceId": deviceId,
+          "appVersion": deviceTypeIsIos()
+              ? ApiEndPoint.iosAppVersion
+              : ApiEndPoint.androidAppVersion,
+        });
         AppLogger.logD('FCM Token update res -->$res');
       });
     } catch (e) {

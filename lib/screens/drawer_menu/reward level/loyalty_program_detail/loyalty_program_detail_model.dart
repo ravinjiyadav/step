@@ -15,11 +15,11 @@ class LoyaltyProgramDetailModel {
     status = json['status'];
     msg = json['msg'];
     epoch = json['epoch'];
-    data = json['data'] != null ? new Data.fromJson(json['data']) : null;
+    data = json['data'] != null ? Data.fromJson(json['data']) : null;
   }
 
   Map<String, dynamic> toJson() {
-    final Map<String, dynamic> data = new Map<String, dynamic>();
+    final Map<String, dynamic> data = Map<String, dynamic>();
     data['success'] = success;
     data['status'] = status;
     data['msg'] = msg;
@@ -46,13 +46,13 @@ class Data {
     if (json['rows'] != null) {
       rows = <Rows>[];
       json['rows'].forEach((v) {
-        rows!.add(new Rows.fromJson(v));
+        rows!.add(Rows.fromJson(v));
       });
     }
   }
 
   Map<String, dynamic> toJson() {
-    final Map<String, dynamic> data = new Map<String, dynamic>();
+    final Map<String, dynamic> data = Map<String, dynamic>();
     data['totalCount'] = totalCount;
     data['totalPages'] = totalPages;
     data['currentPage'] = currentPage;

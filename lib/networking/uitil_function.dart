@@ -14,11 +14,6 @@ String apiPeramString(dynamic perm) {
   return (myStringValue == 'null' ? "" : myStringValue);
 }
 
-String apiPeramNameString(dynamic perm) {
-  String myString = apiPeramString(perm);
-  if (myString.trim().isEmpty) return myString;
-  return "${myString[0].toUpperCase()}${myString.substring(1)}";
-}
 
 int apiPeramIntId(dynamic perm) {
   return (int.tryParse(perm.toString()) ?? -1);
@@ -47,9 +42,6 @@ num getPercentRemaingAmount(num amount, num persentFees) {
       ((amount * (100 - persentFees)) / 100).toStringAsFixed(2));
 }
 
-String getHourFromMinute(double min) {
-  return (min / 60).toStringAsFixed(2);
-}
 
 String dateTimeFormatedDMMHHMMAm(dynamic datetime) {
   if (datetime == null ||

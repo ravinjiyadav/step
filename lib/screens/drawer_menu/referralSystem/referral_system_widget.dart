@@ -8,6 +8,7 @@ import 'package:step_app/models/referral_hisory_model.dart';
 import 'package:step_app/screens/drawer_menu/referralSystem/referral_system_controller.dart';
 import 'package:step_app/user_controller/user_controller.dart';
 import 'package:step_app/utilities/app_notifier.dart';
+import 'package:step_app/utilities/app_strings.dart';
 import 'package:step_app/utilities/color_utility.dart';
 import 'package:step_app/utilities/const_funtions.dart';
 import 'package:step_app/utilities/image_utility.dart';
@@ -85,7 +86,7 @@ Widget referralLinkWidget(ReferralSystemController controller) {
                     ClipboardData(text: controller.referralLink.value));
 
                 // showToast("Copied", color: Colors.green);
-                AppNotifier.showSuccessSnackBar(message: "Copied");
+                AppNotifier.showSuccessSnackBar(message: AppStrings.toastCopied);
               },
               child: Container(
                 height: 32,
@@ -141,7 +142,7 @@ Widget referralCodeWidget(ReferralSystemController controller) {
                     ClipboardData(text: controller.referralCode.value));
 
                 // showToast("Copied", color: Colors.green);
-                AppNotifier.showSuccessSnackBar(message: "Copied");
+                AppNotifier.showSuccessSnackBar(message: AppStrings.toastCopied);
               },
               child: Container(
                 height: 32,

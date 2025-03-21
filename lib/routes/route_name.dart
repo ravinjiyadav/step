@@ -14,6 +14,7 @@ class RouteName {
   static const String editProfileScreen = "/editProfileScreen";
   static const String nftDetailScreen = "/NFTDetailScreen";
   static const String walletScreen = "/WalletScreen";
+  static const String leaderBoardScreen = "/leaderBoardScreen";
   static const String faqScreen = "/FaqScreen";
   static const String withdrawScreen = "/WithdrawScreen";
   static const String claimRewardScreen = "/ClaimRewardScreen";
@@ -30,13 +31,18 @@ class RouteName {
   // widgets
 
   static const String htmViewScreen = "/htmViewScreen";
-  static const String termConditionSignupWebViewScreen = "/termConditionSignupWebViewScreen";
-  static const String termConditionWebViewScreen = "/webViewScreen-termCondition";
+  static const String termConditionSignupWebViewScreen =
+      "/termConditionSignupWebViewScreen";
+  static const String termConditionWebViewScreen =
+      "/webViewScreen-termCondition";
   static const String privacyPolicyWebViewScreen =
       "/webViewScreenPrivacyPolicy";
-  static const String ticketSupportTermConditionWebViewScreen = "/webViewScreenTicketTermsCondition";
-  static const String nftDetailTermConditionWebViewScreen = "/nftDetailTermConditionWebViewScreen";
-  static const String alphaNftTermConditionWebViewScreen = "/alphaNftTermConditionWebViewScreen";
+  static const String ticketSupportTermConditionWebViewScreen =
+      "/webViewScreenTicketTermsCondition";
+  static const String nftDetailTermConditionWebViewScreen =
+      "/nftDetailTermConditionWebViewScreen";
+  static const String alphaNftTermConditionWebViewScreen =
+      "/alphaNftTermConditionWebViewScreen";
 
 /////////////////////////////packageRenewal
 
@@ -60,10 +66,14 @@ class RouteName {
   static const String completedChallengeDetailScreen =
       "/CompletedChallengeDetailScreen";
   static const String viewTeamPerformanceScreen = "/ViewTeamPerformanceScreen";
-  static const String subscriptionTermConditionScreen = "/subscriptionTermConditionScreen";
+  static const String subscriptionTermConditionScreen =
+      "/subscriptionTermConditionScreen";
   static const String phoneNoOtpVerifySreen = "/phoneNoOtpVerifySreen";
   static const String notificationListScreen = "/notificationListScreen";
   static const String notificationDetailsScreen = "/notificationDetailsScreen";
   static const String businessExpiryScreen = "/businessExpiryScreen";
-
+  static const String vestingAmountTransferScreen =
+      "/vestingAmountTransferScreen";
+  static const String stakingScreen = "/stakingScreen";
+  static const String transferScreen = "/transferScreen";
 }

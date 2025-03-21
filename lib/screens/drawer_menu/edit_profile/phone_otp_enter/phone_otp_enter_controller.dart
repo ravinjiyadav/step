@@ -16,11 +16,6 @@ class PhoneNoOtpEnterController extends GetxController {
   RxBool isLoadingStack = false.obs;
   TextEditingController otpController = TextEditingController();
 
-  @override
-  void onInit() {
-    super.onInit();
-  }
-
   final EditProfileController editProfilecontroller =
       Get.put(EditProfileController());
 

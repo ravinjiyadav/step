@@ -23,7 +23,6 @@ import 'package:step_app/utilities/style_utility.dart';
 import 'package:step_app/widgets/buttons/button.dart';
 import 'package:step_app/widgets/buttons/custom_button.dart';
 import 'package:step_app/widgets/no_data_found.dart';
-
 import 'dashboard_controller.dart';
 
 DashBoardScreenProvider dashBoardScreenProviderGlobal =
@@ -195,7 +194,7 @@ class _DashBoardScreenState extends State<DashBoardScreen> {
                                                         AppNotifier
                                                             .showErrorSnackBar(
                                                                 message:
-                                                                    "Go to Your App Setting and allow physical activity permission to start walk.");
+                                                                  AppStrings.toastGoToYourAppSettingandAllowPhysicalActivityPermissionToStartWalk);
                                                         // showToast(
                                                         //     "Go to Your App Setting and allow physical activity permission to start walk.");
                                                       }
@@ -204,7 +203,7 @@ class _DashBoardScreenState extends State<DashBoardScreen> {
                                                     } else {
                                                       AppNotifier.showErrorSnackBar(
                                                           message:
-                                                              "Now, you can't begin the walk; the time is over for today.");
+                                                             AppStrings.toastNowYouCantBegintheWalktheTimeisOverforToday);
                                                       // showToast(
                                                       //     "Now, you can't begin the walk; the time is over for today.");
                                                     }

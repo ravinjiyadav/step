@@ -43,7 +43,8 @@ class ScreenShotCaptureController extends GetxController {
         if (screenShotFile.value.path == "") {
           // CommonMethod.showSuccessToast(
           //     msg: "Please Try Again!", isSuccess: false);
-          AppNotifier.showErrorSnackBar(message: "Please Try Again!");
+          AppNotifier.showErrorSnackBar(
+              message: AppStrings.toastPleaseTryAgain);
           isLoading.value = false;
           return;
         }
@@ -64,16 +65,6 @@ class ScreenShotCaptureController extends GetxController {
     isLoading.value = false;
   }
 }
-
-// ex
-// 1) onTap: () {
-//           screenshotController.screenShotCapture();
-//         },
-
-// 2) Obx(
-//           () => Screenshot(
-//             controller: screenshotController.screenshotController,
-//             child: SingleChildScrollView(
 
 // dialog
 
@@ -119,8 +110,6 @@ Future<int> showdialogScreenShot(Rx<File> screenShotFile) async {
             buttonName: AppStrings.buttonDiscard,
             btnHeight: 35.h,
             btnWidth: 103.w,
-            // btnWidth: getWidth(0.28),
-            // btnHeight: getHeight(0.045),
             btnfontsize: 11.sp,
             borderRadius: borderRadiuscircular(3.r),
           ),

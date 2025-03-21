@@ -1,3 +1,5 @@
+// ignore_for_file: prefer_collection_literals
+
 class CheckFreeSignUpModel {
   bool? success;
   int? status;
@@ -13,15 +15,15 @@ class CheckFreeSignUpModel {
     status = json['status'];
     msg = json['msg'];
     epoch = json['epoch'];
-    data = json['data'] != null ? new Data.fromJson(json['data']) : null;
+    data = json['data'] != null ? Data.fromJson(json['data']) : null;
   }
 
   Map<String, dynamic> toJson() {
-    final Map<String, dynamic> data = new Map<String, dynamic>();
-    data['success'] = this.success;
-    data['status'] = this.status;
-    data['msg'] = this.msg;
-    data['epoch'] = this.epoch;
+    final Map<String, dynamic> data = Map<String, dynamic>();
+    data['success'] = success;
+    data['status'] = status;
+    data['msg'] = msg;
+    data['epoch'] = epoch;
     if (this.data != null) {
       data['data'] = this.data!.toJson();
     }
@@ -41,9 +43,9 @@ class Data {
   }
 
   Map<String, dynamic> toJson() {
-    final Map<String, dynamic> data = new Map<String, dynamic>();
-    data['id'] = this.id;
-    data['free_signup'] = this.freeSignup;
+    final Map<String, dynamic> data = Map<String, dynamic>();
+    data['id'] = id;
+    data['free_signup'] = freeSignup;
     return data;
   }
 }

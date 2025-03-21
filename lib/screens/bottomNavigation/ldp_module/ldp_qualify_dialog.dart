@@ -110,7 +110,7 @@ Future<bool> showdialogLdpQualify(
                       inputTextHeader: "Mobile",
                       validators: validateMobile,
                       controller: mobileController,
-                      hintText: "Enter mobile number",
+                      hintText: AppStrings.hintEnterMobileNumber,
                       inputTextHeaderStyle: ldpTextFieldStyle(),
                       inputTextStyle: ldpTextFieldStyle(),
                       lableStyle: ldpTextFieldStyle(),
@@ -124,7 +124,7 @@ Future<bool> showdialogLdpQualify(
                       inputTextHeader: "Postal Address",
                       controller: addressController,
                       validators: validateAddressName,
-                      hintText: "Enter postal address",
+                      hintText:  AppStrings.hintEnterPostalAddress,
                       inputTextHeaderStyle: ldpTextFieldStyle(),
                       inputTextStyle: ldpTextFieldStyle(),
                       lableStyle: ldpTextFieldStyle(),
@@ -544,7 +544,7 @@ Future<bool> showIosPaymentLdPDialogForOpenWeb(
                             // showToast("Copied StepMint.io", color: Colors.green);
 
                             AppNotifier.showSuccessSnackBar(
-                                message: "Copied StepMint.io");
+                                message: AppStrings.toastCopiedStepMintIo);
                           },
                       ),
                       TextSpan(

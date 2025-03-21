@@ -2,6 +2,7 @@
 
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:step_app/utilities/app_strings.dart';
 import 'package:step_app/utilities/color_utility.dart';
 import 'package:step_app/utilities/const_funtions.dart';
 import 'package:step_app/utilities/style_utility.dart';
@@ -42,7 +43,7 @@ Widget messageBoxQueryTextField(
         decoration: InputDecoration(
           fillColor: Colors.transparent,
           hintStyle: StyleUtility.hintTextStyle,
-          hintText: "Description",
+          hintText: AppStrings.hintDescription,
           border: OutlineInputBorder(
             borderRadius: BorderRadius.circular(4.r),
             borderSide: BorderSide(

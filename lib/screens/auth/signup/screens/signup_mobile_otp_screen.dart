@@ -138,12 +138,10 @@ class _SignupMobileFieldOTPScreenState
                                                 .mobileOTPController.text = pin;
                                           },
                                           onCompleted: (pin) {
-                                            AppLogger.logD(
-                                                'onCompleted: $pin');
+                                            AppLogger.logD('onCompleted: $pin');
                                           },
                                           onChanged: (value) {
-                                            AppLogger.logD(
-                                                'onChanged: $value');
+                                            AppLogger.logD('onChanged: $value');
                                           },
                                           focusedPinTheme: defaultPinTheme
                                               .copyDecorationWith(),
@@ -175,7 +173,7 @@ class _SignupMobileFieldOTPScreenState
                                               .copyWith(
                                                   color: ColorUtility
                                                       .color999999
-                                                       .withValues(alpha:0.4)),
+                                                      .withValues(alpha: 0.4)),
                                         ),
                                         Row(
                                           mainAxisAlignment:
@@ -194,8 +192,9 @@ class _SignupMobileFieldOTPScreenState
                                                                   .enableResendMobile
                                                               ? Colors.white
                                                               : Colors.grey
-                                                                   .withValues(alpha:
-                                                                      0.8))),
+                                                                  .withValues(
+                                                                      alpha:
+                                                                          0.8))),
                                             ),
                                           ],
                                         ),
@@ -220,7 +219,9 @@ class _SignupMobileFieldOTPScreenState
                                           // CommonMethod.showErrorMsg(
                                           //     msg:
                                           //     "Please fill Required field");
-                                          AppNotifier.showErrorSnackBar(message: "Please fill Required field");
+                                          AppNotifier.showErrorSnackBar(
+                                              message: AppStrings
+                                                  .toastPleaseFillRequiredField);
                                           CommonMethod.hideKeyBoard(
                                               Get.context!);
                                         }

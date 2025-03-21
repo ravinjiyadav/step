@@ -1,3 +1,5 @@
+// ignore_for_file: unnecessary_string_interpolations
+
 import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
@@ -15,7 +17,7 @@ import 'package:step_app/utilities/color_utility.dart';
 import 'package:step_app/utilities/const_funtions.dart';
 import 'package:step_app/utilities/enum.dart';
 import 'package:step_app/utilities/style_utility.dart';
-import 'package:step_app/utilities/text_size_utility.dart';
+import 'package:step_app/utilities/text_size_utility.dart'; 
 import 'package:step_app/widgets/buttons/custom_button.dart';
 import 'package:step_app/widgets/no_data_found.dart';
 
@@ -51,8 +53,10 @@ Widget subscriptionWidget(
                                   AppLogger.logD("Tapped");
                                   await Clipboard.setData(
                                       ClipboardData(text: "StepMint.io"));
+                                  // AppNotifier.showSuccessSnackBar(
+                                  //     message: "Copied StepMint.io");
                                   AppNotifier.showSuccessSnackBar(
-                                      message: "Copied StepMint.io");
+                                      message: AppStrings.toastCopiedStepMintIo);
                                 },
                             ),
                             TextSpan(
@@ -599,7 +603,7 @@ Widget commanDataContainerSubscription(String firstText, String secondText,
                             // showToast("Copied $secondText",
                             //     color: Colors.green);
                             AppNotifier.showSuccessSnackBar(
-                                      message:"Copied $secondText");
+                                      message:"${AppStrings.toastCopied} $secondText");
                             // copied successfully
                           },
                           child: Icon(
@@ -638,7 +642,7 @@ Widget noteSubscriptionText(
                 onTap: () async {
                   await Clipboard.setData(ClipboardData(text: address));
                   // showToast("Copied $address", color: Colors.green);
-                  AppNotifier.showSuccessSnackBar(message: "Copied $address");
+                  AppNotifier.showSuccessSnackBar(message: "${AppStrings.toastCopied} $address");
                 },
                 child: Padding(
                   padding: const EdgeInsets.symmetric(horizontal: 2.0),

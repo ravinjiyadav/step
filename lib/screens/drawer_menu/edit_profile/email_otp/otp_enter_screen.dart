@@ -11,7 +11,7 @@ import 'otp_enter_controller.dart';
 import 'otp_enter_widget.dart';
 
 class OtpEnterForVerifyScreen extends StatelessWidget {
-  OtpEnterForVerifyScreen({Key? key}) : super(key: key);
+  OtpEnterForVerifyScreen({super.key});
   final OtpEnterForEmailVerifyController controller = Get.find();
   @override
   Widget build(BuildContext context) {
@@ -20,7 +20,7 @@ class OtpEnterForVerifyScreen extends StatelessWidget {
         removeFocusTwo();
       },
       child: Scaffold(
-        appBar: backBtnAppbar(),
+        appBar: onlyBackBtnappbar(),
         body: Stack(
           children: [
             SingleChildScrollView(
@@ -61,7 +61,7 @@ class OtpEnterForVerifyScreen extends StatelessWidget {
                           sizedboxheight(40),
                           verifyOtpEmailVerifyBtn(controller),
                           sizedboxheight(5),
-                        //  resentOtpBtn(controller),
+                          //  resentOtpBtn(controller),
                           SizedBox(
                             height: 35.h,
                           )

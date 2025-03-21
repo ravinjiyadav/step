@@ -42,89 +42,96 @@ Widget messageViewBox(
                   //             Image.asset(ImageUtility.walkersLoyaltyProgram))
                   //     : SizedBox(),
 
-                  message.me == false && message.file != "" && message.isFile == 1
+                  message.me == false &&
+                          message.file != "" &&
+                          message.isFile == 1
                       ? GestureDetector(
-                    onTap: (){
-                      Routes.imageViewerScreen(message.file);
-                    },
-                        child: Container(
-                            constraints: BoxConstraints(maxWidth: getWidth(0.8)),
-                            margin: EdgeInsets.only(
-                              bottom: 10.h,
-                            ),
-                            decoration: BoxDecoration(
-                                borderRadius: borderRadiuscircular(6.r)),
-                            child:
-                                cachedNetworkImageCustom(message.file, fit: true)),
-                      )
+                          onTap: () {
+                            Routes.imageViewerScreen(message.file);
+                          },
+                          child: Container(
+                              constraints:
+                                  BoxConstraints(maxWidth: getWidth(0.8)),
+                              margin: EdgeInsets.only(
+                                bottom: 10.h,
+                              ),
+                              decoration: BoxDecoration(
+                                  borderRadius: borderRadiuscircular(6.r)),
+                              child: cachedNetworkImageCustom(message.file,
+                                  fit: true)),
+                        )
                       : SizedBox(),
 
-                  message.message != "" ?
-                  Container(
-                      constraints: BoxConstraints(maxWidth: getWidth(0.8)),
-                      decoration: BoxDecoration(
-                        borderRadius: BorderRadius.circular(12.r),
-                        gradient: message.me
-                            ? LinearGradient(colors: [
-                                ColorUtility.color5C65E1,
-                                ColorUtility.colorC8219C,
-                              ])
-                            : LinearGradient(colors: [
-                                ColorUtility.color53CFD2 .withValues(alpha:0.8),
-                                ColorUtility.color5C65E1,
-                              ]),
-                      ),
-                      padding: EdgeInsets.all(10),
-                      // child: SelectableText(
-                      //   message.message,
-                      //   style: TextStyle(fontSize: 15),
-                      // )),
-                      child: Theme(
-                        data: ThemeData(
-                            textSelectionTheme: const TextSelectionThemeData(
-                          selectionColor: Colors.blueAccent,
-                          // selectionHandleColor: Colors.black,
-                        )),
-                        child: SelectableLinkify(
-                          contextMenuBuilder: (context, editableTextState) {
-                            return AdaptiveTextSelectionToolbar.buttonItems(
-                              anchors: editableTextState.contextMenuAnchors,
-                              buttonItems: <ContextMenuButtonItem>[
-                                ContextMenuButtonItem(
-                                  onPressed: () {
-                                    editableTextState.copySelection(
-                                        SelectionChangedCause.toolbar);
-                                  },
-                                  type: ContextMenuButtonType.copy,
-                                ),
-                                ContextMenuButtonItem(
-                                  onPressed: () {
-                                    editableTextState.selectAll(
-                                        SelectionChangedCause.toolbar);
-                                  },
-                                  type: ContextMenuButtonType.selectAll,
-                                ),
-                              ],
-                            );
-                          },
-                          onOpen: (LinkableElement link) async {
-                            if (!await launchUrl(Uri.parse(link.url))) {
-                              throw Exception('Could not launch ${link.url}');
-                            }
-                          },
-                          text: message.message,
-                          style: TextStyle(
-                            fontSize: 15,
+                  message.message != ""
+                      ? Container(
+                          constraints: BoxConstraints(maxWidth: getWidth(0.8)),
+                          decoration: BoxDecoration(
+                            borderRadius: BorderRadius.circular(12.r),
+                            gradient: message.me
+                                ? LinearGradient(colors: [
+                                    ColorUtility.color5C65E1,
+                                    ColorUtility.colorC8219C,
+                                  ])
+                                : LinearGradient(colors: [
+                                    ColorUtility.color53CFD2
+                                        .withValues(alpha: 0.8),
+                                    ColorUtility.color5C65E1,
+                                  ]),
                           ),
-                          linkStyle: TextStyle(
-                              fontSize: 15.sp,
-                              color: Colors.white,
-                              decoration: TextDecoration.underline,
-                              decorationColor: Colors.white,
-                              decorationThickness: 1.5.sp),
-                          options: LinkifyOptions(humanize: false),
-                        ),
-                      )):SizedBox(),
+                          padding: EdgeInsets.all(10),
+                          // child: SelectableText(
+                          //   message.message,
+                          //   style: TextStyle(fontSize: 15),
+                          // )),
+                          child: Theme(
+                            data: ThemeData(
+                                textSelectionTheme:
+                                    const TextSelectionThemeData(
+                              selectionColor: Colors.blueAccent,
+                              // selectionHandleColor: Colors.black,
+                            )),
+                            child: SelectableLinkify(
+                              contextMenuBuilder: (context, editableTextState) {
+                                return AdaptiveTextSelectionToolbar.buttonItems(
+                                  anchors: editableTextState.contextMenuAnchors,
+                                  buttonItems: <ContextMenuButtonItem>[
+                                    ContextMenuButtonItem(
+                                      onPressed: () {
+                                        editableTextState.copySelection(
+                                            SelectionChangedCause.toolbar);
+                                      },
+                                      type: ContextMenuButtonType.copy,
+                                    ),
+                                    ContextMenuButtonItem(
+                                      onPressed: () {
+                                        editableTextState.selectAll(
+                                            SelectionChangedCause.toolbar);
+                                      },
+                                      type: ContextMenuButtonType.selectAll,
+                                    ),
+                                  ],
+                                );
+                              },
+                              onOpen: (LinkableElement link) async {
+                                if (!await launchUrl(Uri.parse(link.url))) {
+                                  throw Exception(
+                                      'Could not launch ${link.url}');
+                                }
+                              },
+                              text: message.message,
+                              style: TextStyle(
+                                fontSize: 15,
+                              ),
+                              linkStyle: TextStyle(
+                                  fontSize: 15.sp,
+                                  color: Colors.white,
+                                  decoration: TextDecoration.underline,
+                                  decorationColor: Colors.white,
+                                  decorationThickness: 1.5.sp),
+                              options: LinkifyOptions(humanize: false),
+                            ),
+                          ))
+                      : SizedBox(),
                   sizedboxheight(5.0),
                   Text(
                     message.datetime,

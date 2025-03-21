@@ -1,7 +1,5 @@
 // ignore_for_file: avoid_print
-import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter/widgets.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
 import 'package:step_app/logger/app_logger.dart';
@@ -184,7 +182,7 @@ class _EditProfileScreenState extends State<EditProfileScreen> {
                                                               AppNotifier
                                                                   .showErrorSnackBar(
                                                                       message:
-                                                                          "Please enter whatsapp number.");
+                                                                          AppStrings.toastPleaseEnterWhatsappNumber);
                                                               CommonMethod
                                                                   .hideKeyBoard(
                                                                       Get.context!);

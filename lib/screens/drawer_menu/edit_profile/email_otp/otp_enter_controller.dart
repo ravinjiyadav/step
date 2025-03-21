@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:step_app/utilities/app_notifier.dart';
+import 'package:step_app/utilities/app_strings.dart';
 import '../../../../networking/common_show_dialogs.dart';
 import '../../../../networking/api_service.dart';
 import '../../../../utilities/const_funtions.dart';
@@ -78,7 +79,7 @@ class OtpEnterForEmailVerifyController extends GetxController {
 
     if (res["success"]) {
       // CommonMethod.showSuccessToast(msg: "OTP Resent");
-      AppNotifier.showSuccessSnackBar(message: "OTP Resent");
+      AppNotifier.showSuccessSnackBar(message: AppStrings.toastOTPResent);
     } else {
       showdialogApiError(res["msg"]);
     }

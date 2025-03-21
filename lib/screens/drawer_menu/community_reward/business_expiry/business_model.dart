@@ -1,3 +1,5 @@
+// ignore_for_file: prefer_collection_literals
+
 class BusinessModel {
   bool? success;
   int? status;
@@ -15,17 +17,17 @@ class BusinessModel {
     if (json['data'] != null) {
       data = <BusinessData>[];
       json['data'].forEach((v) {
-        data!.add(new BusinessData.fromJson(v));
+        data!.add(BusinessData.fromJson(v));
       });
     }
   }
 
   Map<String, dynamic> toJson() {
-    final Map<String, dynamic> data = new Map<String, dynamic>();
-    data['success'] = this.success;
-    data['status'] = this.status;
-    data['msg'] = this.msg;
-    data['epoch'] = this.epoch;
+    final Map<String, dynamic> data = Map<String, dynamic>();
+    data['success'] = success;
+    data['status'] = status;
+    data['msg'] = msg;
+    data['epoch'] = epoch;
     if (this.data != null) {
       data['data'] = this.data!.map((v) => v.toJson()).toList();
     }
@@ -47,10 +49,10 @@ class BusinessData {
   }
 
   Map<String, dynamic> toJson() {
-    final Map<String, dynamic> data = new Map<String, dynamic>();
-    data['purchase_date'] = this.purchaseDate;
-    data['expiry_date'] = this.expiryDate;
-    data['remaining_amount'] = this.remainingAmount;
+    final Map<String, dynamic> data = Map<String, dynamic>();
+    data['purchase_date'] = purchaseDate;
+    data['expiry_date'] = expiryDate;
+    data['remaining_amount'] = remainingAmount;
     return data;
   }
 }

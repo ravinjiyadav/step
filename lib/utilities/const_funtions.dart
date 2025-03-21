@@ -2,7 +2,6 @@
 
 import 'dart:convert';
 import 'dart:io';
-
 import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
@@ -11,18 +10,13 @@ import 'package:get/get.dart';
 import 'package:step_app/logger/app_logger.dart';
 import 'package:step_app/networking/api_end_point.dart';
 import 'package:step_app/utilities/app_notifier.dart';
+import 'package:step_app/utilities/app_strings.dart';
 import 'package:step_app/utilities/color_utility.dart';
 import 'package:step_app/widgets/graident_text.dart';
 import 'package:step_app/utilities/style_utility.dart';
 import 'package:step_app/utilities/text_size_utility.dart';
 import 'package:url_launcher/url_launcher_string.dart';
 import 'package:device_info_plus/device_info_plus.dart';
-
-int daysBetween(DateTime from, DateTime to) {
-  from = DateTime(from.year, from.month, from.day);
-  to = DateTime(to.year, to.month, to.day);
-  return (to.difference(from).inHours / 24).round();
-}
 
 double getWidth([double size = 1.0]) {
   return Get.width * size;
@@ -73,23 +67,23 @@ removeFocusTwo({BuildContext? context}) {
   // FocusManager.instance.primaryFocus?.unfocus();
 }
 
-String hourMinReadFormate1(int minutes) {
-  var d = Duration(minutes: minutes);
-  List<String> parts = d.toString().split(':');
-  return '${parts[0].padLeft(2, '0')}:${parts[1].padLeft(2, '0')}';
-}
+// String hourMinReadFormate1(int minutes) {
+//   var d = Duration(minutes: minutes);
+//   List<String> parts = d.toString().split(':');
+//   return '${parts[0].padLeft(2, '0')}:${parts[1].padLeft(2, '0')}';
+// }
 
-String hourMinReadFormate(int minutes) {
-  final duration = Duration(minutes: minutes);
-  final zero = DateTime(0);
-  final dateTime = zero.add(duration);
+// String hourMinReadFormate(int minutes) {
+//   final duration = Duration(minutes: minutes);
+//   final zero = DateTime(0);
+//   final dateTime = zero.add(duration);
 
-  if (dateTime.hour == 0) {
-    return '${dateTime.minute} minutes';
-  } else {
-    return '${dateTime.hour} hour ${dateTime.minute} minutes';
-  }
-}
+//   if (dateTime.hour == 0) {
+//     return '${dateTime.minute} minutes';
+//   } else {
+//     return '${dateTime.hour} hour ${dateTime.minute} minutes';
+//   }
+// }
 
 String convertMinutesToHoursAndMinutes(int totalMinutes) {
   int hours = totalMinutes ~/ 60; // Get the whole number of hours
@@ -105,10 +99,10 @@ String base64StringEncode(String str) {
   return base64.encode(bytes);
 }
 
-String base64StringDecode(String base64Str) {
-  var decodedBbytes = base64.decode(base64Str);
-  return utf8.decode(decodedBbytes);
-}
+// String base64StringDecode(String base64Str) {
+//   var decodedBbytes = base64.decode(base64Str);
+//   return utf8.decode(decodedBbytes);
+// }
 
 Widget cachedNetworkImageCustom(String imgUrl,
     {String errorImgUrl = '',
@@ -181,7 +175,8 @@ Widget titleValueRowWidget(String title, String value,
                     onTap: () {
                       Clipboard.setData(
                           ClipboardData(text: isShortView ? value : value));
-                      AppNotifier.showSuccessSnackBar(message: "Text Copied");
+                      AppNotifier.showSuccessSnackBar(
+                          message: AppStrings.toastTextCopied);
                     },
                     child: SizedBox(
                       height: getHeight(0.028),
@@ -193,24 +188,24 @@ Widget titleValueRowWidget(String title, String value,
         );
 }
 
-Widget noteTextWidget(String title, String value) {
-  return Row(
-    mainAxisAlignment: MainAxisAlignment.start,
-    crossAxisAlignment: CrossAxisAlignment.start,
-    children: [
-      Text(
-        "$title : ",
-        style: StyleUtility.ts14white400Soro.copyWith(height: 0.9),
-      ),
-      Expanded(
-        child: Text(
-          value,
-          style: StyleUtility.ts12white300Soro,
-        ),
-      ),
-    ],
-  );
-}
+// Widget noteTextWidget(String title, String value) {
+//   return Row(
+//     mainAxisAlignment: MainAxisAlignment.start,
+//     crossAxisAlignment: CrossAxisAlignment.start,
+//     children: [
+//       Text(
+//         "$title : ",
+//         style: StyleUtility.ts14white400Soro.copyWith(height: 0.9),
+//       ),
+//       Expanded(
+//         child: Text(
+//           value,
+//           style: StyleUtility.ts12white300Soro,
+//         ),
+//       ),
+//     ],
+//   );
+// }
 
 String getFormattedText(String fullText) {
   if (fullText.length >= 8) {
@@ -291,65 +286,65 @@ Future<int> deviceVersionAndroid() async {
   }
 }
 
-Future<String> deviceNameGet() async {
-  String deviceName = "";
-  DeviceInfoPlugin deviceInfo = DeviceInfoPlugin();
-  if (Platform.isAndroid) {
-    // Android-specific code
+// Future<String> deviceNameGet() async {
+//   String deviceName = "";
+//   DeviceInfoPlugin deviceInfo = DeviceInfoPlugin();
+//   if (Platform.isAndroid) {
+//     // Android-specific code
 
-    AndroidDeviceInfo androidInfo = await deviceInfo.androidInfo;
-    deviceName = androidInfo.model;
-    AppLogger.logD('Running on ${androidInfo.model}'); // e.g. "Moto G (4)"
-  } else if (Platform.isIOS) {
-    IosDeviceInfo iosInfo = await deviceInfo.iosInfo;
-    deviceName = iosInfo.utsname.machine;
-    AppLogger.logD('Running on ${iosInfo.utsname.machine}'); // e.g. "iPod7,1"
-    // iOS-specific code
-  }
+//     AndroidDeviceInfo androidInfo = await deviceInfo.androidInfo;
+//     deviceName = androidInfo.model;
+//     AppLogger.logD('Running on ${androidInfo.model}'); // e.g. "Moto G (4)"
+//   } else if (Platform.isIOS) {
+//     IosDeviceInfo iosInfo = await deviceInfo.iosInfo;
+//     deviceName = iosInfo.utsname.machine;
+//     AppLogger.logD('Running on ${iosInfo.utsname.machine}'); // e.g. "iPod7,1"
+//     // iOS-specific code
+//   }
 
-  return deviceName;
-}
+//   return deviceName;
+// }
 
-Widget textWidgetWithPlusIcon(String text) {
-  return Row(
-    crossAxisAlignment: CrossAxisAlignment.start,
-    children: [
-      Text(
-        '+',
-        style: TextStyle(color: Colors.blue, fontSize: 15.sp),
-      ),
-      sizedboxWidth(6.w),
-      Expanded(
-        child: Text(
-          text,
-          style: StyleUtility.ts12white300Soro,
-        ),
-      )
-    ],
-  );
-}
+// Widget textWidgetWithPlusIcon(String text) {
+//   return Row(
+//     crossAxisAlignment: CrossAxisAlignment.start,
+//     children: [
+//       Text(
+//         '+',
+//         style: TextStyle(color: Colors.blue, fontSize: 15.sp),
+//       ),
+//       sizedboxWidth(6.w),
+//       Expanded(
+//         child: Text(
+//           text,
+//           style: StyleUtility.ts12white300Soro,
+//         ),
+//       )
+//     ],
+//   );
+// }
 
-Widget appBarRow(titleText) {
-  return Row(
-    children: [
-      InkWell(
-        onTap: () {
-          Get.back();
-        },
-        child: Icon(
-          Icons.arrow_back_ios,
-          color: ColorUtility.whiteColor,
-          size: 25.h,
-        ),
-      ),
-      sizedboxWidth(22.w),
-      Text(
-        titleText,
-        style: StyleUtility.ts16white400SoroFBF8FF,
-      ),
-    ],
-  );
-}
+// Widget appBarRow(titleText) {
+//   return Row(
+//     children: [
+//       InkWell(
+//         onTap: () {
+//           Get.back();
+//         },
+//         child: Icon(
+//           Icons.arrow_back_ios,
+//           color: ColorUtility.whiteColor,
+//           size: 25.h,
+//         ),
+//       ),
+//       sizedboxWidth(22.w),
+//       Text(
+//         titleText,
+//         style: StyleUtility.ts16white400SoroFBF8FF,
+//       ),
+//     ],
+//   );
+// }
 // -----  widgets ------
 
 // Widget containerImage() {
@@ -376,7 +371,8 @@ Widget textValueOnlyForAddressCopyIconWidget(String address) {
       GestureDetector(
           onTap: () async {
             await Clipboard.setData(ClipboardData(text: address));
-            AppNotifier.showSuccessSnackBar(message: "Copied $address");
+            AppNotifier.showSuccessSnackBar(
+                message: "${AppStrings.toastCopied} $address");
             // copied successfully
           },
           child: Icon(

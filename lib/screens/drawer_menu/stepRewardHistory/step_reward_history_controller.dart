@@ -8,7 +8,6 @@ class StepRewardHistoryController extends GetxController {
   @override
   void onInit() {
     super.onInit();
-
     getStepRewardHistoryApi();
   }
 
@@ -44,7 +43,6 @@ class StepRewardHistoryController extends GetxController {
   @override
   void dispose() {
     super.dispose();
-
     isLoading.close();
     stepRewardHistoryList.close();
   }

@@ -1,0 +1,1 @@
+enum WalletWithdrawalType { stepWallet, referralWallet }

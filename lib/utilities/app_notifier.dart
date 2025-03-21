@@ -1,22 +1,31 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
+import 'package:step_app/utilities/color_utility.dart';
 
 class AppNotifier {
   /// Show a Success Snack bar
   static void showSuccessSnackBar({required String message}) {
-    _showSnackBar(message, Colors.green);
+    _showSnackBar(message, Colors.green,Colors.white);
   }
 
   /// Show an Error Snack bar
   static void showErrorSnackBar({required String message}) {
-    _showSnackBar(message, Colors.red);
+    _showSnackBar(message, Colors.red,Colors.white);
   }
 
-  static void _showSnackBar(String message, Color bgColor) {
+  static void showInfoSnackBar({required String message}) {
+    _showSnackBar(message, ColorUtility.colorFFEE58,Colors.black);
+  }
+
+
+  static void _showSnackBar(String message, Color bgColor,Color textColor) {
     final snackBar = SnackBar(
       content: Text(
         message,
-        style: TextStyle(color: Colors.white, fontSize: 16),
+        style: TextStyle(
+          //  color: Colors.white,
+            color: textColor,
+            fontSize: 16),
       ),
       backgroundColor: bgColor,
 

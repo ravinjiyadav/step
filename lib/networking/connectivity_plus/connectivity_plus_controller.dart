@@ -3,6 +3,7 @@ import 'dart:io';
 import 'package:get/get.dart';
 import 'package:connectivity_plus/connectivity_plus.dart';
 import 'package:step_app/utilities/app_notifier.dart';
+import 'package:step_app/utilities/app_strings.dart';
 
 class ConnectivityPlusController extends GetxController {
   // internet check with snakbar
@@ -13,7 +14,7 @@ class ConnectivityPlusController extends GetxController {
     if (isWifiMobDataOn == false) {
      // showSnakBarBottomCustomRed('Please turn on your wifi or mobile data');
       // CommonMethod.showErrorMsg(msg: "Please turn on your wifi or mobile data");
-     AppNotifier.showErrorSnackBar(message: "Please turn on your wifi or mobile data");
+     AppNotifier.showErrorSnackBar(message:AppStrings.toastPleaseTurnOnYourWifiOrMobileData);
       return false;
     }
 
