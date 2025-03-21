@@ -54,10 +54,10 @@ class SplashScreenController extends GetxController {
       } else if (newVersionModelData.showMaintenancePopup) {
         showDialogMaintenance(newVersionModelData.maintenanceTitle,
             newVersionModelData.maintenanceMsg, () {
-          _redirect(2000);
+          _redirect(3000);
         });
       } else {
-        _redirect(2000);
+        _redirect(3000);
       }
     } else {
       showdialogApiError(res['msg'] ?? "");
