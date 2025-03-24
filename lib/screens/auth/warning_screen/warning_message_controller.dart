@@ -3,9 +3,8 @@ import 'package:step_app/logger/app_logger.dart';
 import 'package:step_app/models/alert_message_model.dart';
 import 'package:step_app/networking/api_service.dart';
 
-class WarningMessageController extends GetxController{
+class WarningMessageController extends GetxController {
   RxBool isMsgLoading = false.obs;
-
 
   Rx<AlertMessageModel> alertMessageModel = AlertMessageModel().obs;
 
@@ -24,6 +23,4 @@ class WarningMessageController extends GetxController{
 
     isMsgLoading.value = false;
   }
-
-
 }
