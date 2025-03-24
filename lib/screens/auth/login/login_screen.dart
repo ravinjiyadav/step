@@ -83,14 +83,9 @@ class LoginScreen extends StatelessWidget {
                             SizedBox(
                               height: 24.h,
                             ),
-                            GestureDetector(
-                              onTap: () {
-                                Routes.warningMessageScreen();
-                              },
-                              child: Text(
-                                "Login",
-                                style: StyleUtility.ts24white600SoroFBF8FF,
-                              ),
+                            Text(
+                              "Login",
+                              style: StyleUtility.ts24white600SoroFBF8FF,
                             ),
                             SizedBox(
                               height: 5.h,

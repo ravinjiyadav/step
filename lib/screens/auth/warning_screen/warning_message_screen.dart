@@ -5,9 +5,9 @@ import 'package:step_app/screens/auth/warning_screen/warning_message_controller.
 import 'package:step_app/utilities/common_method.dart';
 import 'package:step_app/utilities/const_funtions.dart';
 import 'package:step_app/utilities/image_utility.dart';
-import 'package:step_app/utilities/style_utility.dart';
-import 'package:step_app/widgets/appbars/common_appbar.dart';
 import 'package:step_app/widgets/buttons/custom_button.dart';
+import 'package:step_app/widgets/custom_html_widget.dart';
+import 'package:step_app/widgets/no_data_found.dart';
 
 class WarningMessageScreen extends StatefulWidget {
   const WarningMessageScreen({super.key});
@@ -27,70 +27,87 @@ class _WarningMessageScreenState extends State<WarningMessageScreen> {
 
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
-        appBar: appbarOnlyTitleCenter("", isBackBtnShow: true),
-        body: Obx(() => Container(
-            width: getWidth(),
-            height: getHeight(),
-            decoration: commonDecorationImageBg(),
-            child: Stack(children: [
-              SafeArea(
-                  child: Padding(
-                padding: EdgeInsets.all(16.w),
-                child: Column(
-                  children: [
-                    AppBar(
-                      backgroundColor: Colors.transparent,
-                      automaticallyImplyLeading: false,
+    return Scaffold(body: Obx(() {
+      return controller.isMsgLoading.value
+          ? circleProgressIndCustom()
+          : Container(
+              width: getWidth(),
+              height: getHeight(),
+              decoration: commonDecorationImageBg(),
+              child: SingleChildScrollView(
+                child: Stack(children: [
+                  SafeArea(
+                      child: Padding(
+                    padding: EdgeInsets.all(16.w),
+                    child: Column(
+                      children: [
+                        AppBar(
+                          backgroundColor: Colors.transparent,
+                          automaticallyImplyLeading: false,
+                        ),
+                        Padding(
+                            padding:
+                                const EdgeInsets.symmetric(horizontal: 16.0),
+                            child: Column(children: [
+                              Image.asset(
+                                ImageUtility.logo,
+                                width: 80.w,
+                                fit: BoxFit.contain,
+                              ),
+                              Image.asset(
+                                ImageUtility.stepMintTextImage,
+                                width: 95.w,
+                                fit: BoxFit.fill,
+                              ),
+                              SizedBox(
+                                height: 49.h,
+                              ),
+                              Image.asset(
+                                ImageUtility.warningImage,
+                                width: 95.w,
+                                fit: BoxFit.fill,
+                              ),
+                              SizedBox(
+                                height: 16.h,
+                              ),
+                              Container(
+                                color: Colors.red,
+                                child: CustomHtmlWidget(
+                                    data: controller.alertMessageModel.value
+                                            .data?.title ??
+                                        ""),
+                              ),
+                              // Text(controller
+                              //         .alertMessageModel.value.data?.title ??
+                              //     ""),
+                              // GradientText(
+                              //   "Important Warning Message",
+                              //   gradient: gradient,
+                              //   style: StyleUtility.soraBoldE8E8E8TextStyle
+                              //       .copyWith(fontSize: 20.sp),
+                              // ),
+                              SizedBox(
+                                height: 20.h,
+                              ),
+                              CustomHtmlWidget(
+                                  data: controller.alertMessageModel.value.data
+                                          ?.message ??
+                                      ""),
+                              // Text(
+                              //   "03 January 2025, 12:15 AM - 2:15 AM (IST) All StepMint services will be temporarily unavailable during this time.",
+                              //   style: StyleUtility.soraRegularFFFFFTextStyle
+                              //       .copyWith(fontSize: 12.sp),
+                              // ),
+                              SizedBox(
+                                height: 27.h,
+                              ),
+                              CustomButton(buttonText: "Continue")
+                            ])),
+                      ],
                     ),
-                    Padding(
-                        padding: const EdgeInsets.symmetric(horizontal: 16.0),
-                        child: Column(children: [
-                          Image.asset(
-                            ImageUtility.logo,
-                            width: 80.w,
-                            fit: BoxFit.contain,
-                          ),
-                          Image.asset(
-                            ImageUtility.stepMintTextImage,
-                            width: 95.w,
-                            fit: BoxFit.fill,
-                          ),
-                          SizedBox(
-                            height: 49.h,
-                          ),
-                          Image.asset(
-                            ImageUtility.warningImage,
-                            width: 95.w,
-                            fit: BoxFit.fill,
-                          ),
-                          SizedBox(
-                            height: 16.h,
-                          ),
-                          Text(controller.alertMessageModel.value.data?.title ??
-                              ""),
-                          // GradientText(
-                          //   "Important Warning Message",
-                          //   gradient: gradient,
-                          //   style: StyleUtility.soraBoldE8E8E8TextStyle
-                          //       .copyWith(fontSize: 20.sp),
-                          // ),
-                          SizedBox(
-                            height: 20.h,
-                          ),
-                          Text(
-                            "03 January 2025, 12:15 AM - 2:15 AM (IST) All StepMint services will be temporarily unavailable during this time.",
-                            style: StyleUtility.soraRegularFFFFFTextStyle
-                                .copyWith(fontSize: 12.sp),
-                          ),
-                          SizedBox(
-                            height: 27.h,
-                          ),
-                          CustomButton(buttonText: "Continue")
-                        ])),
-                  ],
-                ),
-              ))
-            ]))));
+                  ))
+                ]),
+              ));
+    }));
   }
 }

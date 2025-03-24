@@ -8,7 +8,7 @@ class AlertMessageModel {
   AlertMessageModel(
       {this.success, this.status, this.msg, this.epoch, this.data});
 
-  AlertMessageModel.fromJson(Map<String, dynamic> json) {
+  AlertMessageModel.fromJson(Map json) {
     success = json['success'];
     status = json['status'];
     msg = json['msg'];
