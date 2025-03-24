@@ -87,6 +87,7 @@ class StyleUtility {
   static TextStyle ts14white400Soro = GoogleFonts.sora(
       fontWeight: FontWeight.w400, fontSize: 14.sp, color: Colors.white);
 
+
   static TextStyle ts16white400SoroFBF8FF = GoogleFonts.sora(
       fontWeight: FontWeight.w400,
       fontSize: 16.sp,
