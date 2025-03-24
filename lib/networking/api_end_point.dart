@@ -28,7 +28,7 @@ class ApiEndPoint {
   // static int iosAppVersion = 25; // 26 feb
 
   static int androidAppVersion = 27; // 17 march
-  static int iosAppVersion = 27;  // 17 march
+  static int iosAppVersion = 27; // 17 march
 
   // Date 9 sept 2024
   //   New data base url
@@ -112,4 +112,8 @@ class ApiEndPoint {
   static const staking = "/staking";
   static const submitStaking = "/submitStaking";
   static const stakingHistory = "/stakingHistory";
+
+
+// /alertMessage
+  static const alertMessageApi = "/alertMessage";
 }

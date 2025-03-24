@@ -1,27 +1,38 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:step_app/utilities/color_utility.dart';
+import 'package:get/get.dart';
+import 'package:step_app/screens/auth/warning_screen/warning_message_controller.dart';
 import 'package:step_app/utilities/common_method.dart';
 import 'package:step_app/utilities/const_funtions.dart';
 import 'package:step_app/utilities/image_utility.dart';
 import 'package:step_app/utilities/style_utility.dart';
+import 'package:step_app/widgets/appbars/common_appbar.dart';
 import 'package:step_app/widgets/buttons/custom_button.dart';
-import 'package:step_app/widgets/graident_text.dart';
 
-class WarningMessageScreen extends StatelessWidget {
+class WarningMessageScreen extends StatefulWidget {
   const WarningMessageScreen({super.key});
+
+  @override
+  State<WarningMessageScreen> createState() => _WarningMessageScreenState();
+}
+
+class _WarningMessageScreenState extends State<WarningMessageScreen> {
+  final WarningMessageController controller = Get.find();
+
+  @override
+  void initState() {
+    controller.getAlertMessageApi();
+    super.initState();
+  }
 
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-        body: Container(
+        appBar: appbarOnlyTitleCenter("", isBackBtnShow: true),
+        body: Obx(() => Container(
             width: getWidth(),
             height: getHeight(),
             decoration: commonDecorationImageBg(),
-            // decoration: BoxDecoration(
-            //   gradient:
-            //       LinearGradient(colors: ColorUtility.gardientWarningBgColor),
-            // ),
             child: Stack(children: [
               SafeArea(
                   child: Padding(
@@ -56,12 +67,14 @@ class WarningMessageScreen extends StatelessWidget {
                           SizedBox(
                             height: 16.h,
                           ),
-                          GradientText(
-                            "Important Warning Message",
-                            gradient: gradient,
-                            style: StyleUtility.soraBoldE8E8E8TextStyle
-                                .copyWith(fontSize: 20.sp),
-                          ),
+                          Text(controller.alertMessageModel.value.data?.title ??
+                              ""),
+                          // GradientText(
+                          //   "Important Warning Message",
+                          //   gradient: gradient,
+                          //   style: StyleUtility.soraBoldE8E8E8TextStyle
+                          //       .copyWith(fontSize: 20.sp),
+                          // ),
                           SizedBox(
                             height: 20.h,
                           ),
@@ -78,6 +91,6 @@ class WarningMessageScreen extends StatelessWidget {
                   ],
                 ),
               ))
-            ])));
+            ]))));
   }
 }

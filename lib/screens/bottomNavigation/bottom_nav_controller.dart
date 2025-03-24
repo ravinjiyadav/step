@@ -37,7 +37,6 @@ class BottomNavBarController extends GetxController {
   Future<void> onTapBottomNavItem(int index) async {
     bottomNavBarCurrentIndex.value = index;
     if (bottomNavBarCurrentIndex.value == 0) {
-
     } else if (bottomNavBarCurrentIndex.value == 1) {
       final ActivitiesController activitiesController = Get.find();
       await activitiesController.refreshPage();
@@ -48,8 +47,7 @@ class BottomNavBarController extends GetxController {
       if (deviceTypeIsIos()) {
         final ForecastController forecastController = Get.find();
         await forecastController.userforecast();
-      } else {
-      }
+      } else {}
     }
   }
 
@@ -85,7 +83,7 @@ class BottomNavBarController extends GetxController {
           "deviceName": deviceName,
           "deviceType": deviceTypeIsIos() ? "ios" : "android",
           "deviceId": deviceId,
-          "appVersion": deviceTypeIsIos()
+          "appVersion": deviceTypeIsIos() 
               ? ApiEndPoint.iosAppVersion
               : ApiEndPoint.androidAppVersion,
         });

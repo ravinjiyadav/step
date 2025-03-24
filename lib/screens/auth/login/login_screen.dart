@@ -5,7 +5,6 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
 import 'package:step_app/routes/app_routes.dart';
 import 'package:step_app/routes/route_name.dart';
-import 'package:step_app/screens/auth/warning_screen/warning_message_screen.dart';
 import 'package:step_app/utilities/app_strings.dart';
 import 'package:step_app/utilities/color_utility.dart';
 import 'package:step_app/utilities/common_method.dart';
@@ -86,7 +85,7 @@ class LoginScreen extends StatelessWidget {
                             ),
                             GestureDetector(
                               onTap: () {
-                                Get.to(WarningMessageScreen());
+                                Routes.warningMessageScreen();
                               },
                               child: Text(
                                 "Login",

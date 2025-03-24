@@ -55,8 +55,9 @@ class LoginController extends GetxController {
       "deviceName": deviceName,
       "deviceType": deviceTypeIsIos() ? "ios" : "android",
       "deviceId": deviceId,
-      "appVersion":
-          deviceTypeIsIos() ? ApiEndPoint.iosAppVersion : ApiEndPoint.androidAppVersion,
+      "appVersion": deviceTypeIsIos()
+          ? ApiEndPoint.iosAppVersion
+          : ApiEndPoint.androidAppVersion,
     };
 
     final Map res = await ApiService.loginApi(rawData);
@@ -127,7 +128,7 @@ class LoginController extends GetxController {
 
     if (metamaskAddress == null) {
       // CommonMethod.showSuccessToast(msg: "Please Re-connect", isSuccess: false);
-     AppNotifier.showErrorSnackBar(message: AppStrings.toastPleaseReconnect);
+      AppNotifier.showErrorSnackBar(message: AppStrings.toastPleaseReconnect);
       isLoadingMeta.value = false;
       return;
     }
@@ -141,8 +142,9 @@ class LoginController extends GetxController {
       "deviceName": deviceName,
       "deviceType": deviceTypeIsIos() ? "ios" : "android",
       "deviceId": deviceId,
-      "appVersion":
-          deviceTypeIsIos() ? ApiEndPoint.iosAppVersion : ApiEndPoint.androidAppVersion,
+      "appVersion": deviceTypeIsIos()
+          ? ApiEndPoint.iosAppVersion
+          : ApiEndPoint.androidAppVersion,
     };
 
     final Map res = await ApiService.applogin(rawData);
@@ -166,7 +168,8 @@ class LoginController extends GetxController {
       }
 
       // CommonMethod.showSuccessToast(msg: "Successfully logged in");
-      AppNotifier.showSuccessSnackBar(message: AppStrings.toastSuccessfullyLoggedIn);
+      AppNotifier.showSuccessSnackBar(
+          message: AppStrings.toastSuccessfullyLoggedIn);
 
       Routes.bottomBarScreen();
       resetVariable();
@@ -183,6 +186,7 @@ class LoginController extends GetxController {
   resetVariable() {
     isLoading.value = false;
     isLoadingMeta.value = false;
+
     obscureTextPass = true;
     emailController.clear();
     passwordController.clear();

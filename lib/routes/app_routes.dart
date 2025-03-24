@@ -28,6 +28,7 @@ import 'package:step_app/bindings/transfer_bindings.dart';
 import 'package:step_app/bindings/vesting_transfer_amount_bindings.dart';
 import 'package:step_app/bindings/staking_bindings.dart';
 import 'package:step_app/bindings/wallet_binding.dart';
+import 'package:step_app/bindings/warning_message_bindings.dart';
 import 'package:step_app/bindings/webview_buinding.dart';
 import 'package:step_app/bindings/withdraw_bindings.dart';
 import 'package:step_app/models/matching_bonus_model.dart';
@@ -41,6 +42,7 @@ import 'package:step_app/screens/auth/signup/screens/signup_email_screen.dart';
 import 'package:step_app/screens/auth/signup/screens/signup_mobile_otp_screen.dart';
 import 'package:step_app/screens/auth/signup/screens/signup_mobile_screen.dart';
 import 'package:step_app/screens/auth/splash/initial_splash_screen.dart';
+import 'package:step_app/screens/auth/warning_screen/warning_message_screen.dart';
 import 'package:step_app/screens/bottomNavigation/bottom_navigation.dart';
 import 'package:step_app/screens/bottomNavigation/leaderboard/leaderboard_screen.dart';
 import 'package:step_app/screens/bottomNavigation/notification/details/notofication_detail_screen.dart';
@@ -452,6 +454,11 @@ class Routes {
         page: () => TransferScreen(),
         popGesture: true,
         binding: TransferBindings()),
+    GetPage(
+        name: RouteName.warningMessageScreen,
+        page: () => WarningMessageScreen(),
+        popGesture: true,
+        binding: WarningMessageBindings()),
   ];
 
   static Future<void> splashScreen() async {
@@ -705,5 +712,9 @@ class Routes {
 
   static Future<void> transferScreen() async {
     return await Get.toNamed(RouteName.transferScreen);
+  }
+
+  static Future<void> warningMessageScreen() async {
+    return await Get.toNamed(RouteName.warningMessageScreen);
   }
 }
