@@ -168,10 +168,18 @@ class LoginController extends GetxController {
       final UserController userController = Get.find();
       await userController.setUserData(res['data'] ?? {});
 
+      Preference.setShowWarning(res['data']["showAlert"]);
+
       if (userController.userData.value.countryId == -1 ||
           userController.userData.value.countryId == 0) {
         Routes.selectCountryScreen();
         isLoadingMeta.value = false;
+        return;
+      }
+
+      if (res['data']["showAlert"] == true) //showAlert
+          {
+        Routes.warningMessageScreen();
         return;
       }
 

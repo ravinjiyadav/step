@@ -715,6 +715,6 @@ class Routes {
   }
 
   static Future<void> warningMessageScreen() async {
-    return await Get.toNamed(RouteName.warningMessageScreen);
+    return await Get.offNamed(RouteName.warningMessageScreen);
   }
 }

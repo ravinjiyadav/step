@@ -16,11 +16,10 @@ class WarningMessageController extends GetxController {
     AlertMessageModel alertMessageModel = AlertMessageModel();
 
     if (res["success"]) {
-      alertMessageModel = AlertMessageModel.fromJson(res["data"] ?? {});
+      alertMessageModel = AlertMessageModel.fromJson(res);
       AppLogger.logD("alertMessageModel $alertMessageModel");
     }
     this.alertMessageModel.value = alertMessageModel;
-
     isMsgLoading.value = false;
   }
 }
