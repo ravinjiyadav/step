@@ -13,15 +13,15 @@ class StakingHistoryModel {
     status = json['status'];
     msg = json['msg'];
     epoch = json['epoch'];
-    data = json['data'] != null ? new Data.fromJson(json['data']) : null;
+    data = json['data'] != null ? Data.fromJson(json['data']) : null;
   }
 
   Map<String, dynamic> toJson() {
-    final Map<String, dynamic> data = new Map<String, dynamic>();
-    data['success'] = this.success;
-    data['status'] = this.status;
-    data['msg'] = this.msg;
-    data['epoch'] = this.epoch;
+    final Map<String, dynamic> data = <String, dynamic>{};
+    data['success'] = success;
+    data['status'] = status;
+    data['msg'] = msg;
+    data['epoch'] = epoch;
     if (this.data != null) {
       data['data'] = this.data!.toJson();
     }
@@ -42,17 +42,17 @@ class Data {
     if (json['history'] != null) {
       history = <History>[];
       json['history'].forEach((v) {
-        history!.add(new History.fromJson(v));
+        history!.add(History.fromJson(v));
       });
     }
   }
 
   Map<String, dynamic> toJson() {
-    final Map<String, dynamic> data = new Map<String, dynamic>();
-    data['currentPage'] = this.currentPage;
-    data['user_id'] = this.userId;
-    if (this.history != null) {
-      data['history'] = this.history!.map((v) => v.toJson()).toList();
+    final Map<String, dynamic> data = <String, dynamic>{};
+    data['currentPage'] = currentPage;
+    data['user_id'] = userId;
+    if (history != null) {
+      data['history'] = history!.map((v) => v.toJson()).toList();
     }
     return data;
   }
@@ -87,14 +87,14 @@ class History {
   }
 
   Map<String, dynamic> toJson() {
-    final Map<String, dynamic> data = new Map<String, dynamic>();
-    data['stake_amount'] = this.stakeAmount;
-    data['duration_month'] = this.durationMonth;
-    data['apy'] = this.apy;
-    data['date'] = this.date;
-    data['release_date'] = this.releaseDate;
-    data['claim'] = this.claim;
-    data['release_amount'] = this.releaseAmount;
+    final Map<String, dynamic> data = <String, dynamic>{};
+    data['stake_amount'] = stakeAmount;
+    data['duration_month'] = durationMonth;
+    data['apy'] = apy;
+    data['date'] = date;
+    data['release_date'] = releaseDate;
+    data['claim'] = claim;
+    data['release_amount'] = releaseAmount;
     return data;
   }
 }

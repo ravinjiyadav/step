@@ -22,13 +22,11 @@ class StakingScreen extends StatefulWidget {
 class _StakingScreenState extends State<StakingScreen> {
   final StakingController controller = Get.find();
 
-
   @override
   void initState() {
     super.initState();
     controller.getStakingListApi();
     controller.fetchStakingHistory();
-
   }
 
   @override
@@ -138,7 +136,6 @@ class _StakingScreenState extends State<StakingScreen> {
                                                     gradient: LinearGradient(
                                                         colors: ColorUtility
                                                             .borderColor30opacity)),
-
                                               ),
                                               Padding(
                                                 padding: EdgeInsets.all(8.w),
@@ -327,10 +324,17 @@ class _StakingScreenState extends State<StakingScreen> {
                                                           width: 5.w,
                                                         ),
                                                         CustomButton(
-                                                          fontsize: TextSizeUtility.textSize14.sp,
+                                                          fontsize:
+                                                              TextSizeUtility
+                                                                  .textSize14
+                                                                  .sp,
                                                           buttonText: "Claim",
-                                                          buttonType: data.claim == 0
-                                                              ? ButtonType.disableType: null,
+                                                          buttonType: data
+                                                                      .claim ==
+                                                                  0
+                                                              ? ButtonType
+                                                                  .disableType
+                                                              : null,
                                                           width: 100.w,
                                                           height: 35.h,
                                                           onTap: data.claim == 0
