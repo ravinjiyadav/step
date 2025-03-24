@@ -191,6 +191,7 @@ class LoginController extends GetxController {
   resetVariable() {
     isLoading.value = false;
     isLoadingMeta.value = false;
+
     obscureTextPass = true;
     emailController.clear();
     passwordController.clear();

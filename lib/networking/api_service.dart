@@ -269,18 +269,12 @@ class ApiService {
     return await getRequest(path);
   }
 
-
-
   static Future<Map> withdrawalhistory() async {
     const String path = "/withdrawalhistory";
     return await getRequest(path);
   }
 
 //new api
-
-
-
-
 
   //end
   static Future<Map> userweeklyMonthlystatistics(
@@ -481,6 +475,11 @@ class ApiService {
     String path = ApiEndPoint.businessExpiryList;
     return await ApiService.postRequest(path, perms: req)
         .then((value) => BusinessModel.fromJson(value));
+  }
+
+  static Future<Map> alertMessage() async {
+    String path = ApiEndPoint.alertMessageApi;
+    return await getRequest(path);
   }
 }
 
