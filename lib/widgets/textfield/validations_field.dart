@@ -88,7 +88,8 @@ String? validateQueryrequired(value) {
   if (value.isEmpty) {
     return 'Description is required.'.tr;
   }
-  return restrictSpecialChar(value);
+  return null;
+//  return restrictSpecialChar(value);
 }
 
 String? validaterequiredPass(value) {
