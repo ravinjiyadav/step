@@ -6,6 +6,7 @@ class AppLogger {
   static logD(dynamic data) {
     if (kDebugMode) {
      // print(data);
+
     }
   }
 }
