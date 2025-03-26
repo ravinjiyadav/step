@@ -70,6 +70,7 @@ import 'package:step_app/screens/bottomNavigation/nft_package_detail/nft_package
 import 'package:step_app/screens/drawer_menu/ticket_raise/chat/chat_screen.dart';
 import 'package:step_app/screens/drawer_menu/ticket_raise/ticket_raise_screen.dart';
 import 'package:step_app/screens/drawer_menu/staking/staking_screen.dart';
+import 'package:step_app/screens/drawer_menu/ticket_raise/video_viewer_screen.dart';
 import 'package:step_app/screens/drawer_menu/wallet/screens/transfer/transfer_screen.dart';
 import 'package:step_app/screens/drawer_menu/wallet/screens/wallet/wallet_screen.dart';
 import 'package:step_app/screens/drawer_menu/wallet/vesting_transfer_amount/vesting_amount_transfer_screen.dart';
@@ -283,11 +284,11 @@ class Routes {
       page: () => ImageViewerScreen(),
       popGesture: true,
     ),
-    // GetPage(
-    //   name: RouteName.videoViewerScreen,
-    //   page: () => VideoViewerPlayerScreen(),
-    //   popGesture: true,
-    // ),
+    GetPage(
+      name: RouteName.videoViewerScreen,
+      page: () => VideoViewerPlayerScreen(),
+      popGesture: true,
+    ),
     GetPage(
       name: RouteName.chatScreen,
       page: () => ChatScreen(),
