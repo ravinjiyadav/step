@@ -28,10 +28,9 @@ class ApiService {
     if (res.statusCode == 403 && isSessionExpire == false) {
       isSessionExpire = true;
 
-      // CommonMethod.showSuccessToast(
-      //     msg: "Session Expire code ${res.statusCode}", isSuccess: false);
-      AppNotifier.showErrorSnackBar(
-          message: "${AppStrings.toastSessionExpireCode} ${res.statusCode}");
+      // AppNotifier.showErrorSnackBar(
+      //     message: "${AppStrings.toastSessionExpireCode} ${res.statusCode}");
+
       _userController.userLogout('Session Expired', isfcmApiRun: false);
       await Future.delayed(Duration(seconds: 100));
       isSessionExpire = false;
