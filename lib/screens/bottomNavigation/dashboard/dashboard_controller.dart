@@ -15,55 +15,55 @@ class DashboardController extends GetxController {
 
   // ------- 1. Ldp1 qualifire user ---------------
 
-  Rx<LdpQualifierModel> ldpOneQualifyUserModel = LdpQualifierModel().obs;
-
-  Future<void> getLdpOneQualifireDataApi() async {
-    final Map res = await ApiService.getOtp();
-
-    LdpQualifierModel ldpOneQualifyUserModel = LdpQualifierModel();
-
-    if (res["success"]) {
-      final Map data = res["data"] ?? {};
-
-      ldpOneQualifyUserModel = LdpQualifierModel.fromMap(data);
-    }
-
-    this.ldpOneQualifyUserModel.value = ldpOneQualifyUserModel;
-
-    // show Ldp-1 Qualifier Congratulation dilaog
-    update();
-    if (this.ldpOneQualifyUserModel.value.congratulationDialogAccess) {}
-  }
-
-  GlobalKey<FormState> ldp2DialogformKey = GlobalKey();
-  TextEditingController mobileLdp2Controller = TextEditingController();
-  TextEditingController addressLdp2Controller = TextEditingController();
-
-  RxBool agreeBtnLdp2Loading = false.obs;
-  RxBool disAgreeBtnLdp2Loading = false.obs;
+  // Rx<LdpQualifierModel> ldpOneQualifyUserModel = LdpQualifierModel().obs;
+  //
+  // Future<void> getLdpOneQualifireDataApi() async {
+  //   final Map res = await ApiService.getOtp();
+  //
+  //   LdpQualifierModel ldpOneQualifyUserModel = LdpQualifierModel();
+  //
+  //   if (res["success"]) {
+  //     final Map data = res["data"] ?? {};
+  //
+  //     ldpOneQualifyUserModel = LdpQualifierModel.fromMap(data);
+  //   }
+  //
+  //   this.ldpOneQualifyUserModel.value = ldpOneQualifyUserModel;
+  //
+  //   // show Ldp-1 Qualifier Congratulation dilaog
+  //   update();
+  //   if (this.ldpOneQualifyUserModel.value.congratulationDialogAccess) {}
+  // }
+  //
+  // GlobalKey<FormState> ldp2DialogformKey = GlobalKey();
+  // TextEditingController mobileLdp2Controller = TextEditingController();
+  // TextEditingController addressLdp2Controller = TextEditingController();
+  //
+  // RxBool agreeBtnLdp2Loading = false.obs;
+  // RxBool disAgreeBtnLdp2Loading = false.obs;
 
   // -------
 
-  Rx<LdpQualifierModel> ldpTwoQualifyUserModel = LdpQualifierModel().obs;
-
-  Future<void> getLdpTwoQualifireDataApi() async {
-    final Map res = await ApiService.getLdp2Users();
-
-    LdpQualifierModel ldpTwoQualifyUserModel = LdpQualifierModel();
-
-    if (res["success"]) {
-      final Map data = res["data"] ?? {};
-
-      ldpTwoQualifyUserModel = LdpQualifierModel.fromMap(data);
-    }
-
-    this.ldpTwoQualifyUserModel.value = ldpTwoQualifyUserModel;
-
-    // show Ldp-2 Qualifier Congratulation dilaog
-
-    update();
-    if (this.ldpTwoQualifyUserModel.value.congratulationDialogAccess) {}
-  }
+  // Rx<LdpQualifierModel> ldpTwoQualifyUserModel = LdpQualifierModel().obs;
+  //
+  // Future<void> getLdpTwoQualifireDataApi() async {
+  //   final Map res = await ApiService.getLdp2Users();
+  //
+  //   LdpQualifierModel ldpTwoQualifyUserModel = LdpQualifierModel();
+  //
+  //   if (res["success"]) {
+  //     final Map data = res["data"] ?? {};
+  //
+  //     ldpTwoQualifyUserModel = LdpQualifierModel.fromMap(data);
+  //   }
+  //
+  //   this.ldpTwoQualifyUserModel.value = ldpTwoQualifyUserModel;
+  //
+  //   // show Ldp-2 Qualifier Congratulation dilaog
+  //
+  //   update();
+  //   if (this.ldpTwoQualifyUserModel.value.congratulationDialogAccess) {}
+  // }
 
   /// Notification Module API
   RxInt notificationCount = 0.obs;

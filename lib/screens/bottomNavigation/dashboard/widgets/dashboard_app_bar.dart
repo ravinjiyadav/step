@@ -33,10 +33,7 @@ class DashboardAppBar extends StatelessWidget {
       children: [
         InkWell(
           onTap: () {
-            Routes.drawerMenuScreen().then((value) {
-              dashboardController.getLdpOneQualifireDataApi();
-              dashboardController.getLdpTwoQualifireDataApi();
-            });
+            Routes.drawerMenuScreen();
           },
           child: SizedBox(
             width: 28.w,
@@ -73,35 +70,34 @@ class DashboardAppBar extends StatelessWidget {
                     ),
                     dashboardController.notificationCount.value > 0
                         ? Positioned(
-                      right: 6,
-                      top: 6,
-                      child: Container(
-                        padding: EdgeInsets.all(5),
-                        decoration: BoxDecoration(
-                          shape: BoxShape.circle,
-                          color: Colors.red,
-                        ),
-                        constraints: BoxConstraints(
-                          minWidth: 20.w,
-                          minHeight: 20.w,
-                        ),
-                        child: Text(
-                          "${dashboardController.notificationCount.value}",
-                          // Replace '3' with your unread count variable
-                          style: TextStyle(
-                            color: Colors.white,
-                            fontSize: 12,
-                            fontWeight: FontWeight.bold,
-                          ),
-                          textAlign: TextAlign.center,
-                        ),
-                      ),
-                    )
+                            right: 6,
+                            top: 6,
+                            child: Container(
+                              padding: EdgeInsets.all(5),
+                              decoration: BoxDecoration(
+                                shape: BoxShape.circle,
+                                color: Colors.red,
+                              ),
+                              constraints: BoxConstraints(
+                                minWidth: 20.w,
+                                minHeight: 20.w,
+                              ),
+                              child: Text(
+                                "${dashboardController.notificationCount.value}",
+                                // Replace '3' with your unread count variable
+                                style: TextStyle(
+                                  color: Colors.white,
+                                  fontSize: 12,
+                                  fontWeight: FontWeight.bold,
+                                ),
+                                textAlign: TextAlign.center,
+                              ),
+                            ),
+                          )
                         : SizedBox(),
                   ],
                 ),
               ),
-
               SizedBox(
                 width: 5.w,
               ),

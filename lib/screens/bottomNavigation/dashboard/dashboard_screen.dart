@@ -49,8 +49,8 @@ class _DashBoardScreenState extends State<DashBoardScreen> {
 
     // for ldp
 
-    dashboardController.getLdpOneQualifireDataApi();
-    dashboardController.getLdpTwoQualifireDataApi();
+    // dashboardController.getLdpOneQualifireDataApi();
+    // dashboardController.getLdpTwoQualifireDataApi();
 
     //Notification module APi
     dashboardController.getNotificationCount();
@@ -94,130 +94,122 @@ class _DashBoardScreenState extends State<DashBoardScreen> {
                           : (provider.dashboardDataModel?.data?.isBlank ?? true)
                               ? noDataFound(text: 'No Data Found')
                               : Column(
-                                  children: [
-                                    LdpNotificationWidget(
-                                        dashboardController:
-                                            dashboardController),
-                                    Expanded(
-                                        child: Column(
-                                      mainAxisAlignment:
-                                          MainAxisAlignment.center,
-                                      children: [
-                                        StepProgressWidget(provider),
-                                        SizedBox(
-                                          height: 34.h,
-                                        ),
-                                        TimerWidget(provider),
-                                        SizedBox(
-                                          height: 34.h,
-                                        ),
-                                        GFProgressBar(
-                                          padding: EdgeInsets.only(
-                                              right: 45.w, left: 45.w),
-                                          percentage: provider
-                                              .valueForHorizontalProgress,
-                                          fromRightToLeft: false,
-                                          lineHeight: 7.0,
-                                          // circleWidth: 7.0,
-                                          onProgressChanged: (val) {},
-                                          radius: 180,
-                                          type: GFProgressType.linear,
-                                          backgroundColor: Colors.white,
-                                          linearGradient: LinearGradient(
-                                            colors:
-                                                ColorUtility.blueGradientColor,
-                                            // begin:
-                                          ),
-                                        ),
-                                        SizedBox(
-                                          height: 10.h,
-                                        ),
-                                        Padding(
-                                          padding: const EdgeInsets.only(
-                                              right: 45.0),
-                                          child: Align(
-                                            alignment: Alignment.centerRight,
-                                            child: Text(
-                                              "6 Hours",
-                                              // "${provider.walkHours} Hours",
-                                              style: StyleUtility
-                                                  .ts14white400Soro
-                                                  .copyWith(
-                                                      color: ColorUtility
-                                                          .colorE8E8E8),
-                                            ),
-                                          ),
-                                        ),
-                                        SizedBox(
-                                          height: 24.h,
-                                        ),
-                                        provider.isWalking == false &&
-                                                provider.startButtonShow == true
-                                            ? CustomButton(
-                                                onTap: () async {
-                                                  Preference.set10KStepSync(
-                                                      false);
-                                                  startWalkConfirm(
-                                                      onYes: (value) async {
-                                                    if (provider
-                                                            .getTotalWalKedTime() <
-                                                        provider
-                                                            .totalWalkMinuteForUserAdminSide) {
-                                                      // for 6 hour
+                                                                    mainAxisAlignment:
+                                MainAxisAlignment.center,
+                                                                    children: [
+                              StepProgressWidget(provider),
+                              SizedBox(
+                                height: 34.h,
+                              ),
+                              TimerWidget(provider),
+                              SizedBox(
+                                height: 34.h,
+                              ),
+                              GFProgressBar(
+                                padding: EdgeInsets.only(
+                                    right: 45.w, left: 45.w),
+                                percentage: provider
+                                    .valueForHorizontalProgress,
+                                fromRightToLeft: false,
+                                lineHeight: 7.0,
+                                // circleWidth: 7.0,
+                                onProgressChanged: (val) {},
+                                radius: 180,
+                                type: GFProgressType.linear,
+                                backgroundColor: Colors.white,
+                                linearGradient: LinearGradient(
+                                  colors:
+                                      ColorUtility.blueGradientColor,
+                                  // begin:
+                                ),
+                              ),
+                              SizedBox(
+                                height: 10.h,
+                              ),
+                              Padding(
+                                padding: const EdgeInsets.only(
+                                    right: 45.0),
+                                child: Align(
+                                  alignment: Alignment.centerRight,
+                                  child: Text(
+                                    "6 Hours",
+                                    // "${provider.walkHours} Hours",
+                                    style: StyleUtility
+                                        .ts14white400Soro
+                                        .copyWith(
+                                            color: ColorUtility
+                                                .colorE8E8E8),
+                                  ),
+                                ),
+                              ),
+                              SizedBox(
+                                height: 24.h,
+                              ),
+                              provider.isWalking == false &&
+                                      provider.startButtonShow == true
+                                  ? CustomButton(
+                                      onTap: () async {
+                                        Preference.set10KStepSync(
+                                            false);
+                                        startWalkConfirm(
+                                            onYes: (value) async {
+                                          if (provider
+                                                  .getTotalWalKedTime() <
+                                              provider
+                                                  .totalWalkMinuteForUserAdminSide) {
+                                            // for 6 hour
 
-                                                      if (await provider
-                                                              .checkPermission() ==
-                                                          true) {
-                                                        provider
-                                                            .initPlatformState();
+                                            if (await provider
+                                                    .checkPermission() ==
+                                                true) {
+                                              provider
+                                                  .initPlatformState();
 
-                                                        CommonMethod
-                                                            .showLoadingDialog(
-                                                                context);
+                                              CommonMethod
+                                                  .showLoadingDialog(
+                                                      context);
 
-                                                        provider
-                                                            .onStartButtonClick(
-                                                                onSuccess:
-                                                                    (msg) async {
-                                                          Navigator.pop(
-                                                              context);
+                                              provider
+                                                  .onStartButtonClick(
+                                                      onSuccess:
+                                                          (msg) async {
+                                                Navigator.pop(
+                                                    context);
 
-                                                          // printDebugCustom(
-                                                          //     "Total step when call ${provider.totalSteps}");
+                                                // printDebugCustom(
+                                                //     "Total step when call ${provider.totalSteps}");
 
-                                                          //Already add in provider
-                                                        }, onFailure: (msg) {
-                                                          Navigator.pop(
-                                                              context);
-                                                        });
-                                                      } else {
-                                                        AppNotifier
-                                                            .showErrorSnackBar(
-                                                                message:
-                                                                  AppStrings.toastGoToYourAppSettingandAllowPhysicalActivityPermissionToStartWalk);
-                                                        // showToast(
-                                                        //     "Go to Your App Setting and allow physical activity permission to start walk.");
-                                                      }
+                                                //Already add in provider
+                                              }, onFailure: (msg) {
+                                                Navigator.pop(
+                                                    context);
+                                              });
+                                            } else {
+                                              AppNotifier
+                                                  .showErrorSnackBar(
+                                                      message:
+                                                        AppStrings.toastGoToYourAppSettingandAllowPhysicalActivityPermissionToStartWalk);
+                                              // showToast(
+                                              //     "Go to Your App Setting and allow physical activity permission to start walk.");
+                                            }
 
-                                                      setState(() {});
-                                                    } else {
-                                                      AppNotifier.showErrorSnackBar(
-                                                          message:
-                                                             AppStrings.toastNowYouCantBegintheWalktheTimeisOverforToday);
-                                                      // showToast(
-                                                      //     "Now, you can't begin the walk; the time is over for today.");
-                                                    }
-                                                  });
-                                                },
-                                                buttonText: AppStrings.buttonStart)
-                                            : const SizedBox(),
-                                        SizedBox(
-                                          height: 54.h,
-                                        ),
-                                      ],
-                                    ))
-                                  ],
-                                );
+                                            setState(() {});
+                                          } else {
+                                            AppNotifier.showErrorSnackBar(
+                                                message:
+                                                   AppStrings.toastNowYouCantBegintheWalktheTimeisOverforToday);
+                                            // showToast(
+                                            //     "Now, you can't begin the walk; the time is over for today.");
+                                          }
+                                        });
+                                      },
+                                      buttonText: AppStrings.buttonStart)
+                                  : const SizedBox(),
+                              SizedBox(
+                                height: 54.h,
+                              ),
+                                                                    ],
+                                                                  );
                     }),
                   ),
                 ],
