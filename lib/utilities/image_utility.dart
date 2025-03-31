@@ -107,6 +107,8 @@ class ImageUtility {
 
 ////Phase 3 images
   static String activityBgImg = 'assets/images/activity_bg.png';
+  static String dashboardFooterGif = 'assets/images/dashboard_footer.gif';
+  static String dashboardFooterBg = 'assets/images/dashboard_footer_bg_img.png';
 
 ////icons
   static const String stepIcon = 'assets/icons/step_icon.png';
