@@ -80,6 +80,22 @@ class ColorUtility {
     ColorUtility.color80DADE,
   ];
 
+//////////////////////Phase 3.0
+  static const List<Color> pinkNewGradientColor = [
+    ColorUtility.color41D2FF,
+    ColorUtility.color7E42FF,
+    ColorUtility.colorDD3FFF,
+  ];
+  static const List<Color> flChartGradientColor = [
+    ColorUtility.colorDD3FFF,
+    ColorUtility.color56E3FF,
+  ];
+
+  static List<Color> disableNewGradientColor = [
+    ColorUtility.color5383D2.withValues(alpha: 0.10),
+    ColorUtility.color5383D2.withValues(alpha: 0.10),
+  ];
+
   static const Color bgColor = Color(0xFF0E0E0F);
   static const Color whiteColor = Colors.white;
   static const Color color53CFD2 = Color(0xFF53CFD2);
@@ -122,6 +138,12 @@ class ColorUtility {
   static const Color color0E0E0F = Color(0xFF0E0E0F);
   static const Color color434343 = Color(0xFF434343);
 
+//////////////////Phase 3
+  static const Color color41D2FF = Color(0xFF41D2FF);
+  static const Color color7E42FF = Color(0xFF7E42FF);
+  static const Color colorDD3FFF = Color(0xFFDD3FFF);
+  static const Color color5383D2 = Color(0xFF5383D2);
+
   static Color borderColor = Colors.grey.withValues(alpha: 0.5);
 
   static Shader linearGradientText = const LinearGradient(
@@ -133,3 +155,10 @@ Gradient gradient =
     const LinearGradient(colors: ColorUtility.blueGradientColor);
 
 Gradient gradient1 = LinearGradient(colors: ColorUtility.borderButtonColor);
+
+///////// Common Latest pink Gradient Color
+Gradient pinkGradient =
+    const LinearGradient(colors: ColorUtility.pinkNewGradientColor);
+
+Gradient disableGradient =
+    LinearGradient(colors: ColorUtility.disableNewGradientColor);

@@ -59,6 +59,13 @@ class StyleUtility {
   static TextStyle soraBoldFBF8FFTextStyle = GoogleFonts.sora(
       fontWeight: FontWeight.w700, color: ColorUtility.colorFBF8FF);
 
+
+  static TextStyle soraRegularDBDBDBTextStyle = GoogleFonts.sora(
+      fontWeight: FontWeight.w400, color: ColorUtility.colorDBDBDB);
+
+
+
+
   static TextStyle ts18white600SoroFBFBFF = GoogleFonts.sora(
       fontWeight: FontWeight.w600,
       fontSize: 18.sp,

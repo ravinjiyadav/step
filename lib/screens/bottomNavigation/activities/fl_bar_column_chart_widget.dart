@@ -1,3 +1,183 @@
+// // ignore_for_file: prefer_const_constructors, avoid_unnecessary_containers, avoid_print
+
+// import 'dart:math';
+// import 'package:fl_chart/fl_chart.dart';
+// import 'package:flutter/material.dart';
+// import 'package:flutter_screenutil/flutter_screenutil.dart';
+// import 'package:get/get.dart';
+// import 'package:intl/intl.dart';
+// import 'package:step_app/screens/bottomNavigation/activities/activities_controller.dart';
+// import 'package:step_app/utilities/color_utility.dart';
+// import 'package:step_app/utilities/const_funtions.dart';
+// import 'package:step_app/utilities/enum.dart';
+// import 'package:step_app/utilities/style_utility.dart';
+// import 'package:step_app/widgets/no_data_found.dart';
+
+// Widget flBarColumnChartWidget(ActivitiesController controller) {
+//   return Obx(() => SizedBox(
+//         height: getHeight(0.3),
+//         child: AspectRatio(
+//           aspectRatio: 1.3,
+//           child: controller.isLoading.value
+//               ? circleProgressIndCustom()
+//               : BarChart(
+//                   BarChartData(
+//                     backgroundColor: Colors.transparent,
+//                     alignment: BarChartAlignment.spaceAround,
+//                     // maxY: 100,
+//                     gridData: FlGridData(
+//                         show: false,
+//                         drawHorizontalLine: true,
+//                         drawVerticalLine: false,
+//                         getDrawingHorizontalLine: (v) {
+//                           return FlLine(
+//                               color: Colors.grey .withValues(alpha:0.2),
+//                               strokeWidth: 1.0);
+//                         }),
+//                     titlesData: FlTitlesData(
+//                         topTitles: AxisTitles(
+//                             sideTitles: SideTitles(showTitles: false)),
+//                         leftTitles: AxisTitles(
+//                             sideTitles: SideTitles(showTitles: false)),
+//                         bottomTitles:
+//                             AxisTitles(sideTitles: bottomTitles(controller)),
+//                         rightTitles: AxisTitles(sideTitles: rightTitles())),
+//                     borderData: FlBorderData(
+//                         border: const Border(
+//                       // top: BorderSide(color: Color(0xff37434d)),
+//                       bottom: BorderSide(color: Color(0xff37434d)),
+//                       // left: BorderSide(color: Color(0xff37434d))
+//                     )),
+
+//                     barGroups: getBarGroups(controller
+//                         .activityWeekMonthModel.value.flColumnChartValueList),
+//                   ),
+//                 ),
+//         ),
+//       ));
+// }
+
+// List<BarChartGroupData> getBarGroups(List<double> barChartValue) {
+//   List<BarChartGroupData> barGroups = [];
+
+//   for (var i = 0; i < barChartValue.length; i++) {
+//     barGroups.add(BarChartGroupData(
+//       x: i + 1,
+//       barsSpace: 3,
+//       barRods: [
+//         BarChartRodData(
+//             color: const Color(0xFF56E3FF),
+//             width: barChartValue.length < 8 ? 16.0.w : 10.w,
+//             toY: barChartValue[i],
+//             borderRadius: BorderRadius.only(
+//                 topLeft: Radius.circular(2.sp),
+//                 topRight: Radius.circular(2.sp)),
+//             backDrawRodData: BackgroundBarChartRodData(
+//                 show: true,
+//                 toY: barChartValue.reduce(max),
+//                 color: ColorUtility.colorE8E8E8 .withValues(alpha:0.2))),
+//       ],
+//     ));
+//   }
+//   return barGroups.isNotEmpty ? barGroups : List<BarChartGroupData>.empty();
+// }
+
+// // bottom tile
+
+// bottomTitles(ActivitiesController controller) {
+//   return SideTitles(
+//     // reservedSize: 30,
+//     reservedSize: getHeight(0.0222) + 9,
+//     interval: 1,
+//     showTitles: true,
+//     getTitlesWidget: (value, meta) {
+//       return Center(
+//           child: Obx(
+//         () => Text(
+//             controller.tabSelected.value == ActivityTab.week
+//                 ? weekLetterList[value.toInt() - 1]
+//                 : monthLetterList[value.toInt() - 1],
+//             style: StyleUtility.ts12white300Soro),
+//       ));
+//     },
+//   );
+// }
+
+// rightTitles() {
+//   int textLength = 3;
+//   // int? secondValue;
+
+//   double? interval1;
+
+//   return SideTitles(
+//     showTitles: true,
+//     interval: interval1,
+//     reservedSize: textLength < 5 ? getWidth(0.077) + 15 : getWidth(0.085) + 15,
+//     getTitlesWidget: (value, meta) {
+//       var formattedNumber = NumberFormat.compact().format(value.toInt());
+
+//       // ganaretRightValueaList(value.toInt());
+//       // if (meta.max == value && meta.max != meta.min) {
+//       //   // max value
+//       //   printDebugCustom('rightTileValueList-->$rightTileValueList');
+
+//       //   rightTileValueList.sort((a, z) => z - a);
+//       //   printDebugCustom(rightTileValueList.skip(1).first); // [10]
+//       //   secondValue = rightTileValueList.skip(1).first;
+//       // }
+
+//       //---------- 3 ------------
+//       if (meta.max == value && meta.max != meta.min) {
+//         double maxValue = value;
+
+//         interval1 = maxValue / 5;
+//       }
+
+//       return Container(
+//         child: meta.max == value && meta.max != meta.min // max value
+//             ? Container()
+//             :
+//             // secondValue != null &&
+//             //         NumberFormat.compact().format(secondValue) ==
+//             //             formattedNumber
+//             // ? Container()
+//             // :
+//             Text(formattedNumber,
+//                 textAlign: TextAlign.center,
+//                 style: StyleUtility.ts12white300Soro),
+//       );
+//     },
+//   );
+// }
+
+// List<int> rightTileValueList = <int>[];
+
+// ganaretRightValueaList(int value) {
+//   if (!rightTileValueList.contains(value)) {
+//     rightTileValueList.add(value);
+//   }
+// }
+
+// List weekLetterList = ['S', 'M', 'T', 'W', 'T', 'F', 'S'];
+// List monthLetterList = [
+//   'J',
+//   'F',
+//   'M',
+//   'A',
+//   'M',
+//   'J',
+//   'J',
+//   'A',
+//   'S',
+//   'O',
+//   'N',
+//   'D'
+// ];
+
+/////
+
+//********************************************************   Modification Phase 3 In Activity Screen *********************************************************************/
+
 // ignore_for_file: prefer_const_constructors, avoid_unnecessary_containers, avoid_print
 
 import 'dart:math';
@@ -31,7 +211,7 @@ Widget flBarColumnChartWidget(ActivitiesController controller) {
                         drawVerticalLine: false,
                         getDrawingHorizontalLine: (v) {
                           return FlLine(
-                              color: Colors.grey .withValues(alpha:0.2),
+                              color: Colors.grey.withValues(alpha: 0.2),
                               strokeWidth: 1.0);
                         }),
                     titlesData: FlTitlesData(
@@ -44,9 +224,7 @@ Widget flBarColumnChartWidget(ActivitiesController controller) {
                         rightTitles: AxisTitles(sideTitles: rightTitles())),
                     borderData: FlBorderData(
                         border: const Border(
-                      // top: BorderSide(color: Color(0xff37434d)),
                       bottom: BorderSide(color: Color(0xff37434d)),
-                      // left: BorderSide(color: Color(0xff37434d))
                     )),
 
                     barGroups: getBarGroups(controller
@@ -66,7 +244,8 @@ List<BarChartGroupData> getBarGroups(List<double> barChartValue) {
       barsSpace: 3,
       barRods: [
         BarChartRodData(
-            color: const Color(0xFF56E3FF),
+            // color: const Color(0xFF56E3FF),
+            gradient: LinearGradient(colors: ColorUtility.flChartGradientColor),
             width: barChartValue.length < 8 ? 16.0.w : 10.w,
             toY: barChartValue[i],
             borderRadius: BorderRadius.only(
@@ -75,7 +254,7 @@ List<BarChartGroupData> getBarGroups(List<double> barChartValue) {
             backDrawRodData: BackgroundBarChartRodData(
                 show: true,
                 toY: barChartValue.reduce(max),
-                color: ColorUtility.colorE8E8E8 .withValues(alpha:0.2))),
+                color: ColorUtility.colorE8E8E8.withValues(alpha: 0.2))),
       ],
     ));
   }

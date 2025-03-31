@@ -1,15 +1,113 @@
-// ignore_for_file: prefer_const_literals_to_create_immutables
+// // ignore_for_file: prefer_const_literals_to_create_immutables
 
+// import 'package:flutter/material.dart';
+// import 'package:flutter_screenutil/flutter_screenutil.dart';
+// import 'package:get/get.dart';
+// import 'package:screenshot/screenshot.dart';
+// import 'package:step_app/screens/bottomNavigation/activities/activities_controller.dart';
+// import 'package:step_app/screens/bottomNavigation/activities/activities_widget.dart';
+// import 'package:step_app/utilities/const_funtions.dart';
+// import 'package:step_app/utilities/style_utility.dart';
+// import 'package:step_app/widgets/no_data_found.dart';
+// import 'package:step_app/widgets/screenshot/screenshot_controller.dart';
+
+// class ActivitiesScreen extends StatefulWidget {
+//   const ActivitiesScreen({super.key});
+
+//   @override
+//   State<ActivitiesScreen> createState() => _ActivitiesScreenState();
+// }
+
+// class _ActivitiesScreenState extends State<ActivitiesScreen> {
+//   final ActivitiesController controller = Get.find();
+//   final ScreenShotCaptureController screenshotController = Get.find();
+
+//   @override
+//   void initState() {
+//     super.initState();
+
+//     // printDebugCustom("Total steps is ${context.read<DashBoardScreenProvider>().totalSteps}");
+
+//     // printDebugCustom('Total step: ${NavigationService.navigatorKey.currentContext?.read<DashBoardScreenProvider>().totalSteps.toString()}');
+//   }
+
+//   @override
+//   Widget build(BuildContext context) {
+//     return Scaffold(
+//       appBar: AppBar(
+//         centerTitle: true,
+//         backgroundColor: Colors.transparent,
+//         title: Text(
+//           "Activity",
+//           style: StyleUtility.soraRegularWhiteTextStyle,
+//         ),
+//         actions: [
+//           InkWell(
+//             onTap: () {
+//               screenshotController
+//                   .screenShotCapture(controller.isLoadingScreenShot);
+//             },
+//             child: const Icon(
+//               Icons.share,
+//               color: Colors.white60,
+//             ),
+//           ),
+//           sizedboxWidth(20)
+//         ],
+//       ),
+//       body: SafeArea(
+//         child: Padding(
+//             padding: EdgeInsets.symmetric(horizontal: 16.w),
+//             child: Obx(
+//               () => Stack(
+//                 children: [
+//                   Screenshot(
+//                     controller: screenshotController.screenshotController,
+//                     child: SingleChildScrollView(
+//                       child: Container(
+//                         color: Colors.black,
+//                         child: Column(
+//                           crossAxisAlignment: CrossAxisAlignment.start,
+//                           children: [
+//                             sizedboxheight(10.0),
+//                             dailyStepsDetails(controller),
+//                             sizedboxheight(20.0),
+//                             tabRowactivity(controller),
+//                             sizedboxheight(20.0),
+//                             barChart(controller),
+//                               sizedboxheight(10.0),
+//                             highestRecordList(controller)
+//                           ],
+//                         ),
+//                       ),
+//                     ),
+//                   ),
+//                   Obx(() => controller.isLoadingScreenShot.value
+//                       ? circleProgressIndCustomDialogBehv()
+//                       : Container())
+//                 ],
+//               ),
+//             )),
+//       ),
+//     );
+//   }
+// }
+
+//********************************************************   Modification Phase 3 In Activity Screen *********************************************************************/
+
+import 'package:fl_chart/fl_chart.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
-import 'package:screenshot/screenshot.dart';
 import 'package:step_app/screens/bottomNavigation/activities/activities_controller.dart';
 import 'package:step_app/screens/bottomNavigation/activities/activities_widget.dart';
+import 'package:step_app/screens/bottomNavigation/activities/fl_bar_column_chart_widget.dart';
+import 'package:step_app/utilities/color_utility.dart';
 import 'package:step_app/utilities/const_funtions.dart';
+import 'package:step_app/utilities/enum.dart';
+import 'package:step_app/utilities/image_utility.dart';
 import 'package:step_app/utilities/style_utility.dart';
 import 'package:step_app/widgets/no_data_found.dart';
-import 'package:step_app/widgets/screenshot/screenshot_controller.dart';
 
 class ActivitiesScreen extends StatefulWidget {
   const ActivitiesScreen({super.key});
@@ -20,75 +118,170 @@ class ActivitiesScreen extends StatefulWidget {
 
 class _ActivitiesScreenState extends State<ActivitiesScreen> {
   final ActivitiesController controller = Get.find();
-  final ScreenShotCaptureController screenshotController = Get.find();
-
-  @override
-  void initState() {
-    super.initState();
-
-    // printDebugCustom("Total steps is ${context.read<DashBoardScreenProvider>().totalSteps}");
-
-    // printDebugCustom('Total step: ${NavigationService.navigatorKey.currentContext?.read<DashBoardScreenProvider>().totalSteps.toString()}');
-  }
-
   @override
   Widget build(BuildContext context) {
+    String dailyMonthly =
+        controller.tabSelected.value == ActivityTab.month ? "Monthly" : "Daily";
     return Scaffold(
-      appBar: AppBar(
-        centerTitle: true,
-        backgroundColor: Colors.transparent,
-        title: Text(
-          "Activity",
-          style: StyleUtility.soraRegularWhiteTextStyle,
-        ),
-        actions: [
-          InkWell(
-            onTap: () {
-              screenshotController
-                  .screenShotCapture(controller.isLoadingScreenShot);
-            },
-            child: const Icon(
-              Icons.share,
-              color: Colors.white60,
-            ),
-          ),
-          sizedboxWidth(20)
-        ],
-      ),
-      body: SafeArea(
-        child: Padding(
-            padding: EdgeInsets.symmetric(horizontal: 16.w),
-            child: Obx(
-              () => Stack(
-                children: [
-                  Screenshot(
-                    controller: screenshotController.screenshotController,
-                    child: SingleChildScrollView(
-                      child: Container(
-                        color: Colors.black,
-                        child: Column(
-                          crossAxisAlignment: CrossAxisAlignment.start,
-                          children: [
-                            sizedboxheight(10.0),
-                            dailyStepsDetails(controller),
-                            sizedboxheight(20.0),
-                            tabRowactivity(controller),
-                            sizedboxheight(20.0),
-                            barChart(controller),
-                              sizedboxheight(10.0),
-                            highestRecordList(controller)
-                          ],
+        body: SafeArea(
+            child: Container(
+      decoration: BoxDecoration(
+          image: DecorationImage(
+              image: ExactAssetImage(ImageUtility.activityBgImg),
+              fit: BoxFit.cover)),
+      child: Padding(
+          padding: EdgeInsets.symmetric(horizontal: 16.w, vertical: 12.h),
+          child: Obx(() {
+            return Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(
+                  "Your Activity",
+                  style: StyleUtility.soraBoldFBF8FFTextStyle
+                      .copyWith(fontSize: 24.sp),
+                ),
+                SizedBox(
+                  height: 12.h,
+                ),
+                Row(
+                  children: [
+                    Expanded(
+                      child: GestureDetector(
+                        onTap: () async {
+                          await controller.onClickTab(ActivityTab.week);
+                        },
+                        child: Container(
+                          padding: EdgeInsets.all(8.0),
+                          alignment: Alignment.center,
+                          decoration: BoxDecoration(
+                            borderRadius: BorderRadius.circular(12.0),
+                            gradient:
+                                controller.tabSelected.value == ActivityTab.week
+                                    ? pinkGradient
+                                    : disableGradient,
+                          ),
+                          child: Obx(() {
+                            return Text(
+                              "Week",
+                              style: StyleUtility.soraRegularWhiteTextStyle
+                                  .copyWith(
+                                      fontSize: 14.sp,
+                                      fontWeight: FontWeight.w600,
+                                      color: controller.tabSelected.value ==
+                                              ActivityTab.week
+                                          ? ColorUtility.whiteColor
+                                          : ColorUtility
+                                              .colorDBDBDB), // Non-selected text style
+                            );
+                          }),
                         ),
                       ),
                     ),
-                  ),
-                  Obx(() => controller.isLoadingScreenShot.value
-                      ? circleProgressIndCustomDialogBehv()
-                      : Container())
-                ],
-              ),
-            )),
-      ),
-    );
+                    SizedBox(
+                      width: 10.w,
+                    ),
+                    Expanded(
+                      child: GestureDetector(
+                        onTap: () async {
+                          await controller.onClickTab(ActivityTab.month);
+                        },
+                        child: Container(
+                          padding: EdgeInsets.all(8.0),
+                          alignment: Alignment.center,
+                          decoration: BoxDecoration(
+                            borderRadius: BorderRadius.circular(12.0),
+                            gradient: controller.tabSelected.value ==
+                                    ActivityTab.month
+                                ? pinkGradient
+                                : disableGradient,
+                          ),
+                          child: Text(
+                            "Month",
+                            style: StyleUtility.soraRegularWhiteTextStyle.copyWith(
+                                fontSize: 14.sp,
+                                fontWeight: FontWeight.w600,
+                                color: controller.tabSelected.value ==
+                                        ActivityTab.month
+                                    ? ColorUtility.whiteColor
+                                    : ColorUtility
+                                        .colorDBDBDB), // Non-selected text style
+                          ),
+                        ),
+                      ),
+                    ),
+                  ],
+                ),
+                SizedBox(
+                  height: 32.h,
+                ),
+                Row(
+                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                  children: [
+                    Expanded(
+                      child: Column(
+                        children: [
+                          Row(
+                            children: [
+                              SizedBox(
+                                  height: 24.h,
+                                  width: 24.w,
+                                  child: Image.asset(ImageUtility.stepIcon)),
+                              SizedBox(width: 8.w),
+                              Text(
+                                "Steps",
+                                style: StyleUtility.soraRegularDBDBDBTextStyle
+                                    .copyWith(fontSize: 14.sp),
+                              )
+                            ],
+                          ),
+                          SizedBox(
+                            height: 8.h,
+                          ),
+                          Row(
+                            children: [
+                              SizedBox(
+                                  height: 24.h,
+                                  width: 24.w,
+                                  child: Image.asset(ImageUtility.goalIcon)),
+                              SizedBox(width: 8.w),
+                              Text(
+                                "Goal",
+                                style: StyleUtility.soraRegularDBDBDBTextStyle
+                                    .copyWith(fontSize: 14.sp),
+                              )
+                            ],
+                          )
+                        ],
+                      ),
+                    ),
+                    Expanded(
+                      child: Column(
+                        children: [
+                          Text(
+                            "${controller.activityWeekMonthModel.value.totalSteps} Steps",
+                            style: StyleUtility.soraRegularE8E8E8TextStyle
+                                .copyWith(
+                                    color: ColorUtility.colorE8E8E8,
+                                    fontWeight: FontWeight.w600,
+                                    fontSize: 18.sp),
+                          ),
+                          SizedBox(
+                            height: 8.h,
+                          ),
+                          Text(
+                            "${controller.activityWeekMonthModel.value.totalGoal} Steps",
+                            style: StyleUtility.soraRegularE8E8E8TextStyle
+                                .copyWith(fontSize: 14.sp),
+                          )
+                        ],
+                      ),
+                    )
+                  ],
+                ),
+                barChart(controller)
+              ],
+            );
+          })),
+    )));
   }
 }
