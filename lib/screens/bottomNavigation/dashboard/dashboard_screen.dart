@@ -274,11 +274,6 @@
 //   }
 // }
 
-
-
-
-
-
 // ignore_for_file: prefer_const_literals_to_create_immutables, prefer_const_constructors, use_build_context_synchronously
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
@@ -307,7 +302,7 @@ import 'package:step_app/widgets/no_data_found.dart';
 import 'dashboard_controller.dart';
 
 DashBoardScreenProvider dashBoardScreenProviderGlobal =
-DashBoardScreenProvider();
+    DashBoardScreenProvider();
 
 class DashBoardScreen extends StatefulWidget {
   const DashBoardScreen({super.key});
@@ -344,163 +339,197 @@ class _DashBoardScreenState extends State<DashBoardScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-     // backgroundColor: ColorUtility.color0E0E0F,
-      backgroundColor: Colors.black,
-        body: SingleChildScrollView(
-          physics: NeverScrollableScrollPhysics(),
-          child: Container(
-              width: getWidth(),
-              height: getHeight(),
-              // decoration: BoxDecoration(
-              //     image: DecorationImage(
-              //         image: ExactAssetImage(
-              //           ImageUtility.dashboardBg,
-              //         ),
-              //         fit: BoxFit.cover)),
-              child: SafeArea(
-                child: Padding(
-                  padding: EdgeInsets.symmetric(horizontal: 16.w),
-                  child: Column(
-                    children: [
-                      sizedboxheight(15),
-                      DashboardAppBar(
-                          userController: userController,
-                          dashboardController: dashboardController,
-                          editProfileController: editProfileController),
-                      Expanded(
-                        child: Consumer<DashBoardScreenProvider>(
-                            builder: (context, provider, child) {
-                              return provider.isLoading == true
-                                  ? Center(
-                                child: circleProgressIndCustom(),
-                              )
-                                  : (provider.dashboardDataModel?.data?.isBlank ?? true)
-                                  ? noDataFound(text: 'No Data Found')
-                                  : Column(
-                                mainAxisAlignment:
-                                MainAxisAlignment.center,
-                                children: [
-                                  StepProgressWidget(provider),
-                                  SizedBox(
-                                  //  height: 34.h,
-                                    height: 55.h,
-                                  ),
-                                  TimerWidget(provider),
-                                  SizedBox(
-                                    height: 34.h,
-                                  ),
-                                  GFProgressBar(
-                                    padding: EdgeInsets.only(
-                                        right: 45.w, left: 45.w),
-                                    percentage: provider
-                                        .valueForHorizontalProgress,
-                                    fromRightToLeft: false,
-                                    lineHeight: 7.0,
-                                    // circleWidth: 7.0,
-                                    onProgressChanged: (val) {},
-                                    radius: 180,
-                                    type: GFProgressType.linear,
-                                    backgroundColor: ColorUtility.color434343,
-                                    linearGradient: LinearGradient(
-                                      colors:
-                                      ColorUtility.blueGradientColor,
-                                      // begin:
-                                    ),
-                                  ),
-                                  SizedBox(
-                                    height: 10.h,
-                                  ),
-                                  Padding(
-                                    padding: const EdgeInsets.only(
-                                        right: 45.0),
-                                    child: Align(
-                                      alignment: Alignment.centerRight,
-                                      child: Text(
-                                        "6 Hours",
-                                        // "${provider.walkHours} Hours",
-                                        style: StyleUtility
-                                            .ts14white400Soro
-                                            .copyWith(
-                                            color: ColorUtility
-                                                .colorE8E8E8),
+         backgroundColor: ColorUtility.color0E0E0F,
+      //  backgroundColor: Colors.black,
+        body: Container(
+            width: getWidth(),
+            height: getHeight(),
+            // decoration: BoxDecoration(
+            //     image: DecorationImage(
+            //         image: ExactAssetImage(
+            //           ImageUtility.dashboardBg,
+            //         ),
+            //         fit: BoxFit.cover)),
+            child: SafeArea(
+              child: Column(
+                children: [
+                  sizedboxheight(15),
+                  Padding(
+                    padding:  EdgeInsets.only(left: 16.w,right: 16.w),
+                    child: DashboardAppBar(
+                        userController: userController,
+                        dashboardController: dashboardController,
+                        editProfileController: editProfileController),
+                  ),
+
+                  Expanded(
+                    child: Consumer<DashBoardScreenProvider>(
+                        builder: (context, provider, child) {
+                      return provider.isLoading == true
+                          ? Center(
+                              child: circleProgressIndCustom(),
+                            )
+                          : (provider.dashboardDataModel?.data?.isBlank ??
+                                  true)
+                              ? noDataFound(text: 'No Data Found')
+                              : Stack(
+                                  children: [
+
+                                    Container(
+                                      alignment: Alignment.bottomCenter,
+                                      child: Image.asset(
+                                        ImageUtility.dashboardFooterBg,
+                                        width: double.infinity,
+                                        height: 139.h,
+                                        fit: BoxFit.fill,
                                       ),
                                     ),
-                                  ),
-                                  SizedBox(
-                                    height: 24.h,
-                                  ),
-                                  provider.isWalking == false &&
-                                      provider.startButtonShow == true
-                                      ? CustomButton(
-                                      onTap: () async {
-                                        Preference.set10KStepSync(
-                                            false);
-                                        startWalkConfirm(
-                                            onYes: (value) async {
-                                              if (provider
-                                                  .getTotalWalKedTime() <
-                                                  provider
-                                                      .totalWalkMinuteForUserAdminSide) {
-                                                // for 6 hour
 
-                                                if (await provider
-                                                    .checkPermission() ==
-                                                    true) {
-                                                  provider
-                                                      .initPlatformState();
+                                    Container(
+                                      alignment: Alignment.bottomCenter,
+                                      child: Image.asset(
+                                        ImageUtility.dashboardFooterGif,
+                                        width: double.infinity,
+                                        height: 139.h,
 
-                                                  CommonMethod
-                                                      .showLoadingDialog(
-                                                      context);
+                                        fit: BoxFit.fill,
+                                      ),
+                                    ),
 
-                                                  provider
-                                                      .onStartButtonClick(
-                                                      onSuccess:
-                                                          (msg) async {
-                                                        Navigator.pop(
-                                                            context);
 
-                                                        // printDebugCustom(
-                                                        //     "Total step when call ${provider.totalSteps}");
+                                    Column(
+                                      mainAxisAlignment: MainAxisAlignment.center,
+                                      children: [
+                                        StepProgressWidget(provider),
+                                        SizedBox(
+                                          //  height: 34.h,
+                                          height: 55.h,
+                                        ),
+                                        TimerWidget(provider),
+                                        SizedBox(
+                                          height: 34.h,
+                                        ),
+                                        GFProgressBar(
+                                          padding: EdgeInsets.only(
+                                              right: 61.w, left: 61.w),
+                                          percentage: provider
+                                              .valueForHorizontalProgress,
+                                          fromRightToLeft: false,
+                                          lineHeight: 7.0,
+                                          // circleWidth: 7.0,
+                                          onProgressChanged: (val) {},
+                                          radius: 180,
+                                          type: GFProgressType.linear,
+                                          backgroundColor:
+                                              ColorUtility.color434343,
+                                          linearGradient: LinearGradient(
+                                            colors: ColorUtility
+                                                .blueGradientColor,
+                                            // begin:
+                                          ),
+                                        ),
+                                        SizedBox(
+                                          height: 10.h,
+                                        ),
+                                        Padding(
+                                          padding: const EdgeInsets.only(
+                                              right: 61.0),
+                                          child: Align(
+                                            alignment: Alignment.centerRight,
+                                            child: Text(
+                                              "6 Hours",
+                                              // "${provider.walkHours} Hours",
+                                              style: StyleUtility
+                                                  .ts14white400Soro
+                                                  .copyWith(
+                                                      color: ColorUtility
+                                                          .colorE8E8E8),
+                                            ),
+                                          ),
+                                        ),
+                                        SizedBox(
+                                          height: 24.h,
+                                        ),
+                                        provider.isWalking == false &&
+                                                provider.startButtonShow ==
+                                                    true
+                                            ? Padding(
+                                              padding:  EdgeInsets.only(left: 16.w,right: 16.w),
+                                              child: CustomButton(
+                                                  onTap: () async {
+                                                    Preference.set10KStepSync(
+                                                        false);
+                                                    startWalkConfirm(
+                                                        onYes: (value) async {
+                                                      if (provider
+                                                              .getTotalWalKedTime() <
+                                                          provider
+                                                              .totalWalkMinuteForUserAdminSide) {
+                                                        // for 6 hour
 
-                                                        //Already add in provider
-                                                      }, onFailure: (msg) {
-                                                    Navigator.pop(
-                                                        context);
-                                                  });
-                                                } else {
-                                                  AppNotifier
-                                                      .showErrorSnackBar(
-                                                      message:
-                                                      AppStrings.toastGoToYourAppSettingandAllowPhysicalActivityPermissionToStartWalk);
-                                                  // showToast(
-                                                  //     "Go to Your App Setting and allow physical activity permission to start walk.");
-                                                }
+                                                        if (await provider
+                                                                .checkPermission() ==
+                                                            true) {
+                                                          provider
+                                                              .initPlatformState();
 
-                                                setState(() {});
-                                              } else {
-                                                AppNotifier.showErrorSnackBar(
-                                                    message:
-                                                    AppStrings.toastNowYouCantBegintheWalktheTimeisOverforToday);
-                                                // showToast(
-                                                //     "Now, you can't begin the walk; the time is over for today.");
-                                              }
-                                            });
-                                      },
-                                      buttonText: AppStrings.buttonStart)
-                                      : const SizedBox(),
-                                  SizedBox(
-                                    height: 54.h,
-                                  ),
-                                ],
-                              );
-                            }),
-                      ),
-                    ],
+                                                          CommonMethod
+                                                              .showLoadingDialog(
+                                                                  context);
+
+                                                          provider
+                                                              .onStartButtonClick(
+                                                                  onSuccess:
+                                                                      (msg) async {
+                                                            Navigator.pop(
+                                                                context);
+
+                                                            // printDebugCustom(
+                                                            //     "Total step when call ${provider.totalSteps}");
+
+                                                            //Already add in provider
+                                                          }, onFailure: (msg) {
+                                                            Navigator.pop(
+                                                                context);
+                                                          });
+                                                        } else {
+                                                          AppNotifier.showErrorSnackBar(
+                                                              message: AppStrings
+                                                                  .toastGoToYourAppSettingandAllowPhysicalActivityPermissionToStartWalk);
+                                                          // showToast(
+                                                          //     "Go to Your App Setting and allow physical activity permission to start walk.");
+                                                        }
+
+                                                        setState(() {});
+                                                      } else {
+                                                        AppNotifier.showErrorSnackBar(
+                                                            message: AppStrings
+                                                                .toastNowYouCantBegintheWalktheTimeisOverforToday);
+                                                        // showToast(
+                                                        //     "Now, you can't begin the walk; the time is over for today.");
+                                                      }
+                                                    });
+                                                  },
+                                                  buttonText:
+                                                      AppStrings.buttonStart),
+                                            )
+                                            : const SizedBox(),
+                                        SizedBox(
+                                        //  height: 54.h,
+                                          height: 20.h,
+                                        ),
+                                      ],
+                                    ),
+
+
+
+                                  ],
+                                );
+                    }),
                   ),
-                ),
-              )),
-        ));
+                ],
+              ),
+            )));
   }
 
   Future<void> startWalkConfirm({required ValueChanged<String> onYes}) async {
@@ -512,7 +541,7 @@ class _DashBoardScreenState extends State<DashBoardScreen> {
           titlePadding: EdgeInsets.all(22.h).copyWith(bottom: 5.h),
           contentPadding: EdgeInsets.all(16.h),
           shape:
-          RoundedRectangleBorder(borderRadius: borderRadiuscircular(8.r)),
+              RoundedRectangleBorder(borderRadius: borderRadiuscircular(8.r)),
           content: SizedBox(
             width: double.infinity,
             child: Row(
@@ -557,6 +586,3 @@ class _DashBoardScreenState extends State<DashBoardScreen> {
     );
   }
 }
-
-
-

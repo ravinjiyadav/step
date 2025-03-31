@@ -94,6 +94,7 @@ class ImageUtility {
   static String staticsBgImg = 'assets/images/statics_bg_img.png';
   static String stakingImg = 'assets/images/staking_img.png';
   static String stakingGradientImg = 'assets/images/staking_gradient.png';
+  static const String dashboardFooterBg = 'assets/images/dashboard_footer_bg_img.png';
 
 ////icons
   static const String notificationIcon = 'assets/icons/notification_icon.png';
@@ -102,4 +103,9 @@ class ImageUtility {
   static const String greenUpwardIcon = 'assets/icons/green_upward_icon.png';
   static const String stakeIcon = 'assets/icons/stake_icon.png';
   static const String walletIconWithBg = 'assets/icons/wallet_icon_with_bg.png';
+
+  //Gif
+
+  static const String dashboardFooterGif = 'assets/images/dashboard_footer.gif';
+
 }
