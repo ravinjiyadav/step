@@ -119,4 +119,10 @@ class StyleUtility {
       fontWeight: FontWeight.w400,
       fontSize: 14.sp,
       color: ColorUtility.colorFBF8FF);
+
+  static TextStyle soraRegularE8E8E8TextStyle = GoogleFonts.sora(
+      color: ColorUtility.colorE8E8E8);
+
+
+
 }
