@@ -85,8 +85,10 @@ class ImageUtility {
   static const String changePasswordIcon = 'assets/icons/ChangePassword.png';
   static const String ratingIcon = 'assets/icons/rating_icon.png';
   static const String appGuideIcon = 'assets/icons/app_guide_icon.png';
-  static const String myAccountIcon = 'assets/icons/my_account_icon.png';
+  static const String myEarningIcon = 'assets/icons/my_earning_icon.png';
   static const String myProfileIcon = 'assets/icons/my_profile_icon.png';
+  static const String myAccountIcon = 'assets/icons/my_account_icon.png';
+  static const String leaderboardIcon = 'assets/icons/leaderboard_icon.png';
 
   // phase 2 images
   static const String signUplatestBg = 'assets/images/sign_up_bg.png';

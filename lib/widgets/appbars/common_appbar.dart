@@ -12,6 +12,7 @@ import '../../utilities/style_utility.dart';
 AppBar appbarOnlyTitleCenter(String titleText,
     {bool centerTitle = true, bool isBackBtnShow = false}) {
   return AppBar(
+    elevation: 0,
     centerTitle: centerTitle,
     backgroundColor: Colors.transparent,
     leading: !isBackBtnShow

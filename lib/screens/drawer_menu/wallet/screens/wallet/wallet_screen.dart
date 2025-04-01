@@ -40,7 +40,6 @@ class _WalletScreenState extends State<WalletScreen> {
 
     controller.refreshPage();
 
-
     scrollController.addListener(() {
       if (scrollController.position.pixels ==
               scrollController.position.maxScrollExtent &&
@@ -68,10 +67,9 @@ class _WalletScreenState extends State<WalletScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      //  appBar: appbarOnlyTitleCenter("Wallet",
-         //   centerTitle: false, isBackBtnShow: true),
+        //  appBar: appbarOnlyTitleCenter("Wallet",
+        //   centerTitle: false, isBackBtnShow: true),
         appBar: appbarOnlyTitleCenter("Wallet"),
-
         body: SafeArea(
             child: Stack(
           children: [
@@ -81,28 +79,29 @@ class _WalletScreenState extends State<WalletScreen> {
                   : SingleChildScrollView(
                       controller: scrollController,
                       child: Padding(
-                          padding: EdgeInsets.all(8.w),
+                          padding: EdgeInsets.all(16.w),
                           child: Column(
                               crossAxisAlignment: CrossAxisAlignment.start,
                               children: [
                                 sizedboxheight(10),
                                 WalletView(controller: controller),
-
                                 sizedboxheight(24.h),
                                 StaticsListView(controller: controller),
                                 sizedboxheight(25),
-
                                 Text(
                                   "Terms & Conditions ",
                                   textAlign: TextAlign.center,
-                                  style: StyleUtility.soraRegularWhiteTextStyle.copyWith(
-                                      fontSize: TextSizeUtility.textSize14.sp,
-                                      ),
+                                  style: StyleUtility.soraRegularWhiteTextStyle
+                                      .copyWith(
+                                    fontSize: TextSizeUtility.textSize14.sp,
+                                  ),
                                 ),
                                 sizedboxheight(10),
-                                Text(controller.walletStatisticsMap.value.termsCondition,
-                                  style: StyleUtility.ts12white400Soro
-                                      .copyWith(color: ColorUtility.color999999),
+                                Text(
+                                  controller
+                                      .walletStatisticsMap.value.termsCondition,
+                                  style: StyleUtility.ts12white400Soro.copyWith(
+                                      color: ColorUtility.color999999),
                                 ),
                                 sizedboxheight(25.h),
                                 WalletTabView(

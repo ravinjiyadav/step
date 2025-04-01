@@ -43,218 +43,219 @@ class _DrawerMenuScreenState extends State<DrawerMenuScreen> {
         children: [
           Stack(children: [
             Container(
-              height: 700.h,
-              child: SingleChildScrollView(
-                child: Column(
-                  children: [
-                    CustomExpansionTile(
-                        expandedItem: _expanded,
-                        leading: Image.asset(ImageUtility.myAccountIcon,
-                            width: 22.w, height: 22.h),
-                        key: Key('1'),
-                        title: Text(
-                          "My Earnings",
-                          style: StyleUtility.soraRegular2F3034TextStyle.copyWith(
-                              fontSize: TextSizeUtility.textSize16.sp,
-                              color: ColorUtility.whiteColor),
-                        ),
-                        children: [
-                          DrawerTileWidget(
-                            title: "Step Reward",
-                            image: ImageUtility.stepRewardIcon,
-                            onTap: () {
-                              Routes.stepRewardHistory();
-                            },
-                          ),
-                          DrawerTileWidget(
-                            title: "Referral Reward",
-                            image: ImageUtility.referIcon,
-                            onTap: () {
-                              Routes.referralSystemScreen();
-                            },
-                          ),
-                          DrawerTileWidget(
-                            title: "Community Reward",
-                            image: ImageUtility.matchingBonusIcon,
-                            onTap: () {
-                              Routes.communityRewardScreen();
-                            },
-                          ),
-                          DrawerTileWidget(
-                            title: "Walkers Loyalty Reward",
-                            image: ImageUtility.walkersLoyaltyProgram,
-                            onTap: () {
-                              Routes.rewardLevelShow();
-                            },
-                          ),
-                        ]),
-                    CustomExpansionTile(
+              alignment: Alignment.bottomCenter,
+              child: SizedBox(
+                height: 200.h,
+                child: Image.asset(
+                  ImageUtility.commonFooterBgImg,
+                  fit: BoxFit.fill,
+                ),
+              ),
+            ),
+            SingleChildScrollView(
+              child: Column(
+                children: [
+                  CustomExpansionTile(
                       expandedItem: _expanded,
-                      leading: Image.asset(ImageUtility.myProfileIcon,
-                          width: 22.w, height: 22.h),
-                      key: Key('2'),
-                      title: Text("My Account",
-                          style: StyleUtility.soraRegular2F3034TextStyle.copyWith(
-                              fontSize: TextSizeUtility.textSize16.sp,
-                              color: ColorUtility.whiteColor)),
-                      children: [
-                        DrawerTileWidget(
-                          title: "My Profile",
-                          image: ImageUtility.profileIcon,
-                          onTap: () {
-                            Routes.editProfileScreen();
-                          },
-                        ),
-                        DrawerTileWidget(
-                          title: "Change Password",
-                          image: ImageUtility.changePasswordIcon,
-                          onTap: () {
-                            Routes.changePasswordScreen();
-                          },
-                        ),
-                        DrawerTileWidget(
-                          title: "Delete Account Request",
-                          image: ImageUtility.deleteRequestIcon,
-                          onTap: () {
-                            controller.deleteAccountApi();
-                          },
-                        ),
-                      ],
-                    ),
-                    // DrawerTileWidget(
-                    //   title: "Wallet",
-                    //   image: ImageUtility.walletIcon,
-                    //   onTap: () {
-                    //     // final UserController userController = Get.find();
-                    //     // if (userController.userData.value.bnbAddress == "") {
-                    //     //   CommonDialogs.connectWalletDialog(onConnect: () {
-                    //     //     controller.connectWalletBtnClick();
-                    //     //   });
-                    //     //   return;
-                    //     // }else{
-                    //     //   Routes.walletScreen();
-                    //     // }
-                    //     Routes.walletScreen();
-                    //   },
-                    // ),
-                
-                    DrawerTileWidget(
-                      title: "Staking",
-                      image: ImageUtility.stakeIcon,
-                      onTap: () {
-                        Routes.stakingScreen();
-                      },
-                    ),
-                    DrawerTileWidget(
-                      title: deviceTypeIsIos() ? "My Bucket" : "My Subscription",
-                      image: ImageUtility.mysubscriptionIcon,
-                      onTap: () {
-                        Routes.subscription();
-                      },
-                    ),
-                
-                    DrawerTileWidget(
-                      title: "Leaderboard",
-                      image: ImageUtility.selectLeaderboardIcon,
-                      onTap: () {
-                        Routes.leaderBoardScreen();
-                      },
-                    ),
-                    DrawerTileWidget(
-                      title: "Events",
-                      image: ImageUtility.eventsIcon,
-                      onTap: () {
-                        Routes.eventScreen();
-                      },
-                    ),
-                    DrawerTileWidget(
-                      title: "Help & Support",
-                      image: ImageUtility.helpSupportIcon,
-                      onTap: () {
-                        // Routes.ticketRaiseScreen();
-                
-                        controller.helpSupportClick();
-                      },
-                    ),
-                    DrawerTileWidget(
-                      title: "Rating & Review",
-                      image: ImageUtility.ratingIcon,
-                      onTap: () {
-                        showdialogForRedirectingAppStorePlayStore(controller);
-                      },
-                    ),
-                    deviceTypeIsIos()
-                        ? Container()
-                        : DrawerTileWidget(
-                            title: "Forecast",
-                            image: ImageUtility.forecastIcon,
-                            onTap: () {
-                              Routes.forecast();
-                            },
-                          ),
-                    CustomExpansionTile(
-                      expandedItem: _expanded,
-                      leading: Image.asset(ImageUtility.appGuideIcon,
-                          width: 22.w, height: 22.h),
-                      key: Key('3'),
+                      leading: Image.asset(ImageUtility.myEarningIcon,
+                          width: 32.w, height: 32.h),
+                      key: Key('1'),
                       title: Text(
-                        "App Guide",
+                        "My Earnings",
                         style: StyleUtility.soraRegular2F3034TextStyle.copyWith(
                             fontSize: TextSizeUtility.textSize16.sp,
                             color: ColorUtility.whiteColor),
                       ),
                       children: [
                         DrawerTileWidget(
-                          title: "How it works",
-                          image: ImageUtility.howToStartIcon,
+                          title: "Step Reward",
+                          image: ImageUtility.stepRewardIcon,
                           onTap: () {
-                            Routes.howItWorkScreen();
+                            Routes.stepRewardHistory();
                           },
                         ),
                         DrawerTileWidget(
-                          title: "Terms & Conditions",
-                          image: ImageUtility.termConditionIcon,
+                          title: "Referral Reward",
+                          image: ImageUtility.referIcon,
                           onTap: () {
-                            Routes.termConditionWebViewScreen();
+                            Routes.referralSystemScreen();
                           },
                         ),
                         DrawerTileWidget(
-                          title: "Privacy Policy",
-                          image: ImageUtility.privacyPolicyIcon,
+                          title: "Community Reward",
+                          image: ImageUtility.matchingBonusIcon,
                           onTap: () {
-                            Routes.privacyPolicyWebViewScreen();
+                            Routes.communityRewardScreen();
                           },
                         ),
                         DrawerTileWidget(
-                          title: "FAQs",
-                          image: ImageUtility.faqIcon,
+                          title: "Walkers Loyalty Reward",
+                          image: ImageUtility.walkersLoyaltyProgram,
                           onTap: () {
-                            Routes.faqScreen();
+                            Routes.rewardLevelShow();
                           },
                         ),
-                      ],
+                      ]),
+                  CustomExpansionTile(
+                    expandedItem: _expanded,
+                    leading: Image.asset(ImageUtility.myAccountIcon,
+                        width: 32.w, height: 32.h),
+                    key: Key('2'),
+                    title: Text("My Account",
+                        style: StyleUtility.soraRegular2F3034TextStyle.copyWith(
+                            fontSize: TextSizeUtility.textSize16.sp,
+                            color: ColorUtility.whiteColor)),
+                    children: [
+                      DrawerTileWidget(
+                        title: "My Profile",
+                        image: ImageUtility.myProfileIcon,
+                        onTap: () {
+                          Routes.editProfileScreen();
+                        },
+                      ),
+                      DrawerTileWidget(
+                        title: "Change Password",
+                        image: ImageUtility.changePasswordIcon,
+                        onTap: () {
+                          Routes.changePasswordScreen();
+                        },
+                      ),
+                      DrawerTileWidget(
+                        title: "Delete Account Request",
+                        image: ImageUtility.deleteRequestIcon,
+                        onTap: () {
+                          controller.deleteAccountApi();
+                        },
+                      ),
+                    ],
+                  ),
+                  // DrawerTileWidget(
+                  //   title: "Wallet",
+                  //   image: ImageUtility.walletIcon,
+                  //   onTap: () {
+                  //     // final UserController userController = Get.find();
+                  //     // if (userController.userData.value.bnbAddress == "") {
+                  //     //   CommonDialogs.connectWalletDialog(onConnect: () {
+                  //     //     controller.connectWalletBtnClick();
+                  //     //   });
+                  //     //   return;
+                  //     // }else{
+                  //     //   Routes.walletScreen();
+                  //     // }
+                  //     Routes.walletScreen();
+                  //   },
+                  // ),
+
+                  DrawerTileWidget(
+                    title: "Staking",
+                    image: ImageUtility.stakeIcon,
+                    onTap: () {
+                      Routes.stakingScreen();
+                    },
+                  ),
+                  DrawerTileWidget(
+                    title: deviceTypeIsIos() ? "My Bucket" : "My Subscription",
+                    image: ImageUtility.mysubscriptionIcon,
+                    onTap: () {
+                      Routes.subscription();
+                    },
+                  ),
+
+                  DrawerTileWidget(
+                    title: "Leaderboard",
+                    image: ImageUtility.leaderboardIcon,
+                    onTap: () {
+                      Routes.leaderBoardScreen();
+                    },
+                  ),
+                  DrawerTileWidget(
+                    title: "Events",
+                    image: ImageUtility.eventsIcon,
+                    onTap: () {
+                      Routes.eventScreen();
+                    },
+                  ),
+                  DrawerTileWidget(
+                    title: "Help & Support",
+                    image: ImageUtility.helpSupportIcon,
+                    onTap: () {
+                      // Routes.ticketRaiseScreen();
+
+                      controller.helpSupportClick();
+                    },
+                  ),
+                  DrawerTileWidget(
+                    title: "Rating & Review",
+                    image: ImageUtility.ratingIcon,
+                    onTap: () {
+                      showdialogForRedirectingAppStorePlayStore(controller);
+                    },
+                  ),
+                  deviceTypeIsIos()
+                      ? Container()
+                      : DrawerTileWidget(
+                          title: "Forecast",
+                          image: ImageUtility.forecastIcon,
+                          onTap: () {
+                            Routes.forecast();
+                          },
+                        ),
+                  CustomExpansionTile(
+                    expandedItem: _expanded,
+                    leading: Image.asset(
+                      ImageUtility.appGuideIcon,
+                      width: 32.w,
+                      height: 32.h,
                     ),
-                    DrawerTileWidget(
-                      title: "Logout",
-                      image: ImageUtility.logOutIcon,
-                      onTap: () async {
-                        //  InAppReviewHandler.showInAppReview();
-                        await CommonMethod.logoutApp(context);
-                      },
+                    key: Key('3'),
+                    title: Text(
+                      "App Guide",
+                      style: StyleUtility.soraRegular2F3034TextStyle.copyWith(
+                          fontSize: TextSizeUtility.textSize16.sp,
+                          color: ColorUtility.whiteColor),
                     ),
-                    SizedBox(height: 35.h),
-                  ],
-                ),
-              ),
-            ),
-            SizedBox(
-              height: 10.h,
-            ),
-            Positioned(
-              bottom: -1,
-              child: SizedBox(
-                height: 200.h,
-                child: Image.asset(ImageUtility.commonFooterBgImg),
+                    children: [
+                      DrawerTileWidget(
+                        title: "How it works",
+                        image: ImageUtility.howToStartIcon,
+                        onTap: () {
+                          Routes.howItWorkScreen();
+                        },
+                      ),
+                      DrawerTileWidget(
+                        title: "Terms & Conditions",
+                        image: ImageUtility.termConditionIcon,
+                        onTap: () {
+                          Routes.termConditionWebViewScreen();
+                        },
+                      ),
+                      DrawerTileWidget(
+                        title: "Privacy Policy",
+                        image: ImageUtility.privacyPolicyIcon,
+                        onTap: () {
+                          Routes.privacyPolicyWebViewScreen();
+                        },
+                      ),
+                      DrawerTileWidget(
+                        title: "FAQs",
+                        image: ImageUtility.faqIcon,
+                        onTap: () {
+                          Routes.faqScreen();
+                        },
+                      ),
+                    ],
+                  ),
+                  DrawerTileWidget(
+                    title: "Logout",
+                    image: ImageUtility.logOutIcon,
+                    onTap: () async {
+                      //  InAppReviewHandler.showInAppReview();
+                      await CommonMethod.logoutApp(context);
+                    },
+                    showArrowIcon: false,
+                  ),
+                  SizedBox(height: 150.h),
+                ],
               ),
             ),
           ]),

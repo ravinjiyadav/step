@@ -27,10 +27,14 @@ class CustomExpansionTile extends StatefulWidget {
   _CustomExpansionTileState createState() => _CustomExpansionTileState();
 }
 
-class _CustomExpansionTileState extends State<CustomExpansionTile> with SingleTickerProviderStateMixin {
-  static final Animatable<double> _easeOutTween = CurveTween(curve: Curves.easeOut);
-  static final Animatable<double> _easeInTween = CurveTween(curve: Curves.easeIn);
-  static final Animatable<double> _halfTween = Tween<double>(begin: 0.0, end: 0.5);
+class _CustomExpansionTileState extends State<CustomExpansionTile>
+    with SingleTickerProviderStateMixin {
+  static final Animatable<double> _easeOutTween =
+      CurveTween(curve: Curves.easeOut);
+  static final Animatable<double> _easeInTween =
+      CurveTween(curve: Curves.easeIn);
+  static final Animatable<double> _halfTween =
+      Tween<double>(begin: 0.0, end: 0.5);
 
   final ColorTween _borderColorTween = ColorTween();
   final ColorTween _headerColorTween = ColorTween();
@@ -56,7 +60,8 @@ class _CustomExpansionTileState extends State<CustomExpansionTile> with SingleTi
     _borderColor = _controller.drive(_borderColorTween.chain(_easeOutTween));
     _headerColor = _controller.drive(_headerColorTween.chain(_easeInTween));
     _iconColor = _controller.drive(_iconColorTween.chain(_easeInTween));
-    _backgroundColor = _controller.drive(_backgroundColorTween.chain(_easeOutTween));
+    _backgroundColor =
+        _controller.drive(_backgroundColorTween.chain(_easeOutTween));
 
     _isExpanded = widget.expandedItem.value == widget.key;
     if (_isExpanded) _controller.value = 1.0;
@@ -115,11 +120,14 @@ class _CustomExpansionTileState extends State<CustomExpansionTile> with SingleTi
               onTap: _handleTap,
               leading: widget.leading,
               title: widget.title,
-              contentPadding: EdgeInsets.symmetric(horizontal: 30.w),
+              contentPadding: EdgeInsets.symmetric(horizontal: 16.w),
               trailing: widget.trailing ??
                   RotationTransition(
                     turns: _iconTurns,
-                    child: const Icon(Icons.expand_more,color: Colors.grey,),
+                    child: const Icon(
+                      Icons.expand_more,
+                      color: Colors.grey,
+                    ),
                   ),
             ),
           ),
@@ -151,7 +159,7 @@ class _CustomExpansionTileState extends State<CustomExpansionTile> with SingleTi
   @override
   Widget build(BuildContext context) {
     final bool closed = !_isExpanded && _controller.isDismissed;
-  return AnimatedBuilder(
+    return AnimatedBuilder(
       animation: _controller.view,
       builder: _buildChildren,
       child: closed ? null : Column(children: widget.children),
