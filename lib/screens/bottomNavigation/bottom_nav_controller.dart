@@ -17,6 +17,7 @@ import 'package:step_app/utilities/const_funtions.dart';
 import 'package:step_app/widgets/dialogs.dart';
 import 'forecast/forecast_controller.dart';
 import 'forecast/forecast_screen.dart';
+import 'nft_box/nft_box_screen.dart';
 
 class BottomNavBarController extends GetxController {
   BottomNavBarController() {
@@ -30,7 +31,8 @@ class BottomNavBarController extends GetxController {
     WalletScreen(),
     deviceTypeIsIos()
         ? ForecastScreen(isComeFromBottomNavBar: true)
-        : NftPackagesScreen() //  ios -- android
+      //  : NftPackagesScreen() //  ios -- android
+        : NftBoxScreen() //  ios -- android
   ].obs;
 
   onitemtap(index) {

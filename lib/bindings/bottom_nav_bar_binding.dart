@@ -21,8 +21,7 @@ class BottomNavBarBindings implements Bindings {
     Get.lazyPut(() => DashboardController());
     Get.lazyPut(() => ActivitiesController());
     Get.lazyPut(() => ScreenShotCaptureController());
-  //  Get.lazyPut(() => LeaderBoardController());
-    Get.lazyPut(() => NftPackagesController());
+  //  Get.lazyPut(() => NftPackagesController());
     Get.lazyPut(() => ForecastController());
     Get.lazyPut(() => EditProfileController());
 
