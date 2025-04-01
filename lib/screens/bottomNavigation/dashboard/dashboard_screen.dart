@@ -297,6 +297,7 @@ import 'package:step_app/utilities/const_funtions.dart';
 import 'package:step_app/utilities/image_utility.dart';
 import 'package:step_app/utilities/shared_preference.dart';
 import 'package:step_app/utilities/style_utility.dart';
+import 'package:step_app/utilities/text_size_utility.dart';
 import 'package:step_app/widgets/buttons/button.dart';
 import 'package:step_app/widgets/buttons/custom_button.dart';
 import 'package:step_app/widgets/no_data_found.dart';
@@ -330,7 +331,7 @@ class _DashBoardScreenState extends State<DashBoardScreen> {
     // dashboardController.getLdpTwoQualifireDataApi();
 
     //Notification module APi
-  //  dashboardController.getNotificationCount();
+    //  dashboardController.getNotificationCount();
   }
 
   final EditProfileController editProfileController = Get.find();
@@ -394,10 +395,6 @@ class _DashBoardScreenState extends State<DashBoardScreen> {
                                         fit: BoxFit.fill,
                                       ),
                                     ),
-
-
-
-
                                     Column(
                                       mainAxisAlignment:
                                           MainAxisAlignment.center,
@@ -405,7 +402,16 @@ class _DashBoardScreenState extends State<DashBoardScreen> {
                                         StepProgressWidget(provider),
                                         SizedBox(
                                           //  height: 34.h,
-                                          height: 55.h,
+                                          height: 36.h,
+                                        ),
+                                        Text(
+                                          CommonMethod.getDate(DateTime.now()),
+                                          // DateTime.now().toString(),
+                                          style: StyleUtility
+                                              .soraRegularFFFFFTextStyle
+                                              .copyWith(
+                                                  fontSize: TextSizeUtility
+                                                      .textSize10.sp),
                                         ),
                                         TimerWidget(provider),
                                         SizedBox(

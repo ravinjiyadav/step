@@ -27,6 +27,7 @@ class StepProgressWidget extends StatelessWidget {
           alignment: Alignment.bottomCenter,
           child: Image.asset(
             ImageUtility.dashboardBgGif,
+            height: 351.h,
 
             fit: BoxFit.fill,
           ),

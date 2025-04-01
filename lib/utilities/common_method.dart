@@ -78,6 +78,10 @@ class CommonMethod {
     return formattedDateTime;
   }
 
+  static String getDate(DateTime date) {
+    return DateFormat('d - MMMM - yyyy').format(date);
+  }
+
   static int getEpochTime(DateTime date) {
     DateTime dateTime = DateTime.now();
 
