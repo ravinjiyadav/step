@@ -38,11 +38,11 @@ class DrawerTileWidget extends StatelessWidget {
             child: Row(
               children: [
                 SizedBox(
-                  width: 22.w,
-                  height: 22.w,
+                  width: 25.w,
+                  height: 25.h,
                   child: Image.asset(
                     image,
-                    fit: BoxFit.contain,
+                    fit: BoxFit.cover,
                   ),
                 ),
                 SizedBox(width: 15.w),
