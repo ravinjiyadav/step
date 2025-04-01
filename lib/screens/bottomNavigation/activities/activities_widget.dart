@@ -513,8 +513,8 @@ Widget highestRecordList(ActivitiesController controller) {
             controller.tabSelected.value == ActivityTab.week
                 ? "Highest single week record"
                 : "Highest single month record",
-            style: StyleUtility.ts12white400Soro
-                .copyWith(color: ColorUtility.color999999),
+            style: StyleUtility.soraSemiBoldFFFFFTextStyle
+                .copyWith(color: ColorUtility.colorE8E8E8, fontSize: 14.sp),
           ),
           sizedboxheight(15),
           staticsDetailWidget(
@@ -535,7 +535,8 @@ Widget staticsDetailWidget(String text) {
     padding: EdgeInsets.all(16.h),
     margin: EdgeInsets.only(bottom: 10.h),
     decoration: BoxDecoration(
-        gradient: LinearGradient(colors: ColorUtility.borderButtonColor),
+      color: ColorUtility.color181818,
+        // gradient: LinearGradient(colors: ColorUtility.borderButtonColor),
         borderRadius: borderRadiuscircular(10.r)),
     child: Text(
       text,
