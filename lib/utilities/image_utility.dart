@@ -106,8 +106,9 @@ class ImageUtility {
   static const String walletIconWithBg = 'assets/icons/wallet_icon_with_bg.png';
 
 ////Phase 3 images
-  static String activityBgImg = 'assets/images/activity_bg.png';
   static String dashboardFooterBg = 'assets/images/dashboard_footer_bg_img.png';
+  static String commonFooterBgImg =
+      'assets/images/mask_common_footer_bg_img.png'; //commonfooterBg
 
 ////icons
   static const String stepIcon = 'assets/icons/step_icon.png';
@@ -116,13 +117,8 @@ class ImageUtility {
   static const String distanceIcon = 'assets/icons/distance_icon.png';
   static const String caloriIcon = 'assets/icons/calori_icon.png';
 
-
   //gif
 
   static String dashboardFooterGif = 'assets/images/dashboard_footer.gif';
   static String dashboardBgGif = 'assets/images/dashboard_bg.gif';
-
-
-
-
 }

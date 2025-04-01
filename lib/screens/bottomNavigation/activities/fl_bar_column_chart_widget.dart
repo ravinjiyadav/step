@@ -201,22 +201,32 @@ Widget flBarColumnChartWidget(ActivitiesController controller) {
           child: controller.isLoading.value
               ? circleProgressIndCustom()
               : BarChart(
-                  // curve: Curves.bounceIn,
                   BarChartData(
+                    // barTouchData:
+                    //     BarTouchData(touchTooltipData: BarTouchTooltipData(
+                    //       getTooltipItem: ,
+                    //   getTooltipColor: (group) {
+                    //     return Colors.white;
+                    //   },
+                    // )),
+                    barTouchData: BarTouchData(
+                      touchTooltipData: BarTouchTooltipData(
+                        getTooltipColor: (group) {
+                          return Colors.white;
+                        },
+                      ),
+                    ),
                     backgroundColor: Colors.transparent,
                     alignment: BarChartAlignment.spaceAround,
-                    // maxY: 100,
                     gridData: FlGridData(
-                      show: false,
-                      drawHorizontalLine: false,
-                      drawVerticalLine: false,
-                      // getDrawingHorizontalLine: (v) {
-                      //   return FlLine(
-                      //       color: Colors.grey.withValues(alpha: 0.2),
-                      //       strokeWidth: 1.0);
-                      // }
-                      //
-                    ),
+                        show: false,
+                        drawHorizontalLine: false,
+                        drawVerticalLine: false,
+                        getDrawingHorizontalLine: (v) {
+                          return FlLine(
+                              color: Colors.grey.withValues(alpha: 0.2),
+                              strokeWidth: 1.0);
+                        }),
                     titlesData: FlTitlesData(
                         topTitles: AxisTitles(
                             sideTitles: SideTitles(showTitles: false)),
@@ -225,11 +235,7 @@ Widget flBarColumnChartWidget(ActivitiesController controller) {
                         bottomTitles:
                             AxisTitles(sideTitles: bottomTitles(controller)),
                         rightTitles: AxisTitles(sideTitles: rightTitles())),
-                    borderData: FlBorderData(
-                        border: const Border(
-                            // bottom: BorderSide(color: Color(0xff37434d)),
-                            )),
-
+                    borderData: FlBorderData(border: const Border()),
                     barGroups: getBarGroups(controller
                         .activityWeekMonthModel.value.flColumnChartValueList),
                   ),
@@ -240,24 +246,18 @@ Widget flBarColumnChartWidget(ActivitiesController controller) {
 
 List<BarChartGroupData> getBarGroups(List<double> barChartValue) {
   List<BarChartGroupData> barGroups = [];
-
   for (var i = 0; i < barChartValue.length; i++) {
     barGroups.add(BarChartGroupData(
       x: i + 1,
       barsSpace: 3,
       barRods: [
         BarChartRodData(
-
-            // color: const Color(0xFF56E3FF),
             gradient: LinearGradient(
                 begin: Alignment.topCenter,
                 end: Alignment.bottomCenter,
                 colors: ColorUtility.flChartGradientColor),
             width: barChartValue.length < 8 ? 16.0.w : 10.w,
             toY: barChartValue[i],
-            // borderRadius: BorderRadius.only(
-            //     topLeft: Radius.circular(12.sp),
-            //     topRight: Radius.circular(12.sp)),
             borderRadius: BorderRadius.circular(12.sp),
             backDrawRodData: BackgroundBarChartRodData(
                 show: true,
@@ -273,7 +273,6 @@ List<BarChartGroupData> getBarGroups(List<double> barChartValue) {
 
 bottomTitles(ActivitiesController controller) {
   return SideTitles(
-    // reservedSize: 30,
     reservedSize: getHeight(0.0222) + 9,
     interval: 1,
     showTitles: true,
@@ -292,8 +291,6 @@ bottomTitles(ActivitiesController controller) {
 
 rightTitles() {
   int textLength = 3;
-  // int? secondValue;
-
   double? interval1;
 
   return SideTitles(
@@ -303,16 +300,6 @@ rightTitles() {
     getTitlesWidget: (value, meta) {
       var formattedNumber = NumberFormat.compact().format(value.toInt());
 
-      // ganaretRightValueaList(value.toInt());
-      // if (meta.max == value && meta.max != meta.min) {
-      //   // max value
-      //   printDebugCustom('rightTileValueList-->$rightTileValueList');
-
-      //   rightTileValueList.sort((a, z) => z - a);
-      //   printDebugCustom(rightTileValueList.skip(1).first); // [10]
-      //   secondValue = rightTileValueList.skip(1).first;
-      // }
-
       //---------- 3 ------------
       if (meta.max == value && meta.max != meta.min) {
         double maxValue = value;
@@ -320,19 +307,11 @@ rightTitles() {
         interval1 = maxValue / 5;
       }
 
-      return Container(
-        child: meta.max == value && meta.max != meta.min // max value
-            ? Container()
-            :
-            // secondValue != null &&
-            //         NumberFormat.compact().format(secondValue) ==
-            //             formattedNumber
-            // ? Container()
-            // :
-            Text(formattedNumber,
-                textAlign: TextAlign.center,
-                style: StyleUtility.ts12white300Soro),
-      );
+      return meta.max == value && meta.max != meta.min // max value
+          ? Container()
+          : Text(formattedNumber,
+              textAlign: TextAlign.center,
+              style: StyleUtility.ts12white300Soro);
     },
   );
 }

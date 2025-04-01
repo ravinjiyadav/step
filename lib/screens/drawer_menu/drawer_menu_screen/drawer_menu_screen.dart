@@ -36,7 +36,6 @@ class _DrawerMenuScreenState extends State<DrawerMenuScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      // backgroundColor: ColorUtility.bgColor,
       backgroundColor: ColorUtility.color0D0D0E,
       appBar: appbarOnlyTitleCenter("Step Mint",
           centerTitle: false, isBackBtnShow: true),
@@ -246,6 +245,8 @@ class _DrawerMenuScreenState extends State<DrawerMenuScreen> {
               ],
             ),
           ),
+        
+        
           Obx(() => controller.isLoading.value
               ? circleProgressIndCustomDialogBehv()
               : Container())
