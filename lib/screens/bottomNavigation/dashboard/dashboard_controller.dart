@@ -66,17 +66,17 @@ class DashboardController extends GetxController {
   // }
 
   /// Notification Module API
-  RxInt notificationCount = 0.obs;
-
-  Future<void> getNotificationCount() async {
-    await NotificationRepository.getNotificationCount().then((value) async {
-      if (value.success == true) {
-        notificationCount.value = value.data?.count ?? 0;
-      } else {
-        AppLogger.logD(value.msg ?? "");
-      }
-    }).onError((error, stackTrace) async {
-      AppLogger.logD(error.toString());
-    });
-  }
+  // RxInt notificationCount = 0.obs;
+  //
+  // Future<void> getNotificationCount() async {
+  //   await NotificationRepository.getNotificationCount().then((value) async {
+  //     if (value.success == true) {
+  //       notificationCount.value = value.data?.count ?? 0;
+  //     } else {
+  //       AppLogger.logD(value.msg ?? "");
+  //     }
+  //   }).onError((error, stackTrace) async {
+  //     AppLogger.logD(error.toString());
+  //   });
+  // }
 }

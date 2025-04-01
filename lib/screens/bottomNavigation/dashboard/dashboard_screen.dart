@@ -23,7 +23,7 @@
 // import 'package:step_app/widgets/buttons/button.dart';
 // import 'package:step_app/widgets/buttons/custom_button.dart';
 // import 'package:step_app/widgets/no_data_found.dart';
-// import 'dashboard_controller.dart';
+// import 'common_menu_header_controller.dart';
 //
 // DashBoardScreenProvider dashBoardScreenProviderGlobal =
 //     DashBoardScreenProvider();
@@ -281,6 +281,7 @@ import 'package:get/get.dart';
 import 'package:getwidget/getwidget.dart';
 import 'package:provider/provider.dart';
 import 'package:step_app/helper/database_helper.dart';
+import 'package:step_app/screens/bottomNavigation/common_header/common_menu_header.dart';
 import 'package:step_app/screens/bottomNavigation/dashboard/dashboard_screen_provider.dart';
 import 'package:step_app/screens/bottomNavigation/dashboard/widgets/dashboard_app_bar.dart';
 import 'package:step_app/screens/bottomNavigation/dashboard/widgets/ldp_notification_widget.dart';
@@ -329,7 +330,7 @@ class _DashBoardScreenState extends State<DashBoardScreen> {
     // dashboardController.getLdpTwoQualifireDataApi();
 
     //Notification module APi
-    dashboardController.getNotificationCount();
+  //  dashboardController.getNotificationCount();
   }
 
   final EditProfileController editProfileController = Get.find();
@@ -339,8 +340,8 @@ class _DashBoardScreenState extends State<DashBoardScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-         backgroundColor: ColorUtility.color0E0E0F,
-      //  backgroundColor: Colors.black,
+        backgroundColor: ColorUtility.color0E0E0F,
+        // backgroundColor: Colors.black,
         body: Container(
             width: getWidth(),
             height: getHeight(),
@@ -355,13 +356,15 @@ class _DashBoardScreenState extends State<DashBoardScreen> {
                 children: [
                   sizedboxheight(15),
                   Padding(
-                    padding:  EdgeInsets.only(left: 16.w,right: 16.w),
-                    child: DashboardAppBar(
-                        userController: userController,
-                        dashboardController: dashboardController,
-                        editProfileController: editProfileController),
-                  ),
+                    padding: EdgeInsets.only(left: 16.w, right: 16.w),
+                    child:
+                        // DashboardAppBar(
+                        //     userController: userController,
+                        //     dashboardController: dashboardController,
+                        //     editProfileController: editProfileController),
 
+                        CommonMenuHeader(),
+                  ),
                   Expanded(
                     child: Consumer<DashBoardScreenProvider>(
                         builder: (context, provider, child) {
@@ -369,12 +372,10 @@ class _DashBoardScreenState extends State<DashBoardScreen> {
                           ? Center(
                               child: circleProgressIndCustom(),
                             )
-                          : (provider.dashboardDataModel?.data?.isBlank ??
-                                  true)
+                          : (provider.dashboardDataModel?.data?.isBlank ?? true)
                               ? noDataFound(text: 'No Data Found')
                               : Stack(
                                   children: [
-
                                     Container(
                                       alignment: Alignment.bottomCenter,
                                       child: Image.asset(
@@ -384,21 +385,22 @@ class _DashBoardScreenState extends State<DashBoardScreen> {
                                         fit: BoxFit.fill,
                                       ),
                                     ),
-
                                     Container(
                                       alignment: Alignment.bottomCenter,
                                       child: Image.asset(
                                         ImageUtility.dashboardFooterGif,
                                         width: double.infinity,
                                         height: 139.h,
-
                                         fit: BoxFit.fill,
                                       ),
                                     ),
 
 
+
+
                                     Column(
-                                      mainAxisAlignment: MainAxisAlignment.center,
+                                      mainAxisAlignment:
+                                          MainAxisAlignment.center,
                                       children: [
                                         StepProgressWidget(provider),
                                         SizedBox(
@@ -423,8 +425,8 @@ class _DashBoardScreenState extends State<DashBoardScreen> {
                                           backgroundColor:
                                               ColorUtility.color434343,
                                           linearGradient: LinearGradient(
-                                            colors: ColorUtility
-                                                .blueGradientColor,
+                                            colors:
+                                                ColorUtility.blueGradientColor,
                                             // begin:
                                           ),
                                         ),
@@ -451,78 +453,75 @@ class _DashBoardScreenState extends State<DashBoardScreen> {
                                           height: 24.h,
                                         ),
                                         provider.isWalking == false &&
-                                                provider.startButtonShow ==
-                                                    true
+                                                provider.startButtonShow == true
                                             ? Padding(
-                                              padding:  EdgeInsets.only(left: 16.w,right: 16.w),
-                                              child: CustomButton(
-                                                  onTap: () async {
-                                                    Preference.set10KStepSync(
-                                                        false);
-                                                    startWalkConfirm(
-                                                        onYes: (value) async {
-                                                      if (provider
-                                                              .getTotalWalKedTime() <
-                                                          provider
-                                                              .totalWalkMinuteForUserAdminSide) {
-                                                        // for 6 hour
+                                                padding: EdgeInsets.only(
+                                                    left: 16.w, right: 16.w),
+                                                child: CustomButton(
+                                                    onTap: () async {
+                                                      Preference.set10KStepSync(
+                                                          false);
+                                                      startWalkConfirm(
+                                                          onYes: (value) async {
+                                                        if (provider
+                                                                .getTotalWalKedTime() <
+                                                            provider
+                                                                .totalWalkMinuteForUserAdminSide) {
+                                                          // for 6 hour
 
-                                                        if (await provider
-                                                                .checkPermission() ==
-                                                            true) {
-                                                          provider
-                                                              .initPlatformState();
+                                                          if (await provider
+                                                                  .checkPermission() ==
+                                                              true) {
+                                                            provider
+                                                                .initPlatformState();
 
-                                                          CommonMethod
-                                                              .showLoadingDialog(
+                                                            CommonMethod
+                                                                .showLoadingDialog(
+                                                                    context);
+
+                                                            provider.onStartButtonClick(
+                                                                onSuccess:
+                                                                    (msg) async {
+                                                              Navigator.pop(
                                                                   context);
 
-                                                          provider
-                                                              .onStartButtonClick(
-                                                                  onSuccess:
-                                                                      (msg) async {
-                                                            Navigator.pop(
-                                                                context);
+                                                              // printDebugCustom(
+                                                              //     "Total step when call ${provider.totalSteps}");
 
-                                                            // printDebugCustom(
-                                                            //     "Total step when call ${provider.totalSteps}");
+                                                              //Already add in provider
+                                                            }, onFailure:
+                                                                    (msg) {
+                                                              Navigator.pop(
+                                                                  context);
+                                                            });
+                                                          } else {
+                                                            AppNotifier.showErrorSnackBar(
+                                                                message: AppStrings
+                                                                    .toastGoToYourAppSettingandAllowPhysicalActivityPermissionToStartWalk);
+                                                            // showToast(
+                                                            //     "Go to Your App Setting and allow physical activity permission to start walk.");
+                                                          }
 
-                                                            //Already add in provider
-                                                          }, onFailure: (msg) {
-                                                            Navigator.pop(
-                                                                context);
-                                                          });
+                                                          setState(() {});
                                                         } else {
                                                           AppNotifier.showErrorSnackBar(
                                                               message: AppStrings
-                                                                  .toastGoToYourAppSettingandAllowPhysicalActivityPermissionToStartWalk);
+                                                                  .toastNowYouCantBegintheWalktheTimeisOverforToday);
                                                           // showToast(
-                                                          //     "Go to Your App Setting and allow physical activity permission to start walk.");
+                                                          //     "Now, you can't begin the walk; the time is over for today.");
                                                         }
-
-                                                        setState(() {});
-                                                      } else {
-                                                        AppNotifier.showErrorSnackBar(
-                                                            message: AppStrings
-                                                                .toastNowYouCantBegintheWalktheTimeisOverforToday);
-                                                        // showToast(
-                                                        //     "Now, you can't begin the walk; the time is over for today.");
-                                                      }
-                                                    });
-                                                  },
-                                                  buttonText:
-                                                      AppStrings.buttonStart),
-                                            )
+                                                      });
+                                                    },
+                                                    buttonText:
+                                                        AppStrings.buttonStart),
+                                              )
                                             : const SizedBox(),
                                         SizedBox(
-                                        //  height: 54.h,
+                                          //  height: 54.h,
                                           height: 20.h,
                                         ),
                                       ],
                                     ),
-
-
-
                                   ],
                                 );
                     }),
