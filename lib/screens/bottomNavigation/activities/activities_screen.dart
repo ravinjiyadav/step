@@ -102,6 +102,7 @@ import 'package:get/get.dart';
 import 'package:step_app/screens/bottomNavigation/activities/activities_controller.dart';
 import 'package:step_app/screens/bottomNavigation/activities/activities_widget.dart';
 import 'package:step_app/screens/bottomNavigation/activities/fl_bar_column_chart_widget.dart';
+import 'package:step_app/screens/bottomNavigation/common_header/common_menu_header.dart';
 import 'package:step_app/utilities/color_utility.dart';
 import 'package:step_app/utilities/const_funtions.dart';
 import 'package:step_app/utilities/enum.dart';
@@ -118,6 +119,7 @@ class ActivitiesScreen extends StatefulWidget {
 
 class _ActivitiesScreenState extends State<ActivitiesScreen> {
   final ActivitiesController controller = Get.find();
+
   @override
   Widget build(BuildContext context) {
     // String dailyMonthly =
@@ -143,10 +145,15 @@ class _ActivitiesScreenState extends State<ActivitiesScreen> {
             ),
           ),
           Padding(
-            padding: EdgeInsets.symmetric(horizontal: 16.w, vertical: 12.h),
+            padding: EdgeInsets.symmetric(horizontal: 16.w,vertical: 10.h),
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
+
+                CommonMenuHeader(),
+                SizedBox(
+                  height: 10.h,
+                ),
                 Text(
                   "Your Activity",
                   style: StyleUtility.soraBoldFBF8FFTextStyle
