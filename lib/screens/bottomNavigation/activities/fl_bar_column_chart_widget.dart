@@ -195,25 +195,28 @@ import 'package:step_app/widgets/no_data_found.dart';
 
 Widget flBarColumnChartWidget(ActivitiesController controller) {
   return Obx(() => SizedBox(
-        height: getHeight(0.3),
+        height: 160.h,
         child: AspectRatio(
-          aspectRatio: 1.3,
+          aspectRatio: 2.0,
           child: controller.isLoading.value
               ? circleProgressIndCustom()
               : BarChart(
+                  // curve: Curves.bounceIn,
                   BarChartData(
                     backgroundColor: Colors.transparent,
                     alignment: BarChartAlignment.spaceAround,
                     // maxY: 100,
                     gridData: FlGridData(
-                        show: false,
-                        drawHorizontalLine: true,
-                        drawVerticalLine: false,
-                        getDrawingHorizontalLine: (v) {
-                          return FlLine(
-                              color: Colors.grey.withValues(alpha: 0.2),
-                              strokeWidth: 1.0);
-                        }),
+                      show: false,
+                      drawHorizontalLine: false,
+                      drawVerticalLine: false,
+                      // getDrawingHorizontalLine: (v) {
+                      //   return FlLine(
+                      //       color: Colors.grey.withValues(alpha: 0.2),
+                      //       strokeWidth: 1.0);
+                      // }
+                      //
+                    ),
                     titlesData: FlTitlesData(
                         topTitles: AxisTitles(
                             sideTitles: SideTitles(showTitles: false)),
@@ -224,8 +227,8 @@ Widget flBarColumnChartWidget(ActivitiesController controller) {
                         rightTitles: AxisTitles(sideTitles: rightTitles())),
                     borderData: FlBorderData(
                         border: const Border(
-                      bottom: BorderSide(color: Color(0xff37434d)),
-                    )),
+                            // bottom: BorderSide(color: Color(0xff37434d)),
+                            )),
 
                     barGroups: getBarGroups(controller
                         .activityWeekMonthModel.value.flColumnChartValueList),
@@ -244,17 +247,22 @@ List<BarChartGroupData> getBarGroups(List<double> barChartValue) {
       barsSpace: 3,
       barRods: [
         BarChartRodData(
+
             // color: const Color(0xFF56E3FF),
-            gradient: LinearGradient(colors: ColorUtility.flChartGradientColor),
+            gradient: LinearGradient(
+                begin: Alignment.topCenter,
+                end: Alignment.bottomCenter,
+                colors: ColorUtility.flChartGradientColor),
             width: barChartValue.length < 8 ? 16.0.w : 10.w,
             toY: barChartValue[i],
-            borderRadius: BorderRadius.only(
-                topLeft: Radius.circular(2.sp),
-                topRight: Radius.circular(2.sp)),
+            // borderRadius: BorderRadius.only(
+            //     topLeft: Radius.circular(12.sp),
+            //     topRight: Radius.circular(12.sp)),
+            borderRadius: BorderRadius.circular(12.sp),
             backDrawRodData: BackgroundBarChartRodData(
                 show: true,
                 toY: barChartValue.reduce(max),
-                color: ColorUtility.colorE8E8E8.withValues(alpha: 0.2))),
+                color: ColorUtility.color28303f)),
       ],
     ));
   }

@@ -283,153 +283,17 @@ import 'package:step_app/utilities/enum.dart';
 import 'package:step_app/utilities/image_utility.dart';
 import 'package:step_app/utilities/style_utility.dart';
 
-Widget dailyStepsDetails(ActivitiesController controller) {
-  return Obx(() => InkWell(
-        onTap: () async {},
-        child: Column(
-          children: [
-            Align(
-              alignment: Alignment.center,
-              child: Text(
-                "${controller.activityWeekMonthModel.value.totalSteps} Steps",
-                style: StyleUtility.ts24white400SoroFBF8FF.copyWith(
-                  color: ColorUtility.colorE8E8E8,
-                ),
-              ),
-            ),
-            sizedboxheight(10.h),
-            Text(
-              "Burned ~ ${controller.activityWeekMonthModel.value.calloryBurn} Cal",
-              style: StyleUtility.ts14white400Soro.copyWith(
-                color: ColorUtility.color999999,
-              ),
-            ),
-            sizedboxheight(10.h),
-            Text(
-              "Goal : ${controller.activityWeekMonthModel.value.totalGoal} Steps/day",
-              style: StyleUtility.ts14white400Soro.copyWith(
-                color: ColorUtility.color999999,
-              ),
-            ),
-          ],
-        ),
-      ));
-}
-
-Widget tabRowactivity(ActivitiesController controller) {
-  return Row(
-    children: [
-      // Expanded(
-      //   child: GestureDetector(
-      //     onTap: () async {
-      //       await controller.onClickTab(ActivityTab.everyday);
-      //     },
-      //     child: Container(
-      //       padding: EdgeInsets.all(8.0),
-      //       alignment: Alignment.center,
-      //       decoration: BoxDecoration(
-      //         borderRadius: BorderRadius.circular(4.0),
-      //         color: controller.tabSelected.value == ActivityTab.everyday
-      //             ? ColorUtility.colorFBF8FF // Selected color
-      //             : ColorUtility.color999999
-      //                  .withValues(alpha:0.10), // Non-selected color
-      //       ),
-      //       child: Text(
-      //         "Every day",
-      //         style: controller.tabSelected.value == ActivityTab.everyday
-      //             ? StyleUtility.soraRegularWhiteTextStyle.copyWith(
-      //                 color: ColorUtility.color0D0D0E) // Selected text style
-      //             : StyleUtility.soraRegularWhiteTextStyle.copyWith(
-      //                 color:
-      //                     ColorUtility.colorDBDBDB), // Non-selected text style
-      //       ),
-      //     ),
-      //   ),
-      // ),
-      // SizedBox(
-      //   width: 10.w,
-      // ),
-      Expanded(
-        child: GestureDetector(
-          onTap: () async {
-            await controller.onClickTab(ActivityTab.week);
-          },
-          child: Container(
-            padding: EdgeInsets.all(8.0),
-            alignment: Alignment.center,
-            decoration: BoxDecoration(
-              borderRadius: BorderRadius.circular(4.0),
-              gradient: controller.tabSelected.value == ActivityTab.week
-                  ? gradient
-                  : gradient1,
-              // color: controller.tabSelected.value == ActivityTab.week
-              //     ? ColorUtility.colorFBF8FF // Selected color
-              //     : ColorUtility.color999999
-              //          .withValues(alpha:0.10), // Non-selected color
-            ),
-            child: Obx(() {
-              return Text(
-                // 'Current Week: ${controller.weekOfMonth}',
-
-                "Week",
-                style: StyleUtility.soraRegularWhiteTextStyle.copyWith(
-                    fontSize: 14.sp,
-                    fontWeight: FontWeight.w600,
-                    color: controller.tabSelected.value == ActivityTab.week
-                        ? ColorUtility.whiteColor
-                        : ColorUtility.colorDBDBDB
-                            .withValues(alpha: 0.9)), // Non-selected text style
-              );
-            }),
-          ),
-        ),
-      ),
-      SizedBox(
-        width: 10.w,
-      ),
-      Expanded(
-        child: GestureDetector(
-          onTap: () async {
-            await controller.onClickTab(ActivityTab.month);
-          },
-          child: Container(
-            // height: 32.h,
-            padding: EdgeInsets.all(8.0),
-            alignment: Alignment.center,
-            decoration: BoxDecoration(
-              borderRadius: BorderRadius.circular(4.0),
-              gradient: controller.tabSelected.value == ActivityTab.month
-                  ? gradient
-                  : gradient1,
-              // color: controller.tabSelected.value == ActivityTab.month
-              //     ? ColorUtility.colorFBF8FF // Selected color
-              //     : ColorUtility.color999999
-              //          .withValues(alpha:0.10), // Non-selected color
-            ),
-            child: Text(
-              "Month",
-
-              style: StyleUtility.soraRegularWhiteTextStyle.copyWith(
-                  fontSize: 14.sp,
-                  fontWeight: FontWeight.w600,
-                  color: controller.tabSelected.value == ActivityTab.month
-                      ? ColorUtility.whiteColor
-                      : ColorUtility.colorDBDBDB
-                          .withValues(alpha: 0.9)), // Non-selected text style
-            ),
-          ),
-        ),
-      ),
-    ],
-  );
-}
-
 Widget barChart(ActivitiesController controller) {
   String dailyMonthly =
       controller.tabSelected.value == ActivityTab.month ? "Monthly" : "Daily";
   return Column(
-    // crossAxisAlignment: CrossAxisAlignment.start,
     children: [
+      Padding(
+        padding: const EdgeInsets.only(top: 5.0,bottom: 5.0,right: 8.0,left: 8.0),
+        child: Divider(
+          color: ColorUtility.color2E2E2E,
+        ),
+      ),
       flBarColumnChartWidget(controller),
       sizedboxheight(10),
       Obx(
@@ -470,13 +334,14 @@ Widget barChart(ActivitiesController controller) {
 
 Widget dailyStepsChartDetails(String image, String titile, String value) {
   return Container(
-    height: 120.h,
+    height: 115.h,
     width: 110.w,
     padding: EdgeInsets.all(10.0),
     decoration: BoxDecoration(
+        color: ColorUtility.color0D0D0E,
+        borderRadius: BorderRadius.circular(5.0),
         image: DecorationImage(
-            image: ExactAssetImage(ImageUtility.stakingImg),
-            fit: BoxFit.contain)),
+            image: ExactAssetImage(ImageUtility.stakingImg), fit: BoxFit.fill)),
     child: Column(
       mainAxisAlignment: MainAxisAlignment.spaceAround,
       children: [
@@ -490,6 +355,7 @@ Widget dailyStepsChartDetails(String image, String titile, String value) {
         ),
         Text(
           titile,
+          textAlign: TextAlign.center,
           style: StyleUtility.ts12white400Soro
               .copyWith(color: ColorUtility.color999999, fontSize: 10.sp),
         ),
@@ -532,11 +398,9 @@ Widget highestRecordList(ActivitiesController controller) {
 Widget staticsDetailWidget(String text) {
   return Container(
     width: getWidth(),
-    padding: EdgeInsets.all(16.h),
-    margin: EdgeInsets.only(bottom: 10.h),
+    padding: EdgeInsets.all(13.h),
     decoration: BoxDecoration(
-      color: ColorUtility.color181818,
-        // gradient: LinearGradient(colors: ColorUtility.borderButtonColor),
+        color: ColorUtility.color181818,
         borderRadius: borderRadiuscircular(10.r)),
     child: Text(
       text,

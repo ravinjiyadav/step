@@ -86,9 +86,11 @@ class ColorUtility {
     ColorUtility.color7E42FF,
     ColorUtility.colorDD3FFF,
   ];
-  static const List<Color> flChartGradientColor = [
-    ColorUtility.colorDD3FFF,
-    ColorUtility.color56E3FF,
+  static List<Color> flChartGradientColor = [
+    ColorUtility.colorDD3FFF.withValues(alpha: 0.50),
+    ColorUtility.color56E3FF.withValues(alpha: 0.50),
+    // ColorUtility.colorDD3FFF,
+    // ColorUtility.color56E3FF,
   ];
 
   static List<Color> disableNewGradientColor = [
@@ -144,6 +146,8 @@ class ColorUtility {
   static const Color colorDD3FFF = Color(0xFFDD3FFF);
   static const Color color5383D2 = Color(0xFF5383D2);
   static const Color color181818 = Color(0xFF181818);
+  static const Color color2E2E2E = Color(0xFF2E2E2E);
+  static const Color color28303f = Color(0xFF28303f);
 
   static Color borderColor = Colors.grey.withValues(alpha: 0.5);
 
