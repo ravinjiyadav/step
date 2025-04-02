@@ -275,16 +275,16 @@
 // }
 
 // ignore_for_file: prefer_const_literals_to_create_immutables, prefer_const_constructors, use_build_context_synchronously
+
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
-import 'package:getwidget/getwidget.dart';
 import 'package:provider/provider.dart';
 import 'package:step_app/helper/database_helper.dart';
 import 'package:step_app/screens/bottomNavigation/common_header/common_menu_header.dart';
 import 'package:step_app/screens/bottomNavigation/dashboard/dashboard_screen_provider.dart';
-import 'package:step_app/screens/bottomNavigation/dashboard/widgets/dashboard_app_bar.dart';
-import 'package:step_app/screens/bottomNavigation/dashboard/widgets/ldp_notification_widget.dart';
+import 'package:step_app/screens/bottomNavigation/dashboard/widgets/hello_user_widget.dart';
+import 'package:step_app/screens/bottomNavigation/dashboard/widgets/horizontal_progress_widget.dart';
 import 'package:step_app/screens/bottomNavigation/dashboard/widgets/step_progress_widget.dart';
 import 'package:step_app/screens/bottomNavigation/dashboard/widgets/timer_widget.dart';
 import 'package:step_app/screens/drawer_menu/edit_profile/edit_profile_controller.dart';
@@ -324,14 +324,6 @@ class _DashBoardScreenState extends State<DashBoardScreen> {
     context.read<DashBoardScreenProvider>().getTotalStepFromDb();
     context.read<DashBoardScreenProvider>().getDeviceName();
     dashBoardScreenProviderGlobal = context.read<DashBoardScreenProvider>();
-
-    // for ldp
-
-    // dashboardController.getLdpOneQualifireDataApi();
-    // dashboardController.getLdpTwoQualifireDataApi();
-
-    //Notification module APi
-    //  dashboardController.getNotificationCount();
   }
 
   final EditProfileController editProfileController = Get.find();
@@ -342,29 +334,16 @@ class _DashBoardScreenState extends State<DashBoardScreen> {
   Widget build(BuildContext context) {
     return Scaffold(
         backgroundColor: ColorUtility.color0E0E0F,
-        // backgroundColor: Colors.black,
-        body: Container(
+        body: SizedBox(
             width: getWidth(),
             height: getHeight(),
-            // decoration: BoxDecoration(
-            //     image: DecorationImage(
-            //         image: ExactAssetImage(
-            //           ImageUtility.dashboardBg,
-            //         ),
-            //         fit: BoxFit.cover)),
             child: SafeArea(
               child: Column(
                 children: [
                   SizedBox(height: 10.h),
                   Padding(
                     padding: EdgeInsets.only(left: 16.w, right: 16.w),
-                    child:
-                        // DashboardAppBar(
-                        //     userController: userController,
-                        //     dashboardController: dashboardController,
-                        //     editProfileController: editProfileController),
-
-                        CommonMenuHeader(),
+                    child: CommonMenuHeader(),
                   ),
                   Expanded(
                     child: Consumer<DashBoardScreenProvider>(
@@ -398,75 +377,17 @@ class _DashBoardScreenState extends State<DashBoardScreen> {
                                     SingleChildScrollView(
                                       child: Column(
                                         children: [
-                                          Container(
-                                            padding: EdgeInsets.only(
-                                                left: 16.w, top: 12.h),
-                                            alignment: Alignment.centerLeft,
-                                            child: Column(
-                                              crossAxisAlignment:
-                                                  CrossAxisAlignment.start,
-                                              children: [
-                                                Text(
-                                                  "Hello,",
-                                                  style: StyleUtility
-                                                      .ts24white600SoroFBF8FF
-                                                      .copyWith(
-                                                          fontSize:
-                                                              TextSizeUtility
-                                                                  .textSize18
-                                                                  .sp),
-                                                ),
-                                                Row(
-                                                  children: [
-                                                    Flexible(
-                                                      child: Text(
-                                                          editProfileController
-                                                                      .userProfileData
-                                                                      .value
-                                                                      .firstName !=
-                                                                  ""
-                                                              ? editProfileController
-                                                                  .userProfileData
-                                                                  .value
-                                                                  .firstName
-                                                              : "StepMint User",
-                                                          style: StyleUtility
-                                                              .ts24white600SoroFBF8FF
-                                                              .copyWith(
-                                                                  fontSize:
-                                                                      TextSizeUtility
-                                                                          .textSize18
-                                                                          .sp),
-                                                          maxLines: 1,
-                                                          // Ensures single-line text
-                                                          overflow: TextOverflow
-                                                              .ellipsis),
-                                                    ),
-                                                    Padding(
-                                                      padding: EdgeInsets.only(
-                                                          left: 2.w,
-                                                          right: 10.w),
-                                                      child: Image.asset(
-                                                        ImageUtility.helloIcon,
-                                                        width: 32.w,
-                                                        height: 32.w,
-                                                        fit: BoxFit.fill,
-                                                      ),
-                                                    )
-                                                  ],
-                                                ),
-                                              ],
-                                            ),
+                                          HelloUserWidget(
+                                            editProfileController:
+                                                editProfileController,
                                           ),
                                           StepProgressWidget(provider),
                                           SizedBox(
-                                            //  height: 34.h,
                                             height: 10.h,
                                           ),
                                           Text(
                                             CommonMethod.getDate(
                                                 DateTime.now()),
-                                            // DateTime.now().toString(),
                                             style: StyleUtility
                                                 .soraRegularFFFFFTextStyle
                                                 .copyWith(
@@ -477,43 +398,8 @@ class _DashBoardScreenState extends State<DashBoardScreen> {
                                           SizedBox(
                                             height: 34.h,
                                           ),
-                                          GFProgressBar(
-                                            padding: EdgeInsets.only(
-                                                right: 61.w, left: 61.w),
-                                            percentage: provider
-                                                .valueForHorizontalProgress,
-                                            fromRightToLeft: false,
-                                            lineHeight: 7.0,
-                                            // circleWidth: 7.0,
-                                            onProgressChanged: (val) {},
-                                            radius: 180,
-                                            type: GFProgressType.linear,
-                                            backgroundColor:
-                                                ColorUtility.color434343,
-                                            linearGradient: LinearGradient(
-                                              colors: ColorUtility
-                                                  .blueGradientColor,
-                                              // begin:
-                                            ),
-                                          ),
-                                          SizedBox(
-                                            height: 7.h,
-                                          ),
-                                          Padding(
-                                            padding: const EdgeInsets.only(
-                                                right: 61.0),
-                                            child: Align(
-                                              alignment: Alignment.centerRight,
-                                              child: Text(
-                                                "6 Hours",
-                                                // "${provider.walkHours} Hours",
-                                                style: StyleUtility
-                                                    .ts14white400Soro
-                                                    .copyWith(
-                                                        color: ColorUtility
-                                                            .colorE8E8E8),
-                                              ),
-                                            ),
+                                          HorizontalProgressWidget(
+                                            provider: provider,
                                           ),
                                           SizedBox(
                                             height: 18.h,
