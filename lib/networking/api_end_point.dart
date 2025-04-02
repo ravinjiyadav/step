@@ -112,4 +112,8 @@ class ApiEndPoint {
   static const staking = "/staking";
   static const submitStaking = "/submitStaking";
   static const stakingHistory = "/stakingHistory";
+
+  // v3
+  static const boxValue = "/v3/boxValue";
+
 }

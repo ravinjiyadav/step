@@ -718,6 +718,7 @@ class Routes {
   static Future<void> nftboxScreen() async {
     return await Get.toNamed(RouteName.nftboxScreen);
   }
+
   static Future<void> nftboxDetailScreen() async {
     return await Get.toNamed(RouteName.nftboxDetailScreen);
   }
