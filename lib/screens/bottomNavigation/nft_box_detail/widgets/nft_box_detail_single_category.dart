@@ -6,8 +6,12 @@ import 'package:step_app/utilities/style_utility.dart';
 class NftBoxDetailSingleCategory extends StatelessWidget {
   final String title;
   final String? subTitle;
-  const NftBoxDetailSingleCategory(
-      {super.key, required this.title, this.subTitle});
+
+  const NftBoxDetailSingleCategory({
+    super.key,
+    required this.title,
+    this.subTitle,
+  });
 
   @override
   Widget build(BuildContext context) {

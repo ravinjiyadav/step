@@ -3,6 +3,7 @@ import 'package:flutter/services.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
 import 'package:step_app/logger/app_logger.dart';
+import 'package:step_app/routes/app_routes.dart';
 import 'package:step_app/screens/bottomNavigation/common_header/common_menu_header.dart';
 import 'package:step_app/screens/bottomNavigation/nft_box/nft_box_controller.dart';
 import 'package:step_app/screens/bottomNavigation/nft_box/select_purchase_nft.dart';
@@ -297,7 +298,9 @@ class _NftBoxScreenState extends State<NftBoxScreen> {
                               height: 20.h,
                             ),
                             CustomButton(
-                              onTap: () {},
+                              onTap: () {
+                                Routes.nftboxDetailScreen();
+                              },
                               buttonText: "Proceed",
                               height: 48.h,
                             ),

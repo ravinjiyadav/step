@@ -78,6 +78,7 @@ class RouteName {
   static const String transferScreen = "/transferScreen";
 
   ////////Phase 3.0
+  static const String nftboxScreen = "/nftboxScreen";
   static const String nftboxDetailScreen = "/nftboxDetailScreen";
   
 }
