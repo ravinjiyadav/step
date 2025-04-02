@@ -32,7 +32,7 @@ class NftBoxDetailCategoryList extends StatelessWidget {
               itemBuilder: (context, i) {
                 return Row(
                   children: [
-                    i == 1
+                    i == 0
                         ? Column(
                             children: [
                               Container(
@@ -50,25 +50,12 @@ class NftBoxDetailCategoryList extends StatelessWidget {
                                     borderRadius: BorderRadius.only(
                                         topLeft: Radius.circular(8.w),
                                         topRight: Radius.circular(8.w))),
-                                child: Row(
-                                  mainAxisAlignment: MainAxisAlignment.center,
-                                  children: [
-                                    SizedBox(
-                                      width: 11.sp,
-                                      child:
-                                          Image.asset(ImageUtility.unlockIcon),
-                                    ),
-                                    SizedBox(
-                                      width: 5.w,
-                                    ),
-                                    Text(
-                                      "Purchased",
-                                      style: StyleUtility
-                                          .soraSemiBoldFFFFFTextStyle
-                                          .copyWith(
-                                              color: ColorUtility.color53CFD2),
-                                    )
-                                  ],
+                                child: Text(
+                                  "Purchased",
+                                  style: StyleUtility.soraSemiBoldFFFFFTextStyle
+                                      .copyWith(
+                                          color: ColorUtility.color53CFD2,
+                                          fontSize: 12.sp),
                                 ),
                               ),
                               Container(
@@ -82,11 +69,11 @@ class NftBoxDetailCategoryList extends StatelessWidget {
                                 child: Column(
                                   children: [
                                     SizedBox(
-                                      height: 70.h,
+                                      height: 65.h,
                                       child: Stack(children: [
                                         Container(
                                           width: 185.sp,
-                                          height: 45.h,
+                                          height: 40.h,
                                           alignment: Alignment.center,
                                           decoration: BoxDecoration(
                                               border: Border.all(
@@ -363,18 +350,19 @@ class NftBoxDetailCategoryList extends StatelessWidget {
                                   children: [
                                     SizedBox(
                                       width: 11.sp,
-                                      child:
-                                          Image.asset(ImageUtility.unlockIcon),
+                                      child: Image.asset(
+                                        ImageUtility.unlockIcon,
+                                        color: ColorUtility.colorFFFFF,
+                                      ),
                                     ),
                                     SizedBox(
                                       width: 5.w,
                                     ),
                                     Text(
-                                      "Unlocked",
+                                      "Unlock",
                                       style: StyleUtility
-                                          .soraSemiBoldFFFFFTextStyle
-                                          .copyWith(
-                                              color: ColorUtility.color53CFD2),
+                                          .soraRegularFFFFFTextStyle
+                                          .copyWith(fontSize: 12.sp),
                                     )
                                   ],
                                 ),
@@ -390,11 +378,11 @@ class NftBoxDetailCategoryList extends StatelessWidget {
                                 child: Column(
                                   children: [
                                     SizedBox(
-                                      height: 70.h,
+                                      height: 65.h,
                                       child: Stack(children: [
                                         Container(
                                           width: 185.sp,
-                                          height: 45.h,
+                                          height: 40.h,
                                           alignment: Alignment.center,
                                           decoration: BoxDecoration(
                                               border: Border.all(
@@ -430,7 +418,7 @@ class NftBoxDetailCategoryList extends StatelessWidget {
                                                           colors: ColorUtility
                                                               .blueGradientColor)),
                                                   child: Text(
-                                                    "3",
+                                                    "2",
                                                     style: StyleUtility
                                                         .soraBoldFFFFFTextStyle
                                                         .copyWith(
@@ -440,10 +428,12 @@ class NftBoxDetailCategoryList extends StatelessWidget {
                                       ]),
                                     ),
                                     Text(
-                                      "Connector",
+                                      "Builder",
                                       style: StyleUtility
                                           .soraSemiBoldFFFFFTextStyle
-                                          .copyWith(fontSize: 14.sp),
+                                          .copyWith(
+                                              fontSize: 14.sp,
+                                              color: ColorUtility.color6B6B6B),
                                     ),
                                     Padding(
                                       padding: EdgeInsets.symmetric(
@@ -459,7 +449,10 @@ class NftBoxDetailCategoryList extends StatelessWidget {
                                             "Investment Range",
                                             style: StyleUtility
                                                 .soraRegularFFFFFTextStyle
-                                                .copyWith(fontSize: 10.sp),
+                                                .copyWith(
+                                                    fontSize: 10.sp,
+                                                    color: ColorUtility
+                                                        .color6B6B6B),
                                           ),
                                           SizedBox(
                                             height: 5.h,
@@ -468,7 +461,10 @@ class NftBoxDetailCategoryList extends StatelessWidget {
                                             "\$100 - \$900",
                                             style: StyleUtility
                                                 .soraBoldFFFFFTextStyle
-                                                .copyWith(fontSize: 12.sp),
+                                                .copyWith(
+                                                    fontSize: 12.sp,
+                                                    color: ColorUtility
+                                                        .color6B6B6B),
                                           ),
                                           Divider(
                                             color: ColorUtility.color252526,
@@ -477,7 +473,10 @@ class NftBoxDetailCategoryList extends StatelessWidget {
                                             "ROI(%)",
                                             style: StyleUtility
                                                 .soraRegularFFFFFTextStyle
-                                                .copyWith(fontSize: 10.sp),
+                                                .copyWith(
+                                                    fontSize: 10.sp,
+                                                    color: ColorUtility
+                                                        .color6B6B6B),
                                           ),
                                           SizedBox(
                                             height: 5.h,
@@ -486,7 +485,10 @@ class NftBoxDetailCategoryList extends StatelessWidget {
                                             "0.5%",
                                             style: StyleUtility
                                                 .soraBoldFFFFFTextStyle
-                                                .copyWith(fontSize: 12.sp),
+                                                .copyWith(
+                                                    fontSize: 12.sp,
+                                                    color: ColorUtility
+                                                        .color6B6B6B),
                                           ),
                                           Divider(
                                             color: ColorUtility.color252526,
@@ -519,7 +521,7 @@ class NftBoxDetailCategoryList extends StatelessWidget {
                                                           .copyWith(
                                                               fontSize: 10.sp,
                                                               color: ColorUtility
-                                                                  .color00FF26),
+                                                                  .color006810),
                                                     ),
                                                     Text(
                                                       "0.55%",
@@ -528,7 +530,7 @@ class NftBoxDetailCategoryList extends StatelessWidget {
                                                           .copyWith(
                                                               fontSize: 10.sp,
                                                               color: ColorUtility
-                                                                  .colorFFFFF),
+                                                                  .color6B6B6B),
                                                     )
                                                   ],
                                                 ),
@@ -547,7 +549,7 @@ class NftBoxDetailCategoryList extends StatelessWidget {
                                                           .copyWith(
                                                               fontSize: 5.sp,
                                                               color: ColorUtility
-                                                                  .colorFFFFF),
+                                                                  .color6B6B6B),
                                                     ),
                                                     SizedBox(
                                                       width: 20.w,
@@ -559,7 +561,7 @@ class NftBoxDetailCategoryList extends StatelessWidget {
                                                           .copyWith(
                                                               fontSize: 5.sp,
                                                               color: ColorUtility
-                                                                  .colorFFFFF),
+                                                                  .color6B6B6B),
                                                     )
                                                   ],
                                                 ),
@@ -594,7 +596,7 @@ class NftBoxDetailCategoryList extends StatelessWidget {
                                                           .copyWith(
                                                               fontSize: 10.sp,
                                                               color: ColorUtility
-                                                                  .color00FF26),
+                                                                  .color006810),
                                                     ),
                                                     Text(
                                                       "0.55%",
@@ -603,7 +605,7 @@ class NftBoxDetailCategoryList extends StatelessWidget {
                                                           .copyWith(
                                                               fontSize: 10.sp,
                                                               color: ColorUtility
-                                                                  .colorFFFFF),
+                                                                  .color6B6B6B),
                                                     )
                                                   ],
                                                 ),
@@ -622,7 +624,7 @@ class NftBoxDetailCategoryList extends StatelessWidget {
                                                           .copyWith(
                                                               fontSize: 5.sp,
                                                               color: ColorUtility
-                                                                  .colorFFFFF),
+                                                                  .color6B6B6B),
                                                     ),
                                                     SizedBox(
                                                       width: 20.w,
@@ -634,7 +636,7 @@ class NftBoxDetailCategoryList extends StatelessWidget {
                                                           .copyWith(
                                                               fontSize: 5.sp,
                                                               color: ColorUtility
-                                                                  .colorFFFFF),
+                                                                  .color6B6B6B),
                                                     )
                                                   ],
                                                 ),
