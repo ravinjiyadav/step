@@ -383,8 +383,10 @@ class _ActivitiesScreenState extends State<ActivitiesScreen> {
         body: SafeArea(
             child:
                 Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-      Padding(
-        padding: EdgeInsets.symmetric(horizontal: 16.w, vertical: 5.h),
+                  SizedBox(height: 5.h),
+
+                  Padding(
+        padding: EdgeInsets.symmetric(horizontal: 16.w),
         child: CommonMenuHeader(),
       ),
       Expanded(

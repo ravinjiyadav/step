@@ -340,7 +340,7 @@ class _DashBoardScreenState extends State<DashBoardScreen> {
             child: SafeArea(
               child: Column(
                 children: [
-                  SizedBox(height: 10.h),
+                  SizedBox(height: 5.h),
                   Padding(
                     padding: EdgeInsets.only(left: 16.w, right: 16.w),
                     child: CommonMenuHeader(),
