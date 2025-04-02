@@ -111,7 +111,14 @@ class ImageUtility {
   static String dashboardFooterBg = 'assets/images/dashboard_footer_bg_img.png';
   static String commonFooterBgImg =
       'assets/images/mask_common_footer_bg_img.png'; //commonfooterBg
-
+  static String commonHeaderImg =
+      'assets/images/mask_common_header_img.png'; 
+  static String nftBoxImg =
+      'assets/images/nft_box_img.png'; 
+  static String sprinkleLeft =
+      'assets/images/sprinkle_left.png'; 
+  static String sprinkleRight =
+      'assets/images/sprinkle_right.png'; 
 ////icons
   static const String stepIcon = 'assets/icons/step_icon.png';
   static const String circleStepIcon = 'assets/icons/circle_step_icon.png';

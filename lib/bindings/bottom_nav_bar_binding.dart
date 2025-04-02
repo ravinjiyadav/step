@@ -3,6 +3,7 @@ import 'package:step_app/screens/bottomNavigation/activities/activities_controll
 import 'package:step_app/screens/bottomNavigation/bottom_nav_controller.dart';
 import 'package:step_app/screens/bottomNavigation/dashboard/dashboard_controller.dart';
 import 'package:step_app/screens/bottomNavigation/leaderboard/leaderboard_controller.dart';
+import 'package:step_app/screens/bottomNavigation/nft_box/nft_box_controller.dart';
 import 'package:step_app/screens/bottomNavigation/nft_packages/nft_package_controller.dart';
 import 'package:step_app/screens/drawer_menu/edit_profile/edit_profile_controller.dart';
 import 'package:step_app/screens/drawer_menu/wallet/controller/referral_wallet_history_controller.dart';
@@ -24,6 +25,7 @@ class BottomNavBarBindings implements Bindings {
   //  Get.lazyPut(() => NftPackagesController());
     Get.lazyPut(() => ForecastController());
     Get.lazyPut(() => EditProfileController());
+    Get.lazyPut(() => NftBoxController());
 
     //wallet module
 
