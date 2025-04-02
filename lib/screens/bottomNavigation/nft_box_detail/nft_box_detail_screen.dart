@@ -37,7 +37,7 @@ class _NftBoxDetailScreenState extends State<NftBoxDetailScreen> {
               SizedBox(
                 height: 16.sp,
               ),
-              NftBoxDetailCategoryList(),
+              NftBoxDetailCategoryList(controller: controller,),
             ],
           ),
         ),

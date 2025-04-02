@@ -110,12 +110,13 @@ class ImageUtility {
 ////Phase 3 images
   static String dashboardFooterBg = 'assets/images/dashboard_footer_bg_img.png';
   static String commonFooterBgImg =
-      'assets/images/mask_common_footer_bg_img.png'; //commonfooterBg
+      'assets/images/mask_common_footer_bg_img.png';
   static String commonHeaderImg = 'assets/images/mask_common_header_img.png';
   static String nftBoxImg = 'assets/images/nft_box_img.png';
   static String sprinkleLeft = 'assets/images/sprinkle_left.png';
   static String sprinkleRight = 'assets/images/sprinkle_right.png';
   static String categoryBgImg = 'assets/images/category_bg_img.png';
+  
 ////icons
   static const String stepIcon = 'assets/icons/step_icon.png';
   static const String circleStepIcon = 'assets/icons/circle_step_icon.png';
@@ -125,6 +126,7 @@ class ImageUtility {
   static const String lockIcon = 'assets/icons/lock_icon.png';
   static const String unlockIcon = 'assets/icons/unlock_icon.png';
   static const String helloIcon = 'assets/icons/hello_icon.png';
+  static const String calenderIcon = 'assets/icons/calender_icon.png';
 
   //gif
 

@@ -289,30 +289,21 @@ Widget barChart(ActivitiesController controller) {
   return Column(
     children: [
       Padding(
-        padding: const EdgeInsets.only(top: 5.0,bottom: 5.0,right: 8.0,left: 8.0),
+        padding:
+            const EdgeInsets.only(top: 5.0, bottom: 10.0, right: 8.0, left: 8.0),
         child: Divider(
           color: ColorUtility.color2E2E2E,
         ),
       ),
       flBarColumnChartWidget(controller),
-      sizedboxheight(10),
-      Obx(
-        () {
-          return Text(
-            controller.tabSelected.value == ActivityTab.week
-                ? "Week Count : ${controller.weekOfYear}"
-                : "Year : ${controller.currentYear.year}",
-            style: StyleUtility.ts12white400Soro
-                .copyWith(color: ColorUtility.color999999, fontSize: 10.sp),
-          );
-        },
+      SizedBox(
+        height: 20.h,
       ),
       Row(
         mainAxisAlignment: MainAxisAlignment.spaceEvenly,
         children: [
           dailyStepsChartDetails(
             ImageUtility.circleStepIcon,
-            // "Avg $dailyMonthly Steps",
             "Avg $dailyMonthly Steps",
             "${controller.activityWeekMonthModel.value.stepsAvrage} Steps",
           ),
@@ -334,8 +325,9 @@ Widget barChart(ActivitiesController controller) {
 
 Widget dailyStepsChartDetails(String image, String titile, String value) {
   return Container(
-    height: 115.h,
-    width: 110.w,
+    height: 110.h,
+    width: 105.w,
+    margin: EdgeInsets.all(3.w),
     padding: EdgeInsets.all(10.0),
     decoration: BoxDecoration(
         color: ColorUtility.color0D0D0E,
@@ -349,8 +341,8 @@ Widget dailyStepsChartDetails(String image, String titile, String value) {
           height: 1.0,
         ),
         SizedBox(
-          height: 36.h,
-          width: 36.w,
+          height: 32.h,
+          width: 32.w,
           child: Image.asset(image),
         ),
         Text(

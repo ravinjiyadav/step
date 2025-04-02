@@ -212,8 +212,6 @@ class _NftBoxScreenState extends State<NftBoxScreen> {
                                         controller.amountFocusNode
                                             .requestFocus(); // Open keyboard & show cursor
                                       });
-
-                                      //  FocusScope.of(context).requestFocus(controller.amountFocusNode);
                                     },
                                   ),
                                 ],
