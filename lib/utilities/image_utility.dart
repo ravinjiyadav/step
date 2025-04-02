@@ -125,6 +125,7 @@ class ImageUtility {
   static const String goalIcon = 'assets/icons/goal_icon.png';
   static const String distanceIcon = 'assets/icons/distance_icon.png';
   static const String caloriIcon = 'assets/icons/calori_icon.png';
+  static const String helloIcon = 'assets/icons/hello_icon.png';
 
   //gif
 

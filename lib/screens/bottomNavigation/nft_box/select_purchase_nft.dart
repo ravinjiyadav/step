@@ -5,12 +5,13 @@ import 'package:step_app/utilities/style_utility.dart';
 
 class SelectPurchaseNft extends StatelessWidget {
   final String text;
-  SelectPurchaseNft({super.key, required this.text});
+  final VoidCallback onTap;
+  SelectPurchaseNft({super.key, required this.text, required this.onTap});
 
   @override
   Widget build(BuildContext context) {
     return GestureDetector(
-      onTap: () {},
+      onTap: onTap,
       child: Container(
         padding: EdgeInsets.symmetric(horizontal: 14.w,vertical: 8.h),
         decoration: BoxDecoration(

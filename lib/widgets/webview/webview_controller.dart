@@ -54,7 +54,7 @@ class WebViewScreenController extends GetxController {
     } else {
       // default
       appbarTitle.value = "Privacy Policy";
-      webviewUrl = ApiEndPoint.termConditionUrl;
+      webviewUrl = ApiEndPoint.privacyPolicyUrl;
     }
 
     AppLogger.logD(webviewUrl);
