@@ -124,6 +124,7 @@ class ImageUtility {
   static const String caloriIcon = 'assets/icons/calori_icon.png';
   static const String lockIcon = 'assets/icons/lock_icon.png';
   static const String unlockIcon = 'assets/icons/unlock_icon.png';
+  static const String helloIcon = 'assets/icons/hello_icon.png';
 
   //gif
 

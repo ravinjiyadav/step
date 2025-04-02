@@ -395,19 +395,77 @@ class _DashBoardScreenState extends State<DashBoardScreen> {
                                         fit: BoxFit.fill,
                                       ),
                                     ),
-
                                     SingleChildScrollView(
                                       child: Column(
-                                        mainAxisAlignment:
-                                            MainAxisAlignment.center,
                                         children: [
+                                          Container(
+                                            padding: EdgeInsets.only(
+                                                left: 16.w, top: 12.h),
+                                            alignment: Alignment.centerLeft,
+                                            child: Column(
+                                              crossAxisAlignment:
+                                                  CrossAxisAlignment.start,
+                                              children: [
+                                                Text(
+                                                  "Hello,",
+                                                  style: StyleUtility
+                                                      .ts24white600SoroFBF8FF
+                                                      .copyWith(
+                                                          fontSize:
+                                                              TextSizeUtility
+                                                                  .textSize18
+                                                                  .sp),
+                                                ),
+                                                Row(
+                                                  children: [
+                                                    Flexible(
+                                                      child: Text(
+                                                          editProfileController
+                                                                      .userProfileData
+                                                                      .value
+                                                                      .firstName !=
+                                                                  ""
+                                                              ? editProfileController
+                                                                  .userProfileData
+                                                                  .value
+                                                                  .firstName
+                                                              : "StepMint User",
+                                                          style: StyleUtility
+                                                              .ts24white600SoroFBF8FF
+                                                              .copyWith(
+                                                                  fontSize:
+                                                                      TextSizeUtility
+                                                                          .textSize18
+                                                                          .sp),
+                                                          maxLines: 1,
+                                                          // Ensures single-line text
+                                                          overflow: TextOverflow
+                                                              .ellipsis),
+                                                    ),
+                                                    Padding(
+                                                      padding: EdgeInsets.only(
+                                                          left: 2.w,
+                                                          right: 10.w),
+                                                      child: Image.asset(
+                                                        ImageUtility.helloIcon,
+                                                        width: 32.w,
+                                                        height: 32.w,
+                                                        fit: BoxFit.fill,
+                                                      ),
+                                                    )
+                                                  ],
+                                                ),
+                                              ],
+                                            ),
+                                          ),
                                           StepProgressWidget(provider),
                                           SizedBox(
                                             //  height: 34.h,
-                                            height: 36.h,
+                                            height: 10.h,
                                           ),
                                           Text(
-                                            CommonMethod.getDate(DateTime.now()),
+                                            CommonMethod.getDate(
+                                                DateTime.now()),
                                             // DateTime.now().toString(),
                                             style: StyleUtility
                                                 .soraRegularFFFFFTextStyle
@@ -433,13 +491,13 @@ class _DashBoardScreenState extends State<DashBoardScreen> {
                                             backgroundColor:
                                                 ColorUtility.color434343,
                                             linearGradient: LinearGradient(
-                                              colors:
-                                                  ColorUtility.blueGradientColor,
+                                              colors: ColorUtility
+                                                  .blueGradientColor,
                                               // begin:
                                             ),
                                           ),
                                           SizedBox(
-                                            height: 10.h,
+                                            height: 7.h,
                                           ),
                                           Padding(
                                             padding: const EdgeInsets.only(
@@ -458,44 +516,46 @@ class _DashBoardScreenState extends State<DashBoardScreen> {
                                             ),
                                           ),
                                           SizedBox(
-                                            height: 24.h,
+                                            height: 18.h,
                                           ),
                                           provider.isWalking == false &&
-                                                  provider.startButtonShow == true
+                                                  provider.startButtonShow ==
+                                                      true
                                               ? Padding(
                                                   padding: EdgeInsets.only(
                                                       left: 16.w, right: 16.w),
                                                   child: CustomButton(
                                                       onTap: () async {
-                                                        Preference.set10KStepSync(
-                                                            false);
-                                                        startWalkConfirm(
-                                                            onYes: (value) async {
+                                                        Preference
+                                                            .set10KStepSync(
+                                                                false);
+                                                        startWalkConfirm(onYes:
+                                                            (value) async {
                                                           if (provider
                                                                   .getTotalWalKedTime() <
                                                               provider
                                                                   .totalWalkMinuteForUserAdminSide) {
                                                             // for 6 hour
-                                      
+
                                                             if (await provider
                                                                     .checkPermission() ==
                                                                 true) {
                                                               provider
                                                                   .initPlatformState();
-                                      
+
                                                               CommonMethod
                                                                   .showLoadingDialog(
                                                                       context);
-                                      
+
                                                               provider.onStartButtonClick(
                                                                   onSuccess:
                                                                       (msg) async {
                                                                 Navigator.pop(
                                                                     context);
-                                      
+
                                                                 // printDebugCustom(
                                                                 //     "Total step when call ${provider.totalSteps}");
-                                      
+
                                                                 //Already add in provider
                                                               }, onFailure:
                                                                       (msg) {
@@ -504,12 +564,13 @@ class _DashBoardScreenState extends State<DashBoardScreen> {
                                                               });
                                                             } else {
                                                               AppNotifier.showErrorSnackBar(
-                                                                  message: AppStrings
-                                                                      .toastGoToYourAppSettingandAllowPhysicalActivityPermissionToStartWalk);
+                                                                  message:
+                                                                      AppStrings
+                                                                          .toastGoToYourAppSettingandAllowPhysicalActivityPermissionToStartWalk);
                                                               // showToast(
                                                               //     "Go to Your App Setting and allow physical activity permission to start walk.");
                                                             }
-                                      
+
                                                             setState(() {});
                                                           } else {
                                                             AppNotifier.showErrorSnackBar(
@@ -520,16 +581,14 @@ class _DashBoardScreenState extends State<DashBoardScreen> {
                                                           }
                                                         });
                                                       },
-                                                      buttonText:
-                                                          AppStrings.buttonStart),
+                                                      buttonText: AppStrings
+                                                          .buttonStart),
                                                 )
                                               : const SizedBox(),
                                           SizedBox(
                                             //  height: 54.h,
                                             height: 20.h,
                                           ),
-                                      
-                                      
                                         ],
                                       ),
                                     ),

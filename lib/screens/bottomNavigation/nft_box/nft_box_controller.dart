@@ -1,32 +1,35 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
+import 'package:step_app/logger/app_logger.dart';
 
 class NftBoxController extends GetxController {
   TextEditingController amountController = TextEditingController();
 
- var amount = 100.obs; // Observable variable
+  RxBool textFieldEnable = false.obs;
+
+  FocusNode amountFocusNode = FocusNode();
 
   void incrementAmount() {
-    amount.value += 100;
-      update();
-
+    textFieldEnable.value = false;
+    int amount = int.tryParse(amountController.text) ?? 0;
+    amount += 100;
+    amountController.text = amount.toString();
   }
 
   void decrementAmount() {
-    if (amount.value > 100) {
-      amount.value -= 100;
-      update();
-    }
-  }
-// void validateAmount(String value) {
-//     int? enteredValue = int.tryParse(value);
-//     if (enteredValue == null || enteredValue < 100) {
-//       amount.value = 100; // Default to 100 if invalid
-//     } else if (enteredValue % 100 != 0) {
-//       amount.value = (enteredValue ~/ 100) * 100; // Round to nearest 100 multiple
-//     } else {
-//       amount.value = enteredValue; // Valid input
-//     }
-//   }
+    textFieldEnable.value = false;
+    int amount = int.tryParse(amountController.text) ?? 0;
 
+    if (amount > 100) {
+      amount -= 100;
+    } else {
+      amount = 100;
+    }
+
+    amountController.text = amount.toString(); // Update text field
+  }
+
+  void setData() {
+    amountController.text = "100";
+  }
 }

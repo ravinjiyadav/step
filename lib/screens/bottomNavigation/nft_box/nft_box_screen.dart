@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
 import 'package:step_app/logger/app_logger.dart';
@@ -21,6 +22,13 @@ class _NftBoxScreenState extends State<NftBoxScreen> {
   final NftBoxController controller = Get.find();
 
   @override
+  void initState() {
+    // TODO: implement initState
+    super.initState();
+    controller.setData();
+  }
+
+  @override
   Widget build(BuildContext context) {
     return Scaffold(
         backgroundColor: ColorUtility.color0E0E0F,
@@ -31,220 +39,278 @@ class _NftBoxScreenState extends State<NftBoxScreen> {
               padding: EdgeInsets.symmetric(horizontal: 16.w, vertical: 5.h),
               child: CommonMenuHeader(),
             ),
-            Stack(
-              children: [
-                Center(
-                  child: SizedBox(
+            Expanded(
+              child: Stack(
+                children: [
+                  SizedBox(
                     height: 198.h,
                     child: Image.asset(ImageUtility.commonHeaderImg),
                   ),
-                ),
-                SizedBox(
-                  height: 70.h,
-                ),
-                Padding(
-                  padding:
-                      EdgeInsets.symmetric(horizontal: 16.w, vertical: 5.h),
-                  child: Center(
-                    child: Column(
-                      children: [
-                        SizedBox(
-                          height: 50.h,
-                        ),
-                        Text(
-                          "Enter your Preferred Amount",
-                          style: StyleUtility.soraRegularFFFFFTextStyle
-                              .copyWith(fontSize: 14.sp),
-                        ),
-                        SizedBox(
-                          height: 30.h,
-                        ),
-                        Padding(
-                            padding:
-                                const EdgeInsets.symmetric(horizontal: 10.0),
-                            child: Row(
-                              children: [
-                                InkWell(
-                                  onTap: controller.decrementAmount,
-                                  child: Icon(
-                                    Icons.remove,
-                                    size: 24.h,
-                                    color: ColorUtility.colorFFFFF,
-                                  ),
-                                ),
-                                SizedBox(
-                                  width: 10.w,
-                                ),
-                                Expanded(
-                                  child: TextFormField(
-                                    controller: controller.amountController,
-                                    keyboardType: TextInputType.number,
-                                    textAlign: TextAlign.center,
-                                    style: StyleUtility.soraBoldFBF8FFTextStyle
-                                        .copyWith(fontSize: 32.sp),
-                                    decoration: InputDecoration(
-                                      border: InputBorder.none,
-                                      hintText: "100",
-                                      hintStyle:
-                                          TextStyle(color: Colors.white54),
-                                    ),
-                                    // onChanged: controller.validateAmount,
-
-                                    onEditingComplete: () => FocusScope.of(
-                                            context)
-                                        .unfocus(), // Hide keyboard on enter
-                                  ),
-                                ),
-                                SizedBox(
-                                  width: 10.w,
-                                ),
-                                InkWell(
-                                  onTap: controller.incrementAmount,
-                                  child: Icon(
-                                    Icons.add,
-                                    size: 24.h,
-                                    color: ColorUtility.colorFFFFF,
-                                  ),
-                                )
-                              ],
-                            )),
-                        SizedBox(
-                          height: 8.h,
-                        ),
-                        Text(
-                          "Add Amount in multiples x 100 ",
-                          style: StyleUtility.soraSemiBoldFBF8FFTextStyle
-                              .copyWith(
-                                  fontSize: 12.sp,
-                                  color: ColorUtility.colorFBF8FF
-                                      .withValues(alpha: 0.60)),
-                        ),
-                        SizedBox(
-                          height: 30.h,
-                        ),
-                        Text(
-                          "Select your preferred purchase NFT Amount",
-                          style: StyleUtility.soraSemiBoldFBF8FFTextStyle
-                              .copyWith(
-                                  fontSize: 12.sp,
-                                  color: ColorUtility.colorFBF8FF
-                                      .withValues(alpha: 0.60)),
-                        ),
-                        Padding(
-                          padding: const EdgeInsets.all(8.0),
-                          child: Row(
-                            mainAxisAlignment: MainAxisAlignment.spaceAround,
-                            children: [
-                              SelectPurchaseNft(
-                                text: "\$500+",
-                              ),
-                              SelectPurchaseNft(
-                                text: "\$1000+",
-                              ),
-                              SelectPurchaseNft(
-                                text: "\$10000+",
-                              ),
-                              SelectPurchaseNft(
-                                text: "Custom",
-                              ),
-                            ],
-                          ),
-                        ),
-                        SizedBox(
-                          height: 20.h,
-                        ),
-                        Row(
-                          children: [
-                            SizedBox(
-                              width: 65.w,
-                              child: Image.asset(ImageUtility.sprinkleLeft),
-                            ),
-                            Column(
-                              children: [
-                                SizedBox(
-                                  width: 205.w,
-                                  height: 157.w,
-                                  child: Image.asset(
-                                    ImageUtility.nftBoxImg,
-                                    fit: BoxFit.contain,
-                                  ),
-                                ),
-                                SizedBox(
-                                  height: 5.h,
-                                ),
-                                Text(
-                                  "Current Holdings",
-                                  style: StyleUtility.soraRegularFFFFFTextStyle
-                                      .copyWith(fontSize: 12.sp),
-                                ),
-                                Text(
-                                  "\$ 900",
-                                  style: StyleUtility.soraBoldFFFFFTextStyle
-                                      .copyWith(fontSize: 18.sp),
-                                )
-                              ],
-                            ),
-                            SizedBox(
-                              width: 65.w,
-                              child: Image.asset(ImageUtility.sprinkleLeft),
-                            ),
-                          ],
-                        ),
-                        Row(
-                          mainAxisAlignment: MainAxisAlignment.center,
-                          children: [
-                            Container(
-                              alignment: Alignment.center,
-                              height: 12.h,
-                              width: 12.w,
-                              decoration: BoxDecoration(
-                                  borderRadius: BorderRadius.circular(3.sp),
-                                  color: ColorUtility.color41D2FF),
-                              child: Text(
-                                "!",
-                                style: StyleUtility.soraRegularDBDBDBTextStyle
-                                    .copyWith(
-                                        fontSize: 10.sp,
-                                        color: ColorUtility.bgColor),
-                              ),
-                            ),
-                            SizedBox(
-                              width: 10.w,
-                            ),
-                            Text(
-                              "Add \$100 more to step into Builder Category",
-                              style: StyleUtility.soraRegularFFFFFTextStyle
-                                  .copyWith(
-                                fontSize: 10.sp,
-                              ),
-                            )
-                          ],
-                        ),
-                        SizedBox(
-                          height: 20.h,
-                        ),
-                        CustomButton(
-                          onTap: () {
-                            AppLogger.logD("ghfgh");
-                          },
-                          buttonText: "Proceed",
-                          height: 48.h,
-                        ),
-                      ],
+                  Positioned(
+                    bottom: 0.0,
+                    child: SizedBox(
+                      height: 198.h,
+                      child: Image.asset(ImageUtility.commonFooterBgImg),
                     ),
                   ),
-                ),
-                SizedBox(
-                  height: 50.h,
-                ),
-                Positioned(
-                  bottom: 0.0,
-                  child: SizedBox(
-                    height: 198.h,
-                    child: Image.asset(ImageUtility.commonFooterBgImg),
+                  SingleChildScrollView(
+                    child: Padding(
+                      padding: EdgeInsets.symmetric(horizontal: 16.w),
+                      child: Center(
+                        child: Column(
+                          children: [
+                            SizedBox(
+                              height: 55.h,
+                            ),
+                            Text(
+                              "Enter your Preferred Amount",
+                              style: StyleUtility.soraRegularFFFFFTextStyle
+                                  .copyWith(fontSize: 14.sp),
+                            ),
+                            SizedBox(
+                              height: 30.h,
+                            ),
+                            Padding(
+                              padding: EdgeInsets.symmetric(horizontal: 20.w),
+                              child: Row(
+                                mainAxisAlignment: MainAxisAlignment.center,
+                                children: [
+                                  IconButton(
+                                    iconSize: 32.sp,
+                                    icon: Icon(Icons.remove),
+                                    color: ColorUtility.colorFFFFF,
+                                    onPressed: () {
+                                      controller.decrementAmount();
+                                    },
+                                  ),
+                                  SizedBox(width: 10.w),
+                                  Expanded(
+                                    //width: 190.w, // Fixed width
+                                    child: Stack(
+                                      children: [
+                                        Obx(
+                                          () => TextFormField(
+                                            enabled: controller
+                                                .textFieldEnable.value,
+                                            controller:
+                                                controller.amountController,
+                                            focusNode:
+                                                controller.amountFocusNode,
+                                            // Attach focusNode
+                                            keyboardType: TextInputType.number,
+                                            textAlign: TextAlign.center,
+                                            inputFormatters: [
+                                              FilteringTextInputFormatter
+                                                  .digitsOnly,
+                                              // Allows only numbers
+                                            ],
+                                            style: StyleUtility
+                                                .soraBoldFBF8FFTextStyle
+                                                .copyWith(fontSize: 26.sp),
+                                            decoration: InputDecoration(
+                                              contentPadding:
+                                                  EdgeInsets.only(left: 24),
+                                              // Push text slightly right
+                                              border: InputBorder.none,
+                                              hintText: "100",
+                                              hintStyle: TextStyle(
+                                                  color: Colors.white54),
+                                            ),
+                                          ),
+                                        ),
+                                        Positioned(
+                                          left: 0,
+                                          top: 0,
+                                          bottom: 0,
+                                          child: Align(
+                                            alignment: Alignment.centerLeft,
+                                            child: Text(
+                                              '\$',
+                                              style: StyleUtility
+                                                  .soraBoldFBF8FFTextStyle
+                                                  .copyWith(
+                                                fontSize: 26.sp,
+                                                color: Colors.white,
+                                              ),
+                                            ),
+                                          ),
+                                        ),
+                                      ],
+                                    ),
+                                  ),
+                                  SizedBox(width: 10.w),
+                                  IconButton(
+                                    iconSize: 32.sp,
+                                    icon: Icon(Icons.add),
+                                    color: ColorUtility.colorFFFFF,
+                                    onPressed: () {
+                                      controller.incrementAmount();
+                                    },
+                                  ),
+                                ],
+                              ),
+                            ),
+                            SizedBox(
+                              height: 8.h,
+                            ),
+                            Text(
+                              "Add Amount in multiples x 100 ",
+                              style: StyleUtility.soraSemiBoldFBF8FFTextStyle
+                                  .copyWith(
+                                      fontSize: 12.sp,
+                                      color: ColorUtility.colorFBF8FF
+                                          .withValues(alpha: 0.60)),
+                            ),
+                            SizedBox(
+                              height: 30.h,
+                            ),
+                            Text(
+                              "Select your preferred purchase NFT Amount",
+                              style: StyleUtility.soraSemiBoldFBF8FFTextStyle
+                                  .copyWith(
+                                      fontSize: 12.sp,
+                                      color: ColorUtility.colorFBF8FF
+                                          .withValues(alpha: 0.60)),
+                            ),
+                            Padding(
+                              padding: const EdgeInsets.all(8.0),
+                              child: Row(
+                                mainAxisAlignment:
+                                    MainAxisAlignment.spaceAround,
+                                children: [
+                                  SelectPurchaseNft(
+                                    text: "\$500",
+                                    onTap: () {
+                                      controller.textFieldEnable.value = false;
+                                      controller.amountController.text = "500";
+                                    },
+                                  ),
+                                  SelectPurchaseNft(
+                                    text: "\$1000",
+                                    onTap: () {
+                                      controller.textFieldEnable.value = false;
+                                      controller.amountController.text = "1000";
+                                    },
+                                  ),
+                                  SelectPurchaseNft(
+                                    text: "\$10000",
+                                    onTap: () {
+                                      controller.textFieldEnable.value = false;
+                                      controller.amountController.text =
+                                          "10000";
+                                    },
+                                  ),
+                                  SelectPurchaseNft(
+                                    text: "Custom",
+                                    onTap: () {
+                                      controller.textFieldEnable.value = true;
+                                      controller.amountController.text = "100";
+
+                                      Future.delayed(
+                                          Duration(milliseconds: 100), () {
+                                        controller.amountFocusNode
+                                            .requestFocus(); // Open keyboard & show cursor
+                                      });
+
+                                      //  FocusScope.of(context).requestFocus(controller.amountFocusNode);
+                                    },
+                                  ),
+                                ],
+                              ),
+                            ),
+                            SizedBox(
+                              height: 20.h,
+                            ),
+                            Row(
+                              children: [
+                                SizedBox(
+                                  width: 65.w,
+                                  child: Image.asset(ImageUtility.sprinkleLeft),
+                                ),
+                                Column(
+                                  children: [
+                                    SizedBox(
+                                      width: 205.w,
+                                      height: 157.w,
+                                      child: Image.asset(
+                                        ImageUtility.nftBoxImg,
+                                        fit: BoxFit.contain,
+                                      ),
+                                    ),
+                                    SizedBox(
+                                      height: 12.h,
+                                    ),
+                                    Text(
+                                      "Current Holdings",
+                                      style: StyleUtility
+                                          .soraRegularFFFFFTextStyle
+                                          .copyWith(fontSize: 12.sp),
+                                    ),
+                                    SizedBox(
+                                      height: 6.h,
+                                    ),
+                                    Text(
+                                      "\$ 900",
+                                      style: StyleUtility.soraBoldFFFFFTextStyle
+                                          .copyWith(fontSize: 18.sp),
+                                    )
+                                  ],
+                                ),
+                                SizedBox(
+                                  width: 65.w,
+                                  child: Image.asset(ImageUtility.sprinkleLeft),
+                                ),
+                              ],
+                            ),
+                            Row(
+                              mainAxisAlignment: MainAxisAlignment.center,
+                              children: [
+                                Container(
+                                  alignment: Alignment.center,
+                                  height: 12.h,
+                                  width: 12.w,
+                                  decoration: BoxDecoration(
+                                      borderRadius: BorderRadius.circular(3.sp),
+                                      color: ColorUtility.color41D2FF),
+                                  child: Text(
+                                    "!",
+                                    style: StyleUtility
+                                        .soraRegularDBDBDBTextStyle
+                                        .copyWith(
+                                            fontSize: 10.sp,
+                                            color: ColorUtility.bgColor),
+                                  ),
+                                ),
+                                SizedBox(
+                                  width: 10.w,
+                                ),
+                                Text(
+                                  "Add \$100 more to step into Builder Category",
+                                  style: StyleUtility.soraRegularFFFFFTextStyle
+                                      .copyWith(
+                                    fontSize: 10.sp,
+                                  ),
+                                )
+                              ],
+                            ),
+                            SizedBox(
+                              height: 20.h,
+                            ),
+                            CustomButton(
+                              onTap: () {},
+                              buttonText: "Proceed",
+                              height: 48.h,
+                            ),
+                            SizedBox(
+                              height: 20.h,
+                            ),
+                          ],
+                        ),
+                      ),
+                    ),
                   ),
-                )
-              ],
+                ],
+              ),
             )
           ],
         )));

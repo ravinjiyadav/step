@@ -1,19 +1,17 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:step_app/routes/app_routes.dart';
 import 'package:step_app/utilities/color_utility.dart';
 import 'package:step_app/utilities/style_utility.dart';
 
 class SelectPurchaseNft extends StatelessWidget {
   final String text;
-  SelectPurchaseNft({super.key, required this.text});
+  final VoidCallback onTap;
+  SelectPurchaseNft({super.key, required this.text, required this.onTap});
 
   @override
   Widget build(BuildContext context) {
     return GestureDetector(
-      onTap: () {
-        Routes.nftboxDetailScreen();
-      },
+      onTap: onTap,
       child: Container(
         padding: EdgeInsets.symmetric(horizontal: 14.w,vertical: 8.h),
         decoration: BoxDecoration(

@@ -6,10 +6,10 @@ class ApiConfig {
 
   // -------========------------- Start SERVER-1 ----For Testing New docker Dev urls ------------------ API URL
 
+   static final String _baseURL1Dev =
+       "https://stepsmints.espsofttechnologies.com/stepApi/user"; // server ec2
   // static final String _baseURL1Dev =
-  //     "https://stepsmints.espsofttechnologies.com/stepApi/user"; // server ec2
-  static final String _baseURL1Dev =
-      "https://wciz2akeay.us-east-1.awsapprunner.com/stepApi/user"; // Staging server
+  //     "https://wciz2akeay.us-east-1.awsapprunner.com/stepApi/user"; // Staging server
 
   static final String _referralLinkBaseUrlDev =
       "https://stepsmints.espsofttechnologies.com/signup/";
