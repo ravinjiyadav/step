@@ -13,6 +13,7 @@ import 'package:step_app/bindings/forecast_bindings.dart';
 import 'package:step_app/bindings/login_binding.dart';
 import 'package:step_app/bindings/loyalty_program_detail_binding.dart';
 import 'package:step_app/bindings/community_reward_binding.dart';
+import 'package:step_app/bindings/nft_detail_bindings.dart';
 import 'package:step_app/bindings/phone_verification_bindings.dart';
 import 'package:step_app/bindings/referral_system_bindings.dart';
 import 'package:step_app/bindings/nft_detail_binding.dart';
@@ -42,6 +43,7 @@ import 'package:step_app/screens/auth/signup/screens/signup_mobile_otp_screen.da
 import 'package:step_app/screens/auth/signup/screens/signup_mobile_screen.dart';
 import 'package:step_app/screens/bottomNavigation/bottom_navigation.dart';
 import 'package:step_app/screens/bottomNavigation/leaderboard/leaderboard_screen.dart';
+import 'package:step_app/screens/bottomNavigation/nft_box_detail/nft_box_detail_screen.dart';
 import 'package:step_app/screens/bottomNavigation/notification/details/notofication_detail_screen.dart';
 import 'package:step_app/screens/bottomNavigation/notification/list/notification_list_binding.dart';
 import 'package:step_app/screens/bottomNavigation/notification/list/notification_list_screen.dart';
@@ -242,7 +244,6 @@ class Routes {
       binding: LeaderBoardBinding(),
       showCupertinoParallax: true,
     ),
-
 
     GetPage(
       name: RouteName.stepRewardHistory,
@@ -446,6 +447,11 @@ class Routes {
         page: () => TransferScreen(),
         popGesture: true,
         binding: TransferBindings()),
+    GetPage(
+        name: RouteName.nftboxDetailScreen,
+        page: () => NftBoxDetailScreen(),
+        popGesture: true,
+        binding: NftDetailBindings()),
   ];
 
   static Future<void> splashScreen() async {
@@ -694,7 +700,15 @@ class Routes {
   static Future<void> stakingScreen() async {
     return await Get.toNamed(RouteName.stakingScreen);
   }
+
   static Future<void> transferScreen() async {
     return await Get.toNamed(RouteName.transferScreen);
+  }
+
+  ////Phase 3.0
+  ////nftboxDetailScreen
+  ///
+  static Future<void> nftboxDetailScreen() async {
+    return await Get.toNamed(RouteName.nftboxDetailScreen);
   }
 }
