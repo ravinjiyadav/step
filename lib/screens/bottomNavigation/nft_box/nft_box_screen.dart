@@ -343,7 +343,6 @@ class _NftBoxScreenState extends State<NftBoxScreen> {
                                       ),
                                       CustomButton(
                                         onTap: () {
-
                                           controller.validateAmount();
                                         },
                                         buttonText: "Proceed",
