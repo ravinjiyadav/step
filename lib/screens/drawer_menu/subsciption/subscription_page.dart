@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
+import 'package:step_app/routes/app_routes.dart';
 import 'package:step_app/screens/drawer_menu/subsciption/subscription_controller.dart';
 import 'package:step_app/screens/drawer_menu/subsciption/subscription_widget.dart';
 import 'package:step_app/widgets/appbars/common_appbar.dart';
@@ -19,8 +20,13 @@ class SubscriptionPage extends StatelessWidget {
               ? circleProgressIndCustom()
               : Stack(
                   children: [
-                    subscriptionWidget(
-                        controller, controller.myPlanSubscriptionModelList),
+                    GestureDetector(
+                      onTap: () {
+                        Routes.nftboxHistoryScreen();
+                      },
+                      child: subscriptionWidget(
+                          controller, controller.myPlanSubscriptionModelList),
+                    ),
                     controller.isLoading1.value
                         ? circleProgressIndCustomDialogBehv()
                         : Container(),

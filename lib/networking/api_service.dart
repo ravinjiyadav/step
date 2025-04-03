@@ -268,18 +268,12 @@ class ApiService {
     return await getRequest(path);
   }
 
-
-
   static Future<Map> withdrawalhistory() async {
     const String path = "/withdrawalhistory";
     return await getRequest(path);
   }
 
 //new api
-
-
-
-
 
   //end
   static Future<Map> userweeklyMonthlystatistics(
