@@ -154,6 +154,9 @@ class ColorUtility {
   static const Color color00FF26= Color(0xFF00FF26);
   static const Color color6B6B6B= Color(0xFF6B6B6B);
   static const Color color006810= Color(0xFF006810);
+  static const Color color050505= Color(0xFF050505);
+  static const Color colorF44336= Color(0xFFF44336);
+  static const Color color20BF55= Color(0xFF20BF55);
 
   static Color borderColor = Colors.grey.withValues(alpha: 0.5);
 
