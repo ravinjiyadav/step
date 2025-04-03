@@ -128,7 +128,7 @@ class NftBoxDetailCategoryList extends StatelessWidget {
                                                     colors: ColorUtility
                                                         .blueGradientColor)),
                                             child: Text(
-                                              "${i + 1}",
+                                              "${category?.serialNo ?? ""}",
                                               style: StyleUtility
                                                   .soraBoldFFFFFTextStyle
                                                   .copyWith(fontSize: 21.sp),

@@ -101,39 +101,51 @@ class BoxPurchaseDetails {
 class RewardCategories {
   String? categoryName;
   String? investmentRange;
+  num? minAmount;
   String? roi;
   bool? active;
+  bool? currentCategory;
   List<Booster>? booster;
+  int? serialNo;
 
   RewardCategories(
       {this.categoryName,
       this.investmentRange,
+      this.minAmount,
       this.roi,
       this.active,
-      this.booster});
+      this.currentCategory,
+      this.booster,
+      this.serialNo});
 
   RewardCategories.fromJson(Map<String, dynamic> json) {
     categoryName = json['category_name'];
-    investmentRange = json['investment_range'];
+    investmentRange = json['investmentRange'];
+    minAmount = json['min_amount'];
     roi = json['roi'];
     active = json['active'];
+    currentCategory = json['current_category'];
     if (json['booster'] != null) {
       booster = <Booster>[];
       json['booster'].forEach((v) {
         booster!.add(new Booster.fromJson(v));
       });
     }
+    serialNo = json['serial_no'];
   }
 
   Map<String, dynamic> toJson() {
     final Map<String, dynamic> data = new Map<String, dynamic>();
     data['category_name'] = this.categoryName;
-    data['investment_range'] = this.investmentRange;
+    data['investmentRange'] = this.investmentRange;
+    data['min_amount'] = this.minAmount;
     data['roi'] = this.roi;
     data['active'] = this.active;
+    data['current_category'] = this.currentCategory;
     if (this.booster != null) {
       data['booster'] = this.booster!.map((v) => v.toJson()).toList();
     }
+    data['serial_no'] = this.serialNo;
     return data;
   }
 }
