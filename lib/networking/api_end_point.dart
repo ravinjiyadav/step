@@ -91,6 +91,14 @@ class ApiEndPoint {
 
   static String lDP2BaseUrlMetamaskq = "$metamaskDAppBaseUrl/ldp2.html?data=";
 
+  static String buyNowNftBoxBaseUrlMetamask =
+      "$metamaskDAppBaseUrl/buyNowNftBox.html?data=";
+
+
+
+
+
+
   //Notification module
 
   static const notificationCount =

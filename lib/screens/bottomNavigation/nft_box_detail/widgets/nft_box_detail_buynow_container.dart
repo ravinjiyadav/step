@@ -1,9 +1,13 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:get/get.dart';
+import 'package:get/get_core/src/get_main.dart';
 import 'package:step_app/screens/bottomNavigation/nft_box_detail/nft_box_detail_controller.dart';
 import 'package:step_app/screens/bottomNavigation/nft_box_detail/widgets/nft_box_detail_single_category.dart';
+import 'package:step_app/user_controller/user_controller.dart';
 import 'package:step_app/utilities/color_utility.dart';
 import 'package:step_app/widgets/buttons/custom_button.dart';
+import 'package:step_app/widgets/dialogs/common_dialog.dart';
 
 class NftBoxDetailBuyNowContainer extends StatelessWidget {
   final NftBoxDetailController controller;
@@ -24,25 +28,47 @@ class NftBoxDetailBuyNowContainer extends StatelessWidget {
         child: Column(
           children: [
             NftBoxDetailSingleCategory(
-                title: "Category", subTitle: controller.nftDetails.value.boxPurchaseDetails?.categoryName ?? ""),
-            NftBoxDetailSingleCategory(title: "Valid Till", subTitle: controller.nftDetails.value.boxPurchaseDetails?.validity ?? ""),
+                title: "Category",
+                subTitle: controller
+                        .nftDetails.value.boxPurchaseDetails?.categoryName ??
+                    ""),
             NftBoxDetailSingleCategory(
-                title: "Per Day Reward", subTitle: controller.nftDetails.value.boxPurchaseDetails?.rewardPercent ?? ""),
+                title: "Valid Till",
+                subTitle:
+                    controller.nftDetails.value.boxPurchaseDetails?.validity ??
+                        ""),
             NftBoxDetailSingleCategory(
-                title: "Expire On", subTitle: controller.nftDetails.value.boxPurchaseDetails?.expiryDate ?? ""),
+                title: "Per Day Reward",
+                subTitle: controller
+                        .nftDetails.value.boxPurchaseDetails?.rewardPercent ??
+                    ""),
+            NftBoxDetailSingleCategory(
+                title: "Expire On",
+                subTitle: controller
+                        .nftDetails.value.boxPurchaseDetails?.expiryDate ??
+                    ""),
             CustomButton(
-              onTap: (){
+              onTap: () {
                 Navigator.pop(context);
               },
               buttonText: "Add More Amount",
               height: 38.h,
             ),
-
-
             SizedBox(
               height: 12.h,
             ),
             CustomButton(
+              onTap: () {
+                final UserController userController = Get.find();
+                if (userController.userData.value.bnbAddress == "") {
+                  CommonDialogs.connectWalletDialog(onConnect: () {
+                    controller.connectWalletBtnClick();
+                  });
+                  return;
+                } else {
+                  controller.buyBtnClick();
+                }
+              },
               buttonText: "Buy Now",
               height: 38.h,
             )
