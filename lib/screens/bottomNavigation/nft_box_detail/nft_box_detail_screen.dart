@@ -7,6 +7,7 @@ import 'package:step_app/screens/bottomNavigation/nft_box_detail/widgets/nft_box
 import 'package:step_app/screens/bottomNavigation/nft_box_detail/widgets/nft_box_detail_container.dart';
 import 'package:step_app/utilities/color_utility.dart';
 import 'package:step_app/widgets/appbars/common_appbar.dart';
+import 'package:step_app/widgets/no_data_found.dart';
 
 class NftBoxDetailScreen extends StatefulWidget {
   const NftBoxDetailScreen({super.key});
@@ -17,31 +18,36 @@ class NftBoxDetailScreen extends StatefulWidget {
 
 class _NftBoxDetailScreenState extends State<NftBoxDetailScreen> {
   final NftBoxDetailController controller = Get.find();
+
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: ColorUtility.color0E0E0F,
-      appBar: appbarOnlyTitleCenter("NFT Box Details",
-          centerTitle: false, isBackBtnShow: true),
-      body: SafeArea(
-          child: Padding(
-        padding: EdgeInsets.all(16.sp),
-        child: SingleChildScrollView(
-          child: Column(
-            children: [
-              NftBoxDetailContainerWidget(controller: controller),
-              SizedBox(
-                height: 16.sp,
-              ),
-              NftBoxDetailBuynowContainer(),
-              SizedBox(
-                height: 16.sp,
-              ),
-              NftBoxDetailCategoryList(controller: controller,),
-            ],
-          ),
-        ),
-      )),
-    );
+        backgroundColor: ColorUtility.color0E0E0F,
+        appBar: appbarOnlyTitleCenter("NFT Box Details",
+            centerTitle: false, isBackBtnShow: true),
+        body: SafeArea(
+          child: Obx(() => controller.isLoading.value
+              ? circleProgressIndCustom()
+              : Padding(
+                  padding: EdgeInsets.all(16.sp),
+                  child: SingleChildScrollView(
+                    child: Column(
+                      children: [
+                        NftBoxDetailContainerWidget(controller: controller),
+                        SizedBox(
+                          height: 16.sp,
+                        ),
+                        NftBoxDetailBuyNowContainer(controller: controller),
+                        SizedBox(
+                          height: 16.sp,
+                        ),
+                        NftBoxDetailCategoryList(
+                          controller: controller,
+                        ),
+                      ],
+                    ),
+                  ),
+                )),
+        ));
   }
 }

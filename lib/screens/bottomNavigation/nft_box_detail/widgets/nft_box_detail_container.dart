@@ -7,6 +7,7 @@ import 'package:step_app/utilities/style_utility.dart';
 
 class NftBoxDetailContainerWidget extends StatelessWidget {
   final NftBoxDetailController controller;
+
   const NftBoxDetailContainerWidget({super.key, required this.controller});
 
   @override
@@ -42,7 +43,7 @@ class NftBoxDetailContainerWidget extends StatelessWidget {
                     ),
                   ),
                   Text(
-                    "\$500",
+                    controller.nftDetails.value.amountUsd ?? "",
                     style: StyleUtility.soraSemiBoldFBF8FFTextStyle.copyWith(
                       fontSize: 16.sp,
                     ),
@@ -58,7 +59,7 @@ class NftBoxDetailContainerWidget extends StatelessWidget {
                         fontSize: 12.sp, color: ColorUtility.colorD3D3AF),
                   ),
                   Text(
-                    "8503.83 MNT",
+                    controller.nftDetails.value.amountMnt ?? "",
                     style: StyleUtility.soraRegularDBDBDBTextStyle.copyWith(
                         fontSize: 12.sp, color: ColorUtility.colorD3D3AF),
                   )

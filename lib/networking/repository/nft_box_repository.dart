@@ -1,6 +1,7 @@
 import 'package:step_app/networking/api_end_point.dart';
 import 'package:step_app/networking/api_service.dart';
 import 'package:step_app/screens/bottomNavigation/nft_box/nft_box_value_model.dart';
+import 'package:step_app/screens/bottomNavigation/nft_box_detail/nft_box_detail_model.dart';
 
 class NftBoxRepository {
   ApiService networkCalls = ApiService();
@@ -10,4 +11,11 @@ class NftBoxRepository {
     return await ApiService.getRequest(path)
         .then((value) => NftBoxValueModel.fromJson(value));
   }
+
+  static Future<NftBoxDetailModel> getNFtBoxDetails(String amount) async {
+    String path = ApiEndPoint.boxPurchaseDetails+amount;
+    return await ApiService.getRequest(path)
+        .then((value) => NftBoxDetailModel.fromJson(value));
+  }
+
 }

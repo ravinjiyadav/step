@@ -449,11 +449,7 @@ class Routes {
         page: () => TransferScreen(),
         popGesture: true,
         binding: TransferBindings()),
-    GetPage(
-        name: RouteName.nftboxScreen,
-        page: () => NftBoxScreen(),
-        popGesture: true,
-        binding: NftBoxBindings()),
+
     GetPage(
         name: RouteName.nftboxDetailScreen,
         page: () => NftBoxDetailScreen(),
@@ -715,11 +711,11 @@ class Routes {
   ////Phase 3.0
   ////nftboxDetailScreen
   ///
-  static Future<void> nftboxScreen() async {
-    return await Get.toNamed(RouteName.nftboxScreen);
-  }
 
-  static Future<void> nftboxDetailScreen() async {
-    return await Get.toNamed(RouteName.nftboxDetailScreen);
+
+  static Future<void> nftboxDetailScreen(int amount) async {
+    return await Get.toNamed(RouteName.nftboxDetailScreen,
+
+        arguments: {"amount": amount});
   }
 }

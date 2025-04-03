@@ -78,7 +78,7 @@ class NftBoxController extends GetxController {
     } else {
       // Proceed with valid amount
       AppLogger.logD("Valid Amount: $amount");
-      Routes.nftboxDetailScreen();
+      Routes.nftboxDetailScreen(amount);
     }
   }
 }

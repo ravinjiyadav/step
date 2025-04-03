@@ -27,9 +27,8 @@ class NftBoxDetailSingleCategory extends StatelessWidget {
                 gradient:
                     LinearGradient(colors: ColorUtility.borderButtonColor)),
             child: Row(
-              mainAxisAlignment: subTitle == ""
-                  ? MainAxisAlignment.center
-                  : MainAxisAlignment.spaceBetween,
+              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+              crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Text(
                   title,
@@ -37,10 +36,16 @@ class NftBoxDetailSingleCategory extends StatelessWidget {
                     fontSize: 14.sp,
                   ),
                 ),
-                Text(
-                  subTitle ?? "",
-                  style: StyleUtility.soraRegularFBF8FFTextStyle.copyWith(
-                    fontSize: 14.sp,
+                SizedBox(
+                  width: 10.w,
+                ),
+                Flexible(
+                  child: Text(
+                    subTitle ?? "",
+                    style: StyleUtility.soraRegularFBF8FFTextStyle.copyWith(
+                      fontSize: 14.sp,
+                    ),
+                    textAlign: TextAlign.right,
                   ),
                 ),
               ],
