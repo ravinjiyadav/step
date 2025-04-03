@@ -106,7 +106,6 @@ class RewardCategories {
   bool? active;
   bool? currentCategory;
   List<Booster>? booster;
-  int? serialNo;
 
   RewardCategories(
       {this.categoryName,
@@ -115,12 +114,11 @@ class RewardCategories {
       this.roi,
       this.active,
       this.currentCategory,
-      this.booster,
-      this.serialNo});
+      this.booster});
 
   RewardCategories.fromJson(Map<String, dynamic> json) {
     categoryName = json['category_name'];
-    investmentRange = json['investmentRange'];
+    investmentRange = json['investment_range'];
     minAmount = json['min_amount'];
     roi = json['roi'];
     active = json['active'];
@@ -131,7 +129,6 @@ class RewardCategories {
         booster!.add(new Booster.fromJson(v));
       });
     }
-    serialNo = json['serial_no'];
   }
 
   Map<String, dynamic> toJson() {
@@ -145,7 +142,6 @@ class RewardCategories {
     if (this.booster != null) {
       data['booster'] = this.booster!.map((v) => v.toJson()).toList();
     }
-    data['serial_no'] = this.serialNo;
     return data;
   }
 }
