@@ -3,6 +3,7 @@ import 'package:get/get.dart';
 import 'package:step_app/logger/app_logger.dart';
 import 'package:step_app/networking/repository/nft_box_repository.dart';
 import 'package:step_app/routes/app_routes.dart';
+import 'package:step_app/routes/route_name.dart';
 import 'package:step_app/utilities/app_notifier.dart';
 import 'package:step_app/utilities/common_method.dart';
 
@@ -78,7 +79,13 @@ class NftBoxController extends GetxController {
     } else {
       // Proceed with valid amount
       AppLogger.logD("Valid Amount: $amount");
-      Routes.nftboxDetailScreen(amount);
+
+      Get.toNamed(RouteName.nftboxDetailScreen, arguments: {"amount": amount})
+          ?.then((v) {
+        if (v != null) {
+          amountController.text = v.toString();
+        }
+      });
     }
   }
 }

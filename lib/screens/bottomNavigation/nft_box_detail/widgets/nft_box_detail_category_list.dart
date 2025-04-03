@@ -5,6 +5,7 @@ import 'package:step_app/screens/bottomNavigation/nft_box_detail/nft_box_detail_
 import 'package:step_app/utilities/color_utility.dart';
 import 'package:step_app/utilities/image_utility.dart';
 import 'package:step_app/utilities/style_utility.dart';
+import 'package:step_app/utilities/text_size_utility.dart';
 
 class NftBoxDetailCategoryList extends StatelessWidget {
   final NftBoxDetailController controller;
@@ -38,194 +39,218 @@ class NftBoxDetailCategoryList extends StatelessWidget {
                   children: [
                     Column(
                       children: [
-                        Container(
-                          width: 150.sp,
-                          height: 25.h,
-                          alignment: Alignment.center,
-                          decoration: BoxDecoration(
-                              border: Border.all(
-                                  color: ColorUtility.colorFFFFF
-                                      .withValues(alpha: 0.10),
-                                  width: 1.0),
-                              gradient: LinearGradient(
-                                  colors: ColorUtility.borderColor30opacity),
-                              borderRadius: BorderRadius.only(
-                                  topLeft: Radius.circular(8.w),
-                                  topRight: Radius.circular(8.w))),
-                          child: Row(
-                            mainAxisAlignment: MainAxisAlignment.center,
-                            children: [
-                              Icon(
-                                //  Icons.lock,
-                                //  ,
-
-                                category?.active == false
-                                    ? Icons.lock_outline
-                                    : Icons.lock_open_sharp,
-
-                                size: 16.sp,
-                                color: Colors.white,
-                              ),
-                              SizedBox(
-                                width: 7.w,
-                              ),
-                              Text(
-                                category?.active == false
-                                    ? "Locked"
-                                    : "UnLocked",
-                                style: StyleUtility.soraSemiBoldFFFFFTextStyle
-                                    .copyWith(fontSize: 12.sp),
-                              ),
-                            ],
-                          ),
-                        ),
-                        Container(
-                          width: 185.sp,
-                          height: 320.h,
-                          decoration: BoxDecoration(
-                              image: DecorationImage(
-                                  image: AssetImage(ImageUtility.categoryBgImg),
-                                  fit: BoxFit.fill)),
-                          child: Column(
-                            children: [
-                              SizedBox(
-                                height: 65.h,
-                                child: Stack(children: [
-                                  Container(
-                                    width: 185.sp,
-                                    height: 40.h,
-                                    alignment: Alignment.center,
-                                    decoration: BoxDecoration(
-                                        border: Border.all(
-                                            color: ColorUtility.colorFFFFF
-                                                .withValues(alpha: 0.10),
-                                            width: 1.0),
-                                        gradient: LinearGradient(
-                                            colors: ColorUtility
-                                                .borderColor30opacity),
-                                        borderRadius: BorderRadius.only(
-                                            topLeft: Radius.circular(8.w),
-                                            topRight: Radius.circular(8.w))),
-                                  ),
-                                  Positioned(
-                                      bottom: 1.sp,
-                                      left: 65.sp,
-                                      child: Container(
-                                          height: 50.sp,
-                                          width: 50.sp,
-                                          padding: EdgeInsets.all(4.w),
-                                          decoration: BoxDecoration(
-                                              shape: BoxShape.circle,
-                                              gradient: LinearGradient(
-                                                  colors: ColorUtility
-                                                      .blueGradientColorDisable)),
+                        Stack(
+                          children: [
+                            Container(
+                              width: 185.sp,
+                              height: 320.h,
+                              decoration: BoxDecoration(
+                                  image: DecorationImage(
+                                      image: AssetImage(
+                                          ImageUtility.categoryBgImg),
+                                      fit: BoxFit.fill)),
+                              child: Column(
+                                children: [
+                                  SizedBox(
+                                    height: 65.h,
+                                    child: Stack(children: [
+                                      Container(
+                                        width: 185.sp,
+                                        height: 40.h,
+                                        alignment: Alignment.center,
+                                        decoration: BoxDecoration(
+                                            border: Border.all(
+                                                color: ColorUtility.colorFFFFF
+                                                    .withValues(alpha: 0.10),
+                                                width: 1.0),
+                                            gradient: LinearGradient(
+                                                colors: ColorUtility
+                                                    .borderColor30opacity),
+                                            borderRadius: BorderRadius.only(
+                                                topLeft: Radius.circular(8.w),
+                                                topRight:
+                                                    Radius.circular(8.w))),
+                                      ),
+                                      Positioned(
+                                          bottom: 1.sp,
+                                          left: 65.sp,
                                           child: Container(
-                                            padding: EdgeInsets.all(3.w),
-                                            alignment: Alignment.center,
-                                            decoration: BoxDecoration(
-                                                shape: BoxShape.circle,
-                                                gradient: LinearGradient(
-                                                    colors: ColorUtility
-                                                        .blueGradientColor)),
-                                            child: Text(
-                                              "${category?.serialNo ?? ""}",
-                                              style: StyleUtility
-                                                  .soraBoldFFFFFTextStyle
-                                                  .copyWith(fontSize: 21.sp),
-                                            ),
-                                          )))
-                                ]),
+                                              height: 50.sp,
+                                              width: 50.sp,
+                                              padding: EdgeInsets.all(4.w),
+                                              decoration: BoxDecoration(
+                                                  shape: BoxShape.circle,
+                                                  gradient: LinearGradient(
+                                                      colors: ColorUtility
+                                                          .blueGradientColorDisable)),
+                                              child: Container(
+                                                padding: EdgeInsets.all(3.w),
+                                                alignment: Alignment.center,
+                                                decoration: BoxDecoration(
+                                                    shape: BoxShape.circle,
+                                                    gradient: LinearGradient(
+                                                        colors: ColorUtility
+                                                            .blueGradientColor)),
+                                                child: Text(
+                                                  "${i + 1}",
+                                                  style: StyleUtility
+                                                      .soraBoldFFFFFTextStyle
+                                                      .copyWith(
+                                                          fontSize: 21.sp),
+                                                ),
+                                              )))
+                                    ]),
+                                  ),
+                                  Text(
+                                    // "Connector",
+                                    category?.categoryName ?? "",
+                                    style: StyleUtility
+                                        .soraSemiBoldFFFFFTextStyle
+                                        .copyWith(
+                                            fontSize: 14.sp,
+                                            color: category?.active == false
+                                                ? ColorUtility.color6B6B6B
+                                                : null),
+                                  ),
+                                  Padding(
+                                    padding: EdgeInsets.symmetric(
+                                        vertical: 10.0, horizontal: 8.sp),
+                                    child: Column(
+                                      crossAxisAlignment:
+                                          CrossAxisAlignment.start,
+                                      children: [
+                                        Divider(
+                                          color: ColorUtility.color252526,
+                                        ),
+                                        Text(
+                                          "Investment Range",
+                                          style: StyleUtility
+                                              .soraRegularFFFFFTextStyle
+                                              .copyWith(
+                                                  fontSize: 10.sp,
+                                                  color: category?.active ==
+                                                          false
+                                                      ? ColorUtility.color6B6B6B
+                                                      : null),
+                                        ),
+                                        SizedBox(
+                                          height: 5.h,
+                                        ),
+                                        Text(
+                                          //  "\$100 - \$900",
+                                          category?.investmentRange ?? "",
+                                          style: StyleUtility
+                                              .soraBoldFFFFFTextStyle
+                                              .copyWith(
+                                                  fontSize: 12.sp,
+                                                  color: category?.active ==
+                                                          false
+                                                      ? ColorUtility.color6B6B6B
+                                                      : null),
+                                        ),
+                                        Divider(
+                                          color: ColorUtility.color252526,
+                                        ),
+                                        Text(
+                                          "ROI(%)",
+                                          style: StyleUtility
+                                              .soraRegularFFFFFTextStyle
+                                              .copyWith(
+                                                  fontSize: 10.sp,
+                                                  color: category?.active ==
+                                                          false
+                                                      ? ColorUtility.color6B6B6B
+                                                      : null),
+                                        ),
+                                        SizedBox(
+                                          height: 5.h,
+                                        ),
+                                        Text(
+                                          // "0.5%",
+                                          category?.roi ?? "",
+                                          style: StyleUtility
+                                              .soraBoldFFFFFTextStyle
+                                              .copyWith(
+                                                  fontSize: 12.sp,
+                                                  color: category?.active ==
+                                                          false
+                                                      ? ColorUtility.color6B6B6B
+                                                      : null),
+                                        ),
+                                        Divider(
+                                          color: ColorUtility.color252526,
+                                        ),
+                                        SizedBox(
+                                          height: 5.h,
+                                        ),
+                                        BoosterWidget(
+                                          category: category,
+                                          i: 0,
+                                        ),
+                                        SizedBox(
+                                          height: 10.h,
+                                        ),
+                                        BoosterWidget(
+                                          category: category,
+                                          i: 1,
+                                        ),
+                                      ],
+                                    ),
+                                  )
+                                ],
                               ),
-                              Text(
-                                // "Connector",
-                                category?.categoryName ?? "",
-                                style: StyleUtility.soraSemiBoldFFFFFTextStyle
-                                    .copyWith(
-                                        fontSize: 14.sp,
-                                        color: category?.active == false
-                                            ? ColorUtility.color6B6B6B
-                                            : null),
-                              ),
-                              Padding(
-                                padding: EdgeInsets.symmetric(
-                                    vertical: 10.0, horizontal: 8.sp),
-                                child: Column(
-                                  crossAxisAlignment: CrossAxisAlignment.start,
-                                  children: [
-                                    Divider(
-                                      color: ColorUtility.color252526,
+                            ),
+                            category?.active == false
+                                ? Positioned.fill(
+                                    child: Material(
+                                      color: Colors.transparent,
+                                      // Ensures the background remains unchanged
+                                      child: InkWell(
+                                        borderRadius:
+                                            BorderRadius.circular(8.r),
+                                        onTap: () {
+                                          if (category?.minAmount != 0) {
+                                            Navigator.pop(
+                                                context, category?.minAmount);
+                                          }
+                                        },
+                                        child: Container(
+                                          decoration: BoxDecoration(
+                                            borderRadius:
+                                                BorderRadius.circular(8.r),
+                                            color: Colors.white.withValues(
+                                                alpha: 0.1), // Example overlay
+                                          ),
+                                          child: Column(
+                                            crossAxisAlignment:
+                                                CrossAxisAlignment.center,
+                                            mainAxisAlignment:
+                                                MainAxisAlignment.center,
+                                            children: [
+                                              Image.asset(
+                                                ImageUtility.lockIcon,
+                                                height: 22.h,
+                                              ),
+                                              SizedBox(
+                                                height: 4.h,
+                                              ),
+                                              Text(
+                                                "Unlock",
+                                                style: StyleUtility
+                                                    .soraBoldFFFFFTextStyle
+                                                    .copyWith(
+                                                        fontSize:
+                                                            TextSizeUtility
+                                                                .textSize16.sp),
+                                              )
+                                            ],
+                                          ),
+                                        ),
+                                      ),
                                     ),
-                                    Text(
-                                      "Investment Range",
-                                      style: StyleUtility
-                                          .soraRegularFFFFFTextStyle
-                                          .copyWith(
-                                              fontSize: 10.sp,
-                                              color: category?.active == false
-                                                  ? ColorUtility.color6B6B6B
-                                                  : null),
-                                    ),
-                                    SizedBox(
-                                      height: 5.h,
-                                    ),
-                                    Text(
-                                      //  "\$100 - \$900",
-                                      category?.investmentRange ?? "",
-                                      style: StyleUtility.soraBoldFFFFFTextStyle
-                                          .copyWith(
-                                              fontSize: 12.sp,
-                                              color: category?.active == false
-                                                  ? ColorUtility.color6B6B6B
-                                                  : null),
-                                    ),
-                                    Divider(
-                                      color: ColorUtility.color252526,
-                                    ),
-                                    Text(
-                                      "ROI(%)",
-                                      style: StyleUtility
-                                          .soraRegularFFFFFTextStyle
-                                          .copyWith(
-                                              fontSize: 10.sp,
-                                              color: category?.active == false
-                                                  ? ColorUtility.color6B6B6B
-                                                  : null),
-                                    ),
-                                    SizedBox(
-                                      height: 5.h,
-                                    ),
-                                    Text(
-                                      // "0.5%",
-                                      category?.roi ?? "",
-                                      style: StyleUtility.soraBoldFFFFFTextStyle
-                                          .copyWith(
-                                              fontSize: 12.sp,
-                                              color: category?.active == false
-                                                  ? ColorUtility.color6B6B6B
-                                                  : null),
-                                    ),
-                                    Divider(
-                                      color: ColorUtility.color252526,
-                                    ),
-                                    SizedBox(
-                                      height: 5.h,
-                                    ),
-                                    BoosterWidget(
-                                      category: category,
-                                      i: 0,
-                                    ),
-                                    SizedBox(
-                                      height: 10.h,
-                                    ),
-                                    BoosterWidget(
-                                      category: category,
-                                      i: 1,
-                                    ),
-                                  ],
-                                ),
-                              )
-                            ],
-                          ),
+                                  )
+                                : SizedBox()
+                          ],
                         ),
                       ],
                     ),
