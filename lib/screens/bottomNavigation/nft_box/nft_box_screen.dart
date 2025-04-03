@@ -90,7 +90,6 @@ class _NftBoxScreenState extends State<NftBoxScreen> {
                                             ),
                                             SizedBox(width: 10.w),
                                             Expanded(
-                                              //width: 190.w, // Fixed width
                                               child: Stack(
                                                 children: [
                                                   Obx(

@@ -99,22 +99,9 @@ class NftBoxSubscriptionPage extends StatelessWidget {
                 ),
                 Container(
                     decoration: BoxDecoration(
-                      // borderRadius: BorderRadius.circular(12),
-                      // border: Border.all(
-                      //     color: Colors.blueAccent, width: 2), // Border added
-                      // gradient: const LinearGradient(
-                      //   colors: [Colors.black, Colors.blueGrey],
-                      //   begin: Alignment.topLeft,
-                      //   end: Alignment.bottomRight,
-                      // ),
                       borderRadius: BorderRadius.circular(12.w),
                       border: Border.all(
-                          color: ColorUtility.colorFFFFF, width: 0.91),
-                      // gradient: const LinearGradient(
-                      //   colors: [Colors.black, Colors.blueGrey],
-                      //   begin: Alignment.topLeft,
-                      //   end: Alignment.bottomRight,
-                      // ),
+                          color: ColorUtility.colorFFFFF, width: 0.4),
                     ),
                     child: Theme(
                         data: Theme.of(context)
@@ -149,12 +136,14 @@ class NftBoxSubscriptionPage extends StatelessWidget {
                                     ),
                                     CustomButton(
                                         height: 36.h,
-                                        borderRadius:4.0 ,
-                                        onTap: (){
+                                        borderRadius: 4.0,
+                                        onTap: () {
                                           Routes.nftboxHistoryScreen();
                                         },
                                         buttonText: "View Invested History"),
-                                        SizedBox(height: 8.h,),
+                                    SizedBox(
+                                      height: 8.h,
+                                    ),
                                   ],
                                 ),
                               ),

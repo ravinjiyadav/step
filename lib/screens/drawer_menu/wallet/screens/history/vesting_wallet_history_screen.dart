@@ -54,7 +54,9 @@ class _VestingWalletHistoryScreenState
           return Container(
             margin: EdgeInsets.only(top: 20.0),
             decoration: BoxDecoration(
-              color: ColorUtility.color151515,
+              color: ColorUtility.color050505,
+              border: Border.all(
+                  color: ColorUtility.color999999.withValues(alpha: 0.5)),
               borderRadius: BorderRadius.circular(8.0),
             ),
             child: Column(
@@ -66,12 +68,12 @@ class _VestingWalletHistoryScreenState
                   ),
                   alignment: Alignment.center,
                   decoration: BoxDecoration(
-                      borderRadius: BorderRadius.only(
-                        topRight: Radius.circular(8.w),
-                        topLeft: Radius.circular(8.w),
-                      ),
-                      gradient: LinearGradient(
-                          colors: ColorUtility.borderColor30opacity)),
+                    borderRadius: BorderRadius.only(
+                      topRight: Radius.circular(8.w),
+                      topLeft: Radius.circular(8.w),
+                    ),
+                    color: ColorUtility.color5383D2.withValues(alpha: 0.20),
+                  ),
                   child: Row(
                     children: [
                       Text(
@@ -101,11 +103,11 @@ class _VestingWalletHistoryScreenState
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
                           Text(
-                           // "Transferred on",
+                            // "Transferred on",
                             "Date",
                             style: StyleUtility.soraRegular999999TextStyle
                                 .copyWith(
-                                fontSize: TextSizeUtility.textSize10.sp),
+                                    fontSize: TextSizeUtility.textSize10.sp),
                           ),
                           SizedBox(
                             height: 2.h,
@@ -115,8 +117,8 @@ class _VestingWalletHistoryScreenState
                             // data.requestDate,
                             style: StyleUtility.soraRegular2F3034TextStyle
                                 .copyWith(
-                                color: ColorUtility.colorFBF8FF,
-                                fontSize: TextSizeUtility.textSize12.sp),
+                                    color: ColorUtility.colorFBF8FF,
+                                    fontSize: TextSizeUtility.textSize12.sp),
                           ),
                         ],
                       ),
@@ -127,7 +129,7 @@ class _VestingWalletHistoryScreenState
                             "Amount",
                             style: StyleUtility.soraRegular999999TextStyle
                                 .copyWith(
-                                fontSize: TextSizeUtility.textSize10.sp),
+                                    fontSize: TextSizeUtility.textSize10.sp),
                           ),
                           SizedBox(
                             height: 7.h,
@@ -147,7 +149,7 @@ class _VestingWalletHistoryScreenState
                             "Status",
                             style: StyleUtility.soraRegular999999TextStyle
                                 .copyWith(
-                                fontSize: TextSizeUtility.textSize12.sp),
+                                    fontSize: TextSizeUtility.textSize12.sp),
                           ),
                           SizedBox(
                             height: 7.h,
@@ -156,8 +158,8 @@ class _VestingWalletHistoryScreenState
                             "Success",
                             style: StyleUtility.soraRegular2F3034TextStyle
                                 .copyWith(
-                                color: ColorUtility.color20CA3B,
-                                fontSize: TextSizeUtility.textSize12.sp),
+                                    color: ColorUtility.color20CA3B,
+                                    fontSize: TextSizeUtility.textSize12.sp),
                           ),
                         ],
                       ),

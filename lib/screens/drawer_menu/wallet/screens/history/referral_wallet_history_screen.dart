@@ -16,7 +16,8 @@ class ReferralWalletHistoryScreen extends StatefulWidget {
       _ReferralWalletHistoryScreenState();
 }
 
-class _ReferralWalletHistoryScreenState extends State<ReferralWalletHistoryScreen> {
+class _ReferralWalletHistoryScreenState
+    extends State<ReferralWalletHistoryScreen> {
   ReferralWalletHistoryController controller = Get.find();
 
   @override
@@ -29,7 +30,7 @@ class _ReferralWalletHistoryScreenState extends State<ReferralWalletHistoryScree
   Widget build(BuildContext context) {
     return Obx(() {
       if (controller.isLoading.value && controller.walletHistoryList.isEmpty) {
-        return SizedBox(height: 200,child: circleProgressIndCustom());
+        return SizedBox(height: 200, child: circleProgressIndCustom());
       }
 
       if (!controller.isLoading.value && controller.walletHistoryList.isEmpty) {
@@ -57,7 +58,6 @@ class _ReferralWalletHistoryScreenState extends State<ReferralWalletHistoryScree
   @override
   void dispose() {
     super.dispose();
-
     WidgetsBinding.instance.addPostFrameCallback((_) {
       controller.resetData();
     });
@@ -77,7 +77,9 @@ class StepReferralWidget extends StatelessWidget {
     return Container(
       margin: EdgeInsets.only(top: 20.0),
       decoration: BoxDecoration(
-        color: ColorUtility.color151515,
+        color: ColorUtility.color050505,
+        border:
+            Border.all(color: ColorUtility.color999999.withValues(alpha: 0.5)),
         borderRadius: BorderRadius.circular(8.0),
       ),
       child: Column(
@@ -89,12 +91,12 @@ class StepReferralWidget extends StatelessWidget {
             ),
             alignment: Alignment.center,
             decoration: BoxDecoration(
-                borderRadius: BorderRadius.only(
-                  topRight: Radius.circular(8.w),
-                  topLeft: Radius.circular(8.w),
-                ),
-                gradient: LinearGradient(
-                    colors: ColorUtility.borderColor30opacity)),
+              color: ColorUtility.color5383D2.withValues(alpha: 0.20),
+              borderRadius: BorderRadius.only(
+                topRight: Radius.circular(8.w),
+                topLeft: Radius.circular(8.w),
+              ),
+            ),
             child: Row(
               children: [
                 Text(
@@ -125,16 +127,14 @@ class StepReferralWidget extends StatelessWidget {
                     Text(
                       "Requested Date",
                       style: StyleUtility.soraRegular999999TextStyle
-                          .copyWith(
-                          fontSize: TextSizeUtility.textSize10.sp),
+                          .copyWith(fontSize: TextSizeUtility.textSize10.sp),
                     ),
                     SizedBox(
                       height: 2.h,
                     ),
                     Text(
                       data.requestedDate ?? "",
-                      style: StyleUtility.soraRegular2F3034TextStyle
-                          .copyWith(
+                      style: StyleUtility.soraRegular2F3034TextStyle.copyWith(
                           color: ColorUtility.colorFBF8FF,
                           fontSize: TextSizeUtility.textSize12.sp),
                     ),
@@ -144,22 +144,21 @@ class StepReferralWidget extends StatelessWidget {
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     Text(
-                      data.status?.toLowerCase() == 'rejected' ? "Rejected Date":
-                      "Approved Date",
+                      data.status?.toLowerCase() == 'rejected'
+                          ? "Rejected Date"
+                          : "Approved Date",
                       style: StyleUtility.soraRegular999999TextStyle
-                          .copyWith(
-                          fontSize: TextSizeUtility.textSize10.sp),
+                          .copyWith(fontSize: TextSizeUtility.textSize10.sp),
                     ),
                     SizedBox(
                       height: 7.h,
                     ),
                     Text(
-                     // data.status?.toLowerCase() == 'rejected' ||
-                          data.status?.toLowerCase() == 'pending'
+                      // data.status?.toLowerCase() == 'rejected' ||
+                      data.status?.toLowerCase() == 'pending'
                           ? "NA"
                           : data.approvedDate ?? "",
-                      style: StyleUtility.soraRegular2F3034TextStyle
-                          .copyWith(
+                      style: StyleUtility.soraRegular2F3034TextStyle.copyWith(
                           color: ColorUtility.colorFBF8FF,
                           fontSize: TextSizeUtility.textSize12.sp),
                     )
@@ -171,23 +170,19 @@ class StepReferralWidget extends StatelessWidget {
                     Text(
                       "Status",
                       style: StyleUtility.soraRegular999999TextStyle
-                          .copyWith(
-                          fontSize: TextSizeUtility.textSize12.sp),
+                          .copyWith(fontSize: TextSizeUtility.textSize12.sp),
                     ),
                     SizedBox(
                       height: 7.h,
                     ),
                     Text(
                       data.status ?? "",
-                      style: StyleUtility.soraRegular2F3034TextStyle
-                          .copyWith(
-                          color:
-                          data.status?.toLowerCase() == "approved"
+                      style: StyleUtility.soraRegular2F3034TextStyle.copyWith(
+                          color: data.status?.toLowerCase() == "approved"
                               ? ColorUtility.color20CA3B
-                              : data.status?.toLowerCase() ==
-                              "pending"
-                              ? ColorUtility.colorFFEE58
-                              : ColorUtility.colorFC2E2E,
+                              : data.status?.toLowerCase() == "pending"
+                                  ? ColorUtility.colorFFEE58
+                                  : ColorUtility.colorFC2E2E,
                           fontSize: TextSizeUtility.textSize12.sp),
                     ),
                   ],
@@ -206,16 +201,14 @@ class StepReferralWidget extends StatelessWidget {
                     Text(
                       "Requested Time",
                       style: StyleUtility.soraRegular999999TextStyle
-                          .copyWith(
-                          fontSize: TextSizeUtility.textSize10.sp),
+                          .copyWith(fontSize: TextSizeUtility.textSize10.sp),
                     ),
                     SizedBox(
                       height: 2.h,
                     ),
                     Text(
                       data.requestedTime ?? "",
-                      style: StyleUtility.soraRegular2F3034TextStyle
-                          .copyWith(
+                      style: StyleUtility.soraRegular2F3034TextStyle.copyWith(
                           color: ColorUtility.colorFBF8FF,
                           fontSize: TextSizeUtility.textSize12.sp),
                     ),
@@ -225,20 +218,18 @@ class StepReferralWidget extends StatelessWidget {
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     Text(
-                      data.status?.toLowerCase() == 'rejected' ? "Rejected Time":
-
-                      "Approved Time",
+                      data.status?.toLowerCase() == 'rejected'
+                          ? "Rejected Time"
+                          : "Approved Time",
                       style: StyleUtility.soraRegular999999TextStyle
-                          .copyWith(
-                          fontSize: TextSizeUtility.textSize10.sp),
+                          .copyWith(fontSize: TextSizeUtility.textSize10.sp),
                     ),
                     SizedBox(
                       height: 2.h,
                     ),
                     Text(
                       data.approvedTime ?? "",
-                      style: StyleUtility.soraRegular2F3034TextStyle
-                          .copyWith(
+                      style: StyleUtility.soraRegular2F3034TextStyle.copyWith(
                           color: ColorUtility.colorFBF8FF,
                           fontSize: TextSizeUtility.textSize12.sp),
                     ),
@@ -250,16 +241,14 @@ class StepReferralWidget extends StatelessWidget {
                     Text(
                       "Amount",
                       style: StyleUtility.soraRegular999999TextStyle
-                          .copyWith(
-                          fontSize: TextSizeUtility.textSize10.sp),
+                          .copyWith(fontSize: TextSizeUtility.textSize10.sp),
                     ),
                     SizedBox(
                       height: 7.h,
                     ),
                     Text(
                       "${data.usdAmount} MNT",
-                      style: StyleUtility.soraRegular2F3034TextStyle
-                          .copyWith(
+                      style: StyleUtility.soraRegular2F3034TextStyle.copyWith(
                           color: ColorUtility.colorFBF8FF,
                           fontSize: TextSizeUtility.textSize12.sp),
                     ),

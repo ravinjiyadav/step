@@ -20,13 +20,8 @@ class SubscriptionPage extends StatelessWidget {
               ? circleProgressIndCustom()
               : Stack(
                   children: [
-                    GestureDetector(
-                      onTap: () {
-                        Routes.nftboxHistoryScreen();
-                      },
-                      child: subscriptionWidget(
-                          controller, controller.myPlanSubscriptionModelList),
-                    ),
+                    subscriptionWidget(
+                        controller, controller.myPlanSubscriptionModelList),
                     controller.isLoading1.value
                         ? circleProgressIndCustomDialogBehv()
                         : Container(),

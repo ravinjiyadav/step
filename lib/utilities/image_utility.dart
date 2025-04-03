@@ -127,6 +127,7 @@ class ImageUtility {
   static const String unlockIcon = 'assets/icons/unlock_icon.png';
   static const String helloIcon = 'assets/icons/hello_icon.png';
   static const String calenderIcon = 'assets/icons/calender_icon.png';
+  static const String walletNewIcon = 'assets/icons/wallet_new_icon.png';
 
   //gif
 

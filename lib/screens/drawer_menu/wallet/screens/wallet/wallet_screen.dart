@@ -11,6 +11,7 @@ import 'package:step_app/screens/drawer_menu/wallet/screens/wallet/widgets/walle
 import 'package:step_app/screens/drawer_menu/wallet/screens/wallet/widgets/wallet_view.dart';
 import 'package:step_app/utilities/color_utility.dart';
 import 'package:step_app/utilities/const_funtions.dart';
+import 'package:step_app/utilities/image_utility.dart';
 import 'package:step_app/utilities/style_utility.dart';
 import 'package:step_app/utilities/text_size_utility.dart';
 import 'package:step_app/widgets/appbars/common_appbar.dart';
@@ -67,12 +68,20 @@ class _WalletScreenState extends State<WalletScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-        //  appBar: appbarOnlyTitleCenter("Wallet",
-        //   centerTitle: false, isBackBtnShow: true),
         appBar: appbarOnlyTitleCenter("Wallet"),
         body: SafeArea(
             child: Stack(
           children: [
+            Container(
+              alignment: Alignment.center,
+              child: SizedBox(
+                height: 200.h,
+                child: Image.asset(
+                  ImageUtility.commonFooterBgImg,
+                  fit: BoxFit.fill,
+                ),
+              ),
+            ),
             Obx(
               () => controller.isLoading.value
                   ? circleProgressIndCustom()
