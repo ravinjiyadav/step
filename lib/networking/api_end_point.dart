@@ -60,6 +60,12 @@ class ApiEndPoint {
   static String signupTermsAndConditionsUrl =
       "$webBaseUrl/signuptermsandconditions";
 
+  static String nftBoxTermsConditionUrl =
+      "$webBaseUrl/nftboxtermsandcondition";
+
+
+
+
   static String ticketTermConditionUrl = "$webBaseUrl/ticketterms";
 
   static String plantermsandconditions = "$webBaseUrl/plantermsandconditions";

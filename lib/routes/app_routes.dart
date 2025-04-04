@@ -130,6 +130,15 @@ class Routes {
       binding: WebViewBinding(PageType.termConditionSignupWebViewScreen),
       showCupertinoParallax: true,
     ),
+
+    GetPage(
+      name: RouteName.termConditionNftBoxScreen,
+      page: () => WebViewScreen(),
+      popGesture: true,
+      binding: WebViewBinding(PageType.termConditionNftBoxScreen),
+      showCupertinoParallax: true,
+    ),
+
     GetPage(
       name: RouteName.termConditionWebViewScreen,
       page: () => WebViewScreen(),
@@ -518,6 +527,10 @@ class Routes {
     return await Get.toNamed(RouteName.termConditionSignupWebViewScreen);
   }
 
+  static Future<void> termConditionNftBoxScreen() async {
+    return await Get.toNamed(RouteName.termConditionNftBoxScreen);
+  }
+
   static Future<void> termConditionWebViewScreen() async {
     return await Get.toNamed(RouteName.termConditionWebViewScreen);
   }
@@ -719,10 +732,8 @@ class Routes {
   ////nftboxDetailScreen
   ///
 
-
   static Future<void> nftboxDetailScreen(int amount) async {
     return await Get.toNamed(RouteName.nftboxDetailScreen,
-
         arguments: {"amount": amount});
   }
 

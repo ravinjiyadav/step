@@ -51,6 +51,9 @@ class WebViewScreenController extends GetxController {
     else if (pageType == PageType.termConditionSignupWebViewScreen) {
       appbarTitle.value = "App Terms & Conditions";
       webviewUrl = ApiEndPoint.signupTermsAndConditionsUrl;
+    } else if (pageType == PageType.termConditionNftBoxScreen) {
+      appbarTitle.value = "Terms & Conditions";
+      webviewUrl = ApiEndPoint.nftBoxTermsConditionUrl;
     } else {
       // default
       appbarTitle.value = "Privacy Policy";

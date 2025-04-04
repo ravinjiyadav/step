@@ -10,7 +10,6 @@ import 'package:step_app/user_controller/encrypt_hash.dart';
 import 'package:step_app/user_controller/user_controller.dart';
 import 'package:step_app/utilities/app_notifier.dart';
 import 'package:step_app/utilities/app_strings.dart';
-import 'package:step_app/utilities/common_method.dart';
 import 'package:step_app/utilities/const_funtions.dart';
 import 'package:step_app/utilities/enum.dart';
 
@@ -22,6 +21,12 @@ class NftBoxDetailController extends GetxController {
   int amount = 0;
 
   RxBool termCondCheckBox = false.obs;
+  RxBool isLoading = false.obs;
+
+  Rx<NftDetailsData> nftDetails = NftDetailsData().obs;
+
+  RxBool isLoadingMeta = false.obs;
+  RxBool isLoading1 = false.obs;
 
   @override
   void onInit() {
@@ -35,10 +40,6 @@ class NftBoxDetailController extends GetxController {
 
     getNftBoxDetails();
   }
-
-  RxBool isLoading = false.obs;
-
-  Rx<NftDetailsData> nftDetails = NftDetailsData().obs;
 
   Future<void> getNftBoxDetails() async {
     isLoading.value = true;
@@ -62,8 +63,6 @@ class NftBoxDetailController extends GetxController {
       isLoading.value = false;
     }
   }
-
-  RxBool isLoadingMeta = false.obs;
 
   Future<void> connectWalletBtnClick() async {
     //  ---- metamask ------
@@ -106,8 +105,6 @@ class NftBoxDetailController extends GetxController {
     AppLogger.logD("Step last");
     isLoadingMeta.value = false;
   }
-
-  RxBool isLoading1 = false.obs;
 
   Future<void> buyBtnClick() async {
     bool value = await checkTerCondition();

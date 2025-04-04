@@ -33,6 +33,7 @@ class RouteName {
   static const String htmViewScreen = "/htmViewScreen";
   static const String termConditionSignupWebViewScreen =
       "/termConditionSignupWebViewScreen";
+  static const String termConditionNftBoxScreen = "/termConditionNftBoxScreen";
   static const String termConditionWebViewScreen =
       "/webViewScreen-termCondition";
   static const String privacyPolicyWebViewScreen =
@@ -80,5 +81,4 @@ class RouteName {
   ////////Phase 3.0
   static const String nftboxDetailScreen = "/nftboxDetailScreen";
   static const String nftboxHistoryScreen = "/nftboxHistoryScreen";
-  
 }
