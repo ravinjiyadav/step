@@ -1,8 +1,13 @@
+import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:step_app/logger/app_logger.dart';
 import 'package:step_app/routes/app_routes.dart';
 import 'package:step_app/screens/drawer_menu/subsciption/expansion_container_list.dart';
 import 'package:step_app/screens/drawer_menu/subsciption/subscription_controller.dart';
+import 'package:step_app/utilities/app_notifier.dart';
+import 'package:step_app/utilities/app_strings.dart';
 import 'package:step_app/utilities/color_utility.dart';
 import 'package:step_app/utilities/const_funtions.dart';
 import 'package:step_app/utilities/image_utility.dart';
@@ -12,6 +17,7 @@ import 'package:step_app/widgets/buttons/custom_button.dart';
 
 class NftBoxSubscriptionPage extends StatelessWidget {
   final SubscriptionController controller;
+
   const NftBoxSubscriptionPage({super.key, required this.controller});
 
   @override
@@ -47,7 +53,8 @@ class NftBoxSubscriptionPage extends StatelessWidget {
                       ),
                     ),
                     Text(
-                      "\$500",
+                      //  "\$500",
+                      controller.nftDetails.value.amountUsd ?? "\$0",
                       style: StyleUtility.soraSemiBoldFBF8FFTextStyle.copyWith(
                         fontSize: 16.sp,
                       ),
@@ -63,7 +70,7 @@ class NftBoxSubscriptionPage extends StatelessWidget {
                           fontSize: 12.sp, color: ColorUtility.colorD3D3AF),
                     ),
                     Text(
-                      "8503.83 MNT",
+                      controller.nftDetails.value.amountMnt ?? "0 MNT",
                       style: StyleUtility.soraRegularDBDBDBTextStyle.copyWith(
                           fontSize: 12.sp, color: ColorUtility.colorD3D3AF),
                     )
@@ -75,79 +82,127 @@ class NftBoxSubscriptionPage extends StatelessWidget {
                     mainAxisAlignment: MainAxisAlignment.spaceAround,
                     children: [
                       SizedBox(
-                        width: 40.w,
+                        width: 45.w,
                         child: Image.asset(ImageUtility.sprinkleLeft),
                       ),
-                      Column(
-                        children: [
-                          SizedBox(
-                            width: 105.w,
-                            height: 137.w,
-                            child: Image.asset(
-                              ImageUtility.nftBoxImg,
-                              fit: BoxFit.contain,
-                            ),
-                          ),
-                        ],
+                      SizedBox(
+                        width: 170.w,
+                        child: Image.asset(
+                          ImageUtility.nftBoxImg,
+                          fit: BoxFit.contain,
+                        ),
                       ),
                       SizedBox(
-                        width: 40.w,
+                        width: 45.w,
                         child: Image.asset(ImageUtility.sprinkleLeft),
                       ),
                     ],
                   ),
                 ),
-                Container(
-                    decoration: BoxDecoration(
-                      borderRadius: BorderRadius.circular(12.w),
-                      border: Border.all(
-                          color: ColorUtility.colorFFFFF, width: 0.4),
-                    ),
-                    child: Theme(
-                        data: Theme.of(context)
-                            .copyWith(dividerColor: Colors.transparent),
-                        child: ExpansionTile(
-                            collapsedIconColor: ColorUtility.colorFFFFF,
-                            iconColor: ColorUtility.colorFFFFF,
-                            tilePadding: EdgeInsets.symmetric(horizontal: 15.w),
-                            title: Text(
-                              "View Details",
-                              style: StyleUtility.soraRegularFFFFFTextStyle
-                                  .copyWith(
-                                fontSize: TextSizeUtility.textSize14.sp,
-                              ),
-                            ),
-                            children: [
-                              Padding(
-                                padding: const EdgeInsets.all(8.0),
-                                child: Column(
-                                  children: [
-                                    ExpansionContainerList(
-                                      title: "Valid Till",
-                                      subTitle: "1 Year",
-                                    ),
-                                    ExpansionContainerList(
-                                      title: "Max Steps",
-                                      subTitle: "10000",
-                                    ),
-                                    ExpansionContainerList(
-                                      title: "Per Day Reward",
-                                      subTitle: "Up to 0.8%",
-                                    ),
-                                    CustomButton(
-                                        height: 36.h,
-                                        borderRadius: 4.0,
-                                        onTap: () {
-                                          Routes.nftboxHistoryScreen();
-                                        },
-                                        buttonText: "View Invested History"),
-                                    SizedBox(
-                                      height: 8.h,
-                                    ),
-                                  ],
+                SizedBox(
+                  height: 35.h,
+                ),
+                (controller.nftDetails.value.amountUsd ?? 0) != 0
+                    ? Container(
+                        decoration: BoxDecoration(
+                          borderRadius: BorderRadius.circular(12.w),
+                          border: Border.all(
+                              color: ColorUtility.colorFFFFF, width: 0.4),
+                        ),
+                        child: Theme(
+                            data: Theme.of(context)
+                                .copyWith(dividerColor: Colors.transparent),
+                            child: ExpansionTile(
+                                collapsedIconColor: ColorUtility.colorFFFFF,
+                                iconColor: ColorUtility.colorFFFFF,
+                                tilePadding:
+                                    EdgeInsets.symmetric(horizontal: 15.w),
+                                title: Text(
+                                  "View Details",
+                                  style: StyleUtility.soraRegularFFFFFTextStyle
+                                      .copyWith(
+                                    fontSize: TextSizeUtility.textSize14.sp,
+                                  ),
                                 ),
+                                children: [
+                                  Padding(
+                                    padding: const EdgeInsets.all(8.0),
+                                    child: Column(
+                                      children: [
+                                        ExpansionContainerList(
+                                            title: "Category",
+                                            subTitle: controller.nftDetails
+                                                    .value.categoryName ??
+                                                ""),
+                                        ExpansionContainerList(
+                                            title: "Valid Till",
+                                            subTitle: controller.nftDetails
+                                                    .value.validity ??
+                                                ""),
+                                        ExpansionContainerList(
+                                          title: "Max Steps",
+                                          subTitle:
+                                              "${controller.nftDetails.value.maxSteps ?? ""}",
+                                        ),
+                                        ExpansionContainerList(
+                                          title: "Per Day Reward",
+                                          subTitle: controller.nftDetails.value
+                                                  .rewardPercent ??
+                                              "",
+                                        ),
+                                        CustomButton(
+                                            height: 42.h,
+                                            borderRadius: 4.0,
+                                            onTap: () {
+                                              Routes.nftboxHistoryScreen();
+                                            },
+                                            buttonText:
+                                                "View Invested History"),
+                                        SizedBox(
+                                          height: 8.h,
+                                        ),
+                                      ],
+                                    ),
+                                  ),
+                                ])))
+                    : SizedBox(),
+                deviceTypeIsIos()
+                    ? Padding(
+                        padding:
+                            EdgeInsets.only(left: 5.w, right: 5.w, top: 10.h),
+                        child: RichText(
+                            textAlign: TextAlign.center,
+                            text: TextSpan(
+                              text:
+                                  'To purchase any subscription package, simply visit',
+                              style:
+                                  StyleUtility.ts16white400SoroFBF8FF.copyWith(
+                                fontSize: 16.sp,
                               ),
-                            ])))
+                              children: <TextSpan>[
+                                TextSpan(
+                                  text: ' Stepmint.io ',
+                                  style: StyleUtility.ts16white400SoroFBF8FF
+                                      .copyWith(
+                                    color: ColorUtility.color5C65E1,
+                                    fontSize: 16.sp,
+                                  ),
+                                  recognizer: TapGestureRecognizer()
+                                    ..onTap = () async {
+                                      AppLogger.logD("Tapped");
+                                      await Clipboard.setData(
+                                          ClipboardData(text: "StepMint.io"));
+                                      // AppNotifier.showSuccessSnackBar(
+                                      //     message: "Copied StepMint.io");
+                                      AppNotifier.showSuccessSnackBar(
+                                          message:
+                                              AppStrings.toastCopiedStepMintIo);
+                                    },
+                                ),
+                              ],
+                            )),
+                      )
+                    : const SizedBox(),
               ]))
         ]));
   }

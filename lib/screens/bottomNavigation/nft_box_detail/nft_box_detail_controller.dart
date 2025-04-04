@@ -44,7 +44,7 @@ class NftBoxDetailController extends GetxController {
     isLoading.value = true;
 
     try {
-      await NftBoxRepository.getNFtBoxDetails(amount.toString())
+      await NftBoxRepository.getNFtBoxPurchasingDetails(amount.toString())
           .then((value) async {
         if (value.success == true && value.data != null) {
           nftDetails.value = value.data!;

@@ -124,5 +124,6 @@ class ApiEndPoint {
   // v3
   static const boxValue = "/v3/boxValue";
   static const boxPurchaseDetails = "/v3/boxPurchaseDetails/";
+  static const boxDetails = "/v3/boxDetails";
 
 }
