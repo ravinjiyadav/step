@@ -1,3 +1,4 @@
+import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
@@ -6,7 +7,10 @@ import 'package:step_app/screens/bottomNavigation/nft_box_detail/nft_box_detail_
 import 'package:step_app/screens/bottomNavigation/nft_box_detail/widgets/nft_box_detail_single_category.dart';
 import 'package:step_app/user_controller/user_controller.dart';
 import 'package:step_app/utilities/color_utility.dart';
+import 'package:step_app/utilities/style_utility.dart';
+import 'package:step_app/utilities/text_size_utility.dart';
 import 'package:step_app/widgets/buttons/custom_button.dart';
+import 'package:step_app/widgets/checkbox.dart';
 import 'package:step_app/widgets/dialogs/common_dialog.dart';
 
 class NftBoxDetailBuyNowContainer extends StatelessWidget {
@@ -71,7 +75,47 @@ class NftBoxDetailBuyNowContainer extends StatelessWidget {
               },
               buttonText: "Buy Now",
               height: 38.h,
-            )
+            ),
+            SizedBox(
+              height: 12.h,
+            ),
+            Row(
+              crossAxisAlignment: CrossAxisAlignment.center,
+              mainAxisAlignment: MainAxisAlignment.start,
+              children: [
+                checkboxCustom(controller.termCondCheckBox),
+                SizedBox(
+                  width: 2.w,
+                ),
+                Expanded(
+                  child: RichText(
+                    textAlign: TextAlign.start,
+                    text: TextSpan(
+                      text: "I Agree To ",
+                      style: StyleUtility.soraRegularWhiteTextStyle.copyWith(
+                        fontSize: TextSizeUtility.textSize13.sp,
+                      ),
+                      children: <TextSpan>[
+                        TextSpan(
+                          text: "Terms & Conditions",
+                          style:
+                              StyleUtility.soraRegularWhiteTextStyle.copyWith(
+                            fontSize: TextSizeUtility.textSize13.sp,
+                            decoration: TextDecoration.underline,
+                            color: ColorUtility.color5C65E1,
+                            decorationColor: ColorUtility.color5C65E1,
+                          ),
+                          recognizer: TapGestureRecognizer()
+                            ..onTap = () {
+                              //  Routes.termConditionSignupWebViewScreen();
+                            },
+                        ),
+                      ],
+                    ),
+                  ),
+                ),
+              ],
+            ),
           ],
         ));
   }

@@ -26,28 +26,41 @@ class _NftBoxDetailScreenState extends State<NftBoxDetailScreen> {
         appBar: appbarOnlyTitleCenter("NFT Box Details",
             centerTitle: false, isBackBtnShow: true),
         body: SafeArea(
-          child: Obx(() => controller.isLoading.value
-              ? circleProgressIndCustom()
-              : Padding(
-                  padding: EdgeInsets.all(16.sp),
-                  child: SingleChildScrollView(
-                    child: Column(
-                      children: [
-                        NftBoxDetailContainerWidget(controller: controller),
-                        SizedBox(
-                          height: 16.sp,
+          child: Stack(
+            children: [
+              Obx(() => controller.isLoading.value
+                  ? circleProgressIndCustom()
+                  : Padding(
+                      padding: EdgeInsets.all(16.sp),
+                      child: SingleChildScrollView(
+                        child: Column(
+                          children: [
+                            NftBoxDetailContainerWidget(controller: controller),
+                            SizedBox(
+                              height: 16.sp,
+                            ),
+                            NftBoxDetailBuyNowContainer(controller: controller),
+                            SizedBox(
+                              height: 16.sp,
+                            ),
+                            NftBoxDetailCategoryList(
+                              controller: controller,
+                            ),
+                          ],
                         ),
-                        NftBoxDetailBuyNowContainer(controller: controller),
-                        SizedBox(
-                          height: 16.sp,
-                        ),
-                        NftBoxDetailCategoryList(
-                          controller: controller,
-                        ),
-                      ],
-                    ),
-                  ),
-                )),
+                      ),
+                    )),
+
+              Obx(() => controller.isLoading1.value
+                  ? circleProgressIndCustomDialogBehv()
+                  : Container()),
+              Obx(() => controller.isLoadingMeta.value
+                  ? circleProgressIndCustomDialogBehv()
+                  : Container())
+
+
+            ],
+          ),
         ));
   }
 }

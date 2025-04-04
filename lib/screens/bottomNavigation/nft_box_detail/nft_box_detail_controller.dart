@@ -1,3 +1,4 @@
+import 'package:flutter/cupertino.dart';
 import 'package:get/get.dart';
 import 'package:step_app/logger/app_logger.dart';
 import 'package:step_app/networking/api_end_point.dart';
@@ -9,6 +10,7 @@ import 'package:step_app/user_controller/encrypt_hash.dart';
 import 'package:step_app/user_controller/user_controller.dart';
 import 'package:step_app/utilities/app_notifier.dart';
 import 'package:step_app/utilities/app_strings.dart';
+import 'package:step_app/utilities/common_method.dart';
 import 'package:step_app/utilities/const_funtions.dart';
 import 'package:step_app/utilities/enum.dart';
 
@@ -18,6 +20,8 @@ class NftBoxDetailController extends GetxController {
   RxBool unSelectCard = false.obs;
 
   int amount = 0;
+
+  RxBool termCondCheckBox = false.obs;
 
   @override
   void onInit() {
@@ -106,6 +110,11 @@ class NftBoxDetailController extends GetxController {
   RxBool isLoading1 = false.obs;
 
   Future<void> buyBtnClick() async {
+    bool value = await checkTerCondition();
+
+    if (value) {
+      return;
+    }
     bool result2 = await showdialogDeleteAccount2("confirmation",
         "Confirming the purchase of this plan?", DialogType.buyNowConfirm);
     if (result2 == false) return;
@@ -122,5 +131,17 @@ class NftBoxDetailController extends GetxController {
     AppLogger.logD("Url is   $buyUrl");
     launchUrlMetamask(buyUrl);
     isLoading1.value = false;
+  }
+
+  Future<bool> checkTerCondition() async {
+    if (termCondCheckBox.value == false) {
+      // CommonMethod.showSuccessToast(
+      //     msg: "Please check terms & conditions before moving further", isSuccess: false);
+      AppNotifier.showErrorSnackBar(
+          message:
+              AppStrings.toastPleaseCheckTermsConditionsBeforeMovingFurther);
+      return true;
+    }
+    return false;
   }
 }
