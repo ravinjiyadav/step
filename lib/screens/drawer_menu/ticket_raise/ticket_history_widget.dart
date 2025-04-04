@@ -30,8 +30,9 @@ Widget ticketRaisedHistoryWidget(TicketRaiseController controller) {
               decoration: BoxDecoration(
                   border: Border.all(color: Colors.white .withValues(alpha:0.2)),
                   borderRadius: BorderRadius.circular(8.0),
-                  gradient:
-                      LinearGradient(colors: ColorUtility.borderButtonColor)),
+                  // gradient:
+                  //     LinearGradient(colors: ColorUtility.borderButtonColor)
+                      ),
               child: Column(
                 children: [
                   rowTitleValueDividerWidget(

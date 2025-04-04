@@ -16,6 +16,7 @@ import 'package:step_app/utilities/image_utility.dart';
 import 'package:step_app/utilities/style_utility.dart';
 import 'package:step_app/utilities/text_size_utility.dart';
 import 'package:step_app/widgets/appbars/common_appbar.dart';
+import 'package:step_app/widgets/graident_text.dart';
 import 'package:step_app/widgets/no_data_found.dart';
 
 class CommunityRewardScreen extends StatefulWidget {
@@ -55,11 +56,7 @@ class _CommunityRewardScreenState extends State<CommunityRewardScreen> {
                 padding: EdgeInsets.symmetric(horizontal: 12.w),
                 child: Column(
                   children: [
-                    // SizedBox(
-                    //   height: 24.h,
-                    // ),
                     Container(
-                      //  height: 175,
                       padding: EdgeInsets.only(
                           left: 5.0, top: 10.0, right: 5.0, bottom: 10.0),
                       decoration: BoxDecoration(
@@ -69,73 +66,30 @@ class _CommunityRewardScreenState extends State<CommunityRewardScreen> {
                       child: Column(
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
-                          Container(
-                            height: 40,
-                            padding: EdgeInsets.all(8.0),
-                            decoration: BoxDecoration(
-                                borderRadius: BorderRadius.circular(4.0),
-                                border: Border.all(
-                                    color: ColorUtility.colorFFFFF
-                                        .withValues(alpha: 0.50),
-                                    width: 0.5)),
-                            child: Row(
-                              mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                              children: [
-                                Text(
-                                  "Team Size :",
-                                  style: StyleUtility.soraRegularWhiteTextStyle
-                                      .copyWith(
-                                          color: ColorUtility.colorE8E8E8,
-                                          fontSize:
-                                              TextSizeUtility.textSize14.sp),
-                                ),
-                                Obx(() => Text(
-                                      controller.teamSize.value.toString(),
-                                      style: StyleUtility
-                                          .soraRegularWhiteTextStyle
-                                          .copyWith(
-                                              color: ColorUtility.colorE8E8E8,
-                                              fontSize: TextSizeUtility
-                                                  .textSize14.sp),
-                                    ))
-                              ],
+                          Obx(
+                            () => communityRewardCommonContainerlist(
+                              "Rank :",
+                              controller.userRank.value.toString(),
                             ),
                           ),
                           SizedBox(
                             height: 10.h,
                           ),
-                          Container(
-                            height: 40,
-                            padding: EdgeInsets.all(8.0),
-                            decoration: BoxDecoration(
-                                borderRadius: BorderRadius.circular(4.0),
-                                border: Border.all(
-                                    color: ColorUtility.colorFFFFF
-                                        .withValues(alpha: 0.50),
-                                    width: 0.5)),
-                            child: Row(
-                              mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                              children: [
-                                Text(
-                                  "Team Purchase :",
-                                  style: StyleUtility.soraRegularWhiteTextStyle
-                                      .copyWith(
-                                          color: ColorUtility.colorE8E8E8,
-                                          fontSize:
-                                              TextSizeUtility.textSize14.sp),
-                                ),
-                                Obx(() => Text(
-                                      deviceTypeIsIos()
-                                          ? controller.teamPurchase.value
-                                          : "\$${controller.teamPurchase.value}",
-                                      style: StyleUtility
-                                          .soraRegularWhiteTextStyle
-                                          .copyWith(
-                                              color: ColorUtility.colorE8E8E8,
-                                              fontSize: TextSizeUtility
-                                                  .textSize14.sp),
-                                    ))
-                              ],
+                          Obx(
+                            () => communityRewardCommonContainerlist(
+                              "Team Size :",
+                              controller.teamSize.value.toString(),
+                            ),
+                          ),
+                          SizedBox(
+                            height: 10.h,
+                          ),
+                          Obx(
+                            () => communityRewardCommonContainerlist(
+                              "Team Purchase :",
+                              deviceTypeIsIos()
+                                  ? controller.teamPurchase.value
+                                  : "\$${controller.teamPurchase.value}",
                             ),
                           ),
                           SizedBox(
@@ -401,6 +355,45 @@ class _CommunityRewardScreenState extends State<CommunityRewardScreen> {
               )
             ]))));
   }
+}
+
+Widget communityRewardCommonContainerlist(titleText, valueText) {
+  return
+
+      // Obx(() =>
+      Container(
+    height: 40,
+    padding: EdgeInsets.all(8.0),
+    decoration: BoxDecoration(
+        borderRadius: BorderRadius.circular(4.0),
+        border: Border.all(
+            color: ColorUtility.colorFFFFF.withValues(alpha: 0.50),
+            width: 0.5)),
+    child: Row(
+      mainAxisAlignment: MainAxisAlignment.spaceBetween,
+      children: [
+        Text(
+          titleText,
+          style: StyleUtility.soraRegularWhiteTextStyle.copyWith(
+              color: ColorUtility.colorE8E8E8,
+              fontSize: TextSizeUtility.textSize14.sp),
+        ),
+        titleText == "Rank :"
+            ? GradientText(valueText,
+                gradient: gradient,
+                style: StyleUtility.soraRegularWhiteTextStyle.copyWith(
+                    color: ColorUtility.colorE8E8E8,
+                    fontSize: TextSizeUtility.textSize14.sp))
+            : Text(
+                valueText,
+                // controller.teamSize.value.toString(),
+                style: StyleUtility.soraRegularWhiteTextStyle.copyWith(
+                    color: ColorUtility.colorE8E8E8,
+                    fontSize: TextSizeUtility.textSize14.sp),
+              )
+      ],
+    ),
+  );
 }
 
 Widget teamList(List<MatchingBonusTeamModel> dataList) {
