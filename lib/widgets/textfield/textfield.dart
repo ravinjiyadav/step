@@ -11,6 +11,8 @@ class SimpleTextField extends StatelessWidget {
   const SimpleTextField(
       {Key? key,
       required this.controller,
+      this.borderTransparent = false,
+      this.suffix,
       required this.hintText,
       this.textInputType,
       this.obscureTextPass,
@@ -50,7 +52,8 @@ class SimpleTextField extends StatelessWidget {
   final TextStyle? inputTextStyle;
   final String? Function(String?)? validators;
   final labelText;
-
+  final bool? borderTransparent;
+  final Widget? suffix;
   @override
   Widget build(BuildContext context) {
     return Column(
@@ -112,32 +115,46 @@ class SimpleTextField extends StatelessWidget {
                         labelStyle: lableStyle ?? StyleUtility.hintTextStyle,
                         border: OutlineInputBorder(
                           borderRadius: BorderRadius.circular(4.r),
-                          borderSide: BorderSide(
-                              color: ColorUtility.colorFBF8FF .withValues(alpha:0.30),
-                              width: 1),
+                          borderSide:
+                              // borderTransparent == true
+                              //     ? BorderSide.none
+                              //     :
+
+                              BorderSide(
+                                  color: ColorUtility.colorFBF8FF
+                                      .withValues(alpha: 0.30),
+                                  width: 1),
                         ),
                         disabledBorder: OutlineInputBorder(
                           borderRadius: BorderRadius.circular(10.r),
                           borderSide: BorderSide(
-                              color: ColorUtility.colorFBF8FF .withValues(alpha:0.30),
+                              color: ColorUtility.colorFBF8FF
+                                  .withValues(alpha: 0.30),
                               width: 1),
                         ),
                         enabledBorder: OutlineInputBorder(
                           borderRadius: BorderRadius.circular(4.r),
-                          borderSide: BorderSide(
-                              color: ColorUtility.colorFBF8FF .withValues(alpha:0.30),
-                              width: 1),
+                          borderSide:
+                              //  borderTransparent == true
+                              //     ? BorderSide.none
+                              //     :
+                              BorderSide(
+                                  color: ColorUtility.colorFBF8FF
+                                      .withValues(alpha: 0.30),
+                                  width: 1),
                         ),
                         focusedBorder: OutlineInputBorder(
                           borderRadius: BorderRadius.circular(4.r),
                           borderSide: BorderSide(
-                              color: ColorUtility.colorFBF8FF .withValues(alpha:0.30),
+                              color: ColorUtility.colorFBF8FF
+                                  .withValues(alpha: 0.30),
                               width: 1),
                         ),
                         focusedErrorBorder: OutlineInputBorder(
                           borderRadius: BorderRadius.circular(4.r),
                           borderSide: BorderSide(
-                              color: ColorUtility.colorFBF8FF .withValues(alpha:0.30),
+                              color: ColorUtility.colorFBF8FF
+                                  .withValues(alpha: 0.30),
                               width: 1),
                         ),
                         errorBorder: OutlineInputBorder(
@@ -146,6 +163,7 @@ class SimpleTextField extends StatelessWidget {
                             color: ColorUtility.color999999,
                           ),
                         ),
+                        suffix: suffix ?? null,
                         suffixIcon: obscureTextPass == null ||
                                 suffixImageShow == null ||
                                 suffixImageShow == false
@@ -204,7 +222,11 @@ class SimpleTextField extends StatelessWidget {
                     labelStyle: lableStyle ?? StyleUtility.hintTextStyle,
                     border: OutlineInputBorder(
                       borderRadius: BorderRadius.circular(10.r),
-                      borderSide: BorderSide(
+                      borderSide:
+                          //  borderTransparent == true
+                          //         ? BorderSide.none
+                          //         :
+                          BorderSide(
                         color: ColorUtility.colorFBF8FF,
                       ),
                     ),
@@ -216,7 +238,11 @@ class SimpleTextField extends StatelessWidget {
                     ),
                     enabledBorder: OutlineInputBorder(
                       borderRadius: BorderRadius.circular(10.r),
-                      borderSide: BorderSide(
+                      borderSide:
+                          //  borderTransparent == true
+                          //         ? BorderSide.none
+                          //         :
+                          BorderSide(
                         color: ColorUtility.colorFBF8FF,
                       ),
                     ),
@@ -382,31 +408,36 @@ class ProfileEmailTextField extends StatelessWidget {
                         border: OutlineInputBorder(
                           borderRadius: BorderRadius.circular(4.r),
                           borderSide: BorderSide(
-                              color: ColorUtility.colorFBF8FF .withValues(alpha:0.30),
+                              color: ColorUtility.colorFBF8FF
+                                  .withValues(alpha: 0.30),
                               width: 1),
                         ),
                         disabledBorder: OutlineInputBorder(
                           borderRadius: BorderRadius.circular(10.r),
                           borderSide: BorderSide(
-                              color: ColorUtility.colorFBF8FF .withValues(alpha:0.30),
+                              color: ColorUtility.colorFBF8FF
+                                  .withValues(alpha: 0.30),
                               width: 1),
                         ),
                         enabledBorder: OutlineInputBorder(
                           borderRadius: BorderRadius.circular(4.r),
                           borderSide: BorderSide(
-                              color: ColorUtility.colorFBF8FF .withValues(alpha:0.30),
+                              color: ColorUtility.colorFBF8FF
+                                  .withValues(alpha: 0.30),
                               width: 1),
                         ),
                         focusedBorder: OutlineInputBorder(
                           borderRadius: BorderRadius.circular(4.r),
                           borderSide: BorderSide(
-                              color: ColorUtility.colorFBF8FF .withValues(alpha:0.30),
+                              color: ColorUtility.colorFBF8FF
+                                  .withValues(alpha: 0.30),
                               width: 1),
                         ),
                         focusedErrorBorder: OutlineInputBorder(
                           borderRadius: BorderRadius.circular(4.r),
                           borderSide: BorderSide(
-                              color: ColorUtility.colorFBF8FF .withValues(alpha:0.30),
+                              color: ColorUtility.colorFBF8FF
+                                  .withValues(alpha: 0.30),
                               width: 1),
                         ),
                         errorBorder: OutlineInputBorder(

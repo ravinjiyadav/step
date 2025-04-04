@@ -24,8 +24,7 @@ import 'package:step_app/widgets/no_data_found.dart';
 
 Widget subscriptionWidget(
     SubscriptionController controller, List<MyplanSubscription> packageList) {
-  return Obx(() =>
-      SingleChildScrollView(
+  return Obx(() => SingleChildScrollView(
         child: Column(
           children: [
             NftBoxSubscriptionPage(controller: controller),
@@ -98,10 +97,9 @@ Widget subscriptionWidget(
                 runSpacing: 15.h,
                 spacing: 10.w,
                 crossAxisAlignment: WrapCrossAlignment.end,
-                children: packageList
-                    .map((MyplanSubscription mySubscriptionModel) {
-                  var capacity1 =
-                      double.parse(mySubscriptionModel.capacity);
+                children:
+                    packageList.map((MyplanSubscription mySubscriptionModel) {
+                  var capacity1 = double.parse(mySubscriptionModel.capacity);
 
                   int differenceInDays = controller
                       .getRemainingDays(mySubscriptionModel.expiryDate);
@@ -120,8 +118,7 @@ Widget subscriptionWidget(
                       mainAxisAlignment: MainAxisAlignment.spaceBetween,
                       children: [
                         Row(
-                          mainAxisAlignment:
-                              MainAxisAlignment.spaceBetween,
+                          mainAxisAlignment: MainAxisAlignment.spaceBetween,
                           children: [
                             SizedBox(
                               width: 20.w,
@@ -135,187 +132,165 @@ Widget subscriptionWidget(
                                   decoration: BoxDecoration(
                                       borderRadius: BorderRadius.only(
                                         topRight: Radius.circular(12.w),
-                                        bottomLeft:
-                                            Radius.circular(12.w),
+                                        bottomLeft: Radius.circular(12.w),
                                       ),
-                                      gradient: mySubscriptionModel
-                                                  .isRenewed ==
+                                      gradient: mySubscriptionModel.isRenewed ==
                                               true
                                           ? LinearGradient(colors: [
                                               Colors.green,
                                               ColorUtility.color20CA3B
-                                                  .withValues(
-                                                      alpha: 0.50),
+                                                  .withValues(alpha: 0.50),
                                             ])
-                                          : mySubscriptionModel
-                                                          .nearExpiry ==
+                                          : mySubscriptionModel.nearExpiry ==
                                                       true ||
                                                   mySubscriptionModel
                                                           .isExpired ==
                                                       true
                                               ? LinearGradient(colors: [
-                                                  ColorUtility
-                                                      .colorFC2E2E
-                                                      .withValues(
-                                                          alpha: 0.50),
-                                                  ColorUtility
-                                                      .colorFC2E2E
-                                                      .withValues(
-                                                          alpha: 0.50),
+                                                  ColorUtility.colorFC2E2E
+                                                      .withValues(alpha: 0.50),
+                                                  ColorUtility.colorFC2E2E
+                                                      .withValues(alpha: 0.50),
                                                 ])
                                               : LinearGradient(
                                                   // colors: ColorUtility.blueGradientColor
                                                   colors: ColorUtility
                                                       .greenButtonColor)),
                                   child: Text(
-                                    mySubscriptionModel.isRenewed ==
-                                            true
+                                    mySubscriptionModel.isRenewed == true
                                         ? "Renewed"
-                                        : mySubscriptionModel
-                                                    .isExpired ==
-                                                true
+                                        : mySubscriptionModel.isExpired == true
                                             ? "Expired"
-                                            : mySubscriptionModel
-                                                        .nearExpiry ==
+                                            : mySubscriptionModel.nearExpiry ==
                                                     true
                                                 ? differenceInDays == 0
                                                     ? "Expire Today"
                                                     : "Expire in ${differenceInDays.toString()} Days"
                                                 : "Subscribed",
-                                    style: StyleUtility
-                                        .soraBoldFFFFFTextStyle
+                                    style: StyleUtility.soraBoldFFFFFTextStyle
                                         .copyWith(fontSize: 12.sp),
                                   )),
                             ),
                           ],
                         ),
                         Padding(
-                          padding:
-                              EdgeInsets.symmetric(horizontal: 16.w),
-                          child: Row(
-                            children: [
-                              Container(
-                                width: 152.w,
-                                height: 106.h,
-                                padding: EdgeInsets.all(8.w),
-                                decoration: BoxDecoration(
-                                    gradient: LinearGradient(
-                                        colors: ColorUtility
-                                            .borderColor30opacity),
-                                    borderRadius:
-                                        borderRadiuscircular(6.r)),
-                                child: CachedNetworkImage(
-                                    width: 152.w,
-                                    height: getHeight(0.17),
-                                    fit: BoxFit.contain,
-                                    placeholder: (context, url) =>
-                                        const Center(
-                                            child:
-                                                CircularProgressIndicator()),
-                                    errorWidget:
-                                        (context, url, error) =>
-                                            const Icon(
-                                              Icons.error,
-                                              color: Colors.grey,
-                                              size: 40,
-                                            ),
-                                    imageUrl:
-                                        ApiEndPoint.imageBaseURLNft +
-                                            mySubscriptionModel.image),
-                              ),
-                              Expanded(
-                                child: Padding(
-                                  padding:
-                                      const EdgeInsets.only(left: 8.0),
-                                  child: Column(
-                                    crossAxisAlignment:
-                                        CrossAxisAlignment.start,
-                                    children: [
-                                      Text(
-                                        mySubscriptionModel.name,
-                                        style: StyleUtility
-                                            .soraSemiBoldFBF8FFTextStyle
-                                            .copyWith(fontSize: 14.sp),
-                                      ),
-                                      SizedBox(
-                                        height: 8.h,
-                                      ),
-                                      mySubscriptionModel.freeSignup
-                                          ? SizedBox()
-                                          : Column(
-                                              children: [
-                                                Row(
-                                                  children: [
-                                                    Text(
-                                                      "Price : ",
-                                                      style: StyleUtility
-                                                          .soraSemiBoldFBF8FFTextStyle
-                                                          .copyWith(
-                                                              fontSize:
-                                                                  14.sp,
-                                                              color: ColorUtility
-                                                                  .colorD0D0D0
-                                                                  .withValues(
-                                                                      alpha: 0.50)),
-                                                    ),
-                                                    Text(
-                                                      deviceTypeIsIos()
-                                                          ? mySubscriptionModel
-                                                              .priceUSD
-                                                          : '\$${mySubscriptionModel.priceUSD}',
-                                                      style: StyleUtility
-                                                          .soraSemiBoldFBF8FFTextStyle
-                                                          .copyWith(
-                                                              fontSize:
-                                                                  14.sp,
-                                                              color: ColorUtility
-                                                                  .colorD0D0D0),
-                                                    )
-                                                  ],
-                                                ),
-                                                SizedBox(
-                                                  height: 8.h,
-                                                ),
-                                              ],
-                                            ),
-                                      Row(
-                                        children: [
-                                          Text(
-                                            "Validity : ",
-                                            style: StyleUtility
-                                                .soraSemiBoldFBF8FFTextStyle
-                                                .copyWith(
-                                                    fontSize: 14.sp,
-                                                    color: ColorUtility
-                                                        .colorD0D0D0
-                                                        .withValues(
-                                                            alpha:
-                                                                0.50)),
+                            padding: EdgeInsets.symmetric(horizontal: 16.w),
+                            child: Row(
+                              children: [
+                                Container(
+                                  width: 152.w,
+                                  height: 106.h,
+                                  padding: EdgeInsets.all(8.w),
+                                  decoration: BoxDecoration(
+                                      gradient: LinearGradient(
+                                          colors: ColorUtility
+                                              .borderColor30opacity),
+                                      borderRadius: borderRadiuscircular(6.r)),
+                                  child: CachedNetworkImage(
+                                      width: 152.w,
+                                      height: getHeight(0.17),
+                                      fit: BoxFit.contain,
+                                      placeholder: (context, url) =>
+                                          const Center(
+                                              child:
+                                                  CircularProgressIndicator()),
+                                      errorWidget: (context, url, error) =>
+                                          const Icon(
+                                            Icons.error,
+                                            color: Colors.grey,
+                                            size: 40,
                                           ),
-                                          Text(
-                                            mySubscriptionModel
-                                                    .freeSignup
-                                                ? "1 Month"
-                                                : "1 Year",
-                                            style: StyleUtility
-                                                .soraSemiBoldFBF8FFTextStyle
-                                                .copyWith(
-                                                    fontSize: 14.sp,
-                                                    color: ColorUtility
-                                                        .colorD0D0D0),
-                                          )
-                                        ],
-                                      )
-                                    ],
+                                      imageUrl: ApiEndPoint.imageBaseURLNft +
+                                          mySubscriptionModel.image),
+                                ),
+                                Expanded(
+                                  child: Padding(
+                                    padding: const EdgeInsets.only(left: 8.0),
+                                    child: Column(
+                                      crossAxisAlignment:
+                                          CrossAxisAlignment.start,
+                                      children: [
+                                        Text(
+                                          mySubscriptionModel.name,
+                                          style: StyleUtility
+                                              .soraSemiBoldFBF8FFTextStyle
+                                              .copyWith(fontSize: 14.sp),
+                                        ),
+                                        SizedBox(
+                                          height: 8.h,
+                                        ),
+                                        mySubscriptionModel.freeSignup
+                                            ? SizedBox()
+                                            : Column(
+                                                children: [
+                                                  Row(
+                                                    children: [
+                                                      Text(
+                                                        "Price : ",
+                                                        style: StyleUtility
+                                                            .soraSemiBoldFBF8FFTextStyle
+                                                            .copyWith(
+                                                                fontSize: 14.sp,
+                                                                color: ColorUtility
+                                                                    .colorD0D0D0
+                                                                    .withValues(
+                                                                        alpha:
+                                                                            0.50)),
+                                                      ),
+                                                      Text(
+                                                        deviceTypeIsIos()
+                                                            ? mySubscriptionModel
+                                                                .priceUSD
+                                                            : '\$${mySubscriptionModel.priceUSD}',
+                                                        style: StyleUtility
+                                                            .soraSemiBoldFBF8FFTextStyle
+                                                            .copyWith(
+                                                                fontSize: 14.sp,
+                                                                color: ColorUtility
+                                                                    .colorD0D0D0),
+                                                      )
+                                                    ],
+                                                  ),
+                                                  SizedBox(
+                                                    height: 8.h,
+                                                  ),
+                                                ],
+                                              ),
+                                        Row(
+                                          children: [
+                                            Text(
+                                              "Validity : ",
+                                              style: StyleUtility
+                                                  .soraSemiBoldFBF8FFTextStyle
+                                                  .copyWith(
+                                                      fontSize: 14.sp,
+                                                      color: ColorUtility
+                                                          .colorD0D0D0
+                                                          .withValues(
+                                                              alpha: 0.50)),
+                                            ),
+                                            Text(
+                                              mySubscriptionModel.freeSignup
+                                                  ? "1 Month"
+                                                  : "1 Year",
+                                              style: StyleUtility
+                                                  .soraSemiBoldFBF8FFTextStyle
+                                                  .copyWith(
+                                                      fontSize: 14.sp,
+                                                      color: ColorUtility
+                                                          .colorD0D0D0),
+                                            )
+                                          ],
+                                        )
+                                      ],
+                                    ),
                                   ),
                                 ),
-                              ),
-                            ],
-                          )
-                        ),
+                              ],
+                            )),
                         Theme(
-                          data: Theme.of(Get.context!).copyWith(
-                              dividerColor: Colors.transparent),
+                          data: Theme.of(Get.context!)
+                              .copyWith(dividerColor: Colors.transparent),
                           child: Container(
                             margin: EdgeInsets.all(14.w),
                             decoration: BoxDecoration(
@@ -332,22 +307,19 @@ Widget subscriptionWidget(
                             child: ExpansionTile(
                               collapsedIconColor: Colors.white,
                               iconColor: Colors.white,
-                              tilePadding: EdgeInsets.symmetric(
-                                  horizontal: 30.w),
+                              tilePadding:
+                                  EdgeInsets.symmetric(horizontal: 30.w),
                               title: Text(
                                 "View Details",
-                                style: StyleUtility
-                                    .soraRegular2F3034TextStyle
+                                style: StyleUtility.soraRegular2F3034TextStyle
                                     .copyWith(
-                                        fontSize: TextSizeUtility
-                                            .textSize14.sp,
-                                        color:
-                                            ColorUtility.color56E3FF),
+                                        fontSize: TextSizeUtility.textSize14.sp,
+                                        color: ColorUtility.color56E3FF),
                               ),
                               children: [
                                 Padding(
-                                  padding: EdgeInsets.symmetric(
-                                      horizontal: 16.w),
+                                  padding:
+                                      EdgeInsets.symmetric(horizontal: 16.w),
                                   child: Column(
                                     children: [
                                       Divider(
@@ -362,14 +334,13 @@ Widget subscriptionWidget(
                                           mySubscriptionModel.freeSignup
                                               ? ""
                                               : deviceTypeIsIos()
-                                                  ? mySubscriptionModel
-                                                      .priceUSD
+                                                  ? mySubscriptionModel.priceUSD
                                                   : '\$${mySubscriptionModel.priceUSD}'),
                                       mySubscriptionModel.freeSignup
                                           ? const SizedBox()
                                           : Padding(
-                                              padding: EdgeInsets.only(
-                                                  top: 8.h),
+                                              padding:
+                                                  EdgeInsets.only(top: 8.h),
                                               child:
                                                   commanDataContainerSubscription(
                                                       "NFT ID",
@@ -380,8 +351,8 @@ Widget subscriptionWidget(
                                       mySubscriptionModel.freeSignup
                                           ? const SizedBox()
                                           : Padding(
-                                              padding: EdgeInsets.only(
-                                                  top: 8.h),
+                                              padding:
+                                                  EdgeInsets.only(top: 8.h),
                                               child: commanDataContainerSubscription(
                                                   "Price",
                                                   "${mySubscriptionModel.priceMNT} MNT"),
@@ -389,20 +360,18 @@ Widget subscriptionWidget(
                                       sizedboxheight(8.h),
                                       commanDataContainerSubscription(
                                           'Max Steps',
-                                          (capacity1.toInt())
-                                              .toString()),
+                                          (capacity1.toInt()).toString()),
                                       sizedboxheight(8.h),
                                       commanDataContainerSubscription(
                                           "Validity",
-                                          mySubscriptionModel
-                                              .expiryDate),
+                                          mySubscriptionModel.expiryDate),
                                       //  sizedboxheight(8.h),
 
                                       mySubscriptionModel.isAlpha &&
                                               activeRemainingDays > 0
                                           ? Padding(
-                                              padding: EdgeInsets.only(
-                                                  top: 8.h),
+                                              padding:
+                                                  EdgeInsets.only(top: 8.h),
                                               child: commanDataContainerSubscription(
                                                   "Active in",
                                                   "$activeRemainingDays Days"),
@@ -421,8 +390,8 @@ Widget subscriptionWidget(
                                                       .loyaltyBonusPercent !=
                                                   "0.00%"
                                           ? Padding(
-                                              padding: EdgeInsets.only(
-                                                  top: 8.h),
+                                              padding:
+                                                  EdgeInsets.only(top: 8.h),
                                               child: commanDataContainerSubscription(
                                                   "Loyalty Bonus",
                                                   "${mySubscriptionModel.loyaltyBonusPercent}"),
@@ -431,8 +400,8 @@ Widget subscriptionWidget(
 
                                       mySubscriptionModel.freeSignup
                                           ? Padding(
-                                              padding: EdgeInsets.only(
-                                                  top: 8.h),
+                                              padding:
+                                                  EdgeInsets.only(top: 8.h),
                                               child: CustomButton(
                                                   buttonType:
                                                       mySubscriptionModel
@@ -451,8 +420,7 @@ Widget subscriptionWidget(
                                                 sizedboxheight(8.h),
                                                 commanDataContainerSubscription(
                                                     "Minting Status",
-                                                    mySubscriptionModel
-                                                        .trxHash,
+                                                    mySubscriptionModel.trxHash,
                                                     isCopy: true),
                                               ],
                                             )
@@ -461,20 +429,18 @@ Widget subscriptionWidget(
 
                                       mySubscriptionModel.message != ""
                                           ? Container(
-                                              margin: EdgeInsets.only(
-                                                  bottom: 12.h),
+                                              margin:
+                                                  EdgeInsets.only(bottom: 12.h),
                                               child: Text(
-                                                mySubscriptionModel
-                                                    .message,
+                                                mySubscriptionModel.message,
                                                 style: StyleUtility
                                                     .ts14white400Soro
                                                     .copyWith(
-                                                  color: ColorUtility
-                                                      .colorDBDBDB,
+                                                  color:
+                                                      ColorUtility.colorDBDBDB,
                                                   // fontSize: TextSizeUtility.textSize16.sp,
                                                 ),
-                                                textAlign:
-                                                    TextAlign.start,
+                                                textAlign: TextAlign.start,
                                               ),
                                             )
                                           : SizedBox(),
@@ -486,20 +452,16 @@ Widget subscriptionWidget(
 
                                       sizedboxheight(12.h),
                                       deviceTypeIsIos() ||
-                                              mySubscriptionModel
-                                                  .freeSignup
+                                              mySubscriptionModel.freeSignup
                                           ? Container()
                                           : CustomButton(
-                                              buttonType:
-                                                  mySubscriptionModel
-                                                      .viewMinTrx1BtnType,
-                                              buttonText:
-                                                  mySubscriptionModel
-                                                      .viewMinTrx1BtnName,
+                                              buttonType: mySubscriptionModel
+                                                  .viewMinTrx1BtnType,
+                                              buttonText: mySubscriptionModel
+                                                  .viewMinTrx1BtnName,
                                               onTap: () {
-                                                controller
-                                                    .viewMintTrxBtnClick(
-                                                        mySubscriptionModel);
+                                                controller.viewMintTrxBtnClick(
+                                                    mySubscriptionModel);
                                               }),
                                       deviceTypeIsIos()
                                           ? Container()
@@ -509,11 +471,10 @@ Widget subscriptionWidget(
                                           ? const SizedBox()
                                           : CustomButton(
                                               // buttonType: mySubscriptionModel.claimBtn2BtnType,
-                                              buttonType: ButtonType
-                                                  .disableType,
-                                              buttonText:
-                                                  mySubscriptionModel
-                                                      .claimBtn2BtnName,
+                                              buttonType:
+                                                  ButtonType.disableType,
+                                              buttonText: mySubscriptionModel
+                                                  .claimBtn2BtnName,
                                               onTap: () {
                                                 controller.claimBtnClick(
                                                     mySubscriptionModel);
@@ -522,20 +483,15 @@ Widget subscriptionWidget(
                                       mySubscriptionModel.freeSignup
                                           ? Container(
                                               margin: EdgeInsets.only(
-                                                  top: 8.h,
-                                                  bottom: 12.h),
-                                              padding:
-                                                  EdgeInsets.symmetric(
-                                                      horizontal: 14.w),
-                                              alignment:
-                                                  Alignment.centerLeft,
+                                                  top: 8.h, bottom: 12.h),
+                                              padding: EdgeInsets.symmetric(
+                                                  horizontal: 14.w),
+                                              alignment: Alignment.centerLeft,
                                               child: Column(
                                                 crossAxisAlignment:
-                                                    CrossAxisAlignment
-                                                        .start,
+                                                    CrossAxisAlignment.start,
                                                 mainAxisAlignment:
-                                                    MainAxisAlignment
-                                                        .start,
+                                                    MainAxisAlignment.start,
                                                 children: [
                                                   Text(
                                                     "Note:",
@@ -546,8 +502,7 @@ Widget subscriptionWidget(
                                                           .colorFC2E2E,
                                                       // fontSize: TextSizeUtility.textSize16.sp,
                                                     ),
-                                                    textAlign:
-                                                        TextAlign.start,
+                                                    textAlign: TextAlign.start,
                                                   ),
                                                   Text(
                                                     "WhatsApp verification is essential for free signup users to avail their step rewards. You can verify your whatsApp number in the profile section.",
@@ -558,8 +513,7 @@ Widget subscriptionWidget(
                                                           .colorDBDBDB,
                                                       // fontSize: TextSizeUtility.textSize16.sp,
                                                     ),
-                                                    textAlign:
-                                                        TextAlign.start,
+                                                    textAlign: TextAlign.start,
                                                   ),
                                                 ],
                                               ),

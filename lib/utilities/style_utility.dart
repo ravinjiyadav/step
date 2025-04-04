@@ -65,12 +65,8 @@ class StyleUtility {
   static TextStyle soraRegularFBF8FFTextStyle = GoogleFonts.sora(
       fontWeight: FontWeight.w400, color: ColorUtility.colorFBF8FF);
 
-
   static TextStyle soraRegularDBDBDBTextStyle = GoogleFonts.sora(
       fontWeight: FontWeight.w400, color: ColorUtility.colorDBDBDB);
-
-
-
 
   static TextStyle ts18white600SoroFBFBFF = GoogleFonts.sora(
       fontWeight: FontWeight.w600,
@@ -133,9 +129,13 @@ class StyleUtility {
       fontSize: 14.sp,
       color: ColorUtility.colorFBF8FF);
 
-  static TextStyle soraRegularE8E8E8TextStyle = GoogleFonts.sora(
-      color: ColorUtility.colorE8E8E8);
+  static TextStyle soraRegularE8E8E8TextStyle =
+      GoogleFonts.sora(color: ColorUtility.colorE8E8E8);
 
-
-
+/////////////////// DM sans Family
+  ///
+  static TextStyle dmSasBoldFBFBFBTextStyle = GoogleFonts.dmSans(
+    color: ColorUtility.colorFBF8FF,
+    fontWeight: FontWeight.w700,
+  );
 }

@@ -78,6 +78,7 @@ class EditProfileController extends GetxController {
   TextEditingController countryName = TextEditingController();
   TextEditingController mobileNumber = TextEditingController();
   TextEditingController referredBy = TextEditingController();
+  TextEditingController walletAddressField= TextEditingController();
 
   TextEditingController bioController = TextEditingController();
 

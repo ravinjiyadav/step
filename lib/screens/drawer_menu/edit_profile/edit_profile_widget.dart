@@ -1,16 +1,19 @@
 import 'dart:io';
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
 import 'package:step_app/logger/app_logger.dart';
 import 'package:step_app/networking/api_end_point.dart';
 import 'package:step_app/screens/drawer_menu/edit_profile/edit_profile_controller.dart';
+import 'package:step_app/utilities/app_notifier.dart';
 import 'package:step_app/utilities/app_strings.dart';
 import 'package:step_app/utilities/color_utility.dart';
 import 'package:step_app/utilities/const_funtions.dart';
 import 'package:step_app/utilities/image_utility.dart';
 import 'package:step_app/utilities/style_utility.dart';
 import 'package:step_app/utilities/text_size_utility.dart';
+import 'package:step_app/widgets/graident_text.dart';
 import 'package:step_app/widgets/no_data_found.dart';
 import 'package:step_app/widgets/textfield/phone_number_field.dart';
 import 'package:step_app/widgets/textfield/textfield.dart';
@@ -79,11 +82,37 @@ Widget profileContainer(EditProfileController controller) {
             )),
       ),
       sizedboxheight(10),
-      Obx(() => Text(
-            controller.userProfileData.value.name,
-            style:
-                StyleUtility.ts16white600SoroFBFBFF.copyWith(fontSize: 20.sp),
-          ))
+      Column(
+        children: [
+          Obx(() => Text(
+                controller.userProfileData.value.name,
+                style: StyleUtility.ts16white600SoroFBFBFF
+                    .copyWith(fontSize: 20.sp),
+              )),
+          sizedboxheight(10.h),
+          Container(
+            padding: EdgeInsets.all(6.sp),
+            // alignment: Alignment.center,
+            width: 200.w,
+            decoration: BoxDecoration(
+                border: Border.all(color: ColorUtility.color595959, width: 0.5),
+                gradient: LinearGradient(
+                    colors: ColorUtility.borderButtonColor10opacity)),
+            child: Row(
+              mainAxisAlignment: MainAxisAlignment.center,
+              children: [
+                Text(
+                  "Rank - ",
+                  style: StyleUtility.dmSasBoldFBFBFBTextStyle
+                      .copyWith(fontSize: 18.sp),
+                ),
+                GradientText("Connector", gradient: gradient,style: StyleUtility.dmSasBoldFBFBFBTextStyle
+                      .copyWith(fontSize: 18.sp),)
+              ],
+            ),
+          )
+        ],
+      )
     ],
   );
 }
@@ -200,10 +229,55 @@ Widget mobileNumberTextFieldEditProfile(EditProfileController controller) {
 
 Widget referralNumberField(EditProfileController controller) {
   return SimpleTextField(
-      enabled: false,
+      // enabled: false,
+      readOnly: true,
+      suffix: InkWell(
+        onTap: () {
+          Clipboard.setData(ClipboardData(text: controller.referredBy.text));
+          AppNotifier.showSuccessSnackBar(message: AppStrings.toastCopied);
+        },
+        child: Container(
+          // height: 34,
+          width: 38,
+          padding: EdgeInsets.all(6.0),
+          alignment: Alignment.center,
+          decoration: BoxDecoration(
+              borderRadius: BorderRadius.circular(8.0),
+              gradient: LinearGradient(colors: ColorUtility.blueGradientColor)),
+          child: SizedBox(
+              height: 16.h, width: 16.w, child: Image.asset(ImageUtility.copy)),
+        ),
+      ),
       inputTextHeader: "Referred By",
       fillColor: Colors.grey.withValues(alpha: 0.2),
       controller: controller.referredBy,
       inputTextStyle: StyleUtility.inputTextStyle.copyWith(color: Colors.grey),
       hintText: controller.referredBy.text);
 }
+
+// Widget walletAddressField(EditProfileController controller) {
+//   return SimpleTextField(
+//       enabled: true,
+//       suffix: InkWell(
+//         onTap: () {
+//           Clipboard.setData(ClipboardData(text: "Textt"));
+
+//           AppNotifier.showSuccessSnackBar(message: AppStrings.toastCopied);
+//         },
+//         child: Container(
+//           height: 32,
+//           width: 38,
+//           alignment: Alignment.center,
+//           decoration: BoxDecoration(
+//               borderRadius: BorderRadius.circular(8.0),
+//               gradient: LinearGradient(colors: ColorUtility.blueGradientColor)),
+//           child: SizedBox(
+//               height: 16.h, width: 16.w, child: Image.asset(ImageUtility.copy)),
+//         ),
+//       ),
+//       inputTextHeader: "Wallet Address",
+//       // fillColor: Colors.grey.withValues(alpha: 0.2),
+//       controller: controller.walletAddressField,
+//       inputTextStyle: StyleUtility.inputTextStyle.copyWith(color: Colors.grey),
+//       hintText: "Wallet Address");
+// }

@@ -116,6 +116,7 @@ class ImageUtility {
   static String sprinkleLeft = 'assets/images/sprinkle_left.png';
   static String sprinkleRight = 'assets/images/sprinkle_right.png';
   static String categoryBgImg = 'assets/images/category_bg_img.png';
+  static String maskWithSprinkleImg = 'assets/images/mask_with_sprinkle_img.png';
   
 ////icons
   static const String stepIcon = 'assets/icons/step_icon.png';

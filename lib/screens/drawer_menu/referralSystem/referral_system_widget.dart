@@ -1,5 +1,6 @@
 // ignore_for_file: prefer_const_constructors
 
+import 'package:dotted_line/dotted_line.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
@@ -15,42 +16,85 @@ import 'package:step_app/utilities/image_utility.dart';
 import 'package:step_app/utilities/style_utility.dart';
 import 'package:step_app/utilities/text_size_utility.dart';
 
-Widget rowGradientContainer(textnumber, text) {
-  return Container(
-    color: Colors.transparent,
-    child: Row(
-      crossAxisAlignment: CrossAxisAlignment.center,
-      mainAxisAlignment: MainAxisAlignment.center,
-      children: [
-        Container(
-          // height: 25.h,
-          // width: 25.w,
-          alignment: Alignment.center,
-          padding: EdgeInsets.all(8.w),
-          margin: EdgeInsets.symmetric(horizontal: 6.w,vertical: 4.h),
-          decoration: BoxDecoration(
-              shape: BoxShape.circle,
-              gradient: LinearGradient(colors: ColorUtility.blueGradientColor)),
-          child: Text(
-            textnumber,
-            style: StyleUtility.headerTextStyle
-                .copyWith(fontSize: TextSizeUtility.textSize10.sp),
+Widget rowGradientContainer() {
+  return Column(
+    children: [
+      Row(
+        mainAxisAlignment: MainAxisAlignment.spaceAround,
+        children: [
+          SizedBox(
+            width: 10.w,
           ),
-        ),
-        SizedBox(
-          width: 5.w,
-        ),
-        Expanded(
-          child: Text(
-            text,
-            
-            style: StyleUtility.headerTextStyle
-                .copyWith(fontSize: TextSizeUtility.textSize14.sp,letterSpacing: 0.1),
+          StepCircle(
+            number: '1',
           ),
-        )
-      ],
-    ),
+          Expanded(
+              child: DottedLine(
+                  dashLength: 6,
+                  dashGapLength: 4,
+                  lineThickness: 1,
+                  dashColor: ColorUtility.color56E3FF)),
+          StepCircle(
+            number: '2',
+          ),
+          Expanded(
+              child: DottedLine(
+                  dashLength: 6,
+                  dashGapLength: 4,
+                  lineThickness: 1,
+                  dashColor: ColorUtility.color56E3FF)),
+          StepCircle(number: '3', isLast: true),
+          SizedBox(
+            width: 10.w,
+          ),
+        ],
+      ),
+      SizedBox(height: 8.h),
+      Row(
+        mainAxisAlignment: MainAxisAlignment.spaceAround,
+        children: [
+          Text("Refer Your\nFriends",
+              textAlign: TextAlign.center,
+              style: StyleUtility.soraRegularFBF8FFTextStyle
+                  .copyWith(fontSize: 14.sp)),
+          SizedBox(width: 40.w),
+          Text("They Purchase\nPlan",
+              textAlign: TextAlign.center,
+              style: StyleUtility.soraRegularFBF8FFTextStyle
+                  .copyWith(fontSize: 14.sp)),
+          SizedBox(width: 40.w),
+          Text("You Start\nEarning",
+              textAlign: TextAlign.center,
+              style: StyleUtility.soraRegularFBF8FFTextStyle
+                  .copyWith(fontSize: 14.sp)),
+        ],
+      ),
+    ],
   );
+}
+
+class StepCircle extends StatelessWidget {
+  final String number;
+  final bool isLast;
+
+  StepCircle({super.key, required this.number, this.isLast = false});
+
+  @override
+  Widget build(BuildContext context) {
+    return Container(
+      padding: EdgeInsets.all(9.w),
+      decoration: BoxDecoration(
+          color: Colors.transparent,
+          shape: BoxShape.circle,
+          border: Border.all(
+            color: ColorUtility.color56E3FF.withValues(alpha: 0.40),
+          )),
+      child: Text(
+        number,
+        style: StyleUtility.soraBoldFBF8FFTextStyle.copyWith(fontSize: 16.sp),
+      ),
+    );
+  }
 }
 
 //  referall code link field
@@ -85,8 +129,8 @@ Widget referralLinkWidget(ReferralSystemController controller) {
                 Clipboard.setData(
                     ClipboardData(text: controller.referralLink.value));
 
-                // showToast("Copied", color: Colors.green);
-                AppNotifier.showSuccessSnackBar(message: AppStrings.toastCopied);
+                AppNotifier.showSuccessSnackBar(
+                    message: AppStrings.toastCopied);
               },
               child: Container(
                 height: 32,
@@ -142,7 +186,8 @@ Widget referralCodeWidget(ReferralSystemController controller) {
                     ClipboardData(text: controller.referralCode.value));
 
                 // showToast("Copied", color: Colors.green);
-                AppNotifier.showSuccessSnackBar(message: AppStrings.toastCopied);
+                AppNotifier.showSuccessSnackBar(
+                    message: AppStrings.toastCopied);
               },
               child: Container(
                 height: 32,
@@ -198,7 +243,7 @@ Widget detailsContainerReferral(ReferralSystemController controller) {
             ),
             sizedboxheight(5),
             Divider(
-              color: ColorUtility.colorFBF8FF .withValues(alpha:0.10),
+              color: ColorUtility.colorFBF8FF.withValues(alpha: 0.10),
             ),
             sizedboxheight(5),
             Row(
@@ -223,7 +268,7 @@ Widget detailsContainerReferral(ReferralSystemController controller) {
             ),
             sizedboxheight(5),
             Divider(
-              color: ColorUtility.colorFBF8FF .withValues(alpha:0.10),
+              color: ColorUtility.colorFBF8FF.withValues(alpha: 0.10),
             ),
             sizedboxheight(5),
             Row(
@@ -253,7 +298,7 @@ Widget detailsContainerReferral(ReferralSystemController controller) {
             ),
             sizedboxheight(5),
             Divider(
-              color: ColorUtility.colorFBF8FF .withValues(alpha:0.10),
+              color: ColorUtility.colorFBF8FF.withValues(alpha: 0.10),
             ),
             sizedboxheight(5),
             Row(
@@ -276,7 +321,7 @@ Widget detailsContainerReferral(ReferralSystemController controller) {
             ),
             sizedboxheight(5),
             Divider(
-              color: ColorUtility.colorFBF8FF .withValues(alpha:0.10),
+              color: ColorUtility.colorFBF8FF.withValues(alpha: 0.10),
             ),
           ],
         )),
@@ -313,7 +358,7 @@ Widget tabRowReferral(ReferralSystemController controller) {
                   color: controller.tabSelectedIndex.value == 0
                       ? ColorUtility.whiteColor
                       : ColorUtility.colorDBDBDB
-                           .withValues(alpha:0.9)), // Non-selected text style
+                          .withValues(alpha: 0.9)), // Non-selected text style
             ),
           ),
         ),
@@ -346,7 +391,7 @@ Widget tabRowReferral(ReferralSystemController controller) {
                     fontWeight: FontWeight.w600,
                     color: controller.tabSelectedIndex.value == 1
                         ? ColorUtility.whiteColor
-                        : ColorUtility.colorDBDBDB .withValues(alpha:0.9)),
+                        : ColorUtility.colorDBDBDB.withValues(alpha: 0.9)),
               )),
         ),
       ),
@@ -363,13 +408,12 @@ Widget tabViewReferralHistoryWidget(List<ReferralHistoryModel> dataList) {
     itemBuilder: (context, index) {
       ReferralHistoryModel data = dataList[index];
       return Container(
-        // height: 208,
         padding: EdgeInsets.all(8.0),
         margin: EdgeInsets.only(top: 20.0),
         decoration: BoxDecoration(
-            border: Border.all(color: Colors.white .withValues(alpha:0.2)),
-            borderRadius: BorderRadius.circular(8.0),
-            gradient: LinearGradient(colors: ColorUtility.borderButtonColor)),
+          border: Border.all(color: ColorUtility.color999999, width: 1.0),
+          borderRadius: BorderRadius.circular(8.0),
+        ),
         child: Column(
           children: [
             SizedBox(
@@ -424,7 +468,7 @@ Widget tabViewReferralHistoryWidget(List<ReferralHistoryModel> dataList) {
               height: 7.h,
             ),
             Divider(
-              color: ColorUtility.color999999 .withValues(alpha:0.20),
+              color: ColorUtility.color999999.withValues(alpha: 0.20),
             ),
             Row(
               mainAxisAlignment: MainAxisAlignment.spaceBetween,
@@ -475,7 +519,7 @@ Widget tabViewReferralHistoryWidget(List<ReferralHistoryModel> dataList) {
               height: 7.h,
             ),
             Divider(
-              color: ColorUtility.color999999 .withValues(alpha:0.20),
+              color: ColorUtility.color999999.withValues(alpha: 0.20),
             ),
             Row(
               mainAxisAlignment: MainAxisAlignment.spaceBetween,
@@ -522,53 +566,8 @@ Widget tabViewReferralHistoryWidget(List<ReferralHistoryModel> dataList) {
             SizedBox(
               height: 7.h,
             ),
-            // Divider(
-            //   color: ColorUtility.color999999 .withValues(alpha:0.20),
-            // ),
-            // Row(
-            //   mainAxisAlignment: MainAxisAlignment.spaceBetween,
-            //   children: [
-            //     Column(
-            //       crossAxisAlignment: CrossAxisAlignment.start,
-            //       children: [
-            //         Text(
-            //           "Type",
-            //           style: StyleUtility.soraRegular2F3034TextStyle.copyWith(
-            //               color: ColorUtility.color999999,
-            //               fontSize: TextSizeUtility.textSize12.sp),
-            //         ),
-            //         SizedBox(
-            //           height: 7.h,
-            //         ),
-            //         Text(
-            //           "Basic",
-            //           style: StyleUtility.soraRegular2F3034TextStyle.copyWith(
-            //               color: ColorUtility.colorFBF8FF,
-            //               fontSize: TextSizeUtility.textSize14.sp),
-            //         ),
-            //       ],
-            //     ),
-            //     Column(
-            //       crossAxisAlignment: CrossAxisAlignment.end,
-            //       children: [
-            //         Text(
-            //           "",
-            //           style: StyleUtility.soraRegular2F3034TextStyle.copyWith(
-            //               color: ColorUtility.color999999,
-            //               fontSize: TextSizeUtility.textSize12.sp),
-            //         ),
-            //         Text(
-            //           "",
-            //           style: StyleUtility.soraRegular2F3034TextStyle.copyWith(
-            //               color: ColorUtility.colorFBF8FF,
-            //               fontSize: TextSizeUtility.textSize14.sp),
-            //         ),
-            //       ],
-            //     )
-            //   ],
-            // ),
             Divider(
-              color: ColorUtility.color999999 .withValues(alpha:0.20),
+              color: ColorUtility.color999999.withValues(alpha: 0.20),
             )
           ],
         ),
@@ -586,13 +585,13 @@ Widget tabViewReferralUserWidget(List<ReferralUserModel> dataList) {
     itemBuilder: (context, index) {
       ReferralUserModel data = dataList[index];
       return Container(
-        // height: 208,
         padding: EdgeInsets.all(8.0),
         margin: EdgeInsets.only(top: 20.0),
         decoration: BoxDecoration(
-            border: Border.all(color: Colors.white .withValues(alpha:0.2)),
-            borderRadius: BorderRadius.circular(8.0),
-            gradient: LinearGradient(colors: ColorUtility.borderButtonColor)),
+          color: ColorUtility.color050505.withValues(alpha: 0.10),
+          border: Border.all(color: ColorUtility.color999999, width: 1.0),
+          borderRadius: BorderRadius.circular(8.0),
+        ),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
@@ -647,7 +646,7 @@ Widget tabViewReferralUserWidget(List<ReferralUserModel> dataList) {
               height: 7.h,
             ),
             Divider(
-              color: ColorUtility.color999999 .withValues(alpha:0.20),
+              color: ColorUtility.color999999.withValues(alpha: 0.20),
             ),
             Column(
               crossAxisAlignment: CrossAxisAlignment.start,
@@ -670,7 +669,7 @@ Widget tabViewReferralUserWidget(List<ReferralUserModel> dataList) {
               ],
             ),
             Divider(
-              color: ColorUtility.color999999 .withValues(alpha:0.20),
+              color: ColorUtility.color999999.withValues(alpha: 0.20),
             ),
             Row(
               mainAxisAlignment: MainAxisAlignment.spaceBetween,
@@ -736,7 +735,7 @@ Widget tabViewReferralUserWidget(List<ReferralUserModel> dataList) {
             //   ],
             // ),
             Divider(
-              color: ColorUtility.color999999 .withValues(alpha:0.20),
+              color: ColorUtility.color999999.withValues(alpha: 0.20),
             )
           ],
         ),
