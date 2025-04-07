@@ -381,214 +381,237 @@ class _ActivitiesScreenState extends State<ActivitiesScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-        body: SafeArea(
-            child:
-                Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-      SizedBox(height: 5.h),
-
-      Padding(
-        padding: EdgeInsets.symmetric(horizontal: 16.w),
-        child: CommonMenuHeader(),
-      ),
-      Expanded(
-          child: Stack(children: [
-        Positioned(
-          bottom: 0.0,
-          child: SizedBox(
-            height: 198.h,
-            child: Image.asset(
-              ImageUtility.commonFooterBgImg,
-              fit: BoxFit.cover,
-            ),
-          ),
-        ),
-        SingleChildScrollView(
-            child: Padding(
-          padding: EdgeInsets.symmetric(horizontal: 16.w),
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              SizedBox(height: 5.h),
-              Text(
-                "Your Activity",
-                style: StyleUtility.soraBoldFBF8FFTextStyle
-                    .copyWith(fontSize: 24.sp),
-              ),
-              SizedBox(
-                height: 12.h,
-              ),
-              Obx(
-                () => Row(
-                  children: [
-                    Expanded(
-                      child: GestureDetector(
-                        onTap: () async {
-                          await controller.onClickTab(ActivityTab.week);
-                        },
-                        child: Container(
-                          padding: EdgeInsets.all(8.0),
-                          alignment: Alignment.center,
-                          decoration: BoxDecoration(
-                            borderRadius: BorderRadius.circular(12.0),
-                            gradient:
-                                controller.tabSelected.value == ActivityTab.week
-                                    ? pinkGradient
-                                    : disableGradient,
-                          ),
-                          child: Obx(() {
-                            return Text(
-                              "Week",
-                              style: StyleUtility.soraRegularWhiteTextStyle
-                                  .copyWith(
-                                      fontSize: 14.sp,
-                                      fontWeight: FontWeight.w600,
-                                      color: controller.tabSelected.value ==
-                                              ActivityTab.week
-                                          ? ColorUtility.whiteColor
-                                          : ColorUtility
-                                              .colorDBDBDB), // Non-selected text style
-                            );
-                          }),
-                        ),
-                      ),
-                    ),
-                    SizedBox(
-                      width: 10.w,
-                    ),
-                    Expanded(
-                      child: GestureDetector(
-                        onTap: () async {
-                          await controller.onClickTab(ActivityTab.month);
-                        },
-                        child: Container(
-                          padding: EdgeInsets.all(8.0),
-                          alignment: Alignment.center,
-                          decoration: BoxDecoration(
-                            borderRadius: BorderRadius.circular(12.0),
-                            gradient: controller.tabSelected.value ==
-                                    ActivityTab.month
-                                ? pinkGradient
-                                : disableGradient,
-                          ),
-                          child: Text(
-                            "Month",
-                            style: StyleUtility.soraRegularWhiteTextStyle.copyWith(
-                                fontSize: 14.sp,
-                                fontWeight: FontWeight.w600,
-                                color: controller.tabSelected.value ==
-                                        ActivityTab.month
-                                    ? ColorUtility.whiteColor
-                                    : ColorUtility
-                                        .colorDBDBDB), // Non-selected text style
-                          ),
-                        ),
-                      ),
-                    ),
-                  ],
-                ),
-              ),
-              SizedBox(
-                height: 32.h,
-              ),
-              Row(
-                mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                children: [
+        body: Obx(() => SafeArea(
+                child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                  SizedBox(height: 5.h),
+                  Padding(
+                    padding: EdgeInsets.symmetric(horizontal: 16.w),
+                    child: CommonMenuHeader(),
+                  ),
                   Expanded(
-                    child: Column(
-                      children: [
-                        Row(
-                          mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                          children: [
-                            Row(
+                      child: Stack(children: [
+                    Positioned(
+                      bottom: 0.0,
+                      child: SizedBox(
+                        height: 198.h,
+                        child: Image.asset(
+                          ImageUtility.commonFooterBgImg,
+                          fit: BoxFit.cover,
+                        ),
+                      ),
+                    ),
+                    SingleChildScrollView(
+                        child: Padding(
+                      padding: EdgeInsets.symmetric(
+                          horizontal: 16.w, vertical: 12.h),
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          Text(
+                            "Your Activity",
+                            style: StyleUtility.soraBoldFBF8FFTextStyle
+                                .copyWith(fontSize: 24.sp),
+                          ),
+                          SizedBox(
+                            height: 12.h,
+                          ),
+                          Obx(
+                            () => Row(
                               children: [
+                                Expanded(
+                                  child: GestureDetector(
+                                    onTap: () async {
+                                      await controller
+                                          .onClickTab(ActivityTab.week);
+                                    },
+                                    child: Container(
+                                      padding: EdgeInsets.all(8.0),
+                                      alignment: Alignment.center,
+                                      decoration: BoxDecoration(
+                                        borderRadius:
+                                            BorderRadius.circular(12.0),
+                                        gradient:
+                                            controller.tabSelected.value ==
+                                                    ActivityTab.week
+                                                ? pinkGradient
+                                                : disableGradient,
+                                      ),
+                                      child: Obx(() {
+                                        return Text(
+                                          "Week",
+                                          style: StyleUtility
+                                              .soraRegularWhiteTextStyle
+                                              .copyWith(
+                                                  fontSize: 14.sp,
+                                                  fontWeight: FontWeight.w600,
+                                                  color: controller.tabSelected
+                                                              .value ==
+                                                          ActivityTab.week
+                                                      ? ColorUtility.whiteColor
+                                                      : ColorUtility
+                                                          .colorDBDBDB), // Non-selected text style
+                                        );
+                                      }),
+                                    ),
+                                  ),
+                                ),
                                 SizedBox(
-                                    height: 24.h,
-                                    width: 24.w,
-                                    child: Image.asset(ImageUtility.stepIcon)),
-                                SizedBox(width: 8.w),
-                                Text(
-                                  "Steps",
-                                  style: StyleUtility.soraRegularDBDBDBTextStyle
-                                      .copyWith(fontSize: 14.sp),
-                                )
-                              ],
-                            ),
-                            Text(
-                              "${controller.activityWeekMonthModel.value.totalSteps} Steps",
-                              style: StyleUtility.soraRegularE8E8E8TextStyle
-                                  .copyWith(
-                                      color: ColorUtility.colorE8E8E8,
-                                      fontWeight: FontWeight.w600,
-                                      fontSize: 18.sp),
-                            ),
-                          ],
-                        ),
-                        SizedBox(
-                          height: 8.h,
-                        ),
-                        Row(
-                          mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                          children: [
-                            Row(
-                              children: [
-                                SizedBox(
-                                    height: 24.h,
-                                    width: 24.w,
-                                    child: Image.asset(ImageUtility.goalIcon)),
-                                SizedBox(width: 8.w),
-                                Text(
-                                  "Goal",
-                                  style: StyleUtility.soraRegularDBDBDBTextStyle
-                                      .copyWith(fontSize: 14.sp),
-                                )
-                              ],
-                            ),
-                            Text(
-                              "${controller.activityWeekMonthModel.value.totalGoal} Steps",
-                              style: StyleUtility.soraRegularE8E8E8TextStyle
-                                  .copyWith(fontSize: 14.sp),
-                            )
-                          ],
-                        ),
-                        SizedBox(
-                          height: 8.h,
-                        ),
-                        Row(
-                          mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                          children: [
-                            Row(
-                              children: [
-                                SizedBox(
-                                    height: 24.h,
-                                    width: 24.w,
-                                    child:
-                                        Image.asset(ImageUtility.calenderIcon)),
-                                SizedBox(width: 8.w),
-                                Text(
-                                  "Date",
-                                  style: StyleUtility.soraRegularDBDBDBTextStyle
-                                      .copyWith(fontSize: 14.sp),
+                                  width: 10.w,
+                                ),
+                                Expanded(
+                                  child: GestureDetector(
+                                    onTap: () async {
+                                      await controller
+                                          .onClickTab(ActivityTab.month);
+                                    },
+                                    child: Container(
+                                      padding: EdgeInsets.all(8.0),
+                                      alignment: Alignment.center,
+                                      decoration: BoxDecoration(
+                                        borderRadius:
+                                            BorderRadius.circular(12.0),
+                                        gradient:
+                                            controller.tabSelected.value ==
+                                                    ActivityTab.month
+                                                ? pinkGradient
+                                                : disableGradient,
+                                      ),
+                                      child: Text(
+                                        "Month",
+                                        style: StyleUtility
+                                            .soraRegularWhiteTextStyle
+                                            .copyWith(
+                                                fontSize: 14.sp,
+                                                fontWeight: FontWeight.w600,
+                                                color: controller.tabSelected
+                                                            .value ==
+                                                        ActivityTab.month
+                                                    ? ColorUtility.whiteColor
+                                                    : ColorUtility
+                                                        .colorDBDBDB), // Non-selected text style
+                                      ),
+                                    ),
+                                  ),
                                 ),
                               ],
                             ),
-                            Text(
-                              // "25-March-2025",
-                              CommonMethod.getDate(DateTime.now()),
-                              style: StyleUtility.soraRegularE8E8E8TextStyle
-                                  .copyWith(fontSize: 14.sp),
-                            )
-                          ],
-                        ),
-                      ],
-                    ),
-                  ),
-                ],
-              ),
-              barChart(controller),
-            ],
-          ),
-        ))
-      ]))
-    ])));
+                          ),
+                          SizedBox(
+                            height: 32.h,
+                          ),
+                          Row(
+                            mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                            children: [
+                              Expanded(
+                                child: Column(
+                                  children: [
+                                    Row(
+                                      mainAxisAlignment:
+                                          MainAxisAlignment.spaceBetween,
+                                      children: [
+                                        Row(
+                                          children: [
+                                            SizedBox(
+                                                height: 24.h,
+                                                width: 24.w,
+                                                child: Image.asset(
+                                                    ImageUtility.stepIcon)),
+                                            SizedBox(width: 8.w),
+                                            Text(
+                                              "Steps",
+                                              style: StyleUtility
+                                                  .soraRegularDBDBDBTextStyle
+                                                  .copyWith(fontSize: 14.sp),
+                                            )
+                                          ],
+                                        ),
+                                        Text(
+                                          "${controller.activityWeekMonthModel.value.totalSteps} Steps",
+                                          style: StyleUtility
+                                              .soraRegularE8E8E8TextStyle
+                                              .copyWith(
+                                                  color:
+                                                      ColorUtility.colorE8E8E8,
+                                                  fontWeight: FontWeight.w600,
+                                                  fontSize: 18.sp),
+                                        ),
+                                      ],
+                                    ),
+                                    SizedBox(
+                                      height: 8.h,
+                                    ),
+                                    Row(
+                                      mainAxisAlignment:
+                                          MainAxisAlignment.spaceBetween,
+                                      children: [
+                                        Row(
+                                          children: [
+                                            SizedBox(
+                                                height: 24.h,
+                                                width: 24.w,
+                                                child: Image.asset(
+                                                    ImageUtility.goalIcon)),
+                                            SizedBox(width: 8.w),
+                                            Text(
+                                              "Goal",
+                                              style: StyleUtility
+                                                  .soraRegularDBDBDBTextStyle
+                                                  .copyWith(fontSize: 14.sp),
+                                            )
+                                          ],
+                                        ),
+                                        Text(
+                                          "${controller.activityWeekMonthModel.value.totalGoal} Steps",
+                                          style: StyleUtility
+                                              .soraRegularE8E8E8TextStyle
+                                              .copyWith(fontSize: 14.sp),
+                                        )
+                                      ],
+                                    ),
+                                    SizedBox(
+                                      height: 8.h,
+                                    ),
+                                    Row(
+                                      mainAxisAlignment:
+                                          MainAxisAlignment.spaceBetween,
+                                      children: [
+                                        Row(
+                                          children: [
+                                            SizedBox(
+                                                height: 24.h,
+                                                width: 24.w,
+                                                child: Image.asset(
+                                                    ImageUtility.calenderIcon)),
+                                            SizedBox(width: 8.w),
+                                            Text(
+                                              "Date",
+                                              style: StyleUtility
+                                                  .soraRegularDBDBDBTextStyle
+                                                  .copyWith(fontSize: 14.sp),
+                                            ),
+                                          ],
+                                        ),
+                                        Text(
+                                          // "25-March-2025",
+                                          CommonMethod.getDate(DateTime.now()),
+                                          style: StyleUtility
+                                              .soraRegularE8E8E8TextStyle
+                                              .copyWith(fontSize: 14.sp),
+                                        )
+                                      ],
+                                    ),
+                                  ],
+                                ),
+                              ),
+                            ],
+                          ),
+                          barChart(controller),
+                        ],
+                      ),
+                    ))
+                  ]))
+                ]))));
   }
 }
