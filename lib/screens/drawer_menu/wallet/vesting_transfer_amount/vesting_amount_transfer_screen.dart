@@ -74,7 +74,7 @@ class _VestingAmountTransferScreenState
                           return Container(
                             margin: EdgeInsets.only(top: 20.0),
                             decoration: BoxDecoration(
-                              color: ColorUtility.color050505,s
+                              color: ColorUtility.color050505,
                               border: Border.all(
                                   color: ColorUtility.color999999
                                       .withValues(alpha: 0.5)),
