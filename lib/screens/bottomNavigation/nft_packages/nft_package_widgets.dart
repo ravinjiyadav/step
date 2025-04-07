@@ -42,7 +42,7 @@ mixin NFTWidgets {
       child: Container(
         width: getWidth(0.44),
         decoration: BoxDecoration(
-            gradient: isCurrentTab ? gradient : gradient1,
+            gradient: isCurrentTab ? gradient :disableGradient ,
             color:
                 isCurrentTab ? ColorUtility.whiteColor : ColorUtility.bgColor,
             borderRadius: borderRadiuscircular(4.r)),

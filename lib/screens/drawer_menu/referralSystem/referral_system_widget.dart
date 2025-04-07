@@ -302,7 +302,7 @@ Widget detailsContainerReferral(ReferralSystemController controller) {
                       color: ColorUtility.colorD0D0D0),
                 )),
                 Text(
-                  controller.rank.value,
+                  controller.getReferralRank(),
                   style: StyleUtility.headerTextStyle.copyWith(
                       fontSize: TextSizeUtility.textSize14.sp,
                       color: ColorUtility.colorD0D0D0),
@@ -400,7 +400,7 @@ Widget tabViewReferralHistoryWidget(List<ReferralHistoryModel> dataList) {
         margin: EdgeInsets.only(top: 20.0),
         decoration: BoxDecoration(
           border: Border.all(color: ColorUtility.color999999, width: 0.5),
-          borderRadius: BorderRadius.circular(8.0),
+          borderRadius: BorderRadius.circular(12.0),
         ),
         child: Column(
           children: [
@@ -412,6 +412,7 @@ Widget tabViewReferralHistoryWidget(List<ReferralHistoryModel> dataList) {
                       topRight: Radius.circular(12.w),
                       topLeft: Radius.circular(12.w))),
               child: Row(
+                mainAxisAlignment: MainAxisAlignment.spaceBetween,
                 children: [
                   Text(
                     "Purchase Date",
@@ -602,7 +603,7 @@ Widget tabViewReferralUserWidget(List<ReferralUserModel> dataList) {
         margin: EdgeInsets.only(top: 20.0),
         decoration: BoxDecoration(
           color: ColorUtility.color050505.withValues(alpha: 0.10),
-          border: Border.all(color: ColorUtility.color999999, width: 1.0),
+          border: Border.all(color: ColorUtility.color999999, width: 0.5),
           borderRadius: BorderRadius.circular(12.0),
         ),
         child: Column(
@@ -616,6 +617,8 @@ Widget tabViewReferralUserWidget(List<ReferralUserModel> dataList) {
                       topRight: Radius.circular(12.w),
                       topLeft: Radius.circular(12.w))),
               child: Row(
+                mainAxisAlignment: MainAxisAlignment.spaceBetween,
+
                 children: [
                   Text(
                     "Joining Date",

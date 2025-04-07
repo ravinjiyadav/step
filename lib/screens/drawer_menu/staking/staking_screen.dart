@@ -22,13 +22,11 @@ class StakingScreen extends StatefulWidget {
 class _StakingScreenState extends State<StakingScreen> {
   final StakingController controller = Get.find();
 
-
   @override
   void initState() {
     super.initState();
     controller.getStakingListApi();
     controller.fetchStakingHistory();
-
   }
 
   @override
@@ -115,9 +113,14 @@ class _StakingScreenState extends State<StakingScreen> {
                                         return Container(
                                           margin: EdgeInsets.only(top: 20.0),
                                           decoration: BoxDecoration(
-                                            color: ColorUtility.color151515,
+                                            // color: ColorUtility.color151515,
+                                            color: ColorUtility.color050505
+                                                .withValues(alpha: 0.10),
+                                            border: Border.all(
+                                                color: ColorUtility.color999999,
+                                                width: 0.5),
                                             borderRadius:
-                                                BorderRadius.circular(8.0),
+                                                BorderRadius.circular(12.0),
                                           ),
                                           child: Column(
                                             children: [
@@ -128,17 +131,18 @@ class _StakingScreenState extends State<StakingScreen> {
                                                 ),
                                                 alignment: Alignment.center,
                                                 decoration: BoxDecoration(
+                                                   color: ColorUtility.color5383D2.withValues(alpha: 0.20),
                                                     borderRadius:
                                                         BorderRadius.only(
                                                       topRight:
-                                                          Radius.circular(8.w),
+                                                          Radius.circular(12.w),
                                                       topLeft:
-                                                          Radius.circular(8.w),
+                                                          Radius.circular(12.w),
                                                     ),
-                                                    gradient: LinearGradient(
-                                                        colors: ColorUtility
-                                                            .borderColor30opacity)),
-
+                                                    // gradient: LinearGradient(
+                                                    //     colors: ColorUtility
+                                                    //         .borderColor30opacity)a
+                                                            ),
                                               ),
                                               Padding(
                                                 padding: EdgeInsets.all(8.w),
@@ -327,10 +331,17 @@ class _StakingScreenState extends State<StakingScreen> {
                                                           width: 5.w,
                                                         ),
                                                         CustomButton(
-                                                          fontsize: TextSizeUtility.textSize14.sp,
+                                                          fontsize:
+                                                              TextSizeUtility
+                                                                  .textSize14
+                                                                  .sp,
                                                           buttonText: "Claim",
-                                                          buttonType: data.claim == 0
-                                                              ? ButtonType.disableType: null,
+                                                          buttonType: data
+                                                                      .claim ==
+                                                                  0
+                                                              ? ButtonType
+                                                                  .disableType
+                                                              : null,
                                                           width: 100.w,
                                                           height: 35.h,
                                                           onTap: data.claim == 0

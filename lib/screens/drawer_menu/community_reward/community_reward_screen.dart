@@ -226,7 +226,7 @@ class _CommunityRewardScreenState extends State<CommunityRewardScreen> {
                               alignment: Alignment.center,
                               decoration: BoxDecoration(
                                 borderRadius: BorderRadius.circular(4.0),
-                                gradient: isSelect == 1 ? gradient : gradient1,
+                                gradient: isSelect == 1 ? gradient : disableGradient,
                                 // color: isSelect == 1
                                 //     ? ColorUtility
                                 //         .colorFBF8FF // Selected color
@@ -265,7 +265,7 @@ class _CommunityRewardScreenState extends State<CommunityRewardScreen> {
                               alignment: Alignment.center,
                               decoration: BoxDecoration(
                                 borderRadius: BorderRadius.circular(4.0),
-                                gradient: isSelect == 2 ? gradient : gradient1,
+                                gradient: isSelect == 2 ? gradient : disableGradient,
                                 // color: isSelect == 2
                                 //     ? ColorUtility
                                 //         .colorFBF8FF // Selected color
@@ -305,7 +305,7 @@ class _CommunityRewardScreenState extends State<CommunityRewardScreen> {
                               alignment: Alignment.center,
                               decoration: BoxDecoration(
                                 borderRadius: BorderRadius.circular(4.0),
-                                gradient: isSelect == 3 ? gradient : gradient1,
+                                gradient: isSelect == 3 ? gradient : disableGradient,
                                 // color: isSelect == 3
                                 //     ? ColorUtility
                                 //         .colorFBF8FF // Selected color
@@ -408,7 +408,7 @@ Widget teamList(List<MatchingBonusTeamModel> dataList) {
         margin: EdgeInsets.only(top: 20.0),
         decoration: BoxDecoration(
             color: ColorUtility.color050505.withValues(alpha: 0.10),
-            border: Border.all(color: ColorUtility.color999999, width: 1.0),
+            border: Border.all(color: ColorUtility.color999999, width: 0.5),
             borderRadius: BorderRadius.circular(12.0),
             gradient: LinearGradient(colors: ColorUtility.borderButtonColor)),
         child: Column(
@@ -506,7 +506,7 @@ Widget nodes(List<MatchingBonusNodeModel> dataList) {
                           colors: ColorUtility.blueGradientColor),
                       width: 1,
                     )
-                  : Border.all(color: ColorUtility.color999999, width: 1.0),
+                  : Border.all(color: ColorUtility.color999999, width: 0.5),
               //   border: Border.all(color: data.remainingBalance > 0 ?
               //   ColorUtility.colorF00EFB.withValues(alpha: 0.7) : Colors.white .withValues(alpha:0.2)),
               borderRadius: BorderRadius.circular(12.0),
@@ -692,7 +692,7 @@ Widget bonusHistory(List<MatchingBonusHistoryModel> dataList) {
         margin: EdgeInsets.only(top: 20.0),
         decoration: BoxDecoration(
           color: ColorUtility.color050505.withValues(alpha: 0.10),
-          border: Border.all(color: ColorUtility.color999999, width: 1.0),
+          border: Border.all(color: ColorUtility.color999999, width: 0.5),
           borderRadius: BorderRadius.circular(12.0),
           // gradient: LinearGradient(colors: ColorUtility.borderButtonColor)
         ),
