@@ -286,41 +286,44 @@ import 'package:step_app/utilities/style_utility.dart';
 Widget barChart(ActivitiesController controller) {
   String dailyMonthly =
       controller.tabSelected.value == ActivityTab.month ? "Monthly" : "Daily";
-  return Column(
-    children: [
-      Padding(
-        padding:
-            const EdgeInsets.only(top: 5.0, bottom: 10.0, right: 8.0, left: 8.0),
-        child: Divider(
-          color: ColorUtility.color2E2E2E,
+
+  return Obx(() {
+    return Column(
+      children: [
+        Padding(
+          padding: const EdgeInsets.only(
+              top: 5.0, bottom: 10.0, right: 8.0, left: 8.0),
+          child: Divider(
+            color: ColorUtility.color2E2E2E,
+          ),
         ),
-      ),
-      flBarColumnChartWidget(controller),
-      SizedBox(
-        height: 20.h,
-      ),
-      Row(
-        mainAxisAlignment: MainAxisAlignment.spaceEvenly,
-        children: [
-          dailyStepsChartDetails(
-            ImageUtility.circleStepIcon,
-            "Avg $dailyMonthly Steps",
-            "${controller.activityWeekMonthModel.value.stepsAvrage} Steps",
-          ),
-          dailyStepsChartDetails(
-            ImageUtility.distanceIcon,
-            "Avg $dailyMonthly \nDistance",
-            "~${controller.activityWeekMonthModel.value.distanceAvrage}KM",
-          ),
-          dailyStepsChartDetails(
-            ImageUtility.caloriIcon,
-            "Distance",
-            "~${controller.activityWeekMonthModel.value.distanceTotal}KM",
-          )
-        ],
-      )
-    ],
-  );
+        flBarColumnChartWidget(controller),
+        SizedBox(
+          height: 20.h,
+        ),
+        Row(
+          mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+          children: [
+            dailyStepsChartDetails(
+              ImageUtility.circleStepIcon,
+              "Avg $dailyMonthly Steps",
+              "${controller.activityWeekMonthModel.value.stepsAvrage} Steps",
+            ),
+            dailyStepsChartDetails(
+              ImageUtility.distanceIcon,
+              "Avg $dailyMonthly \nDistance",
+              "~${controller.activityWeekMonthModel.value.distanceAvrage}KM",
+            ),
+            dailyStepsChartDetails(
+              ImageUtility.caloriIcon,
+              "Distance",
+              "~${controller.activityWeekMonthModel.value.distanceTotal}KM",
+            )
+          ],
+        )
+      ],
+    );
+  });
 }
 
 Widget dailyStepsChartDetails(String image, String titile, String value) {
