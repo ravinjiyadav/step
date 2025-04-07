@@ -89,31 +89,37 @@ Widget profileContainer(EditProfileController controller) {
                 style: StyleUtility.ts16white600SoroFBFBFF
                     .copyWith(fontSize: 20.sp),
               )),
-          sizedboxheight(10.h),
-          Container(
-            padding: EdgeInsets.all(6.sp),
-            // alignment: Alignment.center,
-            width: 200.w,
-            decoration: BoxDecoration(
-                border: Border.all(color: ColorUtility.color595959, width: 0.5),
-                gradient: LinearGradient(
-                    colors: ColorUtility.borderButtonColor10opacity)),
-            child: Row(
-              mainAxisAlignment: MainAxisAlignment.center,
-              children: [
-                Text(
-                  "Rank - ",
-                  style: StyleUtility.dmSasBoldFBFBFBTextStyle
-                      .copyWith(fontSize: 18.sp),
-                ),
-                Obx(() => GradientText(
-                      controller.userProfileData.value.userRank,
-                      gradient: gradient,
+          sizedboxheight(5.h),
+          Row(
+            mainAxisAlignment: MainAxisAlignment.center,
+            children: [
+              Container(
+                padding: EdgeInsets.symmetric(horizontal: 10.sp, vertical: 8.h),
+                // alignment: Alignment.center,
+                // width: 200.w,
+                decoration: BoxDecoration(
+                    border:
+                        Border.all(color: ColorUtility.color595959, width: 0.5),
+                    gradient: LinearGradient(
+                        colors: ColorUtility.borderButtonColor10opacity)),
+                child: Row(
+                  mainAxisAlignment: MainAxisAlignment.center,
+                  children: [
+                    Text(
+                      "Rank - ",
                       style: StyleUtility.dmSasBoldFBFBFBTextStyle
                           .copyWith(fontSize: 18.sp),
-                    ))
-              ],
-            ),
+                    ),
+                    Obx(() => GradientText(
+                          controller.userProfileData.value.userRank,
+                          gradient: gradient,
+                          style: StyleUtility.dmSasBoldFBFBFBTextStyle
+                              .copyWith(fontSize: 18.sp),
+                        ))
+                  ],
+                ),
+              ),
+            ],
           )
         ],
       )
