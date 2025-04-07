@@ -13,6 +13,7 @@ class UserProfileModel {
   String _referredBy = '';
   String _mobileNumber = '';
   String _profilePicName = '';
+  String _userRank = '';
   num _block = 0;
   num _stage = 0;
 
@@ -42,6 +43,7 @@ class UserProfileModel {
     _referredBy = apiPeramString(data['referredBy']);
     _mobileNumber = apiPeramString(data['mobile']);
     _countryCode = apiPeramString(data['country_code']);
+    _userRank = apiPeramString(data['user_rank']);
   }
 
   num get mainBalance => _mainBalance;
@@ -63,4 +65,5 @@ class UserProfileModel {
   String get referredBy => _referredBy;
   String get mobileNumber => _mobileNumber;
   String get countryCode => _countryCode;
+  String get userRank => _userRank;
 }

@@ -106,8 +106,12 @@ Widget profileContainer(EditProfileController controller) {
                   style: StyleUtility.dmSasBoldFBFBFBTextStyle
                       .copyWith(fontSize: 18.sp),
                 ),
-                GradientText("Connector", gradient: gradient,style: StyleUtility.dmSasBoldFBFBFBTextStyle
-                      .copyWith(fontSize: 18.sp),)
+                Obx(() => GradientText(
+                      controller.userProfileData.value.userRank,
+                      gradient: gradient,
+                      style: StyleUtility.dmSasBoldFBFBFBTextStyle
+                          .copyWith(fontSize: 18.sp),
+                    ))
               ],
             ),
           )

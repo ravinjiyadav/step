@@ -17,28 +17,23 @@ class FaqScreen extends StatelessWidget {
         appBar: appbarOnlyTitleCenter("FAQs",
             isBackBtnShow: true, centerTitle: false),
         body: SafeArea(
-            child:
-             SingleChildScrollView(
-               physics: const NeverScrollableScrollPhysics(),
-               child: Column(
-                   crossAxisAlignment: CrossAxisAlignment.start,
-                   children: [
-                     SizedBox(
-                       height: 10.h,
-                     ),
-                     Container(
-                       alignment: Alignment.center,
-                       child: Image.asset(ImageUtility.faqImage,
-                           width: MediaQuery.of(context).size.width),
-                     ),
-                     SizedBox(
-                       height: 24.h,
-                     ),
-                     Padding(
-                        padding: EdgeInsets.symmetric(horizontal: 16.w),
-                       child: faqWidget(controller),
-                     )
-                   ]),
-             )));
+            child: SingleChildScrollView(
+          physics: const NeverScrollableScrollPhysics(),
+          child:
+              Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+            SizedBox(
+              height: 10.h,
+            ),
+            Container(
+              alignment: Alignment.center,
+              child: Image.asset(ImageUtility.faqImage,
+                  width: MediaQuery.of(context).size.width),
+            ),
+            Padding(
+              padding: EdgeInsets.symmetric(horizontal: 16.w),
+              child: faqWidget(controller),
+            )
+          ]),
+        )));
   }
 }
