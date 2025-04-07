@@ -385,7 +385,7 @@ class _ActivitiesScreenState extends State<ActivitiesScreen> {
             child:
                 Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
       SizedBox(height: 5.h),
-      SizedBox(height: 5.h),
+
       Padding(
         padding: EdgeInsets.symmetric(horizontal: 16.w),
         child: CommonMenuHeader(),
@@ -408,6 +408,7 @@ class _ActivitiesScreenState extends State<ActivitiesScreen> {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
+              SizedBox(height: 5.h),
               Text(
                 "Your Activity",
                 style: StyleUtility.soraBoldFBF8FFTextStyle
