@@ -37,7 +37,6 @@ class _VestingAmountTransferScreenState
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-
                 Expanded(
                   child: Obx(() {
                     if (controller.isLoading.value &&
@@ -75,7 +74,10 @@ class _VestingAmountTransferScreenState
                           return Container(
                             margin: EdgeInsets.only(top: 20.0),
                             decoration: BoxDecoration(
-                              color: ColorUtility.color151515,
+                              color: ColorUtility.color050505,s
+                              border: Border.all(
+                                  color: ColorUtility.color999999
+                                      .withValues(alpha: 0.5)),
                               borderRadius: BorderRadius.circular(8.0),
                             ),
                             child: Column(
@@ -83,17 +85,17 @@ class _VestingAmountTransferScreenState
                                 Container(
                                   height: 24.h,
                                   padding: EdgeInsets.symmetric(
-                                    horizontal: 8.w,
+                                    horizontal: 10.w,
                                   ),
                                   alignment: Alignment.center,
                                   decoration: BoxDecoration(
-                                      borderRadius: BorderRadius.only(
-                                        topRight: Radius.circular(8.w),
-                                        topLeft: Radius.circular(8.w),
-                                      ),
-                                      gradient: LinearGradient(
-                                          colors: ColorUtility
-                                              .borderColor30opacity)),
+                                    color: ColorUtility.color5383D2
+                                        .withValues(alpha: 0.20),
+                                    borderRadius: BorderRadius.only(
+                                      topRight: Radius.circular(8.w),
+                                      topLeft: Radius.circular(8.w),
+                                    ),
+                                  ),
                                 ),
                                 Padding(
                                   padding: EdgeInsets.all(8.w),
@@ -360,9 +362,6 @@ class _VestingAmountTransferScreenState
                   //       //     ));
                   //     }),
                 )
-             
-             
-             
               ],
             )));
   }

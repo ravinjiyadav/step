@@ -57,10 +57,8 @@ class WalletTabView extends StatelessWidget {
                       alignment: Alignment.center,
                       decoration: BoxDecoration(
                           gradient: controller.selectedTabIndex.value == 1
-                              ? const LinearGradient(
-                                  colors: ColorUtility.blueGradientColor)
-                              : LinearGradient(
-                                  colors: ColorUtility.borderButtonColor),
+                              ? gradient
+                              :disableGradient,
                           borderRadius: BorderRadius.circular(4.w)),
                       child: Text(
                         'StepMint Wallet',
@@ -88,10 +86,8 @@ class WalletTabView extends StatelessWidget {
                       alignment: Alignment.center,
                       decoration: BoxDecoration(
                           gradient: controller.selectedTabIndex.value == 2
-                              ? const LinearGradient(
-                                  colors: ColorUtility.blueGradientColor)
-                              : LinearGradient(
-                                  colors: ColorUtility.borderButtonColor),
+                              ? gradient
+                              :disableGradient,
                           borderRadius: BorderRadius.circular(4.w)),
                       child: Text(
                         'Business Wallet',
@@ -119,10 +115,8 @@ class WalletTabView extends StatelessWidget {
                       alignment: Alignment.center,
                       decoration: BoxDecoration(
                           gradient: controller.selectedTabIndex.value == 3
-                              ? const LinearGradient(
-                                  colors: ColorUtility.blueGradientColor)
-                              : LinearGradient(
-                                  colors: ColorUtility.borderButtonColor),
+                              ? gradient
+                              :disableGradient,
                           borderRadius: BorderRadius.circular(4.w)),
                       child: Text(
                         'Vesting Wallet',
