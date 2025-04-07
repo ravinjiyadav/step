@@ -405,79 +405,74 @@ Widget teamList(List<MatchingBonusTeamModel> dataList) {
       MatchingBonusTeamModel data = dataList[index];
       return Container(
         // height: 120,
-        padding: EdgeInsets.all(10.0),
         margin: EdgeInsets.only(top: 20.0),
         decoration: BoxDecoration(
-            border: Border.all(color: Colors.white.withValues(alpha: 0.2)),
-            borderRadius: BorderRadius.circular(8.0),
+            color: ColorUtility.color050505.withValues(alpha: 0.10),
+            border: Border.all(color: ColorUtility.color999999, width: 1.0),
+            borderRadius: BorderRadius.circular(12.0),
             gradient: LinearGradient(colors: ColorUtility.borderButtonColor)),
         child: Column(
           mainAxisAlignment: MainAxisAlignment.spaceBetween,
           children: [
-            emailTextValueRowWidget(
-              "Email",
-              data.email,
+            Container(
+              padding: EdgeInsets.symmetric(horizontal: 10.0, vertical: 5.h),
+              decoration: BoxDecoration(
+                  borderRadius: BorderRadius.only(
+                      topLeft: Radius.circular(12.w),
+                      topRight: Radius.circular(12.w)),
+                  color: ColorUtility.color5383D2.withValues(alpha: 0.20)),
+              child: Row(
+                mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                children: [
+                  Text(
+                    "Joining Date",
+                    style: StyleUtility.soraRegular2F3034TextStyle.copyWith(
+                        color: ColorUtility.color999999,
+                        fontSize: TextSizeUtility.textSize12.sp),
+                  ),
+                  Text(
+                    data.createdAt,
+                    style: StyleUtility.soraRegular2F3034TextStyle.copyWith(
+                        color: ColorUtility.colorFBF8FF,
+                        fontSize: TextSizeUtility.textSize14.sp),
+                  )
+                ],
+              ),
             ),
-            // Row(
-            //   mainAxisAlignment: MainAxisAlignment.spaceBetween,
-            //   children: [
-            //     Text(
-            //       "Email",
-            //       style: StyleUtility.soraRegular2F3034TextStyle.copyWith(
-            //           color: ColorUtility.color999999,
-            //           fontSize: TextSizeUtility.textSize12.sp),
-            //     ),
-            //     Text(
-            //       data.email,
-            //       style: StyleUtility.soraRegular2F3034TextStyle.copyWith(
-            //           color: ColorUtility.colorFBF8FF,
-            //           fontSize: TextSizeUtility.textSize14.sp),
-            //     ),
-            //   ],
-            // ),
-            Divider(
-              color: ColorUtility.color999999.withValues(alpha: 0.20),
-            ),
-            emailTextValueRowWidget("Referred By", data.referredBy),
-            Divider(
-              color: ColorUtility.color999999.withValues(alpha: 0.20),
-            ),
-            Row(
-              mainAxisAlignment: MainAxisAlignment.spaceBetween,
-              children: [
-                Text(
-                  "Joining Date",
-                  style: StyleUtility.soraRegular2F3034TextStyle.copyWith(
-                      color: ColorUtility.color999999,
-                      fontSize: TextSizeUtility.textSize12.sp),
-                ),
-                Text(
-                  data.createdAt,
-                  style: StyleUtility.soraRegular2F3034TextStyle.copyWith(
-                      color: ColorUtility.colorFBF8FF,
-                      fontSize: TextSizeUtility.textSize14.sp),
-                )
-              ],
-            ),
-            Divider(
-              color: ColorUtility.color999999.withValues(alpha: 0.20),
-            ),
-            Row(
-              mainAxisAlignment: MainAxisAlignment.spaceBetween,
-              children: [
-                Text(
-                  "Purchase Amount",
-                  style: StyleUtility.soraRegular2F3034TextStyle.copyWith(
-                      color: ColorUtility.color999999,
-                      fontSize: TextSizeUtility.textSize12.sp),
-                ),
-                Text(
-                  "\$${data.userPurchase}",
-                  style: StyleUtility.soraRegular2F3034TextStyle.copyWith(
-                      color: ColorUtility.colorFBF8FF,
-                      fontSize: TextSizeUtility.textSize14.sp),
-                )
-              ],
+            Padding(
+              padding: EdgeInsets.all(10.0),
+              child: Column(
+                children: [
+                  emailTextValueRowWidget(
+                    "Email",
+                    data.email,
+                  ),
+                  SizedBox(
+                    height: 10.h,
+                  ),
+                  emailTextValueRowWidget("Referred By", data.referredBy),
+                  SizedBox(
+                    height: 10.h,
+                  ),
+                  Row(
+                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                    children: [
+                      Text(
+                        "Purchase Amount",
+                        style: StyleUtility.soraRegular2F3034TextStyle.copyWith(
+                            color: ColorUtility.color999999,
+                            fontSize: TextSizeUtility.textSize12.sp),
+                      ),
+                      Text(
+                        "\$${data.userPurchase}",
+                        style: StyleUtility.soraRegular2F3034TextStyle.copyWith(
+                            color: ColorUtility.colorFBF8FF,
+                            fontSize: TextSizeUtility.textSize14.sp),
+                      )
+                    ],
+                  ),
+                ],
+              ),
             ),
           ],
         ),
@@ -503,105 +498,66 @@ Widget nodes(List<MatchingBonusNodeModel> dataList) {
               : null,
           child: Container(
             // height: 168,
-            padding: EdgeInsets.all(8.0),
             decoration: BoxDecoration(
-                //  border: Border.all(color: Colors.white .withValues(alpha:0.2)),
-
-                border: data.remainingBalance > 0
-                    ? const GradientBoxBorder(
-                        gradient: LinearGradient(
-                            colors: ColorUtility.blueGradientColor),
-                        width: 1,
-                      )
-                    : Border.all(color: Colors.white.withValues(alpha: 0.2)),
-                //   border: Border.all(color: data.remainingBalance > 0 ?
-                //   ColorUtility.colorF00EFB.withValues(alpha: 0.7) : Colors.white .withValues(alpha:0.2)),
-                borderRadius: BorderRadius.circular(8.0),
-                gradient:
-                    LinearGradient(colors: ColorUtility.borderButtonColor)),
+              color: ColorUtility.color050505.withValues(alpha: 0.10),
+              border: data.remainingBalance > 0
+                  ? const GradientBoxBorder(
+                      gradient: LinearGradient(
+                          colors: ColorUtility.blueGradientColor),
+                      width: 1,
+                    )
+                  : Border.all(color: ColorUtility.color999999, width: 1.0),
+              //   border: Border.all(color: data.remainingBalance > 0 ?
+              //   ColorUtility.colorF00EFB.withValues(alpha: 0.7) : Colors.white .withValues(alpha:0.2)),
+              borderRadius: BorderRadius.circular(12.0),
+              // gradient:
+              //     LinearGradient(colors: ColorUtility.borderButtonColor)
+            ),
             child: Column(
               mainAxisAlignment: MainAxisAlignment.spaceBetween,
               children: [
-                Row(
-                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                  children: [
-                    Text(
-                      "Email",
-                      style: StyleUtility.soraRegular2F3034TextStyle.copyWith(
-                          color: ColorUtility.color999999,
-                          fontSize: TextSizeUtility.textSize12.sp),
-                    ),
-                    Text(
-                      data.email,
-                      style: StyleUtility.soraRegular2F3034TextStyle.copyWith(
-                          color: ColorUtility.colorFBF8FF,
-                          fontSize: TextSizeUtility.textSize14.sp),
-                    ),
-                  ],
+                Container(
+                  padding:
+                      EdgeInsets.symmetric(horizontal: 10.0, vertical: 5.h),
+                  decoration: BoxDecoration(
+                      borderRadius: BorderRadius.only(
+                          topLeft: Radius.circular(12.w),
+                          topRight: Radius.circular(12.w)),
+                      color: ColorUtility.color5383D2.withValues(alpha: 0.20)),
+                  child: Row(
+                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                    children: [
+                      Text(
+                        "Joining Date",
+                        style: StyleUtility.soraRegular2F3034TextStyle.copyWith(
+                            color: ColorUtility.color999999,
+                            fontSize: TextSizeUtility.textSize12.sp),
+                      ),
+                      Text(
+                        data.createdAt,
+                        style: StyleUtility.soraRegular2F3034TextStyle.copyWith(
+                            color: ColorUtility.colorFBF8FF,
+                            fontSize: TextSizeUtility.textSize14.sp),
+                      )
+                    ],
+                  ),
                 ),
-                Divider(
-                  color: ColorUtility.color999999.withValues(alpha: 0.20),
-                ),
-                Row(
-                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                  children: [
-                    Text(
-                      "Address",
-                      style: StyleUtility.soraRegular2F3034TextStyle.copyWith(
-                          color: ColorUtility.color999999,
-                          fontSize: TextSizeUtility.textSize12.sp),
-                    ),
-                    Row(
-                      children: [
-                        Text(
-                          getFormattedText(data.bnbAddress),
-                          // data.bnbAddress,
-                          style: StyleUtility.soraRegular2F3034TextStyle
-                              .copyWith(
-                                  color: ColorUtility.colorFBF8FF,
-                                  fontSize: TextSizeUtility.textSize14.sp),
-                        ),
-                        GestureDetector(
-                            onTap: () async {
-                              await Clipboard.setData(
-                                  ClipboardData(text: data.bnbAddress));
-                              // showToast("Copied ${data.bnbAddress}",
-                              //     color: Colors.green);
-                              AppNotifier.showSuccessSnackBar(
-                                  message:
-                                      "${AppStrings.toastCopied} ${data.bnbAddress}");
-                              // copied successfully
-                            },
-                            child: Icon(
-                              Icons.copy,
-                              size: 20,
-                              color: ColorUtility.colorFFFFF,
-                            ))
-                      ],
-                    ),
-                  ],
-                ),
-                Divider(
-                  color: ColorUtility.color999999.withValues(alpha: 0.20),
-                ),
-                Row(
-                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                  children: [
-                    Expanded(
-                      child: Column(
-                        crossAxisAlignment: CrossAxisAlignment.start,
+                Padding(
+                  padding: const EdgeInsets.all(10.0),
+                  child: Column(
+                    children: [
+                      Row(
+                        mainAxisAlignment: MainAxisAlignment.spaceBetween,
                         children: [
                           Text(
-                            "Total Business",
+                            "Email",
                             style: StyleUtility.soraRegular2F3034TextStyle
                                 .copyWith(
                                     color: ColorUtility.color999999,
                                     fontSize: TextSizeUtility.textSize12.sp),
                           ),
                           Text(
-                            deviceTypeIsIos()
-                                ? "${data.totalBusiness}"
-                                : "\$${data.totalBusiness}",
+                            data.email,
                             style: StyleUtility.soraRegular2F3034TextStyle
                                 .copyWith(
                                     color: ColorUtility.colorFBF8FF,
@@ -609,51 +565,110 @@ Widget nodes(List<MatchingBonusNodeModel> dataList) {
                           ),
                         ],
                       ),
-                    ),
-                    Expanded(
-                      child: Column(
-                        crossAxisAlignment: CrossAxisAlignment.end,
+                      SizedBox(
+                        height: 10.h,
+                      ),
+                      Row(
+                        mainAxisAlignment: MainAxisAlignment.spaceBetween,
                         children: [
                           Text(
-                            "Remaining Amount",
+                            "Address",
                             style: StyleUtility.soraRegular2F3034TextStyle
                                 .copyWith(
                                     color: ColorUtility.color999999,
                                     fontSize: TextSizeUtility.textSize12.sp),
                           ),
-                          Text(
-                            deviceTypeIsIos()
-                                ? "${data.remainingBalance}"
-                                : "\$${data.remainingBalance}",
-                            style: StyleUtility.soraRegular2F3034TextStyle
-                                .copyWith(
-                                    color: ColorUtility.colorFBF8FF,
-                                    fontSize: TextSizeUtility.textSize14.sp),
+                          Row(
+                            children: [
+                              Text(
+                                getFormattedText(data.bnbAddress),
+                                // data.bnbAddress,
+                                style: StyleUtility.soraRegular2F3034TextStyle
+                                    .copyWith(
+                                        color: ColorUtility.colorFBF8FF,
+                                        fontSize:
+                                            TextSizeUtility.textSize14.sp),
+                              ),
+                              GestureDetector(
+                                  onTap: () async {
+                                    await Clipboard.setData(
+                                        ClipboardData(text: data.bnbAddress));
+                                    // showToast("Copied ${data.bnbAddress}",
+                                    //     color: Colors.green);
+                                    AppNotifier.showSuccessSnackBar(
+                                        message:
+                                            "${AppStrings.toastCopied} ${data.bnbAddress}");
+                                    // copied successfully
+                                  },
+                                  child: Icon(
+                                    Icons.copy,
+                                    size: 20,
+                                    color: ColorUtility.colorFFFFF,
+                                  ))
+                            ],
                           ),
                         ],
                       ),
-                    ),
-                  ],
-                ),
-                Divider(
-                  color: ColorUtility.color999999.withValues(alpha: 0.20),
-                ),
-                Row(
-                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                  children: [
-                    Text(
-                      "Joining Date",
-                      style: StyleUtility.soraRegular2F3034TextStyle.copyWith(
-                          color: ColorUtility.color999999,
-                          fontSize: TextSizeUtility.textSize12.sp),
-                    ),
-                    Text(
-                      data.createdAt,
-                      style: StyleUtility.soraRegular2F3034TextStyle.copyWith(
-                          color: ColorUtility.colorFBF8FF,
-                          fontSize: TextSizeUtility.textSize14.sp),
-                    )
-                  ],
+                      SizedBox(
+                        height: 10.h,
+                      ),
+                      Row(
+                        mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                        children: [
+                          Expanded(
+                            child: Column(
+                              crossAxisAlignment: CrossAxisAlignment.start,
+                              children: [
+                                Text(
+                                  "Total Business",
+                                  style: StyleUtility.soraRegular2F3034TextStyle
+                                      .copyWith(
+                                          color: ColorUtility.color999999,
+                                          fontSize:
+                                              TextSizeUtility.textSize12.sp),
+                                ),
+                                Text(
+                                  deviceTypeIsIos()
+                                      ? "${data.totalBusiness}"
+                                      : "\$${data.totalBusiness}",
+                                  style: StyleUtility.soraRegular2F3034TextStyle
+                                      .copyWith(
+                                          color: ColorUtility.colorFBF8FF,
+                                          fontSize:
+                                              TextSizeUtility.textSize14.sp),
+                                ),
+                              ],
+                            ),
+                          ),
+                          Expanded(
+                            child: Column(
+                              crossAxisAlignment: CrossAxisAlignment.end,
+                              children: [
+                                Text(
+                                  "Remaining Amount",
+                                  style: StyleUtility.soraRegular2F3034TextStyle
+                                      .copyWith(
+                                          color: ColorUtility.color999999,
+                                          fontSize:
+                                              TextSizeUtility.textSize12.sp),
+                                ),
+                                Text(
+                                  deviceTypeIsIos()
+                                      ? "${data.remainingBalance}"
+                                      : "\$${data.remainingBalance}",
+                                  style: StyleUtility.soraRegular2F3034TextStyle
+                                      .copyWith(
+                                          color: ColorUtility.colorFBF8FF,
+                                          fontSize:
+                                              TextSizeUtility.textSize14.sp),
+                                ),
+                              ],
+                            ),
+                          ),
+                        ],
+                      ),
+                    ],
+                  ),
                 )
               ],
             ),
@@ -673,153 +688,186 @@ Widget bonusHistory(List<MatchingBonusHistoryModel> dataList) {
       MatchingBonusHistoryModel data = dataList[index];
       return Container(
         // height: 168,
-        padding: EdgeInsets.all(8.0),
+
         margin: EdgeInsets.only(top: 20.0),
         decoration: BoxDecoration(
-            border: Border.all(color: Colors.white.withValues(alpha: 0.2)),
-            borderRadius: BorderRadius.circular(8.0),
-            gradient: LinearGradient(colors: ColorUtility.borderButtonColor)),
+          color: ColorUtility.color050505.withValues(alpha: 0.10),
+          border: Border.all(color: ColorUtility.color999999, width: 1.0),
+          borderRadius: BorderRadius.circular(12.0),
+          // gradient: LinearGradient(colors: ColorUtility.borderButtonColor)
+        ),
         child: Column(
           mainAxisAlignment: MainAxisAlignment.spaceBetween,
           children: [
-            Row(
-              mainAxisAlignment: MainAxisAlignment.spaceBetween,
-              children: [
-                Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    // Text(
-                    //   "Name",
-                    //   style: StyleUtility.soraRegular2F3034TextStyle.copyWith(
-                    //       color: ColorUtility.color999999,
-                    //       fontSize: TextSizeUtility.textSize12.sp),
-                    // ),
-                    // Text(
-                    //   data.name,
-                    //   style: StyleUtility.soraRegular2F3034TextStyle.copyWith(
-                    //       color: ColorUtility.colorFBF8FF,
-                    //       fontSize: TextSizeUtility.textSize14.sp),
-                    // ),
-                    Text(
-                      "NFT ID",
-                      style: StyleUtility.soraRegular2F3034TextStyle.copyWith(
-                          color: ColorUtility.color999999,
-                          fontSize: TextSizeUtility.textSize12.sp),
-                    ),
-                    Text(
-                      data.uniqueid ?? "",
-                      style: StyleUtility.soraRegular2F3034TextStyle.copyWith(
-                          color: ColorUtility.colorFBF8FF,
-                          fontSize: TextSizeUtility.textSize14.sp),
-                    ),
-                  ],
-                ),
-                Column(
-                  crossAxisAlignment: CrossAxisAlignment.end,
-                  children: [
-                    Text(
-                      //  "Matching Bonus Percent",
-                      "Community Rewards Percent",
-                      style: StyleUtility.soraRegular2F3034TextStyle.copyWith(
-                          color: ColorUtility.color999999,
-                          fontSize: TextSizeUtility.textSize12.sp),
-                    ),
-                    Text(
-                      "${data.referralPercent}%",
-                      style: StyleUtility.soraRegular2F3034TextStyle.copyWith(
-                          color: ColorUtility.colorFBF8FF,
-                          fontSize: TextSizeUtility.textSize14.sp),
-                    ),
-                  ],
-                )
-              ],
-            ),
-            Divider(
-              color: ColorUtility.color999999.withValues(alpha: 0.20),
-            ),
-            Row(
-              mainAxisAlignment: MainAxisAlignment.spaceBetween,
-              children: [
-                Text(
-                  "Amount",
-                  style: StyleUtility.soraRegular2F3034TextStyle.copyWith(
-                      color: ColorUtility.color999999,
-                      fontSize: TextSizeUtility.textSize12.sp),
-                ),
-                Text(
-                  deviceTypeIsIos()
-                      ? "${data.usdAmount}~${data.amount}MNT"
-                      : "\$${data.usdAmount}~${data.amount}MNT",
-                  style: StyleUtility.soraRegular2F3034TextStyle.copyWith(
-                      color: ColorUtility.colorFBF8FF,
-                      fontSize: TextSizeUtility.textSize14.sp),
-                ),
-                // Column(
-                //   crossAxisAlignment: CrossAxisAlignment.start,
-                //   children: [
-                //     Text(
-                //       "",
-                //       style: StyleUtility.soraRegular2F3034TextStyle.copyWith(
-                //           color: ColorUtility.color999999,
-                //           fontSize: TextSizeUtility.textSize12.sp),
-                //     ),
-                //     Text(
-                //       "",
-                //       style: StyleUtility.soraRegular2F3034TextStyle.copyWith(
-                //           color: ColorUtility.colorFBF8FF,
-                //           fontSize: TextSizeUtility.textSize14.sp),
-                //     ),
-                //   ],
-                // ),
-              ],
-            ),
-            Divider(
-              color: ColorUtility.color999999.withValues(alpha: 0.20),
-            ),
-            Row(
-              mainAxisAlignment: MainAxisAlignment.spaceBetween,
-              children: [
-                Text(
-                  "Joining Date",
-                  style: StyleUtility.soraRegular2F3034TextStyle.copyWith(
-                      color: ColorUtility.color999999,
-                      fontSize: TextSizeUtility.textSize12.sp),
-                ),
-                Text(
-                  data.datetime,
-                  style: StyleUtility.soraRegular2F3034TextStyle.copyWith(
-                      color: ColorUtility.colorFBF8FF,
-                      fontSize: TextSizeUtility.textSize14.sp),
-                ),
-              ],
-            ),
-            Divider(
-              color: ColorUtility.color999999.withValues(alpha: 0.20),
-            ),
-            Row(
-              mainAxisAlignment: MainAxisAlignment.spaceBetween,
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Text(
-                  "Email",
-                  style: StyleUtility.soraRegular2F3034TextStyle.copyWith(
-                      color: ColorUtility.color999999,
-                      fontSize: TextSizeUtility.textSize12.sp),
-                ),
-                SizedBox(
-                  width: 20.w,
-                ),
-                Expanded(
-                  child: Text(
-                    data.user,
+            Container(
+              padding: EdgeInsets.symmetric(horizontal: 10.0, vertical: 5.h),
+              decoration: BoxDecoration(
+                  borderRadius: BorderRadius.only(
+                      topLeft: Radius.circular(12.w),
+                      topRight: Radius.circular(12.w)),
+                  color: ColorUtility.color5383D2.withValues(alpha: 0.20)),
+              child: Row(
+                mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                children: [
+                  Text(
+                    "Joining Date",
+                    style: StyleUtility.soraRegular2F3034TextStyle.copyWith(
+                        color: ColorUtility.color999999,
+                        fontSize: TextSizeUtility.textSize12.sp),
+                  ),
+                  Text(
+                    data.datetime,
                     style: StyleUtility.soraRegular2F3034TextStyle.copyWith(
                         color: ColorUtility.colorFBF8FF,
                         fontSize: TextSizeUtility.textSize14.sp),
-                    textAlign: TextAlign.right,
                   ),
-                ),
-              ],
+                ],
+              ),
             ),
+           
+           
+            Padding(
+              padding: EdgeInsets.all(8.0),
+              child: Column(
+                children: [
+                  Row(
+                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                    children: [
+                      Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          // Text(
+                          //   "Name",
+                          //   style: StyleUtility.soraRegular2F3034TextStyle.copyWith(
+                          //       color: ColorUtility.color999999,
+                          //       fontSize: TextSizeUtility.textSize12.sp),
+                          // ),
+                          // Text(
+                          //   data.name,
+                          //   style: StyleUtility.soraRegular2F3034TextStyle.copyWith(
+                          //       color: ColorUtility.colorFBF8FF,
+                          //       fontSize: TextSizeUtility.textSize14.sp),
+                          // ),
+                          Text(
+                            "NFT ID",
+                            style: StyleUtility.soraRegular2F3034TextStyle
+                                .copyWith(
+                                    color: ColorUtility.color999999,
+                                    fontSize: TextSizeUtility.textSize12.sp),
+                          ),
+                          Text(
+                            data.uniqueid ?? "",
+                            style: StyleUtility.soraRegular2F3034TextStyle
+                                .copyWith(
+                                    color: ColorUtility.colorFBF8FF,
+                                    fontSize: TextSizeUtility.textSize14.sp),
+                          ),
+                        ],
+                      ),
+                      Column(
+                        crossAxisAlignment: CrossAxisAlignment.end,
+                        children: [
+                          Text(
+                            //  "Matching Bonus Percent",
+                            "Community Rewards Percent",
+                            style: StyleUtility.soraRegular2F3034TextStyle
+                                .copyWith(
+                                    color: ColorUtility.color999999,
+                                    fontSize: TextSizeUtility.textSize12.sp),
+                          ),
+                          Text(
+                            "${data.referralPercent}%",
+                            style: StyleUtility.soraRegular2F3034TextStyle
+                                .copyWith(
+                                    color: ColorUtility.colorFBF8FF,
+                                    fontSize: TextSizeUtility.textSize14.sp),
+                          ),
+                        ],
+                      )
+                    ],
+                  ),
+                  SizedBox(
+                    height: 10.h,
+                  ),
+                  Row(
+                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                    children: [
+                      Text(
+                        "Amount",
+                        style: StyleUtility.soraRegular2F3034TextStyle.copyWith(
+                            color: ColorUtility.color999999,
+                            fontSize: TextSizeUtility.textSize12.sp),
+                      ),
+                      Text(
+                        deviceTypeIsIos()
+                            ? "${data.usdAmount}~${data.amount}MNT"
+                            : "\$${data.usdAmount}~${data.amount}MNT",
+                        style: StyleUtility.soraRegular2F3034TextStyle.copyWith(
+                            color: ColorUtility.colorFBF8FF,
+                            fontSize: TextSizeUtility.textSize14.sp),
+                      ),
+                      // Column(
+                      //   crossAxisAlignment: CrossAxisAlignment.start,
+                      //   children: [
+                      //     Text(
+                      //       "",
+                      //       style: StyleUtility.soraRegular2F3034TextStyle.copyWith(
+                      //           color: ColorUtility.color999999,
+                      //           fontSize: TextSizeUtility.textSize12.sp),
+                      //     ),
+                      //     Text(
+                      //       "",
+                      //       style: StyleUtility.soraRegular2F3034TextStyle.copyWith(
+                      //           color: ColorUtility.colorFBF8FF,
+                      //           fontSize: TextSizeUtility.textSize14.sp),
+                      //     ),
+                      //   ],
+                      // ),
+                    
+                    ],
+                  ),
+                  SizedBox(
+                    height: 10.h,
+                  ),
+                  Row(
+                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Text(
+                        "Email",
+                        style: StyleUtility.soraRegular2F3034TextStyle.copyWith(
+                            color: ColorUtility.color999999,
+                            fontSize: TextSizeUtility.textSize12.sp),
+                      ),
+                      SizedBox(
+                        width: 20.w,
+                      ),
+                      Expanded(
+                        child: Text(
+                          data.user,
+                          style: StyleUtility.soraRegular2F3034TextStyle
+                              .copyWith(
+                                  color: ColorUtility.colorFBF8FF,
+                                  fontSize: TextSizeUtility.textSize14.sp),
+                          textAlign: TextAlign.right,
+                        ),
+                      ),
+                    ],
+                  ),
+                ],
+              ),
+            ),
+
+            // Divider(
+            //   color: ColorUtility.color999999.withValues(alpha: 0.20),
+            // ),
+
+            // Divider(
+            //   color: ColorUtility.color999999.withValues(alpha: 0.20),
+            // ),
+            // Divider(
+            //   color: ColorUtility.color999999.withValues(alpha: 0.20),
+            // ),
           ],
         ),
       );

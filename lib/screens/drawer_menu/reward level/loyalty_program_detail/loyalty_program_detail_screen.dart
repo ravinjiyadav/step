@@ -101,19 +101,35 @@ class _LoyaltyProgramDetailScreenState
                             Rows data =
                                 controller.loyaltyProgramDetailModel[index];
                             return Container(
-                              padding: const EdgeInsets.all(8.0),
                               margin: EdgeInsets.only(
                                   top: 10.0, left: 16.w, right: 16.w),
                               decoration: BoxDecoration(
-                                  border: Border.all(
-                                      color:
-                                          Colors.white.withValues(alpha: 0.2)),
-                                  borderRadius: BorderRadius.circular(8.0),
-                                  gradient: LinearGradient(
-                                      colors: ColorUtility.borderButtonColor)),
+                                color: ColorUtility.color050505
+                                    .withValues(alpha: 0.10),
+                                border: Border.all(
+                                    color: ColorUtility.color999999,
+                                    width: 0.5),
+                                borderRadius: BorderRadius.circular(12.0),
+                                // gradient: LinearGradient(
+                                //     colors: ColorUtility.borderButtonColor)
+                              ),
                               child: Column(
                                 children: [
-                                  Row(
+                                  Container(
+                                    padding: EdgeInsets.symmetric(
+                                        horizontal: 10.0, vertical: 10.h),
+                                    decoration: BoxDecoration(
+                                        borderRadius: BorderRadius.only(
+                                            topLeft: Radius.circular(12.w),
+                                            topRight: Radius.circular(12.w)),
+                                        color: ColorUtility.color5383D2
+                                            .withValues(alpha: 0.20)),
+                                  ),
+                                  Padding(
+                                    padding: const EdgeInsets.all(8.0),
+                                    child: Column(
+                                      children: [
+                                         Row(
                                     mainAxisAlignment:
                                         MainAxisAlignment.spaceBetween,
                                     children: [
@@ -173,9 +189,10 @@ class _LoyaltyProgramDetailScreenState
                                       )
                                     ],
                                   ),
-                                  Divider(
-                                      color: ColorUtility.color999999
-                                          .withValues(alpha: 0.20)),
+                                  SizedBox(height: 10.h,),
+                                  // Divider(
+                                  //     color: ColorUtility.color999999
+                                  //         .withValues(alpha: 0.20)),
                                   Row(
                                     mainAxisAlignment:
                                         MainAxisAlignment.spaceBetween,
@@ -272,9 +289,13 @@ class _LoyaltyProgramDetailScreenState
                                   //     ),
                                   //   ],
                                   // ),
-                                  Divider(
-                                      color: ColorUtility.color999999
-                                          .withValues(alpha: 0.20))
+                                  // Divider(
+                                  //     color: ColorUtility.color999999
+                                  //         .withValues(alpha: 0.20))
+                                      ],
+                                    ),
+                                  )
+                                 
                                 ],
                               ),
                             );

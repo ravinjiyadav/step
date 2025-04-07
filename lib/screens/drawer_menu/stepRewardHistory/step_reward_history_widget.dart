@@ -22,129 +22,176 @@ Widget stepRewardList(StepRewardHistoryController controller) {
                   StepRewardHistoryModel stepRewardHistoryModel =
                       controller.stepRewardHistoryList[i];
                   return Container(
-                    padding: EdgeInsets.all(10.w),
                     margin: EdgeInsets.only(top: 15.h),
                     decoration: BoxDecoration(
-                        border:
-                            Border.all(color: Colors.white .withValues(alpha:0.2)),
-                        borderRadius: BorderRadius.circular(8.0),
+                        color: ColorUtility.color050505.withValues(alpha: 0.10),
+                        border: Border.all(
+                            color: ColorUtility.color999999, width: 1.0),
+                        borderRadius: BorderRadius.circular(12.0),
                         gradient: LinearGradient(
                             colors: ColorUtility.borderButtonColor)),
                     child: Column(
                       children: [
-                        sizedboxheight(5.h),
-                        Row(
-                          mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                          children: [
-                            Column(
-                              crossAxisAlignment: CrossAxisAlignment.start,
-                              children: [
-                                Text(
-                                  "NFT ID",
-                                  style: StyleUtility.soraRegular2F3034TextStyle
-                                      .copyWith(
-                                          color: ColorUtility.color999999,
-                                          fontSize:
-                                              TextSizeUtility.textSize12.sp),
-                                ),
-                                SizedBox(
-                                  height: 7.h,
-                                ),
-                                Text(
-                                  stepRewardHistoryModel.uniqueId,
-                                  style: StyleUtility.soraRegular2F3034TextStyle
-                                      .copyWith(
-                                          color: ColorUtility.colorD0D0D0,
-                                          fontSize:
-                                              TextSizeUtility.textSize14.sp),
-                                ),
-                              ],
-                            ),
-                            Column(
-                              crossAxisAlignment: CrossAxisAlignment.end,
-                              children: [
-                                Text(
-                                  "Date",
-                                  style: StyleUtility.soraRegular2F3034TextStyle
-                                      .copyWith(
-                                          color: ColorUtility.color999999,
-                                          fontSize:
-                                              TextSizeUtility.textSize12.sp),
-                                ),
-                                SizedBox(
-                                  height: 7.h,
-                                ),
-                                Text(
-                                  stepRewardHistoryModel.datetime,
-                                  style: StyleUtility.soraRegular2F3034TextStyle
-                                      .copyWith(
-                                          color: ColorUtility.colorD0D0D0,
-                                          fontSize:
-                                              TextSizeUtility.textSize14.sp),
-                                ),
-                              ],
-                            ),
-                          ],
+                        Container(
+                          padding: EdgeInsets.symmetric(
+                              horizontal: 10.0, vertical: 10.h),
+                          decoration: BoxDecoration(
+                              borderRadius: BorderRadius.only(
+                                  topLeft: Radius.circular(12.w),
+                                  topRight: Radius.circular(12.w)),
+                              color: ColorUtility.color5383D2
+                                  .withValues(alpha: 0.20)),
+                          // child: Row(
+                          //   mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                          //   children: [
+                          //     Text(
+                          //       "Date",
+                          //       style: StyleUtility.soraRegular2F3034TextStyle
+                          //           .copyWith(
+                          //               color: ColorUtility.color999999,
+                          //               fontSize:
+                          //                   TextSizeUtility.textSize12.sp),
+                          //     ),
+                          //     Text(
+                          //       stepRewardHistoryModel.datetime,
+                          //       style: StyleUtility.soraRegular2F3034TextStyle
+                          //           .copyWith(
+                          //               color: ColorUtility.colorFBF8FF,
+                          //               fontSize:
+                          //                   TextSizeUtility.textSize14.sp),
+                          //     ),
+                          //   ],
+                          // ),
+                     
                         ),
-                        Divider(
-                          color: ColorUtility.color999999 .withValues(alpha:0.20),
-                        ),
-                        Row(
-                          mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                          children: [
-                            Column(
-                              crossAxisAlignment: CrossAxisAlignment.start,
-                              children: [
-                                Text(
-                                  "MNT Reward",
-                                  style: StyleUtility.soraRegular2F3034TextStyle
-                                      .copyWith(
-                                          color: ColorUtility.color999999,
-                                          fontSize:
-                                              TextSizeUtility.textSize12.sp),
-                                ),
-                                SizedBox(
-                                  height: 7.h,
-                                ),
-                                Text(
-                                  "${stepRewardHistoryModel.amount} MNT",
-                                  style: StyleUtility.soraRegular2F3034TextStyle
-                                      .copyWith(
-                                          color: ColorUtility.colorD0D0D0,
-                                          fontSize:
-                                              TextSizeUtility.textSize14.sp),
-                                ),
-                              ],
-                            ),
-                            Column(
-                              crossAxisAlignment: CrossAxisAlignment.end,
-                              children: [
-                                Text(
-                                  "Step Count",
-                                  style: StyleUtility.soraRegular2F3034TextStyle
-                                      .copyWith(
-                                          color: ColorUtility.color999999,
-                                          fontSize:
-                                              TextSizeUtility.textSize12.sp),
-                                ),
-                                SizedBox(
-                                  height: 7.h,
-                                ),
-                                Text(
-                                  stepRewardHistoryModel.steps.toString(),
-                                  style: StyleUtility.soraRegular2F3034TextStyle
-                                      .copyWith(
-                                          color: ColorUtility.colorD0D0D0,
-                                          fontSize:
-                                              TextSizeUtility.textSize14.sp),
-                                ),
-                              ],
-                            )
-                          ],
-                        ),
-                        Divider(
-                          color: ColorUtility.color999999 .withValues(alpha:0.20),
-                        ),
+                        Padding(
+                          padding: EdgeInsets.all(10.w),
+                          child: Column(
+                            children: [
+                              Row(
+                                mainAxisAlignment:
+                                    MainAxisAlignment.spaceBetween,
+                                children: [
+                                  Column(
+                                    crossAxisAlignment:
+                                        CrossAxisAlignment.start,
+                                    children: [
+                                      Text(
+                                        "NFT ID",
+                                        style: StyleUtility
+                                            .soraRegular2F3034TextStyle
+                                            .copyWith(
+                                                color: ColorUtility.color999999,
+                                                fontSize: TextSizeUtility
+                                                    .textSize12.sp),
+                                      ),
+                                      SizedBox(
+                                        height: 7.h,
+                                      ),
+                                      Text(
+                                        stepRewardHistoryModel.uniqueId,
+                                        style: StyleUtility
+                                            .soraRegular2F3034TextStyle
+                                            .copyWith(
+                                                color: ColorUtility.colorD0D0D0,
+                                                fontSize: TextSizeUtility
+                                                    .textSize14.sp),
+                                      ),
+                                    ],
+                                  ),
+                                  Column(
+                                    crossAxisAlignment: CrossAxisAlignment.end,
+                                    children: [
+                                      Text(
+                                        "Date",
+                                        style: StyleUtility
+                                            .soraRegular2F3034TextStyle
+                                            .copyWith(
+                                                color: ColorUtility.color999999,
+                                                fontSize: TextSizeUtility
+                                                    .textSize12.sp),
+                                      ),
+                                      SizedBox(
+                                        height: 7.h,
+                                      ),
+                                      Text(
+                                        stepRewardHistoryModel.datetime,
+                                        style: StyleUtility
+                                            .soraRegular2F3034TextStyle
+                                            .copyWith(
+                                                color: ColorUtility.colorD0D0D0,
+                                                fontSize: TextSizeUtility
+                                                    .textSize14.sp),
+                                      ),
+                                    ],
+                                  ),
+                                ],
+                              ),
+                              SizedBox(
+                                height: 10.h,
+                              ),
+                              Row(
+                                mainAxisAlignment:
+                                    MainAxisAlignment.spaceBetween,
+                                children: [
+                                  Column(
+                                    crossAxisAlignment:
+                                        CrossAxisAlignment.start,
+                                    children: [
+                                      Text(
+                                        "MNT Reward",
+                                        style: StyleUtility
+                                            .soraRegular2F3034TextStyle
+                                            .copyWith(
+                                                color: ColorUtility.color999999,
+                                                fontSize: TextSizeUtility
+                                                    .textSize12.sp),
+                                      ),
+                                      SizedBox(
+                                        height: 7.h,
+                                      ),
+                                      Text(
+                                        "${stepRewardHistoryModel.amount} MNT",
+                                        style: StyleUtility
+                                            .soraRegular2F3034TextStyle
+                                            .copyWith(
+                                                color: ColorUtility.colorD0D0D0,
+                                                fontSize: TextSizeUtility
+                                                    .textSize14.sp),
+                                      ),
+                                    ],
+                                  ),
+                                  Column(
+                                    crossAxisAlignment: CrossAxisAlignment.end,
+                                    children: [
+                                      Text(
+                                        "Step Count",
+                                        style: StyleUtility
+                                            .soraRegular2F3034TextStyle
+                                            .copyWith(
+                                                color: ColorUtility.color999999,
+                                                fontSize: TextSizeUtility
+                                                    .textSize12.sp),
+                                      ),
+                                      SizedBox(
+                                        height: 7.h,
+                                      ),
+                                      Text(
+                                        stepRewardHistoryModel.steps.toString(),
+                                        style: StyleUtility
+                                            .soraRegular2F3034TextStyle
+                                            .copyWith(
+                                                color: ColorUtility.colorD0D0D0,
+                                                fontSize: TextSizeUtility
+                                                    .textSize14.sp),
+                                      ),
+                                    ],
+                                  )
+                                ],
+                              ),
+                            ],
+                          ),
+                        )
                       ],
                     ),
                   );
