@@ -73,8 +73,7 @@ class LoginController extends GetxController {
       final UserController userController = Get.find();
       await userController.setUserData(res['data'] ?? {});
 
-      Preference.setShowWarning(res['data']["showAlert"]);
-
+      Preference.setShowWarning(res['data']["showAlert"] ?? false);
 
       if (userController.userData.value.countryId == -1 ||
           userController.userData.value.countryId == 0) {
@@ -83,7 +82,7 @@ class LoginController extends GetxController {
         return;
       }
 
-      if (res['data']["showAlert"] == true) //showAlert
+      if ((res['data']["showAlert"] ?? false) == true) //showAlert
       {
         Routes.warningMessageScreen();
         return;
@@ -168,7 +167,7 @@ class LoginController extends GetxController {
       final UserController userController = Get.find();
       await userController.setUserData(res['data'] ?? {});
 
-      Preference.setShowWarning(res['data']["showAlert"]);
+      Preference.setShowWarning(res['data']["showAlert"] ?? false);
 
       if (userController.userData.value.countryId == -1 ||
           userController.userData.value.countryId == 0) {
@@ -177,8 +176,8 @@ class LoginController extends GetxController {
         return;
       }
 
-      if (res['data']["showAlert"] == true) //showAlert
-          {
+      if ((res['data']["showAlert"] ?? false) == true) //showAlert
+      {
         Routes.warningMessageScreen();
         return;
       }
