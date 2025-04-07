@@ -35,7 +35,7 @@ class ReferralSystemScreen extends StatelessWidget {
                             padding: EdgeInsets.symmetric(horizontal: 16.w),
                             child: Column(
                               children: [
-                               rowGradientContainer(),
+                                rowGradientContainer(),
                                 sizedboxheight(24),
                                 referralLinkWidget(controller),
                                 sizedboxheight(24),
