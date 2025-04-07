@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
 import 'package:step_app/logger/app_logger.dart';
+import 'package:step_app/screens/bottomNavigation/common_header/common_menu_header.dart';
 import 'package:step_app/screens/drawer_menu/wallet/controller/referral_wallet_history_controller.dart';
 import 'package:step_app/screens/drawer_menu/wallet/controller/step_wallet_history_controller.dart';
 import 'package:step_app/screens/drawer_menu/wallet/controller/vesting_wallet_history_controller.dart';
@@ -68,60 +69,78 @@ class _WalletScreenState extends State<WalletScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-        appBar: appbarOnlyTitleCenter("Wallet"),
+        //  appBar: appbarOnlyTitleCenter("Wallet"),
         body: SafeArea(
-            child: Stack(
-          children: [
-            Container(
-              alignment: Alignment.center,
-              child: SizedBox(
-                height: 200.h,
-                child: Image.asset(
-                  ImageUtility.commonFooterBgImg,
-                  fit: BoxFit.fill,
-                ),
+            child: Column(
+      children: [
+        SizedBox(height: 5.h),
+        Padding(
+          padding: EdgeInsets.symmetric(horizontal: 16.w),
+          child: CommonMenuHeader(),
+        ),
+        Expanded(
+          child: Stack(
+            children: [
+
+              Obx(
+                () => controller.isLoading.value
+                    ? circleProgressIndCustom()
+                    : Stack(
+                      children: [
+                        Container(
+                          alignment: Alignment.center,
+                          child: SizedBox(
+                            height: 200.h,
+                            child: Image.asset(
+                              ImageUtility.commonFooterBgImg,
+                              fit: BoxFit.fill,
+                            ),
+                          ),
+                        ),
+
+                        SingleChildScrollView(
+                            controller: scrollController,
+                            child: Padding(
+                                padding: EdgeInsets.symmetric(horizontal: 16.w),
+                                child: Column(
+                                    crossAxisAlignment: CrossAxisAlignment.start,
+                                    children: [
+                                      WalletView(controller: controller),
+                                      sizedboxheight(24.h),
+                                      StaticsListView(controller: controller),
+                                      sizedboxheight(25),
+                                      Text(
+                                        "Terms & Conditions ",
+                                        textAlign: TextAlign.center,
+                                        style: StyleUtility
+                                            .soraRegularWhiteTextStyle
+                                            .copyWith(
+                                          fontSize: TextSizeUtility.textSize14.sp,
+                                        ),
+                                      ),
+                                      sizedboxheight(10),
+                                      Text(
+                                        controller.walletStatisticsMap.value
+                                            .termsCondition,
+                                        style: StyleUtility.ts12white400Soro
+                                            .copyWith(
+                                                color: ColorUtility.color999999),
+                                      ),
+                                      sizedboxheight(25.h),
+                                      WalletTabView(
+                                        controller: controller,
+                                      )
+                                    ]))),
+                      ],
+                    ),
               ),
-            ),
-            Obx(
-              () => controller.isLoading.value
-                  ? circleProgressIndCustom()
-                  : SingleChildScrollView(
-                      controller: scrollController,
-                      child: Padding(
-                          padding: EdgeInsets.all(16.w),
-                          child: Column(
-                              crossAxisAlignment: CrossAxisAlignment.start,
-                              children: [
-                                sizedboxheight(10),
-                                WalletView(controller: controller),
-                                sizedboxheight(24.h),
-                                StaticsListView(controller: controller),
-                                sizedboxheight(25),
-                                Text(
-                                  "Terms & Conditions ",
-                                  textAlign: TextAlign.center,
-                                  style: StyleUtility.soraRegularWhiteTextStyle
-                                      .copyWith(
-                                    fontSize: TextSizeUtility.textSize14.sp,
-                                  ),
-                                ),
-                                sizedboxheight(10),
-                                Text(
-                                  controller
-                                      .walletStatisticsMap.value.termsCondition,
-                                  style: StyleUtility.ts12white400Soro.copyWith(
-                                      color: ColorUtility.color999999),
-                                ),
-                                sizedboxheight(25.h),
-                                WalletTabView(
-                                  controller: controller,
-                                )
-                              ]))),
-            ),
-            Obx(() => controller.isLoadingMeta.value
-                ? circleProgressIndCustomDialogBehv()
-                : Container())
-          ],
-        )));
+              Obx(() => controller.isLoadingMeta.value
+                  ? circleProgressIndCustomDialogBehv()
+                  : Container())
+            ],
+          ),
+        ),
+      ],
+    )));
   }
 }

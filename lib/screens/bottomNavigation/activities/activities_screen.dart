@@ -363,6 +363,7 @@ import 'package:step_app/screens/bottomNavigation/activities/activities_controll
 import 'package:step_app/screens/bottomNavigation/activities/activities_widget.dart';
 import 'package:step_app/screens/bottomNavigation/common_header/common_menu_header.dart';
 import 'package:step_app/utilities/color_utility.dart';
+import 'package:step_app/utilities/common_method.dart';
 import 'package:step_app/utilities/enum.dart';
 import 'package:step_app/utilities/image_utility.dart';
 import 'package:step_app/utilities/style_utility.dart';
@@ -383,9 +384,9 @@ class _ActivitiesScreenState extends State<ActivitiesScreen> {
         body: SafeArea(
             child:
                 Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-                  SizedBox(height: 5.h),
-
-                  Padding(
+      SizedBox(height: 5.h),
+      SizedBox(height: 5.h),
+      Padding(
         padding: EdgeInsets.symmetric(horizontal: 16.w),
         child: CommonMenuHeader(),
       ),
@@ -570,7 +571,8 @@ class _ActivitiesScreenState extends State<ActivitiesScreen> {
                               ],
                             ),
                             Text(
-                              "25-March-2025",
+                              // "25-March-2025",
+                              CommonMethod.getDate(DateTime.now()),
                               style: StyleUtility.soraRegularE8E8E8TextStyle
                                   .copyWith(fontSize: 14.sp),
                             )
