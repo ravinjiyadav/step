@@ -31,7 +31,7 @@ bottomNavBarPagewidget(BottomNavBarController controller) {
         currentIndex: controller.bottomNavBarCurrentIndex.value,
         items: [
           bottomNavBarItem(
-              controller.bottomNavBarCurrentIndex.value, 0, "Dashboard"),
+              controller.bottomNavBarCurrentIndex.value, 0, "Steps"),
           bottomNavBarItem(
               controller.bottomNavBarCurrentIndex.value, 1, "Activity"),
           // bottomNavBarItem(
@@ -40,7 +40,7 @@ bottomNavBarPagewidget(BottomNavBarController controller) {
           bottomNavBarItem(
               controller.bottomNavBarCurrentIndex.value, 2, "Wallet"),
           bottomNavBarItem(controller.bottomNavBarCurrentIndex.value, 3,
-              deviceTypeIsIos() ? "Forecast" : "Subscriptions")
+              deviceTypeIsIos() ? "Forecast" : "NFTs Box")
         ]),
   );
 }
