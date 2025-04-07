@@ -108,13 +108,13 @@ Widget profileContainer(EditProfileController controller) {
                     Text(
                       "Rank - ",
                       style: StyleUtility.dmSasBoldFBFBFBTextStyle
-                          .copyWith(fontSize: 18.sp),
+                          .copyWith(fontSize: 16.sp),
                     ),
                     Obx(() => GradientText(
                           controller.userProfileData.value.userRank,
                           gradient: gradient,
                           style: StyleUtility.dmSasBoldFBFBFBTextStyle
-                              .copyWith(fontSize: 18.sp),
+                              .copyWith(fontSize: 16.sp),
                         ))
                   ],
                 ),
