@@ -157,7 +157,7 @@ class NftBoxSubscriptionPage extends StatelessWidget {
                                               Routes.nftboxHistoryScreen();
                                             },
                                             buttonText:
-                                                "View Invested History"),
+                                                "View Subscription History"),
                                         SizedBox(
                                           height: 8.h,
                                         ),

@@ -26,7 +26,7 @@ class _NftBoxHistoryScreenState extends State<NftBoxHistoryScreen> {
     controller.isLoading;
     return Scaffold(
       backgroundColor: ColorUtility.color0E0E0F,
-      appBar: appbarOnlyTitleCenter("Invested History",
+      appBar: appbarOnlyTitleCenter("Subscription History",
           centerTitle: false, isBackBtnShow: true),
       body: SafeArea(
         child: Padding(
@@ -95,7 +95,7 @@ class _NftBoxHistoryScreenState extends State<NftBoxHistoryScreen> {
                                     Column(
                                       children: [
                                         Text(
-                                          "Invested Date",
+                                          "Subscription Date",
                                           style: StyleUtility
                                               .soraRegular999999TextStyle
                                               .copyWith(fontSize: 10.sp),

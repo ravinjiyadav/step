@@ -367,6 +367,7 @@ import 'package:step_app/utilities/common_method.dart';
 import 'package:step_app/utilities/enum.dart';
 import 'package:step_app/utilities/image_utility.dart';
 import 'package:step_app/utilities/style_utility.dart';
+import 'package:step_app/utilities/text_size_utility.dart';
 
 class ActivitiesScreen extends StatefulWidget {
   const ActivitiesScreen({super.key});
@@ -411,8 +412,8 @@ class _ActivitiesScreenState extends State<ActivitiesScreen> {
                         children: [
                           Text(
                             "Your Activity",
-                            style: StyleUtility.soraBoldFBF8FFTextStyle
-                                .copyWith(fontSize: 24.sp),
+                            style:StyleUtility.ts24white600SoroFBF8FF
+                                .copyWith(fontSize: TextSizeUtility.textSize18.sp),
                           ),
                           SizedBox(
                             height: 12.h,
