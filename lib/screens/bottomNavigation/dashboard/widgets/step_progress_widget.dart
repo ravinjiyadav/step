@@ -45,9 +45,7 @@ class StepProgressWidget extends StatelessWidget {
               foregroundPainter: MyPainter(
                   lineColor: Colors.transparent,
                   completeColor: ColorUtility.circleGradientColor,
-                  //  completePercent: 50,
                   completePercent: provider.valueForCircularProgress,
-                  //  completePercent: 100,
                   width: 12.0.sp),
               child: Container(
                 margin: EdgeInsets.all(3.sp),

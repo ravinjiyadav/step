@@ -8,11 +8,18 @@ class ColorUtility {
     ColorUtility.color5C65E1,
     ColorUtility.colorC8219C,
   ];
+
+  // static List<Color> circleGradientColor = [
+  //   ColorUtility.color53CFD2.withValues(alpha: 1.0),
+  //   ColorUtility.color5C65E1.withValues(alpha: 0.7),
+  //   ColorUtility.colorC8219C.withValues(alpha: 0.3),
+  // ];
+
   static List<Color> circleGradientColor = [
     // ColorUtility.color53CFD2.withValues(alpha: 1.0),
     // ColorUtility.color5C65E1.withValues(alpha: 0.7),
     // ColorUtility.colorC8219C.withValues(alpha: 0.3),
-    ColorUtility.color56E3FF.withValues(alpha: 0.1),
+    ColorUtility.color56E3FF.withValues(alpha: 0.9),
     ColorUtility.colorC8219C,
   ];
 

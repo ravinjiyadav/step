@@ -107,6 +107,7 @@ class RewardCategories {
   String? roi;
   bool? active;
   bool? currentCategory;
+  String? imageUrl;
   List<Booster>? booster;
 
   RewardCategories(
@@ -125,6 +126,7 @@ class RewardCategories {
     roi = json['roi'];
     active = json['active'];
     currentCategory = json['current_category'];
+    imageUrl = json['image_url'];
     if (json['booster'] != null) {
       booster = <Booster>[];
       json['booster'].forEach((v) {
@@ -141,6 +143,7 @@ class RewardCategories {
     data['roi'] = roi;
     data['active'] = active;
     data['current_category'] = currentCategory;
+    data['image_url'] = imageUrl;
     if (booster != null) {
       data['booster'] = booster!.map((v) => v.toJson()).toList();
     }
