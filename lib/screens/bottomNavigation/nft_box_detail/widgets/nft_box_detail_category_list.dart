@@ -43,7 +43,7 @@ class NftBoxDetailCategoryList extends StatelessWidget {
                           children: [
                             Container(
                               width: 185.sp,
-                              height: 320.h,
+                            //  height: 320.h,
                               decoration: BoxDecoration(
                                   image: DecorationImage(
                                       image: AssetImage(
@@ -123,7 +123,7 @@ class NftBoxDetailCategoryList extends StatelessWidget {
                                           color: ColorUtility.color252526,
                                         ),
                                         Text(
-                                          "Investment Range",
+                                          "Subscription Range",
                                           style: StyleUtility
                                               .soraRegularFFFFFTextStyle
                                               .copyWith(
@@ -152,7 +152,7 @@ class NftBoxDetailCategoryList extends StatelessWidget {
                                           color: ColorUtility.color252526,
                                         ),
                                         Text(
-                                          "ROI(%)",
+                                          "% Reward",
                                           style: StyleUtility
                                               .soraRegularFFFFFTextStyle
                                               .copyWith(
@@ -315,16 +315,18 @@ class BoosterWidget extends StatelessWidget {
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
               Text(
-                "ROI After 1st Referral",
+                "% Reward After 1st Referral",
                 style: StyleUtility.soraRegularWhiteTextStyle.copyWith(
                     fontSize: 5.sp,
                     color: category?.active == false
                         ? ColorUtility.color6B6B6B
                         : null),
               ),
-              SizedBox(
-                width: 20.w,
-              ),
+
+              // SizedBox(
+              //   width: 20.w,
+              // ),
+
               Text(
                 "On Same or Above",
                 style: StyleUtility.soraRegularWhiteTextStyle.copyWith(

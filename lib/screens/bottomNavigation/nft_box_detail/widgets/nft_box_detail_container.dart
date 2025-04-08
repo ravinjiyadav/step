@@ -54,7 +54,7 @@ class NftBoxDetailContainerWidget extends StatelessWidget {
                 mainAxisAlignment: MainAxisAlignment.spaceBetween,
                 children: [
                   Text(
-                    "Total Investment",
+                    "Total Subscription",
                     style: StyleUtility.soraRegularDBDBDBTextStyle.copyWith(
                         fontSize: 12.sp, color: ColorUtility.colorD3D3AF),
                   ),
