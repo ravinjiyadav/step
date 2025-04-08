@@ -307,7 +307,7 @@ class _NftBoxScreenState extends State<NftBoxScreen> {
                                                 color:
                                                     ColorUtility.color41D2FF),
                                             child: Text(
-                                              "!",
+                                              "i",
                                               style: StyleUtility
                                                   .soraRegularDBDBDBTextStyle
                                                   .copyWith(
