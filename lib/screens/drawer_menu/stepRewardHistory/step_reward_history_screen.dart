@@ -1,14 +1,62 @@
-// ignore_for_file: prefer_const_constructors
+// ignore_for_file: prefer_const_constructors, unused_field
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
 import 'package:step_app/screens/drawer_menu/stepRewardHistory/step_reward_history_controller.dart';
 import 'package:step_app/screens/drawer_menu/stepRewardHistory/step_reward_history_widget.dart';
+import 'package:step_app/screens/drawer_menu/stepRewardHistory/step_reward_list_widget.dart';
+import 'package:step_app/utilities/color_utility.dart';
+import 'package:step_app/utilities/gradient_tab_indicator.dart';
 import 'package:step_app/widgets/appbars/common_appbar.dart';
+import 'package:step_app/widgets/graident_text.dart';
 
-class StepRewardHistoryScreen extends StatelessWidget {
+class StepRewardHistoryScreen extends StatefulWidget {
   StepRewardHistoryScreen({super.key});
+
+  @override
+  State<StepRewardHistoryScreen> createState() =>
+      _StepRewardHistoryScreenState();
+}
+
+class _StepRewardHistoryScreenState extends State<StepRewardHistoryScreen>
+    with SingleTickerProviderStateMixin {
   final StepRewardHistoryController controller = Get.find();
+
+  late TabController _tabController;
+
+  final Gradient gradient = LinearGradient(
+    colors: [
+      ColorUtility.color41D2FF,
+      ColorUtility.color7E42FF,
+      ColorUtility.colorDD3FFF
+    ],
+  );
+
+  @override
+  void initState() {
+    _tabController = TabController(length: 2, vsync: this);
+    super.initState();
+  }
+
+  Widget gradientText(String text, bool selected) {
+    return selected
+        ? ShaderMask(
+            shaderCallback: (bounds) => gradient.createShader(
+              Rect.fromLTWH(0, 0, bounds.width, bounds.height),
+            ),
+            child: Text(
+              text,
+              style: TextStyle(
+                color: Colors.white, // required, will be masked
+                fontWeight: FontWeight.bold,
+              ),
+            ),
+          )
+        : Text(
+            text,
+            style: TextStyle(color: Colors.grey),
+          );
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -16,7 +64,56 @@ class StepRewardHistoryScreen extends StatelessWidget {
       appBar: appbarOnlyTitleCenter("Step Reward History",
           centerTitle: false, isBackBtnShow: true),
       body: Padding(
-          padding: EdgeInsets.all(14.w), child: stepRewardList(controller)),
+        padding: const EdgeInsets.symmetric(horizontal: 16.0, vertical: 24),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            AnimatedBuilder(
+              animation: _tabController.animation!,
+              builder: (context, _) {
+                int selectedIndex = _tabController.index;
+                return TabBar(
+                  controller: _tabController,
+                  dividerColor: Colors.transparent,
+                  indicator: GradientTabIndicator(gradient: gradient),
+                  labelPadding: EdgeInsets.symmetric(horizontal: 8),
+                  indicatorSize: TabBarIndicatorSize.label,
+                  labelColor: Colors.transparent,
+                  unselectedLabelColor: Colors.transparent,
+                  tabs: [
+                    Tab(
+                        child:
+                            gradientText("Subscription", selectedIndex == 0)),
+                    Tab(child: gradientText("NFT Box", selectedIndex == 1)),
+                  ],
+                );
+              },
+            ),
+            SizedBox(height: 20),
+            Expanded(
+              child: TabBarView(
+                controller: _tabController,
+                children: [
+                  StepRewardListWidget(
+                    controller: controller,
+                  ),
+                  Container()
+                ],
+              ),
+            ),
+          ],
+        ),
+      ),
     );
   }
+
+  // return Scaffold(
+
+  //   body: Padding(
+  //       padding: EdgeInsets.all(14.w), child: Column(
+  //         children: [
+  // stepRewardList(controller),
+  //         ],
+  //       )),
+  // );
 }

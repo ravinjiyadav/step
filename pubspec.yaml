@@ -96,7 +96,7 @@ dependencies:
   # google_fonts: ^5.1.0
   dotted_dashed_line: ^0.0.3
   intl_phone_field: ^3.2.0
-  tabbar_gradient_indicator: ^1.0.1
+  # tabbar_gradient_indicator: ^1.0.1
   circle_flags: ^5.0.0
   flutter_image_stack: ^0.0.7
 #  qr_code_scanner: ^1.0.1
