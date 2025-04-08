@@ -428,7 +428,7 @@ class _ActivitiesScreenState extends State<ActivitiesScreen> {
                                           .onClickTab(ActivityTab.week);
                                     },
                                     child: Container(
-                                      padding: EdgeInsets.all(8.0),
+                                      padding: EdgeInsets.all(8.w),
                                       alignment: Alignment.center,
                                       decoration: BoxDecoration(
                                         borderRadius:
@@ -468,7 +468,7 @@ class _ActivitiesScreenState extends State<ActivitiesScreen> {
                                           .onClickTab(ActivityTab.month);
                                     },
                                     child: Container(
-                                      padding: EdgeInsets.all(8.0),
+                                      padding: EdgeInsets.all(8.w),
                                       alignment: Alignment.center,
                                       decoration: BoxDecoration(
                                         borderRadius:

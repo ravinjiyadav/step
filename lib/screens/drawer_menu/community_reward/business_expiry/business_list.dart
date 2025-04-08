@@ -31,7 +31,7 @@ class BusinessList extends StatelessWidget {
                   itemBuilder: (context, index) {
                     var business = controller.businessList[index];
                     return Container(
-                      padding: EdgeInsets.all(8.0),
+                      padding: EdgeInsets.all(8.w),
                       margin: EdgeInsets.only(top: 20.0),
                       decoration: BoxDecoration(
                           border: Border.all(

@@ -188,7 +188,7 @@ class _NftBoxScreenState extends State<NftBoxScreen> {
                                                     .withValues(alpha: 0.60)),
                                       ),
                                       Padding(
-                                        padding: const EdgeInsets.all(8.0),
+                                        padding:  EdgeInsets.all(8.w),
                                         child: Row(
                                           mainAxisAlignment:
                                               MainAxisAlignment.spaceAround,

@@ -13,7 +13,6 @@ import 'package:step_app/bindings/forecast_bindings.dart';
 import 'package:step_app/bindings/login_binding.dart';
 import 'package:step_app/bindings/loyalty_program_detail_binding.dart';
 import 'package:step_app/bindings/community_reward_binding.dart';
-import 'package:step_app/bindings/nft_box_bindings.dart';
 import 'package:step_app/bindings/nft_box_history_bindings.dart';
 import 'package:step_app/bindings/nft_detail_bindings.dart';
 import 'package:step_app/bindings/phone_verification_bindings.dart';
@@ -45,7 +44,6 @@ import 'package:step_app/screens/auth/signup/screens/signup_mobile_otp_screen.da
 import 'package:step_app/screens/auth/signup/screens/signup_mobile_screen.dart';
 import 'package:step_app/screens/bottomNavigation/bottom_navigation.dart';
 import 'package:step_app/screens/bottomNavigation/leaderboard/leaderboard_screen.dart';
-import 'package:step_app/screens/bottomNavigation/nft_box/nft_box_screen.dart';
 import 'package:step_app/screens/bottomNavigation/nft_box_detail/nft_box_detail_screen.dart';
 import 'package:step_app/screens/bottomNavigation/nft_box_history/nft_box_history_screen.dart';
 import 'package:step_app/screens/bottomNavigation/notification/details/notofication_detail_screen.dart';

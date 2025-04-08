@@ -12,8 +12,6 @@ import 'package:step_app/screens/drawer_menu/drawer_menu_screen/check_free_user_
 import 'package:step_app/screens/drawer_menu/community_reward/business_expiry/business_model.dart';
 import 'package:step_app/screens/drawer_menu/reward%20level/loyalty_program_detail/loyalty_program_detail_model.dart';
 import 'package:step_app/user_controller/user_controller.dart';
-import 'package:step_app/utilities/app_notifier.dart';
-import 'package:step_app/utilities/app_strings.dart';
 import 'package:step_app/utilities/enum.dart';
 import 'api_end_point.dart';
 

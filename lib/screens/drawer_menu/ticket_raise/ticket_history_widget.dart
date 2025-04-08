@@ -25,7 +25,7 @@ Widget ticketRaisedHistoryWidget(TicketRaiseController controller) {
             TicketRaisedHistoryModel data =
                 controller.ticketRaisedHistoryList[i];
             return Container(
-              padding: EdgeInsets.all(8.0),
+              padding: EdgeInsets.all(8.w),
               margin: EdgeInsets.only(top: 20.0),
               decoration: BoxDecoration(
                   border: Border.all(color: Colors.white .withValues(alpha:0.2)),

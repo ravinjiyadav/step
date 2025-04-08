@@ -1,7 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:step_app/networking/uitil_function.dart';
 import 'package:step_app/screens/drawer_menu/wallet/screens/transfer/transfer_controller.dart';
 import 'package:step_app/utilities/app_strings.dart';
 import 'package:step_app/utilities/color_utility.dart';
@@ -62,8 +61,8 @@ Widget amountTransferField(TransferController controller) {
                     child: Container(
                       width: 83.w,
                       alignment: Alignment.center,
-                      padding: EdgeInsets.all(4.0),
-                      margin: EdgeInsets.all(8.0),
+                      padding: EdgeInsets.all(4.w),
+                      margin: EdgeInsets.all(8.w),
                       decoration: BoxDecoration(
                         borderRadius: BorderRadius.circular(4.0),
                         color: ColorUtility.colorFBF8FF,

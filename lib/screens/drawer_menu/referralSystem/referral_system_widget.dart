@@ -110,7 +110,7 @@ Widget referralLinkWidget(ReferralSystemController controller) {
       sizedboxheight(10),
       Container(
         // height: 48,
-        padding: EdgeInsets.all(8.0),
+        padding: EdgeInsets.all(8.w),
         decoration: BoxDecoration(
             borderRadius: BorderRadius.circular(4.0),
             border: Border.all(color: Colors.white, width: 0.25)),
@@ -166,7 +166,7 @@ Widget referralCodeWidget(ReferralSystemController controller) {
       sizedboxheight(10),
       Container(
         // height: 48,
-        padding: EdgeInsets.all(8.0),
+        padding: EdgeInsets.all(8.w),
         decoration: BoxDecoration(
             borderRadius: BorderRadius.circular(4.0),
             border: Border.all(color: Colors.white, width: 0.25)),
@@ -215,7 +215,7 @@ Widget detailsContainerReferral(ReferralSystemController controller) {
   final UserController userController = Get.find();
   return Container(
     // height: 200,
-    padding: EdgeInsets.all(8.0),
+    padding: EdgeInsets.all(8.w),
     decoration: BoxDecoration(
       color: ColorUtility.color252525.withValues(alpha: 0.50),
       borderRadius: BorderRadius.circular(8.0),
@@ -433,7 +433,7 @@ Widget tabViewReferralHistoryWidget(List<ReferralHistoryModel> dataList) {
               ),
             ),
             Padding(
-              padding: const EdgeInsets.all(8.0),
+              padding: EdgeInsets.all(8.w),
               child: Column(
                 children: [
                   SizedBox(
@@ -618,7 +618,6 @@ Widget tabViewReferralUserWidget(List<ReferralUserModel> dataList) {
                       topLeft: Radius.circular(12.w))),
               child: Row(
                 mainAxisAlignment: MainAxisAlignment.spaceBetween,
-
                 children: [
                   Text(
                     "Joining Date",
@@ -639,7 +638,7 @@ Widget tabViewReferralUserWidget(List<ReferralUserModel> dataList) {
               ),
             ),
             Padding(
-              padding: const EdgeInsets.all(8.0),
+              padding: EdgeInsets.all(8.w),
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
@@ -720,9 +719,9 @@ Widget tabViewReferralUserWidget(List<ReferralUserModel> dataList) {
                       ),
                     ],
                   ),
-                 SizedBox(
-                        height: 7.h,
-                      ),
+                  SizedBox(
+                    height: 7.h,
+                  ),
                   Row(
                     mainAxisAlignment: MainAxisAlignment.spaceBetween,
                     children: [
@@ -770,7 +769,6 @@ Widget tabViewReferralUserWidget(List<ReferralUserModel> dataList) {
                       //     ),
                       //   ],
                       // )
-                    
                     ],
                   ),
                 ],
