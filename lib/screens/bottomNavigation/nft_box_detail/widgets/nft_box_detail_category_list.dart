@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:gradient_borders/box_borders/gradient_box_border.dart';
 import 'package:step_app/screens/bottomNavigation/nft_box_detail/nft_box_detail_controller.dart';
 import 'package:step_app/screens/bottomNavigation/nft_box_detail/nft_box_detail_model.dart';
 import 'package:step_app/utilities/color_utility.dart';
@@ -49,7 +50,15 @@ class NftBoxDetailCategoryList extends StatelessWidget {
                                   image: DecorationImage(
                                       image: AssetImage(
                                           ImageUtility.categoryBgImg),
-                                      fit: BoxFit.fill)),
+                                      fit: BoxFit.fill),
+                                border: category?.currentCategory == true ?
+                                const GradientBoxBorder(
+                                  gradient: LinearGradient(colors: ColorUtility.blueGradientColor),
+                                  width: 1,
+                                ):null,
+                                  borderRadius: BorderRadius.circular(8.r)
+
+                              ),
                               child: Column(
                                 children: [
                                   SizedBox(
