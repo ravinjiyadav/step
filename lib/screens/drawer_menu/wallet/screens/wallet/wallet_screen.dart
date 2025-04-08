@@ -105,6 +105,9 @@ class _WalletScreenState extends State<WalletScreen> {
                                 child: Column(
                                     crossAxisAlignment: CrossAxisAlignment.start,
                                     children: [
+                                      SizedBox(
+                                        height: 5.h,
+                                      ),
                                       WalletView(controller: controller),
                                       sizedboxheight(24.h),
                                       StaticsListView(controller: controller),

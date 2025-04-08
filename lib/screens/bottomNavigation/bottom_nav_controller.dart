@@ -28,12 +28,13 @@ class BottomNavBarController extends GetxController {
   RxList bottombarScreensList = [
     DashBoardScreen(),
     ActivitiesScreen(),
-    WalletScreen(),
+
     deviceTypeIsIos()
         ? ForecastScreen(isComeFromBottomNavBar: true)
         //  : NftPackagesScreen() //  ios -- android
         :
-    NftBoxScreen() //  ios -- android
+    NftBoxScreen(), //  ios -- android,
+    WalletScreen()
   ].obs;
 
   onitemtap(index) {
@@ -49,11 +50,12 @@ class BottomNavBarController extends GetxController {
     } else if (bottomNavBarCurrentIndex.value == 2) {
       // final WalletController walletController = Get.find();
       // await walletController.refreshPage();
-    } else if (bottomNavBarCurrentIndex.value == 3) {
       if (deviceTypeIsIos()) {
         final ForecastController forecastController = Get.find();
         await forecastController.userforecast();
       } else {}
+    } else if (bottomNavBarCurrentIndex.value == 3) {
+
     }
   }
 
