@@ -150,18 +150,18 @@ class ColorUtility {
   static const Color color28303f = Color(0xFF28303f);
   static const Color colorD3D3AF = Color(0xFFD3D3AF);
   static const Color color252526 = Color(0xFF252526);
-  static const Color colorB32FFF= Color(0xFFB32FFF);
-  static const Color color00FF26= Color(0xFF00FF26);
-  static const Color color6B6B6B= Color(0xFF6B6B6B);
-  static const Color color006810= Color(0xFF006810);
-  static const Color color050505= Color(0xFF050505);
-  static const Color colorF44336= Color(0xFFF44336);
-  static const Color color20BF55= Color(0xFF20BF55);
-  static const Color color41A2AA= Color(0xFF41A2AA);
-  static const Color color410B34= Color(0xFF410B34);
-  static const Color color1B1B1B= Color(0xFF1B1B1B);
-  static const Color color595959= Color(0xFF595959);
-  static const Color color252525= Color(0xFF252525);
+  static const Color colorB32FFF = Color(0xFFB32FFF);
+  static const Color color00FF26 = Color(0xFF00FF26);
+  static const Color color6B6B6B = Color(0xFF6B6B6B);
+  static const Color color006810 = Color(0xFF006810);
+  static const Color color050505 = Color(0xFF050505);
+  static const Color colorF44336 = Color(0xFFF44336);
+  static const Color color20BF55 = Color(0xFF20BF55);
+  static const Color color41A2AA = Color(0xFF41A2AA);
+  static const Color color410B34 = Color(0xFF410B34);
+  static const Color color1B1B1B = Color(0xFF1B1B1B);
+  static const Color color595959 = Color(0xFF595959);
+  static const Color color252525 = Color(0xFF252525);
 
   static Color borderColor = Colors.grey.withValues(alpha: 0.5);
 
