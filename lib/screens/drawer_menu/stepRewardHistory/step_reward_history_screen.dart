@@ -11,6 +11,7 @@ import 'package:step_app/utilities/gradient_tab_indicator.dart';
 import 'package:step_app/utilities/style_utility.dart';
 import 'package:step_app/widgets/appbars/common_appbar.dart';
 import 'package:step_app/widgets/graident_text.dart';
+import 'package:step_app/widgets/no_data_found.dart';
 
 class StepRewardHistoryScreen extends StatefulWidget {
   StepRewardHistoryScreen({super.key});
@@ -61,58 +62,68 @@ class _StepRewardHistoryScreenState extends State<StepRewardHistoryScreen>
       appBar: appbarOnlyTitleCenter("Step Reward History",
           centerTitle: false, isBackBtnShow: true),
       body: Padding(
-        padding: const EdgeInsets.symmetric(horizontal: 16.0, vertical: 24),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            AnimatedBuilder(
-              animation: _tabController.animation!,
-              builder: (context, _) {
-                int selectedIndex = _tabController.index;
-                return TabBar(
-                  controller: _tabController,
-                  dividerColor: Colors.transparent,
-                  indicator: GradientTabIndicator(
-                      gradient: gradient, indicatorHeight: 1),
-                  indicatorWeight: 0.2,
-                  labelPadding: EdgeInsets.symmetric(horizontal: 6),
-                  indicatorSize: TabBarIndicatorSize.tab,
-                  labelColor: Colors.transparent,
-                  unselectedLabelColor: Colors.transparent,
-                  tabs: [
-                    Tab(
-                        child:
-                            gradientText("Subscription", selectedIndex == 0)),
-                    Tab(child: gradientText("NFT Box", selectedIndex == 1)),
-                  ],
-                );
-              },
-            ),
-            SizedBox(height: 20),
-            Expanded(
-              child: TabBarView(
-                controller: _tabController,
-                children: [
-                  StepRewardListWidget(
-                    controller: controller,
-                  ),
-                  NftBoxRewardHistory()
-                ],
-              ),
-            ),
-          ],
-        ),
-      ),
+          padding:  EdgeInsets.symmetric(horizontal: 16.w),
+          child: Obx(
+            () => controller.isLoading.value
+                ? circleProgressIndCustom()
+                : controller.stepRewardHistoryList.isEmpty
+                    ? NftBoxRewardHistory()
+                    : Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          SizedBox(height: 16.h),
+
+                          AnimatedBuilder(
+                            animation: _tabController.animation!,
+                            builder: (context, _) {
+                              int selectedIndex = _tabController.index;
+                              return TabBar(
+                                controller: _tabController,
+                                dividerColor: Colors.transparent,
+                                indicator: GradientTabIndicator(
+                                    gradient: gradient, indicatorHeight: 1),
+                                indicatorWeight: 0.2,
+                                labelPadding:
+                                    EdgeInsets.symmetric(horizontal: 6),
+                                indicatorSize: TabBarIndicatorSize.tab,
+                                labelColor: Colors.transparent,
+                                unselectedLabelColor: Colors.transparent,
+                                tabs: [
+                                  Tab(
+                                      child: gradientText(
+                                          "Subscription", selectedIndex == 0)),
+                                  Tab(
+                                      child: gradientText(
+                                          "NFT Box", selectedIndex == 1)),
+                                ],
+                              );
+                            },
+                          ),
+                          SizedBox(height: 20.h),
+                          Expanded(
+                            child: TabBarView(
+                              controller: _tabController,
+                              children: [
+                                StepRewardListWidget(
+                                  controller: controller,
+                                ),
+                                NftBoxRewardHistory()
+                              ],
+                            ),
+                          ),
+                        ],
+                      ),
+          )),
     );
   }
 
-  // return Scaffold(
+// return Scaffold(
 
-  //   body: Padding(
-  //       padding: EdgeInsets.all(14.w), child: Column(
-  //         children: [
-  // stepRewardList(controller),
-  //         ],
-  //       )),
-  // );
+//   body: Padding(
+//       padding: EdgeInsets.all(14.w), child: Column(
+//         children: [
+// stepRewardList(controller),
+//         ],
+//       )),
+// );
 }
