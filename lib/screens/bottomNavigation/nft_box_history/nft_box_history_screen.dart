@@ -30,7 +30,7 @@ class _NftBoxHistoryScreenState extends State<NftBoxHistoryScreen> {
           centerTitle: false, isBackBtnShow: true),
       body: SafeArea(
         child: Padding(
-            padding: EdgeInsets.all(16.w),
+            padding: EdgeInsets.symmetric(horizontal:16.w),
             child: Obx(() {
               if (controller.isLoading.value && controller.boxHistory.isEmpty) {
                 return circleProgressIndCustom();
@@ -54,6 +54,7 @@ class _NftBoxHistoryScreenState extends State<NftBoxHistoryScreen> {
                   itemCount: controller.boxHistory.length +
                       (controller.hasMore.value ? 1 : 0),
                   itemBuilder: (context, index) {
+
                     if (index == controller.boxHistory.length &&
                         controller.boxHistory.isNotEmpty) {
                       return SizedBox(
@@ -63,6 +64,9 @@ class _NftBoxHistoryScreenState extends State<NftBoxHistoryScreen> {
                     var history = controller.boxHistory[index];
                     return Column(
                       children: [
+                        SizedBox(
+                          height: 15.sp,
+                        ),
                         Container(
                           decoration: BoxDecoration(
                               color: ColorUtility.color050505,
@@ -198,9 +202,7 @@ class _NftBoxHistoryScreenState extends State<NftBoxHistoryScreen> {
                             ],
                           ),
                         ),
-                        SizedBox(
-                          height: 15.sp,
-                        )
+
                       ],
                     );
                   },
