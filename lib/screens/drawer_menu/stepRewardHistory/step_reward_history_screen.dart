@@ -7,6 +7,7 @@ import 'package:step_app/screens/drawer_menu/stepRewardHistory/step_reward_histo
 import 'package:step_app/screens/drawer_menu/stepRewardHistory/step_reward_list_widget.dart';
 import 'package:step_app/utilities/color_utility.dart';
 import 'package:step_app/utilities/gradient_tab_indicator.dart';
+import 'package:step_app/utilities/style_utility.dart';
 import 'package:step_app/widgets/appbars/common_appbar.dart';
 import 'package:step_app/widgets/graident_text.dart';
 
@@ -44,18 +45,13 @@ class _StepRewardHistoryScreenState extends State<StepRewardHistoryScreen>
             shaderCallback: (bounds) => gradient.createShader(
               Rect.fromLTWH(0, 0, bounds.width, bounds.height),
             ),
-            child: Text(
-              text,
-              style: TextStyle(
-                color: Colors.white, // required, will be masked
-                fontWeight: FontWeight.bold,
-              ),
-            ),
+            child: Text(text,
+                style: StyleUtility.soraRegularFBF8FFTextStyle
+                    .copyWith(fontSize: 16.sp)),
           )
-        : Text(
-            text,
-            style: TextStyle(color: Colors.grey),
-          );
+        : Text(text,
+            style: StyleUtility.soraRegularFBF8FFTextStyle
+                .copyWith(fontSize: 16.sp));
   }
 
   @override
