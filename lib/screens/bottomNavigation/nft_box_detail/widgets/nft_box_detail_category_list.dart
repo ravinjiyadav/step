@@ -105,7 +105,8 @@ class NftBoxDetailCategoryList extends StatelessWidget {
                                                         borderRadiuscircular(
                                                             20.h),
                                                     child: cachedNetworkImageCustom(
-                                                        "https://miro.medium.com/v2/resize:fit:720/format:webp/1*5zs4VM6sWvTRSwT9sAl4gg.png",
+                                                      category?.imageUrl ?? "",
+                                                        // "https://miro.medium.com/v2/resize:fit:720/format:webp/1*5zs4VM6sWvTRSwT9sAl4gg.png",
                                                         errorIcon: Icons.error),
                                                   ),
                                                 ),
