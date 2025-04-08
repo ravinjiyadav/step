@@ -70,6 +70,7 @@ class _NftBoxHistoryScreenState extends State<NftBoxHistoryScreen> {
                               border: Border.all(
                                   width: 0.5, color: ColorUtility.color999999)),
                           child: Column(
+                            crossAxisAlignment: CrossAxisAlignment.start,
                             children: [
                               Container(
                                 padding: EdgeInsets.all(8.w),
@@ -93,9 +94,11 @@ class _NftBoxHistoryScreenState extends State<NftBoxHistoryScreen> {
                                       MainAxisAlignment.spaceBetween,
                                   children: [
                                     Column(
+                                      crossAxisAlignment:
+                                          CrossAxisAlignment.start,
                                       children: [
                                         Text(
-                                          "Subscription Date",
+                                          "Invested Date",
                                           style: StyleUtility
                                               .soraRegular999999TextStyle
                                               .copyWith(fontSize: 10.sp),
@@ -142,60 +145,56 @@ class _NftBoxHistoryScreenState extends State<NftBoxHistoryScreen> {
                                     SizedBox(
                                       width: 10.w,
                                     ),
-                                    Expanded(
-                                      child: Column(
-                                        children: [
-                                          Text(
-                                            "Amount",
-                                            style: StyleUtility
-                                                .soraRegular999999TextStyle
-                                                .copyWith(fontSize: 10.sp),
-                                          ),
-                                          SizedBox(
-                                            height: 7.h,
-                                          ),
-                                          Text(
-                                            history.amountUsd ?? "",
-                                            style: StyleUtility
-                                                .soraBoldFBF8FFTextStyle
-                                                .copyWith(
-                                                    fontSize: 12.sp,
-                                                    color: ColorUtility
-                                                        .color20BF55),
-                                          ),
-                                        ],
-                                      ),
-                                    ),
-                                    SizedBox(
-                                      width: 5.w,
-                                    ),
-                                    Expanded(
-                                      child: Column(
-                                        children: [
-                                          Text(
-                                            "MNT",
-                                            style: StyleUtility
-                                                .soraRegular999999TextStyle
-                                                .copyWith(fontSize: 10.sp),
-                                          ),
-                                          SizedBox(
-                                            height: 7.h,
-                                          ),
-                                          Text(
-                                            history.amountMnt ?? "",
-                                            style: StyleUtility
-                                                .soraBoldFBF8FFTextStyle
-                                                .copyWith(
-                                                    fontSize: 12.sp,
-                                                    color: ColorUtility
-                                                        .color56E3FF),
-                                          ),
-                                        ],
-                                      ),
+                                    Column(
+                                      children: [
+                                        Text(
+                                          "Amount",
+                                          style: StyleUtility
+                                              .soraRegular999999TextStyle
+                                              .copyWith(fontSize: 10.sp),
+                                        ),
+                                        SizedBox(
+                                          height: 7.h,
+                                        ),
+                                        Text(
+                                          history.amountUsd ?? "",
+                                          style: StyleUtility
+                                              .soraBoldFBF8FFTextStyle
+                                              .copyWith(
+                                                  fontSize: 12.sp,
+                                                  color:
+                                                      ColorUtility.color20BF55),
+                                        ),
+                                      ],
                                     ),
                                   ],
                                 ),
-                              )
+                              ),
+                              Padding(
+                                padding: const EdgeInsets.all(8.0),
+                                child: Column(
+                                  crossAxisAlignment: CrossAxisAlignment.start,
+                                  children: [
+                                    Text(
+                                      "MNT",
+                                      style: StyleUtility
+                                          .soraRegular999999TextStyle
+                                          .copyWith(fontSize: 10.sp),
+                                    ),
+                                    SizedBox(
+                                      height: 7.h,
+                                    ),
+                                    Text(
+                                      history.amountMnt ?? "",
+                                      style: StyleUtility
+                                          .soraBoldFBF8FFTextStyle
+                                          .copyWith(
+                                              fontSize: 12.sp,
+                                              color: ColorUtility.color56E3FF),
+                                    ),
+                                  ],
+                                ),
+                              ),
                             ],
                           ),
                         ),

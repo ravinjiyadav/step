@@ -412,8 +412,8 @@ class _ActivitiesScreenState extends State<ActivitiesScreen> {
                         children: [
                           Text(
                             "Your Activity",
-                            style:StyleUtility.ts24white600SoroFBF8FF
-                                .copyWith(fontSize: TextSizeUtility.textSize18.sp),
+                            style: StyleUtility.ts24white600SoroFBF8FF.copyWith(
+                                fontSize: TextSizeUtility.textSize18.sp),
                           ),
                           SizedBox(
                             height: 12.h,
@@ -597,6 +597,42 @@ class _ActivitiesScreenState extends State<ActivitiesScreen> {
                                         Text(
                                           // "25-March-2025",
                                           CommonMethod.getDate(DateTime.now()),
+                                          style: StyleUtility
+                                              .soraRegularE8E8E8TextStyle
+                                              .copyWith(fontSize: 14.sp),
+                                        )
+                                      ],
+                                    ),
+                                    SizedBox(
+                                      height: 8.h,
+                                    ),
+                                    Row(
+                                      mainAxisAlignment:
+                                          MainAxisAlignment.spaceBetween,
+                                      children: [
+                                        Row(
+                                          children: [
+                                            SizedBox(
+                                                height: 24.h,
+                                                width: 24.w,
+                                                child: Image.asset(
+                                                    ImageUtility.avgDistanceIcon)),
+                                            SizedBox(width: 8.w),
+                                            Text(
+                                              "Avg Daily Distance",
+                                              style: StyleUtility
+                                                  .soraRegularDBDBDBTextStyle
+                                                  .copyWith(fontSize: 14.sp),
+                                            ),
+                                          ],
+                                        ),
+                                        // dailyStepsChartDetails(
+                                        //   ImageUtility.caloriIcon,
+                                        //   "Distance",
+                                        //   "~${controller.activityWeekMonthModel.value.distanceTotal}KM",
+                                        // )
+                                        Text(
+                                          "~${controller.activityWeekMonthModel.value.distanceAvrage}KM",
                                           style: StyleUtility
                                               .soraRegularE8E8E8TextStyle
                                               .copyWith(fontSize: 14.sp),

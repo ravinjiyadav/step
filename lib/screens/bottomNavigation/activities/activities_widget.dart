@@ -311,13 +311,18 @@ Widget barChart(ActivitiesController controller) {
             ),
             dailyStepsChartDetails(
               ImageUtility.distanceIcon,
-              "Avg $dailyMonthly \nDistance",
-              "~${controller.activityWeekMonthModel.value.distanceAvrage}KM",
-            ),
-            dailyStepsChartDetails(
-              ImageUtility.caloriIcon,
               "Distance",
               "~${controller.activityWeekMonthModel.value.distanceTotal}KM",
+            ),
+            // dailyStepsChartDetails(
+            //   ImageUtility.caloriIcon,
+            //   "Distance",
+            //   "~${controller.activityWeekMonthModel.value.distanceTotal}KM",
+            // )
+            dailyStepsChartDetails(
+              ImageUtility.caloriIcon,
+              "Calories",
+              controller.activityWeekMonthModel.value.calloryBurn,
             )
           ],
         )

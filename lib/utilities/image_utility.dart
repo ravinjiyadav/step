@@ -123,6 +123,7 @@ class ImageUtility {
   static const String circleStepIcon = 'assets/icons/circle_step_icon.png';
   static const String goalIcon = 'assets/icons/goal_icon.png';
   static const String distanceIcon = 'assets/icons/distance_icon.png';
+  static const String avgDistanceIcon = 'assets/icons/avg_distance_icon.png';
   static const String caloriIcon = 'assets/icons/calori_icon.png';
   static const String lockIcon = 'assets/icons/lock_icon.png';
   static const String unlockIcon = 'assets/icons/unlock_icon.png';
