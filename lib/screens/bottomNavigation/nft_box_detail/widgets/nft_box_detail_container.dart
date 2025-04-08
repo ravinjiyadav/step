@@ -71,28 +71,26 @@ class NftBoxDetailContainerWidget extends StatelessWidget {
                   mainAxisAlignment: MainAxisAlignment.spaceAround,
                   children: [
                     SizedBox(
-                      width: 40.w,
+                      width: 45.w,
                       child: Image.asset(ImageUtility.sprinkleLeft),
                     ),
-                    Column(
-                      children: [
-                        SizedBox(
-                          width: 105.w,
-                          height: 137.w,
-                          child: Image.asset(
-                            ImageUtility.nftBoxImg,
-                            fit: BoxFit.contain,
-                          ),
-                        ),
-                      ],
+                    SizedBox(
+                      width: 170.w,
+                      child: Image.asset(
+                        ImageUtility.nftBoxImg,
+                        fit: BoxFit.contain,
+                      ),
                     ),
                     SizedBox(
-                      width: 40.w,
+                      width: 45.w,
                       child: Image.asset(ImageUtility.sprinkleLeft),
                     ),
                   ],
                 ),
               ),
+              SizedBox(
+                height: 10.h,
+              )
             ],
           ),
         ),
