@@ -4,13 +4,11 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
 import 'package:step_app/screens/drawer_menu/stepRewardHistory/nft_box_reward/nft_box_reward_history.dart';
 import 'package:step_app/screens/drawer_menu/stepRewardHistory/step_reward_history_controller.dart';
-import 'package:step_app/screens/drawer_menu/stepRewardHistory/step_reward_history_widget.dart';
 import 'package:step_app/screens/drawer_menu/stepRewardHistory/step_reward_list_widget.dart';
 import 'package:step_app/utilities/color_utility.dart';
 import 'package:step_app/utilities/gradient_tab_indicator.dart';
 import 'package:step_app/utilities/style_utility.dart';
 import 'package:step_app/widgets/appbars/common_appbar.dart';
-import 'package:step_app/widgets/graident_text.dart';
 import 'package:step_app/widgets/no_data_found.dart';
 
 class StepRewardHistoryScreen extends StatefulWidget {

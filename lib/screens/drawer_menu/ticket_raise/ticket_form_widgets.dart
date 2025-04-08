@@ -202,7 +202,7 @@ Widget videoUploadTicketWidget(TicketRaiseController controller) {
       sizedboxheight(10),
       Container(
         // height: 48,
-        padding: const EdgeInsets.all(8.0),
+        padding:  EdgeInsets.all(8.w),
         decoration: BoxDecoration(
             borderRadius: BorderRadius.circular(4.0),
             border: Border.all(color: Colors.white, width: 0.25)),

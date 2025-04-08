@@ -1,3 +1,5 @@
+// ignore_for_file: prefer_collection_literals
+
 class BoxDetailModel {
   bool? success;
   int? status;
@@ -12,15 +14,15 @@ class BoxDetailModel {
     status = json['status'];
     msg = json['msg'];
     epoch = json['epoch'];
-    data = json['data'] != null ? new Data.fromJson(json['data']) : null;
+    data = json['data'] != null ? Data.fromJson(json['data']) : null;
   }
 
   Map<String, dynamic> toJson() {
-    final Map<String, dynamic> data = new Map<String, dynamic>();
-    data['success'] = this.success;
-    data['status'] = this.status;
-    data['msg'] = this.msg;
-    data['epoch'] = this.epoch;
+    final Map<String, dynamic> data = Map<String, dynamic>();
+    data['success'] = success;
+    data['status'] = status;
+    data['msg'] = msg;
+    data['epoch'] = epoch;
     if (this.data != null) {
       data['data'] = this.data!.toJson();
     }
@@ -54,13 +56,13 @@ class Data {
   }
 
   Map<String, dynamic> toJson() {
-    final Map<String, dynamic> data = new Map<String, dynamic>();
-    data['amount_usd'] = this.amountUsd;
-    data['validity'] = this.validity;
-    data['reward_percent'] = this.rewardPercent;
-    data['category_name'] = this.categoryName;
-    data['max_steps'] = this.maxSteps;
-    data['amount_mnt'] = this.amountMnt;
+    final Map<String, dynamic> data = Map<String, dynamic>();
+    data['amount_usd'] = amountUsd;
+    data['validity'] = validity;
+    data['reward_percent'] = rewardPercent;
+    data['category_name'] = categoryName;
+    data['max_steps'] = maxSteps;
+    data['amount_mnt'] = amountMnt;
     return data;
   }
 }

@@ -3,6 +3,7 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:step_app/screens/bottomNavigation/nft_box_detail/nft_box_detail_controller.dart';
 import 'package:step_app/screens/bottomNavigation/nft_box_detail/nft_box_detail_model.dart';
 import 'package:step_app/utilities/color_utility.dart';
+import 'package:step_app/utilities/const_funtions.dart';
 import 'package:step_app/utilities/image_utility.dart';
 import 'package:step_app/utilities/style_utility.dart';
 import 'package:step_app/utilities/text_size_utility.dart';
@@ -43,7 +44,7 @@ class NftBoxDetailCategoryList extends StatelessWidget {
                           children: [
                             Container(
                               width: 185.sp,
-                            //  height: 320.h,
+                              //  height: 320.h,
                               decoration: BoxDecoration(
                                   image: DecorationImage(
                                       image: AssetImage(
@@ -91,13 +92,33 @@ class NftBoxDetailCategoryList extends StatelessWidget {
                                                     gradient: LinearGradient(
                                                         colors: ColorUtility
                                                             .blueGradientColor)),
-                                                child: Text(
-                                                  "${i + 1}",
-                                                  style: StyleUtility
-                                                      .soraBoldFFFFFTextStyle
-                                                      .copyWith(
-                                                          fontSize: 21.sp),
+                                                child: Container(
+                                                  width: 36.h,
+                                                  height: 36.h,
+                                                  decoration: BoxDecoration(
+                                                      border: borderCustom(),
+                                                      borderRadius:
+                                                          borderRadiuscircular(
+                                                              18.h)),
+                                                  child: ClipRRect(
+                                                    borderRadius:
+                                                        borderRadiuscircular(
+                                                            20.h),
+                                                    child: cachedNetworkImageCustom(
+                                                        "https://miro.medium.com/v2/resize:fit:720/format:webp/1*5zs4VM6sWvTRSwT9sAl4gg.png",
+                                                        errorIcon: Icons.error),
+                                                  ),
                                                 ),
+
+                                                // Image.network(
+                                                //     "https://miro.medium.com/v2/resize:fit:720/format:webp/1*5zs4VM6sWvTRSwT9sAl4gg.png")
+                                                // Text(
+                                                //   "${i + 1}",
+                                                //   style: StyleUtility
+                                                //       .soraBoldFFFFFTextStyle
+                                                //       .copyWith(
+                                                //           fontSize: 21.sp),
+                                                // ),
                                               )))
                                     ]),
                                   ),

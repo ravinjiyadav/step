@@ -1,8 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
-import 'package:get/get_core/src/get_main.dart';
-import 'package:step_app/logger/app_logger.dart';
 import 'package:step_app/utilities/color_utility.dart';
 import 'package:step_app/utilities/const_funtions.dart';
 import 'package:step_app/utilities/style_utility.dart';
@@ -30,7 +28,7 @@ class _NftBoxHistoryScreenState extends State<NftBoxHistoryScreen> {
           centerTitle: false, isBackBtnShow: true),
       body: SafeArea(
         child: Padding(
-            padding: EdgeInsets.symmetric(horizontal:16.w),
+            padding: EdgeInsets.symmetric(horizontal: 16.w),
             child: Obx(() {
               if (controller.isLoading.value && controller.boxHistory.isEmpty) {
                 return circleProgressIndCustom();
@@ -54,7 +52,6 @@ class _NftBoxHistoryScreenState extends State<NftBoxHistoryScreen> {
                   itemCount: controller.boxHistory.length +
                       (controller.hasMore.value ? 1 : 0),
                   itemBuilder: (context, index) {
-
                     if (index == controller.boxHistory.length &&
                         controller.boxHistory.isNotEmpty) {
                       return SizedBox(
@@ -92,7 +89,7 @@ class _NftBoxHistoryScreenState extends State<NftBoxHistoryScreen> {
                                 ),
                               ),
                               Padding(
-                                padding: const EdgeInsets.all(8.0),
+                                padding: EdgeInsets.all(8.w),
                                 child: Row(
                                   mainAxisAlignment:
                                       MainAxisAlignment.spaceBetween,
@@ -175,7 +172,7 @@ class _NftBoxHistoryScreenState extends State<NftBoxHistoryScreen> {
                                 ),
                               ),
                               Padding(
-                                padding: const EdgeInsets.all(8.0),
+                                padding: EdgeInsets.all(8.w),
                                 child: Column(
                                   crossAxisAlignment: CrossAxisAlignment.start,
                                   children: [
@@ -202,7 +199,6 @@ class _NftBoxHistoryScreenState extends State<NftBoxHistoryScreen> {
                             ],
                           ),
                         ),
-
                       ],
                     );
                   },

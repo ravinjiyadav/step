@@ -1,3 +1,5 @@
+// ignore_for_file: prefer_collection_literals
+
 class NftBoxRewardHistoryModel {
   bool? success;
   int? status;
@@ -16,17 +18,17 @@ class NftBoxRewardHistoryModel {
     if (json['data'] != null) {
       data = <NftReward>[];
       json['data'].forEach((v) {
-        data!.add(new NftReward.fromJson(v));
+        data!.add(NftReward.fromJson(v));
       });
     }
   }
 
   Map<String, dynamic> toJson() {
-    final Map<String, dynamic> data = new Map<String, dynamic>();
-    data['success'] = this.success;
-    data['status'] = this.status;
-    data['msg'] = this.msg;
-    data['epoch'] = this.epoch;
+    final Map<String, dynamic> data = Map<String, dynamic>();
+    data['success'] = success;
+    data['status'] = status;
+    data['msg'] = msg;
+    data['epoch'] = epoch;
     if (this.data != null) {
       data['data'] = this.data!.map((v) => v.toJson()).toList();
     }
@@ -57,12 +59,12 @@ class NftReward {
   }
 
   Map<String, dynamic> toJson() {
-    final Map<String, dynamic> data = new Map<String, dynamic>();
-    data['reward'] = this.reward;
-    data['steps'] = this.steps;
-    data['reward_percent'] = this.rewardPercent;
-    data['reward_date'] = this.rewardDate;
-    data['mnt_price'] = this.mntPrice;
+    final Map<String, dynamic> data = Map<String, dynamic>();
+    data['reward'] = reward;
+    data['steps'] = steps;
+    data['reward_percent'] = rewardPercent;
+    data['reward_date'] = rewardDate;
+    data['mnt_price'] = mntPrice;
     return data;
   }
 }

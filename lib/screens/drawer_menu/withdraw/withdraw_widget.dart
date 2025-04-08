@@ -237,8 +237,8 @@ Widget amountField(WithdrawController controller) {
                       width: 83.w,
                       height: 20.h,
                       alignment: Alignment.center,
-                      padding: EdgeInsets.all(4.0),
-                      margin: EdgeInsets.all(8.0),
+                      padding: EdgeInsets.all(4. w),
+                      margin: EdgeInsets.all(8.w),
                       decoration: BoxDecoration(
                         borderRadius: BorderRadius.circular(4.0),
                         color: ColorUtility.colorFBF8FF,

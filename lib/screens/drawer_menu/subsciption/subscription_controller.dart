@@ -2,7 +2,6 @@ import 'package:get/get.dart';
 import 'package:intl/intl.dart';
 import 'package:step_app/logger/app_logger.dart';
 import 'package:step_app/models/my_subscription_plan.dart';
-import 'package:step_app/models/my_transaction_history.dart';
 import 'package:step_app/networking/api_end_point.dart';
 import 'package:step_app/networking/api_service.dart';
 import 'package:step_app/networking/repository/nft_box_repository.dart';

@@ -1,8 +1,6 @@
 import 'package:get/get.dart';
 import 'package:step_app/logger/app_logger.dart';
 import 'package:step_app/networking/repository/nft_box_repository.dart';
-import 'package:step_app/networking/repository/notification_repository.dart';
-import 'package:step_app/screens/bottomNavigation/notification/model/notification_list_model.dart';
 
 import 'nft_box_reward_history_model.dart';
 

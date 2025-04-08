@@ -1,3 +1,5 @@
+// ignore_for_file: prefer_collection_literals
+
 class NftBoxHistoryModel {
   bool? success;
   int? status;
@@ -13,15 +15,15 @@ class NftBoxHistoryModel {
     status = json['status'];
     msg = json['msg'];
     epoch = json['epoch'];
-    data = json['data'] != null ? new Data.fromJson(json['data']) : null;
+    data = json['data'] != null ? Data.fromJson(json['data']) : null;
   }
 
   Map<String, dynamic> toJson() {
-    final Map<String, dynamic> data = new Map<String, dynamic>();
-    data['success'] = this.success;
-    data['status'] = this.status;
-    data['msg'] = this.msg;
-    data['epoch'] = this.epoch;
+    final Map<String, dynamic> data = Map<String, dynamic>();
+    data['success'] = success;
+    data['status'] = status;
+    data['msg'] = msg;
+    data['epoch'] = epoch;
     if (this.data != null) {
       data['data'] = this.data!.toJson();
     }
@@ -40,16 +42,16 @@ class Data {
     if (json['history'] != null) {
       history = <NftHistory>[];
       json['history'].forEach((v) {
-        history!.add(new NftHistory.fromJson(v));
+        history!.add(NftHistory.fromJson(v));
       });
     }
   }
 
   Map<String, dynamic> toJson() {
-    final Map<String, dynamic> data = new Map<String, dynamic>();
-    data['currentPage'] = this.currentPage;
-    if (this.history != null) {
-      data['history'] = this.history!.map((v) => v.toJson()).toList();
+    final Map<String, dynamic> data = Map<String, dynamic>();
+    data['currentPage'] = currentPage;
+    if (history != null) {
+      data['history'] = history!.map((v) => v.toJson()).toList();
     }
     return data;
   }
@@ -72,11 +74,11 @@ class NftHistory {
   }
 
   Map<String, dynamic> toJson() {
-    final Map<String, dynamic> data = new Map<String, dynamic>();
-    data['amount_usd'] = this.amountUsd;
-    data['amount_mnt'] = this.amountMnt;
-    data['investment_date'] = this.investmentDate;
-    data['expiry_date'] = this.expiryDate;
+    final Map<String, dynamic> data = Map<String, dynamic>();
+    data['amount_usd'] = amountUsd;
+    data['amount_mnt'] = amountMnt;
+    data['investment_date'] = investmentDate;
+    data['expiry_date'] = expiryDate;
     return data;
   }
 }

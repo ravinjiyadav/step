@@ -38,7 +38,7 @@ class WalletView extends StatelessWidget {
           mainAxisAlignment: MainAxisAlignment.spaceAround,
           children: [
             Padding(
-              padding: const EdgeInsets.all(8.0),
+              padding:  EdgeInsets.all(8.w),
               child: Text(
                 // "Wallet Balance",
                 "Total Balance",
@@ -68,7 +68,7 @@ class WalletView extends StatelessWidget {
             ),
             userController.userData.value.bnbAddress != ""
                 ? Padding(
-                    padding: const EdgeInsets.all(8.0),
+                    padding:  EdgeInsets.all(8.w),
                     child: Row(
                       children: [
                         Expanded(

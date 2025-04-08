@@ -7,10 +7,6 @@ import 'package:step_app/networking/api_service.dart';
 import 'package:step_app/screens/bottomNavigation/activities/activities_controller.dart';
 import 'package:step_app/screens/bottomNavigation/activities/activities_screen.dart';
 import 'package:step_app/screens/bottomNavigation/dashboard/dashboard_screen.dart';
-import 'package:step_app/screens/bottomNavigation/leaderboard/leaderboard_controller.dart';
-import 'package:step_app/screens/bottomNavigation/leaderboard/leaderboard_screen.dart';
-import 'package:step_app/screens/bottomNavigation/nft_packages/nft_packages_screen.dart';
-import 'package:step_app/screens/drawer_menu/wallet/controller/wallet_controller.dart';
 import 'package:step_app/screens/drawer_menu/wallet/screens/wallet/wallet_screen.dart';
 import 'package:step_app/utilities/common_method.dart';
 import 'package:step_app/utilities/const_funtions.dart';
@@ -32,8 +28,7 @@ class BottomNavBarController extends GetxController {
     deviceTypeIsIos()
         ? ForecastScreen(isComeFromBottomNavBar: true)
         //  : NftPackagesScreen() //  ios -- android
-        :
-    NftBoxScreen(), //  ios -- android,
+        : NftBoxScreen(), //  ios -- android,
     WalletScreen()
   ].obs;
 
@@ -54,9 +49,7 @@ class BottomNavBarController extends GetxController {
         final ForecastController forecastController = Get.find();
         await forecastController.userforecast();
       } else {}
-    } else if (bottomNavBarCurrentIndex.value == 3) {
-
-    }
+    } else if (bottomNavBarCurrentIndex.value == 3) {}
   }
 
   Future<bool> onbottomBackClick(context) async {

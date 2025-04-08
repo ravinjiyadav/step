@@ -44,7 +44,7 @@ Widget rewardLevelListview(RewardlevelController controller) {
                                 .withValues(alpha: 0.20)),
                       ),
                       Padding(
-                        padding: const EdgeInsets.all(8.0),
+                        padding:  EdgeInsets.all(8.w),
                         child: Column(
                           children: [
                             Row(

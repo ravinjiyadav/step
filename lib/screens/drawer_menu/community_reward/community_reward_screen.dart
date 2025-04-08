@@ -97,7 +97,7 @@ class _CommunityRewardScreenState extends State<CommunityRewardScreen> {
                           ),
                           Container(
                             height: 40,
-                            padding: EdgeInsets.all(8.0),
+                            padding: EdgeInsets.all(8.w),
                             decoration: BoxDecoration(
                                 borderRadius: BorderRadius.circular(4.0),
                                 border: Border.all(
@@ -140,7 +140,7 @@ class _CommunityRewardScreenState extends State<CommunityRewardScreen> {
                                     margin: EdgeInsets.only(top: 10.h),
                                     child: Container(
                                       height: 40,
-                                      padding: EdgeInsets.all(8.0),
+                                      padding: EdgeInsets.all(8.w),
                                       decoration: BoxDecoration(
                                           borderRadius:
                                               BorderRadius.circular(4.0),
@@ -363,7 +363,7 @@ Widget communityRewardCommonContainerlist(titleText, valueText) {
       // Obx(() =>
       Container(
     height: 40,
-    padding: EdgeInsets.all(8.0),
+    padding: EdgeInsets.all(8.w),
     decoration: BoxDecoration(
         borderRadius: BorderRadius.circular(4.0),
         border: Border.all(
@@ -727,7 +727,7 @@ Widget bonusHistory(List<MatchingBonusHistoryModel> dataList) {
            
            
             Padding(
-              padding: EdgeInsets.all(8.0),
+              padding: EdgeInsets.all(8.w),
               child: Column(
                 children: [
                   Row(
