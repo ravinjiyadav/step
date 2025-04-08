@@ -13,7 +13,7 @@ Widget tabbarCustomTicket(TicketRaiseController controller) {
     child: Row(
       mainAxisAlignment: MainAxisAlignment.spaceBetween,
       children: [
-        tabWidgetTicket(controller, 0, 'Generate Ticket'),
+        tabWidgetTicket(controller, 0, 'Create Ticket'),
         tabWidgetTicket(controller, 1, 'History')
       ],
     ),
