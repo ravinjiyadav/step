@@ -290,25 +290,25 @@ Widget detailsContainerReferral(ReferralSystemController controller) {
                 )
               ],
             ),
-            sizedboxheight(12),
-            Row(
-              mainAxisAlignment: MainAxisAlignment.spaceBetween,
-              children: [
-                Expanded(
-                    child: Text(
-                  "Rank",
-                  style: StyleUtility.headerTextStyle.copyWith(
-                      fontSize: TextSizeUtility.textSize14.sp,
-                      color: ColorUtility.colorD0D0D0),
-                )),
-                Text(
-                  controller.getReferralRank(),
-                  style: StyleUtility.headerTextStyle.copyWith(
-                      fontSize: TextSizeUtility.textSize14.sp,
-                      color: ColorUtility.colorD0D0D0),
-                )
-              ],
-            ),
+            // sizedboxheight(12),
+            // Row(
+            //   mainAxisAlignment: MainAxisAlignment.spaceBetween,
+            //   children: [
+            //     Expanded(
+            //         child: Text(
+            //       "Rank",
+            //       style: StyleUtility.headerTextStyle.copyWith(
+            //           fontSize: TextSizeUtility.textSize14.sp,
+            //           color: ColorUtility.colorD0D0D0),
+            //     )),
+            //     Text(
+            //       controller.getReferralRank(),
+            //       style: StyleUtility.headerTextStyle.copyWith(
+            //           fontSize: TextSizeUtility.textSize14.sp,
+            //           color: ColorUtility.colorD0D0D0),
+            //     )
+            //   ],
+            // ),
             sizedboxheight(5)
           ],
         )),
