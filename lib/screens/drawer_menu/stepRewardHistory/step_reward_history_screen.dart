@@ -71,9 +71,11 @@ class _StepRewardHistoryScreenState extends State<StepRewardHistoryScreen>
                 return TabBar(
                   controller: _tabController,
                   dividerColor: Colors.transparent,
-                  indicator: GradientTabIndicator(gradient: gradient),
-                  labelPadding: EdgeInsets.symmetric(horizontal: 8),
-                  indicatorSize: TabBarIndicatorSize.label,
+                  indicator: GradientTabIndicator(
+                      gradient: gradient, indicatorHeight: 1),
+                  indicatorWeight: 0.2,
+                  labelPadding: EdgeInsets.symmetric(horizontal: 6),
+                  indicatorSize: TabBarIndicatorSize.tab,
                   labelColor: Colors.transparent,
                   unselectedLabelColor: Colors.transparent,
                   tabs: [

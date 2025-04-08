@@ -2,34 +2,43 @@ import 'package:flutter/material.dart';
 
 class GradientTabIndicator extends Decoration {
   final Gradient gradient;
+  final double indicatorHeight;
 
-  GradientTabIndicator({required this.gradient});
+  const GradientTabIndicator({
+    required this.gradient,
+    this.indicatorHeight = 3.0, // set thin height here
+  });
 
   @override
   BoxPainter createBoxPainter([VoidCallback? onChanged]) {
-    return _GradientTabIndicatorPainter(gradient: gradient);
+    return _GradientPainter(this);
   }
 }
 
-class _GradientTabIndicatorPainter extends BoxPainter {
-  final Gradient gradient;
+class _GradientPainter extends BoxPainter {
+  final GradientTabIndicator decoration;
 
-  _GradientTabIndicatorPainter({required this.gradient});
+  _GradientPainter(this.decoration);
 
   @override
   void paint(Canvas canvas, Offset offset, ImageConfiguration configuration) {
     final Paint paint = Paint()
-      ..shader = gradient.createShader(
-        Rect.fromLTWH(offset.dx, offset.dy, configuration.size!.width, 4),
-      )
-      ..style = PaintingStyle.fill;
+      ..shader = decoration.gradient.createShader(
+        Rect.fromLTWH(
+          offset.dx,
+          configuration.size!.height - decoration.indicatorHeight,
+          configuration.size!.width,
+          decoration.indicatorHeight,
+        ),
+      );
 
     final Rect rect = Rect.fromLTWH(
       offset.dx,
-      configuration.size!.height - 4,
+      offset.dy + configuration.size!.height - decoration.indicatorHeight,
       configuration.size!.width,
-      4,
+      decoration.indicatorHeight,
     );
+
     canvas.drawRect(rect, paint);
   }
 }
