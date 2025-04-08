@@ -22,7 +22,6 @@ class NftBoxHistoryController extends GetxController {
   Future<void> boxInvestmentHistory() async {
     if (isLoading.value || !hasMore.value) return;
 
-    AppLogger.logD("Fetch Next 2");
     isLoading.value = true;
 
     final Map<String, dynamic> rawData = {
@@ -33,15 +32,14 @@ class NftBoxHistoryController extends GetxController {
     try {
       await NftBoxRepository.boxInvestmentHistory(rawData).then((value) async {
         if (value.success == true) {
-          List<NftHistory> notificationList2 = value.data?.history ?? [];
-          if (notificationList2.isEmpty) {
+          List<NftHistory> nftHistory = value.data?.history ?? [];
+          if (nftHistory.isEmpty) {
             hasMore.value = false; // No more posts to load
           } else {
-            if (notificationList2.length < 10) {
+            if (nftHistory.length < 10) {
               hasMore.value = false; // No more posts to load
             }
-            boxHistory
-                .addAll(notificationList2); // Add fetched posts to the list
+            boxHistory.addAll(nftHistory); // Add fetched posts to the list
             page.value++; // Increment the page for next fetch
           }
         } else {
