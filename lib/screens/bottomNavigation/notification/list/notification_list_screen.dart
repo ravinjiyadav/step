@@ -30,7 +30,7 @@ class _NotificationListScreenState extends State<NotificationListScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: ColorUtility.color0E0E0F,
+        backgroundColor: ColorUtility.color0E0E0F,
         //  backgroundColor: Colors.black,
         appBar: appbarOnlyTitleCenterBackgroundColorBlack("Notification",
             centerTitle: false, isBackBtnShow: true),
@@ -67,14 +67,16 @@ class _NotificationListScreenState extends State<NotificationListScreen> {
                     ),
                   ),
                 ),
-
                 ListView.builder(
-                  itemCount: notificationListController.notificationList.length +
-                      (notificationListController.hasMore.value ? 1 : 0),
+                  itemCount:
+                      notificationListController.notificationList.length +
+                          (notificationListController.hasMore.value ? 1 : 0),
                   itemBuilder: (context, index) {
                     if (index ==
-                            notificationListController.notificationList.length &&
-                        notificationListController.notificationList.isNotEmpty) {
+                            notificationListController
+                                .notificationList.length &&
+                        notificationListController
+                            .notificationList.isNotEmpty) {
                       return SizedBox(
                           height: 200, child: circleProgressIndCustom());
                     }
@@ -94,8 +96,8 @@ class _NotificationListScreenState extends State<NotificationListScreen> {
                             gradient: LinearGradient(
                           colors: notification.users?[0].readDate != null
                               ? [
-                            ColorUtility.color0E0E0F,
-                            ColorUtility.color0E0E0F,
+                                  ColorUtility.color0E0E0F,
+                                  ColorUtility.color0E0E0F,
                                 ]
                               : ColorUtility.borderButtonColor,
                         )),
@@ -107,8 +109,8 @@ class _NotificationListScreenState extends State<NotificationListScreen> {
                               Row(
                                 crossAxisAlignment: CrossAxisAlignment.start,
                                 children: [
-                                  Image.asset(ImageUtility.defaultNotificationImg,
-                                      width: 40.w),
+                                  Image.asset(ImageUtility.userIcon,
+                                      width: 60.w),
                                   SizedBox(
                                     width: 8.w,
                                   ),
@@ -192,7 +194,8 @@ class _NotificationListScreenState extends State<NotificationListScreen> {
                               ),
                               Divider(
                                 height: 1,
-                                color: ColorUtility.color999999 .withValues(alpha:0.50),
+                                color: ColorUtility.color999999
+                                    .withValues(alpha: 0.50),
                                 thickness: 1.0,
                               )
                             ],
