@@ -1,3 +1,5 @@
+// ignore_for_file: prefer_collection_literals
+
 class NftBoxDetailModel {
   bool? success;
   int? status;
@@ -14,15 +16,15 @@ class NftBoxDetailModel {
     msg = json['msg'];
     epoch = json['epoch'];
     data =
-        json['data'] != null ? new NftDetailsData.fromJson(json['data']) : null;
+        json['data'] != null ? NftDetailsData.fromJson(json['data']) : null;
   }
 
   Map<String, dynamic> toJson() {
-    final Map<String, dynamic> data = new Map<String, dynamic>();
-    data['success'] = this.success;
-    data['status'] = this.status;
-    data['msg'] = this.msg;
-    data['epoch'] = this.epoch;
+    final Map<String, dynamic> data = Map<String, dynamic>();
+    data['success'] = success;
+    data['status'] = status;
+    data['msg'] = msg;
+    data['epoch'] = epoch;
     if (this.data != null) {
       data['data'] = this.data!.toJson();
     }
@@ -47,26 +49,26 @@ class NftDetailsData {
     amountMnt = json['amount_mnt'];
 
     boxPurchaseDetails = json['box_purchase_details'] != null
-        ? new BoxPurchaseDetails.fromJson(json['box_purchase_details'])
+        ? BoxPurchaseDetails.fromJson(json['box_purchase_details'])
         : null;
     if (json['reward_categories'] != null) {
       rewardCategories = <RewardCategories>[];
       json['reward_categories'].forEach((v) {
-        rewardCategories!.add(new RewardCategories.fromJson(v));
+        rewardCategories!.add(RewardCategories.fromJson(v));
       });
     }
   }
 
   Map<String, dynamic> toJson() {
-    final Map<String, dynamic> data = new Map<String, dynamic>();
-    data['amount_usd'] = this.amountUsd;
-    data['amount_mnt'] = this.amountMnt;
-    if (this.boxPurchaseDetails != null) {
-      data['box_purchase_details'] = this.boxPurchaseDetails!.toJson();
+    final Map<String, dynamic> data = Map<String, dynamic>();
+    data['amount_usd'] = amountUsd;
+    data['amount_mnt'] = amountMnt;
+    if (boxPurchaseDetails != null) {
+      data['box_purchase_details'] = boxPurchaseDetails!.toJson();
     }
-    if (this.rewardCategories != null) {
+    if (rewardCategories != null) {
       data['reward_categories'] =
-          this.rewardCategories!.map((v) => v.toJson()).toList();
+          rewardCategories!.map((v) => v.toJson()).toList();
     }
     return data;
   }
@@ -89,11 +91,11 @@ class BoxPurchaseDetails {
   }
 
   Map<String, dynamic> toJson() {
-    final Map<String, dynamic> data = new Map<String, dynamic>();
-    data['category_name'] = this.categoryName;
-    data['reward_percent'] = this.rewardPercent;
-    data['validity'] = this.validity;
-    data['expiry_date'] = this.expiryDate;
+    final Map<String, dynamic> data = Map<String, dynamic>();
+    data['category_name'] = categoryName;
+    data['reward_percent'] = rewardPercent;
+    data['validity'] = validity;
+    data['expiry_date'] = expiryDate;
     return data;
   }
 }
@@ -126,21 +128,21 @@ class RewardCategories {
     if (json['booster'] != null) {
       booster = <Booster>[];
       json['booster'].forEach((v) {
-        booster!.add(new Booster.fromJson(v));
+        booster!.add(Booster.fromJson(v));
       });
     }
   }
 
   Map<String, dynamic> toJson() {
-    final Map<String, dynamic> data = new Map<String, dynamic>();
-    data['category_name'] = this.categoryName;
-    data['investmentRange'] = this.investmentRange;
-    data['min_amount'] = this.minAmount;
-    data['roi'] = this.roi;
-    data['active'] = this.active;
-    data['current_category'] = this.currentCategory;
-    if (this.booster != null) {
-      data['booster'] = this.booster!.map((v) => v.toJson()).toList();
+    final Map<String, dynamic> data = Map<String, dynamic>();
+    data['category_name'] = categoryName;
+    data['investmentRange'] = investmentRange;
+    data['min_amount'] = minAmount;
+    data['roi'] = roi;
+    data['active'] = active;
+    data['current_category'] = currentCategory;
+    if (booster != null) {
+      data['booster'] = booster!.map((v) => v.toJson()).toList();
     }
     return data;
   }
@@ -158,9 +160,9 @@ class Booster {
   }
 
   Map<String, dynamic> toJson() {
-    final Map<String, dynamic> data = new Map<String, dynamic>();
-    data['referral'] = this.referral;
-    data['booster_roi'] = this.boosterRoi;
+    final Map<String, dynamic> data = Map<String, dynamic>();
+    data['referral'] = referral;
+    data['booster_roi'] = boosterRoi;
     return data;
   }
 }

@@ -1,3 +1,5 @@
+// ignore_for_file: prefer_collection_literals
+
 class NftBoxValueModel {
   bool? success;
   int? status;
@@ -12,15 +14,15 @@ class NftBoxValueModel {
     status = json['status'];
     msg = json['msg'];
     epoch = json['epoch'];
-    data = json['data'] != null ? new BoxData.fromJson(json['data']) : null;
+    data = json['data'] != null ? BoxData.fromJson(json['data']) : null;
   }
 
   Map<String, dynamic> toJson() {
-    final Map<String, dynamic> data = new Map<String, dynamic>();
-    data['success'] = this.success;
-    data['status'] = this.status;
-    data['msg'] = this.msg;
-    data['epoch'] = this.epoch;
+    final Map<String, dynamic> data = Map<String, dynamic>();
+    data['success'] = success;
+    data['status'] = status;
+    data['msg'] = msg;
+    data['epoch'] = epoch;
     if (this.data != null) {
       data['data'] = this.data!.toJson();
     }
@@ -40,9 +42,9 @@ class BoxData {
   }
 
   Map<String, dynamic> toJson() {
-    final Map<String, dynamic> data = new Map<String, dynamic>();
-    data['nft_box_value'] = this.nftBoxValue;
-    data['message'] = this.message;
+    final Map<String, dynamic> data = Map<String, dynamic>();
+    data['nft_box_value'] = nftBoxValue;
+    data['message'] = message;
     return data;
   }
 }

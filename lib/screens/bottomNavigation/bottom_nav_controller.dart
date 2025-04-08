@@ -28,8 +28,7 @@ class BottomNavBarController extends GetxController {
     deviceTypeIsIos()
         ? ForecastScreen(isComeFromBottomNavBar: true)
         //  : NftPackagesScreen() //  ios -- android
-        :
-    NftBoxScreen(), //  ios -- android,
+        : NftBoxScreen(), //  ios -- android,
     WalletScreen()
   ].obs;
 
@@ -50,9 +49,7 @@ class BottomNavBarController extends GetxController {
         final ForecastController forecastController = Get.find();
         await forecastController.userforecast();
       } else {}
-    } else if (bottomNavBarCurrentIndex.value == 3) {
-
-    }
+    } else if (bottomNavBarCurrentIndex.value == 3) {}
   }
 
   Future<bool> onbottomBackClick(context) async {
