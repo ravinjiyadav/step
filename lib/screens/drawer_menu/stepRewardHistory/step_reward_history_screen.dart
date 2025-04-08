@@ -2,6 +2,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
+import 'package:step_app/screens/drawer_menu/stepRewardHistory/nft_box_reward_history.dart';
 import 'package:step_app/screens/drawer_menu/stepRewardHistory/step_reward_history_controller.dart';
 import 'package:step_app/screens/drawer_menu/stepRewardHistory/step_reward_history_widget.dart';
 import 'package:step_app/screens/drawer_menu/stepRewardHistory/step_reward_list_widget.dart';
@@ -95,7 +96,7 @@ class _StepRewardHistoryScreenState extends State<StepRewardHistoryScreen>
                   StepRewardListWidget(
                     controller: controller,
                   ),
-                  Container()
+                  NftBoxRewardHistory()
                 ],
               ),
             ),
