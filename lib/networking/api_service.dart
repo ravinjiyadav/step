@@ -473,6 +473,11 @@ class ApiService {
     return await ApiService.postRequest(path, perms: req)
         .then((value) => BusinessModel.fromJson(value));
   }
+
+  static Future<Map> alertMessage() async {
+    String path = ApiEndPoint.alertMessageApi;
+    return await getRequest(path);
+  }
 }
 
 enum ApiType { get, post, put }

@@ -131,18 +131,20 @@ class _StakingScreenState extends State<StakingScreen> {
                                                 ),
                                                 alignment: Alignment.center,
                                                 decoration: BoxDecoration(
-                                                   color: ColorUtility.color5383D2.withValues(alpha: 0.20),
-                                                    borderRadius:
-                                                        BorderRadius.only(
-                                                      topRight:
-                                                          Radius.circular(12.w),
-                                                      topLeft:
-                                                          Radius.circular(12.w),
-                                                    ),
-                                                    // gradient: LinearGradient(
-                                                    //     colors: ColorUtility
-                                                    //         .borderColor30opacity)a
-                                                            ),
+                                                  color: ColorUtility
+                                                      .color5383D2
+                                                      .withValues(alpha: 0.20),
+                                                  borderRadius:
+                                                      BorderRadius.only(
+                                                    topRight:
+                                                        Radius.circular(12.w),
+                                                    topLeft:
+                                                        Radius.circular(12.w),
+                                                  ),
+                                                  // gradient: LinearGradient(
+                                                  //     colors: ColorUtility
+                                                  //         .borderColor30opacity)a
+                                                ),
                                               ),
                                               Padding(
                                                 padding: EdgeInsets.all(8.w),

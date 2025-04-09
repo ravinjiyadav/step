@@ -42,7 +42,7 @@
 // }
 
 
-// ignore_for_file: use_super_parameters
+
 
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';

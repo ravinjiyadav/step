@@ -20,7 +20,7 @@ class BottomNavBarBindings implements Bindings {
     Get.lazyPut(() => DashboardController());
     Get.lazyPut(() => ActivitiesController());
     Get.lazyPut(() => ScreenShotCaptureController());
-  //  Get.lazyPut(() => NftPackagesController());
+    //  Get.lazyPut(() => NftPackagesController());
     Get.lazyPut(() => ForecastController());
     Get.lazyPut(() => EditProfileController());
     Get.lazyPut(() => NftBoxController());
@@ -34,7 +34,5 @@ class BottomNavBarBindings implements Bindings {
     Get.lazyPut(() => StepWalletHistoryController());
     Get.lazyPut(() => ReferralWalletHistoryController());
     Get.lazyPut(() => VestingWalletHistoryController());
-
-
   }
 }

@@ -53,8 +53,7 @@ class Data {
     data['vesting_balance'] = vestingBalance;
     data['terms'] = terms;
     if (stakingPlans != null) {
-      data['staking_plans'] =
-          stakingPlans!.map((v) => v.toJson()).toList();
+      data['staking_plans'] = stakingPlans!.map((v) => v.toJson()).toList();
     }
     return data;
   }

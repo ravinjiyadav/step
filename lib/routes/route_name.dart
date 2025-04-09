@@ -1,6 +1,7 @@
 class RouteName {
   // screens
   static const String splashScreen = "/";
+  static const String initialSplashScreen = "/initialSplashScreen";
   static const String selectCountryScreen = "/SelectCountryScreen";
   static const String bottomBarScreen = "/bottomBarScreen";
   static const String drawerMenuScreen = "/drawerMenuScreen";
@@ -81,4 +82,5 @@ class RouteName {
   ////////Phase 3.0
   static const String nftboxDetailScreen = "/nftboxDetailScreen";
   static const String nftboxHistoryScreen = "/nftboxHistoryScreen";
+  static const String warningMessageScreen = "/warningMessageScreen";
 }

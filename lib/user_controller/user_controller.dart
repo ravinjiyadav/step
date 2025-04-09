@@ -9,6 +9,7 @@ import 'package:step_app/routes/route_name.dart';
 import 'package:step_app/screens/bottomNavigation/dashboard/dashboard_screen.dart';
 import 'package:step_app/user_controller/user_model.dart';
 import 'package:step_app/utilities/app_notifier.dart';
+import 'package:step_app/utilities/shared_preference.dart';
 
 class UserController extends GetxController {
   final Rx<UserModel> userData = UserModel().obs;
@@ -77,6 +78,11 @@ class UserController extends GetxController {
 
     await setUserData(userData1);
 
+    if (Preference.getShowWarning()) {
+      Routes.warningMessageScreen();
+      return;
+    }
+
     Routes.bottomBarScreen();
   }
 
@@ -123,7 +129,7 @@ class UserController extends GetxController {
     Get.offAllNamed(RouteName.loginScreen); //p2
     if (isTostShow) {
       // CommonMethod.showSuccessToast(msg: msg, isSuccess: false);
-      AppNotifier.showErrorSnackBar(message:msg);
+      AppNotifier.showErrorSnackBar(message: msg);
     }
   }
 }

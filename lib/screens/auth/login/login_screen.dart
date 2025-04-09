@@ -76,7 +76,7 @@ class LoginScreen extends StatelessWidget {
                                     .copyWith(
                                         fontSize: TextSizeUtility.textSize16.sp,
                                         color: ColorUtility.colorFFFFF
-                                             .withValues(alpha:0.70)),
+                                            .withValues(alpha: 0.70)),
                                 textAlign: TextAlign.center,
                               ),
                             ),
@@ -110,7 +110,7 @@ class LoginScreen extends StatelessWidget {
                               title: "Password",
                               controller: controller.passwordController,
                               validators: validaterequiredPass,
-                              hintText:AppStrings.hintAstrik,
+                              hintText: AppStrings.hintAstrik,
                               suffixImage: 'password',
                               enabledBorderColor: ColorUtility.color202020,
                               focusedBorderColor: ColorUtility.color202020,
@@ -177,7 +177,7 @@ class LoginScreen extends StatelessWidget {
                                               child: Container(
                                             height: 1.h,
                                             color: ColorUtility.colorD0D0D0
-                                                 .withValues(alpha:0.30),
+                                                .withValues(alpha: 0.30),
                                           )),
                                           Padding(
                                             padding: EdgeInsets.symmetric(
@@ -195,7 +195,7 @@ class LoginScreen extends StatelessWidget {
                                               child: Container(
                                             height: 1.h,
                                             color: ColorUtility.colorD0D0D0
-                                                 .withValues(alpha:0.30),
+                                                .withValues(alpha: 0.30),
                                           )),
                                         ],
                                       ),
