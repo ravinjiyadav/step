@@ -73,7 +73,7 @@ class NftBoxDetailBuyNowContainer extends StatelessWidget {
                   controller.buyBtnClick();
                 }
               },
-              buttonText: "Buy Now",
+              buttonText: "Subscribe Now",
               height: 38.h,
             ),
             SizedBox(
