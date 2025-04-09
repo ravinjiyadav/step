@@ -25,7 +25,7 @@
 //             ),
 //             sizedboxheight(10.h),
 //             Text(
-//               "Burned ~ ${controller.activityWeekMonthModel.value.calloryBurn} Cal",
+//               "Burned  ${controller.activityWeekMonthModel.value.calloryBurn} Cal",
 //               style: StyleUtility.ts14white400Soro.copyWith(
 //                 color: ColorUtility.color999999,
 //               ),
@@ -188,11 +188,11 @@
 //                   controller.activityWeekMonthModel.value.stepsAvrage, "Steps"),
 //               dailyStepsChartDetails(
 //                   "Avg $dailyMonthly Distance",
-//                   "~${controller.activityWeekMonthModel.value.distanceAvrage}",
+//                   "${controller.activityWeekMonthModel.value.distanceAvrage}",
 //                   "KM"),
 //               dailyStepsChartDetails(
 //                   "Distance",
-//                   "~${controller.activityWeekMonthModel.value.distanceTotal}",
+//                   "${controller.activityWeekMonthModel.value.distanceTotal}",
 //                   "KM")
 //             ],
 //           )
@@ -312,12 +312,12 @@ Widget barChart(ActivitiesController controller) {
             dailyStepsChartDetails(
               ImageUtility.distanceIcon,
               "Distance",
-              "~${controller.activityWeekMonthModel.value.distanceTotal}KM",
+              "${controller.activityWeekMonthModel.value.distanceTotal}KM",
             ),
             // dailyStepsChartDetails(
             //   ImageUtility.caloriIcon,
             //   "Distance",
-            //   "~${controller.activityWeekMonthModel.value.distanceTotal}KM",
+            //   "${controller.activityWeekMonthModel.value.distanceTotal}KM",
             // )
             dailyStepsChartDetails(
               ImageUtility.caloriIcon,

@@ -146,7 +146,9 @@ class _StakingScreenState extends State<StakingScreen> {
                                                   //         .borderColor30opacity)a
                                                 ),
                                                 child: Row(
-                                                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                                                  mainAxisAlignment:
+                                                      MainAxisAlignment
+                                                          .spaceBetween,
                                                   children: [
                                                     Text(
                                                       "Released Date",

@@ -16,7 +16,6 @@ import 'package:step_app/utilities/image_utility.dart';
 import 'package:step_app/utilities/style_utility.dart';
 import 'package:step_app/utilities/text_size_utility.dart';
 import 'package:step_app/widgets/appbars/common_appbar.dart';
-import 'package:step_app/widgets/graident_text.dart';
 import 'package:step_app/widgets/no_data_found.dart';
 
 class CommunityRewardScreen extends StatefulWidget {
@@ -226,7 +225,8 @@ class _CommunityRewardScreenState extends State<CommunityRewardScreen> {
                               alignment: Alignment.center,
                               decoration: BoxDecoration(
                                 borderRadius: BorderRadius.circular(4.0),
-                                gradient: isSelect == 1 ? gradient : disableGradient,
+                                gradient:
+                                    isSelect == 1 ? gradient : disableGradient,
                                 // color: isSelect == 1
                                 //     ? ColorUtility
                                 //         .colorFBF8FF // Selected color
@@ -265,7 +265,8 @@ class _CommunityRewardScreenState extends State<CommunityRewardScreen> {
                               alignment: Alignment.center,
                               decoration: BoxDecoration(
                                 borderRadius: BorderRadius.circular(4.0),
-                                gradient: isSelect == 2 ? gradient : disableGradient,
+                                gradient:
+                                    isSelect == 2 ? gradient : disableGradient,
                                 // color: isSelect == 2
                                 //     ? ColorUtility
                                 //         .colorFBF8FF // Selected color
@@ -305,7 +306,8 @@ class _CommunityRewardScreenState extends State<CommunityRewardScreen> {
                               alignment: Alignment.center,
                               decoration: BoxDecoration(
                                 borderRadius: BorderRadius.circular(4.0),
-                                gradient: isSelect == 3 ? gradient : disableGradient,
+                                gradient:
+                                    isSelect == 3 ? gradient : disableGradient,
                                 // color: isSelect == 3
                                 //     ? ColorUtility
                                 //         .colorFBF8FF // Selected color
@@ -375,22 +377,17 @@ Widget communityRewardCommonContainerlist(titleText, valueText) {
         Text(
           titleText,
           style: StyleUtility.soraRegularWhiteTextStyle.copyWith(
-              color: ColorUtility.colorE8E8E8,
+              color:  ColorUtility.colorE8E8E8,
               fontSize: TextSizeUtility.textSize14.sp),
         ),
-        titleText == "Rank :"
-            ? GradientText(valueText,
-                gradient: gradient,
-                style: StyleUtility.soraRegularWhiteTextStyle.copyWith(
-                    color: ColorUtility.colorE8E8E8,
-                    fontSize: TextSizeUtility.textSize14.sp))
-            : Text(
-                valueText,
-                // controller.teamSize.value.toString(),
-                style: StyleUtility.soraRegularWhiteTextStyle.copyWith(
-                    color: ColorUtility.colorE8E8E8,
-                    fontSize: TextSizeUtility.textSize14.sp),
-              )
+        Text(
+          valueText,
+          style: StyleUtility.soraRegularWhiteTextStyle.copyWith(
+              color: titleText == "Rank :"
+                  ? ColorUtility.color56E3FF
+                  : ColorUtility.colorE8E8E8,
+              fontSize: TextSizeUtility.textSize14.sp),
+        )
       ],
     ),
   );
@@ -724,8 +721,7 @@ Widget bonusHistory(List<MatchingBonusHistoryModel> dataList) {
                 ],
               ),
             ),
-           
-           
+
             Padding(
               padding: EdgeInsets.all(8.w),
               child: Column(
@@ -823,7 +819,6 @@ Widget bonusHistory(List<MatchingBonusHistoryModel> dataList) {
                       //     ),
                       //   ],
                       // ),
-                    
                     ],
                   ),
                   SizedBox(

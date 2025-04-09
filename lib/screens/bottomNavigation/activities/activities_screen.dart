@@ -556,7 +556,7 @@ class _ActivitiesScreenState extends State<ActivitiesScreen> {
                                                     ImageUtility.goalIcon)),
                                             SizedBox(width: 8.w),
                                             Text(
-                                              "Goal",
+                                              "Daily Goal",
                                               style: StyleUtility
                                                   .soraRegularDBDBDBTextStyle
                                                   .copyWith(fontSize: 14.sp),
@@ -629,10 +629,10 @@ class _ActivitiesScreenState extends State<ActivitiesScreen> {
                                         // dailyStepsChartDetails(
                                         //   ImageUtility.caloriIcon,
                                         //   "Distance",
-                                        //   "~${controller.activityWeekMonthModel.value.distanceTotal}KM",
+                                        //   "${controller.activityWeekMonthModel.value.distanceTotal}KM",
                                         // )
                                         Text(
-                                          "~${controller.activityWeekMonthModel.value.distanceAvrage}KM",
+                                          "${controller.activityWeekMonthModel.value.distanceAvrage}KM",
                                           style: StyleUtility
                                               .soraRegularE8E8E8TextStyle
                                               .copyWith(fontSize: 14.sp),

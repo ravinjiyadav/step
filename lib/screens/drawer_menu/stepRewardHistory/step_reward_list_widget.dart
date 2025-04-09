@@ -4,6 +4,7 @@ import 'package:get/get.dart';
 import 'package:step_app/models/step_reawrd_history_model.dart';
 import 'package:step_app/screens/drawer_menu/stepRewardHistory/step_reward_history_controller.dart';
 import 'package:step_app/utilities/color_utility.dart';
+import 'package:step_app/utilities/image_utility.dart';
 import 'package:step_app/utilities/style_utility.dart';
 import 'package:step_app/utilities/text_size_utility.dart';
 import 'package:step_app/widgets/no_data_found.dart';
@@ -161,15 +162,26 @@ class StepRewardListWidget extends StatelessWidget {
                                         SizedBox(
                                           height: 7.h,
                                         ),
-                                        Text(
-                                          "${stepRewardHistoryModel.amount} MNT",
-                                          style: StyleUtility
-                                              .soraRegular2F3034TextStyle
-                                              .copyWith(
-                                                  color:
-                                                      ColorUtility.colorD0D0D0,
-                                                  fontSize: TextSizeUtility
-                                                      .textSize14.sp),
+                                        Row(
+                                          children: [
+                                            // SizedBox(
+                                            //   height: 10.h,
+                                            //   child: Image.asset(
+                                            //       ImageUtility.coinIcon),
+                                            // ),
+                                            // SizedBox(width: 5.w,),
+                                            Text(
+                                              // "${stepRewardHistoryModel.amount} MNT",
+                                              "${stepRewardHistoryModel.amount} ",
+                                              style: StyleUtility
+                                                  .soraRegular2F3034TextStyle
+                                                  .copyWith(
+                                                      color: ColorUtility
+                                                          .color20BF55,
+                                                      fontSize: TextSizeUtility
+                                                          .textSize14.sp),
+                                            ),
+                                          ],
                                         ),
                                       ],
                                     ),

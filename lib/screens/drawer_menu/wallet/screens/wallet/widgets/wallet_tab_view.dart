@@ -36,7 +36,7 @@ class WalletTabView extends StatelessWidget {
               ),
             )),
             child: Text(
-              "Wallet History",
+              "Withdrawal History",
               textAlign: TextAlign.center,
               style: StyleUtility.ts16white400SoroFBF8FF,
             ),

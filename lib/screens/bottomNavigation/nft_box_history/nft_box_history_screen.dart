@@ -6,7 +6,6 @@ import 'package:step_app/utilities/const_funtions.dart';
 import 'package:step_app/utilities/style_utility.dart';
 import 'package:step_app/widgets/appbars/common_appbar.dart';
 import 'package:step_app/widgets/no_data_found.dart';
-
 import 'nft_box_history_controller.dart';
 
 class NftBoxHistoryScreen extends StatefulWidget {
@@ -158,7 +157,7 @@ class _NftBoxHistoryScreenState extends State<NftBoxHistoryScreen> {
                                           height: 7.h,
                                         ),
                                         Text(
-                                          "+ \$${history.amountUsd}" ?? "",
+                                          "+\$${history.amountUsd}" ?? "",
                                           style: StyleUtility
                                               .soraBoldFBF8FFTextStyle
                                               .copyWith(
