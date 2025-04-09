@@ -34,35 +34,49 @@ class _SplashScreenState extends State<InitialSplashScreen> {
                   image: AssetImage(ImageUtility.splashBgImage),
                   fit: BoxFit.fill),
             ),
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.center,
-              mainAxisAlignment: MainAxisAlignment.center,
+            child: Stack(
               children: [
-                Image.asset(
-                  ImageUtility.logo,
-                  width: 162.w,
-                  fit: BoxFit.fill,
-                ),
-                SizedBox(
-                  height: 14.h,
-                ),
-                Image.asset(
-                  ImageUtility.stepMintTextImage,
-                  height: 56.h,
-                  fit: BoxFit.fill,
-                ),
-                SizedBox(
-                  height: 14.h,
-                ),
-                Padding(
-                  padding: EdgeInsets.symmetric(horizontal: 20.w),
-                  child: Text(
-                    "Step into a Healthier and Wealthier lifestyle with Step mint!",
-                    style: StyleUtility.soro400colorD2D2D2
-                        .copyWith(fontSize: TextSizeUtility.textSize16.sp),
-                    textAlign: TextAlign.center,
+                Container(
+                  alignment: Alignment.bottomCenter,
+                  child: Image.asset(
+                    ImageUtility.dashboardFooterGif,
+                    width: double.infinity,
+                    height: 139.h,
+                    fit: BoxFit.fill,
                   ),
-                )
+                ),
+                Column(
+                  crossAxisAlignment: CrossAxisAlignment.center,
+                  mainAxisAlignment: MainAxisAlignment.center,
+                  children: [
+                    Image.asset(
+                      ImageUtility.logo,
+                      width: 162.w,
+                      fit: BoxFit.fill,
+                    ),
+                    SizedBox(
+                      height: 14.h,
+                      width: double.infinity,
+                    ),
+                    Image.asset(
+                      ImageUtility.stepMintTextImage,
+                      height: 56.h,
+                      fit: BoxFit.fill,
+                    ),
+                    SizedBox(
+                      height: 14.h,
+                    ),
+                    Padding(
+                      padding: EdgeInsets.symmetric(horizontal: 20.w),
+                      child: Text(
+                        " Transform Steps into\nStrength & Rewards",
+                        style: StyleUtility.soro400colorD2D2D2
+                            .copyWith(fontSize: TextSizeUtility.textSize16.sp),
+                        textAlign: TextAlign.center,
+                      ),
+                    )
+                  ],
+                ),
               ],
             )));
   }
