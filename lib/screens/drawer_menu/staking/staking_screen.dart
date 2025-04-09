@@ -145,6 +145,36 @@ class _StakingScreenState extends State<StakingScreen> {
                                                   //     colors: ColorUtility
                                                   //         .borderColor30opacity)a
                                                 ),
+                                                child: Row(
+                                                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                                                  children: [
+                                                    Text(
+                                                      "Released Date",
+                                                      style: StyleUtility
+                                                          .soraRegular999999TextStyle
+                                                          .copyWith(
+                                                              fontSize:
+                                                                  TextSizeUtility
+                                                                      .textSize10
+                                                                      .sp),
+                                                    ),
+                                                    SizedBox(
+                                                      height: 7.h,
+                                                    ),
+                                                    Text(
+                                                      "${data.releaseDate ?? ""} ",
+                                                      style: StyleUtility
+                                                          .soraRegular2F3034TextStyle
+                                                          .copyWith(
+                                                              color: ColorUtility
+                                                                  .colorFBF8FF,
+                                                              fontSize:
+                                                                  TextSizeUtility
+                                                                      .textSize12
+                                                                      .sp),
+                                                    ),
+                                                  ],
+                                                ),
                                               ),
                                               Padding(
                                                 padding: EdgeInsets.all(8.w),
@@ -260,17 +290,51 @@ class _StakingScreenState extends State<StakingScreen> {
                                                       height: 12.h,
                                                     ),
                                                     Row(
-                                                      mainAxisAlignment:
-                                                          MainAxisAlignment
-                                                              .spaceBetween,
+                                                      // mainAxisAlignment:
+                                                      //     MainAxisAlignment
+                                                      //         .spaceBetween,
                                                       children: [
+                                                        // Column(
+                                                        //   crossAxisAlignment:
+                                                        //       CrossAxisAlignment
+                                                        //           .start,
+                                                        //   children: [
+                                                        //     Text(
+                                                        //       "Released Date",
+                                                        //       style: StyleUtility
+                                                        //           .soraRegular999999TextStyle
+                                                        //           .copyWith(
+                                                        //               fontSize: TextSizeUtility
+                                                        //                   .textSize10
+                                                        //                   .sp),
+                                                        //     ),
+                                                        //     SizedBox(
+                                                        //       height: 7.h,
+                                                        //     ),
+                                                        //     Text(
+                                                        //       "${data.releaseDate ?? ""} ",
+                                                        //       style: StyleUtility
+                                                        //           .soraRegular2F3034TextStyle
+                                                        //           .copyWith(
+                                                        //               color: ColorUtility
+                                                        //                   .colorFBF8FF,
+                                                        //               fontSize: TextSizeUtility
+                                                        //                   .textSize12
+                                                        //                   .sp),
+                                                        //     ),
+                                                        //   ],
+                                                        // ),
+
+                                                        // SizedBox(
+                                                        //   width: 5.w,
+                                                        // ),
                                                         Column(
                                                           crossAxisAlignment:
                                                               CrossAxisAlignment
                                                                   .start,
                                                           children: [
                                                             Text(
-                                                              "Released Date",
+                                                              "Released Amount",
                                                               style: StyleUtility
                                                                   .soraRegular999999TextStyle
                                                                   .copyWith(
@@ -282,55 +346,20 @@ class _StakingScreenState extends State<StakingScreen> {
                                                               height: 7.h,
                                                             ),
                                                             Text(
-                                                              "${data.releaseDate ?? ""} ",
+                                                              "${data.releaseAmount} MNT",
                                                               style: StyleUtility
-                                                                  .soraRegular2F3034TextStyle
+                                                                  .soraRegular999999TextStyle
                                                                   .copyWith(
                                                                       color: ColorUtility
                                                                           .colorFBF8FF,
                                                                       fontSize: TextSizeUtility
                                                                           .textSize12
                                                                           .sp),
-                                                            ),
+                                                            )
                                                           ],
                                                         ),
                                                         SizedBox(
-                                                          width: 5.w,
-                                                        ),
-                                                        Expanded(
-                                                          child: Column(
-                                                            crossAxisAlignment:
-                                                                CrossAxisAlignment
-                                                                    .center,
-                                                            children: [
-                                                              Text(
-                                                                "Released Amount",
-                                                                style: StyleUtility
-                                                                    .soraRegular999999TextStyle
-                                                                    .copyWith(
-                                                                        fontSize: TextSizeUtility
-                                                                            .textSize10
-                                                                            .sp),
-                                                              ),
-                                                              SizedBox(
-                                                                height: 7.h,
-                                                              ),
-                                                              Text(
-                                                                "${data.releaseAmount} MNT",
-                                                                style: StyleUtility
-                                                                    .soraRegular999999TextStyle
-                                                                    .copyWith(
-                                                                        color: ColorUtility
-                                                                            .colorFBF8FF,
-                                                                        fontSize: TextSizeUtility
-                                                                            .textSize12
-                                                                            .sp),
-                                                              )
-                                                            ],
-                                                          ),
-                                                        ),
-                                                        SizedBox(
-                                                          width: 5.w,
+                                                          width: 35.w,
                                                         ),
                                                         CustomButton(
                                                           fontsize:
