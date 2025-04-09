@@ -26,17 +26,17 @@ class StaticsListView extends StatelessWidget {
             children: [
               StaticsWidget(
                 text: controller.walletStatisticsMap.value.stepReward,
-                buttonText: "Step Rewards",
+                buttonText: "Step \nRewards",
               ),
               sizedboxWidth(5),
               StaticsWidget(
                 text: controller.walletStatisticsMap.value.referralAmount,
-                buttonText: "Referral Rewards",
+                buttonText: "Referral \nRewards",
               ),
               sizedboxWidth(5),
               StaticsWidget(
                 text: controller.walletStatisticsMap.value.matchingAmount,
-                buttonText: "Community Rewards",
+                buttonText: "Community \nRewards",
               ),
               sizedboxWidth(5),
               StaticsWidget(
@@ -46,7 +46,7 @@ class StaticsListView extends StatelessWidget {
               sizedboxWidth(5),
               StaticsWidget(
                 text: controller.walletStatisticsMap.value.totalWithdraw,
-                buttonText: "Total Withdrawn",
+                buttonText: "Total \nWithdrawn",
               ),
               sizedboxWidth(5),
             ],
