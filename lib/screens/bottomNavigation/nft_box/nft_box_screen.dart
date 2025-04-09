@@ -188,7 +188,7 @@ class _NftBoxScreenState extends State<NftBoxScreen> {
                                                     .withValues(alpha: 0.60)),
                                       ),
                                       Padding(
-                                        padding:  EdgeInsets.all(8.w),
+                                        padding: EdgeInsets.all(8.w),
                                         child: Row(
                                           mainAxisAlignment:
                                               MainAxisAlignment.spaceAround,
@@ -254,11 +254,9 @@ class _NftBoxScreenState extends State<NftBoxScreen> {
                                           Column(
                                             children: [
                                               SizedBox(
-                                                width: 205.w,
-                                                height: 157.w,
+                                                width: 210.w,
                                                 child: Image.asset(
-                                                  ImageUtility.nftBoxImg,
-                                                  fit: BoxFit.contain,
+                                                  ImageUtility.nftBoxGif,
                                                 ),
                                               ),
                                               SizedBox(

@@ -85,56 +85,56 @@ class _WalletScreenState extends State<WalletScreen> {
                     ? circleProgressIndCustom()
                     : Stack(
                         children: [
-                          Container(
-                            alignment: Alignment.center,
-                            child: SizedBox(
-                              height: 200.h,
-                              child: Image.asset(
-                                ImageUtility.commonFooterBgImg,
-                                fit: BoxFit.fill,
-                              ),
-                            ),
-                          ),
+                          // Container(
+                          //   alignment: Alignment.center,
+                          //   child: SizedBox(
+                          //     height: 200.h,
+                          //     child: Image.asset(
+                          //       ImageUtility.commonFooterBgImg,
+                          //       fit: BoxFit.fill,
+                          //     ),
+                          //   ),
+                          // ),
                           SingleChildScrollView(
                               controller: scrollController,
-                              child: Padding(
-                                  padding:
-                                      EdgeInsets.symmetric(horizontal: 16.w),
-                                  child: Column(
-                                      crossAxisAlignment:
-                                          CrossAxisAlignment.start,
-                                      children: [
-                                        SizedBox(
-                                          height: 5.h,
-                                        ),
-                                        WalletView(controller: controller),
-                                        sizedboxheight(24.h),
-                                        StaticsListView(controller: controller),
-                                        sizedboxheight(25),
-                                        Text(
-                                          "Terms & Conditions ",
-                                          textAlign: TextAlign.center,
-                                          style: StyleUtility
-                                              .soraRegularWhiteTextStyle
-                                              .copyWith(
-                                            fontSize:
-                                                TextSizeUtility.textSize14.sp,
-                                          ),
-                                        ),
-                                        sizedboxheight(10),
-                                        Text(
-                                          controller.walletStatisticsMap.value
-                                              .termsCondition,
-                                          style: StyleUtility.ts12white400Soro
-                                              .copyWith(
-                                                  color:
-                                                      ColorUtility.color999999),
-                                        ),
-                                        sizedboxheight(25.h),
-                                        WalletTabView(
-                                          controller: controller,
-                                        )
-                                      ]))),
+                              child: Column(
+                                  crossAxisAlignment:
+                                      CrossAxisAlignment.start,
+                                  children: [
+                                    SizedBox(
+                                      height: 5.h,
+                                    ),
+                                    Padding(
+                                      padding: EdgeInsets.symmetric(horizontal: 16.w),
+                                      child: WalletView(controller: controller),
+                                    ),
+                                    sizedboxheight(24.h),
+                                    StaticsListView(controller: controller),
+                                    sizedboxheight(25),
+                                    Text(
+                                      "Terms & Conditions ",
+                                      textAlign: TextAlign.center,
+                                      style: StyleUtility
+                                          .soraRegularWhiteTextStyle
+                                          .copyWith(
+                                        fontSize:
+                                            TextSizeUtility.textSize14.sp,
+                                      ),
+                                    ),
+                                    sizedboxheight(10),
+                                    Text(
+                                      controller.walletStatisticsMap.value
+                                          .termsCondition,
+                                      style: StyleUtility.ts12white400Soro
+                                          .copyWith(
+                                              color:
+                                                  ColorUtility.color999999),
+                                    ),
+                                    sizedboxheight(25.h),
+                                    WalletTabView(
+                                      controller: controller,
+                                    )
+                                  ])),
                         ],
                       ),
               ),
