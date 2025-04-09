@@ -99,7 +99,7 @@ class _NftBoxHistoryScreenState extends State<NftBoxHistoryScreen> {
                                           CrossAxisAlignment.start,
                                       children: [
                                         Text(
-                                          "Invested Date",
+                                          "Subscription Date",
                                           style: StyleUtility
                                               .soraRegular999999TextStyle
                                               .copyWith(fontSize: 10.sp),
@@ -158,7 +158,7 @@ class _NftBoxHistoryScreenState extends State<NftBoxHistoryScreen> {
                                           height: 7.h,
                                         ),
                                         Text(
-                                          history.amountUsd ?? "",
+                                          "+ \$${history.amountUsd}" ?? "",
                                           style: StyleUtility
                                               .soraBoldFBF8FFTextStyle
                                               .copyWith(
@@ -173,8 +173,9 @@ class _NftBoxHistoryScreenState extends State<NftBoxHistoryScreen> {
                               ),
                               Padding(
                                 padding: EdgeInsets.all(8.w),
-                                child: Column(
-                                  crossAxisAlignment: CrossAxisAlignment.start,
+                                child: Row(
+
+                                //  mai,
                                   children: [
                                     Text(
                                       "MNT",
@@ -183,7 +184,7 @@ class _NftBoxHistoryScreenState extends State<NftBoxHistoryScreen> {
                                           .copyWith(fontSize: 10.sp),
                                     ),
                                     SizedBox(
-                                      height: 7.h,
+                                      width: 7.w,
                                     ),
                                     Text(
                                       history.amountMnt ?? "",
