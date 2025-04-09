@@ -1,3 +1,4 @@
+import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:step_app/helper/database_helper.dart';
@@ -20,8 +21,8 @@ class LoginController extends GetxController {
 
   GlobalKey<FormState> formKey = GlobalKey();
 
-  TextEditingController emailController = TextEditingController();
-  TextEditingController passwordController = TextEditingController();
+  TextEditingController emailController = TextEditingController(text: kDebugMode ? "amit.espsofttech@gmail.com" : "");
+  TextEditingController passwordController = TextEditingController(text :kDebugMode ? "Espsoft123#" : "");
   bool obscureTextPass = true;
 
   String deviceName = "";
