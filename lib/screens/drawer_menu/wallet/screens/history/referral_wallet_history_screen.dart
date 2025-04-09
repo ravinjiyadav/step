@@ -249,7 +249,13 @@ class StepReferralWidget extends StatelessWidget {
                     Text(
                       "${data.usdAmount} MNT",
                       style: StyleUtility.soraRegular2F3034TextStyle.copyWith(
-                          color: ColorUtility.colorFBF8FF,
+
+                          color: data.status?.toLowerCase() == "approved"
+                              ? ColorUtility.color20CA3B
+                              : data.status?.toLowerCase() == "pending"
+                              ? ColorUtility.colorFFEE58
+                              : ColorUtility.colorFC2E2E,
+                          //ColorUtility.colorFBF8FF,
                           fontSize: TextSizeUtility.textSize12.sp),
                     ),
                   ],
