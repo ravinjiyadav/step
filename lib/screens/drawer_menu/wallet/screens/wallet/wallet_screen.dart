@@ -15,6 +15,7 @@ import 'package:step_app/utilities/const_funtions.dart';
 import 'package:step_app/utilities/image_utility.dart';
 import 'package:step_app/utilities/style_utility.dart';
 import 'package:step_app/utilities/text_size_utility.dart';
+import 'package:step_app/widgets/custom_html_widget.dart';
 import 'package:step_app/widgets/no_data_found.dart';
 
 class WalletScreen extends StatefulWidget {
@@ -98,38 +99,45 @@ class _WalletScreenState extends State<WalletScreen> {
                           SingleChildScrollView(
                               controller: scrollController,
                               child: Column(
-                                  crossAxisAlignment:
-                                      CrossAxisAlignment.start,
+                                  crossAxisAlignment: CrossAxisAlignment.start,
                                   children: [
                                     SizedBox(
                                       height: 5.h,
                                     ),
                                     Padding(
-                                      padding: EdgeInsets.symmetric(horizontal: 16.w),
+                                      padding: EdgeInsets.symmetric(
+                                          horizontal: 16.w),
                                       child: WalletView(controller: controller),
                                     ),
                                     sizedboxheight(24.h),
                                     StaticsListView(controller: controller),
                                     sizedboxheight(25),
-                                    Text(
-                                      "Terms & Conditions ",
-                                      textAlign: TextAlign.center,
-                                      style: StyleUtility
-                                          .soraRegularWhiteTextStyle
-                                          .copyWith(
-                                        fontSize:
-                                            TextSizeUtility.textSize14.sp,
+                                    Padding(
+                                      padding: EdgeInsets.symmetric(
+                                          horizontal: 16.w),
+                                      child: Text(
+                                        "Terms & Conditions ",
+                                        textAlign: TextAlign.center,
+                                        style: StyleUtility
+                                            .soraRegularWhiteTextStyle
+                                            .copyWith(
+                                          fontSize:
+                                              TextSizeUtility.textSize14.sp,
+                                        ),
                                       ),
                                     ),
-                                    sizedboxheight(10),
-                                    Text(
-                                      controller.walletStatisticsMap.value
+                                    sizedboxheight(2),
+                                    CustomHtmlWidget(
+                                      data: controller.walletStatisticsMap.value
                                           .termsCondition,
-                                      style: StyleUtility.ts12white400Soro
-                                          .copyWith(
-                                              color:
-                                                  ColorUtility.color999999),
                                     ),
+                                    // Text(
+                                    //   controller.walletStatisticsMap.value
+                                    //       .termsCondition,
+                                    //   style: StyleUtility.ts12white400Soro
+                                    //       .copyWith(
+                                    //           color: ColorUtility.color999999),
+                                    // ),
                                     sizedboxheight(25.h),
                                     WalletTabView(
                                       controller: controller,
