@@ -368,6 +368,7 @@ import 'package:step_app/utilities/enum.dart';
 import 'package:step_app/utilities/image_utility.dart';
 import 'package:step_app/utilities/style_utility.dart';
 import 'package:step_app/utilities/text_size_utility.dart';
+import 'package:step_app/widgets/footer_gif_widget.dart';
 
 class ActivitiesScreen extends StatefulWidget {
   const ActivitiesScreen({super.key});
@@ -393,17 +394,18 @@ class _ActivitiesScreenState extends State<ActivitiesScreen> {
                   ),
                   Expanded(
                       child: Stack(children: [
-                    Positioned(
-                      bottom: 0.0,
-                      child: SizedBox(
-                        height: 198.h,
-                        child: Image.asset(
-                          // ImageUtility.commonFooterBgImg,
-                          ImageUtility.dashboardFooterGif,
-                          fit: BoxFit.cover,
-                        ),
-                      ),
-                    ),
+                    FooterGifWidget(),
+                    // Positioned(
+                    //   bottom: 0.0,
+                    //   child: SizedBox(
+                    //     height: 198.h,
+                    //     child: Image.asset(
+                    //       // ImageUtility.commonFooterBgImg,
+                    //       ImageUtility.dashboardFooterGif,
+                    //       fit: BoxFit.cover,
+                    //     ),
+                    //   ),
+                    // ),
                     SingleChildScrollView(
                         child: Padding(
                       padding: EdgeInsets.symmetric(
@@ -633,7 +635,7 @@ class _ActivitiesScreenState extends State<ActivitiesScreen> {
                                         //   "${controller.activityWeekMonthModel.value.distanceTotal}KM",
                                         // )
                                         Text(
-                                          "${controller.activityWeekMonthModel.value.distanceAvrage}KM",
+                                          "${controller.activityWeekMonthModel.value.distanceAvrage} KM",
                                           style: StyleUtility
                                               .soraRegularE8E8E8TextStyle
                                               .copyWith(fontSize: 14.sp),

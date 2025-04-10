@@ -300,6 +300,7 @@ import 'package:step_app/utilities/style_utility.dart';
 import 'package:step_app/utilities/text_size_utility.dart';
 import 'package:step_app/widgets/buttons/button.dart';
 import 'package:step_app/widgets/buttons/custom_button.dart';
+import 'package:step_app/widgets/footer_gif_widget.dart';
 import 'package:step_app/widgets/no_data_found.dart';
 import 'dashboard_controller.dart';
 
@@ -356,24 +357,25 @@ class _DashBoardScreenState extends State<DashBoardScreen> {
                               ? noDataFound(text: 'No Data Found')
                               : Stack(
                                   children: [
-                                    Container(
-                                      alignment: Alignment.bottomCenter,
-                                      child: Image.asset(
-                                        ImageUtility.dashboardFooterBg,
-                                        width: double.infinity,
-                                        height: 139.h,
-                                        fit: BoxFit.fill,
-                                      ),
-                                    ),
-                                    Container(
-                                      alignment: Alignment.bottomCenter,
-                                      child: Image.asset(
-                                        ImageUtility.dashboardFooterGif,
-                                        width: double.infinity,
-                                        height: 139.h,
-                                        fit: BoxFit.fill,
-                                      ),
-                                    ),
+                                    FooterGifWidget(),
+                                    // Container(
+                                    //   alignment: Alignment.bottomCenter,
+                                    //   child: Image.asset(
+                                    //     ImageUtility.dashboardFooterBg,
+                                    //     width: double.infinity,
+                                    //     height: 139.h,
+                                    //     fit: BoxFit.fill,
+                                    //   ),
+                                    // ),
+                                    // Container(
+                                    //   alignment: Alignment.bottomCenter,
+                                    //   child: Image.asset(
+                                    //     ImageUtility.dashboardFooterGif,
+                                    //     width: double.infinity,
+                                    //     height: 139.h,
+                                    //     fit: BoxFit.fill,
+                                    //   ),
+                                    // ),
                                     SingleChildScrollView(
                                       child: Column(
                                         children: [

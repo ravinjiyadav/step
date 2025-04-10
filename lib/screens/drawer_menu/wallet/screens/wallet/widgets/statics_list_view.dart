@@ -13,64 +13,53 @@ class StaticsListView extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Stack(
-      children: [
-        Container(
-          height: 198.h,
-          decoration: BoxDecoration(
-              image: DecorationImage(
-                  image: ExactAssetImage(
-            ImageUtility.commonFooterBgImg,
-            // ImageUtility.dashboardFooterGif,
-          ))),
-        ),
-        Padding(
-          padding: EdgeInsets.symmetric(horizontal: 16.w, vertical: 24.h),
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              Text(
-                "Statistics",
-                style: StyleUtility.soraBoldFBF8FFTextStyle
-                    .copyWith(fontSize: 16.sp),
-              ),
-              sizedboxheight(16.h),
-              SingleChildScrollView(
-                scrollDirection: Axis.horizontal,
-                child: Row(
-                  children: [
-                    StaticsWidget(
-                      text: controller.walletStatisticsMap.value.stepReward,
-                      buttonText: "Step \nRewards",
-                    ),
-                    sizedboxWidth(10.w),
-                    StaticsWidget(
-                      text: controller.walletStatisticsMap.value.referralAmount,
-                      buttonText: "Referral \nRewards",
-                    ),
-                    sizedboxWidth(10.w),
-                    StaticsWidget(
-                      text: controller.walletStatisticsMap.value.matchingAmount,
-                      buttonText: "Community \nRewards",
-                    ),
-                    sizedboxWidth(10.w),
-                    StaticsWidget(
-                      text: controller.walletStatisticsMap.value.loyaltyEarning,
-                      buttonText: "Walker Loyalty \nRewards",
-                    ),
-                    sizedboxWidth(10.w),
-                    StaticsWidget(
-                      text: controller.walletStatisticsMap.value.totalWithdraw,
-                      buttonText: "Total \nWithdrawn",
-                    ),
-                    sizedboxWidth(5),
-                  ],
-                ),
-              ),
-            ],
+    return Padding(
+      padding: EdgeInsets.symmetric(
+        horizontal: 16.w,
+      ),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Text(
+            "Statistics",
+            style:
+                StyleUtility.soraBoldFBF8FFTextStyle.copyWith(fontSize: 16.sp),
           ),
-        ),
-      ],
+          sizedboxheight(16.h),
+          SingleChildScrollView(
+            scrollDirection: Axis.horizontal,
+            child: Row(
+              children: [
+                StaticsWidget(
+                  text: controller.walletStatisticsMap.value.stepReward,
+                  buttonText: "Step \nRewards",
+                ),
+                sizedboxWidth(10.w),
+                StaticsWidget(
+                  text: controller.walletStatisticsMap.value.referralAmount,
+                  buttonText: "Referral \nRewards",
+                ),
+                sizedboxWidth(10.w),
+                StaticsWidget(
+                  text: controller.walletStatisticsMap.value.matchingAmount,
+                  buttonText: "Community \nRewards",
+                ),
+                sizedboxWidth(10.w),
+                StaticsWidget(
+                  text: controller.walletStatisticsMap.value.loyaltyEarning,
+                  buttonText: "Walker Loyalty \nRewards",
+                ),
+                sizedboxWidth(10.w),
+                StaticsWidget(
+                  text: controller.walletStatisticsMap.value.totalWithdraw,
+                  buttonText: "Total \nWithdrawn",
+                ),
+                sizedboxWidth(5),
+              ],
+            ),
+          ),
+        ],
+      ),
     );
   }
 }

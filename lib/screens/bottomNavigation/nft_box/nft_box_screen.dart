@@ -9,6 +9,7 @@ import 'package:step_app/utilities/color_utility.dart';
 import 'package:step_app/utilities/image_utility.dart';
 import 'package:step_app/utilities/style_utility.dart';
 import 'package:step_app/widgets/buttons/custom_button.dart';
+import 'package:step_app/widgets/footer_gif_widget.dart';
 import 'package:step_app/widgets/no_data_found.dart';
 
 class NftBoxScreen extends StatefulWidget {
@@ -43,20 +44,22 @@ class _NftBoxScreenState extends State<NftBoxScreen> {
                       ? circleProgressIndCustom()
                       : Stack(
                           children: [
-                            SizedBox(
-                              height: 198.h,
-                              child: Image.asset(ImageUtility.commonHeaderImg),
-                            ),
-                            Positioned(
-                              bottom: 0.0,
-                              child: SizedBox(
-                                height: 198.h,
-                                child:
-                                    Image.asset(ImageUtility.commonFooterBgImg),
-                                // Image.asset(
-                                //     ImageUtility.dashboardFooterGif),
-                              ),
-                            ),
+                            // SizedBox(
+                            //   height: 198.h,
+                            //   child: Image.asset(ImageUtility.commonHeaderImg),
+                            // ),
+                            // Positioned(
+                            //   bottom: 0.0,
+                            //   child: SizedBox(
+                            //     height: 198.h,
+                            //     child:
+                            //         Image.asset(ImageUtility.commonFooterBgImg),
+                            //     // Image.asset(
+                            //     //     ImageUtility.dashboardFooterGif),
+                            //   ),
+
+                            // ),
+                            FooterGifWidget(),
                             SingleChildScrollView(
                               child: Padding(
                                 padding: EdgeInsets.symmetric(horizontal: 16.w),
@@ -256,9 +259,10 @@ class _NftBoxScreenState extends State<NftBoxScreen> {
                                           Column(
                                             children: [
                                               SizedBox(
-                                                width: 210.w,
+                                                width: 205.w,
                                                 child: Image.asset(
-                                                  ImageUtility.nftBoxGif,
+                                                  // ImageUtility.nftBoxGif,
+                                                  ImageUtility.nftBoxImg,
                                                 ),
                                               ),
                                               SizedBox(
@@ -274,7 +278,7 @@ class _NftBoxScreenState extends State<NftBoxScreen> {
                                                 height: 6.h,
                                               ),
                                               Text(
-                                                "\$ ${controller.boxValue.value.nftBoxValue ?? ""}",
+                                                "\$${controller.boxValue.value.nftBoxValue ?? ""}",
                                                 style: StyleUtility
                                                     .soraBoldFFFFFTextStyle
                                                     .copyWith(fontSize: 18.sp),

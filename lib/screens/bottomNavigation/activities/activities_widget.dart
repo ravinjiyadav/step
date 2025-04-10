@@ -268,7 +268,6 @@
 //   );
 // }
 
-
 //********************************************************   Modification Phase 3 In Activity Screen *********************************************************************/
 
 // ignore_for_file: prefer_const_constructors, prefer_interpolation_to_compose_strings
@@ -312,7 +311,7 @@ Widget barChart(ActivitiesController controller) {
             dailyStepsChartDetails(
               ImageUtility.distanceIcon,
               "Distance",
-              "${controller.activityWeekMonthModel.value.distanceTotal}KM",
+              "${controller.activityWeekMonthModel.value.distanceTotal} KM",
             ),
             // dailyStepsChartDetails(
             //   ImageUtility.caloriIcon,
@@ -333,7 +332,7 @@ Widget barChart(ActivitiesController controller) {
 
 Widget dailyStepsChartDetails(String image, String titile, String value) {
   return Container(
-    height: 110.h,
+    height: 135.h,
     width: 105.w,
     margin: EdgeInsets.all(3.w),
     padding: EdgeInsets.all(10.0),
@@ -349,7 +348,7 @@ Widget dailyStepsChartDetails(String image, String titile, String value) {
           height: 1.0,
         ),
         SizedBox(
-          height: 32.h,
+          height: 34.h,
           width: 32.w,
           child: Image.asset(image),
         ),

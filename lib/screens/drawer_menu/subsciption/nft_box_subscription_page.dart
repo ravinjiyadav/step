@@ -86,10 +86,10 @@ class NftBoxSubscriptionPage extends StatelessWidget {
                         child: Image.asset(ImageUtility.sprinkleLeft),
                       ),
                       SizedBox(
-                        width: 190.w,
+                        width: 153.w,
                         child: Image.asset(
-                          // ImageUtility.nftBoxImg,
-                          ImageUtility.nftBoxGif,
+                          ImageUtility.nftBoxImg,
+                          // ImageUtility.nftBoxGif,
                           fit: BoxFit.contain,
                         ),
                       ),
