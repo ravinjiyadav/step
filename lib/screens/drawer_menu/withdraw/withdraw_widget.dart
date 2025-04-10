@@ -329,9 +329,12 @@ Widget textNote(WithdrawController controller) {
       Text(
         // "Note: Withdrawal requests will be approved within 24 to 48 Hours.",
         controller.withdrawalInfo.value.note ?? "",
-        style: StyleUtility.ts12white400Soro
-            .copyWith(color: ColorUtility.color999999),
-      ),
+        style:  StyleUtility
+            .soraSemiBoldWhiteTextStyle
+            .copyWith(
+          fontSize:
+          TextSizeUtility.textSize14.sp,
+        ),),
       sizedboxheight(2),
       CustomHtmlWidget(
         data: controller.withdrawalInfo.value.withdrawalLimitMsg ?? "",
