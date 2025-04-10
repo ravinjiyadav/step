@@ -119,7 +119,7 @@ class _WalletScreenState extends State<WalletScreen> {
                                         "Terms & Conditions ",
                                         textAlign: TextAlign.center,
                                         style: StyleUtility
-                                            .soraRegularWhiteTextStyle
+                                            .soraSemiBoldWhiteTextStyle
                                             .copyWith(
                                           fontSize:
                                               TextSizeUtility.textSize14.sp,
