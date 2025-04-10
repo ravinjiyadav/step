@@ -124,9 +124,10 @@ class _CustomExpansionTileState extends State<CustomExpansionTile>
               trailing: widget.trailing ??
                   RotationTransition(
                     turns: _iconTurns,
-                    child: const Icon(
+                    child: Icon(
                       Icons.expand_more,
-                      color: Colors.grey,
+                      color: Colors.white,
+                      size: 32.sp,
                     ),
                   ),
             ),

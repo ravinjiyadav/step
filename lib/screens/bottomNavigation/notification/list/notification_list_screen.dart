@@ -9,6 +9,7 @@ import 'package:step_app/utilities/common_method.dart';
 import 'package:step_app/utilities/image_utility.dart';
 import 'package:step_app/utilities/style_utility.dart';
 import 'package:step_app/widgets/appbars/common_appbar.dart';
+import 'package:step_app/widgets/footer_gif_widget.dart';
 import 'package:step_app/widgets/no_data_found.dart';
 
 class NotificationListScreen extends StatefulWidget {
@@ -57,17 +58,18 @@ class _NotificationListScreenState extends State<NotificationListScreen> {
             },
             child: Stack(
               children: [
-                Positioned(
-                  bottom: 0.0,
-                  child: SizedBox(
-                    height: 198.h,
-                    child: Image.asset(
-                      ImageUtility.commonFooterBgImg,
-                      // ImageUtility.dashboardFooterGif,
-                      fit: BoxFit.cover,
-                    ),
-                  ),
-                ),
+                FooterGifWidget(),
+                // Positioned(
+                //   bottom: 0.0,
+                //   child: SizedBox(
+                //     height: 198.h,
+                //     child: Image.asset(
+                //       ImageUtility.commonFooterBgImg,
+                //       // ImageUtility.dashboardFooterGif,
+                //       fit: BoxFit.cover,
+                //     ),
+                //   ),
+                // ),
                 ListView.builder(
                   itemCount:
                       notificationListController.notificationList.length +

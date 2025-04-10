@@ -12,6 +12,7 @@ import 'package:step_app/utilities/image_utility.dart';
 import 'package:step_app/utilities/style_utility.dart';
 import 'package:step_app/utilities/text_size_utility.dart';
 import 'package:step_app/widgets/appbars/common_appbar.dart';
+import 'package:step_app/widgets/footer_gif_widget.dart';
 import 'package:step_app/widgets/no_data_found.dart';
 import 'custom_expansion_tile.dart';
 import 'drawer_menu_widgets.dart';
@@ -42,17 +43,7 @@ class _DrawerMenuScreenState extends State<DrawerMenuScreen> {
       body: Stack(
         children: [
           Stack(children: [
-            Container(
-              alignment: Alignment.bottomCenter,
-              child: SizedBox(
-                height: 200.h,
-                child: Image.asset(
-                  ImageUtility.commonFooterBgImg,
-                  // ImageUtility.dashboardFooterGif,
-                  fit: BoxFit.fill,
-                ),
-              ),
-            ),
+            FooterGifWidget(),
             SingleChildScrollView(
               child: Column(
                 children: [
