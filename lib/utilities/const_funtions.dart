@@ -238,7 +238,8 @@ Widget getAddreeLast4digitWidget(String fullText, {bool? gradienText}) {
             )
           : Text(
               address,
-              style: StyleUtility.ts14white400Soro,
+              style: StyleUtility.soraRegularFFFFFTextStyle
+                  .copyWith(fontSize: 12.sp),
             ),
       sizedboxWidth(3),
       GestureDetector(
@@ -247,7 +248,7 @@ Widget getAddreeLast4digitWidget(String fullText, {bool? gradienText}) {
             AppNotifier.showSuccessSnackBar(message: "Copied $fullText");
           },
           child: Icon(Icons.copy,
-              size: 18.sp,
+              size: 16.sp,
               color: gradienText == true
                   ? ColorUtility.color5C65E1
                   : ColorUtility.colorFFFFF))

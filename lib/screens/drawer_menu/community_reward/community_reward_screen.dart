@@ -76,8 +76,8 @@ class _CommunityRewardScreenState extends State<CommunityRewardScreen> {
                                 "Rank - ",
                                 style: StyleUtility.dmSasBoldFBFBFBTextStyle
                                     .copyWith(
-                                        fontSize: 16.sp,
-                                        color: ColorUtility.color56E3FF),
+                                        fontSize: 14.sp,
+                                        fontWeight: FontWeight.w400),
                               ),
                               Obx(() =>
                                   // GradientText(
@@ -199,6 +199,9 @@ class _CommunityRewardScreenState extends State<CommunityRewardScreen> {
                                       height: 40,
                                       padding: EdgeInsets.all(8.w),
                                       decoration: BoxDecoration(
+                                          gradient: LinearGradient(
+                                              colors: ColorUtility
+                                                  .borderButtonColor10opacity),
                                           borderRadius:
                                               BorderRadius.circular(4.0),
                                           border: Border.all(
@@ -465,8 +468,6 @@ Widget teamList(List<MatchingBonusTeamModel> dataList) {
     itemBuilder: (context, index) {
       MatchingBonusTeamModel data = dataList[index];
       return Container(
-        // height: 120,
-        // margin: EdgeInsets.only(top: 20.0),
         decoration: BoxDecoration(
             color: ColorUtility.color050505.withValues(alpha: 0.10),
             border: Border.all(color: ColorUtility.color999999, width: 0.5),
@@ -527,7 +528,8 @@ Widget teamList(List<MatchingBonusTeamModel> dataList) {
                       Text(
                         "\$${data.userPurchase}",
                         style: StyleUtility.soraRegular2F3034TextStyle.copyWith(
-                            color: ColorUtility.colorFBF8FF,
+                            // color: ColorUtility.colorFBF8FF,
+                            color: ColorUtility.color20BF55,
                             fontSize: TextSizeUtility.textSize14.sp),
                       )
                     ],
@@ -726,7 +728,8 @@ Widget nodes(List<MatchingBonusNodeModel> dataList) {
                                     style: StyleUtility
                                         .soraRegular2F3034TextStyle
                                         .copyWith(
-                                            color: ColorUtility.colorFBF8FF,
+                                            // color: ColorUtility.colorFBF8FF,
+                                            color: ColorUtility.color20BF55,
                                             fontSize:
                                                 TextSizeUtility.textSize14.sp),
                                   ),
@@ -761,7 +764,7 @@ Widget bonusHistory(List<MatchingBonusHistoryModel> dataList) {
       return Container(
         // height: 168,
 
-        margin: EdgeInsets.only(top: 20.0),
+        // margin: EdgeInsets.only(top: 20.0),
         decoration: BoxDecoration(
           color: ColorUtility.color050505.withValues(alpha: 0.10),
           border: Border.all(color: ColorUtility.color999999, width: 0.5),
@@ -874,7 +877,8 @@ Widget bonusHistory(List<MatchingBonusHistoryModel> dataList) {
                             ? "${data.usdAmount}~${data.amount}MNT"
                             : "\$${data.usdAmount}~${data.amount}MNT",
                         style: StyleUtility.soraRegular2F3034TextStyle.copyWith(
-                            color: ColorUtility.colorFBF8FF,
+                            // color: ColorUtility.colorFBF8FF,
+                            color: ColorUtility.color20BF55,
                             fontSize: TextSizeUtility.textSize14.sp),
                       ),
                       // Column(

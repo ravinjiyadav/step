@@ -32,10 +32,12 @@ class NftBoxDetailBuyNowContainer extends StatelessWidget {
         child: Column(
           children: [
             NftBoxDetailSingleCategory(
-                title: "Category",
-                subTitle: controller
-                        .nftDetails.value.boxPurchaseDetails?.categoryName ??
-                    ""),
+              title: "Category",
+              subTitle: controller
+                      .nftDetails.value.boxPurchaseDetails?.categoryName ??
+                  "",
+              highlightText: true,
+            ),
             NftBoxDetailSingleCategory(
                 title: "Valid Till",
                 subTitle:
@@ -107,7 +109,7 @@ class NftBoxDetailBuyNowContainer extends StatelessWidget {
                           ),
                           recognizer: TapGestureRecognizer()
                             ..onTap = () {
-                                Routes.termConditionNftBoxScreen();
+                              Routes.termConditionNftBoxScreen();
                             },
                         ),
                       ],

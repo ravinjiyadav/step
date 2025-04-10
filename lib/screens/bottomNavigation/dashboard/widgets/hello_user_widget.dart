@@ -41,8 +41,8 @@ class HelloUserWidget extends StatelessWidget {
                 child: Image.asset(
                   // ImageUtility.helloIcon,
                   ImageUtility.helloGif,
-                  width: 45.w,
-                  height: 40.h,
+                  width: 34.w,
+                  height: 30.h,
                   // width: 25.w,
                   // height: 25.w,
                   fit: BoxFit.fill,

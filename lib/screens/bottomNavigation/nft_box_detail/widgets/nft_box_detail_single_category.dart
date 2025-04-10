@@ -6,11 +6,12 @@ import 'package:step_app/utilities/style_utility.dart';
 class NftBoxDetailSingleCategory extends StatelessWidget {
   final String title;
   final String? subTitle;
-
+  final bool? highlightText;
   const NftBoxDetailSingleCategory({
     super.key,
     required this.title,
     this.subTitle,
+    this.highlightText,
   });
 
   @override
@@ -33,8 +34,13 @@ class NftBoxDetailSingleCategory extends StatelessWidget {
                 Text(
                   title,
                   style: StyleUtility.soraRegularDBDBDBTextStyle.copyWith(
-                    fontSize: 14.sp,
-                  ),
+                      fontSize: 14.sp,
+                      color: highlightText == true
+                          ? ColorUtility.color56E3FF
+                          : ColorUtility.colorDBDBDB,
+                      fontWeight: highlightText == true
+                          ? FontWeight.w600
+                          : FontWeight.w400),
                 ),
                 SizedBox(
                   width: 10.w,
@@ -43,8 +49,10 @@ class NftBoxDetailSingleCategory extends StatelessWidget {
                   child: Text(
                     subTitle ?? "",
                     style: StyleUtility.soraRegularFBF8FFTextStyle.copyWith(
-                      fontSize: 14.sp,
-                    ),
+                        fontSize: 14.sp,
+                        color: highlightText == true
+                            ? ColorUtility.color56E3FF
+                            : ColorUtility.colorDBDBDB),
                     textAlign: TextAlign.right,
                   ),
                 ),

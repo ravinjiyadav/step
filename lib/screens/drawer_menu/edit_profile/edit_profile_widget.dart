@@ -104,6 +104,7 @@ Widget profileContainer(EditProfileController controller) {
                     padding:
                         EdgeInsets.symmetric(horizontal: 10.sp, vertical: 8.h),
                     decoration: BoxDecoration(
+                        borderRadius: BorderRadius.circular(6.0),
                         border: Border.all(
                             color: ColorUtility.color595959, width: 0.5),
                         gradient: LinearGradient(
@@ -114,7 +115,8 @@ Widget profileContainer(EditProfileController controller) {
                         Text(
                           "Rank - ",
                           style: StyleUtility.dmSasBoldFBFBFBTextStyle.copyWith(
-                              fontSize: 16.sp, color: ColorUtility.color56E3FF),
+                            fontSize: 14.sp,
+                          ),
                         ),
                         Obx(() =>
                             // GradientText(
@@ -149,8 +151,10 @@ Widget profileContainer(EditProfileController controller) {
 
 Widget firstNameTextFieldEditProfile(EditProfileController controller) {
   return SimpleTextField(
+      borderTransparent: true,
       inputTextHeader: "First Name",
       validators: validateName,
+      fillColor: ColorUtility.color202020,
       controller: controller.firstNameController,
       // hintText: "Enter Your First Name");
       hintText: AppStrings.hintFirstname);
@@ -158,7 +162,9 @@ Widget firstNameTextFieldEditProfile(EditProfileController controller) {
 
 Widget lastNameTextFieldEditProfile(EditProfileController controller) {
   return SimpleTextField(
+      borderTransparent: true,
       inputTextHeader: "Last Name",
+      fillColor: ColorUtility.color202020,
       // validators: validateName,
       controller: controller.lastNameController,
       hintText: AppStrings.hintLastName);
@@ -167,6 +173,7 @@ Widget lastNameTextFieldEditProfile(EditProfileController controller) {
 Widget countryNameField(EditProfileController controller) {
   return SimpleTextField(
       inputTextHeader: "Country",
+      borderDisableTransparent: true,
       enabled: false,
       controller: controller.countryName,
       fillColor: Colors.grey.withValues(alpha: 0.2),
@@ -174,25 +181,11 @@ Widget countryNameField(EditProfileController controller) {
       hintText: controller.countryName.text);
 }
 
-// Widget emailTextFieldEditProfile(EditProfileController controller) {
-//   return Obx(() => SimpleTextField(
-//       enabled: controller.userProfileData.value.editEmailEnable,
-//       inputTextHeader: "Email",
-//       validators: validateEmail,
-//       fillColor: controller.userProfileData.value.editEmailEnable
-//           ? Colors.transparent
-//           : Colors.grey .withValues(alpha:0.2),
-//       controller: controller.emailController,
-//       inputTextStyle: StyleUtility.inputTextStyle.copyWith(
-//           color: controller.userProfileData.value.editEmailEnable
-//               ? Colors.white
-//               : Colors.grey),
-//       hintText: "Enter Your Email Address"));
-// }
-
 Widget emailTextFieldEditProfile(EditProfileController controller) {
   return Obx(() => ProfileEmailTextField(
       //  enabled: controller.userProfileData.value.isEmailVerify,
+      borderDisableTransparent: true,
+      borderTransparent: true,
       enabled: controller.userProfileData.value.isEmailVerify ? false : true,
       inputTextHeader: "Email",
       validators: validateEmail,
@@ -204,7 +197,6 @@ Widget emailTextFieldEditProfile(EditProfileController controller) {
           color: controller.userProfileData.value.isEmailVerify == false
               ? Colors.white
               : Colors.grey),
-      // suffixImageShow: true,
       suffixImageShow: controller.userProfileData.value.isEmailVerify,
       hintText: "Enter your email address"));
 }
@@ -212,6 +204,7 @@ Widget emailTextFieldEditProfile(EditProfileController controller) {
 Widget mobileNumberTextFieldEditProfile(EditProfileController controller) {
   return Obx(() => PhoneNumberTextField(
         title: "Whatsapp Number",
+        disabledBorderRadius: BorderRadius.circular(6.r),
         isEnable: controller.userProfileData.value.isPhoneVerify ? false : true,
         controller: controller.mobileNumber,
         style: StyleUtility.ts16white400SoroFBF8FF.copyWith(
@@ -219,9 +212,12 @@ Widget mobileNumberTextFieldEditProfile(EditProfileController controller) {
               ? Colors.white
               : Colors.grey,
         ),
-        fillColor: controller.userProfileData.value.isPhoneVerify == false
-            ? Colors.transparent
-            : Colors.grey.withValues(alpha: 0.2),
+        borderTransparent: true,
+        fillColor:
+            // controller.userProfileData.value.isPhoneVerify == false
+            // ? Colors.transparent
+            // :
+            Colors.grey.withValues(alpha: 0.2),
         hintText: AppStrings.hintEnterYourWhatsappNumber,
         suffixIcon: controller.userProfileData.value.isPhoneVerify == false
             ? null
@@ -235,7 +231,6 @@ Widget mobileNumberTextFieldEditProfile(EditProfileController controller) {
               : Colors.grey,
           fontSize: TextSizeUtility.textSize16.sp,
         ),
-        disabledBorderRadius: BorderRadius.circular(10.r),
         onChanged: (value) {
           AppLogger.logD("Value number${value!.completeNumber}");
           controller.countryCode.value = value.countryCode;
@@ -261,6 +256,7 @@ Widget referralNumberField(EditProfileController controller) {
   return SimpleTextField(
       // enabled: false,
       readOnly: true,
+      fillColor: ColorUtility.color202020,
       suffix: InkWell(
         onTap: () {
           Clipboard.setData(ClipboardData(text: controller.referredBy.text));
@@ -279,7 +275,7 @@ Widget referralNumberField(EditProfileController controller) {
         ),
       ),
       inputTextHeader: "Referred By",
-      fillColor: Colors.grey.withValues(alpha: 0.2),
+      // fillColor: Colors.grey.withValues(alpha: 0.2),
       controller: controller.referredBy,
       inputTextStyle: StyleUtility.inputTextStyle.copyWith(color: Colors.grey),
       hintText: controller.referredBy.text);
