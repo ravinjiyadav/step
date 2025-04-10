@@ -51,6 +51,7 @@ class _EditProfileScreenState extends State<EditProfileScreen> {
                   child: SizedBox(
                     height: 198.h,
                     child: Image.asset(ImageUtility.maskWithSprinkleImg),
+                    // Image.asset(ImageUtility.dashboardFooterGif),
                   ),
                 ),
                 Obx(() => controller.isLoadingPage.value

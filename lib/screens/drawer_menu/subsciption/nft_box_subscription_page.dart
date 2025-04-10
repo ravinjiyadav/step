@@ -89,7 +89,7 @@ class NftBoxSubscriptionPage extends StatelessWidget {
                         width: 190.w,
                         child: Image.asset(
                           // ImageUtility.nftBoxImg,
-                           ImageUtility.nftBoxGif,
+                          ImageUtility.nftBoxGif,
                           fit: BoxFit.contain,
                         ),
                       ),
@@ -131,10 +131,12 @@ class NftBoxSubscriptionPage extends StatelessWidget {
                                     child: Column(
                                       children: [
                                         ExpansionContainerList(
-                                            title: "Category",
-                                            subTitle: controller.nftDetails
-                                                    .value.categoryName ??
-                                                ""),
+                                          title: "Category",
+                                          subTitle: controller.nftDetails.value
+                                                  .categoryName ??
+                                              "",
+                                          colorChnge: true,
+                                        ),
                                         ExpansionContainerList(
                                             title: "Valid Till",
                                             subTitle: controller.nftDetails

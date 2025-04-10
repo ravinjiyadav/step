@@ -42,7 +42,7 @@ class WalletTabView extends StatelessWidget {
             ),
           ),
           Padding(
-            padding: EdgeInsets.only(left: 8.w, top: 10.h),
+            padding: EdgeInsets.symmetric(horizontal: 16.w, vertical: 16.h),
             child: Row(
               children: [
                 Expanded(
@@ -58,7 +58,7 @@ class WalletTabView extends StatelessWidget {
                       decoration: BoxDecoration(
                           gradient: controller.selectedTabIndex.value == 1
                               ? gradient
-                              :disableGradient,
+                              : disableGradient,
                           borderRadius: BorderRadius.circular(4.w)),
                       child: Text(
                         'StepMint Wallet',
@@ -87,7 +87,7 @@ class WalletTabView extends StatelessWidget {
                       decoration: BoxDecoration(
                           gradient: controller.selectedTabIndex.value == 2
                               ? gradient
-                              :disableGradient,
+                              : disableGradient,
                           borderRadius: BorderRadius.circular(4.w)),
                       child: Text(
                         'Business Wallet',
@@ -116,7 +116,7 @@ class WalletTabView extends StatelessWidget {
                       decoration: BoxDecoration(
                           gradient: controller.selectedTabIndex.value == 3
                               ? gradient
-                              :disableGradient,
+                              : disableGradient,
                           borderRadius: BorderRadius.circular(4.w)),
                       child: Text(
                         'Vesting Wallet',
@@ -135,14 +135,17 @@ class WalletTabView extends StatelessWidget {
               ],
             ),
           ),
-          controller.selectedTabIndex.value == 1
-              ? StepWalletHistoryScreen()
-              : controller.selectedTabIndex.value == 2
-                  ? ReferralWalletHistoryScreen()
-                  // ? Text("kg")
-                  : controller.selectedTabIndex.value == 3
-                      ? VestingWalletHistoryScreen()
-                      : Container()
+          Padding(
+            padding: EdgeInsets.symmetric(horizontal: 16.w),
+            child: controller.selectedTabIndex.value == 1
+                ? StepWalletHistoryScreen()
+                : controller.selectedTabIndex.value == 2
+                    ? ReferralWalletHistoryScreen()
+                    // ? Text("kg")
+                    : controller.selectedTabIndex.value == 3
+                        ? VestingWalletHistoryScreen()
+                        : Container(),
+          )
         ],
       );
     });

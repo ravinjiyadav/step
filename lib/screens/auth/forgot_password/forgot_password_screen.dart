@@ -54,13 +54,13 @@ class ForgotPasswordScreen extends StatelessWidget {
                                     ),
 
                                     SizedBox(
-                                      height: 4.h,
+                                      height: 20.h,
                                     ),
                                     Padding(
                                       padding:
                                           EdgeInsets.symmetric(horizontal: 8.w),
                                       child: Text(
-                                        "Step into a Healthier and Wealthier lifestyle with Stepmint!",
+                                        "Transform Steps into\nStrength & Rewards",
                                         style: StyleUtility
                                             .soraRegularWhiteTextStyle
                                             .copyWith(

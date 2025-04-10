@@ -62,7 +62,8 @@ class _NotificationListScreenState extends State<NotificationListScreen> {
                   child: SizedBox(
                     height: 198.h,
                     child: Image.asset(
-                      ImageUtility.commonFooterBgImg,
+                      // ImageUtility.commonFooterBgImg,
+                      ImageUtility.dashboardFooterGif,
                       fit: BoxFit.cover,
                     ),
                   ),

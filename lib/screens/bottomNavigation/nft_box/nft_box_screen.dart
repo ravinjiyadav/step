@@ -53,6 +53,8 @@ class _NftBoxScreenState extends State<NftBoxScreen> {
                                 height: 198.h,
                                 child:
                                     Image.asset(ImageUtility.commonFooterBgImg),
+                                // Image.asset(
+                                //     ImageUtility.dashboardFooterGif),
                               ),
                             ),
                             SingleChildScrollView(

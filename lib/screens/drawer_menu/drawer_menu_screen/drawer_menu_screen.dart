@@ -47,7 +47,8 @@ class _DrawerMenuScreenState extends State<DrawerMenuScreen> {
               child: SizedBox(
                 height: 200.h,
                 child: Image.asset(
-                  ImageUtility.commonFooterBgImg,
+                  // ImageUtility.commonFooterBgImg,
+                  ImageUtility.dashboardFooterGif,
                   fit: BoxFit.fill,
                 ),
               ),

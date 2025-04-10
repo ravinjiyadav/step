@@ -14,7 +14,6 @@ import 'package:step_app/utilities/style_utility.dart';
 import 'package:step_app/utilities/text_size_utility.dart';
 import 'package:step_app/widgets/buttons/custom_button.dart';
 import 'package:step_app/widgets/dialogs.dart';
-import 'package:step_app/widgets/footer_gif_widget.dart';
 import 'package:step_app/widgets/no_data_found.dart';
 import 'package:step_app/widgets/textfield/blacktextfield.dart';
 import 'package:step_app/widgets/textfield/validations_field.dart';
@@ -72,7 +71,7 @@ class LoginScreen extends StatelessWidget {
                             Padding(
                               padding: EdgeInsets.symmetric(horizontal: 8.w),
                               child: Text(
-                                "Step into a Healthier and Wealthier lifestyle with Stepmint!",
+                                "Transform Steps into\n Strength & Rewards",
                                 style: StyleUtility.soraRegularWhiteTextStyle
                                     .copyWith(
                                         fontSize: TextSizeUtility.textSize16.sp,

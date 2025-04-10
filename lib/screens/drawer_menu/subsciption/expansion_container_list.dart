@@ -7,8 +7,12 @@ import 'package:step_app/utilities/style_utility.dart';
 class ExpansionContainerList extends StatelessWidget {
   final String title;
   final String subTitle;
+  final bool? colorChnge;
   const ExpansionContainerList(
-      {super.key, required this.title, required this.subTitle});
+      {super.key,
+      required this.title,
+      required this.subTitle,
+      this.colorChnge});
 
   @override
   Widget build(BuildContext context) {
@@ -18,9 +22,8 @@ class ExpansionContainerList extends StatelessWidget {
           padding: EdgeInsets.all(8.w),
           width: getWidth(),
           decoration: BoxDecoration(
-            border: Border.all(
-              color: ColorUtility.colorFFFFF.withValues(alpha: 0.2)
-            ),
+              border: Border.all(
+                  color: ColorUtility.colorFFFFF.withValues(alpha: 0.2)),
               color: ColorUtility.bgColor,
               gradient: LinearGradient(colors: ColorUtility.borderButtonColor),
               borderRadius: borderRadiuscircular(6.r)),
@@ -29,13 +32,23 @@ class ExpansionContainerList extends StatelessWidget {
             children: [
               Text(
                 title,
-                style: StyleUtility.soraRegularDBDBDBTextStyle
-                    .copyWith(fontSize: 14.sp),
+                style: StyleUtility.soraRegularDBDBDBTextStyle.copyWith(
+                    fontSize: 14.sp,
+                    fontWeight:
+                        colorChnge == true ? FontWeight.w600 : FontWeight.w400,
+                    color: colorChnge == true
+                        ? ColorUtility.color56E3FF
+                        : ColorUtility.colorDBDBDB),
               ),
               Text(
                 subTitle,
-                style: StyleUtility.soraRegularDBDBDBTextStyle
-                    .copyWith(fontSize: 14.sp),
+                style: StyleUtility.soraRegularDBDBDBTextStyle.copyWith(
+                    fontSize: 14.sp,
+                    fontWeight:
+                        colorChnge == true ? FontWeight.w600 : FontWeight.w400,
+                    color: colorChnge == true
+                        ? ColorUtility.color56E3FF
+                        : ColorUtility.colorDBDBDB),
               ),
             ],
           ),

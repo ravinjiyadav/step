@@ -10,7 +10,6 @@ import 'package:step_app/utilities/image_utility.dart';
 import 'common_menu_header_controller.dart';
 
 class CommonMenuHeader extends StatefulWidget {
-
   CommonMenuHeader({super.key});
 
   @override
@@ -35,8 +34,8 @@ class _CommonMenuHeaderState extends State<CommonMenuHeader> {
   void initState() {
     super.initState();
     appBarController.getNotificationCount();
-
   }
+
   @override
   Widget build(BuildContext context) {
     return Row(
@@ -59,7 +58,8 @@ class _CommonMenuHeaderState extends State<CommonMenuHeader> {
               sizedboxWidth(15),
               userController.userData.value.bnbAddress != ""
                   ? getAddreeLast4digitWidget(
-                      userController.userData.value.bnbAddress)
+                      userController.userData.value.bnbAddress,
+                      gradienText: false)
                   : SizedBox(),
               sizedboxWidth(15),
               GestureDetector(

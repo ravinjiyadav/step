@@ -69,7 +69,7 @@ class _SplashScreenState extends State<InitialSplashScreen> {
                     Padding(
                       padding: EdgeInsets.symmetric(horizontal: 20.w),
                       child: Text(
-                        " Transform Steps into\nStrength & Rewards",
+                        "Transform Steps into\nStrength & Rewards",
                         style: StyleUtility.soro400colorD2D2D2
                             .copyWith(fontSize: TextSizeUtility.textSize16.sp),
                         textAlign: TextAlign.center,

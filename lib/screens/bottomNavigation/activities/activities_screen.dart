@@ -398,7 +398,8 @@ class _ActivitiesScreenState extends State<ActivitiesScreen> {
                       child: SizedBox(
                         height: 198.h,
                         child: Image.asset(
-                          ImageUtility.commonFooterBgImg,
+                          // ImageUtility.commonFooterBgImg,
+                          ImageUtility.dashboardFooterGif,
                           fit: BoxFit.cover,
                         ),
                       ),
@@ -615,8 +616,8 @@ class _ActivitiesScreenState extends State<ActivitiesScreen> {
                                             SizedBox(
                                                 height: 24.h,
                                                 width: 24.w,
-                                                child: Image.asset(
-                                                    ImageUtility.avgDistanceIcon)),
+                                                child: Image.asset(ImageUtility
+                                                    .avgDistanceIcon)),
                                             SizedBox(width: 8.w),
                                             Text(
                                               "Avg Daily Distance",

@@ -21,6 +21,7 @@ class StaticsListView extends StatelessWidget {
               image: DecorationImage(
                   image: ExactAssetImage(
             ImageUtility.commonFooterBgImg,
+            // ImageUtility.dashboardFooterGif,
           ))),
         ),
         Padding(

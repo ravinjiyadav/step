@@ -98,7 +98,7 @@ class ImageUtility {
   static String staticsBgImg = 'assets/images/statics_bg_img.png';
   static String stakingImg = 'assets/images/staking_img.png';
   static String stakingGradientImg = 'assets/images/staking_gradient.png';
-  static String warningImage= 'assets/images/warning_image.png';
+  static String warningImage = 'assets/images/warning_image.png';
 
   ////icons
   static const String notificationIcon = 'assets/icons/notification_icon.png';
@@ -117,8 +117,9 @@ class ImageUtility {
   static String sprinkleLeft = 'assets/images/sprinkle_left.png';
   static String sprinkleRight = 'assets/images/sprinkle_right.png';
   static String categoryBgImg = 'assets/images/category_bg_img.png';
-  static String maskWithSprinkleImg = 'assets/images/mask_with_sprinkle_img.png';
-  
+  static String maskWithSprinkleImg =
+      'assets/images/mask_with_sprinkle_img.png';
+
 ////icons
   static const String stepIcon = 'assets/icons/step_icon.png';
   static const String circleStepIcon = 'assets/icons/circle_step_icon.png';
@@ -138,4 +139,5 @@ class ImageUtility {
   static String dashboardFooterGif = 'assets/images/dashboard_footer.gif';
   static String dashboardBgGif = 'assets/images/dashboard_bg.gif';
   static String nftBoxGif = 'assets/images/nft_box_gif.gif';
+  static String helloGif = 'assets/images/hello_gif.gif';
 }

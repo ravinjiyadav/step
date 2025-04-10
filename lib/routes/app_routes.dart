@@ -345,6 +345,8 @@ class Routes {
       name: RouteName.loginScreen,
       page: () => LoginScreen(),
       popGesture: true,
+      transition: Transition.rightToLeft,
+      transitionDuration: Duration(seconds: 1),
       binding: LoginBinding(),
       showCupertinoParallax: true,
     ),
