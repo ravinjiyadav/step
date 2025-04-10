@@ -281,6 +281,7 @@ class DashBoardScreenProvider extends ChangeNotifier {
       }
     }).onError((error, stackTrace) {
       notifyListeners();
+      onFailure.call("");
     });
 
     notifyListeners();

@@ -26,7 +26,7 @@ class UserController extends GetxController {
       // Routes.loginAndroidScreen(); // login
       //p2
       Get.offNamed(
-        RouteName.loginScreen,
+        RouteName.loginScreenAfterSplash,
       );
     }
   }

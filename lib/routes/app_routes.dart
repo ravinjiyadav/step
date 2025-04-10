@@ -342,11 +342,19 @@ class Routes {
 
     // phase 2
     GetPage(
-      name: RouteName.loginScreen,
+      name: RouteName.loginScreenAfterSplash,
       page: () => LoginScreen(),
       popGesture: true,
       transition: Transition.rightToLeft,
       transitionDuration: Duration(seconds: 1),
+      binding: LoginBinding(),
+      showCupertinoParallax: true,
+    ),
+
+    GetPage(
+      name: RouteName.loginScreen,
+      page: () => LoginScreen(),
+      popGesture: true,
       binding: LoginBinding(),
       showCupertinoParallax: true,
     ),
