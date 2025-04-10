@@ -75,9 +75,10 @@ class NftBoxDetailContainerWidget extends StatelessWidget {
                       child: Image.asset(ImageUtility.sprinkleLeft),
                     ),
                     SizedBox(
-                      width: 170.w,
+                      width: 190.w,
                       child: Image.asset(
-                        ImageUtility.nftBoxImg,
+                        // ImageUtility.nftBoxImg,
+                         ImageUtility.nftBoxGif,
                         fit: BoxFit.contain,
                       ),
                     ),

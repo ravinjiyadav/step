@@ -4,7 +4,7 @@ import 'package:step_app/utilities/color_utility.dart';
 import 'package:step_app/utilities/const_funtions.dart';
 import 'package:step_app/utilities/style_utility.dart';
 
-Widget forecastContainercomman(image, text, termsText) {
+Widget forecastContainercomman(image, text, termsText, {bool? divider}) {
   return Padding(
     padding: EdgeInsets.all(8.w),
     child: Column(
@@ -17,7 +17,10 @@ Widget forecastContainercomman(image, text, termsText) {
                 SizedBox(
                   width: 20.w,
                   height: 20.h,
-                  child: Image.asset(image),
+                  child: Image.asset(
+                    image,
+                    color: ColorUtility.color56E3FF,
+                  ),
                 ),
                 SizedBox(
                   width: 10.w,
@@ -36,10 +39,12 @@ Widget forecastContainercomman(image, text, termsText) {
           ],
         ),
         sizedboxheight(10.h),
-        Divider(
-          color: ColorUtility.color999999 .withValues(alpha:0.50),
-          thickness: 1.0,
-        )
+        divider == false
+            ? Container()
+            : Divider(
+                color: ColorUtility.color999999.withValues(alpha: 0.50),
+                thickness: 1.0,
+              )
       ],
     ),
   );

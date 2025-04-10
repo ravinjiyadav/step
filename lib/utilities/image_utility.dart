@@ -137,4 +137,5 @@ class ImageUtility {
 
   static String dashboardFooterGif = 'assets/images/dashboard_footer.gif';
   static String dashboardBgGif = 'assets/images/dashboard_bg.gif';
+  static String nftBoxGif = 'assets/images/nft_box_gif.gif';
 }
