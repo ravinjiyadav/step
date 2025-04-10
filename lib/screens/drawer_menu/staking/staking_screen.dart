@@ -146,12 +146,12 @@ class _StakingScreenState extends State<StakingScreen> {
                                                   //         .borderColor30opacity)a
                                                 ),
                                                 child: Row(
-                                                  mainAxisAlignment:
-                                                      MainAxisAlignment
-                                                          .spaceBetween,
+                                                  // mainAxisAlignment:
+                                                  //     MainAxisAlignment
+                                                  //         .spaceBetween,
                                                   children: [
                                                     Text(
-                                                      "Released Date",
+                                                      "Type",
                                                       style: StyleUtility
                                                           .soraRegular999999TextStyle
                                                           .copyWith(
@@ -161,10 +161,10 @@ class _StakingScreenState extends State<StakingScreen> {
                                                                       .sp),
                                                     ),
                                                     SizedBox(
-                                                      height: 7.h,
+                                                      width: 7.w,
                                                     ),
                                                     Text(
-                                                      "${data.releaseDate ?? ""} ",
+                                                      "Stake",
                                                       style: StyleUtility
                                                           .soraRegular2F3034TextStyle
                                                           .copyWith(
@@ -227,7 +227,7 @@ class _StakingScreenState extends State<StakingScreen> {
                                                                     .center,
                                                             children: [
                                                               Text(
-                                                                "Stake Amount",
+                                                                "Released Amount",
                                                                 style: StyleUtility
                                                                     .soraRegular999999TextStyle
                                                                     .copyWith(
@@ -240,7 +240,7 @@ class _StakingScreenState extends State<StakingScreen> {
                                                               ),
                                                               Text(
                                                                 // "${data.amount ?? 0} MNT",
-                                                                "${data.stakeAmount ?? ""} MNT",
+                                                                "${data.releaseAmount ?? ""} MNT",
                                                                 style: StyleUtility
                                                                     .soraRegular999999TextStyle
                                                                     .copyWith(
@@ -292,51 +292,17 @@ class _StakingScreenState extends State<StakingScreen> {
                                                       height: 12.h,
                                                     ),
                                                     Row(
-                                                      // mainAxisAlignment:
-                                                      //     MainAxisAlignment
-                                                      //         .spaceBetween,
+                                                      mainAxisAlignment:
+                                                          MainAxisAlignment
+                                                              .spaceBetween,
                                                       children: [
-                                                        // Column(
-                                                        //   crossAxisAlignment:
-                                                        //       CrossAxisAlignment
-                                                        //           .start,
-                                                        //   children: [
-                                                        //     Text(
-                                                        //       "Released Date",
-                                                        //       style: StyleUtility
-                                                        //           .soraRegular999999TextStyle
-                                                        //           .copyWith(
-                                                        //               fontSize: TextSizeUtility
-                                                        //                   .textSize10
-                                                        //                   .sp),
-                                                        //     ),
-                                                        //     SizedBox(
-                                                        //       height: 7.h,
-                                                        //     ),
-                                                        //     Text(
-                                                        //       "${data.releaseDate ?? ""} ",
-                                                        //       style: StyleUtility
-                                                        //           .soraRegular2F3034TextStyle
-                                                        //           .copyWith(
-                                                        //               color: ColorUtility
-                                                        //                   .colorFBF8FF,
-                                                        //               fontSize: TextSizeUtility
-                                                        //                   .textSize12
-                                                        //                   .sp),
-                                                        //     ),
-                                                        //   ],
-                                                        // ),
-
-                                                        // SizedBox(
-                                                        //   width: 5.w,
-                                                        // ),
                                                         Column(
                                                           crossAxisAlignment:
                                                               CrossAxisAlignment
                                                                   .start,
                                                           children: [
                                                             Text(
-                                                              "Released Amount",
+                                                              "Released Date",
                                                               style: StyleUtility
                                                                   .soraRegular999999TextStyle
                                                                   .copyWith(
@@ -348,7 +314,40 @@ class _StakingScreenState extends State<StakingScreen> {
                                                               height: 7.h,
                                                             ),
                                                             Text(
-                                                              "${data.releaseAmount} MNT",
+                                                              "${data.releaseDate ?? ""} ",
+                                                              style: StyleUtility
+                                                                  .soraRegular2F3034TextStyle
+                                                                  .copyWith(
+                                                                      color: ColorUtility
+                                                                          .colorFBF8FF,
+                                                                      fontSize: TextSizeUtility
+                                                                          .textSize12
+                                                                          .sp),
+                                                            ),
+                                                          ],
+                                                        ),
+                                                        SizedBox(
+                                                          width: 5.w,
+                                                        ),
+                                                        Column(
+                                                          crossAxisAlignment:
+                                                              CrossAxisAlignment
+                                                                  .start,
+                                                          children: [
+                                                            Text(
+                                                              "Stake Amount",
+                                                              style: StyleUtility
+                                                                  .soraRegular999999TextStyle
+                                                                  .copyWith(
+                                                                      fontSize: TextSizeUtility
+                                                                          .textSize10
+                                                                          .sp),
+                                                            ),
+                                                            SizedBox(
+                                                              height: 7.h,
+                                                            ),
+                                                            Text(
+                                                              "${data.stakeAmount} MNT",
                                                               style: StyleUtility
                                                                   .soraRegular999999TextStyle
                                                                   .copyWith(
@@ -359,9 +358,6 @@ class _StakingScreenState extends State<StakingScreen> {
                                                                           .sp),
                                                             )
                                                           ],
-                                                        ),
-                                                        SizedBox(
-                                                          width: 35.w,
                                                         ),
                                                         CustomButton(
                                                           fontsize:

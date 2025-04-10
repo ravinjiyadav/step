@@ -289,7 +289,7 @@ class _NftBoxScreenState extends State<NftBoxScreen> {
                                         ],
                                       ),
                                       SizedBox(
-                                        height: 12.h,
+                                        height: 20.h,
                                       ),
                                       Row(
                                         mainAxisAlignment:
@@ -335,7 +335,7 @@ class _NftBoxScreenState extends State<NftBoxScreen> {
                                         ],
                                       ),
                                       SizedBox(
-                                        height: 20.h,
+                                        height: 15.h,
                                       ),
                                       CustomButton(
                                         onTap: () {
