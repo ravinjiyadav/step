@@ -15,7 +15,7 @@ class ApiConfig {
       "https://stepsmints.espsofttechnologies.com/signup/";
 
   static final String _webBaseUrlDev =
-      "https://stepsmints.espsofttechnologies.com/stepmint_freesignup";
+      "https://stepsmints.espsofttechnologies.com/stepmint";
 
  // static final String _metamaskDAppBaseUrlDev = "https://metamask.app.link/dapp/stepsmints.espsofttechnologies.com/stepmint";
 
