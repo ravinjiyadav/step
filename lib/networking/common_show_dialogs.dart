@@ -324,64 +324,74 @@ showDialogForFreeSignup(String title, description) {
 // deleteAccount
 Future<bool> showdialogForRedirectingAppStorePlayStore(
     DrawerMenuController controller) async {
-  final showPopUp = await showDialog(
-    context: Get.context!,
-    builder: (BuildContext context) {
-      return AlertDialog(
-        backgroundColor: ColorUtility.bgColor,
-        titlePadding: EdgeInsets.all(22.h).copyWith(bottom: 5.h),
-        contentPadding: EdgeInsets.all(16.h),
-        shape: RoundedRectangleBorder(borderRadius: borderRadiuscircular(8.r)),
-        content: SizedBox(
-          width: double.infinity,
-          child: Row(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            mainAxisAlignment: MainAxisAlignment.start,
-            children: [
-              SizedBox(
-                height: 10.h,
-              ),
-              Expanded(
-                  child: Platform.isAndroid
-                      ? Text(
-                          "We're redirecting you to the Google Play Store to share your feedback.",
-                          textAlign: TextAlign.center,
-                          style: StyleUtility.ts14white400Soro)
-                      : Text(
-                          "We're redirecting you to the App Store to share your feedback.",
-                          textAlign: TextAlign.center,
-                          style: StyleUtility.ts14white400Soro)),
-            ],
-          ),
-        ),
-        actionsAlignment: MainAxisAlignment.center,
-        actions: <Widget>[
-          Button(
-            onPressed: () {
-              controller.openStoreListing();
-              Get.back();
-            },
-            buttonName: AppStrings.buttonOk,
-            btnWidth: getWidth(0.17),
-            btnHeight: getHeight(0.045),
-            btnfontsize: 12.sp,
-            borderRadius: borderRadiuscircular(3.r),
-          ),
-          sizedboxWidth(10),
-          Button(
-            onPressed: () {
-              Navigator.of(context).pop(false);
-            },
-            buttonName: AppStrings.buttonCancel,
-            btnWidth: getWidth(0.17),
-            btnHeight: getHeight(0.045),
-            btnfontsize: 12.sp,
-            borderRadius: borderRadiuscircular(3.r),
-          ),
-        ],
-      );
-    },
-  );
+  final showPopUp = await CommonAlertDialog.showDialogCommonWithBoolValue(
+      Platform.isAndroid
+          ? "We're redirecting you to the Google Play Store to share your feedback."
+          : "We're redirecting you to the App Store to share your feedback.",
+      AppStrings.buttonYes,
+      AppStrings.buttonNo, () {
+    controller.openStoreListing();
+    Get.back();
+  });
+
+  // showDialog(
+  //   context: Get.context!,
+  //   builder: (BuildContext context) {
+  //     return AlertDialog(
+  //       backgroundColor: ColorUtility.bgColor,
+  //       titlePadding: EdgeInsets.all(22.h).copyWith(bottom: 5.h),
+  //       contentPadding: EdgeInsets.all(16.h),
+  //       shape: RoundedRectangleBorder(borderRadius: borderRadiuscircular(8.r)),
+  //       content: SizedBox(
+  //         width: double.infinity,
+  //         child: Row(
+  //           crossAxisAlignment: CrossAxisAlignment.start,
+  //           mainAxisAlignment: MainAxisAlignment.start,
+  //           children: [
+  //             SizedBox(
+  //               height: 10.h,
+  //             ),
+  //             Expanded(
+  //                 child: Platform.isAndroid
+  //                     ? Text(
+  //                         "We're redirecting you to the Google Play Store to share your feedback.",
+  //                         textAlign: TextAlign.center,
+  //                         style: StyleUtility.ts14white400Soro)
+  //                     : Text(
+  //                         "We're redirecting you to the App Store to share your feedback.",
+  //                         textAlign: TextAlign.center,
+  //                         style: StyleUtility.ts14white400Soro)),
+  //           ],
+  //         ),
+  //       ),
+  //       actionsAlignment: MainAxisAlignment.center,
+  //       actions: <Widget>[
+  //         Button(
+  //           onPressed: () {
+  //             controller.openStoreListing();
+  //             Get.back();
+  //           },
+  //           buttonName: AppStrings.buttonOk,
+  //           btnWidth: getWidth(0.17),
+  //           btnHeight: getHeight(0.045),
+  //           btnfontsize: 12.sp,
+  //           borderRadius: borderRadiuscircular(3.r),
+  //         ),
+  //         sizedboxWidth(10),
+  //         Button(
+  //           onPressed: () {
+  //             Navigator.of(context).pop(false);
+  //           },
+  //           buttonName: AppStrings.buttonCancel,
+  //           btnWidth: getWidth(0.17),
+  //           btnHeight: getHeight(0.045),
+  //           btnfontsize: 12.sp,
+  //           borderRadius: borderRadiuscircular(3.r),
+  //         ),
+  //       ],
+  //     );
+  //   },
+  // );
 
   return showPopUp ?? false;
 }
