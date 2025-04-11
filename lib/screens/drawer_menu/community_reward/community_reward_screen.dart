@@ -28,6 +28,7 @@ class CommunityRewardScreen extends StatefulWidget {
 class _CommunityRewardScreenState extends State<CommunityRewardScreen> {
   final CommunityRewardController controller = Get.find();
   int isSelect = 1;
+
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -468,6 +469,7 @@ Widget teamList(List<MatchingBonusTeamModel> dataList) {
     itemBuilder: (context, index) {
       MatchingBonusTeamModel data = dataList[index];
       return Container(
+        margin: EdgeInsets.only(bottom: 16.h),
         decoration: BoxDecoration(
             color: ColorUtility.color050505.withValues(alpha: 0.10),
             border: Border.all(color: ColorUtility.color999999, width: 0.5),
@@ -763,8 +765,8 @@ Widget bonusHistory(List<MatchingBonusHistoryModel> dataList) {
       MatchingBonusHistoryModel data = dataList[index];
       return Container(
         // height: 168,
-
         // margin: EdgeInsets.only(top: 20.0),
+        margin: EdgeInsets.only(bottom: 16.h),
         decoration: BoxDecoration(
           color: ColorUtility.color050505.withValues(alpha: 0.10),
           border: Border.all(color: ColorUtility.color999999, width: 0.5),
