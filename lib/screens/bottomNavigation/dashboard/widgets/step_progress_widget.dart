@@ -65,7 +65,8 @@ class StepProgressWidget extends StatelessWidget {
                 CustomPaint(
                   foregroundPainter: MyPainter(
                       lineColor: Colors.transparent,
-                      completeColor: ColorUtility.circleGradientColor,
+                     // completeColor: ColorUtility.circleGradientColor,
+                      completeColor: ColorUtility.blueGradientColor,
                     //  completePercent: provider.valueForCircularProgress,
                     //  completePercent: 20,
                       completePercent: provider.valueForCircularProgress > 0.1 ? provider.valueForCircularProgress : 0.1,
@@ -92,6 +93,11 @@ class StepProgressWidget extends StatelessWidget {
                         child: Column(
                       mainAxisAlignment: MainAxisAlignment.center,
                       children: [
+
+                        Image.asset(ImageUtility.walkUserIcon,width: 24,),
+                        SizedBox(
+                          height: 10.h,
+                        ),
                         Text(
                           provider.totalSteps > 10000
                               ? "10000"
@@ -99,7 +105,7 @@ class StepProgressWidget extends StatelessWidget {
                                   ? "0"
                                   : "${provider.totalSteps}",
                           style: StyleUtility.ts24white600SoroFBF8FF
-                              .copyWith(fontSize: TextSizeUtility.textSize32.sp),
+                              .copyWith(fontSize: TextSizeUtility.textSize28.sp),
                         ),
                         // sizedboxheight(5),
                         // Text(
@@ -111,14 +117,14 @@ class StepProgressWidget extends StatelessWidget {
                         //   ),
                         // ),
                         SizedBox(
-                          height: 13.h,
+                          height: 8.h,
                         ),
                         Text(
                           (10000 - provider.totalSteps) >= 0
                               ? "${10000 - provider.totalSteps} Steps Left"
                               : "0 Steps Left",
                           style: StyleUtility.ts12white400Soro.copyWith(
-                              fontSize: TextSizeUtility.textSize16.sp,
+                              fontSize: TextSizeUtility.textSize14.sp,
                               color: Colors.white.withValues(alpha: 0.5)),
                         )
                       ],
