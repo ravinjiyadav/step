@@ -30,8 +30,8 @@ class CommonDialogs {
           content: SizedBox(
             width: double.infinity,
             child: Text(
-                // "You have to connect your wallet.",
-                "⚠️ Warning: This is your final wallet address. Once saved, it cannot be changed. Please ensure it's correct before continuing.",
+             //   "⚠️ Warning: This is your final wallet address. Once saved, it cannot be changed. Please ensure it's correct before continuing.",
+                "Final Wallet Address This can’t be changed later. Verify before saving.",
                 textAlign: TextAlign.center,
                 style: StyleUtility.ts14white400Soro),
           ),

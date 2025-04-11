@@ -107,7 +107,7 @@ class NftBoxController extends GetxController {
     if (amount == null || amount % 100 != 0) {
       AppNotifier.showErrorSnackBar(
         message:
-            "Invalid Amount.Please enter an amount that is a multiple of 100",
+            "Invalid Amount.Please enter an amount in multiples x 100.",
       );
     } else {
       // Proceed with valid amount

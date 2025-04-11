@@ -36,7 +36,7 @@ class NftBoxDetailBuyNowContainer extends StatelessWidget {
               subTitle: controller
                       .nftDetails.value.boxPurchaseDetails?.categoryName ??
                   "",
-              highlightText: true,
+
             ),
             NftBoxDetailSingleCategory(
                 title: "Valid Till",
@@ -56,7 +56,8 @@ class NftBoxDetailBuyNowContainer extends StatelessWidget {
             CustomButton(
               onTap: () {
                 final UserController userController = Get.find();
-                if (userController.userData.value.bnbAddress == "") {
+              //  if (userController.userData.value.bnbAddress == "") {
+                if (userController.userData.value.bnbAddress != null) {
                   CommonDialogs.connectWalletDialog(onConnect: () {
                     controller.connectWalletBtnClick();
                   });
@@ -75,7 +76,7 @@ class NftBoxDetailBuyNowContainer extends StatelessWidget {
               onTap: () {
                 Navigator.pop(context);
               },
-              buttonText: "Add More Amount",
+              buttonText: "Upgrade Plan",
               height: 38.h,
             ),
             SizedBox(

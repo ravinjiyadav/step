@@ -48,12 +48,12 @@ class HelloUserWidget extends StatelessWidget {
               Padding(
                 padding: EdgeInsets.only(left: 7.w, right: 10.w),
                 child: Image.asset(
-                  // ImageUtility.helloIcon,
-                  ImageUtility.helloGif,
-                  width: 34.w,
-                  height: 30.h,
-                  // width: 25.w,
-                  // height: 25.w,
+                   ImageUtility.helloIcon,
+                //  ImageUtility.helloGif,
+                //   width: 34.w,
+                //   height: 30.h,
+                  width: 22.w,
+                  height: 22.w,
                   fit: BoxFit.fill,
                 ),
               )
