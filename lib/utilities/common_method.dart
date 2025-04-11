@@ -18,43 +18,46 @@ import 'style_utility.dart';
 class CommonMethod {
   //Show loading dialog
   static showLoadingDialog(BuildContext ctx, {String? text}) {
-    showDialog(
+    return showDialog(
       barrierDismissible: false,
       context: ctx,
       builder: (BuildContext context) {
-        return Dialog(
-            backgroundColor: Colors.transparent,
-            child: SizedBox(
-              width: MediaQuery.of(context).size.width * 0.70,
-              height: MediaQuery.of(context).size.height * 0.2,
-              child: Center(
-                child: Column(
-                    mainAxisAlignment: MainAxisAlignment.center,
-                    crossAxisAlignment: CrossAxisAlignment.center,
-                    children: <Widget>[
-                      const CircularProgressIndicator(
-                        valueColor: AlwaysStoppedAnimation<Color>(
-                            ColorUtility.color5C65E1),
-                        strokeWidth: 2.0,
-                      ),
-                      text != null
-                          ? Container(
-                              margin: const EdgeInsets.only(top: 10),
-                              child: Text(
-                                text,
-                                style: const TextStyle(
-                                    color: Colors.white,
-                                    fontWeight: FontWeight.w600,
-                                    fontSize: 16),
-                              ),
-                            )
-                          : const SizedBox(
-                              width: 0,
-                              height: 0,
-                            )
-                    ]),
-              ),
-            ));
+        return WillPopScope(
+          onWillPop: () async => false,
+          child: Dialog(
+              backgroundColor: Colors.transparent,
+              child: SizedBox(
+                width: MediaQuery.of(context).size.width * 0.70,
+                height: MediaQuery.of(context).size.height * 0.2,
+                child: Center(
+                  child: Column(
+                      mainAxisAlignment: MainAxisAlignment.center,
+                      crossAxisAlignment: CrossAxisAlignment.center,
+                      children: <Widget>[
+                        const CircularProgressIndicator(
+                          valueColor: AlwaysStoppedAnimation<Color>(
+                              ColorUtility.color5C65E1),
+                          strokeWidth: 2.0,
+                        ),
+                        text != null
+                            ? Container(
+                                margin: const EdgeInsets.only(top: 10),
+                                child: Text(
+                                  text,
+                                  style: const TextStyle(
+                                      color: Colors.white,
+                                      fontWeight: FontWeight.w600,
+                                      fontSize: 16),
+                                ),
+                              )
+                            : const SizedBox(
+                                width: 0,
+                                height: 0,
+                              )
+                      ]),
+                ),
+              )),
+        );
       },
     );
   }
