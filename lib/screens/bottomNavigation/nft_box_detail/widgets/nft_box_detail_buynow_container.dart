@@ -56,8 +56,7 @@ class NftBoxDetailBuyNowContainer extends StatelessWidget {
             CustomButton(
               onTap: () {
                 final UserController userController = Get.find();
-              //  if (userController.userData.value.bnbAddress == "") {
-                if (userController.userData.value.bnbAddress != null) {
+                if (userController.userData.value.bnbAddress == "") {
                   CommonDialogs.connectWalletDialog(onConnect: () {
                     controller.connectWalletBtnClick();
                   });
