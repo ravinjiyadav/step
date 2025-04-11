@@ -57,7 +57,8 @@ class _StakingScreenState extends State<StakingScreen> {
                             }
                             if (!controller.isLoadingHistory.value &&
                                 controller.historyList.isEmpty) {
-                              return noDataFound(topPadding: 20.h);
+                             // return noDataFound(topPadding: 20.h);
+                              return SizedBox();
                             }
                             return NotificationListener<ScrollNotification>(
                                 onNotification:
