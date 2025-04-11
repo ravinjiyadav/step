@@ -76,6 +76,8 @@ class LoginController extends GetxController {
 
       Preference.setShowWarning(res['data']["showAlert"] ?? false);
 
+      Preference.setFName(res['data']["name"] ?? "");
+
       if (userController.userData.value.countryId == -1 ||
           userController.userData.value.countryId == 0) {
         Routes.selectCountryScreen();
@@ -169,6 +171,8 @@ class LoginController extends GetxController {
       await userController.setUserData(res['data'] ?? {});
 
       Preference.setShowWarning(res['data']["showAlert"] ?? false);
+      Preference.setFName(res['data']["name"] ?? "");
+
 
       if (userController.userData.value.countryId == -1 ||
           userController.userData.value.countryId == 0) {
