@@ -76,6 +76,11 @@ class ColorUtility {
     ColorUtility.color1F254E.withValues(alpha: 0.50),
     ColorUtility.color400B33.withValues(alpha: 0.50),
   ];
+  static List<Color> gardientWarningBgColorWithOPacity = [
+    ColorUtility.color1B4245.withValues(alpha: 0.50),
+    ColorUtility.color1F254E.withValues(alpha: 0.50),
+    ColorUtility.color400B33.withValues(alpha: 0.50),
+  ];
 
   ///////////////Phase 2
   static List<Color> twoGradientColor = [

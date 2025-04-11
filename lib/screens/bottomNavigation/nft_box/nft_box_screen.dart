@@ -145,9 +145,9 @@ class _NftBoxScreenState extends State<NftBoxScreen> {
                                                               fontSize: 26.sp),
                                                       decoration:
                                                           InputDecoration(
-                                                        contentPadding:
-                                                            EdgeInsets.only(
-                                                                left: 24),
+                                                        // contentPadding:
+                                                        //     EdgeInsets.only(
+                                                        //         left: 24),
                                                         // Push text slightly right
                                                         border:
                                                             InputBorder.none,

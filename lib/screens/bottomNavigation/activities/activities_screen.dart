@@ -395,17 +395,6 @@ class _ActivitiesScreenState extends State<ActivitiesScreen> {
                   Expanded(
                       child: Stack(children: [
                     FooterGifWidget(),
-                    // Positioned(
-                    //   bottom: 0.0,
-                    //   child: SizedBox(
-                    //     height: 198.h,
-                    //     child: Image.asset(
-                    //       // ImageUtility.commonFooterBgImg,
-                    //       ImageUtility.dashboardFooterGif,
-                    //       fit: BoxFit.cover,
-                    //     ),
-                    //   ),
-                    // ),
                     SingleChildScrollView(
                         child: Padding(
                       padding: EdgeInsets.symmetric(
@@ -583,6 +572,7 @@ class _ActivitiesScreenState extends State<ActivitiesScreen> {
                                     //     )
                                     //   ],
                                     // ),
+
                                     ActivityDataWidget(
                                       image: ImageUtility.goalIcon,
                                       title: 'Daily Goal',

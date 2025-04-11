@@ -292,6 +292,7 @@ import 'package:step_app/user_controller/user_controller.dart';
 import 'package:step_app/utilities/app_notifier.dart';
 import 'package:step_app/utilities/app_strings.dart';
 import 'package:step_app/utilities/color_utility.dart';
+import 'package:step_app/utilities/common_alert_dialog.dart';
 import 'package:step_app/utilities/common_method.dart';
 import 'package:step_app/utilities/const_funtions.dart';
 import 'package:step_app/utilities/image_utility.dart';
@@ -358,24 +359,6 @@ class _DashBoardScreenState extends State<DashBoardScreen> {
                               : Stack(
                                   children: [
                                     FooterGifWidget(),
-                                    // Container(
-                                    //   alignment: Alignment.bottomCenter,
-                                    //   child: Image.asset(
-                                    //     ImageUtility.dashboardFooterBg,
-                                    //     width: double.infinity,
-                                    //     height: 139.h,
-                                    //     fit: BoxFit.fill,
-                                    //   ),
-                                    // ),
-                                    // Container(
-                                    //   alignment: Alignment.bottomCenter,
-                                    //   child: Image.asset(
-                                    //     ImageUtility.dashboardFooterGif,
-                                    //     width: double.infinity,
-                                    //     height: 139.h,
-                                    //     fit: BoxFit.fill,
-                                    //   ),
-                                    // ),
                                     SingleChildScrollView(
                                       child: Column(
                                         children: [
@@ -490,56 +473,64 @@ class _DashBoardScreenState extends State<DashBoardScreen> {
   }
 
   Future<void> startWalkConfirm({required ValueChanged<String> onYes}) async {
-    await showDialog(
-      context: Get.context!,
-      builder: (BuildContext context) {
-        return AlertDialog(
-          backgroundColor: ColorUtility.bgColor,
-          titlePadding: EdgeInsets.all(22.h).copyWith(bottom: 5.h),
-          contentPadding: EdgeInsets.all(16.h),
-          shape:
-              RoundedRectangleBorder(borderRadius: borderRadiuscircular(8.r)),
-          content: SizedBox(
-            width: double.infinity,
-            child: Row(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              mainAxisAlignment: MainAxisAlignment.start,
-              children: [
-                Expanded(
-                  child: Text("Are you ready to start your walk?",
-                      textAlign: TextAlign.center,
-                      style: StyleUtility.ts14white400Soro),
-                ),
-              ],
-            ),
-          ),
-          actionsAlignment: MainAxisAlignment.center,
-          actions: <Widget>[
-            Button(
-              onPressed: () {
-                Navigator.pop(context);
-                onYes.call("");
-              },
-              buttonName: AppStrings.buttonYes,
-              btnWidth: getWidth(0.23),
-              btnHeight: getHeight(0.045),
-              btnfontsize: 12.sp,
-              borderRadius: borderRadiuscircular(3.r),
-            ),
-            sizedboxWidth(10),
-            Button(
-              onPressed: () {
-                Navigator.pop(context);
-              },
-              buttonName: AppStrings.buttonNo,
-              btnWidth: getWidth(0.23),
-              btnHeight: getHeight(0.045),
-              btnfontsize: 12.sp,
-              borderRadius: borderRadiuscircular(3.r),
-            ),
-          ],
-        );
-      },
-    );
+    await CommonAlertDialog.showDialogCommonWithBoolValue(
+        "Are you ready to start your walk?",
+        AppStrings.buttonYes,
+        AppStrings.buttonNo, () {
+      Navigator.pop(context);
+      onYes.call("");
+    });
+
+    // showDialog(
+    //   context: Get.context!,
+    //   builder: (BuildContext context) {
+    //     return AlertDialog(
+    //       backgroundColor: ColorUtility.bgColor,
+    //       titlePadding: EdgeInsets.all(22.h).copyWith(bottom: 5.h),
+    //       contentPadding: EdgeInsets.all(16.h),
+    //       shape:
+    //           RoundedRectangleBorder(borderRadius: borderRadiuscircular(8.r)),
+    //       content: SizedBox(
+    //         width: double.infinity,
+    //         child: Row(
+    //           crossAxisAlignment: CrossAxisAlignment.start,
+    //           mainAxisAlignment: MainAxisAlignment.start,
+    //           children: [
+    //             Expanded(
+    //               child: Text("Are you ready to start your walk?",
+    //                   textAlign: TextAlign.center,
+    //                   style: StyleUtility.ts14white400Soro),
+    //             ),
+    //           ],
+    //         ),
+    //       ),
+    //       actionsAlignment: MainAxisAlignment.center,
+    //       actions: <Widget>[
+    //         Button(
+    //           onPressed: () {
+    //             Navigator.pop(context);
+    //             onYes.call("");
+    //           },
+    //           buttonName: AppStrings.buttonYes,
+    //           btnWidth: getWidth(0.23),
+    //           btnHeight: getHeight(0.045),
+    //           btnfontsize: 12.sp,
+    //           borderRadius: borderRadiuscircular(3.r),
+    //         ),
+    //         sizedboxWidth(10),
+    //         Button(
+    //           onPressed: () {
+    //             Navigator.pop(context);
+    //           },
+    //           buttonName: AppStrings.buttonNo,
+    //           btnWidth: getWidth(0.23),
+    //           btnHeight: getHeight(0.045),
+    //           btnfontsize: 12.sp,
+    //           borderRadius: borderRadiuscircular(3.r),
+    //         ),
+    //       ],
+    //     );
+    //   },
+    // );
   }
 }

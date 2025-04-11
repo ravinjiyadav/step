@@ -9,6 +9,7 @@ import 'package:get/get.dart';
 import 'package:step_app/routes/route_name.dart';
 import 'package:step_app/screens/drawer_menu/drawer_menu_screen/drawer_menu_controller.dart';
 import 'package:step_app/utilities/app_strings.dart';
+import 'package:step_app/utilities/common_alert_dialog.dart';
 import 'package:step_app/utilities/style_utility.dart';
 import 'package:step_app/widgets/buttons/button.dart';
 import '../utilities/color_utility.dart';
@@ -65,58 +66,64 @@ showdialogApiError(String erroText, {String title = 'Error'}) {
   );
 }
 
-
 // deleteAccount
 Future<bool> showdialogDeleteAccount() async {
-  final showPopUp = await showDialog(
-    context: Get.context!,
-    builder: (BuildContext context) {
-      return AlertDialog(
-        backgroundColor: ColorUtility.bgColor,
-        titlePadding: EdgeInsets.all(22.h).copyWith(bottom: 5.h),
-        contentPadding: EdgeInsets.all(16.h),
-        shape: RoundedRectangleBorder(borderRadius: borderRadiuscircular(8.r)),
-        content: SizedBox(
-          width: double.infinity,
-          child: Row(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            mainAxisAlignment: MainAxisAlignment.start,
-            children: [
-              Expanded(
-                child: Text("Are you sure \n you want to delete this account?",
-                    textAlign: TextAlign.center,
-                    style: StyleUtility.ts14white400Soro),
-              ),
-            ],
-          ),
-        ),
-        actionsAlignment: MainAxisAlignment.center,
-        actions: <Widget>[
-          Button(
-            onPressed: () {
-              Navigator.of(context).pop(true);
-            },
-            buttonName: AppStrings.buttonYes,
-            btnWidth: getWidth(0.15),
-            btnHeight: getHeight(0.045),
-            btnfontsize: 12.sp,
-            borderRadius: borderRadiuscircular(3.r),
-          ),
-          sizedboxWidth(10),
-          Button(
-            onPressed: () {
-              Navigator.of(context).pop(false);
-            },
-            buttonName: AppStrings.buttonNo,
-            btnWidth: getWidth(0.15),
-            btnHeight: getHeight(0.045),
-            btnfontsize: 12.sp,
-            borderRadius: borderRadiuscircular(3.r),
-          ),
-        ],
-      );
-    },
-  );
+  final showPopUp = await CommonAlertDialog.showDialogCommonWithBoolValue(
+      "Are you sure \n you want to delete this account?",
+      AppStrings.buttonYes,
+      AppStrings.buttonNo, () {
+    Navigator.of(Get.context!).pop(true);
+  });
+
+  // await showDialog(
+  //   context: Get.context!,
+  //   builder: (BuildContext context) {
+  //     return AlertDialog(
+  //       backgroundColor: ColorUtility.bgColor,
+  //       titlePadding: EdgeInsets.all(22.h).copyWith(bottom: 5.h),
+  //       contentPadding: EdgeInsets.all(16.h),
+  //       shape: RoundedRectangleBorder(borderRadius: borderRadiuscircular(8.r)),
+  //       content: SizedBox(
+  //         width: double.infinity,
+  //         child: Row(
+  //           crossAxisAlignment: CrossAxisAlignment.start,
+  //           mainAxisAlignment: MainAxisAlignment.start,
+  //           children: [
+  //             Expanded(
+  //               child: Text("Are you sure \n you want to delete this account?",
+  //                   textAlign: TextAlign.center,
+  //                   style: StyleUtility.ts14white400Soro),
+  //             ),
+  //           ],
+  //         ),
+  //       ),
+  //       actionsAlignment: MainAxisAlignment.center,
+  //       actions: <Widget>[
+  //         Button(
+  //           onPressed: () {
+  //             Navigator.of(context).pop(true);
+  //           },
+  //           buttonName: AppStrings.buttonYes,
+  //           btnWidth: getWidth(0.15),
+  //           btnHeight: getHeight(0.045),
+  //           btnfontsize: 12.sp,
+  //           borderRadius: borderRadiuscircular(3.r),
+  //         ),
+  //         sizedboxWidth(10),
+  //         Button(
+  //           onPressed: () {
+  //             Navigator.of(context).pop(false);
+  //           },
+  //           buttonName: AppStrings.buttonNo,
+  //           btnWidth: getWidth(0.15),
+  //           btnHeight: getHeight(0.045),
+  //           btnfontsize: 12.sp,
+  //           borderRadius: borderRadiuscircular(3.r),
+  //         ),
+  //       ],
+  //     );
+  //   },
+  // );
 
   return showPopUp ?? false;
 }

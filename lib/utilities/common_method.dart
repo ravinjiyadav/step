@@ -8,6 +8,7 @@ import 'package:step_app/logger/app_logger.dart';
 import 'package:step_app/utilities/app_notifier.dart';
 import 'package:step_app/utilities/app_strings.dart';
 import 'package:step_app/utilities/color_utility.dart';
+import 'package:step_app/utilities/common_alert_dialog.dart';
 import 'package:step_app/utilities/const_funtions.dart';
 import 'package:step_app/utilities/image_utility.dart';
 import '../screens/bottomNavigation/dashboard/dashboard_screen.dart';
@@ -157,59 +158,69 @@ class CommonMethod {
   }
 
   static Future<void> _showDialogForLogout() async {
-    await showDialog(
-      context: Get.context!,
-      builder: (BuildContext context) {
-        return AlertDialog(
-          backgroundColor: ColorUtility.bgColor,
-          titlePadding: EdgeInsets.all(22.h).copyWith(bottom: 5.h),
-          contentPadding: EdgeInsets.all(16.h),
-          shape:
-              RoundedRectangleBorder(borderRadius: borderRadiuscircular(8.r)),
-          content: SizedBox(
-            width: double.infinity,
-            child: Row(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              mainAxisAlignment: MainAxisAlignment.start,
-              children: [
-                Expanded(
-                  child: Text("Are you sure \n you want to logout?",
-                      textAlign: TextAlign.center,
-                      style: StyleUtility.ts14white400Soro),
-                ),
-              ],
-            ),
-          ),
-          actionsAlignment: MainAxisAlignment.center,
-          actions: <Widget>[
-            Button(
-              onPressed: () {
-                Navigator.pop(context);
-                final UserController userController = Get.find();
-                userController.userLogout("Logout Successful",
-                    isTostShow: false);
-              },
-              buttonName: AppStrings.buttonYes,
-              btnWidth: getWidth(0.15),
-              btnHeight: getHeight(0.045),
-              btnfontsize: 12.sp,
-              borderRadius: borderRadiuscircular(3.r),
-            ),
-            sizedboxWidth(10),
-            Button(
-              onPressed: () {
-                Navigator.pop(context);
-              },
-              buttonName: AppStrings.buttonNo,
-              btnWidth: getWidth(0.15),
-              btnHeight: getHeight(0.045),
-              btnfontsize: 12.sp,
-              borderRadius: borderRadiuscircular(3.r),
-            ),
-          ],
-        );
+    CommonAlertDialog.showDialogCommonWithBoolValue(
+      "Are you sure \n you want to logout?",
+      AppStrings.buttonYes,
+      AppStrings.buttonNo,
+      () {
+        Navigator.pop(Get.context!);
+        final UserController userController = Get.find();
+        userController.userLogout("Logout Successful", isTostShow: false);
       },
     );
+    //     showDialog(
+    //   context: Get.context!,
+    //   builder: (BuildContext context) {
+    //     return AlertDialog(
+    //       backgroundColor: ColorUtility.bgColor,
+    //       titlePadding: EdgeInsets.all(22.h).copyWith(bottom: 5.h),
+    //       contentPadding: EdgeInsets.all(16.h),
+    //       shape:
+    //           RoundedRectangleBorder(borderRadius: borderRadiuscircular(8.r)),
+    //       content: SizedBox(
+    //         width: double.infinity,
+    //         child: Row(
+    //           crossAxisAlignment: CrossAxisAlignment.start,
+    //           mainAxisAlignment: MainAxisAlignment.start,
+    //           children: [
+    //             Expanded(
+    //               child: Text("Are you sure \n you want to logout?",
+    //                   textAlign: TextAlign.center,
+    //                   style: StyleUtility.ts14white400Soro),
+    //             ),
+    //           ],
+    //         ),
+    //       ),
+    //       actionsAlignment: MainAxisAlignment.center,
+    //       actions: <Widget>[
+    //         Button(
+    //           onPressed: () {
+    //             Navigator.pop(context);
+    //             final UserController userController = Get.find();
+    //             userController.userLogout("Logout Successful",
+    //                 isTostShow: false);
+    //           },
+    //           buttonName: AppStrings.buttonYes,
+    //           btnWidth: getWidth(0.15),
+    //           btnHeight: getHeight(0.045),
+    //           btnfontsize: 12.sp,
+    //           borderRadius: borderRadiuscircular(3.r),
+    //         ),
+    //         sizedboxWidth(10),
+    //         Button(
+    //           onPressed: () {
+    //             Navigator.pop(context);
+    //           },
+    //           buttonName: AppStrings.buttonNo,
+    //           btnWidth: getWidth(0.15),
+    //           btnHeight: getHeight(0.045),
+    //           btnfontsize: 12.sp,
+    //           borderRadius: borderRadiuscircular(3.r),
+    //         ),
+    //       ],
+    //     );
+    //   },
+    // );
   }
 
   static hideKeyBoard(BuildContext context) {
