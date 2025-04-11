@@ -6,6 +6,7 @@ import 'package:step_app/routes/app_routes.dart';
 import 'package:step_app/utilities/image_utility.dart';
 import 'package:step_app/utilities/style_utility.dart';
 import 'package:step_app/utilities/text_size_utility.dart';
+import 'package:step_app/widgets/footer_gif_widget.dart';
 
 class InitialSplashScreen extends StatefulWidget {
   const InitialSplashScreen({Key? key}) : super(key: key);
@@ -18,7 +19,8 @@ class _SplashScreenState extends State<InitialSplashScreen> {
   @override
   void initState() {
     super.initState();
-    Timer(Duration(seconds: 3), () {
+   // Timer(Duration(seconds: 3), () {
+    Timer(Duration(seconds: 2), () {
       Routes.splashScreen();
     });
   }
@@ -36,15 +38,7 @@ class _SplashScreenState extends State<InitialSplashScreen> {
             ),
             child: Stack(
               children: [
-                Container(
-                  alignment: Alignment.bottomCenter,
-                  child: Image.asset(
-                    ImageUtility.dashboardFooterGif,
-                    width: double.infinity,
-                    height: 139.h,
-                    fit: BoxFit.fill,
-                  ),
-                ),
+                FooterGifWidget(),
                 Column(
                   crossAxisAlignment: CrossAxisAlignment.center,
                   mainAxisAlignment: MainAxisAlignment.center,
