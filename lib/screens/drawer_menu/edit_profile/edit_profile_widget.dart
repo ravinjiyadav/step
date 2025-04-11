@@ -19,131 +19,146 @@ import 'package:step_app/widgets/textfield/textfield.dart';
 import 'package:step_app/widgets/textfield/validations_field.dart';
 
 Widget profileContainer(EditProfileController controller) {
-  return Row(
-    mainAxisAlignment: MainAxisAlignment.center,
+  return Stack(
     children: [
-      // SizedBox(
-      //   width: 65.w,
-      //   child: Image.asset(ImageUtility.sprinkleLeft),
-      // ),
-      Column(
-        children: [
-          sizedboxheight(10),
-          Center(
-            child: Container(
-                width: 135,
-                height: 135,
-                decoration: BoxDecoration(
-                    border: borderCustom(),
-                    borderRadius: borderRadiuscircular(135 / 2)),
-                child: InkWell(
-                  splashColor: Colors.transparent,
-                  onTap: () {
-                    controller.profilePictureOnClick();
-                  },
-                  child: Stack(children: [
-                    Container(
-                        width: 135,
-                        height: 135,
-                        decoration: BoxDecoration(
-                            border: borderCustom(),
-                            borderRadius: borderRadiuscircular(135 / 2)),
-                        child: ClipOval(
-                            child: Obx(() => controller.isLoading.value
-                                ? circleProgressIndCustom()
-                                : controller.selectImagePath.value == "" &&
-                                        controller.userProfileData.value
-                                                .profilePicName ==
-                                            ""
-                                    ? Icon(
-                                        Icons.person_2_outlined,
-                                        color: Colors.grey,
-                                        size: getHeight(0.05),
-                                      )
-                                    : controller.selectImagePath.value == ""
-                                        ? cachedNetworkImageCustom(
-                                            ApiEndPoint.imageBaseURLProfilePic +
-                                                controller.userProfileData.value
-                                                    .profilePicName)
-                                        : Image.file(
-                                            File(
-                                              controller.selectImagePath.value,
-                                            ),
-                                            fit: BoxFit.cover,
-                                          )))),
-                    Positioned(
-                      right: 0,
-                      bottom: 25,
-                      child: Container(
-                        width: 25,
-                        height: 25,
-                        decoration: BoxDecoration(
-                            gradient: LinearGradient(
-                                colors: ColorUtility.borderButtonColor),
-                            borderRadius: BorderRadius.circular(8.0)),
-                        child: Image.asset(ImageUtility.camera),
-                      ),
-                    ),
-                  ]),
-                )),
-          ),
-          sizedboxheight(10),
-          Column(
-            children: [
-              Obx(() => Text(
-                    controller.userProfileData.value.name,
-                    style: StyleUtility.ts16white600SoroFBFBFF
-                        .copyWith(fontSize: 20.sp),
-                  )),
-              sizedboxheight(15.h),
-              Row(
-                mainAxisAlignment: MainAxisAlignment.center,
-                children: [
-                  Container(
-                    padding:
-                        EdgeInsets.symmetric(horizontal: 10.sp, vertical: 8.h),
-                    decoration: BoxDecoration(
-                        borderRadius: BorderRadius.circular(6.0),
-                        border: Border.all(
-                            color: ColorUtility.color595959, width: 0.5),
-                        gradient: LinearGradient(
-                            colors: ColorUtility.borderButtonColor10opacity)),
-                    child: Row(
+      Positioned(
+        child: SizedBox(
+          height: 198.h,
+          child: Image.asset(ImageUtility.maskWithSprinkleImg),
+        ),
+      ),
+      Padding(
+        padding: const EdgeInsets.all(8.0),
+        child: Row(
+          mainAxisAlignment: MainAxisAlignment.center,
+          children: [
+            Column(
+              children: [
+                sizedboxheight(10),
+                Center(
+                  child: Container(
+                      width: 135,
+                      height: 135,
+                      decoration: BoxDecoration(
+                          border: borderCustom(),
+                          borderRadius: borderRadiuscircular(135 / 2)),
+                      child: InkWell(
+                        splashColor: Colors.transparent,
+                        onTap: () {
+                          controller.profilePictureOnClick();
+                        },
+                        child: Stack(children: [
+                          Container(
+                              width: 135,
+                              height: 135,
+                              decoration: BoxDecoration(
+                                  border: borderCustom(),
+                                  borderRadius: borderRadiuscircular(135 / 2)),
+                              child: ClipOval(
+                                  child: Obx(() => controller.isLoading.value
+                                      ? circleProgressIndCustom()
+                                      : controller.selectImagePath.value ==
+                                                  "" &&
+                                              controller.userProfileData.value
+                                                      .profilePicName ==
+                                                  ""
+                                          ? Icon(
+                                              Icons.person_2_outlined,
+                                              color: Colors.grey,
+                                              size: getHeight(0.05),
+                                            )
+                                          : controller.selectImagePath.value ==
+                                                  ""
+                                              ? cachedNetworkImageCustom(
+                                                  ApiEndPoint
+                                                          .imageBaseURLProfilePic +
+                                                      controller.userProfileData
+                                                          .value.profilePicName)
+                                              : Image.file(
+                                                  File(
+                                                    controller
+                                                        .selectImagePath.value,
+                                                  ),
+                                                  fit: BoxFit.cover,
+                                                )))),
+                          Positioned(
+                            right: 0,
+                            bottom: 25,
+                            child: Container(
+                              width: 25,
+                              height: 25,
+                              decoration: BoxDecoration(
+                                  gradient: LinearGradient(
+                                      colors: ColorUtility.borderButtonColor),
+                                  borderRadius: BorderRadius.circular(8.0)),
+                              child: Image.asset(ImageUtility.camera),
+                            ),
+                          ),
+                        ]),
+                      )),
+                ),
+                sizedboxheight(10),
+                Column(
+                  children: [
+                    Obx(() => Text(
+                          controller.userProfileData.value.name,
+                          style: StyleUtility.ts16white600SoroFBFBFF
+                              .copyWith(fontSize: 20.sp),
+                        )),
+                    sizedboxheight(15.h),
+                    Row(
                       mainAxisAlignment: MainAxisAlignment.center,
                       children: [
-                        Text(
-                          "Rank - ",
-                          style: StyleUtility.dmSasBoldFBFBFBTextStyle.copyWith(
-                            fontSize: 14.sp,
+                        Container(
+                          padding: EdgeInsets.symmetric(
+                              horizontal: 10.sp, vertical: 8.h),
+                          decoration: BoxDecoration(
+                              borderRadius: BorderRadius.circular(6.0),
+                              border: Border.all(
+                                  color: ColorUtility.color595959, width: 0.5),
+                              gradient: LinearGradient(
+                                  colors:
+                                      ColorUtility.borderButtonColor10opacity)),
+                          child: Row(
+                            mainAxisAlignment: MainAxisAlignment.center,
+                            children: [
+                              Text(
+                                "Rank - ",
+                                style: StyleUtility.dmSasBoldFBFBFBTextStyle
+                                    .copyWith(
+                                  fontSize: 14.sp,
+                                ),
+                              ),
+                              Obx(() =>
+                                  // GradientText(
+                                  //       controller.userProfileData.value.userRank,
+                                  //       gradient: gradient,
+                                  //       style: StyleUtility.dmSasBoldFBFBFBTextStyle
+                                  //           .copyWith(fontSize: 16.sp),
+                                  //     )
+                                  Text(
+                                    controller.userProfileData.value.userRank,
+                                    style: StyleUtility.dmSasBoldFBFBFBTextStyle
+                                        .copyWith(
+                                            fontSize: 16.sp,
+                                            color: ColorUtility.color56E3FF),
+                                  ))
+                            ],
                           ),
                         ),
-                        Obx(() =>
-                            // GradientText(
-                            //       controller.userProfileData.value.userRank,
-                            //       gradient: gradient,
-                            //       style: StyleUtility.dmSasBoldFBFBFBTextStyle
-                            //           .copyWith(fontSize: 16.sp),
-                            //     )
-                            Text(
-                              controller.userProfileData.value.userRank,
-                              style: StyleUtility.dmSasBoldFBFBFBTextStyle
-                                  .copyWith(
-                                      fontSize: 16.sp,
-                                      color: ColorUtility.color56E3FF),
-                            ))
                       ],
-                    ),
-                  ),
-                ],
-              )
-            ],
-          )
-        ],
+                    )
+                  ],
+                )
+              ],
+            ),
+            // SizedBox(
+            //   width: 65.w,
+            //   child: Image.asset(ImageUtility.sprinkleRight),
+            // ),
+          ],
+        ),
       ),
-      // SizedBox(
-      //   width: 65.w,
-      //   child: Image.asset(ImageUtility.sprinkleRight),
-      // ),
     ],
   );
 }
