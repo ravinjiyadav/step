@@ -33,7 +33,7 @@ class NftBoxDetailSingleCategory extends StatelessWidget {
               children: [
                 Text(
                   title,
-                  style: StyleUtility.soraRegularDBDBDBTextStyle.copyWith(
+                  style: titleStyle ?? StyleUtility.soraRegularDBDBDBTextStyle.copyWith(
                       fontSize: 14.sp,
                       color:
                            ColorUtility.colorDBDBDB,
@@ -45,7 +45,7 @@ class NftBoxDetailSingleCategory extends StatelessWidget {
                 Flexible(
                   child: Text(
                     subTitle ?? "",
-                    style: StyleUtility.soraRegularFBF8FFTextStyle.copyWith(
+                    style: valueStyle ?? StyleUtility.soraRegularFBF8FFTextStyle.copyWith(
                         fontSize: 14.sp,
                         color: ColorUtility.colorDBDBDB),
                     textAlign: TextAlign.right,

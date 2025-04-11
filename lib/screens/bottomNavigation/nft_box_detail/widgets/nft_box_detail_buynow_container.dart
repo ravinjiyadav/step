@@ -36,6 +36,12 @@ class NftBoxDetailBuyNowContainer extends StatelessWidget {
               subTitle: controller
                       .nftDetails.value.boxPurchaseDetails?.categoryName ??
                   "",
+              titleStyle: StyleUtility.soraSemiBoldFFFFFTextStyle.copyWith(
+                  fontSize: 14.sp,
+
+              ),
+              valueStyle: StyleUtility.soraSemiBold56E3FFTextStyle.copyWith(
+                  fontSize: 14.sp),
 
             ),
             NftBoxDetailSingleCategory(
