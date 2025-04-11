@@ -87,12 +87,22 @@ class _StepRewardHistoryScreenState extends State<StepRewardHistoryScreen>
                                 labelColor: Colors.transparent,
                                 unselectedLabelColor: Colors.transparent,
                                 tabs: [
+                                  // Tab(
+                                  //     child: gradientText(
+                                  //         "Subscription", selectedIndex == 0)),
+                                  // Tab(
+                                  //     child: gradientText(
+                                  //         "NFT Box", selectedIndex == 1)),
+
+
                                   Tab(
                                       child: gradientText(
-                                          "Subscription", selectedIndex == 0)),
+                                          "NFT Box", selectedIndex == 0)),
+
                                   Tab(
                                       child: gradientText(
-                                          "NFT Box", selectedIndex == 1)),
+                                          "Subscription", selectedIndex == 1)),
+
                                 ],
                               );
                             },
@@ -102,10 +112,12 @@ class _StepRewardHistoryScreenState extends State<StepRewardHistoryScreen>
                             child: TabBarView(
                               controller: _tabController,
                               children: [
+
+                                NftBoxRewardHistory(),
                                 StepRewardListWidget(
                                   controller: controller,
-                                ),
-                                NftBoxRewardHistory()
+                                )
+
                               ],
                             ),
                           ),
