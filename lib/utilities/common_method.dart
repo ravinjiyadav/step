@@ -79,7 +79,7 @@ class CommonMethod {
   }
 
   static String getDate(DateTime date) {
-    return DateFormat('d - MMMM - yyyy').format(date);
+    return DateFormat('d MMMM yyyy').format(date);
   }
 
   static int getEpochTime(DateTime date) {

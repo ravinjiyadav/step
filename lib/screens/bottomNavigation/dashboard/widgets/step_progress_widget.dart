@@ -67,7 +67,7 @@ class StepProgressWidget extends StatelessWidget {
                       lineColor: Colors.transparent,
                       completeColor: ColorUtility.circleGradientColor,
                     //  completePercent: provider.valueForCircularProgress,
-                     // completePercent: 10.0,
+                    //  completePercent: 20,
                       completePercent: provider.valueForCircularProgress > 0.1 ? provider.valueForCircularProgress : 0.1,
                       width: 10.0.sp),
                   child: Container(
