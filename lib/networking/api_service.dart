@@ -361,7 +361,7 @@ class ApiService {
   }
 
   static Future<StartWalkModel> startWalkApi() {
-    String path = "/startstepcount dd";
+    String path = "/startstepcount";
     return getRequest(path).then((value) => StartWalkModel.fromJson(value));
   }
 
