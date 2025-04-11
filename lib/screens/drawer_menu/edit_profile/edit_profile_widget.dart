@@ -28,7 +28,7 @@ Widget profileContainer(EditProfileController controller) {
         ),
       ),
       Padding(
-        padding: const EdgeInsets.all(8.0),
+        padding: EdgeInsets.all(8.w),
         child: Row(
           mainAxisAlignment: MainAxisAlignment.center,
           children: [
