@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
+import 'package:step_app/logger/app_logger.dart';
 import 'package:step_app/screens/bottomNavigation/common_header/common_menu_header.dart';
 import 'package:step_app/screens/bottomNavigation/nft_box/nft_box_controller.dart';
 import 'package:step_app/screens/bottomNavigation/nft_box/select_purchase_nft.dart';
@@ -26,6 +27,18 @@ class _NftBoxScreenState extends State<NftBoxScreen> {
   void initState() {
     super.initState();
     controller.setData();
+    controller.amountController.addListener(() {
+      String text = controller.amountController.text;
+
+      if (text.isEmpty) return;
+
+      if (!text.startsWith('\$')) {
+        controller.amountController.text = '\$' + text.replaceAll('\$', '');
+        controller.amountController.selection = TextSelection.fromPosition(
+          TextPosition(offset: controller.amountController.text.length),
+        );
+      }
+    });
   }
 
   @override
@@ -69,6 +82,15 @@ class _NftBoxScreenState extends State<NftBoxScreen> {
                                       SizedBox(
                                         height: 55.h,
                                       ),
+                                      // Container(
+                                      //   color: Colors.white,
+                                      //   child: TextFormField(
+                                      //     controller: controller.controller,
+                                      //     decoration: InputDecoration(
+                                      //       border: InputBorder.none,
+                                      //     ),
+                                      //   ),
+                                      // ),
                                       Text(
                                         "Enter your Preferred Amount",
                                         style: StyleUtility
@@ -107,6 +129,7 @@ class _NftBoxScreenState extends State<NftBoxScreen> {
                                                       focusNode: controller
                                                           .amountFocusNode,
                                                       // Attach focusNode
+
                                                       keyboardType:
                                                           TextInputType.number,
                                                       textAlign:
@@ -128,31 +151,31 @@ class _NftBoxScreenState extends State<NftBoxScreen> {
                                                         // Push text slightly right
                                                         border:
                                                             InputBorder.none,
-                                                        hintText: "100",
+                                                        hintText: "\$100",
                                                         hintStyle: TextStyle(
                                                             color:
                                                                 Colors.white54),
                                                       ),
                                                     ),
                                                   ),
-                                                  Positioned(
-                                                    left: 0,
-                                                    top: 0,
-                                                    bottom: 0,
-                                                    child: Align(
-                                                      alignment:
-                                                          Alignment.centerLeft,
-                                                      child: Text(
-                                                        '\$',
-                                                        style: StyleUtility
-                                                            .soraBoldFBF8FFTextStyle
-                                                            .copyWith(
-                                                          fontSize: 26.sp,
-                                                          color: Colors.white,
-                                                        ),
-                                                      ),
-                                                    ),
-                                                  ),
+                                                  // Positioned(
+                                                  //   left: 0,
+                                                  //   top: 0,
+                                                  //   bottom: 0,
+                                                  //   child: Align(
+                                                  //     alignment:
+                                                  //         Alignment.centerLeft,
+                                                  //     child: Text(
+                                                  //       '\$',
+                                                  //       style: StyleUtility
+                                                  //           .soraBoldFBF8FFTextStyle
+                                                  //           .copyWith(
+                                                  //         fontSize: 26.sp,
+                                                  //         color: Colors.white,
+                                                  //       ),
+                                                  //     ),
+                                                  //   ),
+                                                  // ),
                                                 ],
                                               ),
                                             ),
@@ -230,8 +253,10 @@ class _NftBoxScreenState extends State<NftBoxScreen> {
                                               onTap: () {
                                                 controller.textFieldEnable
                                                     .value = true;
-                                                controller.amountController
-                                                    .text = "100";
+                                                controller
+                                                    .amountController.text = "";
+                                                AppLogger.logD(
+                                                    "controller.amountController ${controller.amountController.text}");
 
                                                 Future.delayed(
                                                     Duration(milliseconds: 100),
@@ -295,49 +320,50 @@ class _NftBoxScreenState extends State<NftBoxScreen> {
                                       SizedBox(
                                         height: 20.h,
                                       ),
-                                      Row(
-                                        mainAxisAlignment:
-                                            MainAxisAlignment.center,
-                                        crossAxisAlignment:
-                                            CrossAxisAlignment.center,
-                                        children: [
-                                          Container(
-                                            alignment: Alignment.center,
-                                            height: 16.h,
-                                            width: 16.w,
-                                            decoration: BoxDecoration(
-                                                borderRadius:
-                                                    BorderRadius.circular(3.sp),
-                                                color:
-                                                    ColorUtility.color41D2FF),
-                                            child: Text(
-                                              "i",
-                                              style: StyleUtility
-                                                  .soraRegularDBDBDBTextStyle
-                                                  .copyWith(
-                                                      fontSize: 10.sp,
-                                                      color:
-                                                          ColorUtility.bgColor),
-                                            ),
-                                          ),
-                                          SizedBox(
-                                            width: 10.w,
-                                          ),
-                                          Flexible(
-                                            child: Text(
-                                              controller
-                                                      .boxValue.value.message ??
-                                                  "",
-                                              style: StyleUtility
-                                                  .soraRegularFFFFFTextStyle
-                                                  .copyWith(
-                                                fontSize: 10.sp,
-                                              ),
-                                              textAlign: TextAlign.center,
-                                            ),
-                                          )
-                                        ],
-                                      ),
+                                      // Row(
+                                      //   mainAxisAlignment:
+                                      //       MainAxisAlignment.center,
+                                      //   crossAxisAlignment:
+                                      //       CrossAxisAlignment.center,
+                                      //   children: [
+                                      //     Container(
+                                      //       alignment: Alignment.center,
+                                      //       height: 16.h,
+                                      //       width: 16.w,
+                                      //       decoration: BoxDecoration(
+                                      //           borderRadius:
+                                      //               BorderRadius.circular(3.sp),
+                                      //           color:
+                                      //               ColorUtility.color41D2FF),
+                                      //       child: Text(
+                                      //         "i",
+                                      //         style: StyleUtility
+                                      //             .soraRegularDBDBDBTextStyle
+                                      //             .copyWith(
+                                      //                 fontSize: 10.sp,
+                                      //                 color:
+                                      //                     ColorUtility.bgColor),
+                                      //       ),
+                                      //     ),
+                                      //     SizedBox(
+                                      //       width: 10.w,
+                                      //     ),
+                                      //     Flexible(
+                                      //       child: Text(
+                                      //         controller
+                                      //                 .boxValue.value.message ??
+                                      //             "",
+                                      //         style: StyleUtility
+                                      //             .soraRegularFFFFFTextStyle
+                                      //             .copyWith(
+                                      //           fontSize: 10.sp,
+                                      //         ),
+                                      //         textAlign: TextAlign.center,
+                                      //       ),
+                                      //     )
+                                      //   ],
+                                      // ),
+
                                       SizedBox(
                                         height: 15.h,
                                       ),

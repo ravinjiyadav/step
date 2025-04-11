@@ -65,11 +65,11 @@ class _WarningMessageScreenState extends State<WarningMessageScreen> {
                                   SizedBox(
                                     height: 49.h,
                                   ),
-                                  Image.asset(
-                                    ImageUtility.warningImage,
-                                    width: 95.w,
-                                    fit: BoxFit.fill,
-                                  ),
+                                  // Image.asset(
+                                  //   ImageUtility.warningImage,
+                                  //   width: 95.w,
+                                  //   fit: BoxFit.fill,
+                                  // ),
                                   SizedBox(
                                     height: 16.h,
                                   ),

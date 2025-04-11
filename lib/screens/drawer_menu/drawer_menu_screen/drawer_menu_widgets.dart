@@ -24,8 +24,8 @@ class DrawerTileWidget extends StatelessWidget {
     return InkWell(
       onTap: onTap,
       child: Padding(
-        padding: EdgeInsets.only(
-            left: 16.w, right: 16.w, top: 10.h, bottom: 10.h),
+        padding:
+            EdgeInsets.only(left: 16.w, right: 16.w, top: 10.h, bottom: 10.h),
         child: Row(
           children: [
             SizedBox(

@@ -123,13 +123,25 @@ class _CustomExpansionTileState extends State<CustomExpansionTile>
               contentPadding: EdgeInsets.symmetric(horizontal: 16.w),
               trailing: widget.trailing ??
                   RotationTransition(
-                    turns: _iconTurns,
-                    child: Icon(
-                      Icons.expand_more,
-                      color: Colors.white,
-                      size: 32.sp,
-                    ),
-                  ),
+                      turns: _iconTurns,
+                      child: IconTheme(
+                        data: IconThemeData(
+                            weight: 100), // 100–700 (100 = thinnest)
+                        child: Icon(
+                          Icons.expand_more,
+                          color: Colors.white,
+                          size: 32.sp,
+                        ),
+                      )
+                      // Icon(
+                      //   Icons.keyboard_arrow_down,
+                      //   color: Colors.white,
+                      //   // size: 32.sp,
+                      //   // Icons.arrow_forward_ios,
+                      //   // color: Colors.white,
+                      //   size: 20.sp,
+                      // ),
+                      ),
             ),
           ),
           ClipRect(

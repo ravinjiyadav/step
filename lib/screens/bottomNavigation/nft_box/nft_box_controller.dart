@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_masked_text3/flutter_masked_text3.dart';
 import 'package:get/get.dart';
 import 'package:step_app/logger/app_logger.dart';
 import 'package:step_app/networking/repository/nft_box_repository.dart';
@@ -15,16 +16,46 @@ class NftBoxController extends GetxController {
 
   FocusNode amountFocusNode = FocusNode();
 
+//// Old Code without $
+  // void incrementAmount() {
+  //   textFieldEnable.value = false;
+  //   int amount = int.tryParse(amountController.text) ?? 0;
+  //   amount += 100;
+  //   amountController.text = amount.toString();
+  // }
+
+  // void decrementAmount() {
+  //   textFieldEnable.value = false;
+  //   int amount = int.tryParse(amountController.text) ?? 0;
+
+  //   if (amount > 100) {
+  //     amount -= 100;
+  //   } else {
+  //     amount = 100;
+  //   }
+
+  //   amountController.text = amount.toString(); // Update text field
+  // }
+
+  // void setData() {
+  //   amountController.text = "\$100";
+  //   getBoxValue();
+  // }
+
   void incrementAmount() {
     textFieldEnable.value = false;
-    int amount = int.tryParse(amountController.text) ?? 0;
+    String amountGet = getAmountWithoutDoller();
+    // amountController.text.replaceAll('\$', '');
+    int amount = int.tryParse(amountGet) ?? 0;
     amount += 100;
-    amountController.text = amount.toString();
+    amountController.text = '\$${amount.toString()}';
   }
 
   void decrementAmount() {
     textFieldEnable.value = false;
-    int amount = int.tryParse(amountController.text) ?? 0;
+    String amountGet = getAmountWithoutDoller();
+    // amountController.text.replaceAll('\$', '');
+    int amount = int.tryParse(amountGet) ?? 0;
 
     if (amount > 100) {
       amount -= 100;
@@ -32,12 +63,16 @@ class NftBoxController extends GetxController {
       amount = 100;
     }
 
-    amountController.text = amount.toString(); // Update text field
+    amountController.text = '\$${amount.toString()}';
   }
 
   void setData() {
-    amountController.text = "100";
+    amountController.text = "\$100";
     getBoxValue();
+  }
+
+  String getAmountWithoutDoller() {
+    return amountController.text.replaceAll('\$', '');
   }
 
   RxBool isLoading = false.obs;
@@ -68,8 +103,8 @@ class NftBoxController extends GetxController {
 
   void validateAmount() {
     CommonMethod.hideKeyBoard(Get.context!);
-    int? amount = int.tryParse(amountController.text);
-
+    // int? amount = int.tryParse(amountController.text);
+    int? amount = int.tryParse(getAmountWithoutDoller());
     if (amount == null || amount % 100 != 0) {
       AppNotifier.showErrorSnackBar(
         message:
