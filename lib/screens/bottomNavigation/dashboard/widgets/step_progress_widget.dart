@@ -22,25 +22,28 @@ class StepProgressWidget extends StatelessWidget {
     return Stack(
       alignment: Alignment.center,
       children: [
-        Transform.rotate(
-          angle: 1.14159, // 180 degrees (π radians)
-          child: ImageFiltered(
-            imageFilter: ImageFilter.blur(sigmaX: 40, sigmaY: 40), // 20px Blur
-            child: Container(
-              alignment: Alignment.bottomCenter,
-              child: Image.asset(
-                ImageUtility.dashboardBgGif,
-                height: 290.h,
-                fit: BoxFit.contain,
-              ),
-            ),
-          ),
-        ),
+        // Transform.rotate(
+        //   angle: 1.14159, // 180 degrees (π radians)
+        //   child: ImageFiltered(
+        //     imageFilter: ImageFilter.blur(sigmaX: 40, sigmaY: 40), // 20px Blur
+        //     child: Container(
+        //       alignment: Alignment.bottomCenter,
+        //       child: Image.asset(
+        //         ImageUtility.dashboardBgGif,
+        //         height: 290.h,
+        //         fit: BoxFit.contain,
+        //       ),
+        //     ),
+        //   ),
+        // ),
         Column(
           crossAxisAlignment: CrossAxisAlignment.center,
           mainAxisAlignment: MainAxisAlignment.center,
           children: [
             // testWidget(20),
+            SizedBox(
+              height: 35.h,
+            ),
             CustomPaint(
               foregroundPainter: MyPainter(
                   lineColor: Colors.transparent,
@@ -93,6 +96,10 @@ class StepProgressWidget extends StatelessWidget {
                   ],
                 )),
               ),
+            ),
+
+            SizedBox(
+              height: 25.h,
             ),
           ],
         ),
