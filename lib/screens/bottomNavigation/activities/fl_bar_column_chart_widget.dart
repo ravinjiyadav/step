@@ -174,8 +174,6 @@
 //   'D'
 // ];
 
-
-
 //********************************************************   Modification Phase 3 In Activity Screen *********************************************************************/
 
 // ignore_for_file: prefer_const_constructors, avoid_unnecessary_containers, avoid_print
@@ -234,15 +232,75 @@ Widget flBarColumnChartWidget(ActivitiesController controller) {
                             sideTitles: SideTitles(showTitles: false)),
                         bottomTitles:
                             AxisTitles(sideTitles: bottomTitles(controller)),
-                        rightTitles: AxisTitles(sideTitles: rightTitles())),
+                        rightTitles: AxisTitles(sideTitles:
+
+                      //  rightTitles(2000)
+                        rightTitles(controller.tabSelected.value == ActivityTab.week ? 2000 : 62000)
+
+                        )),
                     borderData: FlBorderData(border: const Border()),
-                    barGroups: getBarGroups(controller
-                        .activityWeekMonthModel.value.flColumnChartValueList),
-                  ),
+                    barGroups:
+
+                    getBarGroups2(controller
+                        .activityWeekMonthModel.value.flColumnChartValueList,
+
+                        controller.tabSelected.value == ActivityTab.week ? 10000.0 : 310000.0
+                    )
+                      ),
+
                 ),
         ),
       ));
 }
+
+List<BarChartGroupData> getBarGroups2(List<double> barChartValue,double maxStep) {
+  List<BarChartGroupData> barGroups = [];
+
+  // Always show 7 bars (you can adjust the number as needed)
+  int totalBars = barChartValue.isNotEmpty ? barChartValue.length : 7;
+
+  // Fallback values if list is empty
+  if (barChartValue.isEmpty) {
+    barChartValue = List.filled(totalBars, 0.0);
+  }
+
+  double maxY = barChartValue.reduce((a, b) => a > b ? a : b);
+ // maxY = maxY > 0 ? maxY : 10000; // Ensure background bar has height
+  maxY = maxY > 0 ? maxY : 10000; // Ensure background bar has height
+
+  for (var i = 0; i < totalBars; i++) {
+    double value = i < barChartValue.length ? barChartValue[i] : 0;
+
+    barGroups.add(
+      BarChartGroupData(
+        x: i + 1,
+        barsSpace: 3,
+        barRods: [
+          BarChartRodData(
+            gradient: LinearGradient(
+              begin: Alignment.topCenter,
+              end: Alignment.bottomCenter,
+              colors: ColorUtility.flChartGradientColor,
+            ),
+            width: totalBars < 8 ? 16.0.w : 10.0.w,
+            toY: value,
+            borderRadius: BorderRadius.circular(12.sp),
+            backDrawRodData: BackgroundBarChartRodData(
+              show: true,
+            //  toY: 10000, // Always keep background pillar max
+              toY: maxStep, // Always keep background pillar max
+              color: ColorUtility.color28303f,
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+
+  return barGroups;
+}
+
+
 
 List<BarChartGroupData> getBarGroups(List<double> barChartValue) {
   List<BarChartGroupData> barGroups = [];
@@ -289,9 +347,27 @@ bottomTitles(ActivitiesController controller) {
   );
 }
 
-rightTitles() {
+// rightTitles() {
+//   return SideTitles(
+//     showTitles: true,
+//     interval: 2000,
+//     reservedSize: getWidth(0.085) + 15,
+//     getTitlesWidget: (value, meta) {
+//       var formattedNumber = NumberFormat.compact().format(value.toInt());
+//
+//       return Text(
+//         formattedNumber,
+//         textAlign: TextAlign.center,
+//         style: StyleUtility.ts12white300Soro,
+//       );
+//     },
+//   );
+// }
+
+rightTitles(double interval1) {
   int textLength = 3;
-  double? interval1;
+ // double? interval1 = 2000;
+ // double? interval1;
 
   return SideTitles(
     showTitles: true,
@@ -301,15 +377,17 @@ rightTitles() {
       var formattedNumber = NumberFormat.compact().format(value.toInt());
 
       //---------- 3 ------------
-      if (meta.max == value && meta.max != meta.min) {
-        double maxValue = value;
+      // if (meta.max == value && meta.max != meta.min) {
+      //   double maxValue = value;
+      //
+      //   interval1 = maxValue / 5;
+      // }
 
-        interval1 = maxValue / 5;
-      }
-
-      return meta.max == value && meta.max != meta.min // max value
-          ? Container()
-          : Text(formattedNumber,
+      return
+        // meta.max == value && meta.max != meta.min // max value
+        //   ? Container()
+        //   :
+      Text(formattedNumber,
               textAlign: TextAlign.center,
               style: StyleUtility.ts12white300Soro);
     },

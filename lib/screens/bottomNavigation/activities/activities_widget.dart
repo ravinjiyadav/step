@@ -290,8 +290,8 @@ Widget barChart(ActivitiesController controller) {
     return Column(
       children: [
         Padding(
-          padding: const EdgeInsets.only(
-              top: 5.0, bottom: 10.0, right: 8.0, left: 8.0),
+          padding:  EdgeInsets.only(
+              top: 10.h, bottom: 15.h, right: 8.0, left: 8.0),
           child: Divider(
             color: ColorUtility.color2E2E2E,
           ),

@@ -647,6 +647,8 @@ class _ActivitiesScreenState extends State<ActivitiesScreen> {
                               ),
                             ],
                           ),
+
+
                           barChart(controller),
                         ],
                       ),
