@@ -131,66 +131,75 @@ Future<bool> showdialogDeleteAccount() async {
 // confimation dialog
 Future<bool> showdialogDeleteAccount2(
     String title, String text, DialogType dialogType) async {
-  final showPopUp = await showDialog(
-    context: Get.context!,
-    builder: (BuildContext context) {
-      return AlertDialog(
-        backgroundColor: ColorUtility.bgColor,
-        titlePadding: EdgeInsets.all(22.h).copyWith(bottom: 5.h),
-        contentPadding: EdgeInsets.all(16.h),
-        shape: RoundedRectangleBorder(borderRadius: borderRadiuscircular(8.r)),
-        // title: Text(
-        //   title,
-        //   style: StyleUtility.ts16white700SoroFBF8FF,
-        // ),
-        content: SizedBox(
-          width: double.infinity,
-          child: Row(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            mainAxisAlignment: MainAxisAlignment.start,
-            children: [
-              Expanded(
-                child: Text(text,
-                    textAlign: TextAlign.center,
-                    style: StyleUtility.ts14white400Soro),
-              ),
-            ],
-          ),
-        ),
-        actionsAlignment: MainAxisAlignment.center,
-        actions: <Widget>[
-          Button(
-            onPressed: () {
-              Navigator.of(context).pop(true);
-            },
-            buttonName:
-                // dialogType == DialogType.deleteAcountConf ? "Proceed " : 'Yes',
-                dialogType == DialogType.deleteAcountConf
-                    ? AppStrings.buttonProceed
-                    : AppStrings.buttonYes,
-            btnWidth: getWidth(0.23),
-            btnHeight: getHeight(0.045),
-            btnfontsize: 12.sp,
-            borderRadius: borderRadiuscircular(3.r),
-          ),
-          sizedboxWidth(10),
-          Button(
-            onPressed: () {
-              Navigator.of(context).pop(false);
-            },
-            buttonName: dialogType == DialogType.deleteAcountConf
-                ? AppStrings.buttonCancel
-                : AppStrings.buttonNo,
-            // dialogType == DialogType.deleteAcountConf ? "Cancel " : 'No',
-            btnWidth: getWidth(0.23),
-            btnHeight: getHeight(0.045),
-            btnfontsize: 12.sp,
-            borderRadius: borderRadiuscircular(3.r),
-          ),
-        ],
-      );
+  final showPopUp = await CommonAlertDialog.showDialogCommonWithBoolValue(
+    text,
+    AppStrings.buttonProceed,
+    AppStrings.buttonCancel,
+    () {
+      Navigator.of(Get.context!).pop(true);
     },
   );
+
+  // await showDialog(
+  //   context: Get.context!,
+  //   builder: (BuildContext context) {
+  //     return AlertDialog(
+  //       backgroundColor: ColorUtility.bgColor,
+  //       titlePadding: EdgeInsets.all(22.h).copyWith(bottom: 5.h),
+  //       contentPadding: EdgeInsets.all(16.h),
+  //       shape: RoundedRectangleBorder(borderRadius: borderRadiuscircular(8.r)),
+  //       // title: Text(
+  //       //   title,
+  //       //   style: StyleUtility.ts16white700SoroFBF8FF,
+  //       // ),
+  //       content: SizedBox(
+  //         width: double.infinity,
+  //         child: Row(
+  //           crossAxisAlignment: CrossAxisAlignment.start,
+  //           mainAxisAlignment: MainAxisAlignment.start,
+  //           children: [
+  //             Expanded(
+  //               child: Text(text,
+  //                   textAlign: TextAlign.center,
+  //                   style: StyleUtility.ts14white400Soro),
+  //             ),
+  //           ],
+  //         ),
+  //       ),
+  //       actionsAlignment: MainAxisAlignment.center,
+  //       actions: <Widget>[
+  //         Button(
+  //           onPressed: () {
+  //             Navigator.of(context).pop(true);
+  //           },
+  //           buttonName:
+  //               // dialogType == DialogType.deleteAcountConf ? "Proceed " : 'Yes',
+  //               dialogType == DialogType.deleteAcountConf
+  //                   ? AppStrings.buttonProceed
+  //                   : AppStrings.buttonYes,
+  //           btnWidth: getWidth(0.23),
+  //           btnHeight: getHeight(0.045),
+  //           btnfontsize: 12.sp,
+  //           borderRadius: borderRadiuscircular(3.r),
+  //         ),
+  //         sizedboxWidth(10),
+  //         Button(
+  //           onPressed: () {
+  //             Navigator.of(context).pop(false);
+  //           },
+  //           buttonName: dialogType == DialogType.deleteAcountConf
+  //               ? AppStrings.buttonCancel
+  //               : AppStrings.buttonNo,
+  //           // dialogType == DialogType.deleteAcountConf ? "Cancel " : 'No',
+  //           btnWidth: getWidth(0.23),
+  //           btnHeight: getHeight(0.045),
+  //           btnfontsize: 12.sp,
+  //           borderRadius: borderRadiuscircular(3.r),
+  //         ),
+  //       ],
+  //     );
+  //   },
+  // );
 
   return showPopUp ?? false;
 }
