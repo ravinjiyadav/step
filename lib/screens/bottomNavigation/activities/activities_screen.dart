@@ -511,149 +511,213 @@ class _ActivitiesScreenState extends State<ActivitiesScreen> {
                               Expanded(
                                 child: Column(
                                   children: [
-                                    Row(
-                                      mainAxisAlignment:
-                                          MainAxisAlignment.spaceBetween,
-                                      children: [
-                                        Row(
-                                          children: [
-                                            SizedBox(
-                                                height: 24.h,
-                                                width: 24.w,
-                                                child: Image.asset(
-                                                    ImageUtility.stepIcon)),
-                                            SizedBox(width: 8.w),
-                                            Text(
-                                              "Steps",
-                                              style: StyleUtility
-                                                  .soraRegularDBDBDBTextStyle
-                                                  .copyWith(fontSize: 14.sp),
-                                            )
-                                          ],
-                                        ),
-                                        Text(
+                                    // Row(
+                                    //   mainAxisAlignment:
+                                    //       MainAxisAlignment.spaceBetween,
+                                    //   children: [
+                                    //     Row(
+                                    //       children: [
+                                    //         SizedBox(
+                                    //             height: 24.h,
+                                    //             width: 24.w,
+                                    //             child: Image.asset(
+                                    //                 ImageUtility.stepIcon)),
+                                    //         SizedBox(width: 8.w),
+                                    //         Text(
+                                    //           "Steps",
+                                    //           style: StyleUtility
+                                    //               .soraRegularDBDBDBTextStyle
+                                    //               .copyWith(fontSize: 14.sp),
+                                    //         )
+                                    //       ],
+                                    //     ),
+                                    //     Text(
+                                    //       "${controller.activityWeekMonthModel.value.totalSteps} Steps",
+                                    //       style: StyleUtility
+                                    //           .soraRegularE8E8E8TextStyle
+                                    //           .copyWith(
+                                    //               color:
+                                    //                   ColorUtility.colorE8E8E8,
+                                    //               fontWeight: FontWeight.w600,
+                                    //               fontSize: 18.sp),
+                                    //     ),
+                                    //   ],
+                                    // ),
+
+                                    ActivityDataWidget(
+                                      boldText: true,
+                                      image: ImageUtility.stepIcon,
+                                      title: 'Steps',
+                                      subTitle:
                                           "${controller.activityWeekMonthModel.value.totalSteps} Steps",
-                                          style: StyleUtility
-                                              .soraRegularE8E8E8TextStyle
-                                              .copyWith(
-                                                  color:
-                                                      ColorUtility.colorE8E8E8,
-                                                  fontWeight: FontWeight.w600,
-                                                  fontSize: 18.sp),
-                                        ),
-                                      ],
                                     ),
+
                                     SizedBox(
                                       height: 8.h,
                                     ),
-                                    Row(
-                                      mainAxisAlignment:
-                                          MainAxisAlignment.spaceBetween,
-                                      children: [
-                                        Row(
-                                          children: [
-                                            SizedBox(
-                                                height: 24.h,
-                                                width: 24.w,
-                                                child: Image.asset(
-                                                    ImageUtility.goalIcon)),
-                                            SizedBox(width: 8.w),
-                                            Text(
-                                              "Daily Goal",
-                                              style: StyleUtility
-                                                  .soraRegularDBDBDBTextStyle
-                                                  .copyWith(fontSize: 14.sp),
-                                            )
-                                          ],
-                                        ),
-                                        Text(
+                                    // Row(
+                                    //   mainAxisAlignment:
+                                    //       MainAxisAlignment.spaceBetween,
+                                    //   children: [
+                                    //     Row(
+                                    //       children: [
+                                    //         SizedBox(
+                                    //             height: 24.h,
+                                    //             width: 24.w,
+                                    //             child: Image.asset(
+                                    //                 ImageUtility.goalIcon)),
+                                    //         SizedBox(width: 8.w),
+                                    //         Text(
+                                    //           "Daily Goal",
+                                    //           style: StyleUtility
+                                    //               .soraRegularDBDBDBTextStyle
+                                    //               .copyWith(fontSize: 14.sp),
+                                    //         )
+                                    //       ],
+                                    //     ),
+                                    //     Text(
+                                    //       "${controller.activityWeekMonthModel.value.totalGoal} Steps",
+                                    //       style: StyleUtility
+                                    //           .soraRegularE8E8E8TextStyle
+                                    //           .copyWith(fontSize: 14.sp),
+                                    //     )
+                                    //   ],
+                                    // ),
+                                    ActivityDataWidget(
+                                      image: ImageUtility.goalIcon,
+                                      title: 'Daily Goal',
+                                      subTitle:
                                           "${controller.activityWeekMonthModel.value.totalGoal} Steps",
-                                          style: StyleUtility
-                                              .soraRegularE8E8E8TextStyle
-                                              .copyWith(fontSize: 14.sp),
-                                        )
-                                      ],
                                     ),
+
                                     SizedBox(
                                       height: 8.h,
                                     ),
-                                    Row(
-                                      mainAxisAlignment:
-                                          MainAxisAlignment.spaceBetween,
-                                      children: [
-                                        Row(
-                                          children: [
-                                            SizedBox(
-                                                height: 24.h,
-                                                width: 24.w,
-                                                child: Image.asset(
-                                                    ImageUtility.calenderIcon)),
-                                            SizedBox(width: 8.w),
-                                            Text(
-                                              "Date",
-                                              style: StyleUtility
-                                                  .soraRegularDBDBDBTextStyle
-                                                  .copyWith(fontSize: 14.sp),
-                                            ),
-                                          ],
-                                        ),
-                                        Text(
-                                          // "25-March-2025",
+                                    // Row(
+                                    //   mainAxisAlignment:
+                                    //       MainAxisAlignment.spaceBetween,
+                                    //   children: [
+                                    //     Row(
+                                    //       children: [
+                                    //         SizedBox(
+                                    //             height: 24.h,
+                                    //             width: 24.w,
+                                    //             child: Image.asset(
+                                    //                 ImageUtility.calenderIcon)),
+                                    //         SizedBox(width: 8.w),
+                                    //         Text(
+                                    //           "Date",
+                                    //           style: StyleUtility
+                                    //               .soraRegularDBDBDBTextStyle
+                                    //               .copyWith(fontSize: 14.sp),
+                                    //         ),
+                                    //       ],
+                                    //     ),
+                                    //     Text(
+                                    //       // "25-March-2025",
+                                    //       CommonMethod.getDate(DateTime.now()),
+                                    //       style: StyleUtility
+                                    //           .soraRegularE8E8E8TextStyle
+                                    //           .copyWith(fontSize: 14.sp),
+                                    //     )
+                                    //   ],
+                                    // ),
+
+                                    ActivityDataWidget(
+                                      image: ImageUtility.calenderIcon,
+                                      title: 'Date',
+                                      subTitle:
                                           CommonMethod.getDate(DateTime.now()),
-                                          style: StyleUtility
-                                              .soraRegularE8E8E8TextStyle
-                                              .copyWith(fontSize: 14.sp),
-                                        )
-                                      ],
                                     ),
                                     SizedBox(
                                       height: 8.h,
                                     ),
-                                    Row(
-                                      mainAxisAlignment:
-                                          MainAxisAlignment.spaceBetween,
-                                      children: [
-                                        Row(
-                                          children: [
-                                            SizedBox(
-                                                height: 24.h,
-                                                width: 24.w,
-                                                child: Image.asset(ImageUtility
-                                                    .avgDistanceIcon)),
-                                            SizedBox(width: 8.w),
-                                            Text(
-                                              "Avg Daily Distance",
-                                              style: StyleUtility
-                                                  .soraRegularDBDBDBTextStyle
-                                                  .copyWith(fontSize: 14.sp),
-                                            ),
-                                          ],
-                                        ),
-                                        // dailyStepsChartDetails(
-                                        //   ImageUtility.caloriIcon,
-                                        //   "Distance",
-                                        //   "${controller.activityWeekMonthModel.value.distanceTotal}KM",
-                                        // )
-                                        Text(
+                                    // Row(
+                                    //   mainAxisAlignment:
+                                    //       MainAxisAlignment.spaceBetween,
+                                    //   children: [
+                                    //     Row(
+                                    //       children: [
+                                    //         SizedBox(
+                                    //             height: 24.h,
+                                    //             width: 24.w,
+                                    //             child: Image.asset(ImageUtility
+                                    //                 .avgDistanceIcon)),
+                                    //         SizedBox(width: 8.w),
+                                    //         Text(
+                                    //           "Avg Daily Distance",
+                                    //           style: StyleUtility
+                                    //               .soraRegularDBDBDBTextStyle
+                                    //               .copyWith(fontSize: 14.sp),
+                                    //         ),
+                                    //       ],
+                                    //     ),
+                                    //     Text(
+                                    //       "${controller.activityWeekMonthModel.value.distanceAvrage} KM",
+                                    //       style: StyleUtility
+                                    //           .soraRegularE8E8E8TextStyle
+                                    //           .copyWith(fontSize: 14.sp),
+                                    //     )
+                                    //   ],
+                                    // ),
+                                    ActivityDataWidget(
+                                      image: ImageUtility.avgDistanceIcon,
+                                      title: 'Avg Daily Distance',
+                                      subTitle:
                                           "${controller.activityWeekMonthModel.value.distanceAvrage} KM",
-                                          style: StyleUtility
-                                              .soraRegularE8E8E8TextStyle
-                                              .copyWith(fontSize: 14.sp),
-                                        )
-                                      ],
                                     ),
                                   ],
                                 ),
                               ),
                             ],
                           ),
-
-
                           barChart(controller),
                         ],
                       ),
                     ))
                   ]))
                 ]))));
+  }
+}
+
+class ActivityDataWidget extends StatelessWidget {
+  final String title;
+  final String image;
+  final String subTitle;
+  final bool? boldText;
+  const ActivityDataWidget(
+      {super.key,
+      required this.title,
+      required this.image,
+      required this.subTitle,
+      this.boldText});
+
+  @override
+  Widget build(BuildContext context) {
+    return Row(
+      mainAxisAlignment: MainAxisAlignment.spaceBetween,
+      children: [
+        Row(
+          children: [
+            SizedBox(height: 24.h, width: 24.w, child: Image.asset(image)),
+            SizedBox(width: 8.w),
+            Text(
+              // "Avg Daily Distance",
+              title,
+              style: StyleUtility.soraRegularDBDBDBTextStyle.copyWith(
+                fontSize: 14.sp,
+              ),
+            ),
+          ],
+        ),
+        Text(
+          // "${controller.activityWeekMonthModel.value.distanceAvrage} KM",
+          subTitle,
+          style: StyleUtility.soraRegularE8E8E8TextStyle.copyWith(
+              fontSize: boldText == true ? 18.sp : 14.sp,
+              fontWeight: boldText == true ? FontWeight.w600 : FontWeight.w400),
+        )
+      ],
+    );
   }
 }

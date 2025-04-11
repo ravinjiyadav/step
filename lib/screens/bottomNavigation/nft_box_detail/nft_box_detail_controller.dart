@@ -11,7 +11,6 @@ import 'package:step_app/utilities/app_notifier.dart';
 import 'package:step_app/utilities/app_strings.dart';
 import 'package:step_app/utilities/const_funtions.dart';
 import 'package:step_app/utilities/enum.dart';
-
 import 'nft_box_detail_model.dart';
 
 class NftBoxDetailController extends GetxController {

@@ -41,9 +41,6 @@
 //   );
 // }
 
-
-
-
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
@@ -66,28 +63,27 @@ class _SplashScreenState extends State<SplashScreen>
   Widget build(BuildContext context) {
     return Scaffold(
         body: Container(
-          width: MediaQuery.of(context).size.width,
-          height: double.infinity,
-          decoration: const BoxDecoration(
-            image: DecorationImage(
-                image: AssetImage(ImageUtility.splashImage), fit: BoxFit.fill),
-          ),
-          
-          child: Stack(
-            children: [
-              FooterGifWidget(),
-              Container(
-                alignment: Alignment.bottomCenter,
-                  child: Image.asset(ImageUtility.splashGif,
-                  width: double.infinity,
-                  fit: BoxFit.contain,)),
-            ],
-          ),
-        ));
+      width: MediaQuery.of(context).size.width,
+      height: double.infinity,
+      decoration: const BoxDecoration(
+        image: DecorationImage(
+            image: AssetImage(ImageUtility.splashImage), fit: BoxFit.fill),
+      ),
+      child: Stack(
+        children: [
+          // FooterGifWidget(),
+          Container(
+              alignment: Alignment.bottomCenter,
+              child: Image.asset(
+                ImageUtility.splashGif,
+                width: double.infinity,
+                fit: BoxFit.contain,
+              )),
+        ],
+      ),
+    ));
   }
 }
-
-
 
 Widget stepLogo() {
   return Image.asset(
@@ -96,4 +92,3 @@ Widget stepLogo() {
     fit: BoxFit.fill,
   );
 }
-
