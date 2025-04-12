@@ -35,11 +35,17 @@ class CommonMethod {
                       mainAxisAlignment: MainAxisAlignment.center,
                       crossAxisAlignment: CrossAxisAlignment.center,
                       children: <Widget>[
-                        const CircularProgressIndicator(
-                          valueColor: AlwaysStoppedAnimation<Color>(
-                              ColorUtility.color5C65E1),
-                          strokeWidth: 2.0,
+                        // const CircularProgressIndicator(
+                        //   valueColor: AlwaysStoppedAnimation<Color>(
+                        //       ColorUtility.color5C65E1),
+                        //   strokeWidth: 2.0,
+                        // ),
+
+                        CircularProgressIndicator(
+                          color: Colors.purpleAccent,
+                          strokeWidth: 3.r,
                         ),
+
                         text != null
                             ? Container(
                                 margin: const EdgeInsets.only(top: 10),

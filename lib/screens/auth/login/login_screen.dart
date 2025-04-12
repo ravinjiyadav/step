@@ -1,5 +1,7 @@
 // ignore_for_file: deprecated_member_use
 
+import 'dart:async';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
@@ -17,13 +19,97 @@ import 'package:step_app/widgets/dialogs.dart';
 import 'package:step_app/widgets/no_data_found.dart';
 import 'package:step_app/widgets/textfield/blacktextfield.dart';
 import 'package:step_app/widgets/textfield/validations_field.dart';
+import '../../../logger/app_logger.dart';
+import '../../../utilities/app_notifier.dart';
 import '../../../utilities/enum.dart';
 import 'login_controller.dart';
 
-class LoginScreen extends StatelessWidget {
+class LoginScreen extends StatefulWidget {
   LoginScreen({super.key});
 
+  @override
+  State<LoginScreen> createState() => _LoginScreenState();
+}
+
+class _LoginScreenState extends State<LoginScreen>   with WidgetsBindingObserver ,RouteAware{
+  bool _isWaitingForResume = false;
+  Timer? _resumeTimeout;
+
+  final RouteObserver<PageRoute> routeObserver = RouteObserver<PageRoute>();
+
+  @override
+  void initState() {
+    super.initState();
+    WidgetsBinding.instance.addObserver(this);
+  }
+
+
+
+  @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    final route = ModalRoute.of(context);
+    if (route is PageRoute) {
+      routeObserver.subscribe(this, route);
+    }
+  }
+
+
+  @override
+  void didChangeAppLifecycleState(AppLifecycleState state) {
+    if (state == AppLifecycleState.resumed) {
+      debugPrint("✅ App resumed from MetaMask");
+      // reattach your WalletConnect listeners here
+    }
+  }
+
+  @override
+  void didPopNext() {
+    // Called when user comes back to this screen via navigation
+    if (_isWaitingForResume) {
+      AppLogger.logD("✅ Fallback: RouteAware detected navigation resume");
+      _resumeTimeout?.cancel();
+      _isWaitingForResume = false;
+    }
+  }
+
+
+
+  @override
+  void dispose() {
+    routeObserver.unsubscribe(this);
+    WidgetsBinding.instance.removeObserver(this);
+    _resumeTimeout?.cancel();
+    super.dispose();
+  }
+
+
   final LoginController controller = Get.find();
+
+  Future<void> initiateWalletConnect() async {
+    AppLogger.logD("⚡️ Initiating WalletConnect...");
+
+    _isWaitingForResume = true;
+
+    // Set a 30-second timeout to handle "no resume" case
+    _resumeTimeout = Timer(Duration(seconds: 30), () {
+      if (_isWaitingForResume) {
+        AppLogger.logD("❌ App not resumed within timeout");
+        AppNotifier.showErrorSnackBar(
+            message: "MetaMask timeout. Please try again.");
+
+        // Cancel session logic here
+        // Example:
+        // walletConnectSession.killSession();
+
+        _isWaitingForResume = false;
+      }
+    });
+
+    // 🔗 Your existing logic to launch MetaMask via WalletConnect
+  }
+
+
 
   @override
   Widget build(BuildContext context) {
@@ -207,6 +293,10 @@ class LoginScreen extends StatelessWidget {
                                             AppStrings.buttonConnectWallet,
                                         buttonType: ButtonType.borderType,
                                         onTap: () {
+
+
+                                          initiateWalletConnect();
+
                                           controller
                                               .connectWalletAndroidBtnClick();
                                         },

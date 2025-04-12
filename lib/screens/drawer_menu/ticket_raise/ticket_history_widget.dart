@@ -8,6 +8,7 @@ import 'package:step_app/routes/app_routes.dart';
 import 'package:step_app/screens/drawer_menu/ticket_raise/ticket_raise_controller.dart';
 import 'package:step_app/utilities/app_strings.dart';
 import 'package:step_app/utilities/color_utility.dart';
+import 'package:step_app/utilities/common_alert_dialog.dart';
 import 'package:step_app/utilities/const_funtions.dart';
 import 'package:step_app/widgets/graident_text.dart';
 import 'package:step_app/utilities/style_utility.dart';
@@ -304,59 +305,80 @@ Widget closeTicketBtn(
 }
 
 ////////////Close Ticket Dialog Add
-Future<bool> closeTicketDialog(
-    TicketRaiseController controller, TicketRaisedHistoryModel data) async {
-  final showPopUp = await showDialog(
-    context: Get.context!,
-    builder: (BuildContext context) {
-      return AlertDialog(
-        backgroundColor: ColorUtility.bgColor,
-        titlePadding: EdgeInsets.all(22.h).copyWith(bottom: 5.h),
-        contentPadding: EdgeInsets.all(16.h),
-        shape: RoundedRectangleBorder(borderRadius: borderRadiuscircular(8.r)),
-        content: SizedBox(
-          width: double.infinity,
-          child: Row(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            mainAxisAlignment: MainAxisAlignment.start,
-            children: [
-              Expanded(
-                child: Text("Are you sure you want to close the ticket?",
-                    textAlign: TextAlign.center,
-                    style: StyleUtility.ts14white400Soro),
-              ),
-            ],
-          ),
-        ),
-        actionsAlignment: MainAxisAlignment.center,
-        actions: <Widget>[
-          Button(
-            onPressed: () async {
-              Get.back();
-              await controller.closeTicketApi(data.ticketNumber);
-              controller.refreshPage();
-            },
-            buttonName: AppStrings.buttonYes,
-            btnWidth: getWidth(0.23),
-            btnHeight: getHeight(0.045),
-            btnfontsize: 12.sp,
-            borderRadius: borderRadiuscircular(3.r),
-          ),
-          sizedboxWidth(10),
-          Button(
-            onPressed: () {
-              Navigator.of(context).pop(false);
-            },
-            buttonName: AppStrings.buttonNo,
-            btnWidth: getWidth(0.23),
-            btnHeight: getHeight(0.045),
-            btnfontsize: 12.sp,
-            borderRadius: borderRadiuscircular(3.r),
-          ),
-        ],
-      );
+// Future<bool> closeTicketDialog(
+//     TicketRaiseController controller, TicketRaisedHistoryModel data) async {
+//   final showPopUp = await showDialog(
+//     context: Get.context!,
+//     builder: (BuildContext context) {
+//       return AlertDialog(
+//         backgroundColor: ColorUtility.bgColor,
+//         titlePadding: EdgeInsets.all(22.h).copyWith(bottom: 5.h),
+//         contentPadding: EdgeInsets.all(16.h),
+//         shape: RoundedRectangleBorder(borderRadius: borderRadiuscircular(8.r)),
+//         content: SizedBox(
+//           width: double.infinity,
+//           child: Row(
+//             crossAxisAlignment: CrossAxisAlignment.start,
+//             mainAxisAlignment: MainAxisAlignment.start,
+//             children: [
+//               Expanded(
+//                 child: Text("Are you sure you want to close the ticket?",
+//                     textAlign: TextAlign.center,
+//                     style: StyleUtility.ts14white400Soro),
+//               ),
+//             ],
+//           ),
+//         ),
+//         actionsAlignment: MainAxisAlignment.center,
+//         actions: <Widget>[
+//           Button(
+//             onPressed: () async {
+//               Get.back();
+//               await controller.closeTicketApi(data.ticketNumber);
+//               controller.refreshPage();
+//             },
+//             buttonName: AppStrings.buttonYes,
+//             btnWidth: getWidth(0.23),
+//             btnHeight: getHeight(0.045),
+//             btnfontsize: 12.sp,
+//             borderRadius: borderRadiuscircular(3.r),
+//           ),
+//           sizedboxWidth(10),
+//           Button(
+//             onPressed: () {
+//               Navigator.of(context).pop(false);
+//             },
+//             buttonName: AppStrings.buttonNo,
+//             btnWidth: getWidth(0.23),
+//             btnHeight: getHeight(0.045),
+//             btnfontsize: 12.sp,
+//             borderRadius: borderRadiuscircular(3.r),
+//           ),
+//         ],
+//       );
+//     },
+//   );
+//
+//   return showPopUp ?? false;
+// }
+
+
+Future<bool> closeTicketDialog(TicketRaiseController controller, TicketRaisedHistoryModel data) async {
+  final showPopUp = await CommonAlertDialog.showDialogCommonWithBoolValue(
+    "Are you sure you want to close the ticket?",
+    AppStrings.buttonYes,
+    AppStrings.buttonNo,
+        () async {
+      // Navigator.of(Get.context!).pop(true);
+
+      Get.back();
+      await controller.closeTicketApi(data.ticketNumber);
+      controller.refreshPage();
+
+
     },
   );
+
 
   return showPopUp ?? false;
 }

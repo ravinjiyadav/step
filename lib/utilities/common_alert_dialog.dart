@@ -22,20 +22,22 @@ class CommonAlertDialog {
             borderRadius: BorderRadius.circular(8.r),
           ),
           content: Container(
+           // width: MediaQuery.of(context).size.width,
             padding: EdgeInsets.symmetric(horizontal: 21.w, vertical: 20.h),
             decoration: BoxDecoration(
               border: Border.all(
                 color: ColorUtility.color565656.withAlpha(194),
               ),
-              gradient: LinearGradient(
-                colors: ColorUtility.gardientWarningBgColorWithOPacity,
-              ),
+              color: Colors.black,
+              // gradient: LinearGradient(
+              //   colors: ColorUtility.gardientWarningBgColorWithOPacity,
+              // ),
               borderRadius: BorderRadius.circular(8.r),
             ),
             child: Column(
               mainAxisSize: MainAxisSize.min,
               children: [
-                SizedBox(width: 53.w, child: Image.asset(ImageUtility.logo)),
+                SizedBox(width: 63.h, child: Image.asset(ImageUtility.logo)),
                 SizedBox(height: 16.h),
                 Text(
                   text,
@@ -43,7 +45,7 @@ class CommonAlertDialog {
                   style: StyleUtility.soraRegularFBF8FFTextStyle
                       .copyWith(fontSize: 14.sp),
                 ),
-                SizedBox(height: 13.h),
+                SizedBox(height: 16.h),
                 Row(
                   mainAxisAlignment: MainAxisAlignment.center,
                   children: [
@@ -68,6 +70,9 @@ class CommonAlertDialog {
                     ),
                   ],
                 ),
+                SizedBox(
+                  height: 10.h,
+                )
               ],
             ),
           ),
