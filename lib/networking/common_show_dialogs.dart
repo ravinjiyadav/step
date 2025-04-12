@@ -270,6 +270,8 @@ showDialogForFreeSignup(String title, description) {
           contentPadding: EdgeInsets.all(16.h),
           shape:
               RoundedRectangleBorder(borderRadius: borderRadiuscircular(8.r)),
+          actionsAlignment: MainAxisAlignment.center,
+
           title: Column(
             children: [
               Container(
