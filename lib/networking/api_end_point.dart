@@ -27,8 +27,11 @@ class ApiEndPoint {
   // static int androidAppVersion = 25; // 26 feb
   // static int iosAppVersion = 25; // 26 feb
 
-  static int androidAppVersion = 27; // 17 march
-  static int iosAppVersion = 27; // 17 march
+  // static int androidAppVersion = 27; // 17 march 2025
+  // static int iosAppVersion = 27; // 17 march 2025
+
+  static int androidAppVersion = 28; // 14 april 2025
+  static int iosAppVersion = 28; // 14 april 2025
 
   // Date 9 sept 2024
   //   New data base url
