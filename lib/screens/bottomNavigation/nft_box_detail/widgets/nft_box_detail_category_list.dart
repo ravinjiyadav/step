@@ -346,7 +346,7 @@ class BoosterWidget extends StatelessWidget {
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
               Text(
-                "% Reward After 1st Referral",
+                "% Reward After ${i+1}st Referral",
                 style: StyleUtility.soraRegularWhiteTextStyle.copyWith(
                     fontSize: 5.sp,
                     color: category?.active == false
