@@ -75,7 +75,24 @@ class _SignUpScreenState extends State<SignUpScreen> {
                             width: 95.w,
                             fit: BoxFit.fill,
                           ),
-                          sizedboxheight(25.h),
+                          SizedBox(
+                            height: 5.h,
+                          ),
+                          Padding(
+                            padding: EdgeInsets.symmetric(horizontal: 8.w),
+                            child: Text(
+                              "Transform Steps into\nStrength & Rewards",
+                              style: StyleUtility.soraRegularWhiteTextStyle
+                                  .copyWith(
+                                      fontSize: TextSizeUtility.textSize16.sp,
+                                      color: ColorUtility.colorFFFFF
+                                          .withValues(alpha: 0.70)),
+                              textAlign: TextAlign.center,
+                            ),
+                          ),
+                          SizedBox(
+                            height: 24.h,
+                          ),
                           Text(
                             "Create an account",
                             style: StyleUtility.ts24white600SoroFBF8FF,

@@ -13,6 +13,7 @@ import 'package:step_app/utilities/common_method.dart';
 import 'package:step_app/utilities/const_funtions.dart';
 import 'package:step_app/utilities/image_utility.dart';
 import 'package:step_app/utilities/style_utility.dart';
+import 'package:step_app/utilities/text_size_utility.dart';
 import 'package:step_app/widgets/buttons/custom_button.dart';
 import 'package:step_app/widgets/dialogs.dart';
 import 'package:step_app/widgets/textfield/blacktextfield.dart';
@@ -57,7 +58,27 @@ class SignupEmailScreen extends StatelessWidget {
                                         width: 95.w,
                                         fit: BoxFit.fill,
                                       ),
-                                      sizedboxheight(50.h),
+                                      SizedBox(
+                                        height: 5.h,
+                                      ),
+                                      Padding(
+                                        padding: EdgeInsets.symmetric(
+                                            horizontal: 8.w),
+                                        child: Text(
+                                          "Transform Steps into\n Strength & Rewards",
+                                          style: StyleUtility
+                                              .soraRegularWhiteTextStyle
+                                              .copyWith(
+                                                  fontSize: TextSizeUtility
+                                                      .textSize16.sp,
+                                                  color: ColorUtility.colorFFFFF
+                                                      .withValues(alpha: 0.70)),
+                                          textAlign: TextAlign.center,
+                                        ),
+                                      ),
+                                      SizedBox(
+                                        height: 24.h,
+                                      ),
                                       Text(
                                         "Email Verification",
                                         style:
@@ -90,7 +111,8 @@ class SignupEmailScreen extends StatelessWidget {
                                         textInputType:
                                             TextInputType.emailAddress,
                                         title: "Email",
-                                        hintText: AppStrings.hintEnterYourEmailAddress,
+                                        hintText: AppStrings
+                                            .hintEnterYourEmailAddress,
                                         validators: validateEmail,
                                         enabledBorderColor:
                                             ColorUtility.color202020,

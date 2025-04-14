@@ -22,7 +22,7 @@ class CommonAlertDialog {
             borderRadius: BorderRadius.circular(8.r),
           ),
           content: Container(
-           // width: MediaQuery.of(context).size.width,
+            // width: MediaQuery.of(context).size.width,
             padding: EdgeInsets.symmetric(horizontal: 21.w, vertical: 20.h),
             decoration: BoxDecoration(
               border: Border.all(
@@ -80,76 +80,4 @@ class CommonAlertDialog {
       },
     );
   }
-
-  // static showDialogCommon(
-  //   String text,
-  //   String btnNameYes,
-  //   String btnNameNo,
-  //   VoidCallback onPressedYes,
-  // ) async {
-  //   return await showDialog(
-  //     context: Get.context!,
-  //     builder: (BuildContext context) {
-  //       return AlertDialog(
-  //         backgroundColor: Colors.transparent,
-  //         elevation: 0,
-  //         insetPadding: EdgeInsets.symmetric(horizontal: 24.w),
-  //         contentPadding: EdgeInsets.zero,
-  //         shape: RoundedRectangleBorder(
-  //           borderRadius: BorderRadius.circular(8.r),
-  //         ),
-  //         content: Container(
-  //           padding: EdgeInsets.symmetric(horizontal: 21.w, vertical: 20.h),
-  //           decoration: BoxDecoration(
-  //             border: Border.all(
-  //               color: ColorUtility.color565656.withAlpha(194),
-  //             ),
-  //             gradient: LinearGradient(
-  //               colors: ColorUtility.gardientWarningBgColorWithOPacity,
-  //             ),
-  //             borderRadius: BorderRadius.circular(8.r),
-  //           ),
-  //           child: Column(
-  //             mainAxisSize: MainAxisSize.min,
-  //             children: [
-  //               SizedBox(width: 53.w, child: Image.asset(ImageUtility.logo)),
-  //               SizedBox(height: 16.h),
-  //               Text(
-  //                 text,
-  //                 textAlign: TextAlign.center,
-  //                 style: StyleUtility.soraRegularFBF8FFTextStyle
-  //                     .copyWith(fontSize: 14.sp),
-  //               ),
-  //               SizedBox(height: 13.h),
-  //               Row(
-  //                 mainAxisAlignment: MainAxisAlignment.center,
-  //                 children: [
-  //                   CustomButton(
-  //                     buttonText: btnNameYes,
-  //                     onTap: onPressedYes,
-  //                     height: 32.h,
-  //                     width: 105.w,
-  //                     fontsize: 12.sp,
-  //                     textStyle: StyleUtility.soraSemiBoldFFFFFTextStyle,
-  //                   ),
-  //                   SizedBox(width: 12.w),
-  //                   CustomButton(
-  //                     onTap: () {
-  //                       Navigator.of(context).pop(false); // returns false
-  //                     },
-  //                     buttonText: btnNameNo,
-  //                     height: 32.h,
-  //                     width: 105.w,
-  //                     fontsize: 12.sp,
-  //                     textStyle: StyleUtility.soraSemiBoldFFFFFTextStyle,
-  //                   ),
-  //                 ],
-  //               ),
-  //             ],
-  //           ),
-  //         ),
-  //       );
-  //     },
-  //   );
-  // }
 }
