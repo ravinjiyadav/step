@@ -76,7 +76,7 @@ class Preference {
   }
 
   static String getFName() {
-    return _pref?.getString(_fName) ?? "ffs";
+    return _pref?.getString(_fName) ?? "";
   }
 
 
