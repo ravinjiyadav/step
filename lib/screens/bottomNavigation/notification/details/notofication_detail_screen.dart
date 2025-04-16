@@ -7,6 +7,7 @@ import 'package:step_app/utilities/image_utility.dart';
 import 'package:step_app/utilities/style_utility.dart';
 import 'package:step_app/widgets/appbars/common_appbar.dart';
 import 'package:step_app/screens/bottomNavigation/notification/model/notification_list_model.dart';
+import 'package:step_app/widgets/footer_gif_widget.dart';
 
 class NotificationDetailsScreen extends StatefulWidget {
   const NotificationDetailsScreen({super.key});
@@ -36,18 +37,7 @@ class _NotificationDetailsScreenState extends State<NotificationDetailsScreen> {
           centerTitle: false, isBackBtnShow: true),
       body: Stack(
         children: [
-          Align(
-            alignment: Alignment.bottomCenter,
-            child: SizedBox(
-              height: 198.h,
-              width: double.infinity,
-              child: Image.asset(
-                ImageUtility.commonFooterBgImg,
-                fit: BoxFit.cover,
-              ),
-            ),
-          ),
-
+          FooterGifWidget(),
           SingleChildScrollView(
             child: Padding(
               padding: EdgeInsets.symmetric(horizontal: 16.w),
@@ -61,8 +51,8 @@ class _NotificationDetailsScreenState extends State<NotificationDetailsScreen> {
                     alignment: Alignment.centerRight,
                     child: Text(
                       CommonMethod.getDateAndTime(data?.date ?? ""),
-                      style: StyleUtility.soraSemiBoldFBF8FFTextStyle
-                          .copyWith(fontSize: 12.sp, fontWeight: FontWeight.w400),
+                      style: StyleUtility.soraSemiBoldFBF8FFTextStyle.copyWith(
+                          fontSize: 12.sp, fontWeight: FontWeight.w400),
                       maxLines: 2,
                       overflow: TextOverflow.ellipsis,
                     ),
