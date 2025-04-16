@@ -235,28 +235,28 @@ class _TransferScreenState extends State<TransferScreen> {
                                 height: 30.h,
                               ),
 
-                              Container(
-                                width: getWidth(),
-                                padding: EdgeInsets.all(8.sp),
-                                decoration: BoxDecoration(
-                                    border: Border(
-                                      bottom: BorderSide(
-                                        color: ColorUtility.color999999
-                                            .withValues(alpha: 0.25),
-                                        width: 1.0,
-                                      ),
-                                      top: BorderSide(
-                                        color: ColorUtility.color999999
-                                            .withValues(alpha: 0.25),
-                                        width: 1.0,
-                                      ),
-                                    )),
-                                child: Text(
-                                  "Transfer History",
-                                  textAlign: TextAlign.center,
-                                  style: StyleUtility.ts16white400SoroFBF8FF,
-                                ),
-                              ),
+                              // Container(
+                              //   width: getWidth(),
+                              //   padding: EdgeInsets.all(8.sp),
+                              //   decoration: BoxDecoration(
+                              //       border: Border(
+                              //         bottom: BorderSide(
+                              //           color: ColorUtility.color999999
+                              //               .withValues(alpha: 0.25),
+                              //           width: 1.0,
+                              //         ),
+                              //         top: BorderSide(
+                              //           color: ColorUtility.color999999
+                              //               .withValues(alpha: 0.25),
+                              //           width: 1.0,
+                              //         ),
+                              //       )),
+                              //   child: Text(
+                              //     "Transfer History",
+                              //     textAlign: TextAlign.center,
+                              //     style: StyleUtility.ts16white400SoroFBF8FF,
+                              //   ),
+                              // ),
                               BusinessTransferListView(controller: controller),
 
 

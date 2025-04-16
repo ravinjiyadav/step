@@ -2,14 +2,16 @@ import 'package:get/get.dart';
 import 'package:intl/intl.dart';
 import 'package:step_app/logger/app_logger.dart';
 import 'package:step_app/models/my_subscription_plan.dart';
-import 'package:step_app/models/my_transaction_history.dart';
 import 'package:step_app/networking/api_end_point.dart';
 import 'package:step_app/networking/api_service.dart';
+import 'package:step_app/networking/repository/nft_box_repository.dart';
 import 'package:step_app/user_controller/user_controller.dart';
 import 'package:step_app/utilities/app_notifier.dart';
 import 'package:step_app/utilities/app_strings.dart';
 import 'package:step_app/utilities/const_funtions.dart';
 import 'package:step_app/utilities/enum.dart';
+
+import 'box_detail_model.dart';
 
 class SubscriptionController extends GetxController {
   RxBool isLoading = false.obs;
@@ -18,13 +20,12 @@ class SubscriptionController extends GetxController {
   void onInit() {
     super.onInit();
     getReferralHistoryListApi();
+    getNftBoxDetails();
   }
 
   // ------------ user purchesh plan list --------------
   RxList<MyplanSubscription> myPlanSubscriptionModelList =
       <MyplanSubscription>[].obs;
-  RxList<MyTransactionHistory> myTransactionHistoryList =
-      <MyTransactionHistory>[].obs;
 
   Future<void> getReferralHistoryListApi() async {
     isLoading.value = true;
@@ -32,23 +33,16 @@ class SubscriptionController extends GetxController {
     final Map res = await ApiService.userpurchasedplan();
 
     List<MyplanSubscription> myPlanSubscriptionModelList = [];
-    List<MyTransactionHistory> myTransactionHistoryList = [];
 
     if (res["success"]) {
       final List data = res["data"]["myplan"] ?? [];
-      final List data1 = res["data"]["history"] ?? [];
 
       for (Map d in data) {
         myPlanSubscriptionModelList.add(MyplanSubscription.fromMap(d));
       }
-
-      for (Map d in data1) {
-        myTransactionHistoryList.add(MyTransactionHistory.fromMap(d));
-      }
     }
 
     this.myPlanSubscriptionModelList.assignAll(myPlanSubscriptionModelList);
-    this.myTransactionHistoryList.assignAll(myTransactionHistoryList);
 
     isLoading.value = false;
   }
@@ -94,51 +88,7 @@ class SubscriptionController extends GetxController {
   Future<void> claimBtnClick(MyplanSubscription mySubscriptionModel) async {
     // CommonMethod.showSuccessToast(msg: "Coming Soon", isSuccess: true);
     AppNotifier.showSuccessSnackBar(message: AppStrings.toastComingSoon);
-
-    // isLoading1.value = true;
-
-    // final UserController userController = Get.find();
-
-    // if (mySubscriptionModel.mintClaimCondition == MintClaimCondition.mint0) {
-    //   // btn name --- Claim / disable
-    //   CommonMethod.showSuccessToast(msg: "Coming Soon", isSuccess: false);
-    // } else if (mySubscriptionModel.mintClaimCondition ==
-    //     MintClaimCondition.mint1claim0) {
-    //   // btn name --- Claim /enable
-
-    //   String subscriptionUrl =
-    //       '${DioAPI.subsciptionClaimBaseUrlUnMinted}{"id":${userController.userData.value.userId},"email":"${userController.userData.value.email}","bnb_address":"${userController.userData.value.bnbAddress}","authToken":"${userController.userData.value.jwtToken}"}&nftId=${mySubscriptionModel.uniqueId}';
-
-    //   launchUrlMetamask(subscriptionUrl);
-    // } else if (mySubscriptionModel.mintClaimCondition ==
-    //     MintClaimCondition.mint1claim1) {
-    //   // btn name --- View Claim Trx /enable
-
-    //   launchUrlMetamask(mySubscriptionModel.claimedTrxHash);
-    // }
-    // isLoading1.value = false;
   }
-
-  // Future<void> claimBtnClick(MyplanSubscription mySubscriptionModel) async {
-  //   isLoading1.value = true;
-  //   if (mySubscriptionModel.isminted == 0) {
-  //     final UserController userController = Get.find();
-
-  //     String subscriptionUrl =
-  //         '${DioAPI.subsciptionClaimBaseUrlUnMinted}{"id":${userController.userData.value.userId},"email":"${userController.userData.value.email}","bnb_address":"${userController.userData.value.bnbAddress}","authToken":"${userController.userData.value.jwtToken}"}&nftId=${mySubscriptionModel.uniqueId}';
-
-  //     await launchUrlMetamask(subscriptionUrl);
-  //   } else if (mySubscriptionModel.isminted == 1) {
-  //     String subscriptionUrl1 =
-  //         "${DioAPI.subsciptionClaimBaseUrlMinted}${mySubscriptionModel.trxHash}";
-
-  //     await launchUrlBrowser(subscriptionUrl1);
-  //   }
-  //   getReferralHistoryListApi();
-  //   isLoading1.value = false;
-  // }
-
-  // ------------------- View Trx Btn ------------------
 
   int getRemainingDays(String date) {
     if (date != "") {
@@ -165,12 +115,37 @@ class SubscriptionController extends GetxController {
     return 0;
   }
 
+  Rx<Data> nftDetails = Data().obs;
+
+  RxBool isLoadingBox = false.obs;
+
+  Future<void> getNftBoxDetails() async {
+    isLoadingBox.value = true;
+
+    try {
+      await NftBoxRepository.getBoxDetails().then((value) async {
+        if (value.success == true && value.data != null) {
+          nftDetails.value = value.data!;
+        } else {
+          AppLogger.logD(value.msg ?? "");
+        }
+        isLoadingBox.value = false;
+      }).onError((error, stackTrace) async {
+        AppLogger.logD(error.toString());
+        isLoadingBox.value = false;
+      });
+    } catch (e) {
+      AppLogger.logD("Error: $e");
+    } finally {
+      isLoadingBox.value = false;
+    }
+  }
+
   @override
   void dispose() {
     super.dispose();
     isLoading.close();
     isLoading1.close();
     myPlanSubscriptionModelList.close();
-    myTransactionHistoryList.close();
   }
 }

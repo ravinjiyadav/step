@@ -127,7 +127,7 @@ class StakeView extends StatelessWidget {
                                   height: 20.h,
                                   alignment: Alignment.center,
                                   padding: EdgeInsets.all(4.0),
-                                  margin: EdgeInsets.all(8.0),
+                                  margin: EdgeInsets.all(8.w),
                                   decoration: BoxDecoration(
                                     borderRadius: BorderRadius.circular(4.0),
                                     color: ColorUtility.colorFBF8FF,

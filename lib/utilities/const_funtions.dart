@@ -217,7 +217,7 @@ String getFormattedText(String fullText) {
   }
 }
 
-Widget getAddreeLast4digitWidget(String fullText) {
+Widget getAddreeLast4digitWidget(String fullText, {bool? gradienText}) {
   String address = "";
   if (fullText.length >= 8) {
     String firstFour = fullText.substring(0, 4);
@@ -226,26 +226,32 @@ Widget getAddreeLast4digitWidget(String fullText) {
   }
   return Row(
     children: [
-      GradientText(
-        address,
-        style: StyleUtility.ts14white400Soro,
-        gradient: LinearGradient(colors: [
-          Color(0xFF53CFD2),
-          Color(0xFFC8219C),
-          Color(0xFF5C65E1),
-        ]),
-      ),
+      gradienText == true
+          ? GradientText(
+              address,
+              style: StyleUtility.ts14white400Soro,
+              gradient: LinearGradient(colors: [
+                Color(0xFF53CFD2),
+                Color(0xFFC8219C),
+                Color(0xFF5C65E1),
+              ]),
+            )
+          : Text(
+              address,
+              style: StyleUtility.soraRegularFFFFFTextStyle
+                  .copyWith(fontSize: 12.sp),
+            ),
       sizedboxWidth(3),
       GestureDetector(
           onTap: () async {
             await Clipboard.setData(ClipboardData(text: fullText));
             AppNotifier.showSuccessSnackBar(message: "Copied $fullText");
           },
-          child: Icon(
-            Icons.copy,
-            size: 18.sp,
-            color: ColorUtility.color5C65E1,
-          ))
+          child: Icon(Icons.copy,
+              size: 16.sp,
+              color: gradienText == true
+                  ? ColorUtility.color5C65E1
+                  : ColorUtility.colorFFFFF))
     ],
   );
 }

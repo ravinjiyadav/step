@@ -31,7 +31,8 @@ Widget generateTicketFormWidget(TicketRaiseController controller) {
       padding: const EdgeInsets.only(right: 8.0, left: 8.0),
       decoration: BoxDecoration(
           borderRadius: BorderRadius.circular(8.0),
-          gradient: LinearGradient(colors: ColorUtility.borderButtonColor)),
+          // gradient: LinearGradient(colors: ColorUtility.borderButtonColor)
+          ),
       child: Form(
         key: controller.formKey,
         child: Column(
@@ -436,7 +437,7 @@ Widget videoUploadTicketWidget(TicketRaiseController controller) {
       sizedboxheight(10),
       Container(
         // height: 48,
-        padding: const EdgeInsets.all(8.0),
+        padding:  EdgeInsets.all(8.w),
         decoration: BoxDecoration(
             borderRadius: BorderRadius.circular(4.0),
             border: Border.all(color: Colors.white, width: 0.25)),

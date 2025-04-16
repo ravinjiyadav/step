@@ -12,8 +12,6 @@ import 'package:step_app/screens/drawer_menu/drawer_menu_screen/check_free_user_
 import 'package:step_app/screens/drawer_menu/community_reward/business_expiry/business_model.dart';
 import 'package:step_app/screens/drawer_menu/reward%20level/loyalty_program_detail/loyalty_program_detail_model.dart';
 import 'package:step_app/user_controller/user_controller.dart';
-import 'package:step_app/utilities/app_notifier.dart';
-import 'package:step_app/utilities/app_strings.dart';
 import 'package:step_app/utilities/enum.dart';
 import 'api_end_point.dart';
 
@@ -28,10 +26,9 @@ class ApiService {
     if (res.statusCode == 403 && isSessionExpire == false) {
       isSessionExpire = true;
 
-      // CommonMethod.showSuccessToast(
-      //     msg: "Session Expire code ${res.statusCode}", isSuccess: false);
-      AppNotifier.showErrorSnackBar(
-          message: "${AppStrings.toastSessionExpireCode} ${res.statusCode}");
+      // AppNotifier.showErrorSnackBar(
+      //     message: "${AppStrings.toastSessionExpireCode} ${res.statusCode}");
+
       _userController.userLogout('Session Expired', isfcmApiRun: false);
       await Future.delayed(Duration(seconds: 100));
       isSessionExpire = false;
@@ -269,18 +266,12 @@ class ApiService {
     return await getRequest(path);
   }
 
-
-
   static Future<Map> withdrawalhistory() async {
     const String path = "/withdrawalhistory";
     return await getRequest(path);
   }
 
 //new api
-
-
-
-
 
   //end
   static Future<Map> userweeklyMonthlystatistics(
@@ -487,6 +478,11 @@ class ApiService {
     String path = ApiEndPoint.businessExpiryList;
     return await ApiService.postRequest(path, perms: req)
         .then((value) => BusinessModel.fromJson(value));
+  }
+
+  static Future<Map> alertMessage() async {
+    String path = ApiEndPoint.alertMessageApi;
+    return await getRequest(path);
   }
 }
 

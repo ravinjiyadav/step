@@ -13,6 +13,8 @@ import 'package:step_app/bindings/forecast_bindings.dart';
 import 'package:step_app/bindings/login_binding.dart';
 import 'package:step_app/bindings/loyalty_program_detail_binding.dart';
 import 'package:step_app/bindings/community_reward_binding.dart';
+import 'package:step_app/bindings/nft_box_history_bindings.dart';
+import 'package:step_app/bindings/nft_detail_bindings.dart';
 import 'package:step_app/bindings/phone_verification_bindings.dart';
 import 'package:step_app/bindings/referral_system_bindings.dart';
 import 'package:step_app/bindings/nft_detail_binding.dart';
@@ -28,6 +30,7 @@ import 'package:step_app/bindings/transfer_bindings.dart';
 import 'package:step_app/bindings/vesting_transfer_amount_bindings.dart';
 import 'package:step_app/bindings/staking_bindings.dart';
 import 'package:step_app/bindings/wallet_binding.dart';
+import 'package:step_app/bindings/warning_message_bindings.dart';
 import 'package:step_app/bindings/webview_buinding.dart';
 import 'package:step_app/bindings/withdraw_bindings.dart';
 import 'package:step_app/models/matching_bonus_model.dart';
@@ -40,8 +43,12 @@ import 'package:step_app/screens/auth/signup/screens/signup_email_otp_screen.dar
 import 'package:step_app/screens/auth/signup/screens/signup_email_screen.dart';
 import 'package:step_app/screens/auth/signup/screens/signup_mobile_otp_screen.dart';
 import 'package:step_app/screens/auth/signup/screens/signup_mobile_screen.dart';
+import 'package:step_app/screens/auth/splash/initial_splash_screen.dart';
+import 'package:step_app/screens/auth/warning_screen/warning_message_screen.dart';
 import 'package:step_app/screens/bottomNavigation/bottom_navigation.dart';
 import 'package:step_app/screens/bottomNavigation/leaderboard/leaderboard_screen.dart';
+import 'package:step_app/screens/bottomNavigation/nft_box_detail/nft_box_detail_screen.dart';
+import 'package:step_app/screens/bottomNavigation/nft_box_history/nft_box_history_screen.dart';
 import 'package:step_app/screens/bottomNavigation/notification/details/notofication_detail_screen.dart';
 import 'package:step_app/screens/bottomNavigation/notification/list/notification_list_binding.dart';
 import 'package:step_app/screens/bottomNavigation/notification/list/notification_list_screen.dart';
@@ -87,10 +94,17 @@ import '../screens/drawer_menu/stepRewardHistory/step_reward_history_screen.dart
 class Routes {
   static final List<GetPage<dynamic>> getPages = [
     GetPage(
-      name: RouteName.splashScreen,
-      page: () => SplashScreen(),
+        name: RouteName.splashScreen,
+        page: () => SplashScreen(),
+        popGesture: true,
+        binding: SplashBinding(),
+        showCupertinoParallax: true,
+        transition: Transition.noTransition),
+
+    GetPage(
+      name: RouteName.initialSplashScreen,
+      page: () => InitialSplashScreen(),
       popGesture: true,
-      binding: SplashBinding(),
       showCupertinoParallax: true,
     ),
 
@@ -124,6 +138,15 @@ class Routes {
       binding: WebViewBinding(PageType.termConditionSignupWebViewScreen),
       showCupertinoParallax: true,
     ),
+
+    GetPage(
+      name: RouteName.termConditionNftBoxScreen,
+      page: () => WebViewScreen(),
+      popGesture: true,
+      binding: WebViewBinding(PageType.termConditionNftBoxScreen),
+      showCupertinoParallax: true,
+    ),
+
     GetPage(
       name: RouteName.termConditionWebViewScreen,
       page: () => WebViewScreen(),
@@ -243,7 +266,6 @@ class Routes {
       showCupertinoParallax: true,
     ),
 
-
     GetPage(
       name: RouteName.stepRewardHistory,
       page: () => StepRewardHistoryScreen(),
@@ -319,6 +341,8 @@ class Routes {
     ),
 
     // phase 2
+
+
     GetPage(
       name: RouteName.loginScreen,
       page: () => LoginScreen(),
@@ -446,10 +470,28 @@ class Routes {
         page: () => TransferScreen(),
         popGesture: true,
         binding: TransferBindings()),
+
+    GetPage(
+        name: RouteName.nftboxDetailScreen,
+        page: () => NftBoxDetailScreen(),
+        popGesture: true,
+        binding: NftDetailBindings()),
+    GetPage(
+        name: RouteName.nftboxHistoryScreen,
+        page: () => NftBoxHistoryScreen(),
+        popGesture: true,
+        binding: NftBoxHistoryBindings()),
+    GetPage(
+        name: RouteName.warningMessageScreen,
+        page: () => WarningMessageScreen(),
+        popGesture: true,
+        binding: WarningMessageBindings()),
   ];
 
   static Future<void> splashScreen() async {
-    return await Get.toNamed(RouteName.splashScreen);
+    return await Get.offNamed(
+      RouteName.splashScreen,
+    );
   }
 
   static Future<void> selectCountryScreen() async {
@@ -500,6 +542,10 @@ class Routes {
 
   static Future<void> termConditionSignupWebViewScreen() async {
     return await Get.toNamed(RouteName.termConditionSignupWebViewScreen);
+  }
+
+  static Future<void> termConditionNftBoxScreen() async {
+    return await Get.toNamed(RouteName.termConditionNftBoxScreen);
   }
 
   static Future<void> termConditionWebViewScreen() async {
@@ -694,7 +740,21 @@ class Routes {
   static Future<void> stakingScreen() async {
     return await Get.toNamed(RouteName.stakingScreen);
   }
+
   static Future<void> transferScreen() async {
     return await Get.toNamed(RouteName.transferScreen);
+  }
+
+  static Future<void> nftboxDetailScreen(int amount) async {
+    return await Get.toNamed(RouteName.nftboxDetailScreen,
+        arguments: {"amount": amount});
+  }
+
+  static Future<void> nftboxHistoryScreen() async {
+    return await Get.toNamed(RouteName.nftboxHistoryScreen);
+  }
+
+  static Future<void> warningMessageScreen() async {
+    return await Get.offNamed(RouteName.warningMessageScreen);
   }
 }

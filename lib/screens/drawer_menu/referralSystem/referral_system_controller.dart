@@ -21,6 +21,7 @@ class ReferralSystemController extends GetxController {
   }
 
   RxString directRefers = "".obs;
+  RxString rank = "".obs;
   RxnNum teamIncome = RxnNum(0);
   RxString referralLink = "".obs;
   RxString referralCode = "".obs;
@@ -45,6 +46,7 @@ class ReferralSystemController extends GetxController {
     if (res["success"]) {
       final List data = res["data"]["history"] ?? [];
       directRefers.value = res["data"]["statistics"]["referral"].toString();
+      rank.value = res["data"]["statistics"]["user_rank"].toString();
 
       for (Map d in data) {
         ReferralHistoryModel referralHistoryModel =

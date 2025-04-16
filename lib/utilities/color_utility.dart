@@ -8,10 +8,19 @@ class ColorUtility {
     ColorUtility.color5C65E1,
     ColorUtility.colorC8219C,
   ];
+
+  // static List<Color> circleGradientColor = [
+  //   ColorUtility.color53CFD2.withValues(alpha: 1.0),
+  //   ColorUtility.color5C65E1.withValues(alpha: 0.7),
+  //   ColorUtility.colorC8219C.withValues(alpha: 0.3),
+  // ];
+
   static List<Color> circleGradientColor = [
-    ColorUtility.color53CFD2.withValues(alpha: 1.0),
-    ColorUtility.color5C65E1.withValues(alpha: 0.7),
-    ColorUtility.colorC8219C.withValues(alpha: 0.3),
+    // ColorUtility.color53CFD2.withValues(alpha: 1.0),
+    // ColorUtility.color5C65E1.withValues(alpha: 0.7),
+    // ColorUtility.colorC8219C.withValues(alpha: 0.3),
+    ColorUtility.color56E3FF.withValues(alpha: 0.9),
+    ColorUtility.colorC8219C,
   ];
 
   static List<Color> blueGradientColorDisable = [
@@ -62,6 +71,16 @@ class ColorUtility {
     ColorUtility.color5C65E1.withValues(alpha: 0.80),
     ColorUtility.colorC8219C.withValues(alpha: 0.80),
   ];
+  static List<Color> gardientWarningBgColor = [
+    ColorUtility.color1B4245.withValues(alpha: 0.50),
+    ColorUtility.color1F254E.withValues(alpha: 0.50),
+    ColorUtility.color400B33.withValues(alpha: 0.50),
+  ];
+  static List<Color> gardientWarningBgColorWithOPacity = [
+    ColorUtility.color1B4245.withValues(alpha: 0.50),
+    ColorUtility.color1F254E.withValues(alpha: 0.50),
+    ColorUtility.color400B33.withValues(alpha: 0.50),
+  ];
 
   ///////////////Phase 2
   static List<Color> twoGradientColor = [
@@ -76,6 +95,24 @@ class ColorUtility {
   static List<Color> gradientColorStakingInner = [
     ColorUtility.color5E55E4,
     ColorUtility.color80DADE,
+  ];
+
+//////////////////////Phase 3.0
+  static const List<Color> pinkNewGradientColor = [
+    ColorUtility.color41D2FF,
+    ColorUtility.color7E42FF,
+    ColorUtility.colorDD3FFF,
+  ];
+  static List<Color> flChartGradientColor = [
+    ColorUtility.colorDD3FFF.withValues(alpha: 0.50),
+    ColorUtility.color56E3FF.withValues(alpha: 0.50),
+    // ColorUtility.colorDD3FFF,
+    // ColorUtility.color56E3FF,
+  ];
+
+  static List<Color> disableNewGradientColor = [
+    ColorUtility.color5383D2.withValues(alpha: 0.10),
+    ColorUtility.color5383D2.withValues(alpha: 0.10),
   ];
 
   static const Color bgColor = Color(0xFF0E0E0F);
@@ -117,6 +154,38 @@ class ColorUtility {
   static const Color color304A59 = Color(0xFF304A59);
   static const Color color35365A = Color(0xFF35365A);
   static const Color color472E5F = Color(0xFF472E5F);
+  static const Color color0E0E0F = Color(0xFF0E0E0F);
+  static const Color color434343 = Color(0xFF434343);
+
+//////////////////Phase 3
+  static const Color color41D2FF = Color(0xFF41D2FF);
+  static const Color color7E42FF = Color(0xFF7E42FF);
+  static const Color colorDD3FFF = Color(0xFFDD3FFF);
+  static const Color color5383D2 = Color(0xFF5383D2);
+  static const Color color181818 = Color(0xFF181818);
+  static const Color color2E2E2E = Color(0xFF2E2E2E);
+  static const Color color28303f = Color(0xFF28303f);
+  static const Color colorD3D3AF = Color(0xFFD3D3AF);
+  static const Color color252526 = Color(0xFF252526);
+  static const Color colorB32FFF = Color(0xFFB32FFF);
+  static const Color color00FF26 = Color(0xFF00FF26);
+  static const Color color6B6B6B = Color(0xFF6B6B6B);
+  static const Color color006810 = Color(0xFF006810);
+  static const Color color050505 = Color(0xFF050505);
+  static const Color colorF44336 = Color(0xFFF44336);
+  static const Color color20BF55 = Color(0xFF20BF55);
+  static const Color color41A2AA = Color(0xFF41A2AA);
+  static const Color color410B34 = Color(0xFF410B34);
+  static const Color color1B1B1B = Color(0xFF1B1B1B);
+  static const Color color595959 = Color(0xFF595959);
+  static const Color color252525 = Color(0xFF252525);
+  static const Color colorC23BA4 = Color(0xFFC23BA4);
+
+  static const Color color1B4245 = Color(0xFF1B4245);
+  static const Color color1F254E = Color(0xFF1F254E);
+  static const Color color400B33 = Color(0xFF400B33);
+  static const Color color565656 = Color(0xFF565656);
+  static const Color colorD2D2D2 = Color(0xFFD2D2D2);
 
   static Color borderColor = Colors.grey.withValues(alpha: 0.5);
 
@@ -129,3 +198,10 @@ Gradient gradient =
     const LinearGradient(colors: ColorUtility.blueGradientColor);
 
 Gradient gradient1 = LinearGradient(colors: ColorUtility.borderButtonColor);
+
+///////// Common Latest pink Gradient Color
+Gradient pinkGradient =
+    const LinearGradient(colors: ColorUtility.pinkNewGradientColor);
+
+Gradient disableGradient =
+    LinearGradient(colors: ColorUtility.disableNewGradientColor);

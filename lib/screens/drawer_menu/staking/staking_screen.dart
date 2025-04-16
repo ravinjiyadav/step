@@ -22,13 +22,11 @@ class StakingScreen extends StatefulWidget {
 class _StakingScreenState extends State<StakingScreen> {
   final StakingController controller = Get.find();
 
-
   @override
   void initState() {
     super.initState();
     controller.getStakingListApi();
     controller.fetchStakingHistory();
-
   }
 
   @override
@@ -59,7 +57,8 @@ class _StakingScreenState extends State<StakingScreen> {
                             }
                             if (!controller.isLoadingHistory.value &&
                                 controller.historyList.isEmpty) {
-                              return noDataFound(topPadding: 20.h);
+                             // return noDataFound(topPadding: 20.h);
+                              return SizedBox();
                             }
                             return NotificationListener<ScrollNotification>(
                                 onNotification:
@@ -115,9 +114,14 @@ class _StakingScreenState extends State<StakingScreen> {
                                         return Container(
                                           margin: EdgeInsets.only(top: 20.0),
                                           decoration: BoxDecoration(
-                                            color: ColorUtility.color151515,
+                                            // color: ColorUtility.color151515,
+                                            color: ColorUtility.color050505
+                                                .withValues(alpha: 0.10),
+                                            border: Border.all(
+                                                color: ColorUtility.color999999,
+                                                width: 0.5),
                                             borderRadius:
-                                                BorderRadius.circular(8.0),
+                                                BorderRadius.circular(12.0),
                                           ),
                                           child: Column(
                                             children: [
@@ -128,17 +132,52 @@ class _StakingScreenState extends State<StakingScreen> {
                                                 ),
                                                 alignment: Alignment.center,
                                                 decoration: BoxDecoration(
-                                                    borderRadius:
-                                                        BorderRadius.only(
-                                                      topRight:
-                                                          Radius.circular(8.w),
-                                                      topLeft:
-                                                          Radius.circular(8.w),
+                                                  color: ColorUtility
+                                                      .color5383D2
+                                                      .withValues(alpha: 0.20),
+                                                  borderRadius:
+                                                      BorderRadius.only(
+                                                    topRight:
+                                                        Radius.circular(12.w),
+                                                    topLeft:
+                                                        Radius.circular(12.w),
+                                                  ),
+                                                  // gradient: LinearGradient(
+                                                  //     colors: ColorUtility
+                                                  //         .borderColor30opacity)a
+                                                ),
+                                                child: Row(
+                                                  // mainAxisAlignment:
+                                                  //     MainAxisAlignment
+                                                  //         .spaceBetween,
+                                                  children: [
+                                                    Text(
+                                                      "Type",
+                                                      style: StyleUtility
+                                                          .soraRegular999999TextStyle
+                                                          .copyWith(
+                                                              fontSize:
+                                                                  TextSizeUtility
+                                                                      .textSize10
+                                                                      .sp),
                                                     ),
-                                                    gradient: LinearGradient(
-                                                        colors: ColorUtility
-                                                            .borderColor30opacity)),
-
+                                                    SizedBox(
+                                                      width: 7.w,
+                                                    ),
+                                                    Text(
+                                                      "Stake",
+                                                      style: StyleUtility
+                                                          .soraRegular2F3034TextStyle
+                                                          .copyWith(
+                                                              color: ColorUtility
+                                                                  .colorFBF8FF,
+                                                              fontSize:
+                                                                  TextSizeUtility
+                                                                      .textSize12
+                                                                      .sp),
+                                                    ),
+                                                  ],
+                                                ),
                                               ),
                                               Padding(
                                                 padding: EdgeInsets.all(8.w),
@@ -189,7 +228,7 @@ class _StakingScreenState extends State<StakingScreen> {
                                                                     .center,
                                                             children: [
                                                               Text(
-                                                                "Stake Amount",
+                                                                "Released Amount",
                                                                 style: StyleUtility
                                                                     .soraRegular999999TextStyle
                                                                     .copyWith(
@@ -202,7 +241,7 @@ class _StakingScreenState extends State<StakingScreen> {
                                                               ),
                                                               Text(
                                                                 // "${data.amount ?? 0} MNT",
-                                                                "${data.stakeAmount ?? ""} MNT",
+                                                                "${data.releaseAmount ?? ""} MNT",
                                                                 style: StyleUtility
                                                                     .soraRegular999999TextStyle
                                                                     .copyWith(
@@ -291,46 +330,48 @@ class _StakingScreenState extends State<StakingScreen> {
                                                         SizedBox(
                                                           width: 5.w,
                                                         ),
-                                                        Expanded(
-                                                          child: Column(
-                                                            crossAxisAlignment:
-                                                                CrossAxisAlignment
-                                                                    .center,
-                                                            children: [
-                                                              Text(
-                                                                "Released Amount",
-                                                                style: StyleUtility
-                                                                    .soraRegular999999TextStyle
-                                                                    .copyWith(
-                                                                        fontSize: TextSizeUtility
-                                                                            .textSize10
-                                                                            .sp),
-                                                              ),
-                                                              SizedBox(
-                                                                height: 7.h,
-                                                              ),
-                                                              Text(
-                                                                "${data.releaseAmount} MNT",
-                                                                style: StyleUtility
-                                                                    .soraRegular999999TextStyle
-                                                                    .copyWith(
-                                                                        color: ColorUtility
-                                                                            .colorFBF8FF,
-                                                                        fontSize: TextSizeUtility
-                                                                            .textSize12
-                                                                            .sp),
-                                                              )
-                                                            ],
-                                                          ),
-                                                        ),
-                                                        SizedBox(
-                                                          width: 5.w,
+                                                        Column(
+                                                          crossAxisAlignment:
+                                                              CrossAxisAlignment
+                                                                  .start,
+                                                          children: [
+                                                            Text(
+                                                              "Stake Amount",
+                                                              style: StyleUtility
+                                                                  .soraRegular999999TextStyle
+                                                                  .copyWith(
+                                                                      fontSize: TextSizeUtility
+                                                                          .textSize10
+                                                                          .sp),
+                                                            ),
+                                                            SizedBox(
+                                                              height: 7.h,
+                                                            ),
+                                                            Text(
+                                                              "${data.stakeAmount} MNT",
+                                                              style: StyleUtility
+                                                                  .soraRegular999999TextStyle
+                                                                  .copyWith(
+                                                                      color: ColorUtility
+                                                                          .colorFBF8FF,
+                                                                      fontSize: TextSizeUtility
+                                                                          .textSize12
+                                                                          .sp),
+                                                            )
+                                                          ],
                                                         ),
                                                         CustomButton(
-                                                          fontsize: TextSizeUtility.textSize14.sp,
+                                                          fontsize:
+                                                              TextSizeUtility
+                                                                  .textSize14
+                                                                  .sp,
                                                           buttonText: "Claim",
-                                                          buttonType: data.claim == 0
-                                                              ? ButtonType.disableType: null,
+                                                          buttonType: data
+                                                                      .claim ==
+                                                                  0
+                                                              ? ButtonType
+                                                                  .disableType
+                                                              : null,
                                                           width: 100.w,
                                                           height: 35.h,
                                                           onTap: data.claim == 0

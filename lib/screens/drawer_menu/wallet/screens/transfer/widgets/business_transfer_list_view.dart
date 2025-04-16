@@ -3,6 +3,7 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get_state_manager/src/rx_flutter/rx_obx_widget.dart';
 import 'package:step_app/screens/drawer_menu/wallet/screens/transfer/transfer_controller.dart';
 import 'package:step_app/utilities/color_utility.dart';
+import 'package:step_app/utilities/const_funtions.dart';
 import 'package:step_app/utilities/style_utility.dart';
 import 'package:step_app/utilities/text_size_utility.dart';
 import 'package:step_app/widgets/no_data_found.dart';
@@ -17,121 +18,151 @@ class BusinessTransferListView extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Obx(() {
-      if (controller.isLoading.value && controller.walletHistoryList.isEmpty) {
+      if (controller.isLoadingHistory.value && controller.walletHistoryList.isEmpty) {
         return SizedBox(height: 200, child: circleProgressIndCustom());
       }
 
-      if (!controller.isLoading.value && controller.walletHistoryList.isEmpty) {
-        return noDataFound(topPadding: 20.h);
+      if (!controller.isLoadingHistory.value && controller.walletHistoryList.isEmpty) {
+       // return noDataFound(topPadding: 20.h);
+        return SizedBox();
       }
 
-      return ListView.builder(
-        shrinkWrap: true,
-        physics: NeverScrollableScrollPhysics(),
-        itemCount: controller.walletHistoryList.length +
-            (controller.hasMore.value ? 1 : 0),
-        itemBuilder: (context, index) {
-          if (index == controller.walletHistoryList.length &&
-              controller.walletHistoryList.isNotEmpty) {
-            return SizedBox(height: 200, child: circleProgressIndCustom());
-          }
-
-          History data = controller.walletHistoryList[index];
-
-          return Container(
-            margin: EdgeInsets.only(top: 20.0),
+      return Column(
+        children: [
+          Container(
+            width: getWidth(),
+            padding: EdgeInsets.all(8.sp),
             decoration: BoxDecoration(
-              color: ColorUtility.color151515,
-              borderRadius: BorderRadius.circular(8.0),
+                border: Border(
+                  bottom: BorderSide(
+                    color: ColorUtility.color999999
+                        .withValues(alpha: 0.25),
+                    width: 1.0,
+                  ),
+                  top: BorderSide(
+                    color: ColorUtility.color999999
+                        .withValues(alpha: 0.25),
+                    width: 1.0,
+                  ),
+                )),
+            child: Text(
+              "Transfer History",
+              textAlign: TextAlign.center,
+              style: StyleUtility.ts16white400SoroFBF8FF,
             ),
-            child: Column(
-              children: [
-                Container(
-                  height: 24.h,
-                  padding: EdgeInsets.symmetric(
-                    horizontal: 10.w,
-                  ),
-                  alignment: Alignment.center,
-                  decoration: BoxDecoration(
-                      borderRadius: BorderRadius.only(
-                        topRight: Radius.circular(8.w),
-                        topLeft: Radius.circular(8.w),
-                      ),
-                      gradient: LinearGradient(
-                          colors: ColorUtility.borderColor30opacity)),
-                  child: Row(
-                    children: [
-                      Text(
-                        "Type ",
-                        style: StyleUtility.soraRegular999999TextStyle
-                            .copyWith(fontSize: TextSizeUtility.textSize10.sp),
-                      ),
-                      SizedBox(
-                        width: 7.w,
-                      ),
-                      Text(
-                        "Transfer",
-                        style: StyleUtility.soraRegular2F3034TextStyle.copyWith(
-                            color: ColorUtility.colorFBF8FF,
-                            fontSize: TextSizeUtility.textSize10.sp),
-                      )
-                    ],
-                  ),
+          ),
+
+          ListView.builder(
+            shrinkWrap: true,
+            physics: NeverScrollableScrollPhysics(),
+            itemCount: controller.walletHistoryList.length +
+                (controller.hasMore.value ? 1 : 0),
+            itemBuilder: (context, index) {
+              if (index == controller.walletHistoryList.length &&
+                  controller.walletHistoryList.isNotEmpty) {
+                return SizedBox(height: 200, child: circleProgressIndCustom());
+              }
+
+              History data = controller.walletHistoryList[index];
+
+              return Container(
+                margin: EdgeInsets.only(top: 20.0),
+                decoration: BoxDecoration(
+                  color: ColorUtility.color050505,
+                  border: Border.all(
+                      color: ColorUtility.color999999.withValues(alpha: 0.5)),
+                  borderRadius: BorderRadius.circular(8.0),
                 ),
-                Padding(
-                  padding: EdgeInsets.only(right: 8.w, bottom: 8.w, left: 8.w),
-                  child: Row(
-                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                    children: [
-                      Column(
-                        crossAxisAlignment: CrossAxisAlignment.start,
+                child: Column(
+                  children: [
+                    Container(
+                      height: 24.h,
+                      padding: EdgeInsets.symmetric(
+                        horizontal: 10.w,
+                      ),
+                      alignment: Alignment.center,
+                      decoration: BoxDecoration(
+                        color: ColorUtility.color5383D2.withValues(alpha: 0.20),
+                        borderRadius: BorderRadius.only(
+                          topRight: Radius.circular(8.w),
+                          topLeft: Radius.circular(8.w),
+                        ),
+                      ),
+                      child: Row(
                         children: [
                           Text(
-                            "Transfer Date",
+                            "Type ",
                             style: StyleUtility.soraRegular999999TextStyle
-                                .copyWith(
-                                    fontSize: TextSizeUtility.textSize10.sp),
+                                .copyWith(fontSize: TextSizeUtility.textSize10.sp),
                           ),
                           SizedBox(
-                            height: 2.h,
+                            width: 7.w,
                           ),
                           Text(
-                            data.transferDate ?? "",
-                            style: StyleUtility.soraRegular2F3034TextStyle
-                                .copyWith(
-                                    color: ColorUtility.colorFBF8FF,
-                                    fontSize: TextSizeUtility.textSize12.sp),
+                            "Transfer",
+                            style: StyleUtility.soraRegular2F3034TextStyle.copyWith(
+                                color: ColorUtility.colorFBF8FF,
+                                fontSize: TextSizeUtility.textSize10.sp),
+                          )
+                        ],
+                      ),
+                    ),
+                    Padding(
+                      padding: EdgeInsets.only(right: 8.w, bottom: 8.w, left: 8.w),
+                      child: Row(
+                        mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                        children: [
+                          Column(
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            children: [
+                              Text(
+                                "Transfer Date",
+                                style: StyleUtility.soraRegular999999TextStyle
+                                    .copyWith(
+                                        fontSize: TextSizeUtility.textSize10.sp),
+                              ),
+                              SizedBox(
+                                height: 2.h,
+                              ),
+                              Text(
+                                data.transferDate ?? "",
+                                style: StyleUtility.soraRegular2F3034TextStyle
+                                    .copyWith(
+                                        color: ColorUtility.colorFBF8FF,
+                                        fontSize: TextSizeUtility.textSize12.sp),
+                              ),
+                            ],
+                          ),
+                          Column(
+                            crossAxisAlignment: CrossAxisAlignment.end,
+                            children: [
+                              Text(
+                                "Amount",
+                                style: StyleUtility.soraRegular999999TextStyle
+                                    .copyWith(
+                                        fontSize: TextSizeUtility.textSize10.sp),
+                              ),
+                              SizedBox(
+                                height: 7.h,
+                              ),
+                              Text(
+                                "${data.transferAmount} MNT",
+                                style: StyleUtility.soraRegular2F3034TextStyle
+                                    .copyWith(
+                                        color: ColorUtility.colorFBF8FF,
+                                        fontSize: TextSizeUtility.textSize12.sp),
+                              ),
+                            ],
                           ),
                         ],
                       ),
-                      Column(
-                        crossAxisAlignment: CrossAxisAlignment.end,
-                        children: [
-                          Text(
-                            "Amount",
-                            style: StyleUtility.soraRegular999999TextStyle
-                                .copyWith(
-                                    fontSize: TextSizeUtility.textSize10.sp),
-                          ),
-                          SizedBox(
-                            height: 7.h,
-                          ),
-                          Text(
-                            "${data.transferAmount} MNT",
-                            style: StyleUtility.soraRegular2F3034TextStyle
-                                .copyWith(
-                                    color: ColorUtility.colorFBF8FF,
-                                    fontSize: TextSizeUtility.textSize12.sp),
-                          ),
-                        ],
-                      ),
-                    ],
-                  ),
+                    ),
+                  ],
                 ),
-              ],
-            ),
-          );
-        },
+              );
+            },
+          ),
+        ],
       );
     });
   }

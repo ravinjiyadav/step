@@ -266,6 +266,8 @@ class DashBoardScreenProvider extends ChangeNotifier {
     startWalkModel = StartWalkModel();
     startTime = DateTime.now();
 
+    await Future.delayed(Duration(seconds: 5));
+
     await ApiService.startWalkApi().then((value) {
       if (value.success == true) {
         startWalkModel = value;
@@ -281,6 +283,7 @@ class DashBoardScreenProvider extends ChangeNotifier {
       }
     }).onError((error, stackTrace) {
       notifyListeners();
+      onFailure.call("");
     });
 
     notifyListeners();
@@ -578,7 +581,7 @@ class DashBoardScreenProvider extends ChangeNotifier {
     AppLogger.logD("timeZoneOffset ${dateTime.timeZoneOffset.inMinutes}");
     AppLogger.logD("time1 $epochTime");
 
-    isLoading = true;
+   // isLoading = true;
     notifyListeners();
 
     VerifyUserTimeModel? verifyUserTimeModel;
@@ -612,13 +615,13 @@ class DashBoardScreenProvider extends ChangeNotifier {
                   "Your device country is not correct please correct it.");
         }
 
-        isLoading = false;
+      //  isLoading = false;
         notifyListeners();
       } else {
         //  showdialogApiError(value.msg ?? "");
       }
     }).onError((error, stackTrace) {
-      isLoading = false;
+     // isLoading = false;
 
       notifyListeners();
     });

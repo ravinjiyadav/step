@@ -11,6 +11,7 @@ import 'package:step_app/routes/app_routes.dart';
 import 'package:step_app/user_controller/user_controller.dart';
 import 'package:step_app/utilities/app_notifier.dart';
 import 'package:step_app/utilities/const_funtions.dart';
+import 'package:step_app/utilities/shared_preference.dart';
 import 'package:step_app/widgets/imagepicker/image_picker_controller.dart';
 import 'package:dio/dio.dart' as dio;
 import 'package:mime/mime.dart';
@@ -78,6 +79,7 @@ class EditProfileController extends GetxController {
   TextEditingController countryName = TextEditingController();
   TextEditingController mobileNumber = TextEditingController();
   TextEditingController referredBy = TextEditingController();
+  TextEditingController walletAddressField= TextEditingController();
 
   TextEditingController bioController = TextEditingController();
 
@@ -140,6 +142,10 @@ class EditProfileController extends GetxController {
     if (res["success"]) {
       // await CommonMethod.showSuccessToast(msg: res["msg"]);
       AppNotifier.showSuccessSnackBar(message: res["msg"]);
+
+      Preference.setFName(firstNameController.text);
+
+
       // await refreshPage();
 
       // if (oldEmail.value != emailController.text.trim()) {

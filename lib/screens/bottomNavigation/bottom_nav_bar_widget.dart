@@ -31,16 +31,13 @@ bottomNavBarPagewidget(BottomNavBarController controller) {
         currentIndex: controller.bottomNavBarCurrentIndex.value,
         items: [
           bottomNavBarItem(
-              controller.bottomNavBarCurrentIndex.value, 0, "Dashboard"),
+              controller.bottomNavBarCurrentIndex.value, 0, "Steps"),
           bottomNavBarItem(
               controller.bottomNavBarCurrentIndex.value, 1, "Activity"),
-          // bottomNavBarItem(
-          //     controller.bottomNavBarCurrentIndex.value, 2, "Leaderboard"),
-
+          bottomNavBarItem(controller.bottomNavBarCurrentIndex.value, 2,
+              deviceTypeIsIos() ? "Forecast" : "NFTs Box"),
           bottomNavBarItem(
-              controller.bottomNavBarCurrentIndex.value, 2, "Wallet"),
-          bottomNavBarItem(controller.bottomNavBarCurrentIndex.value, 3,
-              deviceTypeIsIos() ? "Forecast" : "Subscriptions")
+              controller.bottomNavBarCurrentIndex.value, 3, "Wallet"),
         ]),
   );
 }
@@ -69,12 +66,12 @@ String getBottomNavSelectedItemImage(int itemIndex) {
     case 1:
       return ImageUtility.selectActivityIcon;
     case 2:
-    //  return ImageUtility.selectLeaderboardIcon;
-      return ImageUtility.selectWalletIcon;
-    case 3:
       return deviceTypeIsIos()
           ? ImageUtility.b4ss
           : ImageUtility.selectNftPackageIcon;
+
+    case 3:
+      return ImageUtility.selectWalletIcon;
     default:
   }
   return "";
@@ -87,12 +84,12 @@ String getBottomNavUnSelectedItemImage(int itemIndex) {
     case 1:
       return ImageUtility.unselectActivityIcon;
     case 2:
-    //  return ImageUtility.unselectLeaderboardIcon;
-      return ImageUtility.unSelectWalletIcon;
-    case 3:
       return deviceTypeIsIos()
           ? ImageUtility.b4us
           : ImageUtility.unselectNftPackageIcon;
+    case 3:
+      return ImageUtility.unSelectWalletIcon;
+
     default:
   }
   return "";

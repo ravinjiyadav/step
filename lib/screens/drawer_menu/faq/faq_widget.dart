@@ -30,31 +30,29 @@ Widget faqWidget(FaqController controller) {
                             colors: ColorUtility.borderButtonColor)),
                     child: ClipRRect(
                       borderRadius: BorderRadius.circular(4.r),
-                      child: ExpansionTile(
-                        // backgroundColor: ColorUtility.bgColor,
-                        // collapsedBackgroundColor: ColorUtility.color0D0D0E,
-                        iconColor: Colors.white,
-                        collapsedIconColor: Colors.white,
-                        title: Text(
-                          data.question,
-                          style: StyleUtility.bottomTabTextStyle.copyWith(
-                              fontSize: TextSizeUtility.textSize14.sp,
-                              color: ColorUtility.colorFFFFF),
-                        ),
-                        children: <Widget>[
-                          // Divider(
-                          //   color: ColorUtility.colorFBF8FF .withValues(alpha:0.2),
-                          //   thickness: 0.7,
-                          // ),
-                          ListTile(
-                              title: Text(
-                            data.answere,
+                      child: Theme(
+                        data: Theme.of(context)
+                                .copyWith(dividerColor: Colors.transparent),
+                        child: ExpansionTile(
+                          iconColor: Colors.white,
+                          collapsedIconColor: Colors.white,
+                          title: Text(
+                            data.question,
                             style: StyleUtility.bottomTabTextStyle.copyWith(
-                                fontSize: TextSizeUtility.textSize12.sp,
-                                // height: 1.5,
+                                fontSize: TextSizeUtility.textSize14.sp,
                                 color: ColorUtility.colorFFFFF),
-                          )),
-                        ],
+                          ),
+                          children: <Widget>[
+                            ListTile(
+                                title: Text(
+                              data.answere,
+                              style: StyleUtility.bottomTabTextStyle.copyWith(
+                                  fontSize: TextSizeUtility.textSize12.sp,
+                                  // height: 1.5,
+                                  color: ColorUtility.colorFFFFF),
+                            )),
+                          ],
+                        ),
                       ),
                     ),
                   );

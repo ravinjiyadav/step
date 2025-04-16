@@ -20,6 +20,8 @@ class Preference {
   // static const String _lastWalkSync = "lastWalkSync";
   // static const String _startTime = "_startTime";
   static const String _10KStepSync = "10KStepSync";
+  static const String _showWarning = "showWarning";
+  static const String _fName = "_fName";
 
   static seWalkId(int value) async {
     _pref?.setInt(_walkId, value);
@@ -60,6 +62,23 @@ class Preference {
   static bool get10KStepSync() {
     return _pref?.getBool(_10KStepSync) ?? false;
   }
+
+  static setShowWarning(bool value) async {
+    _pref?.setBool(_showWarning, value);
+  }
+
+  static bool getShowWarning() {
+    return _pref?.getBool(_showWarning) ?? false;
+  }
+
+  static setFName(String value) async {
+    _pref?.setString(_fName, value);
+  }
+
+  static String getFName() {
+    return _pref?.getString(_fName) ?? "";
+  }
+
 
   clearSharedPreference() {
     _pref?.clear();

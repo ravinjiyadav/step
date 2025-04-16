@@ -28,7 +28,7 @@ class AppStrings {
   static const String buttonWithdraw = "Withdraw";
   static const String buttonTransfer = "Transfer";
   static const String buttonVerify = 'Verify';
-  static const String buttonConfirm = 'Confirm';
+  static const String buttonUpdateNow = 'Update Now';
   static const String buttonGetQRCode = 'Get QR Code';
   static const String buttonVerifyOTP = 'Verify OTP';
   static const String buttonDisagree = 'Disagree';

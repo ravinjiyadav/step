@@ -45,10 +45,12 @@ class SelectWalletWidget extends StatelessWidget {
                 children: [
                   Container(
                     height: 32.h,
-                    padding: EdgeInsets.all(8.w),
+                    padding: EdgeInsets.all(10.w),
                     decoration: BoxDecoration(
-                        shape: BoxShape.circle, color: ColorUtility.bgColor),
-                    child: Image.asset(ImageUtility.walletIcon),
+                        shape: BoxShape.circle,
+                        color:
+                            ColorUtility.color56E3FF.withValues(alpha: 0.10)),
+                    child: Image.asset(ImageUtility.walletNewIcon),
                   ),
                   SizedBox(
                     width: 15.w,

@@ -11,6 +11,7 @@ import 'package:step_app/utilities/common_method.dart';
 import 'package:step_app/utilities/const_funtions.dart';
 import 'package:step_app/utilities/image_utility.dart';
 import 'package:step_app/utilities/style_utility.dart';
+import 'package:step_app/utilities/text_size_utility.dart';
 import 'package:step_app/widgets/appbars/common_appbar.dart';
 import 'package:step_app/widgets/buttons/custom_button.dart';
 import 'package:step_app/widgets/textfield/phone_number_field.dart';
@@ -51,7 +52,27 @@ class _SignupMobileFieldScreenState extends State<SignupMobileFieldScreen> {
                                   width: 95.w,
                                   fit: BoxFit.fill,
                                 ),
-                                sizedboxheight(50.h),
+                                SizedBox(
+                                  height: 5.h,
+                                ),
+                                Padding(
+                                  padding:
+                                      EdgeInsets.symmetric(horizontal: 8.w),
+                                  child: Text(
+                                    "Transform Steps into\nStrength & Rewards",
+                                    style: StyleUtility
+                                        .soraRegularWhiteTextStyle
+                                        .copyWith(
+                                            fontSize:
+                                                TextSizeUtility.textSize16.sp,
+                                            color: ColorUtility.colorFFFFF
+                                                .withValues(alpha: 0.70)),
+                                    textAlign: TextAlign.center,
+                                  ),
+                                ),
+                                SizedBox(
+                                  height: 24.h,
+                                ),
                                 Text(
                                   "WhatsApp Verification",
                                   style: StyleUtility.ts24white600SoroFBF8FF,
@@ -79,7 +100,8 @@ class _SignupMobileFieldScreenState extends State<SignupMobileFieldScreen> {
                                         controller:
                                             controller.phoneNumberController,
                                         title: "Whatsapp Number",
-                                        hintText:AppStrings.hintEnterYourWhatsappNumber,
+                                        hintText: AppStrings
+                                            .hintEnterYourWhatsappNumber,
                                         initialCountryCode: 'IN',
                                         enabledBorderColor:
                                             ColorUtility.color202020,
@@ -253,8 +275,8 @@ class _SignupMobileFieldScreenState extends State<SignupMobileFieldScreen> {
                                             .phoneNumberController.text.length <
                                         6) {
                                       AppNotifier.showErrorSnackBar(
-                                          message:
-                                              AppStrings.toastPleaseFillRequiredField);
+                                          message: AppStrings
+                                              .toastPleaseFillRequiredField);
                                       CommonMethod.hideKeyBoard(Get.context!);
                                     } else {
                                       controller.phoneBtnClick();

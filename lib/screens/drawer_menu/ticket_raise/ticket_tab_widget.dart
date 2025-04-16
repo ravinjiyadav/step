@@ -13,7 +13,7 @@ Widget tabbarCustomTicket(TicketRaiseController controller) {
     child: Row(
       mainAxisAlignment: MainAxisAlignment.spaceBetween,
       children: [
-        tabWidgetTicket(controller, 0, 'Generate Ticket'),
+        tabWidgetTicket(controller, 0, 'Raise Ticket'),
         tabWidgetTicket(controller, 1, 'History')
       ],
     ),
@@ -30,7 +30,7 @@ Widget tabWidgetTicket(
     child: Container(
       width: getWidth(0.44),
       decoration: BoxDecoration(
-          gradient: isCurrentTab ? gradient : gradient1,
+          gradient: isCurrentTab ? gradient : disableGradient,
           color: isCurrentTab ? ColorUtility.whiteColor : ColorUtility.bgColor,
           borderRadius: borderRadiuscircular(4.r)),
       child: Center(

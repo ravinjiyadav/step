@@ -28,6 +28,7 @@ Widget nftDetailData(NFTDetailController controller) {
         borderRadius: BorderRadius.circular(12.w),
         gradient: LinearGradient(colors: ColorUtility.borderButtonColor)),
     child: Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         Container(
           width: getWidth(0.9),
@@ -165,6 +166,17 @@ Widget nftDetailData(NFTDetailController controller) {
             buyBtn(controller)
           ],
         ),
+       SizedBox(
+         height: 8.h,
+       ),
+        Text(
+          controller.packageData.value.priceFetchMessage,
+          style: StyleUtility.ts14white400Soro
+              .copyWith(color: ColorUtility.colorDBDBDB,
+            fontSize: TextSizeUtility.textSize12.sp
+          ),
+        ),
+
         sizedboxheight(20),
         commanDataContainer(
             "Type of NFT",
