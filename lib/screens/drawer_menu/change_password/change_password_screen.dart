@@ -3,8 +3,8 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
 import 'package:step_app/utilities/color_utility.dart';
 import 'package:step_app/utilities/style_utility.dart';
+import 'package:step_app/widgets/footer_gif_widget.dart';
 import '../../../../utilities/const_funtions.dart';
-import '../../../../utilities/image_utility.dart';
 import '../../../../utilities/text_size_utility.dart';
 import '../../../../widgets/appbars/common_appbar.dart';
 import '../../../../widgets/no_data_found.dart';
@@ -25,6 +25,7 @@ class ChangePasswordScreen extends StatelessWidget {
             centerTitle: false, isBackBtnShow: true),
         body: Stack(
           children: [
+            FooterGifWidget(),
             SingleChildScrollView(
               child: SizedBox(
                 height: heightwithoutAppbar(context),
@@ -37,16 +38,17 @@ class ChangePasswordScreen extends StatelessWidget {
                       width: getWidth(),
                       padding: EdgeInsets.symmetric(horizontal: 16.w),
                       decoration: BoxDecoration(
-                          borderRadius: BorderRadius.circular(16.r),
-                          image: decorationAssetImage(ImageUtility.signupBg)),
+                        borderRadius: BorderRadius.circular(16.r),
+                        // image: decorationAssetImage(ImageUtility.signupBg)
+                      ),
                       child: Form(
                         key: controller.formKey,
                         child: Column(
                           crossAxisAlignment: CrossAxisAlignment.center,
                           children: [
-                            sizedboxheight(20),
+                            // sizedboxheight(20),
                             loginHeaderTextChangePassword(),
-                            sizedboxheight(20),
+                            sizedboxheight(40.h),
                             passwordTextFieldChangePassword(controller),
                             sizedboxheight(5.h),
                             Text(
@@ -54,7 +56,7 @@ class ChangePasswordScreen extends StatelessWidget {
                               style: StyleUtility.soraRegular2F3034TextStyle
                                   .copyWith(
                                       color: ColorUtility.colorE8E8E8
-                                           .withValues(alpha:0.7)),
+                                          .withValues(alpha: 0.7)),
                             ),
                             sizedboxheight(16),
                             cnfPasswordTextFieldChangePassword(controller),
