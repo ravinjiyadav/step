@@ -35,10 +35,12 @@ class ImageUtility {
       'assets/icons/select_activity_icon.png';
   static const String unselectLeaderboardIcon =
       'assets/icons/unselect_leaderboard_icon.png';
-  static const String selectLeaderboardIcon = 'assets/icons/select_leaderboard_icon.png';
+  static const String selectLeaderboardIcon =
+      'assets/icons/select_leaderboard_icon.png';
 
   static const String selectWalletIcon = 'assets/icons/select_wallet_icon.png';
-  static const String unSelectWalletIcon = 'assets/icons/unselect_wallet_icon.png';
+  static const String unSelectWalletIcon =
+      'assets/icons/unselect_wallet_icon.png';
   static const String unselectNftPackageIcon =
       'assets/icons/unselect_nft_package_icon.png';
   static const String selectNftPackageIcon =
@@ -83,8 +85,10 @@ class ImageUtility {
   static const String changePasswordIcon = 'assets/icons/ChangePassword.png';
   static const String ratingIcon = 'assets/icons/rating_icon.png';
   static const String appGuideIcon = 'assets/icons/app_guide_icon.png';
-  static const String myAccountIcon = 'assets/icons/my_account_icon.png';
+  static const String myEarningIcon = 'assets/icons/my_earning_icon.png';
   static const String myProfileIcon = 'assets/icons/my_profile_icon.png';
+  static const String myAccountIcon = 'assets/icons/my_account_icon.png';
+  static const String leaderboardIcon = 'assets/icons/leaderboard_icon.png';
 
   // phase 2 images
   static const String signUplatestBg = 'assets/images/sign_up_bg.png';
@@ -94,12 +98,43 @@ class ImageUtility {
   static String staticsBgImg = 'assets/images/statics_bg_img.png';
   static String stakingImg = 'assets/images/staking_img.png';
   static String stakingGradientImg = 'assets/images/staking_gradient.png';
+  // static String warningImage = 'assets/images/warning_image.png';
 
-////icons
+  ////icons
   static const String notificationIcon = 'assets/icons/notification_icon.png';
   static const String shareIcon = 'assets/icons/share_icon.png';
   static const String winDesignIcon = 'assets/icons/win_design_icon.png';
   static const String greenUpwardIcon = 'assets/icons/green_upward_icon.png';
   static const String stakeIcon = 'assets/icons/stake_icon.png';
   static const String walletIconWithBg = 'assets/icons/wallet_icon_with_bg.png';
+
+////Phase 3 images
+  static String dashboardFooterBg = 'assets/images/dashboard_footer_bg_img.png';
+  static String commonFooterBgImg =
+      'assets/images/mask_common_footer_bg_img.png';
+  static String commonHeaderImg = 'assets/images/mask_common_header_img.png';
+  static String nftBoxImg = 'assets/images/nft_box_img.png';
+  static String sprinkleLeft = 'assets/images/sprinkle_left.png';
+  static String sprinkleRight = 'assets/images/sprinkle_right.png';
+  static String categoryBgImg = 'assets/images/category_bg_img.png';
+  static String maskWithSprinkleImg =
+      'assets/images/mask_with_sprinkle_img.png';
+
+////icons
+  static const String stepIcon = 'assets/icons/step_icon.png';
+  static const String circleStepIcon = 'assets/icons/circle_step_icon.png';
+  static const String goalIcon = 'assets/icons/goal_icon.png';
+  static const String distanceIcon = 'assets/icons/distance_icon.png';
+  static const String avgDistanceIcon = 'assets/icons/avg_distance_icon.png';
+  static const String caloriIcon = 'assets/icons/calori_icon.png';
+  static const String lockIcon = 'assets/icons/lock_icon.png';
+  static const String unlockIcon = 'assets/icons/unlock_icon.png';
+  static const String helloIcon = 'assets/icons/hello_icon.png';
+  static const String calenderIcon = 'assets/icons/calender_icon.png';
+  static const String walletNewIcon = 'assets/icons/wallet_new_icon.png';
+  static const String userIcon = 'assets/icons/user_icon.png';
+  static const String walkUserIcon = 'assets/icons/walk_user_icon.png';
+
+  //gif
+
 }

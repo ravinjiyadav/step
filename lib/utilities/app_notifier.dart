@@ -17,8 +17,15 @@ class AppNotifier {
     _showSnackBar(message, ColorUtility.colorFFEE58,Colors.black);
   }
 
+  static bool _isSessionExpired = false; // Flag to track session expiration
+
 
   static void _showSnackBar(String message, Color bgColor,Color textColor) {
+
+    if (_isSessionExpired) return; // Prevent multiple messages
+
+    _isSessionExpired = true; // Set flag to true
+
     final snackBar = SnackBar(
       content: Text(
         message,
@@ -44,5 +51,9 @@ class AppNotifier {
 
     ScaffoldMessenger.of(Get.context!).hideCurrentSnackBar();
     ScaffoldMessenger.of(Get.context!).showSnackBar(snackBar);
+
+    Future.delayed(Duration(seconds: 3), () {
+      _isSessionExpired = false;
+    });
   }
 }

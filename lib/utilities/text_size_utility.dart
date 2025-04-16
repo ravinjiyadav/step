@@ -16,6 +16,7 @@ class TextSizeUtility {
   static double textSize24 = 24;
   static double textSize26 = 26;
   static double textSize28 = 28;
+  static double textSize32 = 32;
 
   static double textSize40 = 40;
   // --

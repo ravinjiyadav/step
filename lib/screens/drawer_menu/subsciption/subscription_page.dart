@@ -15,7 +15,7 @@ class SubscriptionPage extends StatelessWidget {
         appBar: appbarOnlyTitleCenter("My Subscription",
             centerTitle: false, isBackBtnShow: true),
         body: Obx(
-          () => controller.isLoading.value
+          () => controller.isLoading.value && controller.isLoadingBox.value
               ? circleProgressIndCustom()
               : Stack(
                   children: [

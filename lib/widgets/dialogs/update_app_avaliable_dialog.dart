@@ -7,79 +7,82 @@ import 'package:step_app/logger/app_logger.dart';
 import 'package:step_app/utilities/app_strings.dart';
 import 'package:step_app/utilities/color_utility.dart';
 import 'package:step_app/utilities/const_funtions.dart';
+import 'package:step_app/utilities/image_utility.dart';
 import 'package:step_app/utilities/style_utility.dart';
 import 'package:step_app/widgets/buttons/button.dart';
 import 'package:step_app/widgets/custom_html_widget.dart';
 
-// update avilabe dilaog
-Future<bool> showdialogUpdateAppAvilable(
+
+Future<bool> showDialogForUpdateApp(
     String title, String text, String link) async {
   final showPopUp = await showDialog(
     barrierDismissible: false,
     context: Get.context!,
     builder: (BuildContext context) {
       return WillPopScope(
-          onWillPop: () {
-            return Future(() => false);
-          },
-          child: AlertDialog(
-            backgroundColor: ColorUtility.bgColor .withValues(alpha:0.1),
-            titlePadding: EdgeInsets.all(22.h).copyWith(bottom: 5.h),
-            contentPadding: EdgeInsets.all(16.h),
-            shape:
-                RoundedRectangleBorder(borderRadius: borderRadiuscircular(8.r)),
-            title: Text(
-              title,
-              style: StyleUtility.ts16white700SoroFBF8FF,
-            ),
-            content: SizedBox(
-              width: double.infinity,
-              child: Row(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                mainAxisAlignment: MainAxisAlignment.start,
-                children: [
-                  Expanded(
-                    child: Text(text,
-                        textAlign: TextAlign.center,
-                        style: StyleUtility.ts14white400Soro),
-                  ),
-                ],
+        onWillPop: () async => false,
+        child: Dialog(
+          backgroundColor: Colors.transparent, // Make Dialog background transparent
+          child: Container(
+            decoration: BoxDecoration(
+              gradient: LinearGradient(
+                colors: ColorUtility.gardientWarningBgColor, // Your gradient colors
+                begin: Alignment.topLeft,
+                end: Alignment.bottomRight,
               ),
+              borderRadius: BorderRadius.circular(8.r),
+              border: Border.all(color: ColorUtility.color565656)
             ),
-            actionsAlignment: MainAxisAlignment.center,
-            actions: <Widget>[
-              deviceTypeIsIos()
-                  ? Container()
-                  : Button(
-                      onPressed: () async {
-                        // Navigator.of(context).pop(true);
-                        AppLogger.logD('app link--->$link');
-                        await launchUrlBrowser(link);
-                      },
-                      buttonName: AppStrings.buttonConfirm,
-                      btnWidth: getWidth(0.4),
-                      btnHeight: getHeight(0.045),
-                      btnfontsize: 12.sp,
-                      borderRadius: borderRadiuscircular(3.r),
-                    ),
-              // sizedboxWidth(10),
-              // Button(
-              //   onPressed: () {
-              //     Navigator.of(context).pop(false);
-              //   },
-              //   buttonName: 'No',
-              //   btnWidth: getWidth(0.15),
-              //   btnHeight: getHeight(0.045),
-              //   btnfontsize: 12.sp,
-              //   borderRadius: borderRadiuscircular(3.r),
-              // ),
-            ],
-          ));
+            padding: EdgeInsets.all(20.h),
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+
+                Image.asset(ImageUtility.logo,
+                height: 66.w,
+                width: 66.w,),
+                Padding(
+                  padding: EdgeInsets.only(top: 15.h),
+                  child: Text(
+                    title,
+                    style: StyleUtility.ts16white700SoroFBF8FF,
+                  ),
+                ),
+                SizedBox(
+                  height: 5.h,
+                ),
+                Text(
+                  text,
+                  textAlign: TextAlign.center,
+                  style: StyleUtility.ts14white400Soro,
+                ),
+                SizedBox(height: 34.h),
+                deviceTypeIsIos()
+                    ? Container()
+                    : Button(
+                  onPressed: () async {
+                    AppLogger.logD('app link--->$link');
+                    await launchUrlBrowser(link);
+                  },
+                  buttonName: AppStrings.buttonUpdateNow,
+                 // btnWidth: getWidth(0.4),
+                 // btnHeight: getHeight(0.045),
+                 // btnfontsize: 12.sp,
+                 // borderRadius: borderRadiuscircular(3.r),
+                ),
+              ],
+            ),
+          ),
+        ),
+      );
     },
   );
 
   return showPopUp ?? false;
 }
+
+
+
 //
 
 Future<bool> showDialogMaintenance(
@@ -91,15 +94,21 @@ Future<bool> showDialogMaintenance(
       return WillPopScope(
         onWillPop: () async => false,
         child: Dialog(
-          backgroundColor: ColorUtility.bgColor .withValues(alpha:0.1),
-          shape:
-              RoundedRectangleBorder(borderRadius: borderRadiuscircular(8.r)),
+          backgroundColor: Colors.transparent
+         ,
           child: Container(
-            padding: EdgeInsets.all(16.h),
+            padding: EdgeInsets.all(20.h),
+
             decoration: BoxDecoration(
-              color: ColorUtility.bgColor .withValues(alpha:0.1),
-              // Adjust background color
-              borderRadius: BorderRadius.circular(8.r),
+                gradient: LinearGradient(
+                  colors: ColorUtility.gardientWarningBgColor, // Your gradient colors
+                  begin: Alignment.topLeft,
+                  end: Alignment.bottomRight,
+                ),
+                borderRadius: BorderRadius.circular(8.r),
+                border: Border.all(color: ColorUtility.color565656),
+
+
             ),
             child: SingleChildScrollView(
               child: Column(

@@ -16,6 +16,7 @@ import 'package:step_app/utilities/style_utility.dart';
 import 'package:step_app/utilities/text_size_utility.dart';
 import 'package:step_app/widgets/buttons/custom_button.dart';
 import 'package:step_app/widgets/checkbox.dart';
+import 'package:step_app/widgets/custom_html_widget.dart';
 import 'package:step_app/widgets/textfield/textfield.dart';
 import 'package:step_app/widgets/textfield/validations_field.dart';
 import '../../../networking/uitil_function.dart';
@@ -33,10 +34,9 @@ Widget withdrawContainer(WithdrawController controller) {
           sizedboxheight(10),
           Text(
             "${controller.walletTpe == WalletWithdrawalType.stepWallet ? "StepMint" : "Business"} Wallet Withdraw",
-           // style: StyleUtility.ts24white400SoroFBF8FF,
-            style: StyleUtility
-                .soraBoldFBF8FFTextStyle
-                .copyWith(fontSize: 22.sp),
+            // style: StyleUtility.ts24white400SoroFBF8FF,
+            style:
+                StyleUtility.soraBoldFBF8FFTextStyle.copyWith(fontSize: 22.sp),
           ),
           Text(
             "Get your balance in your registered Wallet",
@@ -95,7 +95,6 @@ Widget withdrawContainer(WithdrawController controller) {
           ),
           sizedboxheight(20),
           withdrawBtn(controller),
-
           sizedboxheight(10),
           if (controller.withdrawalInfo.value.showTimer == true)
             Wrap(
@@ -153,11 +152,9 @@ Widget withdrawAddress(WithdrawController controller) {
         readOnly: true,
         hintText: AppStrings.hintEnterWalletAddress,
         inputTextHeader: "Withdraw Address",
-        inputTextStyle: StyleUtility.inputTextStyle.copyWith(
-          fontSize: TextSizeUtility.textSize10.sp
-        ),
+        inputTextStyle: StyleUtility.inputTextStyle
+            .copyWith(fontSize: TextSizeUtility.textSize10.sp),
         maxLine: 2,
-
       ),
       sizedboxheight(5),
     ],
@@ -237,8 +234,8 @@ Widget amountField(WithdrawController controller) {
                       width: 83.w,
                       height: 20.h,
                       alignment: Alignment.center,
-                      padding: EdgeInsets.all(4.0),
-                      margin: EdgeInsets.all(8.0),
+                      padding: EdgeInsets.all(4.w),
+                      margin: EdgeInsets.all(8.w),
                       decoration: BoxDecoration(
                         borderRadius: BorderRadius.circular(4.0),
                         color: ColorUtility.colorFBF8FF,
@@ -311,13 +308,15 @@ Widget text(text) {
 Widget withdrawBtn(WithdrawController controller) {
   return Obx(() => CustomButton(
         onTap: () {
-          if (controller.withdrawalInfo.value.showTimer == false && controller.withdrawalInfo.value.isWithdrawAllow == true) {
+          if (controller.withdrawalInfo.value.showTimer == false &&
+              controller.withdrawalInfo.value.isWithdrawAllow == true) {
             controller.withdrawBtnClick();
           }
         },
         isLoading: controller.isWithdrawLoading.value,
         buttonText: AppStrings.buttonWithdraw,
-        buttonType: controller.withdrawalInfo.value.showTimer == true || controller.withdrawalInfo.value.isWithdrawAllow == false
+        buttonType: controller.withdrawalInfo.value.showTimer == true ||
+                controller.withdrawalInfo.value.isWithdrawAllow == false
             ? ButtonType.disableType
             : null,
       ));
@@ -330,15 +329,15 @@ Widget textNote(WithdrawController controller) {
       Text(
         // "Note: Withdrawal requests will be approved within 24 to 48 Hours.",
         controller.withdrawalInfo.value.note ?? "",
-        style: StyleUtility.ts12white400Soro
-            .copyWith(color: ColorUtility.color999999),
-      ),
-      sizedboxheight(10),
-      Text(
-        // "Daily Withdrawal Limit : 1500 MNT",
-        controller.withdrawalInfo.value.withdrawalLimitMsg ?? "",
-        style: StyleUtility.ts12white400Soro
-            .copyWith(color: ColorUtility.color999999),
+        style:  StyleUtility
+            .soraSemiBoldWhiteTextStyle
+            .copyWith(
+          fontSize:
+          TextSizeUtility.textSize14.sp,
+        ),),
+      sizedboxheight(2),
+      CustomHtmlWidget(
+        data: controller.withdrawalInfo.value.withdrawalLimitMsg ?? "",
       ),
     ],
   );

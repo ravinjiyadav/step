@@ -7,16 +7,13 @@ import 'package:step_app/networking/api_service.dart';
 import 'package:step_app/screens/bottomNavigation/activities/activities_controller.dart';
 import 'package:step_app/screens/bottomNavigation/activities/activities_screen.dart';
 import 'package:step_app/screens/bottomNavigation/dashboard/dashboard_screen.dart';
-import 'package:step_app/screens/bottomNavigation/leaderboard/leaderboard_controller.dart';
-import 'package:step_app/screens/bottomNavigation/leaderboard/leaderboard_screen.dart';
-import 'package:step_app/screens/bottomNavigation/nft_packages/nft_packages_screen.dart';
-import 'package:step_app/screens/drawer_menu/wallet/controller/wallet_controller.dart';
 import 'package:step_app/screens/drawer_menu/wallet/screens/wallet/wallet_screen.dart';
 import 'package:step_app/utilities/common_method.dart';
 import 'package:step_app/utilities/const_funtions.dart';
 import 'package:step_app/widgets/dialogs.dart';
 import 'forecast/forecast_controller.dart';
 import 'forecast/forecast_screen.dart';
+import 'nft_box/nft_box_screen.dart';
 
 class BottomNavBarController extends GetxController {
   BottomNavBarController() {
@@ -27,10 +24,12 @@ class BottomNavBarController extends GetxController {
   RxList bottombarScreensList = [
     DashBoardScreen(),
     ActivitiesScreen(),
-    WalletScreen(),
+
     deviceTypeIsIos()
         ? ForecastScreen(isComeFromBottomNavBar: true)
-        : NftPackagesScreen() //  ios -- android
+        //  : NftPackagesScreen() //  ios -- android
+        : NftBoxScreen(), //  ios -- android,
+    WalletScreen()
   ].obs;
 
   onitemtap(index) {
@@ -40,20 +39,17 @@ class BottomNavBarController extends GetxController {
   Future<void> onTapBottomNavItem(int index) async {
     bottomNavBarCurrentIndex.value = index;
     if (bottomNavBarCurrentIndex.value == 0) {
-
     } else if (bottomNavBarCurrentIndex.value == 1) {
       final ActivitiesController activitiesController = Get.find();
       await activitiesController.refreshPage();
     } else if (bottomNavBarCurrentIndex.value == 2) {
       // final WalletController walletController = Get.find();
       // await walletController.refreshPage();
-    } else if (bottomNavBarCurrentIndex.value == 3) {
       if (deviceTypeIsIos()) {
         final ForecastController forecastController = Get.find();
         await forecastController.userforecast();
-      } else {
-      }
-    }
+      } else {}
+    } else if (bottomNavBarCurrentIndex.value == 3) {}
   }
 
   Future<bool> onbottomBackClick(context) async {

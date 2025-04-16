@@ -3,6 +3,7 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:step_app/screens/drawer_menu/wallet/controller/wallet_controller.dart';
 import 'package:step_app/screens/drawer_menu/wallet/screens/wallet/widgets/statics_widget.dart';
 import 'package:step_app/utilities/const_funtions.dart';
+import 'package:step_app/utilities/image_utility.dart';
 import 'package:step_app/utilities/style_utility.dart';
 
 class StaticsListView extends StatelessWidget {
@@ -12,46 +13,53 @@ class StaticsListView extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Column(
-      children: [
-        Text(
-          "Statistics",
-          style: StyleUtility.soraBoldFBF8FFTextStyle.copyWith(fontSize: 16.sp),
-        ),
-        sizedboxheight(15.h),
-        SingleChildScrollView(
-          scrollDirection: Axis.horizontal,
-          child: Row(
-            children: [
-              StaticsWidget(
-                text: controller.walletStatisticsMap.value.stepReward,
-                buttonText: "Step Rewards",
-              ),
-              sizedboxWidth(5),
-              StaticsWidget(
-                text: controller.walletStatisticsMap.value.referralAmount,
-                buttonText: "Referral Rewards",
-              ),
-              sizedboxWidth(5),
-              StaticsWidget(
-                text: controller.walletStatisticsMap.value.matchingAmount,
-                buttonText: "Community Rewards",
-              ),
-              sizedboxWidth(5),
-              StaticsWidget(
-                text: controller.walletStatisticsMap.value.loyaltyEarning,
-                buttonText: "Walker Loyalty \nRewards",
-              ),
-              sizedboxWidth(5),
-              StaticsWidget(
-                text: controller.walletStatisticsMap.value.totalWithdraw,
-                buttonText: "Total Withdrawn",
-              ),
-              sizedboxWidth(5),
-            ],
+    return Padding(
+      padding: EdgeInsets.symmetric(
+        horizontal: 16.w,
+      ),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Text(
+            "Statistics",
+            style:
+                StyleUtility.soraBoldFBF8FFTextStyle.copyWith(fontSize: 16.sp),
           ),
-        ),
-      ],
+          sizedboxheight(16.h),
+          SingleChildScrollView(
+            scrollDirection: Axis.horizontal,
+            child: Row(
+              children: [
+                StaticsWidget(
+                  text: controller.walletStatisticsMap.value.stepReward,
+                  buttonText: "Step \nRewards",
+                ),
+                sizedboxWidth(10.w),
+                StaticsWidget(
+                  text: controller.walletStatisticsMap.value.referralAmount,
+                  buttonText: "Referral \nRewards",
+                ),
+                sizedboxWidth(10.w),
+                StaticsWidget(
+                  text: controller.walletStatisticsMap.value.matchingAmount,
+                  buttonText: "Community \nRewards",
+                ),
+                sizedboxWidth(10.w),
+                StaticsWidget(
+                  text: controller.walletStatisticsMap.value.loyaltyEarning,
+                  buttonText: "Walker Loyalty \nRewards",
+                ),
+                sizedboxWidth(10.w),
+                StaticsWidget(
+                  text: controller.walletStatisticsMap.value.totalWithdraw,
+                  buttonText: "Total \nWithdrawn",
+                ),
+                sizedboxWidth(5),
+              ],
+            ),
+          ),
+        ],
+      ),
     );
   }
 }

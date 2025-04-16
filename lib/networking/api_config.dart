@@ -15,10 +15,11 @@ class ApiConfig {
       "https://stepsmints.espsofttechnologies.com/signup/";
 
   static final String _webBaseUrlDev =
-      "https://stepsmints.espsofttechnologies.com/stepmint_freesignup";
+      "https://stepsmints.espsofttechnologies.com/stepmint";
 
-  static final String _metamaskDAppBaseUrlDev =
-      "https://metamask.app.link/dapp/stepsmints.espsofttechnologies.com/stepmint";
+ // static final String _metamaskDAppBaseUrlDev = "https://metamask.app.link/dapp/stepsmints.espsofttechnologies.com/stepmint";
+
+  static final String _metamaskDAppBaseUrlDev = "$metaMaskDAppUrl/stepsmints.espsofttechnologies.com/stepmint";
 
 //  -------========------------- Start SERVER-2 ----For Publish  Live Urls------------------ New docker ------------------ API URL
 //
@@ -30,10 +31,17 @@ class ApiConfig {
 
   static final String _webBaseUrlLive = "https://stepmint.io";
 
-  static final String _metamaskDAppBaseUrlLive =
-      "https://metamask.app.link/dapp/stepmint.io";
+ // static final String _metamaskDAppBaseUrlLive = "https://metamask.app.link/dapp/stepmint.io";
+
+  static final String _metamaskDAppBaseUrlLive = "$metaMaskDAppUrl/stepmint.io";
 
   //==================    End  SERVER-2 ----====================
+
+
+
+
+ // static final metaMaskDAppUrl = "https://metamask.app.link/dapp";
+  static final metaMaskDAppUrl = "dapp://";
 
   static String get baseUrl {
     switch (currentEnvironment) {

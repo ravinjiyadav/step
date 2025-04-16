@@ -1,3 +1,4 @@
+import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:step_app/helper/database_helper.dart';
@@ -20,8 +21,8 @@ class LoginController extends GetxController {
 
   GlobalKey<FormState> formKey = GlobalKey();
 
-  TextEditingController emailController = TextEditingController();
-  TextEditingController passwordController = TextEditingController();
+  TextEditingController emailController = TextEditingController(text: kDebugMode ? "amit.espsofttech@gmail.com" : "");
+  TextEditingController passwordController = TextEditingController(text :kDebugMode ? "Espsoft123#" : "");
   bool obscureTextPass = true;
 
   String deviceName = "";
@@ -55,8 +56,9 @@ class LoginController extends GetxController {
       "deviceName": deviceName,
       "deviceType": deviceTypeIsIos() ? "ios" : "android",
       "deviceId": deviceId,
-      "appVersion":
-          deviceTypeIsIos() ? ApiEndPoint.iosAppVersion : ApiEndPoint.androidAppVersion,
+      "appVersion": deviceTypeIsIos()
+          ? ApiEndPoint.iosAppVersion
+          : ApiEndPoint.androidAppVersion,
     };
 
     final Map res = await ApiService.loginApi(rawData);
@@ -72,6 +74,10 @@ class LoginController extends GetxController {
       final UserController userController = Get.find();
       await userController.setUserData(res['data'] ?? {});
 
+      Preference.setShowWarning(res['data']["showAlert"] ?? false);
+
+      Preference.setFName(res['data']["name"] ?? "");
+
       if (userController.userData.value.countryId == -1 ||
           userController.userData.value.countryId == 0) {
         Routes.selectCountryScreen();
@@ -79,6 +85,11 @@ class LoginController extends GetxController {
         return;
       }
 
+      if ((res['data']["showAlert"] ?? false) == true) //showAlert
+      {
+        Routes.warningMessageScreen();
+        return;
+      }
       Routes.bottomBarScreen();
       // CommonMethod.showSuccessToast(msg: res["msg"] ?? "");
       resetVariable();
@@ -127,7 +138,7 @@ class LoginController extends GetxController {
 
     if (metamaskAddress == null) {
       // CommonMethod.showSuccessToast(msg: "Please Re-connect", isSuccess: false);
-     AppNotifier.showErrorSnackBar(message: AppStrings.toastPleaseReconnect);
+      AppNotifier.showErrorSnackBar(message: AppStrings.toastPleaseReconnect);
       isLoadingMeta.value = false;
       return;
     }
@@ -141,8 +152,9 @@ class LoginController extends GetxController {
       "deviceName": deviceName,
       "deviceType": deviceTypeIsIos() ? "ios" : "android",
       "deviceId": deviceId,
-      "appVersion":
-          deviceTypeIsIos() ? ApiEndPoint.iosAppVersion : ApiEndPoint.androidAppVersion,
+      "appVersion": deviceTypeIsIos()
+          ? ApiEndPoint.iosAppVersion
+          : ApiEndPoint.androidAppVersion,
     };
 
     final Map res = await ApiService.applogin(rawData);
@@ -158,6 +170,10 @@ class LoginController extends GetxController {
       final UserController userController = Get.find();
       await userController.setUserData(res['data'] ?? {});
 
+      Preference.setShowWarning(res['data']["showAlert"] ?? false);
+      Preference.setFName(res['data']["name"] ?? "");
+
+
       if (userController.userData.value.countryId == -1 ||
           userController.userData.value.countryId == 0) {
         Routes.selectCountryScreen();
@@ -165,8 +181,15 @@ class LoginController extends GetxController {
         return;
       }
 
+      if ((res['data']["showAlert"] ?? false) == true) //showAlert
+      {
+        Routes.warningMessageScreen();
+        return;
+      }
+
       // CommonMethod.showSuccessToast(msg: "Successfully logged in");
-      AppNotifier.showSuccessSnackBar(message: AppStrings.toastSuccessfullyLoggedIn);
+      AppNotifier.showSuccessSnackBar(
+          message: AppStrings.toastSuccessfullyLoggedIn);
 
       Routes.bottomBarScreen();
       resetVariable();
@@ -183,6 +206,7 @@ class LoginController extends GetxController {
   resetVariable() {
     isLoading.value = false;
     isLoadingMeta.value = false;
+
     obscureTextPass = true;
     emailController.clear();
     passwordController.clear();

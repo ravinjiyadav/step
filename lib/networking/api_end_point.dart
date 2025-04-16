@@ -18,17 +18,13 @@ class ApiEndPoint {
 
 // live
 
-  // static int androidAppVersion = 23; // 3-4 feb 2025
-  // static int iosAppVersion = 23; // 3-4 feb 2025
 
-  // static int androidAppVersion = 24; // 5 feb 2025
-  // static int iosAppVersion = 24; // 5 feb 2025
 
-  // static int androidAppVersion = 25; // 26 feb
-  // static int iosAppVersion = 25; // 26 feb
+  // static int androidAppVersion = 27; // 17 march 2025
+  // static int iosAppVersion = 27; // 17 march 2025
 
-  static int androidAppVersion = 27; // 17 march
-  static int iosAppVersion = 27; // 17 march
+  static int androidAppVersion = 29; // 14 april 2025
+  static int iosAppVersion = 29; // 14 april 2025
 
   // Date 9 sept 2024
   //   New data base url
@@ -59,6 +55,8 @@ class ApiEndPoint {
 
   static String signupTermsAndConditionsUrl =
       "$webBaseUrl/signuptermsandconditions";
+
+  static String nftBoxTermsConditionUrl = "$webBaseUrl/nftboxtermsandcondition";
 
   static String ticketTermConditionUrl = "$webBaseUrl/ticketterms";
 
@@ -91,6 +89,9 @@ class ApiEndPoint {
 
   static String lDP2BaseUrlMetamaskq = "$metamaskDAppBaseUrl/ldp2.html?data=";
 
+  static String buyNowNftBoxBaseUrlMetamask =
+      "$metamaskDAppBaseUrl/buyNowNftBox.html?data=";
+
   //Notification module
 
   static const notificationCount =
@@ -112,4 +113,14 @@ class ApiEndPoint {
   static const staking = "/staking";
   static const submitStaking = "/submitStaking";
   static const stakingHistory = "/stakingHistory";
+
+  // v3
+  static const boxValue = "/v3/boxValue";
+  static const boxPurchaseDetails = "/v3/boxPurchaseDetails/";
+  static const boxDetails = "/v3/boxDetails";
+  static const boxInvestmentHistory = "/v3/boxInvestmentHistory";
+  static const boxStepRewardHistory = "/v3/boxStepRewardHistory";
+
+// /alertMessage
+  static const alertMessageApi = "/alertMessage";
 }

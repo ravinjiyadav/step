@@ -36,13 +36,13 @@ class WalletTabView extends StatelessWidget {
               ),
             )),
             child: Text(
-              "Wallet History",
+              "Withdrawal History",
               textAlign: TextAlign.center,
               style: StyleUtility.ts16white400SoroFBF8FF,
             ),
           ),
           Padding(
-            padding: EdgeInsets.only(left: 8.w, top: 10.h),
+            padding: EdgeInsets.symmetric(horizontal: 16.w, vertical: 16.h),
             child: Row(
               children: [
                 Expanded(
@@ -57,10 +57,8 @@ class WalletTabView extends StatelessWidget {
                       alignment: Alignment.center,
                       decoration: BoxDecoration(
                           gradient: controller.selectedTabIndex.value == 1
-                              ? const LinearGradient(
-                                  colors: ColorUtility.blueGradientColor)
-                              : LinearGradient(
-                                  colors: ColorUtility.borderButtonColor),
+                              ? gradient
+                              : disableGradient,
                           borderRadius: BorderRadius.circular(4.w)),
                       child: Text(
                         'StepMint Wallet',
@@ -88,10 +86,8 @@ class WalletTabView extends StatelessWidget {
                       alignment: Alignment.center,
                       decoration: BoxDecoration(
                           gradient: controller.selectedTabIndex.value == 2
-                              ? const LinearGradient(
-                                  colors: ColorUtility.blueGradientColor)
-                              : LinearGradient(
-                                  colors: ColorUtility.borderButtonColor),
+                              ? gradient
+                              : disableGradient,
                           borderRadius: BorderRadius.circular(4.w)),
                       child: Text(
                         'Business Wallet',
@@ -119,10 +115,8 @@ class WalletTabView extends StatelessWidget {
                       alignment: Alignment.center,
                       decoration: BoxDecoration(
                           gradient: controller.selectedTabIndex.value == 3
-                              ? const LinearGradient(
-                                  colors: ColorUtility.blueGradientColor)
-                              : LinearGradient(
-                                  colors: ColorUtility.borderButtonColor),
+                              ? gradient
+                              : disableGradient,
                           borderRadius: BorderRadius.circular(4.w)),
                       child: Text(
                         'Vesting Wallet',
@@ -141,14 +135,17 @@ class WalletTabView extends StatelessWidget {
               ],
             ),
           ),
-          controller.selectedTabIndex.value == 1
-              ? StepWalletHistoryScreen()
-              : controller.selectedTabIndex.value == 2
-                  ? ReferralWalletHistoryScreen()
-                  // ? Text("kg")
-                  : controller.selectedTabIndex.value == 3
-                      ? VestingWalletHistoryScreen()
-                      : Container()
+          Padding(
+            padding: EdgeInsets.symmetric(horizontal: 16.w),
+            child: controller.selectedTabIndex.value == 1
+                ? StepWalletHistoryScreen()
+                : controller.selectedTabIndex.value == 2
+                    ? ReferralWalletHistoryScreen()
+                    // ? Text("kg")
+                    : controller.selectedTabIndex.value == 3
+                        ? VestingWalletHistoryScreen()
+                        : Container(),
+          )
         ],
       );
     });

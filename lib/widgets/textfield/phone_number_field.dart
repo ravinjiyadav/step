@@ -36,7 +36,9 @@ class PhoneNumberTextField extends StatelessWidget {
       this.validators,
       this.onChanged,
       this.disabledBorderRadius,
-      this.onCountryChanged});
+      this.onCountryChanged,
+      this.borderTransparent = false,
+      this.borderDisableTransparent = false});
 
   final TextEditingController? controller;
   final String? initialValue;
@@ -62,6 +64,8 @@ class PhoneNumberTextField extends StatelessWidget {
   final FutureOr<String?> Function(PhoneNumber?)? validators;
   final PhoneNumber? Function(PhoneNumber?)? onChanged;
   final Country? Function(Country?)? onCountryChanged;
+  final bool? borderTransparent;
+  final bool? borderDisableTransparent;
 
   @override
   Widget build(BuildContext context) {
@@ -105,38 +109,50 @@ class PhoneNumberTextField extends StatelessWidget {
             borderRadius: borderRadius ?? BorderRadius.circular(5.r),
             borderSide: BorderSide(
               width: 1,
-              color: borderColor ?? ColorUtility.color999999.withValues(alpha:0.25),
+              color: borderColor ??
+                  ColorUtility.color999999.withValues(alpha: 0.25),
             ),
           ),
           disabledBorder: OutlineInputBorder(
             borderRadius: disabledBorderRadius ?? BorderRadius.circular(10.r),
-            borderSide: BorderSide(
-              width: 1,
-              color: disabledBorderColor ??
-                  ColorUtility.color999999.withValues(alpha: 0.25),
-            ),
+            borderSide: borderDisableTransparent == true
+                ? BorderSide.none
+                : BorderSide(
+                    color: ColorUtility.colorFBF8FF.withValues(alpha: 0.30),
+                    width: 1),
+            //  BorderSide(
+            //   width: 1,
+            //   color: disabledBorderColor ??
+            //       ColorUtility.color999999.withValues(alpha: 0.25),
+            // ),
           ),
           enabledBorder: OutlineInputBorder(
             borderRadius: borderRadius ?? BorderRadius.circular(5.r),
-            borderSide: BorderSide(
-              width: 1,
-              color: enabledBorderColor ??
-                  ColorUtility.color999999.withValues(alpha:0.25),
-            ),
+            borderSide: borderTransparent == true
+                ? BorderSide.none
+                : BorderSide(
+                    color: ColorUtility.colorFBF8FF.withValues(alpha: 0.30),
+                    width: 1),
+            // BorderSide(
+            //   width: 1,
+            //   color: enabledBorderColor ??
+            //       ColorUtility.color999999.withValues(alpha: 0.25),
+            // ),
           ),
           focusedBorder: OutlineInputBorder(
             borderRadius: borderRadius ?? BorderRadius.circular(5.r),
             borderSide: BorderSide(
               width: 1,
               color: focusedBorderColor ??
-                  ColorUtility.color999999.withValues(alpha:0.25), // focused color
+                  ColorUtility.color999999
+                      .withValues(alpha: 0.25), // focused color
             ),
           ),
           focusedErrorBorder: OutlineInputBorder(
             borderRadius: borderRadius ?? BorderRadius.circular(5.r),
             borderSide: BorderSide(
               width: 1,
-              color: ColorUtility.color999999.withValues(alpha:0.25),
+              color: ColorUtility.color999999.withValues(alpha: 0.25),
             ),
           ),
           errorBorder: OutlineInputBorder(

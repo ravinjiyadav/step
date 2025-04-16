@@ -21,6 +21,7 @@ class NftPackageDetailModel {
   String _uniqueId = '';
   bool _tncchecked = false;
   bool _isAlpha = false;
+  String _priceFetchMessage = "";
 
   NftPackageDetailModel();
 
@@ -45,6 +46,7 @@ class NftPackageDetailModel {
     _uniqueId = apiPeramString(data['uniqueNFTId']);
     _tncchecked = apiPeramBool(data['tncchecked']);
     _isAlpha = apiPeramBool(data['is_alpha']);
+    _priceFetchMessage = apiPeramString(data['pricefetchmessage']);
   }
 
   num get livePrice => _livePrice;
@@ -73,6 +75,7 @@ class NftPackageDetailModel {
   String get uniqueNFTId => _uniqueId;
   bool get tncchecked => _tncchecked;
   bool get isAlpha => _isAlpha;
+  String  get priceFetchMessage => _priceFetchMessage;
 }
 
 //

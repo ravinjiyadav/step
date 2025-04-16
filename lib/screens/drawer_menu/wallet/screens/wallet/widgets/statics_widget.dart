@@ -7,18 +7,16 @@ import 'package:step_app/utilities/text_size_utility.dart';
 
 class StaticsWidget extends StatelessWidget {
   final String text, buttonText;
-  
-  StaticsWidget(
-      {super.key,
-      required this.text,
-      required this.buttonText,
-      });
+
+  StaticsWidget({
+    super.key,
+    required this.text,
+    required this.buttonText,
+  });
 
   @override
   Widget build(BuildContext context) {
-    return 
-    
-    Container(
+    return Container(
       height: 109.h,
       padding: EdgeInsets.all(20.w),
       decoration: BoxDecoration(
@@ -31,11 +29,22 @@ class StaticsWidget extends StatelessWidget {
         mainAxisAlignment: MainAxisAlignment.spaceBetween,
         crossAxisAlignment: CrossAxisAlignment.center,
         children: [
-          Text(text,
-              style: StyleUtility.soraBoldFBF8FFTextStyle.copyWith(
-                  fontSize: 12.sp,
-                  color: ColorUtility.colorFBF8FF,
-                  fontWeight: FontWeight.w700)),
+          Row(
+            children: [
+              Text(text,
+                  style: StyleUtility.soraBoldFBF8FFTextStyle.copyWith(
+                      fontSize: 12.sp,
+                      color: ColorUtility.colorFBF8FF,
+                      fontWeight: FontWeight.w700)),
+              SizedBox(
+                width: 5.w,
+              ),
+              SizedBox(
+                width: 17.w,
+                child: Image.asset(ImageUtility.coinIcon),
+              )
+            ],
+          ),
           Text(
             buttonText,
             textAlign: TextAlign.center,
