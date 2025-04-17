@@ -58,7 +58,7 @@ Widget generateTicketFormWidget(TicketRaiseController controller) {
             videoUploadTicketWidget(controller),
             SizedBox(height: 15.h),
             Row(
-              crossAxisAlignment: CrossAxisAlignment.start,
+              crossAxisAlignment: CrossAxisAlignment.center,
               children: [
                 checkboxCustom(controller.termCondCheckBox),
                 sizedboxWidth(8.0),

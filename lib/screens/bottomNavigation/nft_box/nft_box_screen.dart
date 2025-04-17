@@ -57,21 +57,7 @@ class _NftBoxScreenState extends State<NftBoxScreen> {
                       ? circleProgressIndCustom()
                       : Stack(
                           children: [
-                            // SizedBox(
-                            //   height: 198.h,
-                            //   child: Image.asset(ImageUtility.commonHeaderImg),
-                            // ),
-                            // Positioned(
-                            //   bottom: 0.0,
-                            //   child: SizedBox(
-                            //     height: 198.h,
-                            //     child:
-                            //         Image.asset(ImageUtility.commonFooterBgImg),
-                            //     // Image.asset(
-                            //     //     ImageUtility.dashboardFooterGif),
-                            //   ),
 
-                            // ),
                             FooterGifWidget(),
                             SingleChildScrollView(
                               child: Padding(
@@ -82,15 +68,7 @@ class _NftBoxScreenState extends State<NftBoxScreen> {
                                       SizedBox(
                                         height: 55.h,
                                       ),
-                                      // Container(
-                                      //   color: Colors.white,
-                                      //   child: TextFormField(
-                                      //     controller: controller.controller,
-                                      //     decoration: InputDecoration(
-                                      //       border: InputBorder.none,
-                                      //     ),
-                                      //   ),
-                                      // ),
+
                                       Text(
                                         "Enter your Preferred Amount",
                                         style: StyleUtility
@@ -158,24 +136,7 @@ class _NftBoxScreenState extends State<NftBoxScreen> {
                                                       ),
                                                     ),
                                                   ),
-                                                  // Positioned(
-                                                  //   left: 0,
-                                                  //   top: 0,
-                                                  //   bottom: 0,
-                                                  //   child: Align(
-                                                  //     alignment:
-                                                  //         Alignment.centerLeft,
-                                                  //     child: Text(
-                                                  //       '\$',
-                                                  //       style: StyleUtility
-                                                  //           .soraBoldFBF8FFTextStyle
-                                                  //           .copyWith(
-                                                  //         fontSize: 26.sp,
-                                                  //         color: Colors.white,
-                                                  //       ),
-                                                  //     ),
-                                                  //   ),
-                                                  // ),
+
                                                 ],
                                               ),
                                             ),
@@ -320,49 +281,6 @@ class _NftBoxScreenState extends State<NftBoxScreen> {
                                       SizedBox(
                                         height: 20.h,
                                       ),
-                                      // Row(
-                                      //   mainAxisAlignment:
-                                      //       MainAxisAlignment.center,
-                                      //   crossAxisAlignment:
-                                      //       CrossAxisAlignment.center,
-                                      //   children: [
-                                      //     Container(
-                                      //       alignment: Alignment.center,
-                                      //       height: 16.h,
-                                      //       width: 16.w,
-                                      //       decoration: BoxDecoration(
-                                      //           borderRadius:
-                                      //               BorderRadius.circular(3.sp),
-                                      //           color:
-                                      //               ColorUtility.color41D2FF),
-                                      //       child: Text(
-                                      //         "i",
-                                      //         style: StyleUtility
-                                      //             .soraRegularDBDBDBTextStyle
-                                      //             .copyWith(
-                                      //                 fontSize: 10.sp,
-                                      //                 color:
-                                      //                     ColorUtility.bgColor),
-                                      //       ),
-                                      //     ),
-                                      //     SizedBox(
-                                      //       width: 10.w,
-                                      //     ),
-                                      //     Flexible(
-                                      //       child: Text(
-                                      //         controller
-                                      //                 .boxValue.value.message ??
-                                      //             "",
-                                      //         style: StyleUtility
-                                      //             .soraRegularFFFFFTextStyle
-                                      //             .copyWith(
-                                      //           fontSize: 10.sp,
-                                      //         ),
-                                      //         textAlign: TextAlign.center,
-                                      //       ),
-                                      //     )
-                                      //   ],
-                                      // ),
 
                                       SizedBox(
                                         height: 15.h,
