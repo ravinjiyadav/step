@@ -25,7 +25,7 @@ class ApiEndPoint {
   static int iosAppVersion = 29; // 14 april 2025
 
   // Date 9 sept 2024
-  //   New data base url
+  //   New data base url -
 
   static String baseURL1 = ApiConfig.baseUrl;
 
