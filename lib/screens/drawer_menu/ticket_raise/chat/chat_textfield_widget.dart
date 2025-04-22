@@ -18,13 +18,10 @@ Widget messageTipingTextfield(ChatController controller) {
               controller.messageList[0].status == 1
           ? Container(
               padding: EdgeInsets.all(8.w),
-              margin: EdgeInsets.only(left: 10.w, right: 10.w),
               width: getWidth(),
               decoration: BoxDecoration(
-                  borderRadius: BorderRadius.circular(8.w),
-                  border: Border.all(
-                      color: ColorUtility.whiteColor.withValues(alpha: 0.4),
-                      width: 1)),
+                color: ColorUtility.color565656.withAlpha(80),
+              ),
               child: Row(
                 mainAxisAlignment: MainAxisAlignment.center,
                 children: [
@@ -36,7 +33,7 @@ Widget messageTipingTextfield(ChatController controller) {
                     width: 8.w,
                   ),
                   Text(
-                    'This ticket is now closed.',
+                    'This ticket is closed.',
                     textAlign: TextAlign.center,
                     style: StyleUtility.inputTextStyle,
                   ),
@@ -166,18 +163,19 @@ class _CustomExpansionTileState extends State<CustomExpansionTileTicket> {
                       style: TextStyle(
                         color: Colors.white,
                         fontWeight: FontWeight.bold,
-                        fontSize: 10.sp,
+                        fontSize: 12.sp,
                       ),
                     ),
                   ),
                   Text("Status: ",
-                      style: TextStyle(color: Colors.white, fontSize: 10.sp)),
+                      style: TextStyle(color: Colors.white, fontSize: 12.sp)),
                   Text(widget.status,
                       style: TextStyle(color: statusColor, fontSize: 12.sp)),
                   SizedBox(width: 6.w),
                   Container(
-                    width: 24.w,
-                    height: 24.w,
+                    width: 20.w,
+                    height: 20.w,
+                    alignment: Alignment.center,
                     decoration: BoxDecoration(
                         shape: BoxShape.circle,
                         gradient: LinearGradient(

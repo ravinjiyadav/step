@@ -197,9 +197,9 @@ Widget rowTitleValueDividerImageVideoWidget(
                     )),
               ],
             ),
-            // Divider(
-            //   color: ColorUtility.color999999.withValues(alpha: 0.20),
-            // ),
+            SizedBox(
+              height: 8.h,
+            )
           ],
         );
 }
@@ -280,6 +280,10 @@ Widget rowTitleValueDividerWidget(
         //     : Divider(
         //         color: ColorUtility.color999999.withValues(alpha: 0.20),
         //       ),
+
+        SizedBox(
+          height: 8.h,
+        )
       ],
     ),
   );
@@ -288,12 +292,14 @@ Widget rowTitleValueDividerWidget(
 Widget rowChattnCloseTicketBtb(
     TicketRaiseController controller, TicketRaisedHistoryModel data) {
   return Row(
-    mainAxisAlignment: MainAxisAlignment.spaceBetween,
+    mainAxisAlignment: MainAxisAlignment.center,
     children: [
-      chatSupportBtn(controller, data),
-      SizedBox(
-        width: 10.w,
-      ),
+      Expanded(child: chatSupportBtn(controller, data)),
+      data.isChatSupportClosed
+          ? SizedBox()
+          : SizedBox(
+              width: 10.w,
+            ),
       data.isChatSupportClosed
           ? SizedBox()
           : Expanded(child: closeTicketBtn(controller, data)),
@@ -307,7 +313,6 @@ Widget chatSupportBtn(
   return CustomButton(
     buttonText: "Chat",
     height: 32.h,
-    width: 153.w,
     fontsize: 14.sp,
     image: ImageUtility.chatIcon,
     badge: data.unreadMessages == '0' ? false : true,

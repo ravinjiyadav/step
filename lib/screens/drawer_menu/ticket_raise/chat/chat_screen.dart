@@ -32,61 +32,53 @@ class _ChatScreenState extends State<ChatScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: ColorUtility.bgColor,
-      appBar: appbarOnlyTitleCenter("Support Chatbox",
-          isBackBtnShow: true, centerTitle: false),
-      body: Column(
-        children: [
-          Obx(
-            () => controller.isLoading1.value
-                ? const LinearProgressIndicator(
-                    color: ColorUtility.color5C65E1,
-                  )
-                : Container(),
-          ),
-          Expanded(
-            child: SingleChildScrollView(
-              child: Padding(
-                padding: EdgeInsets.all(8.w),
-                child: Column(
+        backgroundColor: ColorUtility.bgColor,
+        appBar: appbarOnlyTitleCenter("Support Chatbox",
+            isBackBtnShow: true, centerTitle: false),
+        body: Obx(
+          () => controller.isLoading1.value
+              ? const LinearProgressIndicator(
+                  color: ColorUtility.color5C65E1,
+                )
+              : Column(
                   children: [
-                    rowTitleValueDividerWidget(
-                        "Description", controller.description.value, "", ""),
-                    SizedBox(
-                      height: 8.h,
+                    Expanded(
+                      child: SingleChildScrollView(
+                        child: Padding(
+                          padding: EdgeInsets.all(8.w),
+                          child: Column(
+                            children: [
+                              rowTitleValueDividerWidget("Description",
+                                  controller.description.value, "", ""),
+                              rowTitleValueDividerImageVideoWidget(
+                                  "Image", controller.image.value, () {
+                                Routes.imageViewerScreen(
+                                    controller.imageUrl.value);
+                              }),
+                              rowTitleValueDividerImageVideoWidget(
+                                  "Video", controller.video.value, () {
+                                Routes.videoViewerScreen(
+                                    controller.videoUrl.value);
+                              }),
+                              messageViewBox(
+                                  controller, controller.messageList),
+                              sizedboxheight(10),
+                            ],
+                          ),
+                        ),
+                      ),
                     ),
-                    rowTitleValueDividerImageVideoWidget(
-                        "Image", controller.image.value, () {
-                      Routes.imageViewerScreen(controller.imageUrl.value);
-                    }),
-                    SizedBox(
-                      height: 8.h,
+                    // sizedboxheight(10),
+                    // ticketClosedContainer(controller.messageList.first.status),
+                    Padding(
+                      padding: EdgeInsets.symmetric(
+                        horizontal: 8.w,
+                      ),
+                      child: messageTipingTextfield(controller),
                     ),
-                    rowTitleValueDividerImageVideoWidget(
-                        "Video", controller.video.value, () {
-                      Routes.videoViewerScreen(controller.videoUrl.value);
-                    }),
-                    SizedBox(
-                      height: 8.h,
-                    ),
-                    messageViewBox(controller, controller.messageList),
-                    sizedboxheight(10),
+                    sizedboxheight(Platform.isAndroid ? 10 : 25),
                   ],
                 ),
-              ),
-            ),
-          ),
-          // sizedboxheight(10),
-          // ticketClosedContainer(controller.messageList.first.status),
-          Padding(
-            padding: EdgeInsets.symmetric(
-              horizontal: 8.w,
-            ),
-            child: messageTipingTextfield(controller),
-          ),
-          sizedboxheight(Platform.isAndroid ? 10 : 25),
-        ],
-      ),
-    );
+        ));
   }
 }
