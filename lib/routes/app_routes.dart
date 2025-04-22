@@ -342,7 +342,6 @@ class Routes {
 
     // phase 2
 
-
     GetPage(
       name: RouteName.loginScreen,
       page: () => LoginScreen(),
@@ -616,11 +615,16 @@ class Routes {
     return await Get.toNamed(RouteName.videoViewerScreen, arguments: videoUrl);
   }
 
-  static Future<void> chatScreen(
-      num ticketNumber, bool isChatSupportClosed) async {
+  static Future<void> chatScreen(num ticketNumber, bool isChatSupportClosed,
+      String description, image, video, imageUrl, videoUrl) async {
     return await Get.toNamed(RouteName.chatScreen, arguments: {
       "ticketNumber": ticketNumber,
-      "isChatSupportClosed": isChatSupportClosed
+      "isChatSupportClosed": isChatSupportClosed,
+      "description": description,
+      "image": image,
+      "video": video,
+      "imageUrl": imageUrl,
+      "videoUrl": videoUrl,
     });
   }
 

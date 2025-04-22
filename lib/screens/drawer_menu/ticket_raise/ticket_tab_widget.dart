@@ -14,7 +14,7 @@ Widget tabbarCustomTicket(TicketRaiseController controller) {
       mainAxisAlignment: MainAxisAlignment.spaceBetween,
       children: [
         tabWidgetTicket(controller, 0, 'Raise Ticket'),
-        tabWidgetTicket(controller, 1, 'History')
+        tabWidgetTicket(controller, 1, 'My Tickets')
       ],
     ),
   );
@@ -41,7 +41,7 @@ Widget tabWidgetTicket(
               fontWeight: FontWeight.w600,
               color: isCurrentTab
                   ? ColorUtility.whiteColor
-                  : ColorUtility.colorDBDBDB .withValues(alpha:0.9)),
+                  : ColorUtility.colorDBDBDB.withValues(alpha: 0.9)),
         ),
       ),
     ),

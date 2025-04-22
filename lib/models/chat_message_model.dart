@@ -10,6 +10,7 @@ class ChatMessageModel {
   String _file = '';
   num _isFile = 0;
   num _userId = 0;
+  int _status = 0;
 
   ChatMessageModel();
 
@@ -22,6 +23,7 @@ class ChatMessageModel {
     _file = apiPeramString(data['file']);
     _isFile = apiPeramNumber(data['is_file']);
     _userId = apiPeramNumber(userId);
+    _status = apiPeramInt(data['status']);
   }
 
   num get ticketId => _ticketId;
@@ -40,6 +42,7 @@ class ChatMessageModel {
   num get isFile => _isFile;
 
   bool get me => userId == sender;
+  int get status => _status;
 }
 
 String getDateWithSplitChat(String dateTime) {

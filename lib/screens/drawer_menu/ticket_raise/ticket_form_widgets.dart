@@ -30,9 +30,9 @@ Widget generateTicketFormWidget(TicketRaiseController controller) {
       width: getWidth(),
       padding: const EdgeInsets.only(right: 8.0, left: 8.0),
       decoration: BoxDecoration(
-          borderRadius: BorderRadius.circular(8.0),
-          // gradient: LinearGradient(colors: ColorUtility.borderButtonColor)
-          ),
+        borderRadius: BorderRadius.circular(8.0),
+        // gradient: LinearGradient(colors: ColorUtility.borderButtonColor)
+      ),
       child: Form(
         key: controller.formKey,
         child: Column(
@@ -41,14 +41,13 @@ Widget generateTicketFormWidget(TicketRaiseController controller) {
             SizedBox(height: 12.h),
             nameTextFieldTicketWidget(controller),
             SizedBox(height: 12.h),
-            emailTextFieldTicketWidget(controller),
-            SizedBox(height: 12.h),
+            // emailTextFieldTicketWidget(controller),
+            // SizedBox(height: 12.h),
             titleTextFieldTicketWidget(controller),
             SizedBox(height: 12.h),
             ticketType(controller),
             SizedBox(height: 10.h),
             whatsappNumberTextFieldEditProfile(controller),
-
             SizedBox(height: 10.h),
             messageBoxQueryTextField(
                 "Query", controller.queryController, validateQueryrequired),
@@ -130,7 +129,6 @@ Widget emailTextFieldTicketWidget(TicketRaiseController controller) {
   );
 }
 
-
 Widget whatsappNumberTextFieldEditProfile(TicketRaiseController controller) {
   return Obx(() =>
       Column(crossAxisAlignment: CrossAxisAlignment.center, children: [
@@ -148,9 +146,7 @@ Widget whatsappNumberTextFieldEditProfile(TicketRaiseController controller) {
             borderRadius: BorderRadius.circular(5.0),
             color: Colors.transparent,
             elevation: 0,
-
             child: IntlPhoneField(
-
               controller: controller.mobileNumber,
               inputFormatters: [
                 FilteringTextInputFormatter.digitsOnly, // Allows only digits
@@ -168,14 +164,11 @@ Widget whatsappNumberTextFieldEditProfile(TicketRaiseController controller) {
               //   return null;
               // },
               decoration: InputDecoration(
-                fillColor:Colors.transparent,
-
-
+                fillColor: Colors.transparent,
                 hintText: "Enter your whatsapp number",
-
                 hintStyle: StyleUtility.hintTextStyle,
                 contentPadding:
-                EdgeInsets.only(top: 10.h, bottom: 10.h, right: 8.w),
+                    EdgeInsets.only(top: 10.h, bottom: 10.h, right: 8.w),
                 filled: true,
                 counterText: "",
                 border: OutlineInputBorder(
@@ -221,8 +214,7 @@ Widget whatsappNumberTextFieldEditProfile(TicketRaiseController controller) {
                 AppLogger.logD("Value number${value.completeNumber}");
                 controller.countryCode.value = value.countryCode;
                 AppLogger.logD(
-                    "country code is from input number ${controller
-                        .countryCode}");
+                    "country code is from input number ${controller.countryCode}");
                 controller.update();
               },
               initialValue: controller.countryCode.value,
@@ -242,7 +234,6 @@ Widget whatsappNumberTextFieldEditProfile(TicketRaiseController controller) {
       ]));
 }
 
-
 Widget titleTextFieldTicketWidget(TicketRaiseController controller) {
   return SimpleTextField(
     inputTextHeader: "Title",
@@ -253,92 +244,93 @@ Widget titleTextFieldTicketWidget(TicketRaiseController controller) {
   );
 }
 
-
 Widget ticketType(TicketRaiseController controller) {
   return Obx(() => SizedBox(
-    child: Column(
-      mainAxisAlignment: MainAxisAlignment.start,
-      crossAxisAlignment: CrossAxisAlignment.start,
-      children: [
-        Row(
+        child: Column(
+          mainAxisAlignment: MainAxisAlignment.start,
+          crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            Text(
-              "Issue Type",
-              style: StyleUtility.soraRegularWhiteTextStyle.copyWith(
-                  fontSize: TextSizeUtility.textSize16.sp,
-                  fontWeight: FontWeight.w400),
+            Row(
+              children: [
+                Text(
+                  "Issue Type",
+                  style: StyleUtility.soraRegularWhiteTextStyle.copyWith(
+                      fontSize: TextSizeUtility.textSize16.sp,
+                      fontWeight: FontWeight.w400),
+                ),
+                Text("*",
+                    style: StyleUtility.soraRegularWhiteTextStyle.copyWith(
+                      fontSize: TextSizeUtility.textSize16.sp,
+                      color: ColorUtility.colorFC2E2E,
+                      fontWeight: FontWeight.w400,
+                    ))
+              ],
             ),
-            Text("*",
-                style: StyleUtility.soraRegularWhiteTextStyle
-                    .copyWith(
-                  fontSize: TextSizeUtility.textSize16.sp,
-                  color: ColorUtility.colorFC2E2E,
-                  fontWeight: FontWeight.w400,
-                ))
+            sizedboxheight(5),
+            Container(
+              width: getWidth(),
+              height: 48,
+              decoration: BoxDecoration(
+                  border: borderCustom(
+                      color: ColorUtility.colorFBF8FF.withOpacity(0.30),
+                      width: 1),
+                  borderRadius: BorderRadius.circular(4.r)),
+              child: Center(
+                child: DropdownButton2(
+                  // isDense: true,
+                  hint: Text(
+                    "Select an issue type",
+                    style: StyleUtility.hintTextStyle,
+                  ),
+                  isExpanded: true,
+                  buttonStyleData: ButtonStyleData(
+                      padding: EdgeInsets.only(left: 0.w, right: 8.w)),
+                  alignment: AlignmentDirectional.centerStart,
+                  barrierColor: ColorUtility.color0D0D0E.withOpacity(0.1),
+                  iconStyleData: IconStyleData(
+                      icon: Icon(Icons.keyboard_arrow_down_outlined),
+                      iconEnabledColor: Colors.white),
+                  underline: Container(height: 0, color: Colors.transparent),
+
+                  //  value: controller.selectTicketType?.value,
+                  value: controller.selectTicketType.value.name.isNotEmpty
+                      ? controller.selectTicketType.value
+                      : null,
+                  // icon: const Icon(Icons.keyboard_arrow_down),
+                  dropdownStyleData: DropdownStyleData(
+                      elevation: 0,
+                      decoration:
+                          BoxDecoration(color: ColorUtility.color0D0D0E)),
+                  items: controller.ticketTypeList
+                      .map((DropdownModel dropdownModel) {
+                    return DropdownMenuItem(
+                        value: dropdownModel,
+                        child: Text(
+                          dropdownModel.name,
+                          // overflow: TextOverflow.ellipsis,
+                          style: StyleUtility.soraRegularWhiteTextStyle
+                              .copyWith(
+                                  fontSize: TextSizeUtility.textSize16.sp,
+                                  fontWeight: FontWeight.w400),
+                        ));
+                  }).toList(),
+                  onChanged: (dropdownModel) {
+                    if (dropdownModel == null) return;
+                    controller.selectTicketType.value =
+                        dropdownModel; // Ensure it's updated
+
+                    AppLogger.logD(
+                        'Selected value is ${controller.selectTicketType.value.name}');
+                    AppLogger.logD(
+                        'Selected Id is ${controller.selectTicketType.value.value}');
+                  },
+                ),
+              ),
+            ),
           ],
         ),
-        sizedboxheight(5),
-        Container(
-          width: getWidth(),
-          height: 48,
-          decoration: BoxDecoration(
-              border: borderCustom(
-                  color: ColorUtility.colorFBF8FF.withOpacity(0.30),
-                  width: 1),
-              borderRadius: BorderRadius.circular(4.r)),
-          child: Center(
-            child: DropdownButton2(
-              // isDense: true,
-              hint: Text("Select an issue type",style: StyleUtility.hintTextStyle,),
-              isExpanded: true,
-              buttonStyleData: ButtonStyleData(
-                  padding: EdgeInsets.only(left: 0.w, right: 8.w)),
-              alignment: AlignmentDirectional.centerStart,
-              barrierColor: ColorUtility.color0D0D0E.withOpacity(0.1),
-              iconStyleData: IconStyleData(
-                  icon: Icon(Icons.keyboard_arrow_down_outlined),
-                  iconEnabledColor: Colors.white),
-              underline: Container(height: 0, color: Colors.transparent),
-
-            //  value: controller.selectTicketType?.value,
-              value: controller.selectTicketType.value.name.isNotEmpty
-                  ? controller.selectTicketType.value
-                  : null,
-              // icon: const Icon(Icons.keyboard_arrow_down),
-              dropdownStyleData: DropdownStyleData(
-                  elevation: 0,
-                  decoration:
-                  BoxDecoration(color: ColorUtility.color0D0D0E)),
-              items: controller.ticketTypeList
-                  .map((DropdownModel dropdownModel) {
-                return DropdownMenuItem(
-                    value: dropdownModel,
-                    child: Text(
-                      dropdownModel.name,
-                      // overflow: TextOverflow.ellipsis,
-                      style: StyleUtility.soraRegularWhiteTextStyle
-                          .copyWith(
-                          fontSize: TextSizeUtility.textSize16.sp,
-                          fontWeight: FontWeight.w400),
-                    ));
-              }).toList(),
-              onChanged: (dropdownModel) {
-                if (dropdownModel == null) return;
-                controller.selectTicketType.value = dropdownModel; // Ensure it's updated
-
-                AppLogger.logD('Selected value is ${controller.selectTicketType.value.name}');
-                AppLogger.logD('Selected Id is ${controller.selectTicketType.value.value}');
-              },
-            ),
-          ),
-        ),
-      ],
-    ),
-  ));
+      ));
 }
-
-
-
 
 Widget imageUploadTicketWidget(TicketRaiseController controller) {
   return Column(
@@ -368,7 +360,8 @@ Widget imageUploadTicketWidget(TicketRaiseController controller) {
           height: 130.h,
           decoration: BoxDecoration(
             border: Border.all(
-                color: ColorUtility.colorFBF8FF .withValues(alpha:0.30), width: 1),
+                color: ColorUtility.colorFBF8FF.withValues(alpha: 0.30),
+                width: 1),
             borderRadius: borderRadiuscircular(4.r),
           ),
           child: controller.isLoadingImage.value
@@ -437,7 +430,7 @@ Widget videoUploadTicketWidget(TicketRaiseController controller) {
       sizedboxheight(10),
       Container(
         // height: 48,
-        padding:  EdgeInsets.all(8.w),
+        padding: EdgeInsets.all(8.w),
         decoration: BoxDecoration(
             borderRadius: BorderRadius.circular(4.0),
             border: Border.all(color: Colors.white, width: 0.25)),

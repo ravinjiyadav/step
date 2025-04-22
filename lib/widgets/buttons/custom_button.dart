@@ -18,6 +18,8 @@ class CustomButton extends StatelessWidget {
   final VoidCallback? onTap;
   final ButtonType? buttonType;
   final TextStyle? textStyle;
+  bool? badge;
+  String? badgeCount;
 
   CustomButton(
       {Key? key,
@@ -30,6 +32,8 @@ class CustomButton extends StatelessWidget {
       this.borderRadius,
       this.buttonType,
       this.isLoading = false,
+      this.badge = false,
+      this.badgeCount,
       this.textStyle})
       : super(key: key);
 
@@ -75,7 +79,15 @@ class CustomButton extends StatelessWidget {
                     image != null
                         ? SizedBox(
                             width: 25.w,
-                            child: Image.asset(image!))
+                            child: badge == true
+                                ? Badge(
+                                    isLabelVisible: true,
+                                    label: const Text("2"),
+                                    offset: const Offset(8, 8),
+                                    backgroundColor:
+                                        Theme.of(context).colorScheme.secondary,
+                                    child: Image.asset(image!))
+                                : Image.asset(image!))
                         : Container(),
                     Text(
                       buttonText,
@@ -97,15 +109,31 @@ class CustomButton extends StatelessWidget {
                   ],
                 )
               : Row(
-                mainAxisAlignment: MainAxisAlignment.center,
+                  mainAxisAlignment: MainAxisAlignment.center,
                   children: [
                     image != null
                         ? SizedBox(
                             width: 25.w,
                             height: 20.h,
-                            child: Image.asset(image!))
+                            child: image != null
+                                ? SizedBox(
+                                    width: 25.w,
+                                    child: badge == true
+                                        ? Badge(
+                                            // isLabelVisible: true,
+                                            label: Text(
+                                              badgeCount.toString(),
+                                              style: StyleUtility
+                                                  .soraSemiBoldFBF8FFTextStyle
+                                                  .copyWith(fontSize: 8.w),
+                                            ),
+                                            backgroundColor: Colors.red,
+                                            child: Image.asset(image!))
+                                        : Image.asset(image!))
+                                : Container(),
+                          )
                         : Container(),
-                        sizedboxWidth(2.w),
+                    sizedboxWidth(2.w),
                     Text(
                       buttonText,
                       maxLines: 1,

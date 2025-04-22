@@ -12,6 +12,11 @@ class ChatController extends GetxController {
 
   RxnNum ticketNumberCome = RxnNum(0);
   RxBool isChatSupportClosed = false.obs;
+  RxString description = ''.obs;
+  RxString image = ''.obs;
+  RxString video = ''.obs;
+  RxString imageUrl = ''.obs;
+  RxString videoUrl = ''.obs;
   //   "ticketNumber": ticketNumber,
   // "isChatSupportClosed": isChatSupportClosed
 
@@ -21,6 +26,11 @@ class ChatController extends GetxController {
 
     ticketNumberCome.value = Get.arguments['ticketNumber'] ?? 0;
     isChatSupportClosed.value = Get.arguments['isChatSupportClosed'] ?? false;
+    description.value = Get.arguments['description'] ?? '';
+    image.value = Get.arguments['image'] ?? '';
+    video.value = Get.arguments['video'] ?? '';
+    imageUrl.value = Get.arguments['imageUrl'] ?? '';
+    videoUrl.value = Get.arguments['videoUrl'] ?? '';
 
     refreshPage();
   }

@@ -203,9 +203,12 @@ Widget emailTextFieldEditProfile(EditProfileController controller) {
       enabled: controller.userProfileData.value.isEmailVerify ? false : true,
       inputTextHeader: "Email",
       validators: validateEmail,
-      fillColor: controller.userProfileData.value.isEmailVerify == false
-          ? Colors.transparent
-          : Colors.grey.withValues(alpha: 0.2),
+      fillColor:
+          //  controller.userProfileData.value.isEmailVerify
+          // controller.isLoading == false
+          // ? Colors.transparent
+          // :
+          Colors.grey.withValues(alpha: 0.2),
       controller: controller.emailController,
       inputTextStyle: StyleUtility.inputTextStyle.copyWith(
           color: controller.userProfileData.value.isEmailVerify == false
