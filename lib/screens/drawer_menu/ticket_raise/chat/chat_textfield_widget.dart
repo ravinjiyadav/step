@@ -23,7 +23,7 @@ Widget messageTipingTextfield(ChatController controller) {
                 color: ColorUtility.color565656.withAlpha(80),
               ),
               child: Text(
-                'This ticket has been closed.',
+                'This Ticket Has Been Closed!',
                 textAlign: TextAlign.center,
                 style: StyleUtility.inputTextStyle,
               ),

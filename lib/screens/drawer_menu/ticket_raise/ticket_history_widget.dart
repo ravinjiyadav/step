@@ -326,7 +326,7 @@ Widget chatSupportBtn(
           data.videoName,
           data.imageWithBasUrl,
           data.videoWithBaseUrl);
-     // controller.refreshPage();
+      controller.refreshPage();
     },
   );
 
