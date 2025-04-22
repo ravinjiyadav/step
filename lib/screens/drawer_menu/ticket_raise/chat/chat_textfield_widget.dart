@@ -22,22 +22,10 @@ Widget messageTipingTextfield(ChatController controller) {
               decoration: BoxDecoration(
                 color: ColorUtility.color565656.withAlpha(80),
               ),
-              child: Row(
-                mainAxisAlignment: MainAxisAlignment.center,
-                children: [
-                  Icon(
-                    Icons.close,
-                    color: ColorUtility.colorFBF8FF,
-                  ),
-                  SizedBox(
-                    width: 8.w,
-                  ),
-                  Text(
-                    'This ticket is closed.',
-                    textAlign: TextAlign.center,
-                    style: StyleUtility.inputTextStyle,
-                  ),
-                ],
+              child: Text(
+                'This ticket has been closed.',
+                textAlign: TextAlign.center,
+                style: StyleUtility.inputTextStyle,
               ),
             )
 
