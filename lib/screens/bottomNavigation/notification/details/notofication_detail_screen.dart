@@ -3,7 +3,6 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
 import 'package:step_app/screens/bottomNavigation/notification/details/notification_detail_controller.dart';
 import 'package:step_app/utilities/common_method.dart';
-import 'package:step_app/utilities/image_utility.dart';
 import 'package:step_app/utilities/style_utility.dart';
 import 'package:step_app/widgets/appbars/common_appbar.dart';
 import 'package:step_app/screens/bottomNavigation/notification/model/notification_list_model.dart';

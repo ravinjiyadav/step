@@ -1,3 +1,5 @@
+// ignore_for_file: deprecated_member_use
+
 import 'dart:io';
 import 'package:device_info_plus/device_info_plus.dart';
 import 'package:flutter/material.dart';
@@ -7,14 +9,10 @@ import 'package:intl/intl.dart';
 import 'package:step_app/logger/app_logger.dart';
 import 'package:step_app/utilities/app_notifier.dart';
 import 'package:step_app/utilities/app_strings.dart';
-import 'package:step_app/utilities/color_utility.dart';
 import 'package:step_app/utilities/common_alert_dialog.dart';
-import 'package:step_app/utilities/const_funtions.dart';
 import 'package:step_app/utilities/image_utility.dart';
 import '../screens/bottomNavigation/dashboard/dashboard_screen.dart';
 import '../user_controller/user_controller.dart';
-import '../widgets/buttons/button.dart';
-import 'style_utility.dart';
 
 class CommonMethod {
   //Show loading dialog

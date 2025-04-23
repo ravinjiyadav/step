@@ -113,6 +113,11 @@ class _NotificationListScreenState extends State<NotificationListScreen> {
                                 crossAxisAlignment: CrossAxisAlignment.start,
                                 children: [
                                   Image.asset(ImageUtility.userIcon,
+                                      // color: notification.users?[0].readDate !=
+                                      //         null
+                                      //     ? ColorUtility.color7D7D7D
+                                      //         .withAlpha(90)
+                                      //     : null,
                                       width: 60.w),
                                   SizedBox(
                                     width: 8.w,
@@ -133,6 +138,14 @@ class _NotificationListScreenState extends State<NotificationListScreen> {
                                               style: StyleUtility
                                                   .soraSemiBoldFBF8FFTextStyle
                                                   .copyWith(
+                                                      color: notification
+                                                                  .users?[0]
+                                                                  .readDate !=
+                                                              null
+                                                          ? ColorUtility
+                                                              .color7D7D7D
+                                                          : ColorUtility
+                                                              .colorFBF8FF,
                                                       fontSize: 14.sp,
                                                       fontWeight:
                                                           FontWeight.w400),
@@ -149,6 +162,14 @@ class _NotificationListScreenState extends State<NotificationListScreen> {
                                                   .soraSemiBoldFBF8FFTextStyle
                                                   .copyWith(
                                                       fontSize: 12.sp,
+                                                      color: notification
+                                                                  .users?[0]
+                                                                  .readDate !=
+                                                              null
+                                                          ? ColorUtility
+                                                              .color7D7D7D
+                                                          : ColorUtility
+                                                              .colorFBF8FF,
                                                       fontWeight:
                                                           FontWeight.w400),
                                               maxLines: 1,
@@ -166,6 +187,14 @@ class _NotificationListScreenState extends State<NotificationListScreen> {
                                                 style: StyleUtility
                                                     .soraSemiBoldFBF8FFTextStyle
                                                     .copyWith(
+                                                        color: notification
+                                                                    .users?[0]
+                                                                    .readDate !=
+                                                                null
+                                                            ? ColorUtility
+                                                                .color7D7D7D
+                                                            : ColorUtility
+                                                                .colorFBF8FF,
                                                         fontSize: 11.sp,
                                                         fontWeight:
                                                             FontWeight.w400),

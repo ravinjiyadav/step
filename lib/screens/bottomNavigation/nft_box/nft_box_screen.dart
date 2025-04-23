@@ -33,7 +33,7 @@ class _NftBoxScreenState extends State<NftBoxScreen> {
       if (text.isEmpty) return;
 
       if (!text.startsWith('\$')) {
-        controller.amountController.text = '\$' + text.replaceAll('\$', '');
+        controller.amountController.text = '\$${text.replaceAll('\$', '')}';
         controller.amountController.selection = TextSelection.fromPosition(
           TextPosition(offset: controller.amountController.text.length),
         );
@@ -57,7 +57,6 @@ class _NftBoxScreenState extends State<NftBoxScreen> {
                       ? circleProgressIndCustom()
                       : Stack(
                           children: [
-
                             FooterGifWidget(),
                             SingleChildScrollView(
                               child: Padding(
@@ -68,7 +67,6 @@ class _NftBoxScreenState extends State<NftBoxScreen> {
                                       SizedBox(
                                         height: 55.h,
                                       ),
-
                                       Text(
                                         "Enter your Preferred Amount",
                                         style: StyleUtility
@@ -136,7 +134,6 @@ class _NftBoxScreenState extends State<NftBoxScreen> {
                                                       ),
                                                     ),
                                                   ),
-
                                                 ],
                                               ),
                                             ),
@@ -281,7 +278,6 @@ class _NftBoxScreenState extends State<NftBoxScreen> {
                                       SizedBox(
                                         height: 20.h,
                                       ),
-
                                       SizedBox(
                                         height: 15.h,
                                       ),

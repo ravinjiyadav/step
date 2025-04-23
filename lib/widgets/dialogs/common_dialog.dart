@@ -6,7 +6,6 @@ import 'package:step_app/utilities/color_utility.dart';
 import 'package:step_app/utilities/const_funtions.dart';
 import 'package:step_app/utilities/style_utility.dart';
 import 'package:step_app/utilities/text_size_utility.dart';
-import 'package:step_app/widgets/buttons/button.dart';
 import 'package:step_app/widgets/buttons/custom_button.dart';
 
 class CommonDialogs {
@@ -77,7 +76,7 @@ class CommonDialogs {
                       SizedBox(width: 12.w),
                       CustomButton(
                         onTap: () {
-                                Navigator.of(context).pop(false);
+                          Navigator.of(context).pop(false);
                         },
                         buttonText: AppStrings.buttonCancel,
                         width: getWidth(0.23),

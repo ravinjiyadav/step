@@ -3,7 +3,6 @@ import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
 import 'package:step_app/screens/drawer_menu/ticket_raise/chat/chat_controller.dart';
-import 'package:step_app/screens/drawer_menu/ticket_raise/ticket_history_widget.dart';
 import 'package:step_app/utilities/app_strings.dart';
 import 'package:step_app/utilities/color_utility.dart';
 import 'package:step_app/utilities/const_funtions.dart';
@@ -123,9 +122,9 @@ class _CustomExpansionTileState extends State<CustomExpansionTileTicket> {
     return Container(
         margin: EdgeInsets.only(top: 16.h),
         decoration: BoxDecoration(
-          color: const Color(0xFF0A0A0A),
+          color: ColorUtility.color000000,
           borderRadius: BorderRadius.circular(12.r),
-          border: Border.all(color: Colors.white.withOpacity(0.1)),
+          border: Border.all(color: Colors.white.withAlpha(10)),
         ),
         child: Column(children: [
           GestureDetector(

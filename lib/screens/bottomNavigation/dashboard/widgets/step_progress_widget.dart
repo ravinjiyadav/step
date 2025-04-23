@@ -1,5 +1,3 @@
-import 'dart:ui';
-
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:step_app/screens/bottomNavigation/dashboard/dashboard_screen_provider.dart';
@@ -36,6 +34,7 @@ class StepProgressWidget extends StatelessWidget {
         //     ),
         //   ),
         // ),
+
         Column(
           crossAxisAlignment: CrossAxisAlignment.center,
           mainAxisAlignment: MainAxisAlignment.center,
@@ -47,7 +46,6 @@ class StepProgressWidget extends StatelessWidget {
             Stack(
               alignment: Alignment.center,
               children: [
-
                 Container(
                   //  margin: EdgeInsets.all(3.sp),
                   // width: 176.sp,
@@ -57,19 +55,18 @@ class StepProgressWidget extends StatelessWidget {
                   decoration: BoxDecoration(
                     shape: BoxShape.circle,
                     color: Colors.white.withValues(alpha: 1.3),
-
                   ),
-
                 ),
-
                 CustomPaint(
                   foregroundPainter: MyPainter(
                       lineColor: Colors.transparent,
-                     // completeColor: ColorUtility.circleGradientColor,
+                      // completeColor: ColorUtility.circleGradientColor,
                       completeColor: ColorUtility.blueGradientColor,
-                    //  completePercent: provider.valueForCircularProgress,
-                    //  completePercent: 20,
-                      completePercent: provider.valueForCircularProgress > 0.1 ? provider.valueForCircularProgress : 0.1,
+                      //  completePercent: provider.valueForCircularProgress,
+                      //  completePercent: 20,
+                      completePercent: provider.valueForCircularProgress > 0.1
+                          ? provider.valueForCircularProgress
+                          : 0.1,
                       width: 10.0.sp),
                   child: Container(
                     margin: EdgeInsets.all(3.sp),
@@ -82,10 +79,11 @@ class StepProgressWidget extends StatelessWidget {
                       color: Colors.black,
                       boxShadow: [
                         BoxShadow(
-                          color: Colors.white.withOpacity(0.5),
+                          color: Colors.white.withValues(alpha: 0.50),
                           blurRadius: 10,
                           spreadRadius: 2,
-                          offset: const Offset(0, 4), // changes position of shadow
+                          offset:
+                              const Offset(0, 4), // changes position of shadow
                         ),
                       ],
                     ),
@@ -93,8 +91,10 @@ class StepProgressWidget extends StatelessWidget {
                         child: Column(
                       mainAxisAlignment: MainAxisAlignment.center,
                       children: [
-
-                        Image.asset(ImageUtility.walkUserIcon,width: 24,),
+                        Image.asset(
+                          ImageUtility.walkUserIcon,
+                          width: 24,
+                        ),
                         SizedBox(
                           height: 10.h,
                         ),
@@ -104,8 +104,8 @@ class StepProgressWidget extends StatelessWidget {
                               : provider.totalSteps < 0
                                   ? "0"
                                   : "${provider.totalSteps}",
-                          style: StyleUtility.ts24white600SoroFBF8FF
-                              .copyWith(fontSize: TextSizeUtility.textSize28.sp),
+                          style: StyleUtility.ts24white600SoroFBF8FF.copyWith(
+                              fontSize: TextSizeUtility.textSize28.sp),
                         ),
                         // sizedboxheight(5),
                         // Text(

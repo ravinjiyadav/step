@@ -1,4 +1,3 @@
-// ignore_for_file: prefer_const_constructors, avoid_print, prefer_const_literals_to_create_immutables
 import 'package:flutter/material.dart';
 import 'package:flutter_linkify/flutter_linkify.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
@@ -19,7 +18,6 @@ Widget messageViewBox(
       itemCount: messageList.length,
       physics: NeverScrollableScrollPhysics(),
       shrinkWrap: true,
-      // padding: EdgeInsets.only(top: 10.sp, bottom: 10.sp),
       itemBuilder: (context, index) {
         ChatMessageModel message = messageList[index];
         return Container(

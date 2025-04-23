@@ -157,7 +157,7 @@ class _NftBoxHistoryScreenState extends State<NftBoxHistoryScreen> {
                                           height: 7.h,
                                         ),
                                         Text(
-                                          "+\$${history.amountUsd}" ?? "",
+                                          "+\$${history.amountUsd}",
                                           style: StyleUtility
                                               .soraBoldFBF8FFTextStyle
                                               .copyWith(
@@ -173,8 +173,7 @@ class _NftBoxHistoryScreenState extends State<NftBoxHistoryScreen> {
                               Padding(
                                 padding: EdgeInsets.all(8.w),
                                 child: Row(
-
-                                //  mai,
+                                  //  mai,
                                   children: [
                                     Text(
                                       "MNT",

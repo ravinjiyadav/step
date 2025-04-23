@@ -6,7 +6,6 @@ import 'package:step_app/routes/app_routes.dart';
 import 'package:step_app/utilities/image_utility.dart';
 import 'package:step_app/utilities/style_utility.dart';
 import 'package:step_app/utilities/text_size_utility.dart';
-import 'package:step_app/widgets/footer_gif_widget.dart';
 
 class InitialSplashScreen extends StatefulWidget {
   const InitialSplashScreen({Key? key}) : super(key: key);

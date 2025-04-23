@@ -1,5 +1,4 @@
 import 'dart:io';
-
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
@@ -8,7 +7,6 @@ import 'package:step_app/screens/drawer_menu/ticket_raise/chat/chat_controller.d
 import 'package:step_app/screens/drawer_menu/ticket_raise/chat/chat_textfield_widget.dart';
 import 'package:step_app/screens/drawer_menu/ticket_raise/chat/chat_widget.dart';
 import 'package:step_app/screens/drawer_menu/ticket_raise/ticket_history_widget.dart';
-import 'package:step_app/screens/drawer_menu/ticket_raise/ticket_raise_controller.dart';
 import 'package:step_app/utilities/color_utility.dart';
 import 'package:step_app/utilities/const_funtions.dart';
 import 'package:step_app/widgets/appbars/common_appbar.dart';
@@ -68,8 +66,6 @@ class _ChatScreenState extends State<ChatScreen> {
                         ),
                       ),
                     ),
-                    // sizedboxheight(10),
-                    // ticketClosedContainer(controller.messageList.first.status),
                     Padding(
                       padding: EdgeInsets.symmetric(
                         horizontal: 8.w,

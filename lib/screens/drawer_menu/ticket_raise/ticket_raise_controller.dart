@@ -36,31 +36,8 @@ class TicketRaiseController extends GetxController {
   void onInit() {
     super.onInit();
     refreshPage();
-
     ticketTypeList.clear();
-
     getIssueTypeApi();
-    // ticketTypeList.add(
-    //     DropdownModel.fromMap("Balance/Wallet Issue", "Balance/Wallet Issue"));
-    // ticketTypeList
-    //     .add(DropdownModel.fromMap("Country change", "Country change"));
-    // ticketTypeList
-    //     .add(DropdownModel.fromMap("General Inquiry", "General Inquiry"));
-    // ticketTypeList
-    //     .add(DropdownModel.fromMap("Level Income Issue", "Level Income Issue"));
-    // ticketTypeList.add(
-    //     DropdownModel.fromMap("Login/ Signup Issue", "Login/ Signup Issue"));
-    // ticketTypeList.add(
-    //     DropdownModel.fromMap("Matching Bonus Issue", "Matching Bonus Issue"));
-    // ticketTypeList.add(DropdownModel.fromMap("Other Issue", "Other Issue"));
-    // ticketTypeList
-    //     .add(DropdownModel.fromMap("Step Count issue", "Step Count issue"));
-    // ticketTypeList
-    //     .add(DropdownModel.fromMap("Step reward issue", "Step reward issue"));
-    // ticketTypeList
-    //     .add(DropdownModel.fromMap("Withdrawal Issue", "Withdrawal Issue"));
-
-    //  selectTicketType.value = ticketTypeList[1];
   }
 
   refreshPage() {
@@ -92,10 +69,6 @@ class TicketRaiseController extends GetxController {
   Future<void> getIssueTypeApi() async {
     final Map res = await ApiService.ticketIssueTypes();
 
-    List<TicketRaisedHistoryModel> ticketRaisedHistoryList = [];
-
-    // RxList<DropdownModel> ticketTypeList = <DropdownModel>[].obs;
-
     List<DropdownModel> ticketTypeList = <DropdownModel>[];
 
     if (res["success"]) {
@@ -116,10 +89,8 @@ class TicketRaiseController extends GetxController {
     final Map res = await ApiService.closeTickets(request);
 
     if (res["success"]) {
-      // CommonMethod.showSuccessToast(msg: res["msg"] ?? "", isSuccess: true);
       AppNotifier.showSuccessSnackBar(message: res["msg"] ?? "");
     } else {
-      // CommonMethod.showErrorMsg(msg: res["msg"] ?? "");
       AppNotifier.showErrorSnackBar(message: res["msg"] ?? "");
     }
 

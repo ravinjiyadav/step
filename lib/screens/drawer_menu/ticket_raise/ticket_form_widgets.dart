@@ -31,7 +31,6 @@ Widget generateTicketFormWidget(TicketRaiseController controller) {
       padding: const EdgeInsets.only(right: 8.0, left: 8.0),
       decoration: BoxDecoration(
         borderRadius: BorderRadius.circular(8.0),
-        // gradient: LinearGradient(colors: ColorUtility.borderButtonColor)
       ),
       child: Form(
         key: controller.formKey,
@@ -63,7 +62,6 @@ Widget generateTicketFormWidget(TicketRaiseController controller) {
                 sizedboxWidth(8.0),
                 InkWell(
                   onTap: () {
-                    // Routes.ticketTermConditionScreen();
                     Routes.ticketSupportTermConditionWebViewScreen();
                   },
                   child: RichText(
@@ -87,15 +85,6 @@ Widget generateTicketFormWidget(TicketRaiseController controller) {
                       ],
                     ),
                   ),
-                  // Text(
-                  //   "Terms & Conditions",
-                  //   style: StyleUtility.soraRegularWhiteTextStyle.copyWith(
-                  //     fontSize: TextSizeUtility.textSize13.sp,
-                  //     decoration: TextDecoration.underline,
-                  //     color: ColorUtility.color5C65E1,
-                  //     decorationColor: ColorUtility.color5C65E1,
-                  //   ),
-                  // ),
                 )
               ],
             ),
@@ -157,12 +146,6 @@ Widget whatsappNumberTextFieldEditProfile(TicketRaiseController controller) {
               textAlign: TextAlign.start,
               style: StyleUtility.inputTextStyle
                   .copyWith(color: ColorUtility.colorFFFFF),
-              // validator: (phone) {
-              //   if (phone == null || phone.number.isEmpty) {
-              //     return 'Please enter a valid whatsapp number';
-              //   }
-              //   return null;
-              // },
               decoration: InputDecoration(
                 fillColor: Colors.transparent,
                 hintText: "Enter your whatsapp number",
@@ -174,32 +157,32 @@ Widget whatsappNumberTextFieldEditProfile(TicketRaiseController controller) {
                 border: OutlineInputBorder(
                   borderRadius: BorderRadius.circular(4.r),
                   borderSide: BorderSide(
-                      color: ColorUtility.colorFBF8FF.withOpacity(0.30),
+                      color: ColorUtility.colorFBF8FF.withValues(alpha: 0.30),
                       width: 1),
                 ),
                 disabledBorder: OutlineInputBorder(
                   borderRadius: BorderRadius.circular(10.r),
                   borderSide: BorderSide(
-                      color: ColorUtility.colorFBF8FF.withOpacity(0.30),
+                      color: ColorUtility.colorFBF8FF.withValues(alpha: (0.30)),
                       width: 1),
                 ),
                 errorStyle: TextStyle(color: Colors.red),
                 enabledBorder: OutlineInputBorder(
                   borderRadius: BorderRadius.circular(4.r),
                   borderSide: BorderSide(
-                      color: ColorUtility.colorFBF8FF.withOpacity(0.30),
+                      color: ColorUtility.colorFBF8FF.withValues(alpha: (0.30)),
                       width: 1),
                 ),
                 focusedBorder: OutlineInputBorder(
                   borderRadius: BorderRadius.circular(4.r),
                   borderSide: BorderSide(
-                      color: ColorUtility.colorFBF8FF.withOpacity(0.30),
+                      color: ColorUtility.colorFBF8FF.withValues(alpha: (0.30)),
                       width: 1),
                 ),
                 focusedErrorBorder: OutlineInputBorder(
                   borderRadius: BorderRadius.circular(4.r),
                   borderSide: BorderSide(
-                      color: ColorUtility.colorFBF8FF.withOpacity(0.30),
+                      color: ColorUtility.colorFBF8FF.withValues(alpha: (0.30)),
                       width: 1),
                 ),
                 errorBorder: OutlineInputBorder(
@@ -272,7 +255,7 @@ Widget ticketType(TicketRaiseController controller) {
               height: 48,
               decoration: BoxDecoration(
                   border: borderCustom(
-                      color: ColorUtility.colorFBF8FF.withOpacity(0.30),
+                      color: ColorUtility.colorFBF8FF.withValues(alpha: (0.30)),
                       width: 1),
                   borderRadius: BorderRadius.circular(4.r)),
               child: Center(
@@ -286,7 +269,8 @@ Widget ticketType(TicketRaiseController controller) {
                   buttonStyleData: ButtonStyleData(
                       padding: EdgeInsets.only(left: 0.w, right: 8.w)),
                   alignment: AlignmentDirectional.centerStart,
-                  barrierColor: ColorUtility.color0D0D0E.withOpacity(0.1),
+                  barrierColor:
+                      ColorUtility.color0D0D0E.withValues(alpha: (0.1)),
                   iconStyleData: IconStyleData(
                       icon: Icon(Icons.keyboard_arrow_down_outlined),
                       iconEnabledColor: Colors.white),
@@ -345,12 +329,6 @@ Widget imageUploadTicketWidget(TicketRaiseController controller) {
                   fontWeight: FontWeight.w400),
             ),
           ),
-          // Text("*",
-          //     style: StyleUtility.soraRegularWhiteTextStyle.copyWith(
-          //       fontSize: TextSizeUtility.textSize16.sp,
-          //       color: ColorUtility.colorFC2E2E,
-          //       fontWeight: FontWeight.w400,
-          //     ))
         ],
       ),
       sizedboxheight(8),
@@ -469,88 +447,6 @@ Widget videoUploadTicketWidget(TicketRaiseController controller) {
     ],
   );
 }
-
-// Widget videoUploadTicketWidget(TicketRaiseController controller) {
-//   return Column(
-//     children: [
-//       Row(
-//         children: [
-//           Expanded(
-//             child: Text(
-//               "Please upload a video for reference",
-//               style: StyleUtility.soraRegularWhiteTextStyle.copyWith(
-//                   fontSize: TextSizeUtility.textSize16.sp,
-//                   fontWeight: FontWeight.w400),
-//             ),
-//           ),
-//           // Text("*",
-//           //     style: StyleUtility.soraRegularWhiteTextStyle.copyWith(
-//           //       fontSize: TextSizeUtility.textSize16.sp,
-//           //       color: ColorUtility.colorFC2E2E,
-//           //       fontWeight: FontWeight.w400,
-//           //     ))
-//         ],
-//       ),
-//       sizedboxheight(8),
-//       Obx(() => Container(
-//             width: getWidth(),
-//             height: 150.h,
-//             decoration: BoxDecoration(
-//               border: Border.all(
-//                   color: ColorUtility.colorFBF8FF .withValues(alpha:0.30), width: 1),
-//               borderRadius: borderRadiuscircular(4.r),
-//             ),
-//             child: controller.isLoadingVideo.value
-//                 ? circleProgressIndCustom()
-//                 : controller.videoPath.value != ""
-//                     ? Stack(
-//                         children: [
-//                           Center(
-//                             child: Container(
-//                               padding: EdgeInsets.all(8.h),
-//                               child: Text(
-//                                 basename(controller.videoPath.value),
-//                                 textAlign: TextAlign.center,
-//                                 style: StyleUtility.ts12white400Soro,
-//                               ),
-//                             ),
-//                           ),
-//                           Positioned(
-//                               top: 5.h,
-//                               right: 5.h,
-//                               child: InkWell(
-//                                 onTap: () {
-//                                   controller.videoPath.value = '';
-//                                 },
-//                                 child: Icon(
-//                                   Icons.cancel,
-//                                   color: Colors.white,
-//                                 ),
-//                               ))
-//                         ],
-//                       )
-//                     : InkWell(
-//                         onTap: () {
-//                           controller.videoOnClick();
-//                         },
-//                         child: Column(
-//                           mainAxisAlignment: MainAxisAlignment.center,
-//                           children: [
-//                             SizedBox(
-//                               width: 40.h,
-//                               height: 40.h,
-//                               child: Image.asset(ImageUtility.uploadIcon),
-//                             ),
-//                             Text('upload',
-//                                 style: StyleUtility.inputTextStyle
-//                                     .copyWith(color: ColorUtility.colorFFFFF)),
-//                           ],
-//                         ),
-//                       ),
-//           ))
-//     ],
-//   );
-// }
 
 Widget submitBtnTicket(TicketRaiseController controller) {
   return CustomButton(
