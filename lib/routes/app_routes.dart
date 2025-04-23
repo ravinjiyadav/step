@@ -1,6 +1,5 @@
 // ignore_for_file: prefer_const_constructors
 import 'package:get/get.dart';
-import 'package:step_app/bindings/alpha_package_bindings.dart';
 import 'package:step_app/bindings/bottom_nav_bar_binding.dart';
 import 'package:step_app/bindings/business_expiry_bindings.dart';
 import 'package:step_app/bindings/challenger_ground_binding.dart';
@@ -14,10 +13,9 @@ import 'package:step_app/bindings/login_binding.dart';
 import 'package:step_app/bindings/loyalty_program_detail_binding.dart';
 import 'package:step_app/bindings/community_reward_binding.dart';
 import 'package:step_app/bindings/nft_box_history_bindings.dart';
-import 'package:step_app/bindings/nft_detail_bindings.dart';
+import 'package:step_app/bindings/nft_box_detail_bindings.dart';
 import 'package:step_app/bindings/phone_verification_bindings.dart';
 import 'package:step_app/bindings/referral_system_bindings.dart';
-import 'package:step_app/bindings/nft_detail_binding.dart';
 import 'package:step_app/bindings/rewarl_level_binding.dart';
 import 'package:step_app/bindings/select_country_binding.dart';
 import 'package:step_app/bindings/drawer_menu_bindings.dart';
@@ -34,7 +32,6 @@ import 'package:step_app/bindings/warning_message_bindings.dart';
 import 'package:step_app/bindings/webview_buinding.dart';
 import 'package:step_app/bindings/withdraw_bindings.dart';
 import 'package:step_app/models/matching_bonus_model.dart';
-import 'package:step_app/models/nftpackage_model.dart';
 import 'package:step_app/screens/auth/forgot_password/forgot_password_screen.dart';
 import 'package:step_app/screens/auth/login/login_screen.dart';
 import 'package:step_app/screens/auth/selectCountry/select_country_screen.dart';
@@ -57,7 +54,6 @@ import 'package:step_app/screens/challenger_ground/challenger_ground_screen/chal
 import 'package:step_app/screens/challenger_ground/challenger_ground_screen/challenger_ground_detail_screen/joined_challenger_detail_screen/view_team_performance_screen/view_team_performance_screen.dart';
 import 'package:step_app/screens/challenger_ground/challenger_ground_screen/challenger_ground_detail_screen/ongoing_challenger_detail_screen/ongoing_challenge_detail_screen.dart';
 import 'package:step_app/screens/challenger_ground/challenger_ground_screen/challenger_ground_screen.dart';
-import 'package:step_app/screens/drawer_menu/alpha_package/alpha_package_screen.dart';
 import 'package:step_app/screens/drawer_menu/community_reward/business_expiry/business_expiry_screen.dart';
 import 'package:step_app/screens/drawer_menu/community_reward/community_reward_screen.dart';
 import 'package:step_app/screens/drawer_menu/subsciption/subscription_page.dart';
@@ -73,7 +69,6 @@ import 'package:step_app/screens/drawer_menu/reward%20level/reward_level_screen.
 import 'package:step_app/screens/drawer_menu/drawer_menu_screen/drawer_menu_screen.dart';
 import 'package:step_app/screens/auth/splash/splash_screen.dart';
 import 'package:step_app/routes/route_name.dart';
-import 'package:step_app/screens/bottomNavigation/nft_package_detail/nft_package_detail_screen.dart';
 import 'package:step_app/screens/drawer_menu/ticket_raise/chat/chat_screen.dart';
 import 'package:step_app/screens/drawer_menu/ticket_raise/ticket_raise_screen.dart';
 import 'package:step_app/screens/drawer_menu/staking/staking_screen.dart';
@@ -243,13 +238,13 @@ class Routes {
       binding: EditProfileBinding(),
       showCupertinoParallax: true,
     ),
-    GetPage(
-      name: RouteName.nftDetailScreen,
-      page: () => NFTDetailScreen(),
-      popGesture: true,
-      binding: NFTDetailBindings(),
-      showCupertinoParallax: true,
-    ),
+    // GetPage(
+    //   name: RouteName.nftDetailScreen,
+    //   page: () => NFTDetailScreen(),
+    //   popGesture: true,
+    //   binding: NFTDetailBindings(),
+    //   showCupertinoParallax: true,
+    // ),
     GetPage(
       name: RouteName.walletScreen,
       page: () => WalletScreen(),
@@ -425,12 +420,12 @@ class Routes {
       binding: PhoneVerificationBindings(),
       popGesture: true,
     ),
-    GetPage(
-      name: RouteName.alphaPackageScreen,
-      page: () => AlphaPackageScreen(),
-      binding: AlphaPackageBindings(),
-      popGesture: true,
-    ),
+    // GetPage(
+    //   name: RouteName.alphaPackageScreen,
+    //   page: () => AlphaPackageScreen(),
+    //   binding: AlphaPackageBindings(),
+    //   popGesture: true,
+    // ),
     GetPage(
       name: RouteName.notificationListScreen,
       page: () => NotificationListScreen(),
@@ -474,7 +469,7 @@ class Routes {
         name: RouteName.nftboxDetailScreen,
         page: () => NftBoxDetailScreen(),
         popGesture: true,
-        binding: NftDetailBindings()),
+        binding: NftBoxDetailBindings()),
     GetPage(
         name: RouteName.nftboxHistoryScreen,
         page: () => NftBoxHistoryScreen(),
@@ -579,13 +574,13 @@ class Routes {
     return await Get.toNamed(RouteName.faqScreen);
   }
 
-  static Future<void> nftDetailScreen(
-      NftPackageModel nftPackageModel, int id) async {
-    return await Get.toNamed(RouteName.nftDetailScreen, arguments: {
-      "nftPackageModel": nftPackageModel,
-      "id": id,
-    });
-  }
+  // static Future<void> nftDetailScreen(
+  //     NftPackageModel nftPackageModel, int id) async {
+  //   return await Get.toNamed(RouteName.nftDetailScreen, arguments: {
+  //     "nftPackageModel": nftPackageModel,
+  //     "id": id,
+  //   });
+  // }
 
   static Future<void> withdrawScreen(WalletWithdrawalType type) async {
     return await Get.toNamed(RouteName.withdrawScreen, arguments: type);

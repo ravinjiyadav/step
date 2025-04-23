@@ -135,6 +135,7 @@ class ImageUtility {
   static const String userIcon = 'assets/icons/user_icon.png';
   static const String walkUserIcon = 'assets/icons/walk_user_icon.png';
   static const String chatIcon = 'assets/icons/chat_icon.png';
+  static const String greyUserIcon = 'assets/icons/grey_user_icon.png';
 
   //gif
 }

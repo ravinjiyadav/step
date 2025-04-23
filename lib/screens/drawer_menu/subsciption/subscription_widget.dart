@@ -543,7 +543,7 @@ Widget renewNowBtn(MyplanSubscription mySubscriptionModel) {
     onTap: () {
       AppLogger.logD("Id is ${mySubscriptionModel.id}");
 
-      Routes.alphaPackageScreen(mySubscriptionModel.id);
+      // Routes.alphaPackageScreen(mySubscriptionModel.id);
     },
     child: Container(
       alignment: Alignment.center,

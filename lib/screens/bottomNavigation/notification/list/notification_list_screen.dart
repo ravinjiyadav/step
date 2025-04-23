@@ -112,13 +112,18 @@ class _NotificationListScreenState extends State<NotificationListScreen> {
                               Row(
                                 crossAxisAlignment: CrossAxisAlignment.start,
                                 children: [
-                                  Image.asset(ImageUtility.userIcon,
-                                      // color: notification.users?[0].readDate !=
-                                      //         null
-                                      //     ? ColorUtility.color7D7D7D
-                                      //         .withAlpha(90)
-                                      //     : null,
+                                  Image.asset(
+                                      notification.users?[0].readDate != null
+                                          ? ImageUtility.greyUserIcon
+                                          : ImageUtility.userIcon,
                                       width: 60.w),
+                                  //         null
+                                  // color: notification.users?[0].readDate !=
+                                  //         null
+                                  //     ? ColorUtility.color7D7D7D
+                                  //         .withAlpha(90)
+                                  //     : null,
+
                                   SizedBox(
                                     width: 8.w,
                                   ),
