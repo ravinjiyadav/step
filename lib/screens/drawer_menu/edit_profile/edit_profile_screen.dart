@@ -170,9 +170,6 @@ class _EditProfileScreenState extends State<EditProfileScreen> {
                                                                 .text
                                                                 .length <
                                                             6) {
-                                                          // CommonMethod.showErrorMsg(
-                                                          //   //  Get.context!,
-                                                          //    msg: "Please enter whatsapp number.");
                                                           AppNotifier.showErrorSnackBar(
                                                               message: AppStrings
                                                                   .toastPleaseEnterWhatsappNumber);

@@ -4,7 +4,6 @@ import 'package:step_app/bindings/bottom_nav_bar_binding.dart';
 import 'package:step_app/bindings/business_expiry_bindings.dart';
 import 'package:step_app/bindings/challenger_ground_binding.dart';
 import 'package:step_app/bindings/chat_bindings.dart';
-import 'package:step_app/bindings/event_binding.dart';
 import 'package:step_app/bindings/forgot_password_binding.dart';
 import 'package:step_app/bindings/edit_profile_binding.dart';
 import 'package:step_app/bindings/faq_binding.dart';
@@ -43,7 +42,6 @@ import 'package:step_app/screens/auth/signup/screens/signup_mobile_screen.dart';
 import 'package:step_app/screens/auth/splash/initial_splash_screen.dart';
 import 'package:step_app/screens/auth/warning_screen/warning_message_screen.dart';
 import 'package:step_app/screens/bottomNavigation/bottom_navigation.dart';
-import 'package:step_app/screens/bottomNavigation/leaderboard/leaderboard_screen.dart';
 import 'package:step_app/screens/bottomNavigation/nft_box_detail/nft_box_detail_screen.dart';
 import 'package:step_app/screens/bottomNavigation/nft_box_history/nft_box_history_screen.dart';
 import 'package:step_app/screens/bottomNavigation/notification/details/notofication_detail_screen.dart';
@@ -60,7 +58,6 @@ import 'package:step_app/screens/drawer_menu/subsciption/subscription_page.dart'
 import 'package:step_app/screens/drawer_menu/edit_profile/edit_profile_screen.dart';
 import 'package:step_app/screens/drawer_menu/edit_profile/email_otp/otp_enter_screen.dart';
 import 'package:step_app/screens/drawer_menu/edit_profile/phone_otp_enter/phone_otp_enter_screen.dart';
-import 'package:step_app/screens/drawer_menu/event/event_screen.dart';
 import 'package:step_app/screens/drawer_menu/faq/faq_screen.dart';
 import 'package:step_app/screens/bottomNavigation/forecast/forecast_screen.dart';
 import 'package:step_app/screens/drawer_menu/referralSystem/referral_system_screen.dart';
@@ -203,13 +200,13 @@ class Routes {
       binding: WebViewBinding(PageType.howItIsWork),
       showCupertinoParallax: true,
     ),
-    GetPage(
-      name: RouteName.eventScreen,
-      page: () => EventScreen(),
-      popGesture: true,
-      binding: EventBinding(),
-      showCupertinoParallax: true,
-    ),
+    // GetPage(
+    //   name: RouteName.eventScreen,
+    //   page: () => EventScreen(),
+    //   popGesture: true,
+    //   binding: EventBinding(),
+    //   showCupertinoParallax: true,
+    // ),
     GetPage(
       name: RouteName.withdrawScreen,
       page: () => WithdrawScreen(),
@@ -253,13 +250,13 @@ class Routes {
       showCupertinoParallax: true,
     ),
 
-    GetPage(
-      name: RouteName.leaderBoardScreen,
-      page: () => LeaderBoardScreen(),
-      popGesture: true,
-      binding: LeaderBoardBinding(),
-      showCupertinoParallax: true,
-    ),
+    // GetPage(
+    //   name: RouteName.leaderBoardScreen,
+    //   page: () => LeaderBoardScreen(),
+    //   popGesture: true,
+    //   binding: LeaderBoardBinding(),
+    //   showCupertinoParallax: true,
+    // ),
 
     GetPage(
       name: RouteName.stepRewardHistory,

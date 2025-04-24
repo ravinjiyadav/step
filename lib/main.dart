@@ -16,7 +16,6 @@ import 'package:step_app/routes/route_name.dart';
 import 'package:step_app/screens/bottomNavigation/dashboard/dashboard_screen_provider.dart';
 import 'package:step_app/background_services/navigation_service.dart';
 import 'package:step_app/background_services/custom_background_services.dart';
-import 'package:step_app/user_controller/global_controller.dart';
 import 'package:step_app/user_controller/user_controller.dart';
 import 'package:step_app/utilities/shared_preference.dart';
 import 'firebase/flutter_local_notification.dart';
@@ -37,7 +36,6 @@ void main() async {
   // FirebaseAnalyticsObserver observer =
   // FirebaseAnalyticsObserver(analytics: analytics);
 
-
   await SystemChrome.setPreferredOrientations([DeviceOrientation.portraitUp]);
   SystemChrome.setSystemUIOverlayStyle(SystemUiOverlayStyle(
       systemNavigationBarColor: Colors.black,
@@ -56,13 +54,13 @@ void main() async {
 
 Future<void> dependencyInjection() async {
   final UserController userController = UserController();
-  final GlobalController globalController = GlobalController();
+  // final GlobalController globalController = GlobalController();
   final ConnectivityPlusController connectivityPlusController =
       ConnectivityPlusController();
 
   // Get.put(preferences, permanent: true);
   Get.put(userController, permanent: true);
-  Get.put(globalController, permanent: true);
+  // Get.put(globalController, permanent: true);
   Get.put(connectivityPlusController, permanent: true);
 
   // userController.alreadyLoginCheck();
@@ -85,12 +83,10 @@ class _MyAppState extends State<MyApp> {
   prefcall() async {
     await Preference().instance();
     String? fcmToken;
-    try{
-      fcmToken  = await FirebaseMessaging.instance.getToken();
-
-    }catch(e){
+    try {
+      fcmToken = await FirebaseMessaging.instance.getToken();
+    } catch (e) {
       AppLogger.logD("FCM Token is =>  $fcmToken");
-
     }
   }
 
@@ -116,7 +112,7 @@ class _MyAppState extends State<MyApp> {
               //     centerTitle: true),
             ),
             // home: AuthSelectionScreen(),
-          //  initialRoute: RouteName.splashScreen,
+            //  initialRoute: RouteName.splashScreen,
             initialRoute: RouteName.initialSplashScreen,
             popGesture: true,
             defaultTransition: Transition.cupertino,

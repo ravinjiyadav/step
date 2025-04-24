@@ -7,22 +7,18 @@ import 'package:step_app/utilities/app_strings.dart';
 
 class ConnectivityPlusController extends GetxController {
   // internet check with snakbar
-  bool alertDiloagInternetOpen = false;
   Future<bool> checkInternetConnection() async {
     bool isWifiMobDataOn = await isWifiMobileDataOn();
 
     if (isWifiMobDataOn == false) {
-     // showSnakBarBottomCustomRed('Please turn on your wifi or mobile data');
-      // CommonMethod.showErrorMsg(msg: "Please turn on your wifi or mobile data");
-     AppNotifier.showErrorSnackBar(message:AppStrings.toastPleaseTurnOnYourWifiOrMobileData);
+      AppNotifier.showErrorSnackBar(
+          message: AppStrings.toastPleaseTurnOnYourWifiOrMobileData);
       return false;
     }
 
     bool isInterNetRuning = await hasNetwork();
 
     if (isInterNetRuning == false) {
-     // showSnakBarBottomCustomRed('No Internet found.');
-      // CommonMethod.showErrorMsg(msg: "No Internet found.");
       AppNotifier.showErrorSnackBar(message: "No Internet found.");
       return false;
     }

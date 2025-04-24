@@ -4,8 +4,6 @@ import 'package:step_app/logger/app_logger.dart';
 import 'package:step_app/networking/repository/notification_repository.dart';
 
 class CommonMenuHeaderController extends GetxController {
-
-
   RxInt notificationCount = 0.obs;
 
   Future<void> getNotificationCount() async {

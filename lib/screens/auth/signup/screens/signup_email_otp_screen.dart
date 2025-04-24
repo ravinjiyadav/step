@@ -247,9 +247,6 @@ class _SignupEmailOTPScreenState extends State<SignupEmailOTPScreen> {
                                                   AppNotifier.showErrorSnackBar(
                                                       message: AppStrings
                                                           .toastPleaseFillRequiredField);
-                                                  // CommonMethod.showErrorMsg(
-                                                  //    msg:
-                                                  //     "Please fill Required field");
                                                 }
                                               },
                                             ),
