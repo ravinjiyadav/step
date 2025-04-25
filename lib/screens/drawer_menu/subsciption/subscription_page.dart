@@ -7,7 +7,6 @@ import 'package:step_app/widgets/no_data_found.dart';
 
 class SubscriptionPage extends StatelessWidget {
   SubscriptionPage({super.key});
-
   final SubscriptionController controller = Get.find();
   @override
   Widget build(BuildContext context) {

@@ -5,7 +5,6 @@ import 'package:get/get.dart';
 import 'package:step_app/routes/app_routes.dart';
 import 'package:step_app/utilities/app_strings.dart';
 import 'package:step_app/utilities/const_funtions.dart';
-
 import '../../../utilities/color_utility.dart';
 import '../../../utilities/style_utility.dart';
 import '../../../widgets/buttons/button.dart';

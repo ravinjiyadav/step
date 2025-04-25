@@ -21,16 +21,13 @@ Widget rewardLevelListview(RewardlevelController controller) {
               itemBuilder: (context, i) {
                 RewardLevelModel data = controller.rewardLevelList[i];
                 return Container(
-                  // padding: const EdgeInsets.all(8.0),
                   margin: EdgeInsets.only(top: 10.0, left: 16.w, right: 16.w),
                   decoration: BoxDecoration(
-                      color: ColorUtility.color050505.withValues(alpha: 0.10),
-                        border: Border.all(
-                            color: ColorUtility.color999999, width: 0.5),
-                      borderRadius: BorderRadius.circular(12.0),
-                      // gradient: LinearGradient(
-                      //     colors: ColorUtility.borderButtonColor)
-                          ),
+                    color: ColorUtility.color050505.withValues(alpha: 0.10),
+                    border:
+                        Border.all(color: ColorUtility.color999999, width: 0.5),
+                    borderRadius: BorderRadius.circular(12.0),
+                  ),
                   child: Column(
                     children: [
                       Container(
@@ -44,7 +41,7 @@ Widget rewardLevelListview(RewardlevelController controller) {
                                 .withValues(alpha: 0.20)),
                       ),
                       Padding(
-                        padding:  EdgeInsets.all(8.w),
+                        padding: EdgeInsets.all(8.w),
                         child: Column(
                           children: [
                             Row(
@@ -59,8 +56,8 @@ Widget rewardLevelListview(RewardlevelController controller) {
                                           .soraRegular2F3034TextStyle
                                           .copyWith(
                                               color: ColorUtility.color999999,
-                                              fontSize:
-                                                  TextSizeUtility.textSize12.sp),
+                                              fontSize: TextSizeUtility
+                                                  .textSize12.sp),
                                     ),
                                     SizedBox(
                                       height: 7.h,
@@ -71,35 +68,11 @@ Widget rewardLevelListview(RewardlevelController controller) {
                                           .soraRegular2F3034TextStyle
                                           .copyWith(
                                               color: ColorUtility.colorFBF8FF,
-                                              fontSize:
-                                                  TextSizeUtility.textSize14.sp),
+                                              fontSize: TextSizeUtility
+                                                  .textSize14.sp),
                                     ),
                                   ],
                                 ),
-                                // Column(
-                                //   crossAxisAlignment: CrossAxisAlignment.end,
-                                //   children: [
-                                //     Text(
-                                //       "Level",
-                                //       style: StyleUtility.soraRegular2F3034TextStyle
-                                //           .copyWith(
-                                //               color: ColorUtility.color999999,
-                                //               fontSize:
-                                //                   TextSizeUtility.textSize12.sp),
-                                //     ),
-                                //     SizedBox(
-                                //       height: 7.h,
-                                //     ),
-                                //     Text(
-                                //       data.level,
-                                //       style: StyleUtility.soraRegular2F3034TextStyle
-                                //           .copyWith(
-                                //               color: ColorUtility.colorFBF8FF,
-                                //               fontSize:
-                                //                   TextSizeUtility.textSize14.sp),
-                                //     ),
-                                //   ],
-                                // )
                               ],
                             ),
                             SizedBox(
@@ -117,8 +90,8 @@ Widget rewardLevelListview(RewardlevelController controller) {
                                           .soraRegular2F3034TextStyle
                                           .copyWith(
                                               color: ColorUtility.color999999,
-                                              fontSize:
-                                                  TextSizeUtility.textSize12.sp),
+                                              fontSize: TextSizeUtility
+                                                  .textSize12.sp),
                                     ),
                                     SizedBox(
                                       height: 7.h,
@@ -129,40 +102,11 @@ Widget rewardLevelListview(RewardlevelController controller) {
                                           .soraRegular2F3034TextStyle
                                           .copyWith(
                                               color: ColorUtility.colorFBF8FF,
-                                              fontSize:
-                                                  TextSizeUtility.textSize14.sp),
+                                              fontSize: TextSizeUtility
+                                                  .textSize14.sp),
                                     ),
                                   ],
                                 ),
-                                // data.status.toLowerCase() == 'rejected'
-                                //     ||
-                                //             data.status.toLowerCase() == 'pending'
-                                //     ? Container()
-                                //     :
-                                // Column(
-                                //   crossAxisAlignment: CrossAxisAlignment.end,
-                                //   children: [
-                                //     Text(
-                                //       "Percent",
-                                //       style: StyleUtility.soraRegular2F3034TextStyle
-                                //           .copyWith(
-                                //               color: ColorUtility.color999999,
-                                //               fontSize:
-                                //                   TextSizeUtility.textSize12.sp),
-                                //     ),
-                                //     SizedBox(
-                                //       height: 7.h,
-                                //     ),
-                                //     Text(
-                                //       '${data.percent}%',
-                                //       style: StyleUtility.soraRegular2F3034TextStyle
-                                //           .copyWith(
-                                //               color: ColorUtility.colorFBF8FF,
-                                //               fontSize:
-                                //                   TextSizeUtility.textSize14.sp),
-                                //     )
-                                //   ],
-                                // )
                               ],
                             ),
                             SizedBox(
@@ -180,8 +124,8 @@ Widget rewardLevelListview(RewardlevelController controller) {
                                           .soraRegular2F3034TextStyle
                                           .copyWith(
                                               color: ColorUtility.color999999,
-                                              fontSize:
-                                                  TextSizeUtility.textSize12.sp),
+                                              fontSize: TextSizeUtility
+                                                  .textSize12.sp),
                                     ),
                                     SizedBox(
                                       height: 7.h,
@@ -192,41 +136,21 @@ Widget rewardLevelListview(RewardlevelController controller) {
                                           .soraRegular2F3034TextStyle
                                           .copyWith(
                                               color: ColorUtility.colorFBF8FF,
-                                              fontSize:
-                                                  TextSizeUtility.textSize14.sp),
+                                              fontSize: TextSizeUtility
+                                                  .textSize14.sp),
                                     ),
                                   ],
                                 ),
                                 CustomButton(
                                   buttonText: AppStrings.buttonViewDetail,
                                   onTap: () {
-                                    Routes.loyaltyProgramDetailScreen(data.date);
+                                    Routes.loyaltyProgramDetailScreen(
+                                        data.date);
                                   },
                                   height: 30.h,
                                   width: 90.w,
                                   fontsize: 10.sp,
                                 )
-                                // Column(
-                                //   crossAxisAlignment: CrossAxisAlignment.end,
-                                //   children: [
-                                //     Text(
-                                //       "",
-                                //       style: StyleUtility.soraRegular2F3034TextStyle
-                                //           .copyWith(
-                                //               color: ColorUtility.color999999,
-                                //               fontSize:
-                                //                   TextSizeUtility.textSize12.sp),
-                                //     ),
-                                //     Text(
-                                //       "",
-                                //       style: StyleUtility.soraRegular2F3034TextStyle
-                                //           .copyWith(
-                                //               color: ColorUtility.colorFBF8FF,
-                                //               fontSize:
-                                //                   TextSizeUtility.textSize14.sp),
-                                //     ),
-                                //   ],
-                                // )
                               ],
                             ),
                           ],

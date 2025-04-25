@@ -44,7 +44,6 @@ class _VideoViewerPlayerScreenState extends State<VideoViewerPlayerScreen> {
     });
   }
 
-  //  'https://flutter.github.io/assets-for-api-docs/assets/videos/bee.mp4'
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -53,7 +52,6 @@ class _VideoViewerPlayerScreenState extends State<VideoViewerPlayerScreen> {
           isBackBtnShow: true, centerTitle: false),
       body: Center(
           child: Container(
-        // width: getWidth(),
         height: getHeight(0.4),
         decoration: const BoxDecoration(color: ColorUtility.bgColor),
         child: isLoading
@@ -89,12 +87,3 @@ class _VideoViewerPlayerScreenState extends State<VideoViewerPlayerScreen> {
     _controller.dispose();
   }
 }
-
-//       Navigator.push(
-//           context,
-//           MaterialPageRoute(
-//               builder: (context) =>
-//                   const VideoPlayerScreen(
-//                       videoUrl:
-//                           'https://flutter.github.io/assets-for-api-docs/assets/videos/bee.mp4')));
-

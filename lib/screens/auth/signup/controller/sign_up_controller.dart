@@ -16,21 +16,12 @@ class SignUpController extends GetxController {
   bool isLoading = false;
   RxBool termCondCheckBox = false.obs;
 
-  var qrCode = ''.obs; // Observable for the scanned QR code
- // QRViewController? controller;
-
   final TextEditingController firstNameController = TextEditingController();
   final TextEditingController lastNameController = TextEditingController();
   final TextEditingController passwordController = TextEditingController();
   final TextEditingController confirmPasswordController =
       TextEditingController();
   final TextEditingController referralController = TextEditingController();
-
-  @override
-  void onClose() {
-  //  controller?.dispose();
-    super.onClose();
-  }
 
   final SignupMobileController mobileController = Get.find();
   final SignupEmailController emailController = Get.find();

@@ -1,4 +1,3 @@
-// api error dialog
 // ignore_for_file: deprecated_member_use
 
 import 'dart:io';
@@ -75,56 +74,6 @@ Future<bool> showdialogDeleteAccount() async {
     Navigator.of(Get.context!).pop(true);
   });
 
-  // await showDialog(
-  //   context: Get.context!,
-  //   builder: (BuildContext context) {
-  //     return AlertDialog(
-  //       backgroundColor: ColorUtility.bgColor,
-  //       titlePadding: EdgeInsets.all(22.h).copyWith(bottom: 5.h),
-  //       contentPadding: EdgeInsets.all(16.h),
-  //       shape: RoundedRectangleBorder(borderRadius: borderRadiuscircular(8.r)),
-  //       content: SizedBox(
-  //         width: double.infinity,
-  //         child: Row(
-  //           crossAxisAlignment: CrossAxisAlignment.start,
-  //           mainAxisAlignment: MainAxisAlignment.start,
-  //           children: [
-  //             Expanded(
-  //               child: Text("Are you sure \n you want to delete this account?",
-  //                   textAlign: TextAlign.center,
-  //                   style: StyleUtility.ts14white400Soro),
-  //             ),
-  //           ],
-  //         ),
-  //       ),
-  //       actionsAlignment: MainAxisAlignment.center,
-  //       actions: <Widget>[
-  //         Button(
-  //           onPressed: () {
-  //             Navigator.of(context).pop(true);
-  //           },
-  //           buttonName: AppStrings.buttonYes,
-  //           btnWidth: getWidth(0.15),
-  //           btnHeight: getHeight(0.045),
-  //           btnfontsize: 12.sp,
-  //           borderRadius: borderRadiuscircular(3.r),
-  //         ),
-  //         sizedboxWidth(10),
-  //         Button(
-  //           onPressed: () {
-  //             Navigator.of(context).pop(false);
-  //           },
-  //           buttonName: AppStrings.buttonNo,
-  //           btnWidth: getWidth(0.15),
-  //           btnHeight: getHeight(0.045),
-  //           btnfontsize: 12.sp,
-  //           borderRadius: borderRadiuscircular(3.r),
-  //         ),
-  //       ],
-  //     );
-  //   },
-  // );
-
   return showPopUp ?? false;
 }
 
@@ -139,67 +88,6 @@ Future<bool> showdialogDeleteAccount2(
       Navigator.of(Get.context!).pop(true);
     },
   );
-
-  // await showDialog(
-  //   context: Get.context!,
-  //   builder: (BuildContext context) {
-  //     return AlertDialog(
-  //       backgroundColor: ColorUtility.bgColor,
-  //       titlePadding: EdgeInsets.all(22.h).copyWith(bottom: 5.h),
-  //       contentPadding: EdgeInsets.all(16.h),
-  //       shape: RoundedRectangleBorder(borderRadius: borderRadiuscircular(8.r)),
-  //       // title: Text(
-  //       //   title,
-  //       //   style: StyleUtility.ts16white700SoroFBF8FF,
-  //       // ),
-  //       content: SizedBox(
-  //         width: double.infinity,
-  //         child: Row(
-  //           crossAxisAlignment: CrossAxisAlignment.start,
-  //           mainAxisAlignment: MainAxisAlignment.start,
-  //           children: [
-  //             Expanded(
-  //               child: Text(text,
-  //                   textAlign: TextAlign.center,
-  //                   style: StyleUtility.ts14white400Soro),
-  //             ),
-  //           ],
-  //         ),
-  //       ),
-  //       actionsAlignment: MainAxisAlignment.center,
-  //       actions: <Widget>[
-  //         Button(
-  //           onPressed: () {
-  //             Navigator.of(context).pop(true);
-  //           },
-  //           buttonName:
-  //               // dialogType == DialogType.deleteAcountConf ? "Proceed " : 'Yes',
-  //               dialogType == DialogType.deleteAcountConf
-  //                   ? AppStrings.buttonProceed
-  //                   : AppStrings.buttonYes,
-  //           btnWidth: getWidth(0.23),
-  //           btnHeight: getHeight(0.045),
-  //           btnfontsize: 12.sp,
-  //           borderRadius: borderRadiuscircular(3.r),
-  //         ),
-  //         sizedboxWidth(10),
-  //         Button(
-  //           onPressed: () {
-  //             Navigator.of(context).pop(false);
-  //           },
-  //           buttonName: dialogType == DialogType.deleteAcountConf
-  //               ? AppStrings.buttonCancel
-  //               : AppStrings.buttonNo,
-  //           // dialogType == DialogType.deleteAcountConf ? "Cancel " : 'No',
-  //           btnWidth: getWidth(0.23),
-  //           btnHeight: getHeight(0.045),
-  //           btnfontsize: 12.sp,
-  //           borderRadius: borderRadiuscircular(3.r),
-  //         ),
-  //       ],
-  //     );
-  //   },
-  // );
 
   return showPopUp ?? false;
 }
@@ -230,9 +118,7 @@ showDialogExitAppForTime({required String title, required String description}) {
               mainAxisAlignment: MainAxisAlignment.start,
               children: [
                 Expanded(
-                  child: Text(
-                      // "Your device time is not correct please correct it.",
-                      description,
+                  child: Text(description,
                       textAlign: TextAlign.left,
                       style: StyleUtility.ts14white400Soro),
                 ),
@@ -271,7 +157,6 @@ showDialogForFreeSignup(String title, description) {
           shape:
               RoundedRectangleBorder(borderRadius: borderRadiuscircular(8.r)),
           actionsAlignment: MainAxisAlignment.center,
-
           title: Column(
             children: [
               Container(
@@ -286,11 +171,6 @@ showDialogForFreeSignup(String title, description) {
                   color: Colors.green,
                 ),
               ),
-              // SizedBox(
-              //   height: 55.h,
-              //   width: 55.w,
-              //   child: Image.asset(ImageUtility.prize),
-              // ),
               sizedboxheight(10.h),
               Text(
                 title,
@@ -335,65 +215,6 @@ Future<bool> showdialogForRedirectingAppStorePlayStore(
     controller.openStoreListing();
     Get.back();
   });
-
-  // showDialog(
-  //   context: Get.context!,
-  //   builder: (BuildContext context) {
-  //     return AlertDialog(
-  //       backgroundColor: ColorUtility.bgColor,
-  //       titlePadding: EdgeInsets.all(22.h).copyWith(bottom: 5.h),
-  //       contentPadding: EdgeInsets.all(16.h),
-  //       shape: RoundedRectangleBorder(borderRadius: borderRadiuscircular(8.r)),
-  //       content: SizedBox(
-  //         width: double.infinity,
-  //         child: Row(
-  //           crossAxisAlignment: CrossAxisAlignment.start,
-  //           mainAxisAlignment: MainAxisAlignment.start,
-  //           children: [
-  //             SizedBox(
-  //               height: 10.h,
-  //             ),
-  //             Expanded(
-  //                 child: Platform.isAndroid
-  //                     ? Text(
-  //                         "We're redirecting you to the Google Play Store to share your feedback.",
-  //                         textAlign: TextAlign.center,
-  //                         style: StyleUtility.ts14white400Soro)
-  //                     : Text(
-  //                         "We're redirecting you to the App Store to share your feedback.",
-  //                         textAlign: TextAlign.center,
-  //                         style: StyleUtility.ts14white400Soro)),
-  //           ],
-  //         ),
-  //       ),
-  //       actionsAlignment: MainAxisAlignment.center,
-  //       actions: <Widget>[
-  //         Button(
-  //           onPressed: () {
-  //             controller.openStoreListing();
-  //             Get.back();
-  //           },
-  //           buttonName: AppStrings.buttonOk,
-  //           btnWidth: getWidth(0.17),
-  //           btnHeight: getHeight(0.045),
-  //           btnfontsize: 12.sp,
-  //           borderRadius: borderRadiuscircular(3.r),
-  //         ),
-  //         sizedboxWidth(10),
-  //         Button(
-  //           onPressed: () {
-  //             Navigator.of(context).pop(false);
-  //           },
-  //           buttonName: AppStrings.buttonCancel,
-  //           btnWidth: getWidth(0.17),
-  //           btnHeight: getHeight(0.045),
-  //           btnfontsize: 12.sp,
-  //           borderRadius: borderRadiuscircular(3.r),
-  //         ),
-  //       ],
-  //     );
-  //   },
-  // );
 
   return showPopUp ?? false;
 }

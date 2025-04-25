@@ -14,8 +14,6 @@ import 'package:step_app/utilities/const_funtions.dart';
 class SignupMobileController extends GetxController {
   bool isLoading = false;
 
-  // RxBool isLoading = false.obs;
-  // var phoneNumber = ''.obs;
   String? countryCode;
 
   Timer? timer;
@@ -70,7 +68,6 @@ class SignupMobileController extends GetxController {
 
     if (res["success"]) {
       mobileDataModel.value = SignupMobileModel.fromJson(res);
-      // CommonMethod.showSuccessToast(msg: res["msg"]);
       AppNotifier.showSuccessSnackBar(message: res["msg"]);
       Routes.signupMobileFieldOTPScreen();
     } else {
@@ -99,7 +96,7 @@ class SignupMobileController extends GetxController {
       mobileOTPDataModel.value = SignupMobileOTPModel.fromJson(res);
       update();
       // CommonMethod.showSuccessToast(msg: res["msg"] ?? "");
-      AppNotifier.showSuccessSnackBar(message:  res["msg"] ?? "");
+      AppNotifier.showSuccessSnackBar(message: res["msg"] ?? "");
       Routes.signUpScreen();
     } else {
       showdialogApiError(res["msg"]);

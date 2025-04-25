@@ -141,7 +141,6 @@ class WalletTabView extends StatelessWidget {
                 ? StepWalletHistoryScreen()
                 : controller.selectedTabIndex.value == 2
                     ? ReferralWalletHistoryScreen()
-                    // ? Text("kg")
                     : controller.selectedTabIndex.value == 3
                         ? VestingWalletHistoryScreen()
                         : Container(),

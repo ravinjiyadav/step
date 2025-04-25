@@ -19,7 +19,6 @@ import 'package:step_app/widgets/buttons/button.dart';
 class ScreenShotCaptureController extends GetxController {
   // screen shot
   ScreenshotController screenshotController = ScreenshotController();
-  // Rx<Uint8List>? screenShotUint8List;
   Rx<File> screenShotFile = File('').obs;
 
   Future<void> screenShotCapture(RxBool isLoading) async {
@@ -41,8 +40,6 @@ class ScreenShotCaptureController extends GetxController {
         Future.delayed(const Duration(milliseconds: 50));
         isLoading.value = false;
         if (screenShotFile.value.path == "") {
-          // CommonMethod.showSuccessToast(
-          //     msg: "Please Try Again!", isSuccess: false);
           AppNotifier.showErrorSnackBar(
               message: AppStrings.toastPleaseTryAgain);
           isLoading.value = false;
@@ -55,8 +52,6 @@ class ScreenShotCaptureController extends GetxController {
           screenShotFile.value = File('');
           return;
         }
-
-        // await imageFile.writeAsBytes(image);
 
         // Share Plugin
         await Share.shareFiles([imageFile.path]);

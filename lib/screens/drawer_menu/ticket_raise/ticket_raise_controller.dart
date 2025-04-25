@@ -133,9 +133,6 @@ class TicketRaiseController extends GetxController {
 
   Future<bool> checkTerCondition() async {
     if (termCondCheckBox.value == false) {
-      // CommonMethod.showSuccessToast(
-      //    // msg: "Please check the Terms & Condition", isSuccess: false);
-      //     msg: "Please check terms & conditions before moving further", isSuccess: false);
       AppNotifier.showErrorSnackBar(
           message:
               AppStrings.toastPleaseCheckTermsConditionsBeforeMovingFurther);

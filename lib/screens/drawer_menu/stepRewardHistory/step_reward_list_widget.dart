@@ -47,27 +47,6 @@ class StepRewardListWidget extends StatelessWidget {
                                     topRight: Radius.circular(12.w)),
                                 color: ColorUtility.color5383D2
                                     .withValues(alpha: 0.20)),
-                            // child: Row(
-                            //   mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                            //   children: [
-                            //     Text(
-                            //       "Date",
-                            //       style: StyleUtility.soraRegular2F3034TextStyle
-                            //           .copyWith(
-                            //               color: ColorUtility.color999999,
-                            //               fontSize:
-                            //                   TextSizeUtility.textSize12.sp),
-                            //     ),
-                            //     Text(
-                            //       stepRewardHistoryModel.datetime,
-                            //       style: StyleUtility.soraRegular2F3034TextStyle
-                            //           .copyWith(
-                            //               color: ColorUtility.colorFBF8FF,
-                            //               fontSize:
-                            //                   TextSizeUtility.textSize14.sp),
-                            //     ),
-                            //   ],
-                            // ),
                           ),
                           Padding(
                             padding: EdgeInsets.all(10.w),
@@ -163,14 +142,7 @@ class StepRewardListWidget extends StatelessWidget {
                                         ),
                                         Row(
                                           children: [
-                                            // SizedBox(
-                                            //   height: 10.h,
-                                            //   child: Image.asset(
-                                            //       ImageUtility.coinIcon),
-                                            // ),
-                                            // SizedBox(width: 5.w,),
                                             Text(
-                                              // "${stepRewardHistoryModel.amount} MNT",
                                               "${stepRewardHistoryModel.amount} ",
                                               style: StyleUtility
                                                   .soraRegular2F3034TextStyle

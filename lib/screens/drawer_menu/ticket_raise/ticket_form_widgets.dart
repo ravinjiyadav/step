@@ -40,8 +40,6 @@ Widget generateTicketFormWidget(TicketRaiseController controller) {
             SizedBox(height: 12.h),
             nameTextFieldTicketWidget(controller),
             SizedBox(height: 12.h),
-            // emailTextFieldTicketWidget(controller),
-            // SizedBox(height: 12.h),
             titleTextFieldTicketWidget(controller),
             SizedBox(height: 12.h),
             ticketType(controller),
@@ -260,7 +258,6 @@ Widget ticketType(TicketRaiseController controller) {
                   borderRadius: BorderRadius.circular(4.r)),
               child: Center(
                 child: DropdownButton2(
-                  // isDense: true,
                   hint: Text(
                     "Select an issue type",
                     style: StyleUtility.hintTextStyle,
@@ -275,12 +272,9 @@ Widget ticketType(TicketRaiseController controller) {
                       icon: Icon(Icons.keyboard_arrow_down_outlined),
                       iconEnabledColor: Colors.white),
                   underline: Container(height: 0, color: Colors.transparent),
-
-                  //  value: controller.selectTicketType?.value,
                   value: controller.selectTicketType.value.name.isNotEmpty
                       ? controller.selectTicketType.value
                       : null,
-                  // icon: const Icon(Icons.keyboard_arrow_down),
                   dropdownStyleData: DropdownStyleData(
                       elevation: 0,
                       decoration:
@@ -376,13 +370,6 @@ Widget imageUploadTicketWidget(TicketRaiseController controller) {
                             height: 40.h,
                             child: Image.asset(ImageUtility.uploadIcon),
                           ),
-                          // Container(
-                          //   padding: EdgeInsets.symmetric(horizontal: 20.w),
-                          //   child: Text(
-                          //       'Please upload a screenshot to help us better assist you',
-                          //       textAlign: TextAlign.center,
-                          //       style: StyleUtility.ts12white300Soro),
-                          // ),
                           Text('upload',
                               style: StyleUtility.inputTextStyle
                                   .copyWith(color: ColorUtility.colorFFFFF)),
@@ -407,7 +394,6 @@ Widget videoUploadTicketWidget(TicketRaiseController controller) {
       ),
       sizedboxheight(10),
       Container(
-        // height: 48,
         padding: EdgeInsets.all(8.w),
         decoration: BoxDecoration(
             borderRadius: BorderRadius.circular(4.0),

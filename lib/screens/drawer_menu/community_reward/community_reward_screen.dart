@@ -33,7 +33,6 @@ class _CommunityRewardScreenState extends State<CommunityRewardScreen> {
   Widget build(BuildContext context) {
     return Scaffold(
         backgroundColor: ColorUtility.bgColor,
-        // appBar: appbarOnlyTitleCenter("Matching Bonus",
         appBar: appbarOnlyTitleCenter("Community Rewards",
             centerTitle: false, isBackBtnShow: true),
         body: SafeArea(
@@ -112,16 +111,6 @@ class _CommunityRewardScreenState extends State<CommunityRewardScreen> {
                       child: Column(
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
-                          // Obx(
-                          //   () => communityRewardCommonContainerlist(
-                          //     "Rank :",
-                          //     controller.userRank.value.toString(),
-                          //   ),
-                          // ),
-
-                          // SizedBox(
-                          //   height: 10.h,
-                          // ),
                           Obx(
                             () => communityRewardCommonContainerlist(
                               "Team Size :",
@@ -150,48 +139,6 @@ class _CommunityRewardScreenState extends State<CommunityRewardScreen> {
                                   : "\$${controller.teamIncome.value}",
                             ),
                           ),
-                          // Container(
-                          //   height: 40,
-                          //   padding: EdgeInsets.all(8.w),
-                          //   decoration: BoxDecoration(
-                          //       borderRadius: BorderRadius.circular(4.0),
-                          //       gradient: LinearGradient(
-                          //           colors:
-                          //               ColorUtility.borderButtonColor10opacity),
-                          //       border: Border.all(
-                          //           color: ColorUtility.colorFFFFF
-                          //               .withValues(alpha: 0.50),
-                          //           width: 0.5)),
-                          //   child: Row(
-                          //     mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                          //     children: [
-                          //       Text(
-                          //         "Total Income : ",
-                          //         style: StyleUtility.soraRegularWhiteTextStyle
-                          //             .copyWith(
-                          //                 color: ColorUtility.colorE8E8E8,
-                          //                 fontSize:
-                          //                     TextSizeUtility.textSize14.sp),
-                          //       ),
-                          //       Obx(() => Text(
-                          //             // deviceTypeIsIos()
-                          //             //     ? "${controller.teamIncome.value}"
-                          //             //     : "\$${controller.teamIncome.value}",
-
-                          //             deviceTypeIsIos()
-                          //                 ? controller.totalMatchingEarning.value
-                          //                 : "\$${controller.totalMatchingEarning.value}",
-                          //             style: StyleUtility
-                          //                 .soraRegularWhiteTextStyle
-                          //                 .copyWith(
-                          //                     color: ColorUtility.colorE8E8E8,
-                          //                     fontSize:
-                          //                         TextSizeUtility.textSize14.sp),
-                          //           ))
-                          //     ],
-                          //   ),
-                          // ),
-
                           Obx(
                             () => !controller.isFreeSignup.value
                                 ? Container(
@@ -292,12 +239,6 @@ class _CommunityRewardScreenState extends State<CommunityRewardScreen> {
                                 borderRadius: BorderRadius.circular(4.0),
                                 gradient:
                                     isSelect == 1 ? gradient : disableGradient,
-                                // color: isSelect == 1
-                                //     ? ColorUtility
-                                //         .colorFBF8FF // Selected color
-                                //     : ColorUtility.color999999
-                                //          .withValues(alpha:
-                                //             0.10), // Non-selected color
                               ),
                               child: Text(
                                 "Team List",
@@ -332,12 +273,6 @@ class _CommunityRewardScreenState extends State<CommunityRewardScreen> {
                                 borderRadius: BorderRadius.circular(4.0),
                                 gradient:
                                     isSelect == 2 ? gradient : disableGradient,
-                                // color: isSelect == 2
-                                //     ? ColorUtility
-                                //         .colorFBF8FF // Selected color
-                                //     : ColorUtility.color999999
-                                //          .withValues(alpha:
-                                //             0.10), // Non-selected color
                               ),
                               child: Text(
                                 "Nodes",
@@ -363,7 +298,6 @@ class _CommunityRewardScreenState extends State<CommunityRewardScreen> {
                             onTap: () {
                               setState(() {
                                 isSelect = 3;
-                                // printDebugCustom("isSelect $isSelect");
                               });
                             },
                             child: Container(
@@ -373,12 +307,6 @@ class _CommunityRewardScreenState extends State<CommunityRewardScreen> {
                                 borderRadius: BorderRadius.circular(4.0),
                                 gradient:
                                     isSelect == 3 ? gradient : disableGradient,
-                                // color: isSelect == 3
-                                //     ? ColorUtility
-                                //         .colorFBF8FF // Selected color
-                                //     : ColorUtility.color999999
-                                //          .withValues(alpha:
-                                //             0.10), // Non-selected color
                               ),
                               child: Text(
                                 "Bonus History",
@@ -730,7 +658,7 @@ Widget nodes(List<MatchingBonusNodeModel> dataList) {
                                     style: StyleUtility
                                         .soraRegular2F3034TextStyle
                                         .copyWith(
-                                            // color: ColorUtility.colorFBF8FF,
+                                            // color: ColorUtility.colorFBF8FF,s
                                             color: ColorUtility.color20BF55,
                                             fontSize:
                                                 TextSizeUtility.textSize14.sp),

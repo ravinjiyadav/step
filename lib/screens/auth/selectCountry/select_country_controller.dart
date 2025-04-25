@@ -38,16 +38,9 @@ class SelectCountryController extends GetxController {
   }
 
   Future<void> continueBtnClick() async {
-    // if (selectedCountyId.value == 0) {
-    //   CommonMethod.showSuccessToast(
-    //       msg: "Please Select Country", isSuccess: false);
-    //   return;
-    // }
-
     final Map res = await ApiService.updatecountry(selectedCountyId.value);
 
     if (res["success"]) {
-      // CommonMethod.showSuccessToast(msg: res["msg"] ?? "");
       AppNotifier.showSuccessSnackBar(message: res["msg"] ?? "");
       UserController userController = Get.find();
       userController.updateSelectedCountryData(selectedCountyId.value);

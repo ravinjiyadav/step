@@ -52,7 +52,6 @@ class WalletView extends StatelessWidget {
                 Padding(
                   padding: EdgeInsets.all(8.w),
                   child: Text(
-                    // "Wallet Balance",
                     "Total Balance",
                     style: StyleUtility.ts16white400SoroFBF8FF,
                   ),

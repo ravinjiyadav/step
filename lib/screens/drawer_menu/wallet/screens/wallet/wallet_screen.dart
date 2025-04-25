@@ -67,7 +67,6 @@ class _WalletScreenState extends State<WalletScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-        //  appBar: appbarOnlyTitleCenter("Wallet"),
         body: SafeArea(
             child: Column(
       children: [
@@ -84,16 +83,6 @@ class _WalletScreenState extends State<WalletScreen> {
                     ? circleProgressIndCustom()
                     : Stack(
                         children: [
-                          // Container(
-                          //   alignment: Alignment.center,
-                          //   child: SizedBox(
-                          //     height: 200.h,
-                          //     child: Image.asset(
-                          //       ImageUtility.commonFooterBgImg,
-                          //       fit: BoxFit.fill,
-                          //     ),
-                          //   ),
-                          // ),
                           SingleChildScrollView(
                               controller: scrollController,
                               child: Column(

@@ -57,7 +57,6 @@ class _StakingScreenState extends State<StakingScreen> {
                             }
                             if (!controller.isLoadingHistory.value &&
                                 controller.historyList.isEmpty) {
-                             // return noDataFound(topPadding: 20.h);
                               return SizedBox();
                             }
                             return NotificationListener<ScrollNotification>(
@@ -114,7 +113,6 @@ class _StakingScreenState extends State<StakingScreen> {
                                         return Container(
                                           margin: EdgeInsets.only(top: 20.0),
                                           decoration: BoxDecoration(
-                                            // color: ColorUtility.color151515,
                                             color: ColorUtility.color050505
                                                 .withValues(alpha: 0.10),
                                             border: Border.all(
@@ -142,14 +140,8 @@ class _StakingScreenState extends State<StakingScreen> {
                                                     topLeft:
                                                         Radius.circular(12.w),
                                                   ),
-                                                  // gradient: LinearGradient(
-                                                  //     colors: ColorUtility
-                                                  //         .borderColor30opacity)a
                                                 ),
                                                 child: Row(
-                                                  // mainAxisAlignment:
-                                                  //     MainAxisAlignment
-                                                  //         .spaceBetween,
                                                   children: [
                                                     Text(
                                                       "Type",
@@ -391,10 +383,6 @@ class _StakingScreenState extends State<StakingScreen> {
                                   ],
                                 ));
                           })
-
-                          // StakeHistoryListview(
-                          //   controller: controller,
-                          // )
                         ])),
                   ))));
   }

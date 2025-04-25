@@ -20,7 +20,6 @@ class ForgotPasswordController extends GetxController {
     final Map res = await ApiService.forgotPasswordApi(rawData);
 
     if (res["success"]) {
-      // CommonMethod.showSuccessToast(msg: res["msg"]);
       AppNotifier.showSuccessSnackBar(message: res["msg"]);
       Get.back();
     } else {

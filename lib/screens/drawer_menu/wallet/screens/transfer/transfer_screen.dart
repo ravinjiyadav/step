@@ -8,7 +8,6 @@ import 'package:step_app/screens/drawer_menu/wallet/screens/transfer/transfer_wi
 import 'package:step_app/screens/drawer_menu/wallet/screens/transfer/widgets/business_transfer_list_view.dart';
 import 'package:step_app/utilities/app_notifier.dart';
 import 'package:step_app/utilities/app_strings.dart';
-
 import 'package:step_app/utilities/color_utility.dart';
 import 'package:step_app/utilities/const_funtions.dart';
 import 'package:step_app/utilities/style_utility.dart';
@@ -36,12 +35,11 @@ class _TransferScreenState extends State<TransferScreen> {
 
     scrollController.addListener(() {
       if (scrollController.position.pixels ==
-          scrollController.position.maxScrollExtent &&
+              scrollController.position.maxScrollExtent &&
           !controller.isLoading.value) {
         controller.fetchTransferHistory(); // Step History
       }
     });
-
   }
 
   @override
@@ -54,9 +52,8 @@ class _TransferScreenState extends State<TransferScreen> {
             child: Obx(() => controller.isLoading.value
                 ? circleProgressIndCustom()
                 : SingleChildScrollView(
-              controller: scrollController,
-
-              child: Padding(
+                    controller: scrollController,
+                    child: Padding(
                         padding: EdgeInsets.all(8.w),
                         child: Column(
                             crossAxisAlignment: CrossAxisAlignment.start,
@@ -234,34 +231,8 @@ class _TransferScreenState extends State<TransferScreen> {
                               SizedBox(
                                 height: 30.h,
                               ),
-
-                              // Container(
-                              //   width: getWidth(),
-                              //   padding: EdgeInsets.all(8.sp),
-                              //   decoration: BoxDecoration(
-                              //       border: Border(
-                              //         bottom: BorderSide(
-                              //           color: ColorUtility.color999999
-                              //               .withValues(alpha: 0.25),
-                              //           width: 1.0,
-                              //         ),
-                              //         top: BorderSide(
-                              //           color: ColorUtility.color999999
-                              //               .withValues(alpha: 0.25),
-                              //           width: 1.0,
-                              //         ),
-                              //       )),
-                              //   child: Text(
-                              //     "Transfer History",
-                              //     textAlign: TextAlign.center,
-                              //     style: StyleUtility.ts16white400SoroFBF8FF,
-                              //   ),
-                              // ),
                               BusinessTransferListView(controller: controller),
-
-
-
-                               ])),
+                            ])),
                   ))));
   }
 }

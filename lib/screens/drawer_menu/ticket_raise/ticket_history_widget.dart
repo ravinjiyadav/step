@@ -178,12 +178,6 @@ Widget rowTitleValueDividerWidget(
                   )
           ],
         ),
-        // dividerShow == false
-        //     ? Container()
-        //     : Divider(
-        //         color: ColorUtility.color999999.withValues(alpha: 0.20),
-        //       ),
-
         SizedBox(
           height: 8.h,
         )

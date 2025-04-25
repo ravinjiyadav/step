@@ -5,23 +5,21 @@ import 'package:step_app/utilities/color_utility.dart';
 class AppNotifier {
   /// Show a Success Snack bar
   static void showSuccessSnackBar({required String message}) {
-    _showSnackBar(message, Colors.green,Colors.white);
+    _showSnackBar(message, Colors.green, Colors.white);
   }
 
   /// Show an Error Snack bar
   static void showErrorSnackBar({required String message}) {
-    _showSnackBar(message, Colors.red,Colors.white);
+    _showSnackBar(message, Colors.red, Colors.white);
   }
 
   static void showInfoSnackBar({required String message}) {
-    _showSnackBar(message, ColorUtility.colorFFEE58,Colors.black);
+    _showSnackBar(message, ColorUtility.colorFFEE58, Colors.black);
   }
 
   static bool _isSessionExpired = false; // Flag to track session expiration
 
-
-  static void _showSnackBar(String message, Color bgColor,Color textColor) {
-
+  static void _showSnackBar(String message, Color bgColor, Color textColor) {
     if (_isSessionExpired) return; // Prevent multiple messages
 
     _isSessionExpired = true; // Set flag to true
@@ -29,10 +27,7 @@ class AppNotifier {
     final snackBar = SnackBar(
       content: Text(
         message,
-        style: TextStyle(
-          //  color: Colors.white,
-            color: textColor,
-            fontSize: 16),
+        style: TextStyle(color: textColor, fontSize: 16),
       ),
       backgroundColor: bgColor,
 

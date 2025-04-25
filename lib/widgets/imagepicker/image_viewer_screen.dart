@@ -19,7 +19,6 @@ class _ImageViewerScreenState extends State<ImageViewerScreen> {
 
     imageUrl = Get.arguments ?? "";
     setState(() {});
-    // printDebugCustom('image-->${Get.arguments ?? ""}');
   }
 
   @override
@@ -32,7 +31,6 @@ class _ImageViewerScreenState extends State<ImageViewerScreen> {
         children: [
           Center(
             child: Container(
-              // width: getWidth(),
               height: getHeight(0.4),
               decoration: const BoxDecoration(color: ColorUtility.bgColor),
               child: cachedNetworkImageCustom(imageUrl),

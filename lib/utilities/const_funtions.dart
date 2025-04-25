@@ -1,5 +1,3 @@
-// ignore_for_file: prefer_const_literals_to_create_immutables, prefer_const_constructors
-
 import 'dart:convert';
 import 'dart:io';
 import 'package:cached_network_image/cached_network_image.dart';
@@ -63,27 +61,7 @@ removeFocusTwo({BuildContext? context}) {
   } else {
     FocusManager.instance.primaryFocus?.unfocus();
   }
-
-  // FocusManager.instance.primaryFocus?.unfocus();
 }
-
-// String hourMinReadFormate1(int minutes) {
-//   var d = Duration(minutes: minutes);
-//   List<String> parts = d.toString().split(':');
-//   return '${parts[0].padLeft(2, '0')}:${parts[1].padLeft(2, '0')}';
-// }
-
-// String hourMinReadFormate(int minutes) {
-//   final duration = Duration(minutes: minutes);
-//   final zero = DateTime(0);
-//   final dateTime = zero.add(duration);
-
-//   if (dateTime.hour == 0) {
-//     return '${dateTime.minute} minutes';
-//   } else {
-//     return '${dateTime.hour} hour ${dateTime.minute} minutes';
-//   }
-// }
 
 String convertMinutesToHoursAndMinutes(int totalMinutes) {
   int hours = totalMinutes ~/ 60; // Get the whole number of hours
@@ -98,11 +76,6 @@ String base64StringEncode(String str) {
   var bytes = utf8.encode(str);
   return base64.encode(bytes);
 }
-
-// String base64StringDecode(String base64Str) {
-//   var decodedBbytes = base64.decode(base64Str);
-//   return utf8.decode(decodedBbytes);
-// }
 
 Widget cachedNetworkImageCustom(String imgUrl,
     {String errorImgUrl = '',
@@ -187,25 +160,6 @@ Widget titleValueRowWidget(String title, String value,
           ],
         );
 }
-
-// Widget noteTextWidget(String title, String value) {
-//   return Row(
-//     mainAxisAlignment: MainAxisAlignment.start,
-//     crossAxisAlignment: CrossAxisAlignment.start,
-//     children: [
-//       Text(
-//         "$title : ",
-//         style: StyleUtility.ts14white400Soro.copyWith(height: 0.9),
-//       ),
-//       Expanded(
-//         child: Text(
-//           value,
-//           style: StyleUtility.ts12white300Soro,
-//         ),
-//       ),
-//     ],
-//   );
-// }
 
 String getFormattedText(String fullText) {
   if (fullText.length >= 8) {
@@ -297,7 +251,6 @@ Future<int> deviceVersionAndroid() async {
 //   DeviceInfoPlugin deviceInfo = DeviceInfoPlugin();
 //   if (Platform.isAndroid) {
 //     // Android-specific code
-
 //     AndroidDeviceInfo androidInfo = await deviceInfo.androidInfo;
 //     deviceName = androidInfo.model;
 //     AppLogger.logD('Running on ${androidInfo.model}'); // e.g. "Moto G (4)"
@@ -307,61 +260,7 @@ Future<int> deviceVersionAndroid() async {
 //     AppLogger.logD('Running on ${iosInfo.utsname.machine}'); // e.g. "iPod7,1"
 //     // iOS-specific code
 //   }
-
 //   return deviceName;
-// }
-
-// Widget textWidgetWithPlusIcon(String text) {
-//   return Row(
-//     crossAxisAlignment: CrossAxisAlignment.start,
-//     children: [
-//       Text(
-//         '+',
-//         style: TextStyle(color: Colors.blue, fontSize: 15.sp),
-//       ),
-//       sizedboxWidth(6.w),
-//       Expanded(
-//         child: Text(
-//           text,
-//           style: StyleUtility.ts12white300Soro,
-//         ),
-//       )
-//     ],
-//   );
-// }
-
-// Widget appBarRow(titleText) {
-//   return Row(
-//     children: [
-//       InkWell(
-//         onTap: () {
-//           Get.back();
-//         },
-//         child: Icon(
-//           Icons.arrow_back_ios,
-//           color: ColorUtility.whiteColor,
-//           size: 25.h,
-//         ),
-//       ),
-//       sizedboxWidth(22.w),
-//       Text(
-//         titleText,
-//         style: StyleUtility.ts16white400SoroFBF8FF,
-//       ),
-//     ],
-//   );
-// }
-// -----  widgets ------
-
-// Widget containerImage() {
-//   return Container(
-//     width: 50.h,
-//     height: 50.h,
-//     decoration: BoxDecoration(
-//         color: Colors.yellow,
-//         borderRadius: borderRadiuscircular(10),
-//         image: DecorationImage(image: AssetImage(ImageUtility.logo))),
-//   );
 // }
 
 Widget textValueOnlyForAddressCopyIconWidget(String address) {

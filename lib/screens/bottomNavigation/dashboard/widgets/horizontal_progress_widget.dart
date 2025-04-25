@@ -23,7 +23,6 @@ class HorizontalProgressWidget extends StatelessWidget {
           percentage: provider.valueForHorizontalProgress,
           fromRightToLeft: false,
           lineHeight: 7.0,
-          // circleWidth: 7.0,
           onProgressChanged: (val) {},
           radius: 180,
           type: GFProgressType.linear,
@@ -42,7 +41,6 @@ class HorizontalProgressWidget extends StatelessWidget {
             alignment: Alignment.centerRight,
             child: Text(
               "6 Hours",
-              // "${provider.walkHours} Hours",
               style: StyleUtility.ts14white400Soro
                   .copyWith(color: ColorUtility.colorE8E8E8),
             ),

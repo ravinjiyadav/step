@@ -1,4 +1,3 @@
-// ignore_for_file: avoid_print, prefer_const_constructors, empty_catches
 import 'dart:convert';
 import 'package:dio/dio.dart';
 import 'package:get/instance_manager.dart';
@@ -26,9 +25,6 @@ class ApiService {
     if (res.statusCode == 403 && isSessionExpire == false) {
       isSessionExpire = true;
 
-      // AppNotifier.showErrorSnackBar(
-      //     message: "${AppStrings.toastSessionExpireCode} ${res.statusCode}");
-
       _userController.userLogout('Session Expired', isfcmApiRun: false);
       await Future.delayed(Duration(seconds: 100));
       isSessionExpire = false;
@@ -43,7 +39,9 @@ class ApiService {
         _dio = Dio();
         _dio!.options.baseUrl = ApiEndPoint.baseURL1;
       }
-    } catch (err) {}
+    } catch (err) {
+      AppLogger.logD(err);
+    }
 
     return _dio;
   }
@@ -291,7 +289,6 @@ class ApiService {
     const String path = "/ticketIssueTypes";
     return await getRequest(path);
   }
-
 
   static Future<Map> closeTickets(Map request) async {
     const String path = "/closeticketstatus";

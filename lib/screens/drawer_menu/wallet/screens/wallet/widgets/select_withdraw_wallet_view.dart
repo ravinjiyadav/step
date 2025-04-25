@@ -11,7 +11,6 @@ import 'package:step_app/utilities/style_utility.dart';
 class SelectWithdrawWalletView extends StatelessWidget {
   final WalletController controller;
   const SelectWithdrawWalletView({super.key, required this.controller});
-
   @override
   Widget build(BuildContext context) {
     return SingleChildScrollView(
@@ -33,7 +32,8 @@ class SelectWithdrawWalletView extends StatelessWidget {
                     gradient:
                         LinearGradient(colors: ColorUtility.blueGradientColor)),
                 child: Padding(
-                  padding: EdgeInsets.symmetric(horizontal: 16.w, vertical: 12.h),
+                  padding:
+                      EdgeInsets.symmetric(horizontal: 16.w, vertical: 12.h),
                   child: Row(
                     children: [
                       SizedBox(
@@ -72,12 +72,12 @@ class SelectWithdrawWalletView extends StatelessWidget {
                     Routes.withdrawScreen(WalletWithdrawalType.referralWallet);
                   },
                   onButtonTap2: () {
-                     Get.back();
+                    Get.back();
                     Routes.transferScreen();
                   },
                   title: "Business Wallet ",
-                  balance:
-                      controller.walletStatisticsMap.value.referralWalletBalance),
+                  balance: controller
+                      .walletStatisticsMap.value.referralWalletBalance),
               SizedBox(
                 height: 5.h,
               ),
@@ -95,8 +95,8 @@ class SelectWithdrawWalletView extends StatelessWidget {
                     Get.back();
                     Routes.vestingAmountTransferScreen();
                   },
-                  balance:
-                      controller.walletStatisticsMap.value.vestingWalletBalance),
+                  balance: controller
+                      .walletStatisticsMap.value.vestingWalletBalance),
               SizedBox(
                 height: 45.h,
               ),

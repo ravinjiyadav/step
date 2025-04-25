@@ -22,25 +22,13 @@ class CommonDialogs {
             shape: RoundedRectangleBorder(
               borderRadius: BorderRadius.circular(8.r),
             ),
-
-            // title: SizedBox(
-            //   width: double.infinity,
-            //   child: Text("Connect Wallet",
-            //       textAlign: TextAlign.center,
-            //       style: StyleUtility.ts16white700SoroFBF8FF
-            //           .copyWith(fontSize: TextSizeUtility.textSize16.sp)),
-            // ),
             content: Container(
-              // width: MediaQuery.of(context).size.width,
               padding: EdgeInsets.symmetric(horizontal: 21.w, vertical: 20.h),
               decoration: BoxDecoration(
                 border: Border.all(
                   color: ColorUtility.color565656.withAlpha(194),
                 ),
                 color: Colors.black,
-                // gradient: LinearGradient(
-                //   colors: ColorUtility.gardientWarningBgColorWithOPacity,
-                // ),
                 borderRadius: BorderRadius.circular(8.r),
               ),
               child: Column(
@@ -91,42 +79,7 @@ class CommonDialogs {
                   )
                 ],
               ),
-            )
-
-            // SizedBox(
-            //   width: double.infinity,
-            //   child: Text(
-            //    //   "⚠️ Warning: This is your final wallet address. Once saved, it cannot be changed. Please ensure it's correct before continuing.",
-            //       "Final Wallet Address This can’t be changed later. Verify before saving.",
-            //       textAlign: TextAlign.center,
-            //       style: StyleUtility.ts14white400Soro),
-            // ),
-            // actionsAlignment: MainAxisAlignment.center,
-            // actions: <Widget>[
-            //   Button(
-            //     onPressed: () async {
-            //       Get.back();
-            //       onConnect();
-            //     },
-            //     buttonName: AppStrings.buttonConnect,
-            //     btnWidth: getWidth(0.23),
-            //     btnHeight: getHeight(0.045),
-            //     btnfontsize: 12.sp,
-            //     borderRadius: borderRadiuscircular(3.r),
-            //   ),
-            //   sizedboxWidth(10),
-            //   Button(
-            //     onPressed: () {
-            //       Navigator.of(context).pop(false);
-            //     },
-            //     buttonName: AppStrings.buttonCancel,
-            //     btnWidth: getWidth(0.23),
-            //     btnHeight: getHeight(0.045),
-            //     btnfontsize: 12.sp,
-            //     borderRadius: borderRadiuscircular(3.r),
-            //   ),
-            // ],
-            );
+            ));
       },
     );
 

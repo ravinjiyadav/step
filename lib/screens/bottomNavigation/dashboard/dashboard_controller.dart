@@ -59,7 +59,6 @@ class DashboardController extends GetxController {
   //   update();
   //   if (this.ldpTwoQualifyUserModel.value.congratulationDialogAccess) {}
   // }
-
   /// Notification Module API
   // RxInt notificationCount = 0.obs;
   //

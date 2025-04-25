@@ -14,9 +14,6 @@ Widget enterOtpPhonePinCodeFiledWidget(PhoneNoOtpEnterController controller) {
   return Pinput(
     controller: controller.otpController,
     length: 6,
-    // animationDuration: const Duration(seconds: 1),
-    // focusNode: controller.focusNode,
-    // listenForMultipleSmsOnAndroid: true,
     defaultPinTheme: defaultPinTheme,
     keyboardType: TextInputType.number,
     onSubmitted: (String pin) {

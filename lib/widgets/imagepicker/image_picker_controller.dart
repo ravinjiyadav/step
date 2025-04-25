@@ -70,57 +70,6 @@ class ImagePickerController extends GetxController {
     return xFile.path;
   }
 
-  // Future<String> getImageFromImagePicker(bool isProfile, RxBool isLoad) async {
-  //   int selectCameraGallary = await showdialogImagePickerSelect();
-  //   if (selectCameraGallary == 0) return '';
-  //   int version = await deviceVersionAndroid();
-  //   bool checkPermission =
-  //       await PermissionHandlerCustom.permissionCheck(selectCameraGallary == 1
-  //           ? Permission.camera
-  //           : version >= 33
-  //               ? Permission.photos
-  //               : Permission.storage);
-  //   if (checkPermission == false) return '';
-  //   isLoad.value = true;
-  //   await Future.delayed(const Duration(milliseconds: 300));
-  //   final pickedFile = await ImagePicker().pickImage(
-  //       source:
-  //           selectCameraGallary == 1 ? ImageSource.camera : ImageSource.gallery,
-  //       imageQuality: 100);
-  //   await Future.delayed(const Duration(seconds: 1));
-  //   if (pickedFile == null) {
-  //     // Get.snackbar('Error'.tr, 'No image Clicked',
-  //     //     snackPosition: SnackPosition.BOTTOM);
-  //     isLoad.value = false;
-  //     return '';
-  //   }
-  //   await Future.delayed(const Duration(milliseconds: 300));
-  //   XFile? xFile = await cropImage(pickedFile, isProfile);
-  //   if (xFile == null) {
-  //     isLoad.value = false;
-  //     return '';
-  //   }
-  //   await Future.delayed(const Duration(milliseconds: 300));
-  //   xFile = await compressImage(xFile.path, 35);
-  //   if (xFile == null) {
-  //     isLoad.value = false;
-  //     return '';
-  //   }
-  //   await Future.delayed(const Duration(milliseconds: 300));
-  //   isLoad.value = false;
-  //   // printDebugCustom('image size BEFORE compresse ===>${File(pickedFile.path).lengthSync() / 1024} kb , AFTER compresse ===>${file.lengthSync() / 1024} kb');
-  //   return xFile.path;
-  // }
-// ------ croper -----
-  // static Future<XFile?> cropImage(XFile file, isProfile) async {
-  //   final CroppedFile? croppedImage = await ImageCropper().cropImage(
-  //       sourcePath: file.path,
-  //       aspectRatio: CropAspectRatio(
-  //           ratioX: isProfile ? 1 : 3, ratioY: isProfile ? 1 : 2));
-  //   if (croppedImage == null) return null;
-  //   return XFile(croppedImage.path);
-  // }
-
 // -------- compresser --------
   Future<XFile?> compressImage(String path, int quality) async {
     // final newPath = p.join((await getTemporaryDirectory()).path,

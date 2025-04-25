@@ -165,7 +165,6 @@ Widget referralCodeWidget(ReferralSystemController controller) {
       ),
       sizedboxheight(10),
       Container(
-        // height: 48,
         padding: EdgeInsets.all(8.w),
         decoration: BoxDecoration(
             borderRadius: BorderRadius.circular(4.0),
@@ -184,8 +183,6 @@ Widget referralCodeWidget(ReferralSystemController controller) {
               onTap: () {
                 Clipboard.setData(
                     ClipboardData(text: controller.referralCode.value));
-
-                // showToast("Copied", color: Colors.green);
                 AppNotifier.showSuccessSnackBar(
                     message: AppStrings.toastCopied);
               },
@@ -214,13 +211,10 @@ Widget referralCodeWidget(ReferralSystemController controller) {
 Widget detailsContainerReferral(ReferralSystemController controller) {
   final UserController userController = Get.find();
   return Container(
-    // height: 200,
     padding: EdgeInsets.all(8.w),
     decoration: BoxDecoration(
       color: ColorUtility.color252525.withValues(alpha: 0.50),
       borderRadius: BorderRadius.circular(8.0),
-      // gradient:
-      //     LinearGradient(colors: ColorUtility.borderButtonColor20opacity)
     ),
     child: Obx(() => Column(
           children: [
@@ -290,25 +284,6 @@ Widget detailsContainerReferral(ReferralSystemController controller) {
                 )
               ],
             ),
-            // sizedboxheight(12),
-            // Row(
-            //   mainAxisAlignment: MainAxisAlignment.spaceBetween,
-            //   children: [
-            //     Expanded(
-            //         child: Text(
-            //       "Rank",
-            //       style: StyleUtility.headerTextStyle.copyWith(
-            //           fontSize: TextSizeUtility.textSize14.sp,
-            //           color: ColorUtility.colorD0D0D0),
-            //     )),
-            //     Text(
-            //       controller.getReferralRank(),
-            //       style: StyleUtility.headerTextStyle.copyWith(
-            //           fontSize: TextSizeUtility.textSize14.sp,
-            //           color: ColorUtility.colorD0D0D0),
-            //     )
-            //   ],
-            // ),
             sizedboxheight(5)
           ],
         )),
@@ -333,10 +308,6 @@ Widget tabRowReferral(ReferralSystemController controller) {
               gradient: controller.tabSelectedIndex.value == 0
                   ? gradient
                   : disableGradient,
-              // color: controller.tabSelectedIndex.value == 0
-              //     ? ColorUtility.colorFBF8FF // Selected color
-              //     : ColorUtility.color999999
-              //          .withValues(alpha:0.10), // Non-selected color
             ),
             child: Text(
               "History",
@@ -367,10 +338,6 @@ Widget tabRowReferral(ReferralSystemController controller) {
                 gradient: controller.tabSelectedIndex.value == 1
                     ? gradient
                     : disableGradient,
-                // color: controller.tabSelectedIndex.value == 1
-                //     ? ColorUtility.colorFBF8FF // Selected color
-                //     : ColorUtility.color999999
-                //          .withValues(alpha:0.10), // Non-selected color
               ),
               child: Text(
                 "Referral User List",
@@ -396,7 +363,6 @@ Widget tabViewReferralHistoryWidget(List<ReferralHistoryModel> dataList) {
     itemBuilder: (context, index) {
       ReferralHistoryModel data = dataList[index];
       return Container(
-        // padding: EdgeInsets.all(8.0),
         margin: EdgeInsets.only(top: 20.0),
         decoration: BoxDecoration(
           border: Border.all(color: ColorUtility.color999999, width: 0.5),
@@ -491,9 +457,6 @@ Widget tabViewReferralHistoryWidget(List<ReferralHistoryModel> dataList) {
                   SizedBox(
                     height: 7.h,
                   ),
-                  // Divider(
-                  //   color: ColorUtility.color999999.withValues(alpha: 0.20),
-                  // ),
                   Row(
                     mainAxisAlignment: MainAxisAlignment.spaceBetween,
                     children: [
@@ -514,8 +477,7 @@ Widget tabViewReferralHistoryWidget(List<ReferralHistoryModel> dataList) {
                             "${data.amount} MNT",
                             style: StyleUtility.soraRegular2F3034TextStyle
                                 .copyWith(
-                                    color:  ColorUtility
-                                                          .color20BF55,
+                                    color: ColorUtility.color20BF55,
                                     fontSize: TextSizeUtility.textSize14.sp),
                           ),
                         ],
@@ -525,10 +487,6 @@ Widget tabViewReferralHistoryWidget(List<ReferralHistoryModel> dataList) {
                   SizedBox(
                     height: 7.h,
                   ),
-                  // Divider(
-                  //   color: ColorUtility.color999999.withValues(alpha: 0.20),
-                  // ),
-
                   Row(
                     mainAxisAlignment: MainAxisAlignment.spaceBetween,
                     children: [
@@ -578,9 +536,6 @@ Widget tabViewReferralHistoryWidget(List<ReferralHistoryModel> dataList) {
                   SizedBox(
                     height: 7.h,
                   ),
-                  // Divider(
-                  //   color: ColorUtility.color999999.withValues(alpha: 0.20),
-                  // )
                 ],
               ),
             ),
@@ -600,7 +555,6 @@ Widget tabViewReferralUserWidget(List<ReferralUserModel> dataList) {
     itemBuilder: (context, index) {
       ReferralUserModel data = dataList[index];
       return Container(
-        // padding: EdgeInsets.all(8.0),
         margin: EdgeInsets.only(top: 20.0),
         decoration: BoxDecoration(
           color: ColorUtility.color050505.withValues(alpha: 0.10),
@@ -697,9 +651,6 @@ Widget tabViewReferralUserWidget(List<ReferralUserModel> dataList) {
                   SizedBox(
                     height: 7.h,
                   ),
-                  // Divider(
-                  //   color: ColorUtility.color999999.withValues(alpha: 0.20),
-                  // ),
                   Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
@@ -740,62 +691,13 @@ Widget tabViewReferralUserWidget(List<ReferralUserModel> dataList) {
                             height: 7.h,
                           ),
                           textValueOnlyForAddressCopyIconWidget(data.bnbAddress)
-                          // Text(
-                          //   data.bnbAddress,
-                          //   style: StyleUtility.soraRegular2F3034TextStyle.copyWith(
-                          //       color: ColorUtility.colorFBF8FF,
-                          //       fontSize: TextSizeUtility.textSize12.sp),
-                          // ),
                         ],
                       ),
-                      // Column(
-                      //   crossAxisAlignment: CrossAxisAlignment.end,
-                      //   children: [
-                      //     Text(
-                      //       "Joining Date",
-                      //       style: StyleUtility.soraRegular2F3034TextStyle
-                      //           .copyWith(
-                      //               color: ColorUtility.color999999,
-                      //               fontSize: TextSizeUtility.textSize12.sp),
-                      //     ),
-                      //     SizedBox(
-                      //       height: 7.h,
-                      //     ),
-                      //     Text(
-                      //       data.joiningDate,
-                      //       style: StyleUtility.soraRegular2F3034TextStyle
-                      //           .copyWith(
-                      //               color: ColorUtility.colorFBF8FF,
-                      //               fontSize: TextSizeUtility.textSize14.sp),
-                      //     ),
-                      //   ],
-                      // )
                     ],
                   ),
                 ],
               ),
             ),
-
-            // Column(
-            //   crossAxisAlignment: CrossAxisAlignment.end,
-            //   children: [
-            //     Text(
-            //       "",
-            //       style: StyleUtility.soraRegular2F3034TextStyle.copyWith(
-            //           color: ColorUtility.color999999,
-            //           fontSize: TextSizeUtility.textSize12.sp),
-            //     ),
-            //     Text(
-            //       "",
-            //       style: StyleUtility.soraRegular2F3034TextStyle.copyWith(
-            //           color: ColorUtility.colorFBF8FF,
-            //           fontSize: TextSizeUtility.textSize14.sp),
-            //     ),
-            //   ],
-            // ),
-            // Divider(
-            //   color: ColorUtility.color999999.withValues(alpha: 0.20),
-            // )
           ],
         ),
       );

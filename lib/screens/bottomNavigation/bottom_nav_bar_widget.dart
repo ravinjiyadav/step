@@ -8,19 +8,11 @@ import '../../utilities/style_utility.dart';
 
 bottomNavBarPagewidget(BottomNavBarController controller) {
   return SizedBox(
-    // height: getHeight(0.08),
     child: BottomNavigationBar(
-        // elevation: 5,
         type: BottomNavigationBarType.fixed,
-        // backgroundColor: colorPrimary191A23,
-        // selectedItemColor: colorGoldenF8CC4B,
-        // unselectedItemColor: colorBlack,
         backgroundColor: Colors.black,
         selectedItemColor: ColorUtility.colorFBF8FF,
         unselectedItemColor: ColorUtility.color999999,
-        // showUnselectedLabels: true,
-        // showSelectedLabels: true,
-        // selectedFontSize: 0,
         unselectedFontSize: 12,
         showUnselectedLabels: true,
         selectedLabelStyle:
@@ -69,7 +61,6 @@ String getBottomNavSelectedItemImage(int itemIndex) {
       return deviceTypeIsIos()
           ? ImageUtility.b4ss
           : ImageUtility.selectNftPackageIcon;
-
     case 3:
       return ImageUtility.selectWalletIcon;
     default:

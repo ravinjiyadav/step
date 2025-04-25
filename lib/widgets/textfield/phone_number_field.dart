@@ -120,11 +120,6 @@ class PhoneNumberTextField extends StatelessWidget {
                 : BorderSide(
                     color: ColorUtility.colorFBF8FF.withValues(alpha: 0.30),
                     width: 1),
-            //  BorderSide(
-            //   width: 1,
-            //   color: disabledBorderColor ??
-            //       ColorUtility.color999999.withValues(alpha: 0.25),
-            // ),
           ),
           enabledBorder: OutlineInputBorder(
             borderRadius: borderRadius ?? BorderRadius.circular(5.r),
@@ -133,11 +128,6 @@ class PhoneNumberTextField extends StatelessWidget {
                 : BorderSide(
                     color: ColorUtility.colorFBF8FF.withValues(alpha: 0.30),
                     width: 1),
-            // BorderSide(
-            //   width: 1,
-            //   color: enabledBorderColor ??
-            //       ColorUtility.color999999.withValues(alpha: 0.25),
-            // ),
           ),
           focusedBorder: OutlineInputBorder(
             borderRadius: borderRadius ?? BorderRadius.circular(5.r),

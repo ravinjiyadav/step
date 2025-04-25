@@ -18,7 +18,6 @@ class _SplashScreenState extends State<InitialSplashScreen> {
   @override
   void initState() {
     super.initState();
-    // Timer(Duration(seconds: 3), () {
     Timer(Duration(seconds: 2), () {
       Routes.splashScreen();
     });
@@ -32,7 +31,6 @@ class _SplashScreenState extends State<InitialSplashScreen> {
             height: double.infinity,
             decoration: const BoxDecoration(
               image: DecorationImage(
-                  // image: AssetImage(ImageUtility.splashBgImage),
                   image: AssetImage(ImageUtility.signUplatestBg),
                   fit: BoxFit.fill),
             ),

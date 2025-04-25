@@ -7,7 +7,6 @@ import 'package:step_app/utilities/const_funtions.dart';
 import 'package:step_app/utilities/style_utility.dart';
 import 'package:step_app/utilities/text_size_utility.dart';
 import 'package:step_app/widgets/no_data_found.dart';
-
 import '../model/business_wallet_transfer_history_model.dart';
 
 class BusinessTransferListView extends StatelessWidget {
@@ -18,12 +17,13 @@ class BusinessTransferListView extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Obx(() {
-      if (controller.isLoadingHistory.value && controller.walletHistoryList.isEmpty) {
+      if (controller.isLoadingHistory.value &&
+          controller.walletHistoryList.isEmpty) {
         return SizedBox(height: 200, child: circleProgressIndCustom());
       }
 
-      if (!controller.isLoadingHistory.value && controller.walletHistoryList.isEmpty) {
-       // return noDataFound(topPadding: 20.h);
+      if (!controller.isLoadingHistory.value &&
+          controller.walletHistoryList.isEmpty) {
         return SizedBox();
       }
 
@@ -34,24 +34,21 @@ class BusinessTransferListView extends StatelessWidget {
             padding: EdgeInsets.all(8.sp),
             decoration: BoxDecoration(
                 border: Border(
-                  bottom: BorderSide(
-                    color: ColorUtility.color999999
-                        .withValues(alpha: 0.25),
-                    width: 1.0,
-                  ),
-                  top: BorderSide(
-                    color: ColorUtility.color999999
-                        .withValues(alpha: 0.25),
-                    width: 1.0,
-                  ),
-                )),
+              bottom: BorderSide(
+                color: ColorUtility.color999999.withValues(alpha: 0.25),
+                width: 1.0,
+              ),
+              top: BorderSide(
+                color: ColorUtility.color999999.withValues(alpha: 0.25),
+                width: 1.0,
+              ),
+            )),
             child: Text(
               "Transfer History",
               textAlign: TextAlign.center,
               style: StyleUtility.ts16white400SoroFBF8FF,
             ),
           ),
-
           ListView.builder(
             shrinkWrap: true,
             physics: NeverScrollableScrollPhysics(),
@@ -93,22 +90,25 @@ class BusinessTransferListView extends StatelessWidget {
                           Text(
                             "Type ",
                             style: StyleUtility.soraRegular999999TextStyle
-                                .copyWith(fontSize: TextSizeUtility.textSize10.sp),
+                                .copyWith(
+                                    fontSize: TextSizeUtility.textSize10.sp),
                           ),
                           SizedBox(
                             width: 7.w,
                           ),
                           Text(
                             "Transfer",
-                            style: StyleUtility.soraRegular2F3034TextStyle.copyWith(
-                                color: ColorUtility.colorFBF8FF,
-                                fontSize: TextSizeUtility.textSize10.sp),
+                            style: StyleUtility.soraRegular2F3034TextStyle
+                                .copyWith(
+                                    color: ColorUtility.colorFBF8FF,
+                                    fontSize: TextSizeUtility.textSize10.sp),
                           )
                         ],
                       ),
                     ),
                     Padding(
-                      padding: EdgeInsets.only(right: 8.w, bottom: 8.w, left: 8.w),
+                      padding:
+                          EdgeInsets.only(right: 8.w, bottom: 8.w, left: 8.w),
                       child: Row(
                         mainAxisAlignment: MainAxisAlignment.spaceBetween,
                         children: [
@@ -119,7 +119,8 @@ class BusinessTransferListView extends StatelessWidget {
                                 "Transfer Date",
                                 style: StyleUtility.soraRegular999999TextStyle
                                     .copyWith(
-                                        fontSize: TextSizeUtility.textSize10.sp),
+                                        fontSize:
+                                            TextSizeUtility.textSize10.sp),
                               ),
                               SizedBox(
                                 height: 2.h,
@@ -129,7 +130,8 @@ class BusinessTransferListView extends StatelessWidget {
                                 style: StyleUtility.soraRegular2F3034TextStyle
                                     .copyWith(
                                         color: ColorUtility.colorFBF8FF,
-                                        fontSize: TextSizeUtility.textSize12.sp),
+                                        fontSize:
+                                            TextSizeUtility.textSize12.sp),
                               ),
                             ],
                           ),
@@ -140,7 +142,8 @@ class BusinessTransferListView extends StatelessWidget {
                                 "Amount",
                                 style: StyleUtility.soraRegular999999TextStyle
                                     .copyWith(
-                                        fontSize: TextSizeUtility.textSize10.sp),
+                                        fontSize:
+                                            TextSizeUtility.textSize10.sp),
                               ),
                               SizedBox(
                                 height: 7.h,
@@ -150,7 +153,8 @@ class BusinessTransferListView extends StatelessWidget {
                                 style: StyleUtility.soraRegular2F3034TextStyle
                                     .copyWith(
                                         color: ColorUtility.colorFBF8FF,
-                                        fontSize: TextSizeUtility.textSize12.sp),
+                                        fontSize:
+                                            TextSizeUtility.textSize12.sp),
                               ),
                             ],
                           ),

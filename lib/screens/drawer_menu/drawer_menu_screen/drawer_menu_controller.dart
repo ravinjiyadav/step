@@ -24,7 +24,6 @@ class DrawerMenuController extends GetxController {
     bool result2 = await showdialogDeleteAccount2(
         "Alert",
         "Please note\n that your data will be permanently deleted and will not be recoverable in the future.",
-        // "Your data will not be recoverable in future.",
         DialogType.deleteAcountConf);
     if (result2 == false) return;
 
@@ -38,42 +37,11 @@ class DrawerMenuController extends GetxController {
     await launchUrlBrowser(deleteUrl);
 // -------------
 
-    // final Map res = await NetworkCalls.deleteuser();
-    //
-    // if (res["success"]) {
-    //   CommonMethod.showSuccessToast(msg: res["msg"] ?? "");
-    //   final UserController userController = Get.find();
-    //   userController.userLogout("", isTostShow: false);
-    // } else {
-    //   showdialogApiError(res["msg"]);
-    // }
     isLoading.value = false;
   }
 
   Future<void> openStoreListing() =>
       _inAppReview.openStoreListing(appStoreId: _appStoreId);
-
-  // Future<void> helpSupportClick() async {
-  //   await removeFocusTwo();
-  //
-  //   CommonMethod.showLoadingDialog(Get.context!);
-  //   final Map res = await NetworkCalls.checkFreeUser();
-  //
-  //   CheckFreeSignUpModel
-  //   if (res["success"]) {
-  //     CommonMethod.showSuccessToast(msg: res["msg"]);
-  //
-  //     if (res["data"]["free_signup"] == true) {
-  //
-  //     } else {
-  //
-  //     }
-  //     //  Routes.ticketRaiseScreen();
-  //   } else {
-  //     await showdialogApiError(res["msg"]);
-  //   }
-  //   Get.back();
-  // }
 
   CheckFreeSignUpModel? checkFreeSignUpModel;
 

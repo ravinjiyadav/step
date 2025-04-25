@@ -1,7 +1,5 @@
 //********************************************************   Modification Phase 3 In Activity Screen *********************************************************************/
 
-// ignore_for_file: prefer_const_constructors, avoid_unnecessary_containers, avoid_print
-
 import 'dart:math';
 import 'package:fl_chart/fl_chart.dart';
 import 'package:flutter/material.dart';
@@ -50,10 +48,8 @@ Widget flBarColumnChartWidget(ActivitiesController controller) {
                           bottomTitles:
                               AxisTitles(sideTitles: bottomTitles(controller)),
                           rightTitles: AxisTitles(
-                              sideTitles:
-
-                                  //  rightTitles(2000)
-                                  rightTitles(controller.tabSelected.value ==
+                              sideTitles: rightTitles(
+                                  controller.tabSelected.value ==
                                           ActivityTab.week
                                       ? 2000
                                       : 62000))),

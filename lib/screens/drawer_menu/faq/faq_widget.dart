@@ -18,7 +18,6 @@ Widget faqWidget(FaqController controller) {
             ? noDataFound()
             : ListView.builder(
                 itemCount: controller.faqList.length,
-                // physics: const NeverScrollableScrollPhysics(),
                 padding: EdgeInsets.only(bottom: 25.h),
                 itemBuilder: (context, index) {
                   FaqModel data = controller.faqList[index];
@@ -32,7 +31,7 @@ Widget faqWidget(FaqController controller) {
                       borderRadius: BorderRadius.circular(4.r),
                       child: Theme(
                         data: Theme.of(context)
-                                .copyWith(dividerColor: Colors.transparent),
+                            .copyWith(dividerColor: Colors.transparent),
                         child: ExpansionTile(
                           iconColor: Colors.white,
                           collapsedIconColor: Colors.white,

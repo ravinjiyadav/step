@@ -15,12 +15,9 @@ class ImageUtility {
   static const String prize = 'assets/images/prize.png';
   static const String signupBg = 'assets/images/signup_bg.png';
   static const String dashboardBg = 'assets/images/dashboard_bg_image.png';
-  static const String detailBgImage = 'assets/images/detail_bg_image.png';
   static const String forecastImage = 'assets/images/Forecast.png';
   static const String noDataImage = 'assets/icons/no_data.png';
   static const String walletBg = 'assets/images/wallet_bg.png';
-  static const String defaultNotificationImg =
-      'assets/images/default_notification_img.png';
   static const String selectWalletBgImage =
       'assets/images/select_wallet_bg_image.png';
   static const String comingSoonImage = 'assets/images/coming_soon_img.png';
@@ -37,7 +34,6 @@ class ImageUtility {
       'assets/icons/unselect_leaderboard_icon.png';
   static const String selectLeaderboardIcon =
       'assets/icons/select_leaderboard_icon.png';
-
   static const String selectWalletIcon = 'assets/icons/select_wallet_icon.png';
   static const String unSelectWalletIcon =
       'assets/icons/unselect_wallet_icon.png';
@@ -98,7 +94,6 @@ class ImageUtility {
   static String staticsBgImg = 'assets/images/statics_bg_img.png';
   static String stakingImg = 'assets/images/staking_img.png';
   static String stakingGradientImg = 'assets/images/staking_gradient.png';
-  // static String warningImage = 'assets/images/warning_image.png';
 
   ////icons
   static const String notificationIcon = 'assets/icons/notification_icon.png';
@@ -136,6 +131,4 @@ class ImageUtility {
   static const String walkUserIcon = 'assets/icons/walk_user_icon.png';
   static const String chatIcon = 'assets/icons/chat_icon.png';
   static const String greyUserIcon = 'assets/icons/grey_user_icon.png';
-
-  //gif
 }

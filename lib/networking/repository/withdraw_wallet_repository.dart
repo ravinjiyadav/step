@@ -6,7 +6,6 @@ import 'package:step_app/screens/drawer_menu/wallet/screens/transfer/model/busin
 import 'package:step_app/screens/drawer_menu/wallet/screens/transfer/model/business_wallet_transfer_history_model.dart';
 import 'package:step_app/screens/drawer_menu/wallet/vesting_transfer_amount/vesting_wallet_release_history_model.dart';
 import 'package:step_app/screens/drawer_menu/withdraw/withdrawal_info_model.dart';
-
 import '../api_end_point.dart';
 
 class WithdrawWalletRepository {
@@ -63,8 +62,8 @@ class WithdrawWalletRepository {
     return await ApiService.postRequest(path, perms: req);
   }
 
-  static Future<BusinessWalletTransferHistoryModel> businessWalletTransferHistory(
-      Map req) async {
+  static Future<BusinessWalletTransferHistoryModel>
+      businessWalletTransferHistory(Map req) async {
     String path = "/businessTransferHistory";
     return await ApiService.postRequest(path, perms: req)
         .then((value) => BusinessWalletTransferHistoryModel.fromJson(value));

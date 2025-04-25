@@ -95,7 +95,6 @@ class _CommonMenuHeaderState extends State<CommonMenuHeader> {
                               ),
                               child: Text(
                                 "${appBarController.notificationCount.value}",
-                                // Replace '3' with your unread count variable
                                 style: TextStyle(
                                   color: Colors.white,
                                   fontSize: 12,

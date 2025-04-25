@@ -14,7 +14,6 @@ class Button extends StatelessWidget {
   final borderRadius;
   final double? btnWidth;
   final double? btnHeight;
-  // final Color? btnColor;
   final Color? btnColorGradientUp;
   final Color? btnColorGradientdown;
   final Color? borderColor;
@@ -146,10 +145,6 @@ class Button extends StatelessWidget {
         style: btnstyle ?? buttonTextstyle());
   }
 
-  // TextStyle buttonTextstyle() {
-  //   return ts14White500()
-  //       .copyWith(fontSize: isSmallBtn ? fs11 : btnfontsize, color: textColor);
-  // }
   TextStyle buttonTextstyle() {
     return StyleUtility.soraRegularWhiteTextStyle.copyWith(
         fontSize:

@@ -9,20 +9,6 @@ class ColorUtility {
     ColorUtility.colorC8219C,
   ];
 
-  // static List<Color> circleGradientColor = [
-  //   ColorUtility.color53CFD2.withValues(alpha: 1.0),
-  //   ColorUtility.color5C65E1.withValues(alpha: 0.7),
-  //   ColorUtility.colorC8219C.withValues(alpha: 0.3),
-  // ];
-
-  static List<Color> circleGradientColor = [
-    // ColorUtility.color53CFD2.withValues(alpha: 1.0),
-    // ColorUtility.color5C65E1.withValues(alpha: 0.7),
-    // ColorUtility.colorC8219C.withValues(alpha: 0.3),
-    ColorUtility.color56E3FF.withValues(alpha: 0.9),
-    ColorUtility.colorC8219C,
-  ];
-
   static List<Color> blueGradientColorDisable = [
     ColorUtility.color53CFD2.withValues(alpha: 0.5),
     ColorUtility.color5C65E1.withValues(alpha: 0.5),
@@ -52,9 +38,9 @@ class ColorUtility {
   ];
 
   static List<Color> borderColor30opacity = [
-    ColorUtility.color53CFD2.withValues(alpha: 0.25),
-    ColorUtility.color5C65E1.withValues(alpha: 0.25),
-    ColorUtility.colorC8219C.withValues(alpha: 0.25),
+    ColorUtility.color53CFD2.withValues(alpha: 0.30),
+    ColorUtility.color5C65E1.withValues(alpha: 0.30),
+    ColorUtility.colorC8219C.withValues(alpha: 0.30),
   ];
   static List<Color> borderButtonColor20opacity = [
     ColorUtility.color53CFD2.withValues(alpha: 0.20),
@@ -76,26 +62,6 @@ class ColorUtility {
     ColorUtility.color1F254E.withValues(alpha: 0.50),
     ColorUtility.color400B33.withValues(alpha: 0.50),
   ];
-  static List<Color> gardientWarningBgColorWithOPacity = [
-    ColorUtility.color1B4245.withValues(alpha: 0.50),
-    ColorUtility.color1F254E.withValues(alpha: 0.50),
-    ColorUtility.color400B33.withValues(alpha: 0.50),
-  ];
-
-  ///////////////Phase 2
-  static List<Color> twoGradientColor = [
-    ColorUtility.color19C5DC.withValues(alpha: 0.20),
-    ColorUtility.colorF00EFB.withValues(alpha: 0.20),
-  ];
-
-  static List<Color> gradientColor80DADE5E55E4 = [
-    ColorUtility.color5E55E4,
-    ColorUtility.color80DADE,
-  ];
-  static List<Color> gradientColorStakingInner = [
-    ColorUtility.color5E55E4,
-    ColorUtility.color80DADE,
-  ];
 
 //////////////////////Phase 3.0
   static const List<Color> pinkNewGradientColor = [
@@ -106,8 +72,6 @@ class ColorUtility {
   static List<Color> flChartGradientColor = [
     ColorUtility.colorDD3FFF.withValues(alpha: 0.50),
     ColorUtility.color56E3FF.withValues(alpha: 0.50),
-    // ColorUtility.colorDD3FFF,
-    // ColorUtility.color56E3FF,
   ];
 
   static List<Color> disableNewGradientColor = [
@@ -180,7 +144,6 @@ class ColorUtility {
   static const Color color595959 = Color(0xFF595959);
   static const Color color252525 = Color(0xFF252525);
   static const Color colorC23BA4 = Color(0xFFC23BA4);
-
   static const Color color1B4245 = Color(0xFF1B4245);
   static const Color color1F254E = Color(0xFF1F254E);
   static const Color color400B33 = Color(0xFF400B33);

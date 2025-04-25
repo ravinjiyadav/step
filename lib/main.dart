@@ -103,16 +103,8 @@ class _MyAppState extends State<MyApp> {
             title: 'Step Mint',
             navigatorKey: NavigationService.navigatorKey,
             theme: ThemeData(
-              // primarySwatch: buildMaterialColor(colorPrimary191A23),
               scaffoldBackgroundColor: Colors.black,
-              // appBarTheme: AppBarTheme(
-              //     elevation: 0,
-              //     iconTheme: IconThemeData(color: colorWhite),
-              //     backgroundColor: colorTransparent,
-              //     centerTitle: true),
             ),
-            // home: AuthSelectionScreen(),
-            //  initialRoute: RouteName.splashScreen,
             initialRoute: RouteName.initialSplashScreen,
             popGesture: true,
             defaultTransition: Transition.cupertino,

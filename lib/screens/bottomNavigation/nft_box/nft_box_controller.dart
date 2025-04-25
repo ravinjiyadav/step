@@ -5,7 +5,6 @@ import 'package:step_app/networking/repository/nft_box_repository.dart';
 import 'package:step_app/routes/route_name.dart';
 import 'package:step_app/utilities/app_notifier.dart';
 import 'package:step_app/utilities/common_method.dart';
-
 import 'nft_box_value_model.dart';
 
 class NftBoxController extends GetxController {
@@ -106,8 +105,7 @@ class NftBoxController extends GetxController {
     int? amount = int.tryParse(getAmountWithoutDoller());
     if (amount == null || amount % 100 != 0) {
       AppNotifier.showErrorSnackBar(
-        message:
-            "Invalid Amount.Please enter an amount in multiples x 100.",
+        message: "Invalid Amount.Please enter an amount in multiples x 100.",
       );
     } else {
       // Proceed with valid amount

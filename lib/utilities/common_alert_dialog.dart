@@ -22,16 +22,12 @@ class CommonAlertDialog {
             borderRadius: BorderRadius.circular(8.r),
           ),
           content: Container(
-            // width: MediaQuery.of(context).size.width,
             padding: EdgeInsets.symmetric(horizontal: 21.w, vertical: 20.h),
             decoration: BoxDecoration(
               border: Border.all(
                 color: ColorUtility.color565656.withAlpha(194),
               ),
               color: Colors.black,
-              // gradient: LinearGradient(
-              //   colors: ColorUtility.gardientWarningBgColorWithOPacity,
-              // ),
               borderRadius: BorderRadius.circular(8.r),
             ),
             child: Column(

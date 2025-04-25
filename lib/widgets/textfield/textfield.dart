@@ -180,23 +180,6 @@ class SimpleTextField extends StatelessWidget {
                                       : Icons.visibility_off_outlined,
                                   color: Colors.white,
                                 )),
-                        // suffixIcon: suffixImage != null
-                        //     ? SizedBox(
-                        //         height: 55.sp,
-                        //         child: Padding(
-                        //           padding:
-                        //               EdgeInsets.symmetric(vertical: 20.sp),
-                        //           child: InkWell(
-                        //             onTap: onPrefixIconTap,
-                        //             child: Image.asset(
-                        //               suffixImage!,
-                        //               height: 5.h,
-                        //               // color: Colors.blue,
-                        //             ),
-                        //           ),
-                        //         ),
-                        //       )
-                        //     : null,
                         focusColor: Colors.white,
                       ),
                     ),
@@ -204,7 +187,6 @@ class SimpleTextField extends StatelessWidget {
                 ],
               )
             : Container(
-                // height: 55.sp,
                 child: TextFormField(
                   obscureText: obscureTextPass ?? false,
                   controller: controller,
@@ -226,11 +208,7 @@ class SimpleTextField extends StatelessWidget {
                     labelStyle: lableStyle ?? StyleUtility.hintTextStyle,
                     border: OutlineInputBorder(
                       borderRadius: BorderRadius.circular(10.r),
-                      borderSide:
-                          //  borderTransparent == true
-                          //         ? BorderSide.none
-                          //         :
-                          BorderSide(
+                      borderSide: BorderSide(
                         color: ColorUtility.colorFBF8FF,
                       ),
                     ),
@@ -242,11 +220,7 @@ class SimpleTextField extends StatelessWidget {
                     ),
                     enabledBorder: OutlineInputBorder(
                       borderRadius: BorderRadius.circular(10.r),
-                      borderSide:
-                          //  borderTransparent == true
-                          //         ? BorderSide.none
-                          //         :
-                          BorderSide(
+                      borderSide: BorderSide(
                         color: ColorUtility.colorFBF8FF,
                       ),
                     ),
@@ -280,22 +254,6 @@ class SimpleTextField extends StatelessWidget {
                                   : Icons.visibility_outlined,
                               color: Colors.white,
                             )),
-                    // suffixIcon: suffixImageShow != null
-                    //     ? SizedBox(
-                    //         height: 55.sp,
-                    //         child: Padding(
-                    //           padding: EdgeInsets.symmetric(vertical: 20.sp),
-                    //           child: InkWell(
-                    //             onTap: onPrefixIconTap,
-                    //             child: Image.asset(
-                    //               suffixImageShow!,
-                    //               height: 5.h,
-                    //               // color: Colors.blue,
-                    //             ),
-                    //           ),
-                    //         ),
-                    //       )
-                    //     : const SizedBox(),
                     focusColor: Colors.white,
                   ),
                 ),
@@ -466,24 +424,6 @@ class ProfileEmailTextField extends StatelessWidget {
                                 Icons.verified,
                                 color: Colors.green,
                               ),
-
-                        // suffixIcon: suffixImage != null
-                        //     ? SizedBox(
-                        //         height: 55.sp,
-                        //         child: Padding(
-                        //           padding:
-                        //               EdgeInsets.symmetric(vertical: 20.sp),
-                        //           child: InkWell(
-                        //             onTap: onPrefixIconTap,
-                        //             child: Image.asset(
-                        //               suffixImage!,
-                        //               height: 5.h,
-                        //               // color: Colors.blue,
-                        //             ),
-                        //           ),
-                        //         ),
-                        //       )
-                        //     : null,
                         focusColor: Colors.white,
                       ),
                     ),
@@ -491,7 +431,6 @@ class ProfileEmailTextField extends StatelessWidget {
                 ],
               )
             : Container(
-                // height: 55.sp,
                 child: TextFormField(
                   obscureText: obscureTextPass ?? false,
                   controller: controller,
@@ -559,22 +498,6 @@ class ProfileEmailTextField extends StatelessWidget {
                                   : Icons.visibility_outlined,
                               color: Colors.white,
                             )),
-                    // suffixIcon: suffixImageShow != null
-                    //     ? SizedBox(
-                    //         height: 55.sp,
-                    //         child: Padding(
-                    //           padding: EdgeInsets.symmetric(vertical: 20.sp),
-                    //           child: InkWell(
-                    //             onTap: onPrefixIconTap,
-                    //             child: Image.asset(
-                    //               suffixImageShow!,
-                    //               height: 5.h,
-                    //               // color: Colors.blue,
-                    //             ),
-                    //           ),
-                    //         ),
-                    //       )
-                    //     : const SizedBox(),
                     focusColor: Colors.white,
                   ),
                 ),

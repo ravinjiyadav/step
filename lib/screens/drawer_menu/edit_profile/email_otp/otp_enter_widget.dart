@@ -14,9 +14,6 @@ Widget enterOtpPinCodeFiledWidget(OtpEnterForEmailVerifyController controller) {
   return Pinput(
     controller: controller.otpController,
     length: 4,
-   // animationDuration: const Duration(seconds: 1),
-    // focusNode: controller.focusNode,
-    // listenForMultipleSmsOnAndroid: true,
     defaultPinTheme: defaultPinTheme,
     keyboardType: TextInputType.number,
     onSubmitted: (String pin) {
@@ -46,7 +43,6 @@ final defaultPinTheme = PinTheme(
     fontSize: 22.sp,
     color: ColorUtility.whiteColor,
   ),
-  // padding: EdgeInsets.only(right: 8.w),
   margin: EdgeInsets.only(right: 8.w),
   decoration: BoxDecoration(
       color: ColorUtility.bgColor,
@@ -64,26 +60,6 @@ Widget verifyOtpEmailVerifyBtn(OtpEnterForEmailVerifyController controller) {
       ));
 }
 
-// Widget resentOtpBtn() {
-//   return Align(
-//     // alignment: Alignment.topLeft,
-//     child: TextButton(
-//         onPressed: () {
-//           // showdialogForgotPassword();
-//         },
-//         style: TextButton.styleFrom(
-//             padding: const EdgeInsets.symmetric(horizontal: 0),
-//             minimumSize: Size(50.w, 30.h),
-//             tapTargetSize: MaterialTapTargetSize.shrinkWrap,
-//             alignment: Alignment.centerLeft),
-//         child: Text(
-//           'Resend OTP',
-//           style: StyleUtility.ts14white400Soro.copyWith(
-//               // color: ColorUtility.color5C65E1,
-//               ),
-//         )),
-//   );
-// }
 Widget resentOtpBtn(OtpEnterForEmailVerifyController controller) {
   return OtpTimerButton(
     onPressed: () {
@@ -97,9 +73,7 @@ Widget resentOtpBtn(OtpEnterForEmailVerifyController controller) {
     ),
     text: Text(
       'Resend OTP',
-      style: StyleUtility.ts14white400Soro.copyWith(
-          // color: ColorUtility.color5C65E1,
-          ),
+      style: StyleUtility.ts14white400Soro.copyWith(),
     ),
     duration: 60,
   );

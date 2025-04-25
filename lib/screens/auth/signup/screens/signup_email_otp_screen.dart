@@ -255,37 +255,6 @@ class _SignupEmailOTPScreenState extends State<SignupEmailOTPScreen> {
                                             ),
                                           ]),
                                         ),
-                                        //  sizedboxGetheight(0.20),
-                                        //   Column(
-                                        //     children: [
-                                        //       SizedBox(
-                                        //         height: 15.h,
-                                        //       ),
-                                        //       Align(
-                                        //         alignment: Alignment.bottomCenter,
-                                        //         child: CustomButton(
-                                        //           buttonText: "Continue",
-                                        //           isLoading: controller.isLoading,
-                                        //           onTap: () {
-                                        //             if (controler
-                                        //                     .emailOTPController
-                                        //                     .length ==
-                                        //                 6) {
-                                        //               controller
-                                        //                   .signupEmailOTPVerifyBtnClick();
-                                        //             } else {
-                                        //               CommonMethod.showErrorSnackBar(
-                                        //                   Get.context!,
-                                        //                   "Please fill Required field");
-                                        //             }
-                                        //           },
-                                        //         ),
-                                        //       ),
-                                        //       SizedBox(
-                                        //         height: 25.h,
-                                        //       ),
-                                        //     ],
-                                        //   )
                                       ])),
                             ),
                           )

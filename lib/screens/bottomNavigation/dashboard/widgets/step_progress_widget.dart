@@ -20,26 +20,10 @@ class StepProgressWidget extends StatelessWidget {
     return Stack(
       alignment: Alignment.center,
       children: [
-        // Transform.rotate(
-        //   angle: 1.14159, // 180 degrees (π radians)
-        //   child: ImageFiltered(
-        //     imageFilter: ImageFilter.blur(sigmaX: 40, sigmaY: 40), // 20px Blur
-        //     child: Container(
-        //       alignment: Alignment.bottomCenter,
-        //       child: Image.asset(
-        //         ImageUtility.dashboardBgGif,
-        //         height: 290.h,
-        //         fit: BoxFit.contain,
-        //       ),
-        //     ),
-        //   ),
-        // ),
-
         Column(
           crossAxisAlignment: CrossAxisAlignment.center,
           mainAxisAlignment: MainAxisAlignment.center,
           children: [
-            // testWidget(20),
             SizedBox(
               height: 35.h,
             ),
@@ -47,9 +31,6 @@ class StepProgressWidget extends StatelessWidget {
               alignment: Alignment.center,
               children: [
                 Container(
-                  //  margin: EdgeInsets.all(3.sp),
-                  // width: 176.sp,
-                  // height: 176.sp,
                   width: 212.sp,
                   height: 212.sp,
                   decoration: BoxDecoration(
@@ -60,18 +41,13 @@ class StepProgressWidget extends StatelessWidget {
                 CustomPaint(
                   foregroundPainter: MyPainter(
                       lineColor: Colors.transparent,
-                      // completeColor: ColorUtility.circleGradientColor,
                       completeColor: ColorUtility.blueGradientColor,
-                      //  completePercent: provider.valueForCircularProgress,
-                      //  completePercent: 20,
                       completePercent: provider.valueForCircularProgress > 0.1
                           ? provider.valueForCircularProgress
                           : 0.1,
                       width: 10.0.sp),
                   child: Container(
                     margin: EdgeInsets.all(3.sp),
-                    // width: 176.sp,
-                    // height: 176.sp,
                     width: 201.sp,
                     height: 201.sp,
                     decoration: BoxDecoration(
@@ -107,15 +83,6 @@ class StepProgressWidget extends StatelessWidget {
                           style: StyleUtility.ts24white600SoroFBF8FF.copyWith(
                               fontSize: TextSizeUtility.textSize28.sp),
                         ),
-                        // sizedboxheight(5),
-                        // Text(
-                        //   // "/10,000",
-                        //   "/${provider.dashboardDataModel?.data?.maxSteps ?? "10000"}",
-                        //   style: StyleUtility.ts16white400SoroFBF8FF
-                        //       .copyWith(
-                        //       fontSize: TextSizeUtility.textSize16.sp
-                        //   ),
-                        // ),
                         SizedBox(
                           height: 8.h,
                         ),
@@ -133,7 +100,6 @@ class StepProgressWidget extends StatelessWidget {
                 ),
               ],
             ),
-
             SizedBox(
               height: 25.h,
             ),

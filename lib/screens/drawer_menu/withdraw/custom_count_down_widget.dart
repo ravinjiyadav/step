@@ -62,27 +62,17 @@ class _CustomCountDownWidgetState extends State<CustomCountDownWidget> {
     final seconds = _remaining.inSeconds.remainder(60);
 
     final formattedTime =
-      //  "$hours : ${_twoDigits(minutes)} : ${_twoDigits(seconds)}";
+        //  "$hours : ${_twoDigits(minutes)} : ${_twoDigits(seconds)}";
         "${_twoDigits(hours)} : ${_twoDigits(minutes)} : ${_twoDigits(seconds)}";
 
-    return
-
-    //   Text(
-    //   formattedTime,
-    //   style: widget.textStyle,
-    // )
-
-      GradientText(
-        formattedTime,
-        style: StyleUtility.soraRegular2F3034TextStyle
-            .copyWith(fontSize: 14.sp),
-        gradient: const LinearGradient(colors: [
-          Color(0xFF53CFD2),
-          Color(0xFFC8219C),
-          Color(0xFF5C65E1),
-        ]),
-      )
-
-    ;
+    return GradientText(
+      formattedTime,
+      style: StyleUtility.soraRegular2F3034TextStyle.copyWith(fontSize: 14.sp),
+      gradient: const LinearGradient(colors: [
+        Color(0xFF53CFD2),
+        Color(0xFFC8219C),
+        Color(0xFF5C65E1),
+      ]),
+    );
   }
 }

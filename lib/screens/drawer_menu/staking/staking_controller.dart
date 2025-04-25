@@ -5,7 +5,6 @@ import 'package:step_app/networking/repository/staking_repository.dart';
 import 'package:step_app/screens/drawer_menu/staking/model/staking_history_model.dart';
 import 'package:step_app/screens/drawer_menu/staking/model/staking_model.dart';
 import 'package:step_app/utilities/app_notifier.dart';
-
 import '../wallet/controller/wallet_controller.dart';
 
 class StakingController extends GetxController {
@@ -20,20 +19,6 @@ class StakingController extends GetxController {
   RxInt selectIndex = 1.obs;
 
   RxInt receivedAmount = 0.obs;
-
-
-// --------- MAX BUTTON CLICK ---------------
-  void maxBtnClick(int value) {
-    final vestingBalanceString = stakingModel.value.data?.vestingBalance ?? "0";
-
-    // Parse string to double first, then convert to int
-    final int finalVestingBalance =
-        (double.tryParse(vestingBalanceString) ?? 0.0).toInt();
-
-    receivedAmount.value = finalVestingBalance;
-
-    AppLogger.logD("Received Amount Int: $finalVestingBalance");
-  }
 
   GlobalKey<FormState> formKey = GlobalKey();
   TextEditingController amountController = TextEditingController();
@@ -150,7 +135,7 @@ class StakingController extends GetxController {
     amountController.clear();
 
     stakingModel = StakingModel().obs;
-    final WalletController walletController  = Get.put(WalletController());
+    final WalletController walletController = Get.put(WalletController());
 
     getStakingListApi();
     fetchStakingHistory();

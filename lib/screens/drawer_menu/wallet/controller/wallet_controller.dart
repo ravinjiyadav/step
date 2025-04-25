@@ -17,8 +17,6 @@ class WalletController extends GetxController {
   RxBool isLoading = false.obs;
   RxInt selectedTabIndex = 1.obs;
 
-
-
   refreshPage() async {
     getWalletStaticsApi();
   }
@@ -37,7 +35,6 @@ class WalletController extends GetxController {
       AppLogger.logD("walletStatisticsMap $walletStatisticsMap");
     }
 
-    // InAppReviewHandler.showInAppReview();
     this.walletStatisticsMap.value = walletStatisticsMap;
 
     isLoading.value = false;
@@ -54,7 +51,6 @@ class WalletController extends GetxController {
         await cryptoPaymentController.metamaskConnect(isLoadingMeta);
 
     if (metamaskAddress == null) {
-      // CommonMethod.showSuccessToast(msg: "Please Re-connect", isSuccess: false);
       AppNotifier.showErrorSnackBar(message: AppStrings.toastPleaseReconnect);
       isLoadingMeta.value = false;
       //  Get.back();
@@ -74,7 +70,6 @@ class WalletController extends GetxController {
     final Map res = await ApiService.addressUpdate(rawData);
 
     if (res["success"]) {
-      // CommonMethod.showSuccessToast(msg: res["msg"] ?? "");
       AppNotifier.showSuccessSnackBar(message: res["msg"] ?? "");
       final UserController userController = Get.find();
       await userController.setOnConnectWallet(metamaskAddress);

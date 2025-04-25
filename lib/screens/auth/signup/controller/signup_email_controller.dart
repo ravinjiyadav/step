@@ -25,12 +25,7 @@ class SignupEmailController extends GetxController {
     secondsRemainingEmail = 60;
     enableResendEmail = false;
     update();
-    // resendEmailOTP();
-
-    // if (secondsRemainingEmail == 60) {
-      resendEmailOTP();
-      // print("60333###");
-    // }
+    resendEmailOTP();
   }
 
   @override
@@ -64,7 +59,7 @@ class SignupEmailController extends GetxController {
     AppLogger.logD('signup raw data==>$rawData');
     final Map res = await ApiService.signUpEmailVerifyApi(rawData);
 
-    if (res["success"]==true) {
+    if (res["success"] == true) {
       emailDataModel.value = SignupEmailModel.fromJson(res);
       update();
       // CommonMethod.showSuccessToast(msg: res["msg"] ?? "");
@@ -94,7 +89,6 @@ class SignupEmailController extends GetxController {
     if (res["success"] == true) {
       emailOTPDataModel.value = SignupEmailOTPModel.fromJson(res);
       update();
-      // CommonMethod.showSuccessToast(msg: res["msg"] ?? "");
       AppNotifier.showSuccessSnackBar(message: res["msg"] ?? "");
       Routes.signupMobileFieldScreen();
       emailOTPController.text = '';
@@ -113,11 +107,10 @@ class SignupEmailController extends GetxController {
     };
     AppLogger.logD('resendOtp==>$rawData');
     final Map res = await ApiService.signUpEmailVerifyApi(rawData);
-    if (res["success"]==true) {
+    if (res["success"] == true) {
       emailDataModel.value = SignupEmailModel.fromJson(res);
       update();
-      // CommonMethod.showSuccessToast(msg: res["msg"] ?? "");
-      AppNotifier.showSuccessSnackBar(message:res["msg"] ?? "" );
+      AppNotifier.showSuccessSnackBar(message: res["msg"] ?? "");
     } else {
       showdialogApiError(res["msg"]);
     }

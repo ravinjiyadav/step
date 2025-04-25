@@ -129,14 +129,7 @@ Widget profileContainer(EditProfileController controller) {
                                   fontSize: 14.sp,
                                 ),
                               ),
-                              Obx(() =>
-                                  // GradientText(
-                                  //       controller.userProfileData.value.userRank,
-                                  //       gradient: gradient,
-                                  //       style: StyleUtility.dmSasBoldFBFBFBTextStyle
-                                  //           .copyWith(fontSize: 16.sp),
-                                  //     )
-                                  Text(
+                              Obx(() => Text(
                                     controller.userProfileData.value.userRank,
                                     style: StyleUtility.dmSasBoldFBFBFBTextStyle
                                         .copyWith(
@@ -152,10 +145,6 @@ Widget profileContainer(EditProfileController controller) {
                 )
               ],
             ),
-            // SizedBox(
-            //   width: 65.w,
-            //   child: Image.asset(ImageUtility.sprinkleRight),
-            // ),
           ],
         ),
       ),
@@ -197,18 +186,12 @@ Widget countryNameField(EditProfileController controller) {
 
 Widget emailTextFieldEditProfile(EditProfileController controller) {
   return Obx(() => ProfileEmailTextField(
-      //  enabled: controller.userProfileData.value.isEmailVerify,
       borderDisableTransparent: true,
       borderTransparent: true,
       enabled: controller.userProfileData.value.isEmailVerify ? false : true,
       inputTextHeader: "Email",
       validators: validateEmail,
-      fillColor:
-          //  controller.userProfileData.value.isEmailVerify
-          // controller.isLoading == false
-          // ? Colors.transparent
-          // :
-          Colors.grey.withValues(alpha: 0.2),
+      fillColor: Colors.grey.withValues(alpha: 0.2),
       controller: controller.emailController,
       inputTextStyle: StyleUtility.inputTextStyle.copyWith(
           color: controller.userProfileData.value.isEmailVerify == false
@@ -230,11 +213,7 @@ Widget mobileNumberTextFieldEditProfile(EditProfileController controller) {
               : Colors.grey,
         ),
         borderTransparent: true,
-        fillColor:
-            // controller.userProfileData.value.isPhoneVerify == false
-            // ? Colors.transparent
-            // :
-            Colors.grey.withValues(alpha: 0.2),
+        fillColor: Colors.grey.withValues(alpha: 0.2),
         hintText: AppStrings.hintEnterYourWhatsappNumber,
         suffixIcon: controller.userProfileData.value.isPhoneVerify == false
             ? null
@@ -292,35 +271,7 @@ Widget referralNumberField(EditProfileController controller) {
         ),
       ),
       inputTextHeader: "Referred By",
-      // fillColor: Colors.grey.withValues(alpha: 0.2),
       controller: controller.referredBy,
       inputTextStyle: StyleUtility.inputTextStyle.copyWith(color: Colors.grey),
       hintText: controller.referredBy.text);
 }
-
-// Widget walletAddressField(EditProfileController controller) {
-//   return SimpleTextField(
-//       enabled: true,
-//       suffix: InkWell(
-//         onTap: () {
-//           Clipboard.setData(ClipboardData(text: "Textt"));
-
-//           AppNotifier.showSuccessSnackBar(message: AppStrings.toastCopied);
-//         },
-//         child: Container(
-//           height: 32,
-//           width: 38,
-//           alignment: Alignment.center,
-//           decoration: BoxDecoration(
-//               borderRadius: BorderRadius.circular(8.0),
-//               gradient: LinearGradient(colors: ColorUtility.blueGradientColor)),
-//           child: SizedBox(
-//               height: 16.h, width: 16.w, child: Image.asset(ImageUtility.copy)),
-//         ),
-//       ),
-//       inputTextHeader: "Wallet Address",
-//       // fillColor: Colors.grey.withValues(alpha: 0.2),
-//       controller: controller.walletAddressField,
-//       inputTextStyle: StyleUtility.inputTextStyle.copyWith(color: Colors.grey),
-//       hintText: "Wallet Address");
-// }
