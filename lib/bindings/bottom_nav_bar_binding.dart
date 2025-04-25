@@ -10,7 +10,6 @@ import 'package:step_app/screens/drawer_menu/wallet/controller/vesting_wallet_hi
 import 'package:step_app/screens/drawer_menu/wallet/controller/wallet_controller.dart';
 import 'package:step_app/user_controller/crypto_controller.dart';
 import 'package:step_app/widgets/screenshot/screenshot_controller.dart';
-
 import '../screens/bottomNavigation/forecast/forecast_controller.dart';
 
 class BottomNavBarBindings implements Bindings {
@@ -23,13 +22,9 @@ class BottomNavBarBindings implements Bindings {
     Get.lazyPut(() => ForecastController());
     Get.lazyPut(() => EditProfileController());
     Get.lazyPut(() => NftBoxController());
-
     //wallet module
-
     Get.lazyPut(() => WalletController());
-
     Get.lazyPut(() => CryptoController());
-
     Get.lazyPut(() => StepWalletHistoryController());
     Get.lazyPut(() => ReferralWalletHistoryController());
     Get.lazyPut(() => VestingWalletHistoryController());

@@ -12,7 +12,6 @@ class FooterGifWidget extends StatelessWidget {
     return Container(
       alignment: Alignment.bottomCenter,
       child: Image.asset(
-        // ImageUtility.dashboardFooterGif,
         ImageUtility.commonFooterBgImg,
         width: double.infinity,
         height: 139.h,

@@ -8,7 +8,6 @@ class FaqController extends GetxController {
   @override
   void onInit() {
     super.onInit();
-
     getFaqListApi();
   }
 
