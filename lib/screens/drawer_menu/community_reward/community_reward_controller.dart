@@ -13,7 +13,8 @@ class CommunityRewardController extends GetxController {
   RxString userRank = "".obs;
   RxBool isFreeSignup = true.obs;
   RxString communityMessage = "".obs;
-  RxnNum teamIncome = RxnNum(0);
+  // RxnNum teamIncome = RxnNum(0);
+  RxString teamIncome = ''.obs;
 
   @override
   void onInit() {
@@ -64,7 +65,7 @@ class CommunityRewardController extends GetxController {
 
     List<MatchingBonusHistoryModel> bonusHistoryList =
         <MatchingBonusHistoryModel>[];
-    num totalIncome = 0;
+    // num totalIncome = 0;
     if (res["success"]) {
       teamSize.value = res["data"]["statistics"]["TeamCount"] ?? 0;
       teamPurchase.value = res["data"]["statistics"]["teamPurchase"] ?? "";
@@ -72,6 +73,7 @@ class CommunityRewardController extends GetxController {
       communityMessage.value = res["data"]["statistics"]["community_message"] ?? "";
       businessValidity.value = res["data"]["statistics"]["business_validity"] ?? "";
       userRank.value = res["data"]["statistics"]["user_rank"] ?? "";
+      teamIncome.value = res["data"]["statistics"]["totalmatchingearning"] ?? '';
       isFreeSignup.value = res["data"]["statistics"]["free_signup"] ?? true;
       final List data = res["data"]["history"] ?? [];
 
@@ -79,13 +81,13 @@ class CommunityRewardController extends GetxController {
         MatchingBonusHistoryModel matchingBonusHistoryModel =
             MatchingBonusHistoryModel.fromMap(d);
         bonusHistoryList.add(matchingBonusHistoryModel);
-        totalIncome =
-            totalIncome + apiPeramDouble(matchingBonusHistoryModel.usdAmount);
+        // totalIncome =
+        //     totalIncome + apiPeramDouble(matchingBonusHistoryModel.usdAmount);
       }
     }
 
     this.bonusHistoryList.assignAll(bonusHistoryList);
-    teamIncome.value = totalIncome;
+    // teamIncome.value = totalIncome;
 
     isLoading.value = false;
   }
