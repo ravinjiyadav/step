@@ -1,7 +1,6 @@
 import 'package:get/get.dart';
 import 'package:step_app/models/matching_bonus_model.dart';
 import 'package:step_app/networking/api_service.dart';
-import 'package:step_app/networking/uitil_function.dart';
 
 class CommunityRewardController extends GetxController {
   RxBool isLoading = false.obs;
@@ -73,7 +72,7 @@ class CommunityRewardController extends GetxController {
       communityMessage.value = res["data"]["statistics"]["community_message"] ?? "";
       businessValidity.value = res["data"]["statistics"]["business_validity"] ?? "";
       userRank.value = res["data"]["statistics"]["user_rank"] ?? "";
-      teamIncome.value = res["data"]["statistics"]["totalmatchingearning"] ?? '';
+      teamIncome.value = res["data"]["statistics"]["totalmatchingearning"] ?? '0';
       isFreeSignup.value = res["data"]["statistics"]["free_signup"] ?? true;
       final List data = res["data"]["history"] ?? [];
 
