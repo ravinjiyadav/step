@@ -93,11 +93,6 @@ class ForgotPasswordScreen extends StatelessWidget {
                                       hintText:
                                           AppStrings.hintEnterYourEmailAddress,
                                       validators: validateEmail,
-                                      enabledBorderColor:
-                                          ColorUtility.color202020,
-                                      focusedBorderColor:
-                                          ColorUtility.color202020,
-                                      fillColor: ColorUtility.color202020,
                                       borderRadius: BorderRadius.circular(5.r),
                                     ),
 

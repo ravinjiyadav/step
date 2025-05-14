@@ -31,7 +31,7 @@ class _NotificationListScreenState extends State<NotificationListScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-        backgroundColor: ColorUtility.color0E0E0F,
+        // backgroundColor: ColorUtility.color0E0E0F,
         //  backgroundColor: Colors.black,
         appBar: appbarOnlyTitleCenterBackgroundColorBlack("Notification",
             centerTitle: false, isBackBtnShow: true),

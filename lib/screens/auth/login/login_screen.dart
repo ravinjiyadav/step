@@ -98,10 +98,6 @@ class LoginScreen extends StatelessWidget {
                               controller: controller.emailController,
                               hintText: AppStrings.hintEnterYourEmailAddress,
                               validators: validateEmail,
-                              // enabledBorderColor: ColorUtility.color202020,
-                              // focusedBorderColor: ColorUtility.color202020,
-                              // fillColor: ColorUtility.color202020,
-                              borderRadius: BorderRadius.circular(5.r),
                             ),
                             SizedBox(
                               height: 15.h,
@@ -112,16 +108,12 @@ class LoginScreen extends StatelessWidget {
                               validators: validaterequiredPass,
                               hintText: AppStrings.hintAstrik,
                               suffixImage: 'password',
-                              // enabledBorderColor: ColorUtility.color202020,
-                              // focusedBorderColor: ColorUtility.color202020,
-                              // fillColor: ColorUtility.color202020,
                               passwordObscure: controller.obscureTextPass,
                               onTapObscure: () {
                                 controller.obscureTextPass =
                                     !controller.obscureTextPass;
                                 controller.update();
                               },
-                              borderRadius: BorderRadius.circular(5.r),
                             ),
                             SizedBox(
                               height: 20.h,

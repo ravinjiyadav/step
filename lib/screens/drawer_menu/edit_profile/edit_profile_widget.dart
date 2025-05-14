@@ -14,6 +14,7 @@ import 'package:step_app/utilities/image_utility.dart';
 import 'package:step_app/utilities/style_utility.dart';
 import 'package:step_app/utilities/text_size_utility.dart';
 import 'package:step_app/widgets/no_data_found.dart';
+import 'package:step_app/widgets/textfield/blacktextfield.dart';
 import 'package:step_app/widgets/textfield/phone_number_field.dart';
 import 'package:step_app/widgets/textfield/textfield.dart';
 import 'package:step_app/widgets/textfield/validations_field.dart';
@@ -153,52 +154,78 @@ Widget profileContainer(EditProfileController controller) {
 }
 
 Widget firstNameTextFieldEditProfile(EditProfileController controller) {
-  return SimpleTextField(
-      borderTransparent: true,
-      inputTextHeader: "First Name",
-      validators: validateName,
-      fillColor: ColorUtility.color202020,
-      controller: controller.firstNameController,
-      // hintText: "Enter Your First Name");
-      hintText: AppStrings.hintFirstname);
+  return BlacktextField(
+    title: "First Name",
+    controller: controller.firstNameController,
+    validators: validateName,
+    hintText: AppStrings.hintFirstname,
+    borderRadius: BorderRadius.circular(5.r),
+  );
+  // SimpleTextField(
+  //     borderTransparent: true,
+  //     inputTextHeader: "First Name",
+  //     validators: validateName,
+  //     fillColor: ColorUtility.color202020,
+  //     controller: controller.firstNameController,
+  //     // hintText: "Enter Your First Name");
+  //     hintText: AppStrings.hintFirstname);
 }
 
 Widget lastNameTextFieldEditProfile(EditProfileController controller) {
-  return SimpleTextField(
-      borderTransparent: true,
-      inputTextHeader: "Last Name",
-      fillColor: ColorUtility.color202020,
-      // validators: validateName,
+  return BlacktextField(
+      title: "Last Name",
       controller: controller.lastNameController,
       hintText: AppStrings.hintLastName);
+
+  // SimpleTextField(
+  //     borderTransparent: true,
+  //     inputTextHeader: "Last Name",
+  //     fillColor: ColorUtility.color202020,
+  //     // validators: validateName,
+  //     controller: controller.lastNameController,
+  //     hintText: AppStrings.hintLastName);
 }
 
 Widget countryNameField(EditProfileController controller) {
-  return SimpleTextField(
-      inputTextHeader: "Country",
-      borderDisableTransparent: true,
-      enabled: false,
+  return BlacktextField(
+      isEnable: false,
+      title: "Country",
       controller: controller.countryName,
-      fillColor: Colors.grey.withValues(alpha: 0.2),
-      inputTextStyle: StyleUtility.inputTextStyle.copyWith(color: Colors.grey),
-      hintText: controller.countryName.text);
+      hintText: AppStrings.hintLastName);
+  // SimpleTextField(
+  //     inputTextHeader: "Country",
+  //     borderDisableTransparent: true,
+  //     enabled: false,
+  //     controller: controller.countryName,
+  //     fillColor: Colors.grey.withValues(alpha: 0.2),
+  //     inputTextStyle: StyleUtility.inputTextStyle.copyWith(color: Colors.grey),
+  //     hintText: controller.countryName.text);
 }
 
 Widget emailTextFieldEditProfile(EditProfileController controller) {
-  return Obx(() => ProfileEmailTextField(
-      borderDisableTransparent: true,
-      borderTransparent: true,
-      enabled: controller.userProfileData.value.isEmailVerify ? false : true,
-      inputTextHeader: "Email",
-      validators: validateEmail,
-      fillColor: Colors.grey.withValues(alpha: 0.2),
-      controller: controller.emailController,
-      inputTextStyle: StyleUtility.inputTextStyle.copyWith(
-          color: controller.userProfileData.value.isEmailVerify == false
-              ? Colors.white
-              : Colors.grey),
-      suffixImageShow: controller.userProfileData.value.isEmailVerify,
-      hintText: "Enter your email address"));
+  return Obx(() => BlacktextField(
+        isEnable: controller.userProfileData.value.isEmailVerify ? false : true,
+        title: "Email",
+        controller: controller.emailController,
+        hintText: AppStrings.hintEnterYourEmailAddress,
+        suffixIconSow:
+            controller.userProfileData.value.isEmailVerify ? true : false,
+      ));
+  // ProfileEmailTextField(
+  //     borderDisableTransparent: true,
+  //     borderTransparent: true,
+  //     enabled: controller.userProfileData.value.isEmailVerify ? false : true,
+  //     inputTextHeader: "Email",
+  //     validators: validateEmail,
+  //     fillColor: Colors.grey.withValues(alpha: 0.2),
+  //     controller: controller.emailController,
+  //     inputTextStyle: StyleUtility.inputTextStyle.copyWith(
+  //         color: controller.userProfileData.value.isEmailVerify == false
+  //             ? Colors.white
+  //             : Colors.grey),
+  //     suffixImageShow: controller.userProfileData.value.isEmailVerify,
+  //     hintText: "Enter your email address"
+  //     ));
 }
 
 Widget mobileNumberTextFieldEditProfile(EditProfileController controller) {

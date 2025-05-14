@@ -40,6 +40,7 @@ class BlacktextField extends StatelessWidget {
     this.borderColor,
     this.borderRadius,
     this.validators,
+    this.suffixIconSow = false,
   });
 
   final TextEditingController? controller;
@@ -60,6 +61,7 @@ class BlacktextField extends StatelessWidget {
   final VoidCallback? onTapObscure;
   final String? suffixImage;
   final Icon? suffixIcon;
+  final bool? suffixIconSow;
   final FormFieldValidator? validator;
   final bool? isEnable;
   final int? maxLength;
@@ -112,7 +114,7 @@ class BlacktextField extends StatelessWidget {
               decoration: InputDecoration(
                 label: RichText(
                       text: TextSpan(
-                        text: '$title ',
+                        text: '$title',
                         style: StyleUtility.ts14white400SoroFBF8FF
                             .copyWith(fontSize: TextSizeUtility.textSize16.sp),
                         children: [
@@ -137,14 +139,14 @@ class BlacktextField extends StatelessWidget {
                     ),
                 hintText: hintText,
                 border: OutlineInputBorder(
-                  borderRadius: borderRadius ?? BorderRadius.circular(8.r),
+                  borderRadius: borderRadius ?? BorderRadius.circular(5.r),
                   borderSide: BorderSide(
                     width: 1,
                     color: borderColor ?? ColorUtility.colorEEEEEE,
                   ),
                 ),
                 disabledBorder: OutlineInputBorder(
-                  borderRadius: borderRadius ?? BorderRadius.circular(8.r),
+                  borderRadius: borderRadius ?? BorderRadius.circular(5.r),
                   borderSide: BorderSide(
                     width: 1,
                     color: disabledBorderColor ?? ColorUtility.color686868,
@@ -159,7 +161,7 @@ class BlacktextField extends StatelessWidget {
                 //   ),
                 // ),
                 focusedBorder: OutlineInputBorder(
-                  borderRadius: borderRadius ?? BorderRadius.circular(8.r),
+                  borderRadius: borderRadius ?? BorderRadius.circular(5.r),
                   borderSide: BorderSide(
                       width: 1,
                       color: focusedBorderColor ?? ColorUtility.colorEEEEEE
@@ -167,14 +169,14 @@ class BlacktextField extends StatelessWidget {
                       ),
                 ),
                 focusedErrorBorder: OutlineInputBorder(
-                  borderRadius: borderRadius ?? BorderRadius.circular(8.r),
+                  borderRadius: borderRadius ?? BorderRadius.circular(5.r),
                   borderSide: BorderSide(
                     width: 1,
                     color: ColorUtility.color999999.withValues(alpha: 0.25),
                   ),
                 ),
                 errorBorder: OutlineInputBorder(
-                  borderRadius: borderRadius ?? BorderRadius.circular(8.r),
+                  borderRadius: borderRadius ?? BorderRadius.circular(5.r),
                   borderSide: BorderSide(
                     width: 1,
                     color: ColorUtility.colorC80000,
@@ -196,8 +198,7 @@ class BlacktextField extends StatelessWidget {
                               onTap: onTapObscure,
                               child: Icon(
                                 Icons.visibility_outlined,
-                                color: ColorUtility.color737373
-                                    .withValues(alpha: 0.50),
+                                color: ColorUtility.color737373,
                                 weight: 1.0,
                               ),
                             ),
@@ -208,8 +209,7 @@ class BlacktextField extends StatelessWidget {
                               onTap: onTapObscure,
                               child: Icon(
                                 Icons.visibility_off_outlined,
-                                color: ColorUtility.color737373
-                                    .withValues(alpha: 0.50),
+                                color: ColorUtility.color737373,
                                 weight: 1.0,
                               ),
                             ),
@@ -227,7 +227,12 @@ class BlacktextField extends StatelessWidget {
                               ),
                             ),
                           )
-                        : null,
+                        : suffixIconSow == true
+                            ? Icon(
+                                Icons.verified,
+                                color: Colors.green,
+                              )
+                            : null,
                 focusColor: Colors.white,
               ),
             ),

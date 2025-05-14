@@ -16,6 +16,7 @@ import 'package:step_app/utilities/style_utility.dart';
 import 'package:step_app/utilities/text_size_utility.dart';
 import 'package:step_app/widgets/appbars/common_appbar.dart';
 import 'package:step_app/widgets/buttons/custom_button.dart';
+import 'package:step_app/widgets/textfield/custom_otp_field.dart';
 
 class SignupEmailOTPScreen extends StatefulWidget {
   const SignupEmailOTPScreen({super.key});
@@ -151,40 +152,47 @@ class _SignupEmailOTPScreenState extends State<SignupEmailOTPScreen> {
                                               ),
                                             ),
                                             sizedboxheight(30.h),
-                                            Pinput(
-                                              controller:
-                                                  controller.emailOTPController,
+                                            // Pinput(
+                                            //   controller:
+                                            //       controller.emailOTPController,
+                                            //   length: 6,
+                                            //   animationDuration:
+                                            //       const Duration(seconds: 1),
+                                            //   defaultPinTheme: defaultPinTheme,
+                                            //   keyboardType:
+                                            //       TextInputType.number,
+                                            //   onSubmitted: (String pin) {
+                                            //     controller.emailOTPController
+                                            //         .text = pin;
+                                            //   },
+                                            //   onCompleted: (pin) {
+                                            //     AppLogger.logD(
+                                            //         'onCompleted: $pin');
+                                            //   },
+                                            //   onChanged: (value) {
+                                            //     AppLogger.logD(
+                                            //         'onChanged: $value');
+                                            //   },
+                                            //   focusedPinTheme: defaultPinTheme
+                                            //       .copyDecorationWith(),
+                                            //   submittedPinTheme: defaultPinTheme
+                                            //       .copyDecorationWith(),
+                                            //   errorPinTheme: defaultPinTheme
+                                            //       .copyBorderWith(
+                                            //     border: Border.all(
+                                            //         color: Colors.redAccent),
+                                            //   ),
+                                            //   pinputAutovalidateMode:
+                                            //       PinputAutovalidateMode
+                                            //           .disabled,
+                                            // ),
+                                           CustomOtpField(
+                                              controller: controller
+                                                  .emailOTPController,
                                               length: 6,
-                                              animationDuration:
-                                                  const Duration(seconds: 1),
-                                              defaultPinTheme: defaultPinTheme,
-                                              keyboardType:
-                                                  TextInputType.number,
-                                              onSubmitted: (String pin) {
-                                                controller.emailOTPController
-                                                    .text = pin;
-                                              },
-                                              onCompleted: (pin) {
-                                                AppLogger.logD(
-                                                    'onCompleted: $pin');
-                                              },
-                                              onChanged: (value) {
-                                                AppLogger.logD(
-                                                    'onChanged: $value');
-                                              },
-                                              focusedPinTheme: defaultPinTheme
-                                                  .copyDecorationWith(),
-                                              submittedPinTheme: defaultPinTheme
-                                                  .copyDecorationWith(),
-                                              errorPinTheme: defaultPinTheme
-                                                  .copyBorderWith(
-                                                border: Border.all(
-                                                    color: Colors.redAccent),
-                                              ),
-                                              pinputAutovalidateMode:
-                                                  PinputAutovalidateMode
-                                                      .disabled,
                                             ),
+                                           
+                                           
                                             sizedboxheight(17.h),
                                             controler.secondsRemainingEmail == 0
                                                 ? Container()

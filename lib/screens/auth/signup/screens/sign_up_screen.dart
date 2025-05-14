@@ -36,9 +36,7 @@ class _SignUpScreenState extends State<SignUpScreen> {
   @override
   void initState() {
     super.initState();
-
     bool isMobileSkip = Get.arguments?["isMobileSkip"] ?? false;
-
     AppLogger.logD("isMobileSkip $isMobileSkip");
   }
 
@@ -108,9 +106,9 @@ class _SignUpScreenState extends State<SignUpScreen> {
                                   title: "First Name",
                                   hintText: AppStrings.hintFirstname,
                                   validators: validateFirstName,
-                                  enabledBorderColor: ColorUtility.color202020,
-                                  focusedBorderColor: ColorUtility.color202020,
-                                  fillColor: ColorUtility.color202020,
+                                  // enabledBorderColor: ColorUtility.color202020,
+                                  // focusedBorderColor: ColorUtility.color202020,
+                                  // fillColor: ColorUtility.color202020,
                                   borderRadius: BorderRadius.circular(5.r),
                                 ),
                               ),
@@ -121,9 +119,9 @@ class _SignUpScreenState extends State<SignUpScreen> {
                                   title: "Last Name",
                                   validators: validateLastName,
                                   hintText: AppStrings.hintLastName,
-                                  enabledBorderColor: ColorUtility.color202020,
-                                  focusedBorderColor: ColorUtility.color202020,
-                                  fillColor: ColorUtility.color202020,
+                                  // enabledBorderColor: ColorUtility.color202020,
+                                  // focusedBorderColor: ColorUtility.color202020,
+                                  // fillColor: ColorUtility.color202020,
                                   borderRadius: BorderRadius.circular(5.r),
                                 ),
                               ),

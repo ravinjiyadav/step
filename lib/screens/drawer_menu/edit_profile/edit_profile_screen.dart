@@ -40,7 +40,6 @@ class _EditProfileScreenState extends State<EditProfileScreen> {
           removeFocusTwo();
         },
         child: Scaffold(
-            backgroundColor: ColorUtility.bgColor,
             appBar: appbarOnlyTitleCenter("Edit Profile",
                 centerTitle: false, isBackBtnShow: true),
             body: Column(children: [
@@ -65,23 +64,22 @@ class _EditProfileScreenState extends State<EditProfileScreen> {
                                     horizontal: 16.w, vertical: 16.h),
                                 decoration: BoxDecoration(
                                   borderRadius: BorderRadius.circular(16.r),
-                                  // image: decorationAssetImage(
-                                  //     ImageUtility.signupBg)
+                                 
                                 ),
                                 child: Column(
                                   children: [
-                                    sizedboxheight(5),
+                                    sizedboxheight(5.h),
                                     firstNameTextFieldEditProfile(controller),
-                                    sizedboxheight(10),
+                                    sizedboxheight(15.h),
                                     lastNameTextFieldEditProfile(controller),
-                                    sizedboxheight(10),
+                                    sizedboxheight(15.h),
                                     countryNameField(controller),
-                                    sizedboxheight(10),
+                                    sizedboxheight(15.h),
                                     Form(
                                         key: controller.emailFormKey,
                                         child: emailTextFieldEditProfile(
                                             controller)),
-                                    sizedboxheight(10),
+                                    sizedboxheight(15.h),
 
                                     // Obx(() => noteTextWidget(
                                     //     'Note',

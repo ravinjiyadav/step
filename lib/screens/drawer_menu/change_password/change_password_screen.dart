@@ -39,14 +39,12 @@ class ChangePasswordScreen extends StatelessWidget {
                       padding: EdgeInsets.symmetric(horizontal: 16.w),
                       decoration: BoxDecoration(
                         borderRadius: BorderRadius.circular(16.r),
-                        // image: decorationAssetImage(ImageUtility.signupBg)
                       ),
                       child: Form(
                         key: controller.formKey,
                         child: Column(
                           crossAxisAlignment: CrossAxisAlignment.center,
                           children: [
-                            // sizedboxheight(20),
                             loginHeaderTextChangePassword(),
                             sizedboxheight(40.h),
                             passwordTextFieldChangePassword(controller),
