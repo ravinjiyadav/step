@@ -298,7 +298,7 @@ class _ActivitiesScreenState extends State<ActivitiesScreen> {
                                       image: ImageUtility.avgDistanceIcon,
                                       title: 'Avg Daily Distance',
                                       subTitle:
-                                          "${controller.activityWeekMonthModel.value.distanceAvrage} KM",
+                                          "${controller.activityWeekMonthModel.value.distanceAverage}",
                                     ),
                                   ],
                                 ),

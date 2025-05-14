@@ -36,22 +36,17 @@ Widget barChart(ActivitiesController controller) {
             dailyStepsChartDetails(
               ImageUtility.circleStepIcon,
               "Avg $dailyMonthly Steps",
-              "${controller.activityWeekMonthModel.value.stepsAvrage} Steps",
+              "${controller.activityWeekMonthModel.value.stepsAverage} Steps",
             ),
             dailyStepsChartDetails(
               ImageUtility.distanceIcon,
               "Distance",
-              "${controller.activityWeekMonthModel.value.distanceTotal} KM",
+              "${controller.activityWeekMonthModel.value.distanceTotal}",
             ),
-            // dailyStepsChartDetails(
-            //   ImageUtility.caloriIcon,
-            //   "Distance",
-            //   "${controller.activityWeekMonthModel.value.distanceTotal}KM",
-            // )
             dailyStepsChartDetails(
               ImageUtility.caloriIcon,
               "Calories",
-              controller.activityWeekMonthModel.value.calloryBurn,
+              controller.activityWeekMonthModel.value.calorieBurn,
             )
           ],
         )
@@ -100,29 +95,30 @@ Widget dailyStepsChartDetails(String image, String titile, String value) {
   );
 }
 
-Widget highestRecordList(ActivitiesController controller) {
-  return Obx(() => Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          Text(
-            controller.tabSelected.value == ActivityTab.week
-                ? "Highest single week record"
-                : "Highest single month record",
-            style: StyleUtility.soraSemiBoldFFFFFTextStyle
-                .copyWith(color: ColorUtility.colorE8E8E8, fontSize: 14.sp),
-          ),
-          sizedboxheight(15),
-          staticsDetailWidget(
-              controller.activityWeekMonthModel.value.dayWithMaxSteps),
-          sizedboxheight(15),
-          staticsDetailWidget(
-              controller.activityWeekMonthModel.value.hourFromMin),
-          sizedboxheight(15),
-          staticsDetailWidget(
-              "${controller.activityWeekMonthModel.value.maxSteps} Steps"),
-        ],
-      ));
-}
+//
+//Widget highestRecordList(ActivitiesController controller) {
+//   return Obx(() => Column(
+//         crossAxisAlignment: CrossAxisAlignment.start,
+//         children: [
+//           Text(
+//             controller.tabSelected.value == ActivityTab.week
+//                 ? "Highest single week record"
+//                 : "Highest single month record",
+//             style: StyleUtility.soraSemiBoldFFFFFTextStyle
+//                 .copyWith(color: ColorUtility.colorE8E8E8, fontSize: 14.sp),
+//           ),
+//           sizedboxheight(15),
+//           staticsDetailWidget(
+//               controller.activityWeekMonthModel.value.dayWithMaxSteps),
+//           sizedboxheight(15),
+//           staticsDetailWidget(
+//               controller.activityWeekMonthModel.value.hourFromMin),
+//           sizedboxheight(15),
+//           staticsDetailWidget(
+//               "${controller.activityWeekMonthModel.value.maxSteps} Steps"),
+//         ],
+//       ));
+// }
 
 Widget staticsDetailWidget(String text) {
   return Container(

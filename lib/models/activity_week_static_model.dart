@@ -1,14 +1,16 @@
 // ignore_for_file: unreachable_switch_default
 
 import 'package:step_app/networking/uitil_function.dart';
-import 'package:step_app/utilities/const_funtions.dart';
 import 'package:step_app/utilities/enum.dart';
 
 class ActivityWeekMonthStaticModel {
-  String _dayWithMaxSteps = '';
-  num _maxSteps = 0;
-  int _inMinutes = 0;
   num _totalGoal = 0;
+
+  String _avgDailyDistance = '';
+  String _avgSteps = '';
+  String _totalDistance = '';
+  String _caloriesBurn = '';
+
   final List<ActivityWeekMonthListModel> _weekMonth =
       <ActivityWeekMonthListModel>[];
   final List<double> _flColumnChartValueList = [];
@@ -22,10 +24,14 @@ class ActivityWeekMonthStaticModel {
   ActivityWeekMonthStaticModel.fromMap(Map data, ActivityTab activityTab) {
     _enableTab = activityTab;
     Map statistics = data["Statistics"] ?? {};
-    _dayWithMaxSteps = apiPeramString(statistics['dayWithMaxSteps']);
-    _maxSteps = apiPeramNumber(statistics['maxSteps']);
-    _inMinutes = apiPeramInt(statistics['in_minutes']);
     _totalGoal = apiPeramNumber(statistics['total_goal']);
+
+    _avgDailyDistance = apiPeramString(statistics['avg_daily_distance']);
+    _avgSteps = apiPeramString(statistics['avg_steps']);
+    _totalDistance = apiPeramString(statistics['total_distance']);
+    _caloriesBurn = apiPeramString(statistics['calories_burn']);
+
+    _totalSteps = apiPeramNumber(statistics['total_steps']);
 
     List weekData = getWeekData(activityTab, data);
 
@@ -35,32 +41,26 @@ class ActivityWeekMonthStaticModel {
       _weekMonth.add(activityWeekMonthListModel);
       _flColumnChartValueList
           .add(double.parse(activityWeekMonthListModel.totalSteps.toString()));
-
-      _totalSteps = _totalSteps + activityWeekMonthListModel.totalSteps;
     }
   }
 
   ActivityTab get enableTab => _enableTab;
-  String get dayWithMaxSteps => _dayWithMaxSteps;
 
-  num get maxSteps => _maxSteps;
-  int get inMinutes => _inMinutes;
   num get totalGoal => _totalGoal;
+
   List<ActivityWeekMonthListModel> get weekMonthList => _weekMonth;
+
   List<double> get flColumnChartValueList => _flColumnChartValueList;
 
   num get totalSteps => _totalSteps;
-  String get stepsAvrage =>
-      (_totalSteps / stepsAvrageWeekMonthPerm(enableTab)).toStringAsFixed(0);
-  String get distanceAvrage =>
-      ((_totalSteps / (stepsAvrageWeekMonthPerm(enableTab) * 1000)) * 0.75)
-          .toStringAsFixed(2);
-  String get distanceTotal => ((_totalSteps / 1000) * 0.75).toStringAsFixed(2);
- // String get hourFromMin => hourMinReadFormate(inMinutes);
-  String get hourFromMin => convertMinutesToHoursAndMinutes(inMinutes);
 
-  String get calloryBurn =>
-      "${(totalSteps * 0.03).toStringAsFixed(2)} to ${(totalSteps * 0.04).toStringAsFixed(2)}";
+  String get stepsAverage => _avgSteps;
+
+  String get distanceAverage => _avgDailyDistance;
+
+  String get distanceTotal => _totalDistance;
+
+  String get calorieBurn => _caloriesBurn;
 }
 
 class ActivityWeekMonthListModel {
@@ -77,7 +77,9 @@ class ActivityWeekMonthListModel {
   }
 
   String get dayMonth => _dayMonth;
+
   num get totalSteps => _totalSteps;
+
   num get totalDuration => _totalDuration;
 }
 
