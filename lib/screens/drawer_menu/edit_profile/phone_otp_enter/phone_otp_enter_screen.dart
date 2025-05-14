@@ -9,6 +9,7 @@ import 'package:step_app/utilities/image_utility.dart';
 import 'package:step_app/utilities/style_utility.dart';
 import 'package:step_app/utilities/text_size_utility.dart';
 import 'package:step_app/widgets/appbars/common_appbar.dart';
+import 'package:step_app/widgets/footer_gif_widget.dart';
 import 'package:step_app/widgets/no_data_found.dart';
 
 class PhoneNoOtpEnterScreen extends StatelessWidget {
@@ -28,6 +29,7 @@ class PhoneNoOtpEnterScreen extends StatelessWidget {
         appBar: onlyBackBtnappbar(),
         body: Stack(
           children: [
+            FooterGifWidget(),
             SingleChildScrollView(
               child: SizedBox(
                 height: heightwithoutAppbar(context),
@@ -39,9 +41,9 @@ class PhoneNoOtpEnterScreen extends StatelessWidget {
                           horizontal: TextSizeUtility.scafoldPadding),
                       width: getWidth(),
                       padding: EdgeInsets.symmetric(horizontal: 16.w),
-                      decoration: BoxDecoration(
-                          borderRadius: BorderRadius.circular(16.r),
-                          image: decorationAssetImage(ImageUtility.signupBg)),
+                      // decoration: BoxDecoration(
+                      //     borderRadius: BorderRadius.circular(16.r),
+                      //     image: decorationAssetImage(ImageUtility.signupBg)),
                       child: Column(
                         crossAxisAlignment: CrossAxisAlignment.center,
                         children: [

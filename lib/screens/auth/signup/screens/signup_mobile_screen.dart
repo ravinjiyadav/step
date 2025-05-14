@@ -103,11 +103,11 @@ class _SignupMobileFieldScreenState extends State<SignupMobileFieldScreen> {
                                         hintText: AppStrings
                                             .hintEnterYourWhatsappNumber,
                                         initialCountryCode: 'IN',
-                                        enabledBorderColor:
-                                            ColorUtility.color202020,
-                                        focusedBorderColor:
-                                            ColorUtility.color202020,
-                                        fillColor: ColorUtility.color202020,
+                                        // enabledBorderColor:
+                                        //     ColorUtility.color202020,
+                                        // focusedBorderColor:
+                                        //     ColorUtility.color202020,
+                                        // fillColor: ColorUtility.color202020,
                                         onCountryChanged: (country) {
                                           controller.phoneNumberController
                                               .clear();

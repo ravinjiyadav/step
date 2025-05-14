@@ -23,6 +23,7 @@ Widget flBarColumnChartWidget(ActivitiesController controller) {
               : BarChart(
                   BarChartData(
                       barTouchData: BarTouchData(
+                        allowTouchBarBackDraw: true,
                         touchTooltipData: BarTouchTooltipData(
                           getTooltipColor: (group) {
                             return Colors.white;

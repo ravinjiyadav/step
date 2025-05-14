@@ -139,14 +139,14 @@ class BlacktextField extends StatelessWidget {
                     ),
                 hintText: hintText,
                 border: OutlineInputBorder(
-                  borderRadius: borderRadius ?? BorderRadius.circular(5.r),
+                  borderRadius: borderRadius ?? BorderRadius.circular(8.r),
                   borderSide: BorderSide(
                     width: 1,
                     color: borderColor ?? ColorUtility.colorEEEEEE,
                   ),
                 ),
                 disabledBorder: OutlineInputBorder(
-                  borderRadius: borderRadius ?? BorderRadius.circular(5.r),
+                  borderRadius: borderRadius ?? BorderRadius.circular(8.r),
                   borderSide: BorderSide(
                     width: 1,
                     color: disabledBorderColor ?? ColorUtility.color686868,
@@ -161,7 +161,7 @@ class BlacktextField extends StatelessWidget {
                 //   ),
                 // ),
                 focusedBorder: OutlineInputBorder(
-                  borderRadius: borderRadius ?? BorderRadius.circular(5.r),
+                  borderRadius: borderRadius ?? BorderRadius.circular(8.r),
                   borderSide: BorderSide(
                       width: 1,
                       color: focusedBorderColor ?? ColorUtility.colorEEEEEE
@@ -169,19 +169,20 @@ class BlacktextField extends StatelessWidget {
                       ),
                 ),
                 focusedErrorBorder: OutlineInputBorder(
-                  borderRadius: borderRadius ?? BorderRadius.circular(5.r),
+                  borderRadius: borderRadius ?? BorderRadius.circular(8.r),
                   borderSide: BorderSide(
                     width: 1,
                     color: ColorUtility.color999999.withValues(alpha: 0.25),
                   ),
                 ),
                 errorBorder: OutlineInputBorder(
-                  borderRadius: borderRadius ?? BorderRadius.circular(5.r),
+                  borderRadius: borderRadius ?? BorderRadius.circular(8.r),
                   borderSide: BorderSide(
                     width: 1,
                     color: ColorUtility.colorC80000,
                   ),
                 ),
+                errorStyle:StyleUtility.soraRegularC80000extStyle.copyWith(fontSize: 12.sp) ,
                 prefixIcon: (prefixIcon != null)
                     ? Padding(
                         padding: EdgeInsets.all(10),
@@ -193,7 +194,7 @@ class BlacktextField extends StatelessWidget {
                 suffixIcon: suffixImage != null && suffixImage == 'password'
                     ? passwordObscure == false
                         ? SizedBox(
-                            height: 25.sp,
+                            height: 18.sp,
                             child: InkWell(
                               onTap: onTapObscure,
                               child: Icon(
@@ -204,7 +205,7 @@ class BlacktextField extends StatelessWidget {
                             ),
                           )
                         : SizedBox(
-                            height: 25.sp,
+                            height: 18.sp,
                             child: InkWell(
                               onTap: onTapObscure,
                               child: Icon(

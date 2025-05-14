@@ -114,8 +114,6 @@ class SignupEmailScreen extends StatelessWidget {
                                         hintText: AppStrings
                                             .hintEnterYourEmailAddress,
                                         validators: validateEmail,
-                                        borderRadius:
-                                            BorderRadius.circular(5.r),
                                       ),
                                       // Spacer(),
                                       sizedboxGetheight(0.27),

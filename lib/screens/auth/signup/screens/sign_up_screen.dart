@@ -98,52 +98,74 @@ class _SignUpScreenState extends State<SignUpScreen> {
                           SizedBox(
                             height: 25.h,
                           ),
-                          Row(
-                            children: [
-                              Expanded(
-                                child: BlacktextField(
-                                  controller: controller.firstNameController,
-                                  title: "First Name",
-                                  hintText: AppStrings.hintFirstname,
-                                  validators: validateFirstName,
-                                  // enabledBorderColor: ColorUtility.color202020,
-                                  // focusedBorderColor: ColorUtility.color202020,
-                                  // fillColor: ColorUtility.color202020,
-                                  borderRadius: BorderRadius.circular(5.r),
-                                ),
-                              ),
-                              sizedboxWidth(15.w),
-                              Expanded(
-                                child: BlacktextField(
-                                  controller: controller.lastNameController,
-                                  title: "Last Name",
-                                  validators: validateLastName,
-                                  hintText: AppStrings.hintLastName,
-                                  // enabledBorderColor: ColorUtility.color202020,
-                                  // focusedBorderColor: ColorUtility.color202020,
-                                  // fillColor: ColorUtility.color202020,
-                                  borderRadius: BorderRadius.circular(5.r),
-                                ),
-                              ),
-                            ],
+                          // Row(
+                          //   children: [
+                          //     Expanded(
+                          //       child: BlacktextField(
+                          //         controller: controller.firstNameController,
+                          //         title: "First Name",
+                          //         hintText: AppStrings.hintFirstname,
+                          //         validators: validateFirstName,
+                          //         // enabledBorderColor: ColorUtility.color202020,
+                          //         // focusedBorderColor: ColorUtility.color202020,
+                          //         // fillColor: ColorUtility.color202020,
+
+                          //       ),
+                          //     ),
+                          //     sizedboxWidth(15.w),
+                          //     Expanded(
+                          //       child: BlacktextField(
+                          //         controller: controller.lastNameController,
+                          //         title: "Last Name",
+                          //         validators: validateLastName,
+                          //         hintText: AppStrings.hintLastName,
+                          //         // enabledBorderColor: ColorUtility.color202020,
+                          //         // focusedBorderColor: ColorUtility.color202020,
+                          //         // fillColor: ColorUtility.color202020,
+                          //         // borderRadius: BorderRadius.circular(5.r),
+                          //       ),
+                          //     ),
+                          //   ],
+                          // ),
+
+                          BlacktextField(
+                            controller: controller.firstNameController,
+                            title: "First Name",
+                            hintText: AppStrings.hintFirstname,
+                            validators: validateFirstName,
+                            // enabledBorderColor: ColorUtility.color202020,
+                            // focusedBorderColor: ColorUtility.color202020,
+                            // fillColor: ColorUtility.color202020,
                           ),
-                          sizedboxheight(5.h),
+                          sizedboxheight(12.h),
+                          BlacktextField(
+                            controller: controller.lastNameController,
+                            title: "Last Name",
+                            validators: validateLastName,
+                            hintText: AppStrings.hintLastName,
+                            // enabledBorderColor: ColorUtility.color202020,
+                            // focusedBorderColor: ColorUtility.color202020,
+                            // fillColor: ColorUtility.color202020,
+                            // borderRadius: BorderRadius.circular(5.r),
+                          ),
+                          sizedboxheight(12.h),
+
                           BlacktextField(
                             title: "Password",
                             hintText: AppStrings.hintAstrik,
                             suffixImage: 'password',
                             validators: validatePassword,
                             controller: controller.passwordController,
-                            enabledBorderColor: ColorUtility.color202020,
-                            focusedBorderColor: ColorUtility.color202020,
-                            fillColor: ColorUtility.color202020,
+                            // enabledBorderColor: ColorUtility.color202020,
+                            // focusedBorderColor: ColorUtility.color202020,
+                            // fillColor: ColorUtility.color202020,
                             passwordObscure: controller.obscureTextPass,
                             onTapObscure: () {
                               controller.obscureTextPass =
                                   !controller.obscureTextPass;
                               controller.update();
                             },
-                            borderRadius: BorderRadius.circular(5.r),
+                            // borderRadius: BorderRadius.circular(5.r),
                           ),
                           sizedboxheight(5.h),
                           Text(
@@ -153,7 +175,7 @@ class _SignUpScreenState extends State<SignUpScreen> {
                                     color: ColorUtility.colorE8E8E8
                                         .withValues(alpha: 0.7)),
                           ),
-                          sizedboxheight(10.h),
+                          sizedboxheight(12.h),
                           BlacktextField(
                             controller: controller.confirmPasswordController,
                             title: "Confirm Password",
@@ -164,48 +186,49 @@ class _SignUpScreenState extends State<SignUpScreen> {
                                   controller.passwordController.text,
                                   controller.confirmPasswordController.text);
                             },
-                            enabledBorderColor: ColorUtility.color202020,
-                            focusedBorderColor: ColorUtility.color202020,
-                            fillColor: ColorUtility.color202020,
+                            // enabledBorderColor: ColorUtility.color202020,
+                            // focusedBorderColor: ColorUtility.color202020,
+                            // fillColor: ColorUtility.color202020,
                             passwordObscure: controller.obscureTextConfirmPass,
                             onTapObscure: () {
                               controller.obscureTextConfirmPass =
                                   !controller.obscureTextConfirmPass;
                               controller.update();
                             },
-                            borderRadius: BorderRadius.circular(5.r),
+                            // borderRadius: BorderRadius.circular(5.r),
                           ),
-                          sizedboxheight(5.h),
+                          sizedboxheight(12.h),
                           Column(
                             crossAxisAlignment: CrossAxisAlignment.start,
                             children: [
-                              RichText(
-                                text: TextSpan(
-                                  text: 'Referral Code',
-                                  style: StyleUtility.ts14white400SoroFBF8FF
-                                      .copyWith(
-                                          fontSize:
-                                              TextSizeUtility.textSize16.sp),
-                                  children: <TextSpan>[
-                                    TextSpan(
-                                      text: ' (Optional)',
-                                      style: StyleUtility.ts14white400SoroFBF8FF
-                                          .copyWith(
-                                              color: ColorUtility.color999999,
-                                              fontSize: TextSizeUtility
-                                                  .textSize16.sp),
-                                    ),
-                                  ],
-                                ),
-                              ),
-                              sizedboxheight(6.h),
+                              // RichText(
+                              //   text: TextSpan(
+                              //     text: 'Referral Code',
+                              //     style: StyleUtility.ts14white400SoroFBF8FF
+                              //         .copyWith(
+                              //             fontSize:
+                              //                 TextSizeUtility.textSize16.sp),
+                              //     children: <TextSpan>[
+                              //       TextSpan(
+                              //         text: ' (Optional)',
+                              //         style: StyleUtility.ts14white400SoroFBF8FF
+                              //             .copyWith(
+                              //                 color: ColorUtility.color999999,
+                              //                 fontSize: TextSizeUtility
+                              //                     .textSize16.sp),
+                              //       ),
+                              //     ],
+                              //   ),
+                              // ),
+                              // sizedboxheight(6.h),
                               BlacktextField(
+                                title: 'Referral ID (Optional)',
                                 controller: controller.referralController,
                                 hintText: AppStrings.hintEnterReferralCode,
-                                enabledBorderColor: ColorUtility.color202020,
-                                focusedBorderColor: ColorUtility.color202020,
-                                fillColor: ColorUtility.color202020,
-                                borderRadius: BorderRadius.circular(5.r),
+                                // enabledBorderColor: ColorUtility.color202020,
+                                // focusedBorderColor: ColorUtility.color202020,
+                                // fillColor: ColorUtility.color202020,
+                                // borderRadius: BorderRadius.circular(5.r),
                               ),
                               sizedboxheight(6.h),
                             ],

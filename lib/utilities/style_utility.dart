@@ -138,6 +138,9 @@ class StyleUtility {
   static TextStyle soraRegularE8E8E8TextStyle =
       GoogleFonts.sora(color: ColorUtility.colorE8E8E8);
 
+       static TextStyle soraRegularC80000extStyle = GoogleFonts.sora(
+      fontWeight: FontWeight.w400, color: ColorUtility.colorC80000);
+
 /////////////////// DM sans Family
   ///
   static TextStyle dmSasBoldFBFBFBTextStyle = GoogleFonts.dmSans(

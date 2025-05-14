@@ -159,7 +159,7 @@ Widget firstNameTextFieldEditProfile(EditProfileController controller) {
     controller: controller.firstNameController,
     validators: validateName,
     hintText: AppStrings.hintFirstname,
-    borderRadius: BorderRadius.circular(5.r),
+
   );
   // SimpleTextField(
   //     borderTransparent: true,
@@ -240,7 +240,7 @@ Widget mobileNumberTextFieldEditProfile(EditProfileController controller) {
               : Colors.grey,
         ),
         borderTransparent: true,
-        fillColor: Colors.grey.withValues(alpha: 0.2),
+        
         hintText: AppStrings.hintEnterYourWhatsappNumber,
         suffixIcon: controller.userProfileData.value.isPhoneVerify == false
             ? null
@@ -252,7 +252,6 @@ Widget mobileNumberTextFieldEditProfile(EditProfileController controller) {
           color: controller.userProfileData.value.isPhoneVerify == false
               ? Colors.white
               : Colors.grey,
-          fontSize: TextSizeUtility.textSize16.sp,
         ),
         onChanged: (value) {
           AppLogger.logD("Value number${value!.completeNumber}");

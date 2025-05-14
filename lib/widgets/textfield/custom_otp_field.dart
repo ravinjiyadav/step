@@ -23,17 +23,14 @@ class CustomOtpField extends StatelessWidget {
     margin: EdgeInsets.only(right: 8.w),
     decoration: BoxDecoration(
       borderRadius: BorderRadius.circular(8.r),
-      border: Border.all(
-        color: ColorUtility.colorEEEEEE,
-        width: 1.w
-      ),
+      border: Border.all(color: ColorUtility.color686868, width: 1.w),
     ),
   );
   @override
   Widget build(BuildContext context) {
     return Pinput(
-      controller: controller ,
-      length:length ??  6,
+      controller: controller,
+      length: length ?? 6,
       animationDuration: const Duration(seconds: 1),
       defaultPinTheme: defaultPinTheme,
       keyboardType: TextInputType.number,
@@ -47,8 +44,15 @@ class CustomOtpField extends StatelessWidget {
       onChanged: (value) {
         AppLogger.logD('onChanged: $value');
       },
-      focusedPinTheme: defaultPinTheme.copyDecorationWith(),
-      submittedPinTheme: defaultPinTheme.copyDecorationWith(),
+      focusedPinTheme: defaultPinTheme.copyDecorationWith(
+        border: Border.all(color: ColorUtility.colorEEEEEE, width: 1.w),
+      ),
+      submittedPinTheme: defaultPinTheme.copyDecorationWith(
+        border: Border.all(color: ColorUtility.colorEEEEEE, width: 1.w),
+      ),
+      disabledPinTheme:
+          defaultPinTheme.copyDecorationWith(color: ColorUtility.color686868),
+      followingPinTheme: defaultPinTheme.copyDecorationWith(),
       errorPinTheme: defaultPinTheme.copyBorderWith(
         border: Border.all(color: Colors.redAccent),
       ),

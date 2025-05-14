@@ -223,7 +223,6 @@ class _ActivitiesScreenState extends State<ActivitiesScreen> {
                                       subTitle:
                                           "${controller.activityWeekMonthModel.value.totalGoal} Steps",
                                     ),
-
                                     SizedBox(
                                       height: 8.h,
                                     ),

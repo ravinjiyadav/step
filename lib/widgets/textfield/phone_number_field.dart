@@ -1,3 +1,5 @@
+// ignore_for_file: unnecessary_null_in_if_null_operators
+
 import 'dart:async';
 
 import 'package:flutter/material.dart';
@@ -70,15 +72,15 @@ class PhoneNumberTextField extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-      title != null
-          ? Padding(
-              padding: EdgeInsets.only(bottom: 8.h),
-              child: Text(
-                title ?? "",
-                style: StyleUtility.ts14white400SoroFBF8FF
-                    .copyWith(fontSize: TextSizeUtility.textSize16.sp),
-              ))
-          : SizedBox(),
+      // title != null
+      //     ? Padding(
+      //         padding: EdgeInsets.only(bottom: 8.h),
+      //         child: Text(
+      //           title ?? "",
+      //           style: StyleUtility.ts14white400SoroFBF8FF
+      //               .copyWith(fontSize: TextSizeUtility.textSize16.sp),
+      //         ))
+      //     : SizedBox(),
       IntlPhoneField(
         controller: controller,
         enabled: isEnable ?? true,
@@ -92,25 +94,40 @@ class PhoneNumberTextField extends StatelessWidget {
         textAlign: TextAlign.start,
         style: style ??
             StyleUtility.ts14white400SoroFBF8FF
-                .copyWith(fontSize: TextSizeUtility.textSize16.sp),
+                .copyWith(fontSize: TextSizeUtility.textSize14.sp),
         decoration: InputDecoration(
+          label: title != null
+              ? RichText(
+                  text: TextSpan(
+                    text: '$title',
+                    style: StyleUtility.ts14white400SoroFBF8FF
+                        .copyWith(fontSize: TextSizeUtility.textSize16.sp),
+                    children: [
+                      TextSpan(
+                        text: '*',
+                        style: TextStyle(color: Colors.red),
+                      ),
+                    ],
+                  ),
+                )
+              : Container(),
           hintText: hintText,
           hintStyle: hintTextStyle ??
               StyleUtility.hintTextStyle.copyWith(
                 color: ColorUtility.color999999,
                 fontSize: TextSizeUtility.textSize14.sp,
               ),
-          contentPadding: EdgeInsets.only(top: 10.h, bottom: 10.h, right: 8.w),
+          contentPadding:
+              EdgeInsets.only(top: 10.h, bottom: 10.h, right: 8.w, left: 16.w),
           filled: true,
           counterText: "",
-          fillColor: fillColor ?? ColorUtility.color202020,
+          fillColor: fillColor ?? Colors.transparent,
           suffixIcon: suffixIcon,
           border: OutlineInputBorder(
-            borderRadius: borderRadius ?? BorderRadius.circular(5.r),
+            borderRadius: borderRadius ?? BorderRadius.circular(8.r),
             borderSide: BorderSide(
               width: 1,
-              color: borderColor ??
-                  ColorUtility.color999999.withValues(alpha: 0.25),
+              color: borderColor ?? ColorUtility.colorEEEEEE,
             ),
           ),
           disabledBorder: OutlineInputBorder(
@@ -118,31 +135,31 @@ class PhoneNumberTextField extends StatelessWidget {
             borderSide: borderDisableTransparent == true
                 ? BorderSide.none
                 : BorderSide(
-                    color: ColorUtility.colorFBF8FF.withValues(alpha: 0.30),
-                    width: 1),
+                    width: 1,
+                    color: disabledBorderColor ?? ColorUtility.color686868,
+                  ),
           ),
-          enabledBorder: OutlineInputBorder(
-            borderRadius: borderRadius ?? BorderRadius.circular(5.r),
-            borderSide: borderTransparent == true
-                ? BorderSide.none
-                : BorderSide(
-                    color: ColorUtility.colorFBF8FF.withValues(alpha: 0.30),
-                    width: 1),
-          ),
+          // enabledBorder: OutlineInputBorder(
+          //   borderRadius: borderRadius ?? BorderRadius.circular(5.r),
+          //   borderSide: borderTransparent == true
+          //       ? BorderSide.none
+          //       : BorderSide(
+          //           color: ColorUtility.colorFBF8FF.withValues(alpha: 0.30),
+          //           width: 1),
+          // ),
           focusedBorder: OutlineInputBorder(
-            borderRadius: borderRadius ?? BorderRadius.circular(5.r),
+            borderRadius: borderRadius ?? BorderRadius.circular(8.r),
             borderSide: BorderSide(
               width: 1,
               color: focusedBorderColor ??
-                  ColorUtility.color999999
-                      .withValues(alpha: 0.25), // focused color
+                  ColorUtility.colorEEEEEE, // focused color
             ),
           ),
           focusedErrorBorder: OutlineInputBorder(
-            borderRadius: borderRadius ?? BorderRadius.circular(5.r),
+            borderRadius: borderRadius ?? BorderRadius.circular(8.r),
             borderSide: BorderSide(
               width: 1,
-              color: ColorUtility.color999999.withValues(alpha: 0.25),
+              color: ColorUtility.colorEEEEEE,
             ),
           ),
           errorBorder: OutlineInputBorder(
@@ -152,6 +169,8 @@ class PhoneNumberTextField extends StatelessWidget {
               color: ColorUtility.colorC80000,
             ),
           ),
+          errorStyle:
+              StyleUtility.soraRegularC80000extStyle.copyWith(fontSize: 12.sp),
         ),
         validator: (phone) {
           // Custom validation logic
@@ -168,9 +187,8 @@ class PhoneNumberTextField extends StatelessWidget {
           color: ColorUtility.colorFBF8FF,
         ),
         dropdownIconPosition: IconPosition.trailing,
-        dropdownTextStyle: dropdownTextStyle ??
-            StyleUtility.ts14white400SoroFBF8FF
-                .copyWith(fontSize: TextSizeUtility.textSize16.sp),
+        dropdownTextStyle:
+            dropdownTextStyle ?? StyleUtility.ts14white400SoroFBF8FF,
         onChanged: onChanged,
         onCountryChanged: onCountryChanged,
         flagsButtonPadding: EdgeInsets.only(left: 5.h),

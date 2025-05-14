@@ -9,31 +9,35 @@ import 'package:step_app/utilities/app_strings.dart';
 import 'package:step_app/utilities/color_utility.dart';
 import 'package:step_app/utilities/style_utility.dart';
 import 'package:step_app/widgets/buttons/button.dart';
+import 'package:step_app/widgets/textfield/custom_otp_field.dart';
 
 Widget enterOtpPhonePinCodeFiledWidget(PhoneNoOtpEnterController controller) {
-  return Pinput(
-    controller: controller.otpController,
-    length: 6,
-    defaultPinTheme: defaultPinTheme,
-    keyboardType: TextInputType.number,
-    onSubmitted: (String pin) {
-      controller.otpController.text = pin;
-    },
-    onCompleted: (pin) {
-      AppLogger.logD('onCompleted: $pin');
-    },
-    onChanged: (value) {
-      AppLogger.logD('onChanged: $value');
-    },
-    focusedPinTheme: defaultPinTheme.copyDecorationWith(
-        border: Border.all(color: ColorUtility.colorC8219C, width: 2.0)),
-    submittedPinTheme: defaultPinTheme.copyDecorationWith(
-        border: Border.all(color: ColorUtility.colorC8219C, width: 2.0)),
-    errorPinTheme: defaultPinTheme.copyBorderWith(
-      border: Border.all(color: Colors.redAccent),
-    ),
-    pinputAutovalidateMode: PinputAutovalidateMode.disabled,
-  );
+  return CustomOtpField(controller: controller.otpController);
+  
+  // Pinput(
+  //   controller: controller.otpController,
+  //   length: 6,
+  //   defaultPinTheme: defaultPinTheme,
+  //   keyboardType: TextInputType.number,
+  //   onSubmitted: (String pin) {
+  //     controller.otpController.text = pin;
+  //   },
+  //   onCompleted: (pin) {
+  //     AppLogger.logD('onCompleted: $pin');
+  //   },
+  //   onChanged: (value) {
+  //     AppLogger.logD('onChanged: $value');
+  //   },
+  //   focusedPinTheme: defaultPinTheme.copyDecorationWith(
+  //       border: Border.all(color: ColorUtility.colorC8219C, width: 2.0)),
+  //   submittedPinTheme: defaultPinTheme.copyDecorationWith(
+  //       border: Border.all(color: ColorUtility.colorC8219C, width: 2.0)),
+  //   errorPinTheme: defaultPinTheme.copyBorderWith(
+  //     border: Border.all(color: Colors.redAccent),
+  //   ),
+  //   pinputAutovalidateMode: PinputAutovalidateMode.disabled,
+  // );
+
 }
 
 final defaultPinTheme = PinTheme(
