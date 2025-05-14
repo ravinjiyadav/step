@@ -78,15 +78,15 @@ class BlacktextField extends StatelessWidget {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        title != null
-            ? Padding(
-                padding: EdgeInsets.only(bottom: 8.h),
-                child: Text(
-                  title ?? "",
-                  style: StyleUtility.ts14white400SoroFBF8FF
-                      .copyWith(fontSize: TextSizeUtility.textSize16.sp),
-                ))
-            : SizedBox(),
+        // title != null
+        //     ? Padding(
+        //         padding: EdgeInsets.only(bottom: 8.h),
+        //         child: Text(
+        //           title ?? "",
+        //           style: StyleUtility.ts14white400SoroFBF8FF
+        //               .copyWith(fontSize: TextSizeUtility.textSize16.sp),
+        //         ))
+        //     : SizedBox(),
         GestureDetector(
           onTap: isEnable == true ? null : onTapTextField,
           child: Focus(
@@ -110,11 +110,26 @@ class BlacktextField extends StatelessWidget {
               inputFormatters: inputFormatter,
               cursorColor: ColorUtility.colorFBF8FF,
               decoration: InputDecoration(
+                label: RichText(
+                      text: TextSpan(
+                        text: '$title ',
+                        style: StyleUtility.ts14white400SoroFBF8FF
+                            .copyWith(fontSize: TextSizeUtility.textSize16.sp),
+                        children: [
+                          TextSpan(
+                            text: '*',
+                            style: TextStyle(color: Colors.red),
+                          ),
+                        ],
+                      ),
+                    ) ??
+                    null,
+                // "$title*" ?? "",
                 counterText: counterText,
-                contentPadding:
-                    EdgeInsets.only(left: 8.w, top: 12, bottom: 12, right: 8.w),
+                contentPadding: EdgeInsets.only(
+                    left: 16.w, top: 12, bottom: 12, right: 8.w),
                 filled: true,
-                fillColor: fillColor ?? ColorUtility.color0D0D0E,
+                fillColor: fillColor ?? Colors.transparent,
                 hintStyle: hintTextStyle ??
                     StyleUtility.hintTextStyle.copyWith(
                       color: ColorUtility.color999999,
@@ -125,40 +140,37 @@ class BlacktextField extends StatelessWidget {
                   borderRadius: borderRadius ?? BorderRadius.circular(8.r),
                   borderSide: BorderSide(
                     width: 1,
-                    color: borderColor ??
-                        ColorUtility.color999999 .withValues(alpha:0.25),
+                    color: borderColor ?? ColorUtility.colorEEEEEE,
                   ),
                 ),
                 disabledBorder: OutlineInputBorder(
                   borderRadius: borderRadius ?? BorderRadius.circular(8.r),
                   borderSide: BorderSide(
                     width: 1,
-                    color: disabledBorderColor ??
-                        ColorUtility.color999999 .withValues(alpha:0.25),
+                    color: disabledBorderColor ?? ColorUtility.color686868,
                   ),
                 ),
-                enabledBorder: OutlineInputBorder(
-                  borderRadius: borderRadius ?? BorderRadius.circular(8.r),
-                  borderSide: BorderSide(
-                    width: 1,
-                    color: enabledBorderColor ??
-                        ColorUtility.color999999 .withValues(alpha:0.25),
-                  ),
-                ),
+                // enabledBorder: OutlineInputBorder(
+                //   borderRadius: borderRadius ?? BorderRadius.circular(8.r),
+                //   borderSide: BorderSide(
+                //     width: 1,
+                //     color: enabledBorderColor ??
+                //         ColorUtility.colorEEEEEE,
+                //   ),
+                // ),
                 focusedBorder: OutlineInputBorder(
                   borderRadius: borderRadius ?? BorderRadius.circular(8.r),
                   borderSide: BorderSide(
-                    width: 1,
-                    color: focusedBorderColor ??
-                        ColorUtility.color999999
-                             .withValues(alpha:0.25), // focused color
-                  ),
+                      width: 1,
+                      color: focusedBorderColor ?? ColorUtility.colorEEEEEE
+                      // focused color
+                      ),
                 ),
                 focusedErrorBorder: OutlineInputBorder(
                   borderRadius: borderRadius ?? BorderRadius.circular(8.r),
                   borderSide: BorderSide(
                     width: 1,
-                    color: ColorUtility.color999999 .withValues(alpha:0.25),
+                    color: ColorUtility.color999999.withValues(alpha: 0.25),
                   ),
                 ),
                 errorBorder: OutlineInputBorder(
@@ -184,8 +196,8 @@ class BlacktextField extends StatelessWidget {
                               onTap: onTapObscure,
                               child: Icon(
                                 Icons.visibility_outlined,
-                                color:
-                                    ColorUtility.color737373 .withValues(alpha:0.50),
+                                color: ColorUtility.color737373
+                                    .withValues(alpha: 0.50),
                                 weight: 1.0,
                               ),
                             ),
@@ -196,8 +208,8 @@ class BlacktextField extends StatelessWidget {
                               onTap: onTapObscure,
                               child: Icon(
                                 Icons.visibility_off_outlined,
-                                color:
-                                    ColorUtility.color737373 .withValues(alpha:0.50),
+                                color: ColorUtility.color737373
+                                    .withValues(alpha: 0.50),
                                 weight: 1.0,
                               ),
                             ),

@@ -55,7 +55,6 @@ class BottomNavBarController extends GetxController {
   Future<bool> onbottomBackClick(context) async {
     if (bottomNavBarCurrentIndex.value == 0) {
       bool a = await onWillPopExistApp(context);
-
       return Future(() => a);
     } else {
       bottomNavBarCurrentIndex.value = 0;

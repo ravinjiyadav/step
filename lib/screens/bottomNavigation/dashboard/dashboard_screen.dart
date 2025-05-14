@@ -333,7 +333,7 @@ class _DashBoardScreenState extends State<DashBoardScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-        backgroundColor: ColorUtility.color0E0E0F,
+        // backgroundColor: ColorUtility.color0E0E0F,
         body: SizedBox(
             width: getWidth(),
             height: getHeight(),
