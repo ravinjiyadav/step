@@ -119,7 +119,7 @@ class BlacktextField extends StatelessWidget {
                       text: TextSpan(
                         text: '$title',
                         style: StyleUtility.ts14white400SoroFBF8FF
-                            .copyWith(fontSize: TextSizeUtility.textSize16.sp),
+                            .copyWith(fontSize: TextSizeUtility.textSize14.sp),
                         children: [
                           isAstricShow == false
                               ? TextSpan(
