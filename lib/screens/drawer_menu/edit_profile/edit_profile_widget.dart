@@ -161,14 +161,7 @@ Widget firstNameTextFieldEditProfile(EditProfileController controller) {
     hintText: AppStrings.hintFirstname,
 
   );
-  // SimpleTextField(
-  //     borderTransparent: true,
-  //     inputTextHeader: "First Name",
-  //     validators: validateName,
-  //     fillColor: ColorUtility.color202020,
-  //     controller: controller.firstNameController,
-  //     // hintText: "Enter Your First Name");
-  //     hintText: AppStrings.hintFirstname);
+  
 }
 
 Widget lastNameTextFieldEditProfile(EditProfileController controller) {
