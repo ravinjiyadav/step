@@ -70,11 +70,11 @@ class _EditProfileScreenState extends State<EditProfileScreen> {
                                   children: [
                                     sizedboxheight(5.h),
                                     firstNameTextFieldEditProfile(controller),
-                                    sizedboxheight(15.h),
+                                    sizedboxheight(17.h),
                                     lastNameTextFieldEditProfile(controller),
-                                    sizedboxheight(15.h),
+                                    sizedboxheight(17.h),
                                     countryNameField(controller),
-                                    sizedboxheight(15.h),
+                                    sizedboxheight(17.h),
                                     Form(
                                         key: controller.emailFormKey,
                                         child: emailTextFieldEditProfile(

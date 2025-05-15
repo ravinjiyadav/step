@@ -114,6 +114,7 @@ class BlacktextField extends StatelessWidget {
               inputFormatters: inputFormatter,
               cursorColor: ColorUtility.colorFBF8FF,
               decoration: InputDecoration(
+                alignLabelWithHint: true,
                 label: RichText(
                       text: TextSpan(
                         text: '$title',
