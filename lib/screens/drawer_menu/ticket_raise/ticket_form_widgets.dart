@@ -143,9 +143,7 @@ Widget whatsappNumberTextFieldEditProfile(TicketRaiseController controller) {
         // sizedboxheight(6.h),
         Form(
           key: controller.mobileFormKey,
-          child:
-          
-           Material(
+          child: Material(
             borderRadius: BorderRadius.circular(5.0),
             color: Colors.transparent,
             elevation: 0,
@@ -230,7 +228,6 @@ Widget whatsappNumberTextFieldEditProfile(TicketRaiseController controller) {
               flagsButtonPadding: EdgeInsets.only(left: 5.h),
             ),
           ),
-      
         )
       ]));
 }
@@ -367,9 +364,9 @@ Widget ticketType(TicketRaiseController controller) {
                 ),
               ),
               filled: true,
-              fillColor: ColorUtility.color0D0D0E,
+              fillColor: Colors.transparent,
               contentPadding:
-                  EdgeInsets.symmetric(horizontal: 12.w, vertical: 16.h),
+                  EdgeInsets.symmetric(horizontal: 16.w, vertical: 12.h),
             ),
             isExpanded: true,
             dropdownColor: ColorUtility.color0D0D0E,
