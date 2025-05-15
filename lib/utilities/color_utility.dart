@@ -95,6 +95,7 @@ class ColorUtility {
   static const Color colorD0D0D0 = Color(0xFFD0D0D0);
   static const Color color0D0D0E = Color(0xFF0D0D0E);
   static const Color colorFFFFF = Color(0xFFFFFFFF);
+  static const Color color5C69E1 = Color(0xFF5C69E1);
 
   //phase 2 color
 

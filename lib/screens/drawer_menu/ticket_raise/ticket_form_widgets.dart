@@ -369,7 +369,7 @@ Widget ticketType(TicketRaiseController controller) {
                   EdgeInsets.symmetric(horizontal: 16.w, vertical: 12.h),
             ),
             isExpanded: true,
-            dropdownColor: ColorUtility.color0D0D0E,
+            dropdownColor: ColorUtility.color000000,
             icon: Icon(
               Icons.keyboard_arrow_down_outlined,
               color: Colors.white,
@@ -530,8 +530,12 @@ Widget videoUploadTicketWidget(TicketRaiseController controller) {
 }
 
 Widget submitBtnTicket(TicketRaiseController controller) {
-  return CustomButton(
+  return 
+ 
+    
+  CustomButton(
     buttonText: AppStrings.buttonSubmit,
+  
     onTap: () {
       controller.submitBtnClick();
     },
