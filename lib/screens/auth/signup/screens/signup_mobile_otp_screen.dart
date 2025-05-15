@@ -53,19 +53,19 @@ class _SignupMobileFieldOTPScreenState
 
   @override
   Widget build(BuildContext context) {
-    final defaultPinTheme = PinTheme(
-      width: 44.w,
-      height: 44.h,
-      textStyle: TextStyle(
-        fontSize: 18.sp,
-        color: ColorUtility.whiteColor,
-      ),
-      margin: EdgeInsets.only(right: 8.w),
-      decoration: BoxDecoration(
-        color: ColorUtility.color202020,
-        borderRadius: BorderRadius.circular(4.r),
-      ),
-    );
+    // final defaultPinTheme = PinTheme(
+    //   width: 44.w,
+    //   height: 44.h,
+    //   textStyle: TextStyle(
+    //     fontSize: 18.sp,
+    //     color: ColorUtility.whiteColor,
+    //   ),
+    //   margin: EdgeInsets.only(right: 8.w),
+    //   decoration: BoxDecoration(
+    //     color: ColorUtility.color202020,
+    //     borderRadius: BorderRadius.circular(4.r),
+    //   ),
+    // );
     return Scaffold(
         body: Container(
             width: getWidth(),

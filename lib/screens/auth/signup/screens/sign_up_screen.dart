@@ -225,6 +225,7 @@ class _SignUpScreenState extends State<SignUpScreen> {
                                 title: 'Referral ID (Optional)',
                                 controller: controller.referralController,
                                 hintText: AppStrings.hintEnterReferralCode,
+                                isAstricShow: false,
                                 // enabledBorderColor: ColorUtility.color202020,
                                 // focusedBorderColor: ColorUtility.color202020,
                                 // fillColor: ColorUtility.color202020,
@@ -235,10 +236,11 @@ class _SignUpScreenState extends State<SignUpScreen> {
                           ),
                           sizedboxheight(10.h),
                           Row(
-                            crossAxisAlignment: CrossAxisAlignment.start,
-                            mainAxisAlignment: MainAxisAlignment.start,
                             children: [
-                              checkboxCustom(controller.termCondCheckBox),
+                              Container(
+                                height: 40.h,
+                                alignment: Alignment.topLeft,
+                                child: checkboxCustom(controller.termCondCheckBox)),
                               Expanded(
                                 child: RichText(
                                   textAlign: TextAlign.center,

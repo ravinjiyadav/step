@@ -175,6 +175,7 @@ Widget lastNameTextFieldEditProfile(EditProfileController controller) {
   return BlacktextField(
       title: "Last Name",
       controller: controller.lastNameController,
+      validators: validateLastName,
       hintText: AppStrings.hintLastName);
 
   // SimpleTextField(
@@ -208,6 +209,7 @@ Widget emailTextFieldEditProfile(EditProfileController controller) {
         title: "Email",
         controller: controller.emailController,
         hintText: AppStrings.hintEnterYourEmailAddress,
+        
         suffixIconSow:
             controller.userProfileData.value.isEmailVerify ? true : false,
       ));

@@ -41,6 +41,7 @@ class BlacktextField extends StatelessWidget {
     this.borderRadius,
     this.validators,
     this.suffixIconSow = false,
+    this.isAstricShow = true,
   });
 
   final TextEditingController? controller;
@@ -74,6 +75,7 @@ class BlacktextField extends StatelessWidget {
   final bool? readonly;
   final borderRadius;
   final String? Function(String?)? validators;
+  final bool? isAstricShow;
 
   @override
   Widget build(BuildContext context) {
@@ -118,10 +120,14 @@ class BlacktextField extends StatelessWidget {
                         style: StyleUtility.ts14white400SoroFBF8FF
                             .copyWith(fontSize: TextSizeUtility.textSize16.sp),
                         children: [
-                          TextSpan(
-                            text: '*',
-                            style: TextStyle(color: Colors.red),
-                          ),
+                          isAstricShow == false
+                              ? TextSpan(
+                                  text: '',
+                                )
+                              : TextSpan(
+                                  text: '*',
+                                  style: TextStyle(color: Colors.red),
+                                )
                         ],
                       ),
                     ) ??
@@ -182,7 +188,8 @@ class BlacktextField extends StatelessWidget {
                     color: ColorUtility.colorC80000,
                   ),
                 ),
-                errorStyle:StyleUtility.soraRegularC80000extStyle.copyWith(fontSize: 12.sp) ,
+                errorStyle: StyleUtility.soraRegularC80000extStyle
+                    .copyWith(fontSize: 12.sp),
                 prefixIcon: (prefixIcon != null)
                     ? Padding(
                         padding: EdgeInsets.all(10),
