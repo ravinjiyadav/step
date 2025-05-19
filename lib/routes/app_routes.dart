@@ -40,6 +40,7 @@ import 'package:step_app/screens/auth/signup/screens/signup_email_screen.dart';
 import 'package:step_app/screens/auth/signup/screens/signup_mobile_otp_screen.dart';
 import 'package:step_app/screens/auth/signup/screens/signup_mobile_screen.dart';
 import 'package:step_app/screens/auth/splash/initial_splash_screen.dart';
+import 'package:step_app/screens/auth/splash/splash_video_animation_screen.dart';
 import 'package:step_app/screens/auth/warning_screen/warning_message_screen.dart';
 import 'package:step_app/screens/bottomNavigation/bottom_navigation.dart';
 import 'package:step_app/screens/bottomNavigation/nft_box_detail/nft_box_detail_screen.dart';
@@ -96,6 +97,12 @@ class Routes {
     GetPage(
       name: RouteName.initialSplashScreen,
       page: () => InitialSplashScreen(),
+      popGesture: true,
+      showCupertinoParallax: true,
+    ),
+    GetPage(
+      name: RouteName.splashVideoAnimationScreen,
+      page: () => SplashVideoAnimationScreen(),
       popGesture: true,
       showCupertinoParallax: true,
     ),
@@ -482,6 +489,11 @@ class Routes {
   static Future<void> splashScreen() async {
     return await Get.offNamed(
       RouteName.splashScreen,
+    );
+  }
+  static Future<void> splashVideoAnimationScreen() async {
+    return await Get.offNamed(
+      RouteName.splashVideoAnimationScreen,
     );
   }
 
