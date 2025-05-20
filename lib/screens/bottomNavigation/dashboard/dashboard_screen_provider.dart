@@ -752,7 +752,6 @@ class DashBoardScreenProvider extends ChangeNotifier {
 
     final service = FlutterBackgroundService();
     service.invoke("stopService");
-
     AppLogger.logD("Clear dashboard data");
   }
 }
