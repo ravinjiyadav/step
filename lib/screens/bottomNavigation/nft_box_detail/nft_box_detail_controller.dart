@@ -62,21 +62,50 @@ class NftBoxDetailController extends GetxController {
     }
   }
 
-  Future<void> connectWalletBtnClick() async {
+  final CryptoController cryptoController = Get.find();
+
+
+  Future<void> connectWallet() async {
+
+    cryptoController.connectedWalletAddress = "";
+
+    // Initialize and open the modal to connect wallet
+    cryptoController.connectWalletOrDisconnectWallet();
+
+    // Wait for the user to connect wallet
+    await Future.doWhile(() async {
+      await Future.delayed(const Duration(milliseconds: 500));
+      return cryptoController.connectedWalletAddress.isEmpty;
+    });
+
+    // Wallet connected — get address
+    final address = cryptoController.connectedWalletAddress;
+    AppLogger.logD("Address to login: $address");
+
+
+    AppLogger.logD("Update api call");
+
+    connectWalletBtnClick(address);
+  }
+
+
+
+
+  Future<void> connectWalletBtnClick(String metamaskAddress) async {
     //  ---- metamask ------
 
     isLoadingMeta.value = true;
-    final CryptoController cryptoPaymentController = Get.find();
-    String? metamaskAddress =
-        await cryptoPaymentController.metamaskConnect(isLoadingMeta);
-
-    if (metamaskAddress == null) {
-      // CommonMethod.showSuccessToast(msg: "Please Re-connect", isSuccess: false);
-      AppNotifier.showErrorSnackBar(message: AppStrings.toastPleaseReconnect);
-      isLoadingMeta.value = false;
-      //  Get.back();
-      return;
-    }
+    // final CryptoController cryptoPaymentController = Get.find();
+    // String? metamaskAddress =
+    //     await cryptoPaymentController.metamaskConnect(isLoadingMeta);
+    //
+    // if (metamaskAddress == null) {
+    //   // CommonMethod.showSuccessToast(msg: "Please Re-connect", isSuccess: false);
+    //   AppNotifier.showErrorSnackBar(message: AppStrings.toastPleaseReconnect);
+    //   isLoadingMeta.value = false;
+    //   //  Get.back();
+    //   return;
+    // }
 
     String encryptedHash =
         encryptAESCryptoJS(metamaskAddress, ApiEndPoint.encryptHashKey);

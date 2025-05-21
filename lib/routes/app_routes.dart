@@ -242,13 +242,15 @@ class Routes {
     //   binding: NFTDetailBindings(),
     //   showCupertinoParallax: true,
     // ),
-    GetPage(
-      name: RouteName.walletScreen,
-      page: () => WalletScreen(),
-      popGesture: true,
-      binding: WalletBinding(),
-      showCupertinoParallax: true,
-    ),
+
+
+    // GetPage(
+    //   name: RouteName.walletScreen,
+    //   page: () => WalletScreen(),
+    //   popGesture: true,
+    //   binding: WalletBinding(),
+    //   showCupertinoParallax: true,
+    // ),
 
     // GetPage(
     //   name: RouteName.leaderBoardScreen,
@@ -559,9 +561,9 @@ class Routes {
     return await Get.toNamed(RouteName.alphaNftTermConditionWebViewScreen);
   }
 
-  static Future<void> walletScreen() async {
-    return await Get.toNamed(RouteName.walletScreen);
-  }
+  // static Future<void> walletScreen() async {
+  //   return await Get.toNamed(RouteName.walletScreen);
+  // }
 
   static Future<void> leaderBoardScreen() async {
     return await Get.toNamed(RouteName.leaderBoardScreen);

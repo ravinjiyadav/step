@@ -28,10 +28,17 @@ class LoginController extends GetxController {
   String deviceName = "";
   String deviceId = "";
 
+  final CryptoController cryptoController = Get.find();
+
+
+
   @override
   void onInit() {
     super.onInit();
     getDeviceName();
+
+    cryptoController.initAppKit(Get.context!);
+
   }
 
   getDeviceName() async {
@@ -126,22 +133,47 @@ class LoginController extends GetxController {
     // Iterate through the logs and sum the steps
   }
 
+  Future<void> connectWallet() async {
+
+    cryptoController.connectedWalletAddress = "";
+    // Initialize and open the modal to connect wallet
+    cryptoController.connectWalletOrDisconnectWallet();
+
+    // Wait for the user to connect wallet
+    await Future.doWhile(() async {
+      await Future.delayed(const Duration(milliseconds: 500));
+      return cryptoController.connectedWalletAddress.isEmpty;
+    });
+
+    // Wallet connected — get address
+    final address = cryptoController.connectedWalletAddress;
+    AppLogger.logD("Address to login: $address");
+
+
+    AppLogger.logD("Login api call");
+
+    connectWalletAndroidBtnClick(address);
+  }
+
+
+
+
   RxBool isLoadingMeta = false.obs;
 
-  Future<void> connectWalletAndroidBtnClick() async {
+  Future<void> connectWalletAndroidBtnClick(String metamaskAddress) async {
     //  ---- metamask ------
 
     isLoadingMeta.value = true;
-    final CryptoController cryptoPaymentController = Get.find();
-    String? metamaskAddress =
-        await cryptoPaymentController.metamaskConnect(isLoadingMeta);
-
-    if (metamaskAddress == null) {
-      // CommonMethod.showSuccessToast(msg: "Please Re-connect", isSuccess: false);
-      AppNotifier.showErrorSnackBar(message: AppStrings.toastPleaseReconnect);
-      isLoadingMeta.value = false;
-      return;
-    }
+    // final CryptoController cryptoPaymentController = Get.find();
+    // String? metamaskAddress =
+    //     await cryptoPaymentController.metamaskConnect(isLoadingMeta);
+    //
+    // if (metamaskAddress == null) {
+    //   // CommonMethod.showSuccessToast(msg: "Please Re-connect", isSuccess: false);
+    //   AppNotifier.showErrorSnackBar(message: AppStrings.toastPleaseReconnect);
+    //   isLoadingMeta.value = false;
+    //   return;
+    // }
 
     String encryptedHash =
         encryptAESCryptoJS(metamaskAddress, ApiEndPoint.encryptHashKey);
