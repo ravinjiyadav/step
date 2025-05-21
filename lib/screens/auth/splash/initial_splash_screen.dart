@@ -22,7 +22,7 @@ class _SplashScreenState extends State<InitialSplashScreen> {
     // Timer(Duration(seconds: 2), () {
     Timer(Duration(seconds: 5), () {
       Routes.splashScreen();
-      // Routes.splashVideoAnimationScreen();
+     
     });
   }
 

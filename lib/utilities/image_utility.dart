@@ -114,13 +114,10 @@ class ImageUtility {
   static String categoryBgImg = 'assets/images/category_bg_img.png';
   static String maskWithSprinkleImg =
       'assets/images/mask_with_sprinkle_img.png';
-
-
   static String splashVideoAnimation =
       'assets/images/splash_video_animation.mp4';
-  static String boxVideoAnimation = 'assets/images/box_video_animation.mp4';
   static String boxAnimationGif = 'assets/images/box_animation_gif.gif';
-  static String splashAnimationGif = 'assets/images/splash_animation_gif.gif';
+
 
 ////icons
   static const String stepIcon = 'assets/icons/step_icon.png';

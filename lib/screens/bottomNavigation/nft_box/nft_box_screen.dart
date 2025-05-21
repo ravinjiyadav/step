@@ -234,7 +234,6 @@ class _NftBoxScreenState extends State<NftBoxScreen> {
                                       ),
                                       SizedBox(
                                         height: 200.h,
-                                     
                                         child: Image.asset(
                                           ImageUtility.boxAnimationGif,
                                         ),
@@ -260,7 +259,6 @@ class _NftBoxScreenState extends State<NftBoxScreen> {
                                       SizedBox(
                                         height: 20.h,
                                       ),
-                                     
                                       CustomButton(
                                         onTap: () {
                                           controller.validateAmount();

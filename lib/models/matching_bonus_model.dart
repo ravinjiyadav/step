@@ -75,6 +75,8 @@ class MatchingBonusHistoryModel {
   String _datetime = '';
   String _name = '';
   String _user = '';
+  int _bonusType = 0;
+  String _bonusName = '';
 
   MatchingBonusHistoryModel();
 
@@ -89,6 +91,8 @@ class MatchingBonusHistoryModel {
     _datetime = apiPeramString(data['datetime']);
     _name = apiPeramString(data['name']);
     _user = apiPeramString(data['user']);
+    _bonusName = apiPeramString(data['bonusname']);
+    _bonusType = apiPeramInt(data['bonustype']);
   }
 
   int get userPlanId => _userPlanId;
@@ -101,4 +105,6 @@ class MatchingBonusHistoryModel {
   String get datetime => _datetime;
   String get name => _name;
   String get user => _user;
+  String get bonusName => _bonusName;
+  int get bonusType => _bonusType;
 }

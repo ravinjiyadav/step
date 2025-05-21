@@ -26,6 +26,7 @@ class DrawerMenuScreen extends StatefulWidget {
 
 class _DrawerMenuScreenState extends State<DrawerMenuScreen> {
   final DrawerMenuController controller = Get.find();
+  // final themeController = Get.put(ThemeController());
 
   final ValueNotifier<Key?> _expanded = ValueNotifier(null);
 
@@ -47,6 +48,15 @@ class _DrawerMenuScreenState extends State<DrawerMenuScreen> {
             SingleChildScrollView(
               child: Column(
                 children: [
+                  // Obx(
+                  //   () => Switch(
+                  //     value: themeController.themeMode.value == ThemeMode.dark,
+                  //     onChanged: (bool value) {
+                  //       // Add your logic to handle theme change here
+                  //       themeController.toggleTheme(value);
+                  //     },
+                  //   ),
+                  // ),
                   CustomExpansionTile(
                       expandedItem: _expanded,
                       leading: Image.asset(ImageUtility.myEarningIcon,

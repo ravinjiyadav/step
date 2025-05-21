@@ -100,12 +100,6 @@ class Routes {
       popGesture: true,
       showCupertinoParallax: true,
     ),
-    GetPage(
-      name: RouteName.splashVideoAnimationScreen,
-      page: () => SplashVideoAnimationScreen(),
-      popGesture: true,
-      showCupertinoParallax: true,
-    ),
 
     GetPage(
       name: RouteName.selectCountryScreen,
@@ -489,11 +483,6 @@ class Routes {
   static Future<void> splashScreen() async {
     return await Get.offNamed(
       RouteName.splashScreen,
-    );
-  }
-  static Future<void> splashVideoAnimationScreen() async {
-    return await Get.offNamed(
-      RouteName.splashVideoAnimationScreen,
     );
   }
 
