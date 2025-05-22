@@ -81,27 +81,27 @@ class NftBoxSubscriptionPage extends StatelessWidget {
                   child: Row(
                     mainAxisAlignment: MainAxisAlignment.spaceAround,
                     children: [
-                      SizedBox(
-                        width: 45.w,
-                        child: Image.asset(ImageUtility.sprinkleLeft),
-                      ),
+                      // SizedBox(
+                      //   width: 45.w,
+                      //   child: Image.asset(ImageUtility.sprinkleLeft),
+                      // ),
                       SizedBox(
                         width: 153.w,
                         child: Image.asset(
-                          ImageUtility.nftBoxImg,
+                          ImageUtility.boxAnimationGif,
                           // ImageUtility.nftBoxGif,
                           fit: BoxFit.contain,
                         ),
                       ),
-                      SizedBox(
-                        width: 45.w,
-                        child: Image.asset(ImageUtility.sprinkleLeft),
-                      ),
+                      // SizedBox(
+                      //   width: 45.w,
+                      //   child: Image.asset(ImageUtility.sprinkleLeft),
+                      // ),
                     ],
                   ),
                 ),
                 SizedBox(
-                  height: 35.h,
+                  height: 25.h,
                 ),
                 (controller.nftDetails.value.amountUsd ?? 0) != 0
                     ? Container(

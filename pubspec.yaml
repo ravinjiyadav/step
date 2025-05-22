@@ -19,7 +19,7 @@ publish_to: "none" # Remove this line if you wish to publish to pub.dev
 version: 1.0.6+8
 
 environment:
-  sdk: 3.6.1
+  sdk: 3.8.0
 
 # Dependencies specify other packages that your package needs in order to work.
 # To automatically upgrade your package dependencies to the latest versions
@@ -54,7 +54,7 @@ dependencies:
   intl: ^0.19.0
   url_launcher: ^6.2.1
   walletconnect_flutter_v2: ^2.1.10
-  getwidget: ^5.0.0
+  getwidget: ^6.0.0
   fl_chart: ^0.70.0
   image_cropper: ^5.0.1
  # file_picker: ^6.1.1
@@ -112,6 +112,7 @@ dependencies:
   rate_my_app: ^2.2.0
   gradient_borders: ^1.0.1
   dotted_line: ^3.2.3
+  linear_progress_bar: ^1.2.0
 #  wakelock: ^0.4.0
 
 
