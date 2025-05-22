@@ -21,7 +21,7 @@ class LoginController extends GetxController {
 
   GlobalKey<FormState> formKey = GlobalKey();
 
-  TextEditingController emailController = TextEditingController(text: kDebugMode ? "amit.espsofttech@gmail.com" : "");
+  TextEditingController emailController = TextEditingController(text: kDebugMode ? "ravindra@espsofttech.org" : "");
   TextEditingController passwordController = TextEditingController(text :kDebugMode ? "Espsoft123#" : "");
   bool obscureTextPass = true;
 

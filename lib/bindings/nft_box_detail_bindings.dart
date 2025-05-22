@@ -6,6 +6,6 @@ class NftBoxDetailBindings implements Bindings {
   @override
   void dependencies() {
     Get.lazyPut(() => NftBoxDetailController());
-    Get.lazyPut(() => CryptoController());
+    Get.lazyPut(() => CryptoController(),fenix: true);
   }
 }

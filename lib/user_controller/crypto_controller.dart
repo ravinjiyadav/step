@@ -91,7 +91,7 @@ class CryptoController extends GetxController {
   bool _isInitialized = false;
 
   void initAppKit(BuildContext context) {
-    //   if (_isInitialized) return;
+       if (_isInitialized) return;
 
     _context = context;
     _isInitialized = true;
@@ -132,31 +132,6 @@ class CryptoController extends GetxController {
     update();
   }
 
-  // void addListenerr() {
-  //
-  //   AppLogger.logD("addListener call init");
-  //
-  //
-  //   if (_isListenerAdded) return; // Prevent duplicate listeners
-  //
-  //
-  //
-  //   AppLogger.logD("addListener call");
-  //   appKitModal.addListener(() {
-  //     isWalletConnected = appKitModal.isConnected;
-  //     isLoading = false;
-  //
-  //     if (isWalletConnected) {
-  //       connectedWalletAddress = getConnectedWalletAddress() ?? "";
-  //       AppLogger.logD("Wallet connected from listener");
-  //       AppLogger.logD("Address is $connectedWalletAddress");
-  //     }
-  //     update();
-  //   });
-  //
-  //   _isListenerAdded = true;
-  //
-  // }
 
   late VoidCallback _walletListener;
 
