@@ -75,6 +75,7 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:reown_appkit/reown_appkit.dart';
 import 'package:step_app/logger/app_logger.dart';
+import 'package:step_app/networking/api_end_point.dart';
 import 'package:step_app/utilities/app_notifier.dart';
 
 class CryptoController extends GetxController {
@@ -106,7 +107,8 @@ class CryptoController extends GetxController {
 
     appKitModal = ReownAppKitModal(
       context: _context!,
-      projectId: "dbfca88822ca2255baf49e5de703fef3",
+    //  projectId: "dbfca88822ca2255baf49e5de703fef3",
+      projectId: ApiEndPoint.projectIdWalletConnect,
       metadata: const PairingMetadata(
         name: 'dApp (Requester)',
         description: 'A dapp that can request that transactions be signed',
@@ -160,7 +162,7 @@ class CryptoController extends GetxController {
     if (isLoading) {
       AppLogger.logD("Please wait, initializing now...");
 
-      AppNotifier.showInfoSnackBar(message: "Please wait initializing");
+      AppNotifier.showInfoSnackBar(message: "Please wait wallet initializing.");
       return;
     }
     isLoading = true;
