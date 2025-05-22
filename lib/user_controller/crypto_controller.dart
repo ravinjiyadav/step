@@ -232,11 +232,11 @@ class CryptoController extends GetxController {
 
   String? getConnectedWalletAddress() {
     if (appKitModal.session != null && appKitModal.selectedChain != null) {
+
       return appKitModal.session!.getAddress(
-        ReownAppKitModalNetworks.getNamespaceForChainId(
-          appKitModal.selectedChain!.chainId,
-        ),
+        NamespaceUtils.getNamespaceFromChain(appKitModal.selectedChain!.chainId),
       );
+
     }
     return null;
   }
@@ -255,8 +255,6 @@ class CryptoController extends GetxController {
     connectedWalletAddress = "";
     _isInitialized = false; // <- IMPORTANT
 
-
-
   }
 
   @override
@@ -267,13 +265,16 @@ class CryptoController extends GetxController {
   }
 
 
-  /// temp method
-  Future<String?> metamaskConnect(RxBool isLoading) async {
 
-    return "";
+
+  @override
+  void dispose() {
+    // TODO: implement dispose
+    super.dispose();
+
+    AppLogger.logD("crypto Dispose called");
+
   }
-
-
 
 
 
