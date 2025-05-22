@@ -1,17 +1,5 @@
 // ignore_for_file: avoid_print
 
-import 'dart:io';
-import 'package:flutter/material.dart';
-import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:get/get.dart';
-import 'package:step_app/logger/app_logger.dart';
-import 'package:step_app/utilities/app_notifier.dart';
-import 'package:step_app/utilities/app_strings.dart';
-import 'package:step_app/utilities/color_utility.dart';
-import 'package:step_app/utilities/const_funtions.dart';
-import 'package:step_app/utilities/style_utility.dart';
-import 'package:step_app/widgets/buttons/button.dart';
-import 'package:url_launcher/url_launcher_string.dart';
 //import 'package:walletconnect_flutter_v2/walletconnect_flutter_v2.dart';
 //
 // class CryptoController extends GetxController {
@@ -83,14 +71,13 @@ import 'package:url_launcher/url_launcher_string.dart';
 //   }
 // }
 
-
+import 'package:flutter/material.dart';
+import 'package:get/get.dart';
 import 'package:reown_appkit/reown_appkit.dart';
-
-
+import 'package:step_app/logger/app_logger.dart';
+import 'package:step_app/utilities/app_notifier.dart';
 
 class CryptoController extends GetxController {
-
-
   late ReownAppKitModal appKitModal;
 
   var isLoading = false;
@@ -101,24 +88,15 @@ class CryptoController extends GetxController {
 
   bool _isListenerAdded = false;
 
-
   bool _isInitialized = false;
 
   void initAppKit(BuildContext context) {
-    if (_isInitialized) return;
+    //   if (_isInitialized) return;
 
     _context = context;
     _isInitialized = true;
     initializeAppKit();
   }
-
-
-
-  //
-  // void initAppKit(BuildContext context) {
-  //   _context = context;
-  //   initializeAppKit();
-  // }
 
   Future<void> initializeAppKit() async {
     if (_context == null) return;
@@ -145,7 +123,6 @@ class CryptoController extends GetxController {
     isLoading = false;
 
     isWalletConnected = appKitModal.isConnected;
-
 
     if (isWalletConnected) {
       connectedWalletAddress = getConnectedWalletAddress() ?? "";
@@ -183,7 +160,6 @@ class CryptoController extends GetxController {
 
   late VoidCallback _walletListener;
 
-
   void addListenerr() {
     AppLogger.logD("addListener call init");
 
@@ -205,7 +181,6 @@ class CryptoController extends GetxController {
     _isListenerAdded = true;
   }
 
-
   Future<void> connectWalletOrDisconnectWallet() async {
     if (isLoading) {
       AppLogger.logD("Please wait, initializing now...");
@@ -225,61 +200,32 @@ class CryptoController extends GetxController {
     update();
   }
 
-
-
-
-
-
   String? getConnectedWalletAddress() {
     if (appKitModal.session != null && appKitModal.selectedChain != null) {
-
       return appKitModal.session!.getAddress(
-        NamespaceUtils.getNamespaceFromChain(appKitModal.selectedChain!.chainId),
+        NamespaceUtils.getNamespaceFromChain(
+            appKitModal.selectedChain!.chainId),
       );
-
     }
     return null;
   }
 
-  reset(){
-
+  reset() {
     if (_isListenerAdded) {
       appKitModal.removeListener(_walletListener);
       _isListenerAdded = false;
     }
 
-  //  appKitModal.dispose();
-
     isLoading = false;
     isWalletConnected = false;
     connectedWalletAddress = "";
     _isInitialized = false; // <- IMPORTANT
-
   }
 
   @override
   void onClose() {
     AppLogger.logD("Dispose called from controller");
-   // appKitModal.dispose();
     super.onClose();
+    reset();
   }
-
-
-
-
-  @override
-  void dispose() {
-    // TODO: implement dispose
-    super.dispose();
-
-    AppLogger.logD("crypto Dispose called");
-
-  }
-
-
-
-
 }
-
-
-
