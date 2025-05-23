@@ -8,6 +8,7 @@ import 'package:step_app/bindings/forgot_password_binding.dart';
 import 'package:step_app/bindings/edit_profile_binding.dart';
 import 'package:step_app/bindings/faq_binding.dart';
 import 'package:step_app/bindings/forecast_bindings.dart';
+import 'package:step_app/bindings/health_profile_bindings.dart';
 import 'package:step_app/bindings/login_binding.dart';
 import 'package:step_app/bindings/loyalty_program_detail_binding.dart';
 import 'package:step_app/bindings/community_reward_binding.dart';
@@ -75,6 +76,8 @@ import 'package:step_app/screens/drawer_menu/wallet/screens/wallet/wallet_screen
 import 'package:step_app/screens/drawer_menu/wallet/vesting_transfer_amount/vesting_amount_transfer_screen.dart';
 import 'package:step_app/screens/drawer_menu/withdraw/withdraw_screen.dart';
 import 'package:step_app/screens/enums/wallet_withdrawal_type.dart';
+import 'package:step_app/screens/health_profile/health_profile_screen.dart';
+import 'package:step_app/screens/health_profile/widgets/age_health_profile_screen.dart';
 import 'package:step_app/utilities/enum.dart';
 import 'package:step_app/widgets/imagepicker/image_viewer_screen.dart';
 import 'package:step_app/widgets/webview/webview_screen.dart';
@@ -477,6 +480,16 @@ class Routes {
         page: () => WarningMessageScreen(),
         popGesture: true,
         binding: WarningMessageBindings()),
+    GetPage(
+        name: RouteName.healthProfileScreen,
+        page: () => HealthProfileScreen(),
+        popGesture: true,
+        binding: HealthProfileBindings()),
+    GetPage(
+        name: RouteName.agehealthProfileScreen,
+        page: () => AgeHealthProfileScreen(),
+        popGesture: true,
+        binding: HealthProfileBindings()),
   ];
 
   static Future<void> splashScreen() async {
@@ -752,5 +765,14 @@ class Routes {
 
   static Future<void> warningMessageScreen() async {
     return await Get.offNamed(RouteName.warningMessageScreen);
+  }
+
+
+  ////////////////Health Profile
+  static Future<void> healthProfileScreen() async {
+    return await Get.offNamed(RouteName.healthProfileScreen);
+  }
+  static Future<void> ageHealthProfileScreen() async {
+    return await Get.toNamed(RouteName.agehealthProfileScreen);
   }
 }

@@ -112,6 +112,7 @@ dependencies:
   rate_my_app: ^2.2.0
   gradient_borders: ^1.0.1
   dotted_line: ^3.2.3
+  flutter_picker_plus: ^1.5.1
 #  wakelock: ^0.4.0
 
 

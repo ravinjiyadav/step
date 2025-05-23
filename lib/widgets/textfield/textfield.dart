@@ -201,7 +201,7 @@ class SimpleTextField extends StatelessWidget {
                     contentPadding: EdgeInsets.only(
                         left: 20.w, top: 16, bottom: 16, right: 5.w),
                     filled: true,
-                    fillColor: Colors.white,
+                    fillColor:fillColor ?? Colors.white,
                     hintStyle: hintStyle ?? StyleUtility.hintTextStyle,
                     hintText: hintText,
                     label: labelText ?? null,

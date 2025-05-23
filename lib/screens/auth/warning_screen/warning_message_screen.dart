@@ -104,7 +104,8 @@ class _WarningMessageScreenState extends State<WarningMessageScreen> {
                                   ),
                                   CustomButton(
                                       onTap: () {
-                                        Routes.bottomBarScreen();
+                                        // Routes.bottomBarScreen();
+                                        Routes.healthProfileScreen();
                                       },
                                       buttonText: "Continue")
                                 ])),

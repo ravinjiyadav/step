@@ -21,8 +21,10 @@ class LoginController extends GetxController {
 
   GlobalKey<FormState> formKey = GlobalKey();
 
-  TextEditingController emailController = TextEditingController(text: kDebugMode ? "amit.espsofttech@gmail.com" : "");
-  TextEditingController passwordController = TextEditingController(text :kDebugMode ? "Espsoft123#" : "");
+  TextEditingController emailController = TextEditingController(
+      text: kDebugMode ? "amit.espsofttech@gmail.com" : "");
+  TextEditingController passwordController =
+      TextEditingController(text: kDebugMode ? "Espsoft123#" : "");
   bool obscureTextPass = true;
 
   String deviceName = "";
@@ -91,6 +93,7 @@ class LoginController extends GetxController {
         return;
       }
       Routes.bottomBarScreen();
+      // Routes.healthProfileScreen();
       // CommonMethod.showSuccessToast(msg: res["msg"] ?? "");
       resetVariable();
     } else {
@@ -173,7 +176,6 @@ class LoginController extends GetxController {
       Preference.setShowWarning(res['data']["showAlert"] ?? false);
       Preference.setFName(res['data']["name"] ?? "");
 
-
       if (userController.userData.value.countryId == -1 ||
           userController.userData.value.countryId == 0) {
         Routes.selectCountryScreen();
@@ -190,7 +192,7 @@ class LoginController extends GetxController {
       // CommonMethod.showSuccessToast(msg: "Successfully logged in");
       AppNotifier.showSuccessSnackBar(
           message: AppStrings.toastSuccessfullyLoggedIn);
-
+    // Routes.healthProfileScreen();
       Routes.bottomBarScreen();
       resetVariable();
     } else {

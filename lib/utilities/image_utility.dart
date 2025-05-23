@@ -131,4 +131,7 @@ class ImageUtility {
   static const String walkUserIcon = 'assets/icons/walk_user_icon.png';
   static const String chatIcon = 'assets/icons/chat_icon.png';
   static const String greyUserIcon = 'assets/icons/grey_user_icon.png';
+  static const String maleIcon = 'assets/icons/male_icon.png';
+  static const String femaleIcon = 'assets/icons/female_icon.png';
+  static const String otherIcon = 'assets/icons/other_icon.png';
 }

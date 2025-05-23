@@ -83,4 +83,6 @@ class RouteName {
   static const String nftboxDetailScreen = "/nftboxDetailScreen";
   static const String nftboxHistoryScreen = "/nftboxHistoryScreen";
   static const String warningMessageScreen = "/warningMessageScreen";
+  static const String healthProfileScreen= "/healthProfileScreen";
+  static const String agehealthProfileScreen= "/agehealthProfileScreen";
 }

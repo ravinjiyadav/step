@@ -51,7 +51,8 @@ class UserController extends GetxController {
       Routes.selectCountryScreen();
       return;
     }
-    Routes.bottomBarScreen();
+    // Routes.bottomBarScreen();
+    Routes.healthProfileScreen();
   }
 
   Future<void> setOnConnectWallet(String bnbAddress) async {
@@ -82,7 +83,7 @@ class UserController extends GetxController {
       Routes.warningMessageScreen();
       return;
     }
-
+    // Routes.healthProfileScreen();
     Routes.bottomBarScreen();
   }
 
