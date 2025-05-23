@@ -156,7 +156,6 @@ class LoginController extends GetxController {
         return false;
       }
       await Future.delayed(const Duration(milliseconds: 500));
-      AppLogger.logD("For loop call");
       return cryptoController.connectedWalletAddress.isEmpty;
     });
 
