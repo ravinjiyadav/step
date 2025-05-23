@@ -92,7 +92,7 @@ class CryptoController extends GetxController {
   bool _isInitialized = false;
 
   void initAppKit(BuildContext context) {
-       if (_isInitialized) return;
+    if (_isInitialized) return;
 
     _context = context;
     _isInitialized = true;
@@ -107,7 +107,7 @@ class CryptoController extends GetxController {
 
     appKitModal = ReownAppKitModal(
       context: _context!,
-    //  projectId: "dbfca88822ca2255baf49e5de703fef3",
+      //  projectId: "dbfca88822ca2255baf49e5de703fef3",
       projectId: ApiEndPoint.projectIdWalletConnect,
       metadata: const PairingMetadata(
         name: 'dApp (Requester)',
@@ -124,6 +124,12 @@ class CryptoController extends GetxController {
     await appKitModal.init();
     isLoading = false;
 
+    if (appKitModal.isConnected) {
+      appKitModal.disconnect();
+
+      AppLogger.logD("Disconnect wallet on init");
+    }
+
     isWalletConnected = appKitModal.isConnected;
 
     if (isWalletConnected) {
@@ -133,7 +139,6 @@ class CryptoController extends GetxController {
     addListenerr();
     update();
   }
-
 
   late VoidCallback _walletListener;
 
@@ -197,6 +202,8 @@ class CryptoController extends GetxController {
     isWalletConnected = false;
     connectedWalletAddress = "";
     _isInitialized = false; // <- IMPORTANT
+
+    AppLogger.logD("Crypto reset");
   }
 
   @override

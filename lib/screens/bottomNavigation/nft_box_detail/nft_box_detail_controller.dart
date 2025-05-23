@@ -11,6 +11,7 @@ import 'package:step_app/utilities/app_notifier.dart';
 import 'package:step_app/utilities/app_strings.dart';
 import 'package:step_app/utilities/const_funtions.dart';
 import 'package:step_app/utilities/enum.dart';
+
 import 'nft_box_detail_model.dart';
 
 class NftBoxDetailController extends GetxController {
@@ -64,32 +65,48 @@ class NftBoxDetailController extends GetxController {
 
   final CryptoController cryptoController = Get.find();
 
+  bool connectInProgress = false;
+
+  bool isCancelled = false;
 
   Future<void> connectWallet() async {
-
     cryptoController.connectedWalletAddress = "";
 
     // Initialize and open the modal to connect wallet
     cryptoController.connectWalletOrDisconnectWallet();
 
+    if (connectInProgress) {
+      AppLogger.logD("Connect already in progress, skipping...");
+      return;
+    }
+
+    connectInProgress = true;
+
     // Wait for the user to connect wallet
     await Future.doWhile(() async {
+      if (isCancelled) {
+        AppLogger.logD("Wallet connect loop cancelled");
+        return false;
+      }
       await Future.delayed(const Duration(milliseconds: 500));
+      AppLogger.logD("For loop call");
       return cryptoController.connectedWalletAddress.isEmpty;
     });
 
     // Wallet connected — get address
-    final address = cryptoController.connectedWalletAddress;
-    AppLogger.logD("Address to login: $address");
+    String address = cryptoController.connectedWalletAddress;
 
+    if (address == "") {
+      return;
+    }
+    AppLogger.logD("Address to login: $address");
 
     AppLogger.logD("Update api call");
 
     connectWalletBtnClick(address);
+
+    connectInProgress = false;
   }
-
-
-
 
   Future<void> connectWalletBtnClick(String metamaskAddress) async {
     //  ---- metamask ------
@@ -131,6 +148,13 @@ class NftBoxDetailController extends GetxController {
 
     AppLogger.logD("Step last");
     isLoadingMeta.value = false;
+  }
+
+  @override
+  void onClose() {
+    isCancelled = true;
+    AppLogger.logD("on close call");
+    super.onClose();
   }
 
   Future<void> buyBtnClick() async {

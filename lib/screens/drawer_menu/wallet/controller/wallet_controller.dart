@@ -10,7 +10,6 @@ import 'package:step_app/user_controller/crypto_controller.dart';
 import 'package:step_app/user_controller/encrypt_hash.dart';
 import 'package:step_app/user_controller/user_controller.dart';
 import 'package:step_app/utilities/app_notifier.dart';
-import 'package:step_app/utilities/app_strings.dart';
 
 import '../../../../networking/common_show_dialogs.dart';
 
@@ -21,7 +20,6 @@ class WalletController extends GetxController {
   @override
   void onInit() {
     super.onInit();
-
   }
 
   refreshPage() async {
@@ -51,30 +49,54 @@ class WalletController extends GetxController {
 
   final CryptoController cryptoController = Get.find();
 
+  bool connectInProgress = false;
+
+  bool isCancelled = false;
 
   Future<void> connectWallet() async {
-
     cryptoController.connectedWalletAddress = "";
 
     // Initialize and open the modal to connect wallet
     cryptoController.connectWalletOrDisconnectWallet();
 
+    if (connectInProgress) {
+      AppLogger.logD("Connect already in progress, skipping...");
+      return;
+    }
+
+    connectInProgress = true;
+
     // Wait for the user to connect wallet
     await Future.doWhile(() async {
+      if (isCancelled) {
+        AppLogger.logD("Wallet connect loop cancelled");
+        return false;
+      }
       await Future.delayed(const Duration(milliseconds: 500));
+      AppLogger.logD("For loop call");
       return cryptoController.connectedWalletAddress.isEmpty;
     });
 
     // Wallet connected — get address
-    final address = cryptoController.connectedWalletAddress;
-    AppLogger.logD("Address to login: $address");
+    String address = cryptoController.connectedWalletAddress;
 
+    if (address == "") {
+      AppLogger.logD("Address Empty ");
+      return;
+    }
 
-    AppLogger.logD("Login api call");
+    AppLogger.logD("Update api call $address");
 
     connectWalletBtnClick(address);
+    connectInProgress = false;
   }
 
+  resetVariable() async {
+    isCancelled = true;
+    connectInProgress = false;
+    await Future.delayed(Duration(seconds: 1));
+    isCancelled = false;
+  }
 
   Future<void> connectWalletBtnClick(String metamaskAddress) async {
     //  ---- metamask ------

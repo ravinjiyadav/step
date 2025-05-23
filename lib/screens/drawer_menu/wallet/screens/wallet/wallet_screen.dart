@@ -35,9 +35,7 @@ class _WalletScreenState extends State<WalletScreen> {
 
   final ScrollController scrollController = ScrollController();
 
-
   final CryptoController cryptoController = Get.find();
-
 
   @override
   void initState() {
@@ -69,7 +67,6 @@ class _WalletScreenState extends State<WalletScreen> {
     });
 
     cryptoController.initAppKit(Get.context!);
-
   }
 
   @override
@@ -152,12 +149,14 @@ class _WalletScreenState extends State<WalletScreen> {
   }
 
   @override
-  void dispose() {
+  Future<void> dispose() async {
     super.dispose();
-
     AppLogger.logD("Wallet screen dispose call");
-    cryptoController.reset();
-  //  Get.delete<CryptoController>(); // Disposes appKitModal
 
+    cryptoController.reset();
+
+    controller.resetVariable();
+
+    //  Get.delete<CryptoController>(); // Disposes appKitModal
   }
 }
