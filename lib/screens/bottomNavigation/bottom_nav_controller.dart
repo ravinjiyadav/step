@@ -25,10 +25,10 @@ class BottomNavBarController extends GetxController {
     DashBoardScreen(),
     ActivitiesScreen(),
 
-    // deviceTypeIsIos()
-    //     ? ForecastScreen(isComeFromBottomNavBar: true)
-    //     //  : NftPackagesScreen() //  ios -- android
-    //     :
+    deviceTypeIsIos()
+        ? ForecastScreen(isComeFromBottomNavBar: true)
+        //  : NftPackagesScreen() //  ios -- android
+        :
         
          NftBoxScreen(), //  ios -- android,
     WalletScreen()
