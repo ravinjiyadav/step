@@ -102,3 +102,5 @@ class MatchingBonusHistoryModel {
   String get name => _name;
   String get user => _user;
 }
+
+// nn
