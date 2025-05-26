@@ -232,10 +232,11 @@ class _NftBoxScreenState extends State<NftBoxScreen> {
                                       SizedBox(
                                         height: 20.h,
                                       ),
-                                      SizedBox(
+                                      Container(
+                                        padding: EdgeInsets.all(10.w),
                                         height: 200.h,
                                         child: Image.asset(
-                                          ImageUtility.boxAnimationGif,
+                                          ImageUtility.nftBoxImg,
                                         ),
                                       ),
                                       SizedBox(
