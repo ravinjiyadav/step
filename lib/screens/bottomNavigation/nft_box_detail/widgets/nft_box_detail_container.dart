@@ -70,22 +70,23 @@ class NftBoxDetailContainerWidget extends StatelessWidget {
                 child: Row(
                   mainAxisAlignment: MainAxisAlignment.spaceAround,
                   children: [
-                    SizedBox(
-                      width: 45.w,
-                      child: Image.asset(ImageUtility.sprinkleLeft),
-                    ),
+                    // SizedBox(
+                    //   width: 45.w,
+                    //   child: Image.asset(ImageUtility.sprinkleLeft),
+                    // ),
                     SizedBox(
                       width: 158.w,
                       child: Image.asset(
-                        ImageUtility.nftBoxImg,
+                        // ImageUtility.nftBoxImg,
+                        ImageUtility.boxAnimationGif,
                         //  ImageUtility.nftBoxGif,
                         fit: BoxFit.contain,
                       ),
                     ),
-                    SizedBox(
-                      width: 45.w,
-                      child: Image.asset(ImageUtility.sprinkleLeft),
-                    ),
+                    // SizedBox(
+                    //   width: 45.w,
+                    //   child: Image.asset(ImageUtility.sprinkleLeft),
+                    // ),
                   ],
                 ),
               ),
