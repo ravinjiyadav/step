@@ -47,13 +47,16 @@ class _AgeHealthProfileScreenState extends State<AgeHealthProfileScreen> {
                 InkWell(
                   onTap: () {
                     print("Tapped");
-                    showModalBottomSheetAge(Get.context!);
+                    showModalBottomSheetAge(controller, Get.context!);
                   },
                   child: Text(
                     'How old are you?',
                     style: StyleUtility.soraBoldFBF8FFTextStyle
                         .copyWith(fontSize: 16.sp),
                   ),
+                ),
+                SizedBox(
+                  height: 10.h,
                 ),
                 // GenderSelectionWidget(
                 //   controller: controller,
@@ -76,7 +79,7 @@ class _AgeHealthProfileScreenState extends State<AgeHealthProfileScreen> {
                 InkWell(
                   onTap: () {
                     print("Tapped");
-                    showModalBottomSheetAge(Get.context!);
+                    showModalBottomSheetAge(controller, Get.context!);
                   },
                   child: SimpleTextField(
                       readOnly: true,
@@ -145,11 +148,11 @@ class _AgeHealthProfileScreenState extends State<AgeHealthProfileScreen> {
   }
 }
 
-void showModalBottomSheetAge(context) {
+void showModalBottomSheetAge(controller, context) {
   showModalBottomSheet(
     context: context,
-    backgroundColor:
-        Colors.transparent, // Keep transparent to show custom picker design
+    // backgroundColor:
+    //     Colors.transparent, // Keep transparent to show custom picker design
     builder: (context) {
       return Container(
         decoration: BoxDecoration(
@@ -159,7 +162,7 @@ void showModalBottomSheetAge(context) {
         padding: const EdgeInsets.only(top: 10),
         child: Picker(
           adapter: NumberPickerAdapter(data: [
-            NumberPickerColumn(begin: 10, end: 100),
+            NumberPickerColumn(begin: 5, end: 100),
           ]),
           title: Text(
             'Your Age',
@@ -171,16 +174,17 @@ void showModalBottomSheetAge(context) {
             fontWeight: FontWeight.bold,
           ),
           backgroundColor: Colors.black,
+          reversedOrder: true,
           cancelText: 'Cancel',
           confirmText: 'Confirm',
           cancelTextStyle: TextStyle(color: Colors.white70),
           confirmTextStyle: TextStyle(color: Colors.lightBlueAccent),
           onCancel: () {
-            Navigator.of(context).pop();
+            Get.back();
           },
           onConfirm: (Picker picker, List<int> value) {
-            int selectedAge = picker.getSelectedValues()[0];
-            print('Selected age: $selectedAge');
+            controller.selectedAge = picker.getSelectedValues()[0];
+            print('Selected age: ${controller.selectedAge}');
             Navigator.of(context).pop(); // Dismiss after confirm
           },
         ).makePicker(),
