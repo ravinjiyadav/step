@@ -78,6 +78,9 @@ import 'package:step_app/screens/drawer_menu/withdraw/withdraw_screen.dart';
 import 'package:step_app/screens/enums/wallet_withdrawal_type.dart';
 import 'package:step_app/screens/health_profile/health_profile_screen.dart';
 import 'package:step_app/screens/health_profile/widgets/age_health_profile_screen.dart';
+import 'package:step_app/screens/health_profile/widgets/fitness_goal_health_screen.dart';
+import 'package:step_app/screens/health_profile/widgets/height_health_profile_screen.dart';
+import 'package:step_app/screens/health_profile/widgets/weight_health_profile.dart';
 import 'package:step_app/utilities/enum.dart';
 import 'package:step_app/widgets/imagepicker/image_viewer_screen.dart';
 import 'package:step_app/widgets/webview/webview_screen.dart';
@@ -490,6 +493,22 @@ class Routes {
         page: () => AgeHealthProfileScreen(),
         popGesture: true,
         binding: HealthProfileBindings()),
+
+    GetPage(
+        name: RouteName.weightHealthProfileScreen,
+        page: () => WeightHealthProfile(),
+        popGesture: true,
+        binding: HealthProfileBindings()),
+    GetPage(
+        name: RouteName.heightHealthProfileScreen,
+        page: () => HeightHealthProfileScreen(),
+        popGesture: true,
+        binding: HealthProfileBindings()),
+    GetPage(
+        name: RouteName.fitnessGoalHealthProfileScreen,
+        page: () => FitnessGoalHealthScreen(),
+        popGesture: true,
+        binding: HealthProfileBindings()),
   ];
 
   static Future<void> splashScreen() async {
@@ -767,12 +786,21 @@ class Routes {
     return await Get.offNamed(RouteName.warningMessageScreen);
   }
 
-
   ////////////////Health Profile
   static Future<void> healthProfileScreen() async {
     return await Get.offNamed(RouteName.healthProfileScreen);
   }
+
   static Future<void> ageHealthProfileScreen() async {
     return await Get.toNamed(RouteName.agehealthProfileScreen);
+  }
+  static Future<void> weightHealthProfileScreen() async {
+    return await Get.toNamed(RouteName.weightHealthProfileScreen);
+  }
+  static Future<void> heightHealthProfileScreen() async {
+    return await Get.toNamed(RouteName.heightHealthProfileScreen);
+  }
+  static Future<void> fitnessGoalHealthProfileScreen() async {
+    return await Get.toNamed(RouteName.fitnessGoalHealthProfileScreen);
   }
 }

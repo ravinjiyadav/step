@@ -23,9 +23,8 @@ class ProgressBarWidget extends StatelessWidget {
             5,
             (index) => Expanded(
               child: Container(
-                margin: EdgeInsets.symmetric(horizontal: 2),
+                margin: EdgeInsets.symmetric(horizontal: 3.w),
                 height: 6.h,
-                width: 61.w,
                 decoration: BoxDecoration(
                   color: index == stepIndex
                       ? ColorUtility.color5C69E1

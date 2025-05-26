@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_picker_plus/picker.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
+import 'package:step_app/routes/app_routes.dart';
 import 'package:step_app/screens/health_profile/health_profile_controller.dart';
 import 'package:step_app/screens/health_profile/widgets/progress_bar_widget.dart';
 import 'package:step_app/utilities/color_utility.dart';
@@ -47,6 +48,7 @@ class _AgeHealthProfileScreenState extends State<AgeHealthProfileScreen> {
                 InkWell(
                   onTap: () {
                     print("Tapped");
+                    // AgePickerScreen();
                     showModalBottomSheetAge(controller, Get.context!);
                   },
                   child: Text(
@@ -58,24 +60,6 @@ class _AgeHealthProfileScreenState extends State<AgeHealthProfileScreen> {
                 SizedBox(
                   height: 10.h,
                 ),
-                // GenderSelectionWidget(
-                //   controller: controller,
-                //   index: 1,
-                //   genderText: 'Male',
-                //   image: ImageUtility.maleIcon,
-                // ),
-                // GenderSelectionWidget(
-                //   controller: controller,
-                //   index: 2,
-                //   genderText: 'Female',
-                //   image: ImageUtility.femaleIcon,
-                // ),
-                // GenderSelectionWidget(
-                //   controller: controller,
-                //   index: 3,
-                //   genderText: 'Other',
-                //   image: ImageUtility.otherIcon,
-                // ),
                 InkWell(
                   onTap: () {
                     print("Tapped");
@@ -104,7 +88,6 @@ class _AgeHealthProfileScreenState extends State<AgeHealthProfileScreen> {
                       hintText: 'age',
                       enabled: true),
                 ),
-
                 Spacer(),
                 Row(
                   mainAxisAlignment: MainAxisAlignment.spaceAround,
@@ -132,7 +115,7 @@ class _AgeHealthProfileScreenState extends State<AgeHealthProfileScreen> {
                         fontsize: 16.sp,
                         textStyle: StyleUtility.soraRegularDBDBDBTextStyle,
                         onTap: () {
-                          // controller.updateGenderApi();
+                          Routes.weightHealthProfileScreen();
                         },
                         height: 40.h,
                       ),
@@ -148,7 +131,7 @@ class _AgeHealthProfileScreenState extends State<AgeHealthProfileScreen> {
   }
 }
 
-void showModalBottomSheetAge(controller, context) {
+void showModalBottomSheetAge(HealthProfileController controller, context) {
   showModalBottomSheet(
     context: context,
     // backgroundColor:
