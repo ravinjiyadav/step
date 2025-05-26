@@ -17,18 +17,15 @@ class _SplashScreenState extends State<InitialSplashScreen> {
   @override
   void initState() {
     super.initState();
-    // Timer(Duration(seconds: 2), () {
-    Timer(Duration(seconds: 5), () {
+    Timer(Duration(seconds: 2), () {
       Routes.splashScreen();
-     
     });
   }
 
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-        body:
-        Container(
+        body: Container(
             width: MediaQuery.of(context).size.width,
             height: double.infinity,
             decoration: const BoxDecoration(
@@ -68,6 +65,5 @@ class _SplashScreenState extends State<InitialSplashScreen> {
                 )
               ],
             )));
-  
   }
 }
