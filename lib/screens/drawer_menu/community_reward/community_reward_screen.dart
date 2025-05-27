@@ -565,6 +565,7 @@ Widget nodes(List<MatchingBonusNodeModel> dataList) {
                       children: [
                         Row(
                           mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                          crossAxisAlignment: CrossAxisAlignment.start,
                           children: [
                             Text(
                               "Email",
@@ -572,6 +573,9 @@ Widget nodes(List<MatchingBonusNodeModel> dataList) {
                                   .copyWith(
                                       color: ColorUtility.color999999,
                                       fontSize: TextSizeUtility.textSize12.sp),
+                            ),
+                            SizedBox(
+                              width: 10.w,
                             ),
                             Expanded(
                               child: Text(
@@ -581,6 +585,7 @@ Widget nodes(List<MatchingBonusNodeModel> dataList) {
                                         color: ColorUtility.colorFBF8FF,
                                         fontSize:
                                             TextSizeUtility.textSize14.sp),
+                                textAlign: TextAlign.end,
                               ),
                             ),
                           ],
