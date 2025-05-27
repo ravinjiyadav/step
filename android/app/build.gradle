@@ -60,7 +60,7 @@ android {
         // For more information, see: https://docs.flutter.dev/deployment/android#reviewing-the-gradle-build-configuration.
         minSdkVersion 23
         targetSdkVersion 35
-        versionCode 33
+        versionCode 34
         versionName "3.0.3"
         multiDexEnabled true
 //        versionCode flutterVersionCode.toInteger()
