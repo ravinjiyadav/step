@@ -75,16 +75,16 @@ class NftBoxDetailBuyNowContainer extends StatelessWidget {
               buttonText: "Subscribe Now",
               height: 38.h,
             ),
-            SizedBox(
-              height: 12.h,
-            ),
-            CustomButton(
-              onTap: () {
-                Navigator.pop(context);
-              },
-              buttonText: "Upgrade Plan",
-              height: 38.h,
-            ),
+            // SizedBox(
+            //   height: 12.h,
+            // ),
+            // CustomButton(
+            //   onTap: () {
+            //     Navigator.pop(context);
+            //   },
+            //   buttonText: "Upgrade Plan",
+            //   height: 38.h,
+            // ),
             SizedBox(
               height: 12.h,
             ),
