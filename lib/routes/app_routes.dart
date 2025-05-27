@@ -79,7 +79,9 @@ import 'package:step_app/screens/enums/wallet_withdrawal_type.dart';
 import 'package:step_app/screens/health_profile/health_profile_screen.dart';
 import 'package:step_app/screens/health_profile/widgets/age_health_profile_screen.dart';
 import 'package:step_app/screens/health_profile/widgets/fitness_goal_health_screen.dart';
+import 'package:step_app/screens/health_profile/widgets/fitnesss_level_screen.dart';
 import 'package:step_app/screens/health_profile/widgets/height_health_profile_screen.dart';
+import 'package:step_app/screens/health_profile/widgets/profession_health_profile_screen.dart';
 import 'package:step_app/screens/health_profile/widgets/weight_health_profile.dart';
 import 'package:step_app/utilities/enum.dart';
 import 'package:step_app/widgets/imagepicker/image_viewer_screen.dart';
@@ -509,6 +511,16 @@ class Routes {
         page: () => FitnessGoalHealthScreen(),
         popGesture: true,
         binding: HealthProfileBindings()),
+    GetPage(
+        name: RouteName.fitnessLevelHealthProfileScreen,
+        page: () => FitnesssLevelScreen(),
+        popGesture: true,
+        binding: HealthProfileBindings()),
+    GetPage(
+        name: RouteName.professionHealthProfileScreen,
+        page: () => ProfessionHealthProfileScreen(),
+        popGesture: true,
+        binding: HealthProfileBindings()),
   ];
 
   static Future<void> splashScreen() async {
@@ -802,5 +814,11 @@ class Routes {
   }
   static Future<void> fitnessGoalHealthProfileScreen() async {
     return await Get.toNamed(RouteName.fitnessGoalHealthProfileScreen);
+  }
+  static Future<void> fitnessLevelHealthProfileScreen() async {
+    return await Get.toNamed(RouteName.fitnessLevelHealthProfileScreen);
+  }
+  static Future<void> professionHealthProfileScreen() async {
+    return await Get.toNamed(RouteName.professionHealthProfileScreen);
   }
 }

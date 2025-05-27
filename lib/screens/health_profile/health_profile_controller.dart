@@ -5,7 +5,7 @@ class HealthProfileController extends GetxController {
   int selectedAge = 0;
 
   // RxList<DropdownModel> ticketTypeList = <DropdownModel>[].obs;
-  RxString? selectedGoal;
+  RxString selectedGoal = ''.obs;
   // var items = [
   //   'Item 1',
   //   'Item 2',

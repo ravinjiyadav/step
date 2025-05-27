@@ -131,8 +131,7 @@ class BlacktextField extends StatelessWidget {
                                 )
                         ],
                       ),
-                    ) ??
-                    null,
+                    ),
                 // "$title*" ?? "",
                 counterText: counterText,
                 contentPadding: EdgeInsets.only(

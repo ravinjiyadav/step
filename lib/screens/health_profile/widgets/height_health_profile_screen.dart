@@ -13,8 +13,8 @@ import 'package:step_app/widgets/footer_gif_widget.dart';
 import 'package:step_app/widgets/textfield/textfield.dart';
 
 class HeightHealthProfileScreen extends StatelessWidget {
-   HeightHealthProfileScreen({super.key});
- final HealthProfileController controller = Get.find();
+  HeightHealthProfileScreen({super.key});
+  final HealthProfileController controller = Get.find();
 
   @override
   Widget build(BuildContext context) {
@@ -38,16 +38,10 @@ class HeightHealthProfileScreen extends StatelessWidget {
                 SizedBox(
                   height: 24.h,
                 ),
-                InkWell(
-                  onTap: () {
-                    print("Tapped");
-                    // showModalBottomSheetAge(controller, Get.context!);
-                  },
-                  child: Text(
-                    'Height?',
-                    style: StyleUtility.soraBoldFBF8FFTextStyle
-                        .copyWith(fontSize: 16.sp),
-                  ),
+                Text(
+                  'Height?',
+                  style: StyleUtility.soraBoldFBF8FFTextStyle
+                      .copyWith(fontSize: 16.sp),
                 ),
                 SizedBox(
                   height: 10.h,
@@ -70,8 +64,6 @@ class HeightHealthProfileScreen extends StatelessWidget {
                         buttonText: 'Skip',
                         borderRadius: 12.0.r,
                         buttonType: ButtonType.borderType,
-                        fontsize: 16.sp,
-                        textStyle: StyleUtility.soraRegularDBDBDBTextStyle,
                         onTap: () {},
                         height: 40.h,
                       ),
@@ -83,8 +75,6 @@ class HeightHealthProfileScreen extends StatelessWidget {
                       child: CustomButton(
                         buttonText: 'Next',
                         borderRadius: 12.0.r,
-                        fontsize: 16.sp,
-                        textStyle: StyleUtility.soraRegularDBDBDBTextStyle,
                         onTap: () {
                           Routes.fitnessGoalHealthProfileScreen();
                         },
@@ -98,5 +88,6 @@ class HeightHealthProfileScreen extends StatelessWidget {
           )
         ],
       )),
-    );}
+    );
+  }
 }

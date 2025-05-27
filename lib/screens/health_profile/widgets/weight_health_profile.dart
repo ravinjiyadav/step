@@ -71,8 +71,6 @@ class WeightHealthProfile extends StatelessWidget {
                         buttonText: 'Skip',
                         borderRadius: 12.0.r,
                         buttonType: ButtonType.borderType,
-                        fontsize: 16.sp,
-                        textStyle: StyleUtility.soraRegularDBDBDBTextStyle,
                         onTap: () {},
                         height: 40.h,
                       ),
@@ -84,8 +82,6 @@ class WeightHealthProfile extends StatelessWidget {
                       child: CustomButton(
                         buttonText: 'Next',
                         borderRadius: 12.0.r,
-                        fontsize: 16.sp,
-                        textStyle: StyleUtility.soraRegularDBDBDBTextStyle,
                         onTap: () {
                           Routes.heightHealthProfileScreen();
                         },
