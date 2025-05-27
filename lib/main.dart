@@ -43,6 +43,7 @@ void main() async {
       systemNavigationBarIconBrightness: Brightness.light));
   await dependencyInjection();
   // runApp(const MyApp());
+  // Register the controller
   runApp(
     MultiProvider(
       providers: [
@@ -58,12 +59,14 @@ Future<void> dependencyInjection() async {
   // final GlobalController globalController = GlobalController();
   final ConnectivityPlusController connectivityPlusController =
       ConnectivityPlusController();
+  // final ThemeController themeController =
+  //     ThemeController();
 
   // Get.put(preferences, permanent: true);
   Get.put(userController, permanent: true);
   // Get.put(globalController, permanent: true);
   Get.put(connectivityPlusController, permanent: true);
-
+  // Get.put(themeController, permanent: true);
   // userController.alreadyLoginCheck();
 }
 
@@ -95,23 +98,27 @@ class _MyAppState extends State<MyApp> {
   @override
   Widget build(BuildContext context) {
     return ScreenUtilInit(
-        designSize: const Size(375, 812),
+      designSize: const Size(375, 812),
+      builder: (context, child) {
+      
+        return
+          
+            GetMaterialApp(
+          debugShowCheckedModeBanner: false,
+          title: 'Step Mint',
+          navigatorKey: NavigationService.navigatorKey,
+          theme: ThemeData(
+            scaffoldBackgroundColor: Colors.black,
+          ),
 
-        // splitScreenMode: true,
-        builder: (context, child) {
-          return GetMaterialApp(
-            debugShowCheckedModeBanner: false,
-            title: 'Step Mint',
-            navigatorKey: NavigationService.navigatorKey,
-            theme: ThemeData(
-              scaffoldBackgroundColor: Colors.black,
-            ),
-            initialRoute: RouteName.initialSplashScreen,
-            popGesture: true,
-            defaultTransition: Transition.cupertino,
-            transitionDuration: const Duration(milliseconds: 450),
-            getPages: Routes.getPages,
-          );
-        });
+          initialRoute: RouteName.initialSplashScreen,
+          popGesture: true,
+          defaultTransition: Transition.cupertino,
+          transitionDuration: const Duration(milliseconds: 450),
+          getPages: Routes.getPages,
+         
+        );
+      },
+    );
   }
 }

@@ -115,6 +115,8 @@ class ImageUtility {
   static String maskWithSprinkleImg =
       'assets/images/mask_with_sprinkle_img.png';
 
+
+
 ////icons
   static const String stepIcon = 'assets/icons/step_icon.png';
   static const String circleStepIcon = 'assets/icons/circle_step_icon.png';
