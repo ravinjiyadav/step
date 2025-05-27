@@ -32,7 +32,7 @@ class ProfessionHealthProfileScreen extends StatelessWidget {
                 ProgressBarWidget(
                   stepIndex: 6,
                   quetionText: '7',
-                  titleText: 'Fitness Level',
+                  titleText: 'Profession',
                 ),
                 SizedBox(
                   height: 24.h,

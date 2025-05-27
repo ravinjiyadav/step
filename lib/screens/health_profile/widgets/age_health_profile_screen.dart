@@ -7,7 +7,6 @@ import 'package:step_app/screens/health_profile/health_profile_controller.dart';
 import 'package:step_app/screens/health_profile/widgets/progress_bar_widget.dart';
 import 'package:step_app/utilities/color_utility.dart';
 import 'package:step_app/utilities/enum.dart';
-import 'package:step_app/utilities/image_utility.dart';
 import 'package:step_app/utilities/style_utility.dart';
 import 'package:step_app/widgets/appbars/common_appbar.dart';
 import 'package:step_app/widgets/buttons/custom_button.dart';
@@ -47,9 +46,8 @@ class _AgeHealthProfileScreenState extends State<AgeHealthProfileScreen> {
                 ),
                 InkWell(
                   onTap: () {
-                    print("Tapped");
-                    // AgePickerScreen();
-                    showModalBottomSheetAge(controller, Get.context!);
+                    showPickerNumber(context);
+                    // showModalBottomSheetAge(controller, Get.context!);
                   },
                   child: Text(
                     'How old are you?',
@@ -60,34 +58,29 @@ class _AgeHealthProfileScreenState extends State<AgeHealthProfileScreen> {
                 SizedBox(
                   height: 10.h,
                 ),
-                InkWell(
-                  onTap: () {
-                    print("Tapped");
-                    showModalBottomSheetAge(controller, Get.context!);
-                  },
-                  child: SimpleTextField(
-                      readOnly: true,
-                      suffix: InkWell(
-                        onTap: () {},
-                        child: Container(
-                          width: 38,
-                          padding: EdgeInsets.all(6.0),
-                          alignment: Alignment.center,
-                          decoration: BoxDecoration(
-                              borderRadius: BorderRadius.circular(8.0),
-                              gradient: LinearGradient(
-                                  colors: ColorUtility.blueGradientColor)),
-                          child: SizedBox(
-                              height: 16.h,
-                              width: 16.w,
-                              child: Image.asset(ImageUtility.copy)),
-                        ),
-                      ),
-                      fillColor: ColorUtility.color000000,
-                      controller: TextEditingController(),
-                      hintText: 'age',
-                      enabled: true),
-                ),
+                SimpleTextField(
+
+                    // readOnly: true,
+                    // suffix: InkWell(
+                    //   onTap: () {},
+                    //   child: Container(
+                    //     width: 38,
+                    //     padding: EdgeInsets.all(6.0),
+                    //     alignment: Alignment.center,
+                    //     decoration: BoxDecoration(
+                    //         borderRadius: BorderRadius.circular(8.0),
+                    //         gradient: LinearGradient(
+                    //             colors: ColorUtility.blueGradientColor)),
+                    //     child: SizedBox(
+                    //         height: 16.h,
+                    //         width: 16.w,
+                    //         child: Image.asset(ImageUtility.copy)),
+                    //   ),
+                    // ),
+                    fillColor: ColorUtility.color000000,
+                    controller: TextEditingController(),
+                    hintText: 'Select age',
+                    enabled: true),
                 Spacer(),
                 Row(
                   mainAxisAlignment: MainAxisAlignment.spaceAround,
@@ -139,7 +132,9 @@ void showModalBottomSheetAge(HealthProfileController controller, context) {
           borderRadius: BorderRadius.vertical(top: Radius.circular(20)),
         ),
         padding: const EdgeInsets.only(top: 10),
-        child: Picker(
+        child: 
+        
+        Picker(
           adapter: NumberPickerAdapter(data: [
             NumberPickerColumn(begin: 5, end: 100),
           ]),
@@ -167,49 +162,68 @@ void showModalBottomSheetAge(HealthProfileController controller, context) {
             Navigator.of(context).pop(); // Dismiss after confirm
           },
         ).makePicker(),
+     
       );
     },
   );
 }
 
-class AgePickerScreen extends StatelessWidget {
-  void showAgePicker(BuildContext context) {
-    Picker(
+showPickerNumber(BuildContext context) {
+  Picker(
       adapter: NumberPickerAdapter(data: [
-        NumberPickerColumn(begin: 10, end: 100),
-      ]),
-      title: Text(
-        'Your Age',
-        style: TextStyle(color: Colors.white),
-      ),
-      selectedTextStyle: TextStyle(
-        color: Colors.white,
-        fontSize: 22,
-        fontWeight: FontWeight.bold,
-      ),
-      backgroundColor: Colors.black,
-      cancelText: 'Cancel',
-      confirmText: 'Confirm',
-      cancelTextStyle: TextStyle(color: Colors.white70),
-      confirmTextStyle: TextStyle(color: Colors.lightBlueAccent),
-      onConfirm: (Picker picker, List<int> value) {
-        int selectedAge = picker.getSelectedValues()[0];
-        print('Selected age: $selectedAge');
-        // You can update a GetX controller here or a state variable
-      },
-    ).showModal(context);
-  }
-
-  @override
-  Widget build(BuildContext context) {
-    return Scaffold(
-      backgroundColor: Colors.black,
-      body: Center(
-        child: ElevatedButton(
-          onPressed: () => showAgePicker(context),
-          child: Text("Select Age"),
+        NumberPickerColumn(
+          begin: 10,
+          end: 200,
         ),
-      ),
-    );
-  }
+      ]),
+      delimiter: [],
+      hideHeader: true,
+      title: Text("Please Select"),
+      selectedTextStyle: TextStyle(color: Colors.blue),
+      onConfirm: (Picker picker,  value) {
+        // print(value.toString());
+        print(picker.getSelectedValues());
+      }).showDialog(context);
 }
+
+// class AgePickerScreen extends StatelessWidget {
+//   void showAgePicker(BuildContext context) {
+//     Picker(
+//       adapter: NumberPickerAdapter(data: [
+//         NumberPickerColumn(begin: 10, end: 100),
+//       ]),
+//       title: Text(
+//         'Your Age',
+//         style: TextStyle(color: Colors.white),
+//       ),
+//       selectedTextStyle: TextStyle(
+//         color: Colors.white,
+//         fontSize: 22,
+//         fontWeight: FontWeight.bold,
+//       ),
+//       backgroundColor: Colors.black,
+//       cancelText: 'Cancel',
+//       confirmText: 'Confirm',
+//       cancelTextStyle: TextStyle(color: Colors.white70),
+//       confirmTextStyle: TextStyle(color: Colors.lightBlueAccent),
+//       onConfirm: (Picker picker, List<int> value) {
+//         int selectedAge = picker.getSelectedValues()[0];
+//         print('Selected age: $selectedAge');
+//         // You can update a GetX controller here or a state variable
+//       },
+//     ).showModal(context);
+//   }
+
+//   @override
+//   Widget build(BuildContext context) {
+//     return Scaffold(
+//       backgroundColor: Colors.black,
+//       body: Center(
+//         child: ElevatedButton(
+//           onPressed: () => showAgePicker(context),
+//           child: Text("Select Age"),
+//         ),
+//       ),
+//     );
+//   }
+// }
