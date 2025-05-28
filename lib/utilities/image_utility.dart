@@ -114,6 +114,8 @@ class ImageUtility {
   static String categoryBgImg = 'assets/images/category_bg_img.png';
   static String maskWithSprinkleImg =
       'assets/images/mask_with_sprinkle_img.png';
+  static String profileInfoBgImage =
+      'assets/images/profile_info_bg_image.png';
 
 ////icons
   static const String stepIcon = 'assets/icons/step_icon.png';
@@ -134,4 +136,6 @@ class ImageUtility {
   static const String maleIcon = 'assets/icons/male_icon.png';
   static const String femaleIcon = 'assets/icons/female_icon.png';
   static const String otherIcon = 'assets/icons/other_icon.png';
+  static const String fitnessInfoIcon = 'assets/icons/fitness_info_icon.png';
+  static const String personalProfileIcon = 'assets/icons/personal_profile_icon.png';
 }

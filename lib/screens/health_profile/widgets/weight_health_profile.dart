@@ -39,16 +39,10 @@ class WeightHealthProfile extends StatelessWidget {
                 SizedBox(
                   height: 24.h,
                 ),
-                InkWell(
-                  onTap: () {
-                    print("Tapped");
-                    // showModalBottomSheetAge(controller, Get.context!);
-                  },
-                  child: Text(
-                    'Weight?',
-                    style: StyleUtility.soraBoldFBF8FFTextStyle
-                        .copyWith(fontSize: 16.sp),
-                  ),
+                Text(
+                  'Weight?',
+                  style: StyleUtility.soraBoldFBF8FFTextStyle
+                      .copyWith(fontSize: 16.sp),
                 ),
                 SizedBox(
                   height: 10.h,

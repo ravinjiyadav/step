@@ -25,6 +25,7 @@ import 'package:step_app/bindings/step_reward_history_bindings.dart';
 import 'package:step_app/bindings/subscription_bindings.dart';
 import 'package:step_app/bindings/ticket_raise_bindings.dart';
 import 'package:step_app/bindings/transfer_bindings.dart';
+import 'package:step_app/bindings/update_health_profile_bindings.dart';
 import 'package:step_app/bindings/vesting_transfer_amount_bindings.dart';
 import 'package:step_app/bindings/staking_bindings.dart';
 import 'package:step_app/bindings/wallet_binding.dart';
@@ -55,6 +56,7 @@ import 'package:step_app/screens/challenger_ground/challenger_ground_screen/chal
 import 'package:step_app/screens/challenger_ground/challenger_ground_screen/challenger_ground_screen.dart';
 import 'package:step_app/screens/drawer_menu/community_reward/business_expiry/business_expiry_screen.dart';
 import 'package:step_app/screens/drawer_menu/community_reward/community_reward_screen.dart';
+import 'package:step_app/screens/drawer_menu/edit_profile/update_health_profile_screen/update_health_profile_screen.dart';
 import 'package:step_app/screens/drawer_menu/subsciption/subscription_page.dart';
 import 'package:step_app/screens/drawer_menu/edit_profile/edit_profile_screen.dart';
 import 'package:step_app/screens/drawer_menu/edit_profile/email_otp/otp_enter_screen.dart';
@@ -521,6 +523,11 @@ class Routes {
         page: () => ProfessionHealthProfileScreen(),
         popGesture: true,
         binding: HealthProfileBindings()),
+    GetPage(
+        name: RouteName.updateHealthProfileScreen,
+        page: () => UpdateHealthProfileScreen(),
+        popGesture: true,
+        binding: UpdateHealthProfileBindings()),
   ];
 
   static Future<void> splashScreen() async {
@@ -820,5 +827,8 @@ class Routes {
   }
   static Future<void> professionHealthProfileScreen() async {
     return await Get.toNamed(RouteName.professionHealthProfileScreen);
+  }
+  static Future<void> updateHealthProfileScreen() async {
+    return await Get.toNamed(RouteName.updateHealthProfileScreen);
   }
 }

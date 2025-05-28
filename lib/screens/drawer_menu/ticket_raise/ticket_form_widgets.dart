@@ -253,8 +253,6 @@ Widget ticketType(TicketRaiseController controller) {
         mainAxisAlignment: MainAxisAlignment.start,
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-       
-
           DropdownButtonFormField<DropdownModel>(
             decoration: InputDecoration(
               label: RichText(
@@ -327,6 +325,8 @@ Widget ticketType(TicketRaiseController controller) {
               AppLogger.logD('Selected ID: ${selectedModel.value}');
             },
           ),
+      
+      
         ],
       )));
 }

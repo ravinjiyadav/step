@@ -93,4 +93,6 @@ class RouteName {
       "/fitnessLevelHealthProfileScreen";
   static const String professionHealthProfileScreen =
       "/professionHealthProfileScreen";
+  static const String updateHealthProfileScreen =
+      "/updateHealthProfileScreen";
 }

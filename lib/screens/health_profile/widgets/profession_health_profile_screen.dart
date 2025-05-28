@@ -75,7 +75,7 @@ class ProfessionHealthProfileScreen extends StatelessWidget {
                         buttonText: 'Next',
                         borderRadius: 12.0.r,
                         onTap: () {
-                          // Routes.fitnessGoalHealthProfileScreen();
+                          Routes.bottomBarScreen();
                         },
                         height: 40.h,
                       ),
