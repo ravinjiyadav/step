@@ -199,8 +199,8 @@ class LoginScreen extends StatelessWidget {
                                             AppStrings.buttonConnectWallet,
                                         buttonType: ButtonType.borderType,
                                         onTap: () {
-                                          controller
-                                              .connectWalletAndroidBtnClick();
+                                       //   controller.connectWalletAndroidBtnClick();
+                                          controller.connectWallet();
                                         },
                                       ),
                                     ],
@@ -251,4 +251,6 @@ class LoginScreen extends StatelessWidget {
       )),
     );
   }
+
+
 }

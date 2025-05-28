@@ -64,7 +64,8 @@ class NftBoxDetailBuyNowContainer extends StatelessWidget {
                 final UserController userController = Get.find();
                 if (userController.userData.value.bnbAddress == "") {
                   CommonDialogs.connectWalletDialog(onConnect: () {
-                    controller.connectWalletBtnClick();
+                   // controller.connectWalletBtnClick();
+                    controller.connectWallet();
                   });
                   return;
                 } else {
@@ -74,16 +75,16 @@ class NftBoxDetailBuyNowContainer extends StatelessWidget {
               buttonText: "Subscribe Now",
               height: 38.h,
             ),
-            SizedBox(
-              height: 12.h,
-            ),
-            CustomButton(
-              onTap: () {
-                Navigator.pop(context);
-              },
-              buttonText: "Upgrade Plan",
-              height: 38.h,
-            ),
+            // SizedBox(
+            //   height: 12.h,
+            // ),
+            // CustomButton(
+            //   onTap: () {
+            //     Navigator.pop(context);
+            //   },
+            //   buttonText: "Upgrade Plan",
+            //   height: 38.h,
+            // ),
             SizedBox(
               height: 12.h,
             ),

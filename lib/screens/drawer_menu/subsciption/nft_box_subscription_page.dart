@@ -88,8 +88,8 @@ class NftBoxSubscriptionPage extends StatelessWidget {
                       SizedBox(
                         width: 153.w,
                         child: Image.asset(
+                       
                           ImageUtility.nftBoxImg,
-                          // ImageUtility.nftBoxGif,
                           fit: BoxFit.contain,
                         ),
                       ),
@@ -101,7 +101,7 @@ class NftBoxSubscriptionPage extends StatelessWidget {
                   ),
                 ),
                 SizedBox(
-                  height: 35.h,
+                  height: 25.h,
                 ),
                 (controller.nftDetails.value.amountUsd ?? 0) != 0
                     ? Container(

@@ -24,7 +24,7 @@ class BottomNavBarBindings implements Bindings {
     Get.lazyPut(() => NftBoxController());
     //wallet module
     Get.lazyPut(() => WalletController());
-    Get.lazyPut(() => CryptoController());
+    Get.lazyPut(() => CryptoController(),fenix: true);
     Get.lazyPut(() => StepWalletHistoryController());
     Get.lazyPut(() => ReferralWalletHistoryController());
     Get.lazyPut(() => VestingWalletHistoryController());

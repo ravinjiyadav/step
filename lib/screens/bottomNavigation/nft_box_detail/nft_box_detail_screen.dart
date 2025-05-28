@@ -1,10 +1,12 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
+import 'package:step_app/logger/app_logger.dart';
 import 'package:step_app/screens/bottomNavigation/nft_box_detail/nft_box_detail_controller.dart';
 import 'package:step_app/screens/bottomNavigation/nft_box_detail/widgets/nft_box_detail_buynow_container.dart';
 import 'package:step_app/screens/bottomNavigation/nft_box_detail/widgets/nft_box_detail_category_list.dart';
 import 'package:step_app/screens/bottomNavigation/nft_box_detail/widgets/nft_box_detail_container.dart';
+import 'package:step_app/user_controller/crypto_controller.dart';
 import 'package:step_app/utilities/color_utility.dart';
 import 'package:step_app/widgets/appbars/common_appbar.dart';
 import 'package:step_app/widgets/no_data_found.dart';
@@ -18,7 +20,15 @@ class NftBoxDetailScreen extends StatefulWidget {
 
 class _NftBoxDetailScreenState extends State<NftBoxDetailScreen> {
   final NftBoxDetailController controller = Get.find();
+  final CryptoController cryptoController = Get.find();
 
+
+  @override
+  void initState() {
+    super.initState();
+    cryptoController.initAppKit(Get.context!);
+
+  }
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -62,5 +72,13 @@ class _NftBoxDetailScreenState extends State<NftBoxDetailScreen> {
             ],
           ),
         ));
+  }
+
+  @override
+  void dispose() {
+    super.dispose();
+    AppLogger.logD("Wallet screen dispose call");
+    cryptoController.reset();
+
   }
 }

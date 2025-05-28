@@ -16,6 +16,7 @@ import 'package:step_app/routes/route_name.dart';
 import 'package:step_app/screens/bottomNavigation/dashboard/dashboard_screen_provider.dart';
 import 'package:step_app/background_services/navigation_service.dart';
 import 'package:step_app/background_services/custom_background_services.dart';
+import 'package:step_app/user_controller/crypto_controller.dart';
 import 'package:step_app/user_controller/user_controller.dart';
 import 'package:step_app/utilities/shared_preference.dart';
 import 'firebase/flutter_local_notification.dart';
@@ -42,6 +43,7 @@ void main() async {
       systemNavigationBarIconBrightness: Brightness.light));
   await dependencyInjection();
   // runApp(const MyApp());
+  // Register the controller
   runApp(
     MultiProvider(
       providers: [
@@ -57,12 +59,14 @@ Future<void> dependencyInjection() async {
   // final GlobalController globalController = GlobalController();
   final ConnectivityPlusController connectivityPlusController =
       ConnectivityPlusController();
+  // final ThemeController themeController =
+  //     ThemeController();
 
   // Get.put(preferences, permanent: true);
   Get.put(userController, permanent: true);
   // Get.put(globalController, permanent: true);
   Get.put(connectivityPlusController, permanent: true);
-
+  // Get.put(themeController, permanent: true);
   // userController.alreadyLoginCheck();
 }
 
@@ -94,23 +98,27 @@ class _MyAppState extends State<MyApp> {
   @override
   Widget build(BuildContext context) {
     return ScreenUtilInit(
-        designSize: const Size(375, 812),
+      designSize: const Size(375, 812),
+      builder: (context, child) {
+      
+        return
+          
+            GetMaterialApp(
+          debugShowCheckedModeBanner: false,
+          title: 'Step Mint',
+          navigatorKey: NavigationService.navigatorKey,
+          theme: ThemeData(
+            scaffoldBackgroundColor: Colors.black,
+          ),
 
-        // splitScreenMode: true,
-        builder: (context, child) {
-          return GetMaterialApp(
-            debugShowCheckedModeBanner: false,
-            title: 'Step Mint',
-            navigatorKey: NavigationService.navigatorKey,
-            theme: ThemeData(
-              scaffoldBackgroundColor: Colors.black,
-            ),
-            initialRoute: RouteName.initialSplashScreen,
-            popGesture: true,
-            defaultTransition: Transition.cupertino,
-            transitionDuration: const Duration(milliseconds: 450),
-            getPages: Routes.getPages,
-          );
-        });
+          initialRoute: RouteName.initialSplashScreen,
+          popGesture: true,
+          defaultTransition: Transition.cupertino,
+          transitionDuration: const Duration(milliseconds: 450),
+          getPages: Routes.getPages,
+         
+        );
+      },
+    );
   }
 }
