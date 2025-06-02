@@ -27,8 +27,8 @@ class ApiEndPoint {
   // static int androidAppVersion = 30; // 22 april
   // static int iosAppVersion = 30; // // 22 april
 
-  static int androidAppVersion = 31;
-  static int iosAppVersion = 31;
+  static int androidAppVersion = 32;
+  static int iosAppVersion = 32;
 
   // Date 9 sept 2024
   //   New data base url -
@@ -127,4 +127,12 @@ class ApiEndPoint {
 
 // /alertMessage
   static const alertMessageApi = "/alertMessage";
+
+  ///Health Profile
+  static const genderApi = "/v3/genders";
+  static const weightUnitsAPi = "/v3/weightUnits";
+  static const fitnessGoalsAPi = "/v3/fitnessGoals";
+  static const fitnessLevelsAPi = "/v3/fitnessLevels";
+  static const professionsAPi = "/v3/professions";
+  static const healthProfileAPi = "/v3/healthProfile";
 }

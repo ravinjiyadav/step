@@ -4,6 +4,7 @@ import 'package:step_app/bindings/bottom_nav_bar_binding.dart';
 import 'package:step_app/bindings/business_expiry_bindings.dart';
 import 'package:step_app/bindings/challenger_ground_binding.dart';
 import 'package:step_app/bindings/chat_bindings.dart';
+import 'package:step_app/bindings/fitness_profile_bindings.dart';
 import 'package:step_app/bindings/forgot_password_binding.dart';
 import 'package:step_app/bindings/edit_profile_binding.dart';
 import 'package:step_app/bindings/faq_binding.dart';
@@ -78,13 +79,8 @@ import 'package:step_app/screens/drawer_menu/wallet/screens/wallet/wallet_screen
 import 'package:step_app/screens/drawer_menu/wallet/vesting_transfer_amount/vesting_amount_transfer_screen.dart';
 import 'package:step_app/screens/drawer_menu/withdraw/withdraw_screen.dart';
 import 'package:step_app/screens/enums/wallet_withdrawal_type.dart';
+import 'package:step_app/screens/health_profile/fitness_goal/fitness_goal_screen.dart';
 import 'package:step_app/screens/health_profile/health_profile_screen.dart';
-import 'package:step_app/screens/health_profile/widgets/age_health_profile_screen.dart';
-import 'package:step_app/screens/health_profile/widgets/fitness_goal_health_screen.dart';
-import 'package:step_app/screens/health_profile/widgets/fitnesss_level_screen.dart';
-import 'package:step_app/screens/health_profile/widgets/height_health_profile_screen.dart';
-import 'package:step_app/screens/health_profile/widgets/profession_health_profile_screen.dart';
-import 'package:step_app/screens/health_profile/widgets/weight_health_profile.dart';
 import 'package:step_app/utilities/enum.dart';
 import 'package:step_app/widgets/imagepicker/image_viewer_screen.dart';
 import 'package:step_app/widgets/webview/webview_screen.dart';
@@ -96,12 +92,13 @@ import '../screens/drawer_menu/stepRewardHistory/step_reward_history_screen.dart
 class Routes {
   static final List<GetPage<dynamic>> getPages = [
     GetPage(
-        name: RouteName.splashScreen,
-        page: () => SplashScreen(),
-        popGesture: true,
-        binding: SplashBinding(),
-        showCupertinoParallax: true,
-        transition: Transition.noTransition),
+      name: RouteName.splashScreen,
+      page: () => SplashScreen(),
+      popGesture: true,
+      binding: SplashBinding(),
+      showCupertinoParallax: true,
+      transition: Transition.noTransition,
+    ),
 
     GetPage(
       name: RouteName.initialSplashScreen,
@@ -118,20 +115,22 @@ class Routes {
       showCupertinoParallax: true,
     ),
     GetPage(
-        name: RouteName.bottomBarScreen,
-        page: () => const BottomNavigationScreen(),
-        popGesture: true,
-        binding: BottomNavBarBindings(),
-        showCupertinoParallax: true,
-        transition: Transition.leftToRight),
+      name: RouteName.bottomBarScreen,
+      page: () => const BottomNavigationScreen(),
+      popGesture: true,
+      binding: BottomNavBarBindings(),
+      showCupertinoParallax: true,
+      transition: Transition.leftToRight,
+    ),
 
     GetPage(
-        name: RouteName.drawerMenuScreen,
-        page: () => DrawerMenuScreen(),
-        popGesture: true,
-        binding: DrawerMenuBindings(),
-        showCupertinoParallax: true,
-        transition: Transition.leftToRight),
+      name: RouteName.drawerMenuScreen,
+      page: () => DrawerMenuScreen(),
+      popGesture: true,
+      binding: DrawerMenuBindings(),
+      showCupertinoParallax: true,
+      transition: Transition.leftToRight,
+    ),
 
     GetPage(
       name: RouteName.termConditionSignupWebViewScreen,
@@ -267,7 +266,6 @@ class Routes {
     //   binding: LeaderBoardBinding(),
     //   showCupertinoParallax: true,
     // ),
-
     GetPage(
       name: RouteName.stepRewardHistory,
       page: () => StepRewardHistoryScreen(),
@@ -343,7 +341,6 @@ class Routes {
     ),
 
     // phase 2
-
     GetPage(
       name: RouteName.loginScreen,
       page: () => LoginScreen(),
@@ -455,85 +452,66 @@ class Routes {
     ),
 
     /////Vesting amount transfer
+    GetPage(
+      name: RouteName.vestingAmountTransferScreen,
+      page: () => VestingAmountTransferScreen(),
+      popGesture: true,
+      binding: VestingTransferAmountBindings(),
+    ),
+    GetPage(
+      name: RouteName.stakingScreen,
+      page: () => StakingScreen(),
+      popGesture: true,
+      binding: StakingBindings(),
+    ),
+    GetPage(
+      name: RouteName.transferScreen,
+      page: () => TransferScreen(),
+      popGesture: true,
+      binding: TransferBindings(),
+    ),
 
     GetPage(
-        name: RouteName.vestingAmountTransferScreen,
-        page: () => VestingAmountTransferScreen(),
-        popGesture: true,
-        binding: VestingTransferAmountBindings()),
+      name: RouteName.nftboxDetailScreen,
+      page: () => NftBoxDetailScreen(),
+      popGesture: true,
+      binding: NftBoxDetailBindings(),
+    ),
     GetPage(
-        name: RouteName.stakingScreen,
-        page: () => StakingScreen(),
-        popGesture: true,
-        binding: StakingBindings()),
+      name: RouteName.nftboxHistoryScreen,
+      page: () => NftBoxHistoryScreen(),
+      popGesture: true,
+      binding: NftBoxHistoryBindings(),
+    ),
     GetPage(
-        name: RouteName.transferScreen,
-        page: () => TransferScreen(),
-        popGesture: true,
-        binding: TransferBindings()),
+      name: RouteName.warningMessageScreen,
+      page: () => WarningMessageScreen(),
+      popGesture: true,
+      binding: WarningMessageBindings(),
+    ),
+    GetPage(
+      name: RouteName.healthProfileScreen,
+      page: () => HealthProfileScreen(),
+      popGesture: true,
+      binding: HealthProfileBindings(),
+    ),
+    GetPage(
+      name: RouteName.fitnessGoalHealthProfileScreen,
+      page: () => FitnessGoalProfileScreen(),
+      popGesture: true,
+      binding: FitnessProfileBindings(),
+    ),
 
     GetPage(
-        name: RouteName.nftboxDetailScreen,
-        page: () => NftBoxDetailScreen(),
-        popGesture: true,
-        binding: NftBoxDetailBindings()),
-    GetPage(
-        name: RouteName.nftboxHistoryScreen,
-        page: () => NftBoxHistoryScreen(),
-        popGesture: true,
-        binding: NftBoxHistoryBindings()),
-    GetPage(
-        name: RouteName.warningMessageScreen,
-        page: () => WarningMessageScreen(),
-        popGesture: true,
-        binding: WarningMessageBindings()),
-    GetPage(
-        name: RouteName.healthProfileScreen,
-        page: () => HealthProfileScreen(),
-        popGesture: true,
-        binding: HealthProfileBindings()),
-    GetPage(
-        name: RouteName.agehealthProfileScreen,
-        page: () => AgeHealthProfileScreen(),
-        popGesture: true,
-        binding: HealthProfileBindings()),
-
-    GetPage(
-        name: RouteName.weightHealthProfileScreen,
-        page: () => WeightHealthProfile(),
-        popGesture: true,
-        binding: HealthProfileBindings()),
-    GetPage(
-        name: RouteName.heightHealthProfileScreen,
-        page: () => HeightHealthProfileScreen(),
-        popGesture: true,
-        binding: HealthProfileBindings()),
-    GetPage(
-        name: RouteName.fitnessGoalHealthProfileScreen,
-        page: () => FitnessGoalHealthScreen(),
-        popGesture: true,
-        binding: HealthProfileBindings()),
-    GetPage(
-        name: RouteName.fitnessLevelHealthProfileScreen,
-        page: () => FitnesssLevelScreen(),
-        popGesture: true,
-        binding: HealthProfileBindings()),
-    GetPage(
-        name: RouteName.professionHealthProfileScreen,
-        page: () => ProfessionHealthProfileScreen(),
-        popGesture: true,
-        binding: HealthProfileBindings()),
-    GetPage(
-        name: RouteName.updateHealthProfileScreen,
-        page: () => UpdateHealthProfileScreen(),
-        popGesture: true,
-        binding: UpdateHealthProfileBindings()),
+      name: RouteName.updateHealthProfileScreen,
+      page: () => UpdateHealthProfileScreen(),
+      popGesture: true,
+      binding: UpdateHealthProfileBindings(),
+    ),
   ];
 
   static Future<void> splashScreen() async {
-    return await Get.offNamed(
-      RouteName.splashScreen,
-    );
+    return await Get.offNamed(RouteName.splashScreen);
   }
 
   static Future<void> selectCountryScreen() async {
@@ -549,8 +527,10 @@ class Routes {
   }
 
   static Future<void> bottomBarScreen({int? index}) async {
-    return await Get.offAllNamed(RouteName.bottomBarScreen,
-        arguments: {"index": index});
+    return await Get.offAllNamed(
+      RouteName.bottomBarScreen,
+      arguments: {"index": index},
+    );
   }
 
   static Future<void> drawerMenuScreen() async {
@@ -566,8 +546,10 @@ class Routes {
   }
 
   static Future<void> loyaltyProgramDetailScreen(String date) async {
-    return await Get.toNamed(RouteName.loyaltyProgramDetailScreen,
-        arguments: {"date": date});
+    return await Get.toNamed(
+      RouteName.loyaltyProgramDetailScreen,
+      arguments: {"date": date},
+    );
   }
 
   static Future<void> referralSystemScreen() async {
@@ -658,42 +640,48 @@ class Routes {
     return await Get.toNamed(RouteName.videoViewerScreen, arguments: videoUrl);
   }
 
-  static Future<void> chatScreen(num ticketNumber, bool isChatSupportClosed,
-      String description, image, video, imageUrl, videoUrl) async {
-    return await Get.toNamed(RouteName.chatScreen, arguments: {
-      "ticketNumber": ticketNumber,
-      "isChatSupportClosed": isChatSupportClosed,
-      "description": description,
-      "image": image,
-      "video": video,
-      "imageUrl": imageUrl,
-      "videoUrl": videoUrl,
-    });
+  static Future<void> chatScreen(
+    num ticketNumber,
+    bool isChatSupportClosed,
+    String description,
+    image,
+    video,
+    imageUrl,
+    videoUrl,
+  ) async {
+    return await Get.toNamed(
+      RouteName.chatScreen,
+      arguments: {
+        "ticketNumber": ticketNumber,
+        "isChatSupportClosed": isChatSupportClosed,
+        "description": description,
+        "image": image,
+        "video": video,
+        "imageUrl": imageUrl,
+        "videoUrl": videoUrl,
+      },
+    );
   }
 
   static Future<dynamic> otpEnterForVerifyScreen(String emailEnter) async {
-    return await Get.toNamed(RouteName.otpEnterForVerifyScreen,
-        arguments: {"emailEnter": emailEnter});
+    return await Get.toNamed(
+      RouteName.otpEnterForVerifyScreen,
+      arguments: {"emailEnter": emailEnter},
+    );
   }
 
   //phase 2
 
   static Future<dynamic> loginScreen() async {
-    return await Get.toNamed(
-      RouteName.loginScreen,
-    );
+    return await Get.toNamed(RouteName.loginScreen);
   }
 
   static Future<dynamic> forgotPasswordScreen() async {
-    return await Get.toNamed(
-      RouteName.forgotPasswordScreen,
-    );
+    return await Get.toNamed(RouteName.forgotPasswordScreen);
   }
 
   static Future<dynamic> signupEmailScreen() async {
-    return await Get.toNamed(
-      RouteName.signupEmailScreen,
-    );
+    return await Get.toNamed(RouteName.signupEmailScreen);
   }
 
   static Future<void> signupEmailOTPScreen() async {
@@ -709,57 +697,43 @@ class Routes {
   }
 
   static Future<void> signUpScreen() async {
-    return await Get.offNamed(
-      RouteName.signUpScreen,
-    );
+    return await Get.offNamed(RouteName.signUpScreen);
   }
 
   static Future<dynamic> subscriptionTermConditionScreen() async {
-    return await Get.toNamed(
-      RouteName.subscriptionTermConditionScreen,
-    );
+    return await Get.toNamed(RouteName.subscriptionTermConditionScreen);
   }
 
   static Future<void> challengerGroundScreen() async {
-    return await Get.toNamed(
-      RouteName.challengerGroundScreen,
-    );
+    return await Get.toNamed(RouteName.challengerGroundScreen);
   }
 
   static Future<void> ongoingChallengeDetailScreen() async {
-    return await Get.toNamed(
-      RouteName.ongoingChallengeDetailScreen,
-    );
+    return await Get.toNamed(RouteName.ongoingChallengeDetailScreen);
   }
 
   static Future<void> joinedChallengeDetailScreen() async {
-    return await Get.toNamed(
-      RouteName.joinedChallengeDetailScreen,
-    );
+    return await Get.toNamed(RouteName.joinedChallengeDetailScreen);
   }
 
   static Future<void> viewTeamPerformanceScreen() async {
-    return await Get.toNamed(
-      RouteName.viewTeamPerformanceScreen,
-    );
+    return await Get.toNamed(RouteName.viewTeamPerformanceScreen);
   }
 
   static Future<void> completedChallengeDetailScreen() async {
-    return await Get.toNamed(
-      RouteName.completedChallengeDetailScreen,
-    );
+    return await Get.toNamed(RouteName.completedChallengeDetailScreen);
   }
 
   static Future<void> phoneNoOtpVerifySreen() async {
-    return await Get.toNamed(
-      RouteName.phoneNoOtpVerifySreen,
-    );
+    return await Get.toNamed(RouteName.phoneNoOtpVerifySreen);
   }
 
   /////PackageRenewal
   static Future<void> alphaPackageScreen(int id) async {
-    return await Get.toNamed(RouteName.alphaPackageScreen,
-        arguments: {"id": id});
+    return await Get.toNamed(
+      RouteName.alphaPackageScreen,
+      arguments: {"id": id},
+    );
   }
 
   static Future<void> notificationListScreen() async {
@@ -767,15 +741,19 @@ class Routes {
   }
 
   static Future<void> notificationDetailsScreen(dynamic data) async {
-    return await Get.toNamed(RouteName.notificationDetailsScreen,
-        arguments: {"data": data});
+    return await Get.toNamed(
+      RouteName.notificationDetailsScreen,
+      arguments: {"data": data},
+    );
   }
 
   /////////Business Expiry
 
   static Future<void> businessExpiryScreen(MatchingBonusNodeModel data) async {
-    return await Get.toNamed(RouteName.businessExpiryScreen,
-        arguments: {"matchingBonusNodeModel": data});
+    return await Get.toNamed(
+      RouteName.businessExpiryScreen,
+      arguments: {"matchingBonusNodeModel": data},
+    );
   }
 
   //Amount transfer vesting
@@ -793,8 +771,10 @@ class Routes {
   }
 
   static Future<void> nftboxDetailScreen(int amount) async {
-    return await Get.toNamed(RouteName.nftboxDetailScreen,
-        arguments: {"amount": amount});
+    return await Get.toNamed(
+      RouteName.nftboxDetailScreen,
+      arguments: {"amount": amount},
+    );
   }
 
   static Future<void> nftboxHistoryScreen() async {
@@ -810,24 +790,10 @@ class Routes {
     return await Get.offNamed(RouteName.healthProfileScreen);
   }
 
-  static Future<void> ageHealthProfileScreen() async {
-    return await Get.toNamed(RouteName.agehealthProfileScreen);
-  }
-  static Future<void> weightHealthProfileScreen() async {
-    return await Get.toNamed(RouteName.weightHealthProfileScreen);
-  }
-  static Future<void> heightHealthProfileScreen() async {
-    return await Get.toNamed(RouteName.heightHealthProfileScreen);
-  }
   static Future<void> fitnessGoalHealthProfileScreen() async {
     return await Get.toNamed(RouteName.fitnessGoalHealthProfileScreen);
   }
-  static Future<void> fitnessLevelHealthProfileScreen() async {
-    return await Get.toNamed(RouteName.fitnessLevelHealthProfileScreen);
-  }
-  static Future<void> professionHealthProfileScreen() async {
-    return await Get.toNamed(RouteName.professionHealthProfileScreen);
-  }
+
   static Future<void> updateHealthProfileScreen() async {
     return await Get.toNamed(RouteName.updateHealthProfileScreen);
   }

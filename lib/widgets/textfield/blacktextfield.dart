@@ -42,6 +42,7 @@ class BlacktextField extends StatelessWidget {
     this.validators,
     this.suffixIconSow = false,
     this.isAstricShow = true,
+    this.suffixWidget,
   });
 
   final TextEditingController? controller;
@@ -76,6 +77,7 @@ class BlacktextField extends StatelessWidget {
   final borderRadius;
   final String? Function(String?)? validators;
   final bool? isAstricShow;
+  final Widget? suffixWidget;
 
   @override
   Widget build(BuildContext context) {
@@ -116,29 +118,33 @@ class BlacktextField extends StatelessWidget {
               decoration: InputDecoration(
                 alignLabelWithHint: true,
                 label: RichText(
-                      text: TextSpan(
-                        text: '$title',
-                        style: StyleUtility.ts14white400SoroFBF8FF
-                            .copyWith(fontSize: TextSizeUtility.textSize14.sp),
-                        children: [
-                          isAstricShow == false
-                              ? TextSpan(
-                                  text: '',
-                                )
-                              : TextSpan(
-                                  text: '*',
-                                  style: TextStyle(color: Colors.red),
-                                )
-                        ],
-                      ),
+                  text: TextSpan(
+                    text: '$title',
+                    style: StyleUtility.ts14white400SoroFBF8FF.copyWith(
+                      fontSize: TextSizeUtility.textSize14.sp,
                     ),
+                    children: [
+                      isAstricShow == false
+                          ? TextSpan(text: '')
+                          : TextSpan(
+                              text: '*',
+                              style: TextStyle(color: Colors.red),
+                            ),
+                    ],
+                  ),
+                ),
                 // "$title*" ?? "",
                 counterText: counterText,
                 contentPadding: EdgeInsets.only(
-                    left: 16.w, top: 12, bottom: 12, right: 8.w),
+                  left: 16.w,
+                  top: 12,
+                  bottom: 12,
+                  right: 8.w,
+                ),
                 filled: true,
                 fillColor: fillColor ?? Colors.transparent,
-                hintStyle: hintTextStyle ??
+                hintStyle:
+                    hintTextStyle ??
                     StyleUtility.hintTextStyle.copyWith(
                       color: ColorUtility.color999999,
                       fontSize: TextSizeUtility.textSize14.sp,
@@ -169,10 +175,10 @@ class BlacktextField extends StatelessWidget {
                 focusedBorder: OutlineInputBorder(
                   borderRadius: borderRadius ?? BorderRadius.circular(8.r),
                   borderSide: BorderSide(
-                      width: 1,
-                      color: focusedBorderColor ?? ColorUtility.colorEEEEEE
-                      // focused color
-                      ),
+                    width: 1,
+                    color: focusedBorderColor ?? ColorUtility.colorEEEEEE,
+                    // focused color
+                  ),
                 ),
                 focusedErrorBorder: OutlineInputBorder(
                   borderRadius: borderRadius ?? BorderRadius.circular(8.r),
@@ -188,59 +194,55 @@ class BlacktextField extends StatelessWidget {
                     color: ColorUtility.colorC80000,
                   ),
                 ),
-                errorStyle: StyleUtility.soraRegularC80000extStyle
-                    .copyWith(fontSize: 12.sp),
+                errorStyle: StyleUtility.soraRegularC80000extStyle.copyWith(
+                  fontSize: 12.sp,
+                ),
                 prefixIcon: (prefixIcon != null)
                     ? Padding(
                         padding: EdgeInsets.all(10),
-                        child: Image.asset(
-                          prefixIcon ?? "",
-                          height: 10,
-                        ))
+                        child: Image.asset(prefixIcon ?? "", height: 10),
+                      )
                     : null,
-                suffixIcon: suffixImage != null && suffixImage == 'password'
-                    ? passwordObscure == false
-                        ? SizedBox(
-                            height: 18.sp,
-                            child: InkWell(
-                              onTap: onTapObscure,
-                              child: Icon(
-                                Icons.visibility_outlined,
-                                color: ColorUtility.color737373,
-                                weight: 1.0,
-                              ),
-                            ),
-                          )
-                        : SizedBox(
-                            height: 18.sp,
-                            child: InkWell(
-                              onTap: onTapObscure,
-                              child: Icon(
-                                Icons.visibility_off_outlined,
-                                color: ColorUtility.color737373,
-                                weight: 1.0,
-                              ),
-                            ),
-                          )
-                    : suffixImage != null
-                        ? SizedBox(
-                            height: 25.sp,
-                            child: Container(
-                              padding: EdgeInsets.symmetric(vertical: 10),
-                              child: InkWell(
-                                onTap: onsuffixIconTap,
-                                child: Image.asset(
-                                  suffixImage!,
-                                ),
-                              ),
-                            ),
-                          )
-                        : suffixIconSow == true
-                            ? Icon(
-                                Icons.verified,
-                                color: Colors.green,
-                              )
-                            : null,
+                suffix: suffixWidget,
+                // suffixIcon: suffixImage != null && suffixImage == 'password'
+                //     ? passwordObscure == false
+                //           ? SizedBox(
+                //               height: 18.sp,
+                //               child: InkWell(
+                //                 onTap: onTapObscure,
+                //                 child: Icon(
+                //                   Icons.visibility_outlined,
+                //                   color: ColorUtility.color737373,
+                //                   weight: 1.0,
+                //                 ),
+                //               ),
+                //             )
+                //           : SizedBox(
+                //               height: 18.sp,
+                //               child: InkWell(
+                //                 onTap: onTapObscure,
+                //                 child: Icon(
+                //                   Icons.visibility_off_outlined,
+                //                   color: ColorUtility.color737373,
+                //                   weight: 1.0,
+                //                 ),
+                //               ),
+                //             )
+                //     : suffixImage != null
+                //     ? SizedBox(
+                //         height: 25.sp,
+                //         child: Container(
+                //           padding: EdgeInsets.symmetric(vertical: 10),
+                //           child: InkWell(
+                //             onTap: onsuffixIconTap,
+                //             child: Image.asset(suffixImage!),
+                //           ),
+                //         ),
+                //       )
+                //     : suffixIconSow == true
+                //     ? Icon(Icons.verified, color: Colors.green)
+                //     : null,
+                suffixIcon: _buildSuffixIcon(),
                 focusColor: Colors.white,
               ),
             ),
@@ -248,5 +250,46 @@ class BlacktextField extends StatelessWidget {
         ),
       ],
     );
+  }
+
+  Widget? _buildSuffixIcon() {
+    // Case 1: Password field with toggle
+    if (suffixImage == 'password') {
+      return SizedBox(
+        height: 18.sp,
+        child: InkWell(
+          onTap: onTapObscure,
+          child: Icon(
+            (passwordObscure ?? false)
+                ? Icons.visibility_off_outlined
+                : Icons.visibility_outlined,
+            color: ColorUtility.color737373,
+            weight: 1.0,
+          ),
+        ),
+      );
+    }
+
+    // Case 2: Custom image icon
+    if (suffixImage != null) {
+      return SizedBox(
+        height: 25.sp,
+        child: Padding(
+          padding: const EdgeInsets.symmetric(vertical: 10),
+          child: InkWell(
+            onTap: onsuffixIconTap,
+            child: Image.asset(suffixImage!),
+          ),
+        ),
+      );
+    }
+
+    // Case 3: Verified icon
+    if (suffixIconSow == true) {
+      return const Icon(Icons.verified, color: Colors.green);
+    }
+
+    // Case 4: No icon
+    return null;
   }
 }
