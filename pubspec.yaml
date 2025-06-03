@@ -113,6 +113,7 @@ dependencies:
   dotted_line: ^3.2.3
   flutter_picker_plus: ^1.5.1
   dropdown_textfield: ^1.2.0
+  percent_indicator: ^4.2.5
 
 
 

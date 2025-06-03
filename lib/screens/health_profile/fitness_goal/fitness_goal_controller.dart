@@ -2,6 +2,7 @@ import 'package:get/get.dart';
 import 'package:step_app/logger/app_logger.dart';
 import 'package:step_app/networking/api_service.dart';
 import 'package:step_app/networking/common_show_dialogs.dart';
+import 'package:step_app/routes/app_routes.dart';
 import 'package:step_app/screens/health_profile/health_profile_controller.dart';
 import 'package:step_app/screens/health_profile/health_profile_model/fitness_goal_model.dart';
 import 'package:step_app/screens/health_profile/health_profile_model/fitness_level_model.dart';
@@ -9,10 +10,6 @@ import 'package:step_app/screens/health_profile/health_profile_model/profession_
 import 'package:step_app/utilities/app_notifier.dart';
 
 class FitnessProfileController extends GetxController {
-  RxString dropdownGender = ''.obs;
-
-  final List<String> genderList = ["Male", "Female", "Other"];
-
   RxBool isLoading = false.obs;
   final HealthProfileController healthProfileController = Get.put(
     HealthProfileController(),
@@ -99,29 +96,33 @@ class FitnessProfileController extends GetxController {
 
   Future<void> sendAllData() async {
     final Map<String, dynamic> rawData = {
-      "gender": healthProfileController.selectGenderType.value?.id ?? 0,
+      "gender": healthProfileController.selectGenderType.value?.id,
       // 1,
-      "dob": healthProfileController.dobController.text.trim() ?? "",
+      "dob": healthProfileController.dobController.text.trim(),
       // "2001-11-02",
-      "weight": healthProfileController.weightController.text.trim() ?? "",
+      "weight": int.tryParse(
+        healthProfileController.weightController.text.trim(),
+      ),
       // "70",
-      "weight_unit": healthProfileController.selectWeightUnit.value?.id ?? 0,
+      "weight_unit": healthProfileController.selectWeightUnit.value?.id,
       //1
-      "height_feet": 6,
-      "height_inches": 0,
-      "fitness_goal": selectFitnessGoalType.value?.id ?? 0,
+      "height_feet": healthProfileController.selectedFeet.value,
+      "height_inches": healthProfileController.selectedInch.value,
+      "fitness_goal": selectFitnessGoalType.value?.id,
       //1
-      "fitness_level": selectFitnessLevelType.value?.id ?? 0,
-      "profession": selectProfessionType.value?.id ?? 0,
+      "fitness_level": selectFitnessLevelType.value?.id,
+      "profession": selectProfessionType.value?.id,
     };
     AppLogger.logD("Raw Data: $rawData");
+
     final Map res = await ApiService.healthProfileAPi(rawData);
 
     if (res["success"]) {
-      AppNotifier.showSuccessSnackBar(message: res["msg"]);
-      Get.back();
+      // AppNotifier.showSuccessSnackBar(message: res["msg"]);
+      Routes.bottomBarScreen();
     } else {
-      showdialogApiError(res["msg"]);
+      AppLogger.logD(res["msg"]);
+      Routes.bottomBarScreen();
     }
 
     isLoading.value = false;

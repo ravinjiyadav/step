@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
+import 'package:intl/intl.dart';
 import 'package:step_app/logger/app_logger.dart';
 import 'package:step_app/networking/api_service.dart';
 import 'package:step_app/screens/health_profile/health_profile_model/gender_health_profile_model.dart';
@@ -8,13 +9,36 @@ import 'package:step_app/screens/health_profile/health_profile_model/weight_unit
 class HealthProfileController extends GetxController {
   RxBool isLoading = false.obs;
 
+  var selectedHeight = ''.obs;
+  var selectedFeet = 0.obs;
+  var selectedInch = 0.obs;
+  var isHeightSelected = false.obs;
+
+  void updateHeight(String feet, String inch) {
+    selectedHeight.value = "$feet $inch";
+
+    final numericFeet = feet.replaceAll(RegExp(r'[^0-9]'), '');
+    final numericInch = inch.replaceAll(RegExp(r'[^0-9]'), '');
+
+    final feetValue = int.tryParse(numericFeet ?? '') ?? 0;
+    final inchValue = int.tryParse(numericInch ?? '') ?? 0;
+
+    isHeightSelected.value = true;
+    selectedFeet.value = feetValue;
+    selectedInch.value = inchValue;
+
+    AppLogger.logD("SelectedFeet: ${selectedFeet.value}");
+    AppLogger.logD("Selected Inch: ${selectedInch.value}");
+  }
+
   final TextEditingController dobController = TextEditingController();
   final TextEditingController weightController = TextEditingController();
+  final TextEditingController heightController = TextEditingController();
 
   //////////////Gender Api /////////////////////////////////////////
   Rx<GenderHealthModel> genderHealthModel = GenderHealthModel().obs;
-  RxList<Data> genderTypeList = <Data>[].obs;
-  Rx<Data?> selectGenderType = Rx<Data?>(null);
+  RxList<GenderData> genderTypeList = <GenderData>[].obs;
+  Rx<GenderData?> selectGenderType = Rx<GenderData?>(null);
 
   getGenderListApi() async {
     try {
@@ -24,8 +48,8 @@ class HealthProfileController extends GetxController {
 
       if (res["success"] == true) {
         final List dataList = res["data"] ?? [];
-        final List<Data> extractedList = dataList
-            .map((e) => Data.fromJson(e))
+        final List<GenderData> extractedList = dataList
+            .map((e) => GenderData.fromJson(e))
             .toList();
         genderTypeList.assignAll(extractedList);
       } else {
@@ -74,9 +98,10 @@ class HealthProfileController extends GetxController {
       lastDate: DateTime.now(),
     );
     if (picked != null) {
-      dobController.text = "${picked.day}/${picked.month}/${picked.year}";
-      // Update the dobController with the selected date in the desired format
-      dobController.text = "${picked.year}-${picked.month}-${picked.day}";
+      String selectedDate = DateFormat("yyyy-MM-dd").format(picked);
+
+      dobController.text = selectedDate;
+      AppLogger.logD("Selected date: ${dobController.text}");
     }
   }
 }

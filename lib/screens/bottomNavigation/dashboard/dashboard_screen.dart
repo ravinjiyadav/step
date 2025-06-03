@@ -281,8 +281,10 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
 import 'package:provider/provider.dart';
 import 'package:step_app/helper/database_helper.dart';
+import 'package:step_app/logger/app_logger.dart';
 import 'package:step_app/screens/bottomNavigation/common_header/common_menu_header.dart';
 import 'package:step_app/screens/bottomNavigation/dashboard/dashboard_screen_provider.dart';
+import 'package:step_app/screens/bottomNavigation/dashboard/widgets/dashboard_profile_percent_widget.dart';
 import 'package:step_app/screens/bottomNavigation/dashboard/widgets/hello_user_widget.dart';
 import 'package:step_app/screens/bottomNavigation/dashboard/widgets/horizontal_progress_widget.dart';
 import 'package:step_app/screens/bottomNavigation/dashboard/widgets/step_progress_widget.dart';
@@ -291,7 +293,6 @@ import 'package:step_app/screens/drawer_menu/edit_profile/edit_profile_controlle
 import 'package:step_app/user_controller/user_controller.dart';
 import 'package:step_app/utilities/app_notifier.dart';
 import 'package:step_app/utilities/app_strings.dart';
-import 'package:step_app/utilities/color_utility.dart';
 import 'package:step_app/utilities/common_alert_dialog.dart';
 import 'package:step_app/utilities/common_method.dart';
 import 'package:step_app/utilities/const_funtions.dart';
@@ -315,6 +316,7 @@ class DashBoardScreen extends StatefulWidget {
 
 class _DashBoardScreenState extends State<DashBoardScreen> {
   final dbHelper = DatabaseHelper();
+  final DashboardController controller = Get.find();
 
   @override
   void initState() {
@@ -324,6 +326,10 @@ class _DashBoardScreenState extends State<DashBoardScreen> {
     context.read<DashBoardScreenProvider>().getTotalStepFromDb();
     context.read<DashBoardScreenProvider>().getDeviceName();
     dashBoardScreenProviderGlobal = context.read<DashBoardScreenProvider>();
+    controller.getProfilePercent();
+    AppLogger.logD(
+      "HealthData ${controller.percentModel.value.data ?? 0}",
+    );
   }
 
   final EditProfileController editProfileController = Get.find();
@@ -333,151 +339,166 @@ class _DashBoardScreenState extends State<DashBoardScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-        // backgroundColor: ColorUtility.color0E0E0F,
-        body: SizedBox(
-            width: getWidth(),
-            height: getHeight(),
-            child: SafeArea(
-              child: Column(
-                children: [
-                  SizedBox(height: 5.h),
-                  Padding(
-                    padding: EdgeInsets.only(left: 16.w, right: 16.w),
-                    child: CommonMenuHeader(),
-                  ),
-                  Expanded(
-                    child: Consumer<DashBoardScreenProvider>(
-                        builder: (context, provider, child) {
-                      return provider.isLoading == true
-                          ? Center(
-                              child: circleProgressIndCustom(),
-                            )
-                          : (provider.dashboardDataModel?.data?.isBlank ?? true)
-                              ? noDataFound(text: 'No Data Found')
-                              : Stack(
+      // backgroundColor: ColorUtility.color0E0E0F,
+      body: SizedBox(
+        width: getWidth(),
+        height: getHeight(),
+        child: SafeArea(
+          child: Column(
+            children: [
+              SizedBox(height: 5.h),
+              Padding(
+                padding: EdgeInsets.only(left: 16.w, right: 16.w),
+                child: CommonMenuHeader(),
+              ),
+              Expanded(
+                child: Consumer<DashBoardScreenProvider>(
+                  builder: (context, provider, child) {
+                    return provider.isLoading == true
+                        ? Center(child: circleProgressIndCustom())
+                        : (provider.dashboardDataModel?.data?.isBlank ?? true)
+                        ? noDataFound(text: 'No Data Found')
+                        : Stack(
+                            children: [
+                              FooterGifWidget(),
+                              SingleChildScrollView(
+                                child: Column(
                                   children: [
-                                    FooterGifWidget(),
-                                    SingleChildScrollView(
-                                      child: Column(
-                                        children: [
-                                          HelloUserWidget(
-                                            editProfileController:
-                                                editProfileController,
-                                          ),
-                                          StepProgressWidget(provider),
-                                          SizedBox(
-                                            height: 10.h,
-                                          ),
-                                          Text(
-                                            CommonMethod.getDate(
-                                                DateTime.now()),
-                                            style: StyleUtility
-                                                .soraRegularFFFFFTextStyle
-                                                .copyWith(
-                                                    fontSize: TextSizeUtility
-                                                        .textSize10.sp),
-                                          ),
-                                          TimerWidget(provider),
-                                          SizedBox(
-                                            height: 34.h,
-                                          ),
-                                          HorizontalProgressWidget(
-                                            provider: provider,
-                                          ),
-                                          SizedBox(
-                                            height: 18.h,
-                                          ),
-                                          provider.isWalking == false &&
-                                                  provider.startButtonShow ==
-                                                      true
-                                              ? Padding(
-                                                  padding: EdgeInsets.only(
-                                                      left: 16.w, right: 16.w),
-                                                  child: CustomButton(
-                                                      onTap: () async {
-                                                        Preference
-                                                            .set10KStepSync(
-                                                                false);
-                                                        startWalkConfirm(onYes:
-                                                            (value) async {
-                                                          if (provider
-                                                                  .getTotalWalKedTime() <
-                                                              provider
-                                                                  .totalWalkMinuteForUserAdminSide) {
-                                                            // for 6 hour
-
-                                                            if (await provider
-                                                                    .checkPermission() ==
-                                                                true) {
-                                                              provider
-                                                                  .initPlatformState();
-
-                                                              CommonMethod
-                                                                  .showLoadingDialog(
-                                                                      context);
-
-                                                              provider.onStartButtonClick(
-                                                                  onSuccess:
-                                                                      (msg) async {
-                                                                Navigator.pop(
-                                                                    context);
-
-                                                                // printDebugCustom(
-                                                                //     "Total step when call ${provider.totalSteps}");
-
-                                                                //Already add in provider
-                                                              }, onFailure:
-                                                                      (msg) {
-                                                                Navigator.pop(
-                                                                    context);
-                                                              });
-                                                            } else {
-                                                              AppNotifier.showErrorSnackBar(
-                                                                  message:
-                                                                      AppStrings
-                                                                          .toastGoToYourAppSettingandAllowPhysicalActivityPermissionToStartWalk);
-                                                              // showToast(
-                                                              //     "Go to Your App Setting and allow physical activity permission to start walk.");
-                                                            }
-
-                                                            setState(() {});
-                                                          } else {
-                                                            AppNotifier.showErrorSnackBar(
-                                                                message: AppStrings
-                                                                    .toastNowYouCantBegintheWalktheTimeisOverforToday);
-                                                            // showToast(
-                                                            //     "Now, you can't begin the walk; the time is over for today.");
-                                                          }
-                                                        });
-                                                      },
-                                                      buttonText: AppStrings
-                                                          .buttonStart),
-                                                )
-                                              : const SizedBox(),
-                                          SizedBox(
-                                            //  height: 54.h,
-                                            height: 20.h,
-                                          ),
-                                        ],
+                                    HelloUserWidget(
+                                      editProfileController:
+                                          editProfileController,
+                                    ),
+                                    Obx(
+                                      () => DashboarProfilePercentWidget(
+                                        controller: controller,
+                                        percentData:
+                                            controller
+                                                .percentModel
+                                                .value
+                                                .data
+                                                ?.healthProfilePercentage ??
+                                            0,
                                       ),
                                     ),
+                                    StepProgressWidget(provider),
+                                    SizedBox(height: 10.h),
+                                    Text(
+                                      CommonMethod.getDate(DateTime.now()),
+                                      style: StyleUtility
+                                          .soraRegularFFFFFTextStyle
+                                          .copyWith(
+                                            fontSize:
+                                                TextSizeUtility.textSize10.sp,
+                                          ),
+                                    ),
+                                    TimerWidget(provider),
+                                    SizedBox(height: 34.h),
+                                    HorizontalProgressWidget(
+                                      provider: provider,
+                                    ),
+                                    SizedBox(height: 18.h),
+                                    provider.isWalking == false &&
+                                            provider.startButtonShow == true
+                                        ? Padding(
+                                            padding: EdgeInsets.only(
+                                              left: 16.w,
+                                              right: 16.w,
+                                            ),
+                                            child: CustomButton(
+                                              onTap: () async {
+                                                Preference.set10KStepSync(
+                                                  false,
+                                                );
+                                                startWalkConfirm(
+                                                  onYes: (value) async {
+                                                    if (provider
+                                                            .getTotalWalKedTime() <
+                                                        provider
+                                                            .totalWalkMinuteForUserAdminSide) {
+                                                      // for 6 hour
+
+                                                      if (await provider
+                                                              .checkPermission() ==
+                                                          true) {
+                                                        provider
+                                                            .initPlatformState();
+
+                                                        CommonMethod.showLoadingDialog(
+                                                          context,
+                                                        );
+
+                                                        provider.onStartButtonClick(
+                                                          onSuccess: (msg) async {
+                                                            Navigator.pop(
+                                                              context,
+                                                            );
+
+                                                            // printDebugCustom(
+                                                            //     "Total step when call ${provider.totalSteps}");
+
+                                                            //Already add in provider
+                                                          },
+                                                          onFailure: (msg) {
+                                                            Navigator.pop(
+                                                              context,
+                                                            );
+                                                          },
+                                                        );
+                                                      } else {
+                                                        AppNotifier.showErrorSnackBar(
+                                                          message: AppStrings
+                                                              .toastGoToYourAppSettingandAllowPhysicalActivityPermissionToStartWalk,
+                                                        );
+                                                        // showToast(
+                                                        //     "Go to Your App Setting and allow physical activity permission to start walk.");
+                                                      }
+
+                                                      setState(() {});
+                                                    } else {
+                                                      AppNotifier.showErrorSnackBar(
+                                                        message: AppStrings
+                                                            .toastNowYouCantBegintheWalktheTimeisOverforToday,
+                                                      );
+                                                      // showToast(
+                                                      //     "Now, you can't begin the walk; the time is over for today.");
+                                                    }
+                                                  },
+                                                );
+                                              },
+                                              buttonText:
+                                                  AppStrings.buttonStart,
+                                            ),
+                                          )
+                                        : const SizedBox(),
+                                    SizedBox(
+                                      //  height: 54.h,
+                                      height: 20.h,
+                                    ),
                                   ],
-                                );
-                    }),
-                  ),
-                ],
+                                ),
+                              ),
+                            ],
+                          );
+                  },
+                ),
               ),
-            )));
+            ],
+          ),
+        ),
+      ),
+    );
   }
 
   Future<void> startWalkConfirm({required ValueChanged<String> onYes}) async {
     await CommonAlertDialog.showDialogCommonWithBoolValue(
-        "Are you ready to start your walk?",
-        AppStrings.buttonYes,
-        AppStrings.buttonNo, () {
-      Navigator.pop(context);
-      onYes.call("");
-    });
+      "Are you ready to start your walk?",
+      AppStrings.buttonYes,
+      AppStrings.buttonNo,
+      () {
+        Navigator.pop(context);
+        onYes.call("");
+      },
+    );
 
     // showDialog(
     //   context: Get.context!,

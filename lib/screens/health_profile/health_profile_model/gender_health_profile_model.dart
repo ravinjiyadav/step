@@ -3,7 +3,7 @@ class GenderHealthModel {
   int? status;
   String? msg;
   int? epoch;
-  List<Data>? data;
+  List<GenderData>? data;
 
   GenderHealthModel(
       {this.success, this.status, this.msg, this.epoch, this.data});
@@ -14,9 +14,9 @@ class GenderHealthModel {
     msg = json['msg'];
     epoch = json['epoch'];
     if (json['data'] != null) {
-      data = <Data>[];
+      data = <GenderData>[];
       json['data'].forEach((v) {
-        data!.add(new Data.fromJson(v));
+        data!.add(new GenderData.fromJson(v));
       });
     }
   }
@@ -34,13 +34,13 @@ class GenderHealthModel {
   }
 }
 
-class Data {
+class GenderData {
   int? id;
   String? gender;
 
-  Data({this.id, this.gender});
+  GenderData({this.id, this.gender});
 
-  Data.fromJson(Map<String, dynamic> json) {
+  GenderData.fromJson(Map<String, dynamic> json) {
     id = json['id'];
     gender = json['gender'];
   }
@@ -51,4 +51,15 @@ class Data {
     data['gender'] = this.gender;
     return data;
   }
+
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      other is GenderData && runtimeType == other.runtimeType && id == other.id;
+
+  @override
+  int get hashCode => id.hashCode;
+
+  @override
+  String toString() => gender ?? '';
 }

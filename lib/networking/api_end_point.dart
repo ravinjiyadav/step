@@ -135,4 +135,6 @@ class ApiEndPoint {
   static const fitnessLevelsAPi = "/v3/fitnessLevels";
   static const professionsAPi = "/v3/professions";
   static const healthProfileAPi = "/v3/healthProfile";
+  static const profilePercentAPi = "/v3/profilePercent";
+
 }

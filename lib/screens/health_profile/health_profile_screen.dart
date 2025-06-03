@@ -1,5 +1,5 @@
+import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter_picker_plus/picker.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
 import 'package:step_app/logger/app_logger.dart';
@@ -33,44 +33,69 @@ class _HealthProfileScreenState extends State<HealthProfileScreen> {
 
   String selectedHeight = 'Select Height';
 
-  final int minFeet = 4;
-  final int maxFeet = 7;
-
-  List<String> get feetList =>
-      List.generate(maxFeet - minFeet + 1, (i) => '${minFeet + i}ft');
-  List<String> inchList = List.generate(12, (i) => '${i}in');
-
-  void showHeightPicker() {
-    Picker(
-      containerColor: Colors.black,
-      adapter: PickerDataAdapter<String>(
-        pickerData: [feetList, inchList],
-        isArray: true,
-      ),
-      selecteds: [1, 2], // 5ft 2in by default
-      hideHeader: true,
+ 
+  void showHeightPicker(BuildContext context) {
+    showModalBottomSheet(
+      context: context,
       backgroundColor: Colors.black,
-      itemExtent: 42,
-      height: 200,
-      textStyle: TextStyle(color: Colors.white70, fontSize: 18),
-      selectedTextStyle: TextStyle(
-        color: Colors.white,
-        fontSize: 20,
-        fontWeight: FontWeight.bold,
-      ),
-      cancelText: '',
-      confirmText: '',
-      onConfirm: (Picker picker, List<int> selected) {
-        setState(() {
-          selectedHeight = '${feetList[selected[0]]} ${inchList[selected[1]]}';
-        });
+      builder: (context) {
+        String selectedFeet = '4ft';
+        String selectedInch = '0inch';
+
+        return Container(
+          height: 250,
+          child: Row(
+            mainAxisAlignment: MainAxisAlignment.center,
+            children: [
+              // Feet Picker
+              Expanded(
+                child: CupertinoPicker(
+                  scrollController: FixedExtentScrollController(initialItem: 0),
+                  backgroundColor: Colors.black,
+                  itemExtent: 32,
+                  onSelectedItemChanged: (int index) {
+                    selectedFeet = '${index + 4}ft';
+                    controller.updateHeight(selectedFeet, selectedInch);
+                  },
+                  children: List.generate(
+                    4,
+                    (index) => Text(
+                      '${index + 4}ft',
+                      style: TextStyle(color: Colors.white),
+                    ),
+                  ),
+                ),
+              ),
+              // Inch Picker
+              Expanded(
+                child: CupertinoPicker(
+                  scrollController: FixedExtentScrollController(initialItem: 0),
+                  backgroundColor: Colors.black,
+                  itemExtent: 32,
+                  onSelectedItemChanged: (int index) {
+                    selectedInch = '$index${index == 1 ? 'inch' : 'inches'}';
+                    controller.updateHeight(selectedFeet, selectedInch);
+                  },
+                  children: List.generate(
+                    12,
+                    (index) => Text(
+                      '$index${index == 1 ? 'inch' : 'inches'}',
+                      style: TextStyle(color: Colors.white),
+                    ),
+                  ),
+                ),
+              ),
+            ],
+          ),
+        );
       },
-    ).showDialog(context);
+    );
   }
 
   @override
   Widget build(BuildContext context) {
     return Scaffold(
+      backgroundColor: Colors.black,
       appBar: appbarOnlyTitleCenterBackgroundColorBlack(
         "Health Profile Setup",
         isBackBtnShow: true,
@@ -98,31 +123,17 @@ class _HealthProfileScreenState extends State<HealthProfileScreen> {
                             labelShow: true,
                             label: 'Gender',
                             hintText: 'Select Gender',
-                            // value: controller.dropdownGender,
-                            //  value: controller.selectGenderType,
-                            //     onChanged: (Object? newValue) {
-                            //       controller.selectGenderType.value = newValue as GenderHealthModel;
-                            //       // controller.fitnessGoals.forEach((goal) {
-                            //       //   AppLogger.logD('Selected goal: $goal');
-                            //       // });
-                            //     },
-                            //     items: controller.genderList
-                            //         .map((String value) => DropdownMenuItem<String>(
-                            //               value: value,
-                            //               child: Text(value),
-                            //             ))
-                            //         .toList(),
                             value: controller.selectGenderType,
-                            onChanged: (Object? newValue) {
+                            onChanged: (newValue) {
                               controller.selectGenderType.value =
-                                  newValue as Data;
+                                  newValue ;
                               AppLogger.logD(
                                 'Selected gender: ${newValue.gender}',
                               );
                             },
                             items: controller.genderTypeList
                                 .map(
-                                  (Data value) => DropdownMenuItem<Data>(
+                                  (GenderData value) => DropdownMenuItem<GenderData>(
                                     value: value,
                                     child: Text(value.gender ?? ''),
                                   ),
@@ -134,7 +145,6 @@ class _HealthProfileScreenState extends State<HealthProfileScreen> {
                             title: "Date of Birth",
                             controller: controller.dobController,
                             hintText: "DOB",
-                            // suffixImage: ,
                             suffixWidget: InkWell(
                               onTap: () {
                                 controller.selectDate(context);
@@ -145,8 +155,6 @@ class _HealthProfileScreenState extends State<HealthProfileScreen> {
                                 size: 20.sp,
                               ),
                             ),
-
-                            // validators: validateEmail,
                           ),
                           SizedBox(height: 20.h),
                           Row(
@@ -155,7 +163,7 @@ class _HealthProfileScreenState extends State<HealthProfileScreen> {
                                 child: BlacktextField(
                                   controller: controller.weightController,
                                   textInputType: TextInputType.number,
-                                  title: "Weight (In Kg )",
+                                  title: "Weight",
                                   hintText: 'Weight',
                                 ),
                               ),
@@ -165,17 +173,17 @@ class _HealthProfileScreenState extends State<HealthProfileScreen> {
                                 child: CustomDropDownField(
                                   value: controller.selectWeightUnit,
                                   onChanged: (newValue) {
-                                    selectedHeight = newValue.toString();
+                                    controller.selectWeightUnit.value =
+                                        newValue!;
                                     // controller.selectWeightUnit.value =
                                     //     newValue!;
-                                    // AppLogger.logD(
-                                    //   'Selected weight unit: ${newValue.unit}',
-                                    // );
+                                    AppLogger.logD(
+                                      'Selected weight unit: ${newValue.unit}',
+                                    );
                                     // controller.weightUnitList.forEach((goal) {
                                     //   AppLogger.logD('Selected goal: $goal');
                                     // });
                                   },
-
                                   items: controller.weightUnitList
                                       .map(
                                         (WeightUnitsData value) =>
@@ -192,99 +200,36 @@ class _HealthProfileScreenState extends State<HealthProfileScreen> {
                             ],
                           ),
                           SizedBox(height: 20.h),
-                          CustomDropDownField(
-                            labelShow: true,
-                            label: 'Height',
-                            hintText: 'Select Height',
-                            onTap: showHeightPicker,
-                            value: controller.selectWeightUnit,
-                            onChanged: (Object? newValue) {
-                              controller.selectWeightUnit.value =
-                                  newValue! as WeightUnitsData?;
-                              // controller.fitnessGoals.forEach((goal) {
-                              //   AppLogger.logD('Selected goal: $goal');
-                              // });
-                            },
-                            items: controller.weightUnitList
-                                .map(
-                                  (WeightUnitsData value) =>
-                                      DropdownMenuItem<WeightUnitsData>(
-                                        value: value,
-                                        child: Text(
-                                          value.unit!.capitalize ?? '',
-                                        ),
-                                      ),
-                                )
-                                .toList(),
+
+                          Obx(
+                            () => TextFormField(
+                              controller: TextEditingController(
+                                text: controller.isHeightSelected.value
+                                    ? controller.selectedHeight.value
+                                    : '',
+                              ),
+                              readOnly: true,
+                              style: TextStyle(color: Colors.white),
+                              onTap: () => showHeightPicker(context),
+                              decoration: InputDecoration(
+                                hintText: 'Select Height',
+                                hintStyle: TextStyle(color: Colors.white60),
+                                labelText: controller.isHeightSelected.value
+                                    ? 'Height'
+                                    : null,
+                                labelStyle: TextStyle(color: Colors.white),
+                                enabledBorder: OutlineInputBorder(
+                                  borderRadius: BorderRadius.circular(8.r),
+                                  borderSide: BorderSide(color: Colors.white),
+                                ),
+                                focusedBorder: OutlineInputBorder(
+                                  borderRadius: BorderRadius.circular(8.r),
+                                  borderSide: BorderSide(color: Colors.white),
+                                ),
+                              ),
+                            ),
                           ),
                           Spacer(),
-
-                          // Center(
-                          //   child: Column(
-                          //     mainAxisSize: MainAxisSize.min,
-                          //     children: [
-                          //       /// Label
-                          //       Align(
-                          //         alignment: Alignment.centerLeft,
-                          //         child: RichText(
-                          //           text: TextSpan(
-                          //             text: 'Height ',
-                          //             style: TextStyle(
-                          //               color: Colors.white,
-                          //               fontSize: 14,
-                          //             ),
-                          //             children: [
-                          //               TextSpan(
-                          //                 text: '*',
-                          //                 style: TextStyle(
-                          //                   color: Colors.red,
-                          //                   fontSize: 14,
-                          //                 ),
-                          //               ),
-                          //             ],
-                          //           ),
-                          //         ),
-                          //       ),
-                          //       SizedBox(height: 8),
-
-                          /// Fake Dropdown
-                          // GestureDetector(
-                          //   onTap: showHeightPicker,
-                          //   child: Container(
-                          //     height: 48,
-                          //     padding: EdgeInsets.symmetric(
-                          //       horizontal: 12,
-                          //     ),
-                          //     decoration: BoxDecoration(
-                          //       color: Colors.transparent,
-                          //       borderRadius: BorderRadius.circular(6),
-                          //       border: Border.all(
-                          //         color: Colors.white24,
-                          //       ),
-                          //     ),
-                          //     child: Row(
-                          //       mainAxisAlignment:
-                          //           MainAxisAlignment.spaceBetween,
-                          //       children: [
-                          //         Text(
-                          //           selectedHeight,
-                          //           style: TextStyle(
-                          //             color:
-                          //                 selectedHeight ==
-                          //                     'Select Height'
-                          //                 ? Colors.white38
-                          //                 : Colors.white,
-                          //             fontSize: 16,
-                          //           ),
-                          //         ),
-                          //         Icon(
-                          //           Icons.arrow_drop_down,
-                          //           color: Colors.white,
-                          //         ),
-                          //       ],
-                          //     ),
-                          //   ),
-                          // ),
                           CustomButton(
                             buttonText: "Next",
                             height: 44.h,
@@ -292,9 +237,6 @@ class _HealthProfileScreenState extends State<HealthProfileScreen> {
                               Routes.fitnessGoalHealthProfileScreen();
                             },
                           ),
-                          //     ],
-                          //   ),
-                          // ),
                         ],
                       ),
               ),
@@ -305,3 +247,4 @@ class _HealthProfileScreenState extends State<HealthProfileScreen> {
     );
   }
 }
+

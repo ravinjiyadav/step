@@ -755,4 +755,7 @@ class DashBoardScreenProvider extends ChangeNotifier {
 
     AppLogger.logD("Clear dashboard data");
   }
+
+
+
 }

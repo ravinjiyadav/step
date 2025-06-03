@@ -10,7 +10,6 @@ import 'package:step_app/screens/bottomNavigation/dashboard/model/verify_user_ti
 import 'package:step_app/screens/drawer_menu/drawer_menu_screen/check_free_user_model.dart';
 import 'package:step_app/screens/drawer_menu/community_reward/business_expiry/business_model.dart';
 import 'package:step_app/screens/drawer_menu/reward%20level/loyalty_program_detail/loyalty_program_detail_model.dart';
-import 'package:step_app/screens/health_profile/health_profile_model/gender_health_profile_model.dart';
 import 'package:step_app/user_controller/user_controller.dart';
 import 'package:step_app/utilities/enum.dart';
 import 'api_end_point.dart';
@@ -543,9 +542,19 @@ class ApiService {
     return await ApiService.getRequest(path);
   }
 
+  static Future<dynamic> profilePercentAPi() async {
+    String path = ApiEndPoint.profilePercentAPi;
+    return await ApiService.getRequest(path);
+  }
+
   static Future<dynamic> healthProfileAPi(Map<String, dynamic> data) async {
     String path = ApiEndPoint.healthProfileAPi;
     return await ApiService.putRequest(path, perms: jsonEncode(data));
+  }
+
+  static Future<dynamic> getHealthProfileAPi() async {
+    String path = ApiEndPoint.healthProfileAPi;
+    return await ApiService.getRequest(path);
   }
 }
 

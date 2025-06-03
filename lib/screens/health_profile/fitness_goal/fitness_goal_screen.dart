@@ -1,8 +1,10 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
+import 'package:step_app/logger/app_logger.dart';
 import 'package:step_app/routes/app_routes.dart';
 import 'package:step_app/screens/health_profile/fitness_goal/fitness_goal_controller.dart';
+import 'package:step_app/screens/health_profile/health_profile_controller.dart';
 import 'package:step_app/screens/health_profile/widgets/progress_bar_widget.dart';
 import 'package:step_app/widgets/appbars/common_appbar.dart';
 import 'package:step_app/widgets/buttons/custom_button.dart';
@@ -19,10 +21,27 @@ class FitnessGoalProfileScreen extends StatefulWidget {
 
 class _FitnessGoalProfileScreenState extends State<FitnessGoalProfileScreen> {
   final FitnessProfileController controller = Get.find();
+  final HealthProfileController healthProfileController = Get.put(
+    HealthProfileController(),
+  );
   @override
   void initState() {
     super.initState();
-
+    // AppLogger.logD(
+    //   "healthProfileController.selectedFeet.value${healthProfileController.selectedFeet.value ?? null}",
+    // );
+    // AppLogger.logD(
+    //   "healthProfileController.selectedFeet.value ${healthProfileController.selectedInch.value ?? null}",
+    // );
+    // AppLogger.logD(
+    //   "healthProfileController.gender ${healthProfileController.selectGenderType.value ?? null}",
+    // );
+    // AppLogger.logD(
+    //   "healthProfileController.WeightUnit.value ${healthProfileController.selectWeightUnit.value ?? null}",
+    // );
+    // AppLogger.logD(
+    //   "healthProfileController.weight.value ${healthProfileController.weightController.text ?? null}",
+    // );
     controller.getFitnessGoalListApi();
     controller.getFitnessLevelListApi();
     controller.getProfessionListApi();
@@ -128,8 +147,8 @@ class _FitnessGoalProfileScreenState extends State<FitnessGoalProfileScreen> {
                                 CustomButton(
                                   buttonText: "Submit",
                                   height: 44.h,
-                                  onTap: () {
-                                    controller.sendAllData();
+                                  onTap: () async {
+                                    await controller.sendAllData();
                                     // Routes.bottomBarScreen();
                                   },
                                 ),
