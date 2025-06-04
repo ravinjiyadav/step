@@ -3,6 +3,7 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
 import 'package:step_app/routes/app_routes.dart';
 import 'package:step_app/screens/auth/warning_screen/warning_message_controller.dart';
+import 'package:step_app/user_controller/user_controller.dart';
 import 'package:step_app/utilities/common_method.dart';
 import 'package:step_app/utilities/const_funtions.dart';
 import 'package:step_app/utilities/image_utility.dart';
@@ -105,7 +106,9 @@ class _WarningMessageScreenState extends State<WarningMessageScreen> {
                                   CustomButton(
                                       onTap: () {
                                         // Routes.bottomBarScreen();
-                                        Routes.healthProfileScreen();
+                                        final UserController userController = Get.put(UserController());
+                                        userController.afterLoginShowHealth();
+                                        // Routes.healthProfileScreen();
                                       },
                                       buttonText: "Continue")
                                 ])),

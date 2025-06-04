@@ -130,6 +130,7 @@ class _UpdateHealthProfileScreenState extends State<UpdateHealthProfileScreen> {
                           SizedBox(height: 20.h),
                           BlacktextField(
                             title: "Date of Birth",
+                            isAstricShow: false,
                             controller: controller.dobController,
                             hintText: "DOB",
                             suffixWidget: InkWell(
@@ -152,6 +153,7 @@ class _UpdateHealthProfileScreenState extends State<UpdateHealthProfileScreen> {
                                   textInputType: TextInputType.number,
                                   title: "Weight",
                                   hintText: 'Weight',
+                                  isAstricShow: false,
                                 ),
                               ),
                               SizedBox(width: 20.w),
@@ -179,11 +181,14 @@ class _UpdateHealthProfileScreenState extends State<UpdateHealthProfileScreen> {
                             ],
                           ),
                           SizedBox(height: 20.h),
-
                           Obx(
                             () => TextFormField(
                               controller: TextEditingController(
-                                text: controller.isHeightSelected.value
+                                text:
+                                    (controller.selectedFeet.value != null) &&
+                                        (controller.selectedInch.value != null)
+                                    ? '${controller.selectedFeet.value}ft ${controller.selectedInch.value}inches'
+                                    : controller.isHeightSelected.value
                                     ? controller.selectedHeight.value
                                     : '',
                               ),
@@ -193,9 +198,10 @@ class _UpdateHealthProfileScreenState extends State<UpdateHealthProfileScreen> {
                               decoration: InputDecoration(
                                 hintText: 'Select Height',
                                 hintStyle: TextStyle(color: Colors.white60),
-                                labelText: controller.isHeightSelected.value
-                                    ? 'Height'
-                                    : null,
+                                labelText: 'Height',
+                                // controller.isHeightSelected.value
+                                //     ? 'Height'
+                                //     : null,
                                 labelStyle: TextStyle(color: Colors.white),
                                 enabledBorder: OutlineInputBorder(
                                   borderRadius: BorderRadius.circular(8.r),

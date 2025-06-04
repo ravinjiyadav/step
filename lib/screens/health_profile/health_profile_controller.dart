@@ -10,8 +10,8 @@ class HealthProfileController extends GetxController {
   RxBool isLoading = false.obs;
 
   var selectedHeight = ''.obs;
-  var selectedFeet = 0.obs;
-  var selectedInch = 0.obs;
+  int? selectedFeet;
+  int? selectedInch;
   var isHeightSelected = false.obs;
 
   void updateHeight(String feet, String inch) {
@@ -24,11 +24,11 @@ class HealthProfileController extends GetxController {
     final inchValue = int.tryParse(numericInch ?? '') ?? 0;
 
     isHeightSelected.value = true;
-    selectedFeet.value = feetValue;
-    selectedInch.value = inchValue;
+    selectedFeet = feetValue;
+    selectedInch = inchValue;
 
-    AppLogger.logD("SelectedFeet: ${selectedFeet.value}");
-    AppLogger.logD("Selected Inch: ${selectedInch.value}");
+    AppLogger.logD("SelectedFeet: ${selectedFeet}");
+    AppLogger.logD("Selected Inch: ${selectedInch}");
   }
 
   final TextEditingController dobController = TextEditingController();

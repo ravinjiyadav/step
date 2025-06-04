@@ -4,7 +4,6 @@ import 'package:get/get.dart';
 import 'package:step_app/utilities/app_strings.dart';
 import 'package:step_app/widgets/textfield/blacktextfield.dart';
 import '../../../../utilities/style_utility.dart';
-import '../../../widgets/textfield/textfield.dart';
 import '../../../../widgets/buttons/custom_button.dart';
 import '../../../../widgets/textfield/validations_field.dart';
 import 'change_password_controller.dart';

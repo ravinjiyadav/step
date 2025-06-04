@@ -369,15 +369,22 @@ class _DashBoardScreenState extends State<DashBoardScreen> {
                                           editProfileController,
                                     ),
                                     Obx(
-                                      () => DashboarProfilePercentWidget(
-                                        controller: controller,
-                                        percentData:
-                                            controller
-                                                .percentModel
-                                                .value
-                                                .healthProfilePercentage ??
-                                            0,
-                                      ),
+                                      () =>
+                                          controller
+                                                  .percentModel
+                                                  .value
+                                                  .isShow ==
+                                              true
+                                          ? DashboarProfilePercentWidget(
+                                              controller: controller,
+                                              percentData:
+                                                  controller
+                                                      .percentModel
+                                                      .value
+                                                      .healthProfilePercentage ??
+                                                  0,
+                                            )
+                                          : Container(),
                                     ),
                                     StepProgressWidget(provider),
                                     SizedBox(height: 10.h),

@@ -22,9 +22,11 @@ class LoginController extends GetxController {
   GlobalKey<FormState> formKey = GlobalKey();
 
   TextEditingController emailController = TextEditingController(
-      text: kDebugMode ? "mahima@espsofttech.org" : "");
-  TextEditingController passwordController =
-      TextEditingController(text: kDebugMode ? "Espsoft123#" : "");
+    text: kDebugMode ? "mahima@espsofttech.org" : "",
+  );
+  TextEditingController passwordController = TextEditingController(
+    text: kDebugMode ? "Mahima123#" : "",
+  );
   bool obscureTextPass = true;
 
   String deviceName = "";
@@ -93,7 +95,7 @@ class LoginController extends GetxController {
         return;
       }
       Routes.bottomBarScreen();
-      // Routes.healthProfileScreen();
+
       // CommonMethod.showSuccessToast(msg: res["msg"] ?? "");
       resetVariable();
     } else {
@@ -136,8 +138,9 @@ class LoginController extends GetxController {
 
     isLoadingMeta.value = true;
     final CryptoController cryptoPaymentController = Get.find();
-    String? metamaskAddress =
-        await cryptoPaymentController.metamaskConnect(isLoadingMeta);
+    String? metamaskAddress = await cryptoPaymentController.metamaskConnect(
+      isLoadingMeta,
+    );
 
     if (metamaskAddress == null) {
       // CommonMethod.showSuccessToast(msg: "Please Re-connect", isSuccess: false);
@@ -146,8 +149,10 @@ class LoginController extends GetxController {
       return;
     }
 
-    String encryptedHash =
-        encryptAESCryptoJS(metamaskAddress, ApiEndPoint.encryptHashKey);
+    String encryptedHash = encryptAESCryptoJS(
+      metamaskAddress,
+      ApiEndPoint.encryptHashKey,
+    );
 
     isLoadingMeta.value = true;
     final Map<String, dynamic> rawData = {
@@ -191,8 +196,9 @@ class LoginController extends GetxController {
 
       // CommonMethod.showSuccessToast(msg: "Successfully logged in");
       AppNotifier.showSuccessSnackBar(
-          message: AppStrings.toastSuccessfullyLoggedIn);
-    // Routes.healthProfileScreen();
+        message: AppStrings.toastSuccessfullyLoggedIn,
+      );
+
       Routes.bottomBarScreen();
       resetVariable();
     } else {

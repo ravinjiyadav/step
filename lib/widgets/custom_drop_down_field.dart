@@ -41,12 +41,12 @@ class CustomDropDownField<T> extends StatelessWidget {
                   style: StyleUtility.ts14white400SoroFBF8FF.copyWith(
                     fontSize: TextSizeUtility.textSize16.sp,
                   ),
-                  children: [
-                    TextSpan(
-                      text: '*',
-                      style: TextStyle(color: Colors.red),
-                    ),
-                  ],
+                  // children: [
+                  //   TextSpan(
+                  //     text: '*',
+                  //     style: TextStyle(color: Colors.red),
+                  //   ),
+                  // ],
                 ),
               )
             : null,

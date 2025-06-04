@@ -27,21 +27,6 @@ class _FitnessGoalProfileScreenState extends State<FitnessGoalProfileScreen> {
   @override
   void initState() {
     super.initState();
-    // AppLogger.logD(
-    //   "healthProfileController.selectedFeet.value${healthProfileController.selectedFeet.value ?? null}",
-    // );
-    // AppLogger.logD(
-    //   "healthProfileController.selectedFeet.value ${healthProfileController.selectedInch.value ?? null}",
-    // );
-    // AppLogger.logD(
-    //   "healthProfileController.gender ${healthProfileController.selectGenderType.value ?? null}",
-    // );
-    // AppLogger.logD(
-    //   "healthProfileController.WeightUnit.value ${healthProfileController.selectWeightUnit.value ?? null}",
-    // );
-    // AppLogger.logD(
-    //   "healthProfileController.weight.value ${healthProfileController.weightController.text ?? null}",
-    // );
     controller.getFitnessGoalListApi();
     controller.getFitnessLevelListApi();
     controller.getProfessionListApi();
@@ -49,7 +34,6 @@ class _FitnessGoalProfileScreenState extends State<FitnessGoalProfileScreen> {
 
   @override
   Widget build(BuildContext context) {
-    final FitnessProfileController controller = Get.find();
     return Scaffold(
       appBar: appbarOnlyTitleCenterBackgroundColorBlack(
         "Health Profile Setup",
@@ -106,9 +90,7 @@ class _FitnessGoalProfileScreenState extends State<FitnessGoalProfileScreen> {
                                   onChanged: (newValue) {
                                     controller.selectFitnessLevelType.value =
                                         newValue!;
-                                    // controller.fitnessGoals.forEach((goal) {
-                                    //   AppLogger.logD('Selected goal: $goal');
-                                    // });
+                                  
                                   },
                                   items: controller.fitnessLevelList
                                       .map(
@@ -130,9 +112,7 @@ class _FitnessGoalProfileScreenState extends State<FitnessGoalProfileScreen> {
                                   onChanged: (newValue) {
                                     controller.selectFitnessGoalType.value =
                                         newValue!;
-                                    // controller.fitnessGoals.forEach((goal) {
-                                    //   AppLogger.logD('Selected goal: $goal');
-                                    // });
+                                  
                                   },
                                   items: controller.fitnessGoalList
                                       .map(

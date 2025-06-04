@@ -43,26 +43,10 @@ class UpdateHealthProfileController extends GetxController {
     selectGenderType.value = genderTypeList.firstWhereOrNull(
       (gender) => gender.id == getHealthProfileData.value.gender,
     );
-    // AppLogger.logD("selectGenderType.value ${selectGenderType.value}");
-    // selectWeightUnit.value = weightUnitList.firstWhereOrNull(
-    //   (weightUnit) => weightUnit.id == getHealthProfileData.value.weightUnit,
-    // );
-    // AppLogger.logD("selectWeightUnit.value ${selectWeightUnit.value}");
     dobController.text = getHealthProfileData.value.dob ?? '';
     weightController.text = getHealthProfileData.value.weight?.toString() ?? '';
     selectedFeet.value = getHealthProfileData.value.heightFeet ?? 0;
     selectedInch.value = getHealthProfileData.value.heightInches ?? 0;
-
-    // selectProfessionType.value = professionList.firstWhereOrNull(
-    //   (profession) => profession.id == getHealthProfileData.value.profession,
-    // );
-    // selectFitnessLevelType.value = fitnessLevelList.firstWhereOrNull(
-    //   (fitnessLevel) =>
-    //       fitnessLevel.id == getHealthProfileData.value.fitnessLevel,
-    // );
-    // selectFitnessGoalType.value = fitnessGoalList.firstWhereOrNull(
-    //   (fitnessGoal) => fitnessGoal.id == getHealthProfileData.value.fitnessGoal,
-    // );
     update();
   }
 

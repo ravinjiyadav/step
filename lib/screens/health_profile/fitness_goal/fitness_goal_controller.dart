@@ -103,13 +103,13 @@ class FitnessProfileController extends GetxController {
       "weight": int.tryParse(
         healthProfileController.weightController.text.trim(),
       ),
-      // "70",
+
       "weight_unit": healthProfileController.selectWeightUnit.value?.id,
-      //1
-      "height_feet": healthProfileController.selectedFeet.value,
-      "height_inches": healthProfileController.selectedInch.value,
+
+      "height_feet": healthProfileController.selectedFeet,
+      "height_inches": healthProfileController.selectedInch,
       "fitness_goal": selectFitnessGoalType.value?.id,
-      //1
+
       "fitness_level": selectFitnessLevelType.value?.id,
       "profession": selectProfessionType.value?.id,
     };
@@ -118,11 +118,11 @@ class FitnessProfileController extends GetxController {
     final Map res = await ApiService.healthProfileAPi(rawData);
 
     if (res["success"]) {
-      // AppNotifier.showSuccessSnackBar(message: res["msg"]);
-      Routes.bottomBarScreen();
+      AppNotifier.showSuccessSnackBar(message: res["msg"]);
+      // Routes.bottomBarScreen();
     } else {
       AppLogger.logD(res["msg"]);
-      Routes.bottomBarScreen();
+      // Routes.bottomBarScreen();
     }
 
     isLoading.value = false;

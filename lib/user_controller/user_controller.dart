@@ -25,9 +25,7 @@ class UserController extends GetxController {
     } else {
       // Routes.loginAndroidScreen(); // login
       //p2
-      Get.offNamed(
-        RouteName.loginScreen,
-      );
+      Get.offNamed(RouteName.loginScreen);
     }
   }
 
@@ -51,8 +49,22 @@ class UserController extends GetxController {
       Routes.selectCountryScreen();
       return;
     }
-    // Routes.bottomBarScreen();
-    Routes.healthProfileScreen();
+    Routes.bottomBarScreen();
+   
+  }
+
+  afterLoginShowHealth() {
+    bool shown = Preference.getHealthScreenShow();
+
+    if (shown) {
+      // Health pages already shown, go to main screen
+      Routes.bottomBarScreen();
+    } else {
+      // Show health pages
+      Routes.healthProfileScreen();
+      // Set the flag to true so it won't show again
+      Preference.setHealthScreenShow(true);
+    }
   }
 
   Future<void> setOnConnectWallet(String bnbAddress) async {
@@ -83,7 +95,6 @@ class UserController extends GetxController {
       Routes.warningMessageScreen();
       return;
     }
-    // Routes.healthProfileScreen();
     Routes.bottomBarScreen();
   }
 
@@ -111,8 +122,11 @@ class UserController extends GetxController {
     return pref.getBool('isMetamaskConnect') ?? false;
   }
 
-  Future<void> userLogout(String msg,
-      {isfcmApiRun = true, bool isTostShow = true}) async {
+  Future<void> userLogout(
+    String msg, {
+    isfcmApiRun = true,
+    bool isTostShow = true,
+  }) async {
     SharedPreferences pref = await SharedPreferences.getInstance();
     await pref.remove('userData');
 

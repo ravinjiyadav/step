@@ -2,6 +2,7 @@ import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
+import 'package:get/get_connect/http/src/utils/utils.dart';
 import 'package:step_app/logger/app_logger.dart';
 import 'package:step_app/routes/app_routes.dart';
 import 'package:step_app/screens/health_profile/health_profile_controller.dart';
@@ -42,7 +43,7 @@ class _HealthProfileScreenState extends State<HealthProfileScreen> {
         String selectedFeet = '4ft';
         String selectedInch = '0inch';
 
-        return Container(
+        return SizedBox(
           height: 250,
           child: Row(
             mainAxisAlignment: MainAxisAlignment.center,
@@ -145,6 +146,7 @@ class _HealthProfileScreenState extends State<HealthProfileScreen> {
                             title: "Date of Birth",
                             controller: controller.dobController,
                             hintText: "DOB",
+                            isAstricShow: false,
                             suffixWidget: InkWell(
                               onTap: () {
                                 controller.selectDate(context);
@@ -165,6 +167,7 @@ class _HealthProfileScreenState extends State<HealthProfileScreen> {
                                   textInputType: TextInputType.number,
                                   title: "Weight",
                                   hintText: 'Weight',
+                                  isAstricShow: false,
                                 ),
                               ),
                               SizedBox(width: 20.w),
