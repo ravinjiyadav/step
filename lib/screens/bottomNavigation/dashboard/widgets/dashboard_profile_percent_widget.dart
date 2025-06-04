@@ -16,6 +16,12 @@ class DashboarProfilePercentWidget extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    double percent = (percentData ?? 0) / 100;
+    if (percent < 0) {
+      percent = 0.0;
+    } else if (percent > 1) {
+      percent = 1.0;
+    }
     return Container(
       width: double.infinity,
       margin: EdgeInsets.only(left: 10.sp, right: 16.sp, top: 8.sp),
@@ -34,14 +40,11 @@ class DashboarProfilePercentWidget extends StatelessWidget {
             ),
           ),
           CircularPercentIndicator(
-            radius: 20.0,
+            radius: 25.0,
             lineWidth: 4.0,
-            percent: percentData.toDouble() ?? 0.0,
-            // controller.percentModel.value.data?.healthProfilePercentage
-            //     ?.toDouble() ??
-            // 0.0, // 75%
+            percent: percent,
             center: Text(
-              "${percentData.toString() ?? ""}%",
+              "${percentData.toString()}%",
               style: StyleUtility.soraRegularFFFFFTextStyle.copyWith(
                 fontSize: 10.sp,
               ),

@@ -98,6 +98,7 @@ class LoginScreen extends StatelessWidget {
                               controller: controller.emailController,
                               hintText: AppStrings.hintEnterYourEmailAddress,
                               validators: validateEmail,
+                              isAstricShow: false,
                             ),
                             SizedBox(
                               height: 18.h,
@@ -108,6 +109,8 @@ class LoginScreen extends StatelessWidget {
                               validators: validaterequiredPass,
                               hintText: AppStrings.hintAstrik,
                               suffixImage: 'password',
+                              isAstricShow: false,
+
                               passwordObscure: controller.obscureTextPass,
                               onTapObscure: () {
                                 controller.obscureTextPass =

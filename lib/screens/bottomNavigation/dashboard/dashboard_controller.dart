@@ -4,31 +4,27 @@ import 'package:step_app/networking/api_service.dart';
 import 'package:step_app/screens/bottomNavigation/dashboard/model/dashboard_profile_percent.dart';
 
 class DashboardController extends GetxController {
-  @override
-  void onInit() {
-    super.onInit();
-
-    // WidgetsBinding.instance.addPostFrameCallback((_) async {});
-  }
-
   ////////////Get  APi Profile Percent
+
   Rx<DashboardProfilePercentModel> percentModel =
       DashboardProfilePercentModel().obs;
-
   Future<void> getProfilePercent() async {
     final Map res = await ApiService.profilePercentAPi();
 
-    DashboardProfilePercentModel percentModel11 =
-        DashboardProfilePercentModel();
-
-    if (res["success"]) {
+    if (res["success"] == true) {
       AppLogger.logD("HealthData from   ${res["data"]}");
-      percentModel11 = DashboardProfilePercentModel.fromJson(res["data"] ?? {});
-      AppLogger.logD("HealthData from 111  ${percentModel11.data?.healthProfilePercentage}");
+
+      final parsedModel = DashboardProfilePercentModel.fromJson(res["data"]);
+      percentModel.value = parsedModel;
+
+      AppLogger.logD(
+        "percent: ${percentModel.value.healthProfilePercentage}, " +
+            "as double: ${(percentModel.value.healthProfilePercentage ?? 0) / 100} ",
+      );
       update();
+    } else {
+      AppLogger.logD("API failed: $res");
     }
-    percentModel.value = percentModel11;
-    update();
   }
 
   // ------- 1. Ldp1 qualifire user ---------------

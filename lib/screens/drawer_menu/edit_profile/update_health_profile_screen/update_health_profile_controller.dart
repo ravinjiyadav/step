@@ -19,27 +19,43 @@ class UpdateHealthProfileController extends GetxController {
   var selectedInch = 0.obs;
   var isHeightSelected = false.obs;
 
-  // void updateHeight(String feet, String inch) {
-  //   selectedHeight.value = "$feet $inch";
-
-  //   final numericFeet = feet.replaceAll(RegExp(r'[^0-9]'), '');
-  //   final numericInch = inch.replaceAll(RegExp(r'[^0-9]'), '');
-
-  //   final feetValue = int.tryParse(numericFeet) ?? 0;
-  //   final inchValue = int.tryParse(numericInch) ?? 0;
-
-  //   isHeightSelected.value = true;
-  //   selectedFeet.value = feetValue;
-  //   selectedInch.value = inchValue;
-
-  //   AppLogger.logD("SelectedFeet: ${selectedFeet.value}");
-  //   AppLogger.logD("Selected Inch: ${selectedInch.value}");
-  // }
-  // Initialize height values
   int? feetValue;
   int? inchValue;
+
+  // When sending to the API
+
+  // Send heightData to your API
+
+  final TextEditingController dobController = TextEditingController();
+  final TextEditingController weightController = TextEditingController();
+  final TextEditingController heightController = TextEditingController();
+
+  healthDataIntialize() {
+    selectGenderType.value = genderTypeList.firstWhereOrNull(
+      (gender) => gender.id == getHealthProfileData.value.gender,
+    );
+    selectWeightUnit.value = weightUnitList.firstWhereOrNull(
+      (weightUnit) => weightUnit.id == getHealthProfileData.value.weightUnit,
+    );
+    dobController.text = getHealthProfileData.value.dob ?? '';
+    weightController.text = getHealthProfileData.value.weight?.toString() ?? '';
+    selectedFeet.value = getHealthProfileData.value.heightFeet ?? 0;
+    selectedInch.value = getHealthProfileData.value.heightInches ?? 0;
+
+    selectProfessionType.value = professionList.firstWhereOrNull(
+      (profession) => profession.id == getHealthProfileData.value.profession,
+    );
+    selectFitnessLevelType.value = fitnessLevelList.firstWhereOrNull(
+      (fitnessLevel) =>
+          fitnessLevel.id == getHealthProfileData.value.fitnessLevel,
+    );
+    selectFitnessGoalType.value = fitnessGoalList.firstWhereOrNull(
+      (fitnessGoal) => fitnessGoal.id == getHealthProfileData.value.fitnessGoal,
+    );
+    AppLogger.logD("Health Data Initialized: ${getHealthProfileData.value.gender  }");
+  }
+
   void updateHeight(String feet, String inch) {
-    // Trim the input to remove any leading or trailing spaces
     feet = feet.trim();
     inch = inch.trim();
     selectedHeight.value = "${feetValue ?? ''}ft ${inchValue ?? ''}inches"
@@ -51,7 +67,6 @@ class UpdateHealthProfileController extends GetxController {
       inchValue = null;
       isHeightSelected.value = false; // Update selection status
     } else {
-      // Extract numeric values
       final numericFeet = feet.replaceAll(RegExp(r'[^0-9]'), '');
       final numericInch = inch.replaceAll(RegExp(r'[^0-9]'), '');
 
@@ -79,43 +94,17 @@ class UpdateHealthProfileController extends GetxController {
     AppLogger.logD("Selected Inch: ${selectedInch.value}");
   }
 
-  // When sending to the API
-
-  // Send heightData to your API
-
-  final TextEditingController dobController = TextEditingController();
-  final TextEditingController weightController = TextEditingController();
-  final TextEditingController heightController = TextEditingController();
-
-  healthDataIntialize() {
-    selectGenderType.value = genderTypeList.firstWhereOrNull(
-      (gender) =>
-          gender.id == getHealthProfileData.value.healthProfileData?.gender,
-    );
-    dobController.text =
-        getHealthProfileData.value.healthProfileData?.dob ?? '';
-    weightController.text =
-        getHealthProfileData.value.healthProfileData?.weight?.toString() ?? '';
-    selectedFeet.value =
-        getHealthProfileData.value.healthProfileData?.heightFeet ?? 0;
-    selectedInch.value =
-        getHealthProfileData.value.healthProfileData?.heightInches ?? 0;
-  }
-
   /////Get Health Profile Data
   ///
-  Rx<GetHealthProfileDataModel> getHealthProfileData =
-      GetHealthProfileDataModel().obs;
+  Rx<HealthProfileData> getHealthProfileData = HealthProfileData().obs;
 
   Future<void> getHealthProfileDataApi() async {
     isLoading.value = true;
     final Map res = await ApiService.getHealthProfileAPi();
-    GetHealthProfileDataModel getHealthProfileData =
-        GetHealthProfileDataModel();
+    HealthProfileData getHealthProfileData = HealthProfileData();
     if (res["success"]) {
-      getHealthProfileData = GetHealthProfileDataModel.fromJson(
-        res["data"] ?? {},
-      );
+      getHealthProfileData = HealthProfileData.fromJson(res["data"] ?? {});
+      AppLogger.logD("HealthData from API: ${getHealthProfileData..gender}");
     }
     this.getHealthProfileData.value = getHealthProfileData;
     healthDataIntialize();
@@ -127,62 +116,33 @@ class UpdateHealthProfileController extends GetxController {
   RxList<GenderData> genderTypeList = <GenderData>[].obs;
   Rx<GenderData?> selectGenderType = Rx<GenderData?>(null);
 
-  // getGenderListApi() async {
-    //   try {
-    //     isLoading.value = true;
-
-    //     final Map res = await ApiService.getGenderListApi();
-
-    //     if (res["success"] == true) {
-    //       final List dataList = res["data"] ?? [];
-    //       final List<GenderData> extractedList = dataList
-    //           .map((e) => GenderData.fromJson(e))
-    //           .toList();
-    //       genderTypeList.assignAll(extractedList);
-    //     } else {
-    //       AppLogger.logD("Failed to fetch gender list  ${res['msg']}");
-    //     }
-    //   } catch (e) {
-    //     AppLogger.logD("Error fetching gender list: $e");
-    //   } finally {
-    //     isLoading.value = false;
-    //   }
-    // }
-    getGenderListApi() async {
+  getGenderListApi() async {
     try {
       isLoading.value = true;
-
       final Map res = await ApiService.getGenderListApi();
-
       if (res["success"] == true) {
         final List dataList = res["data"] ?? [];
-
         final List<GenderData> extractedList = dataList
             .map((e) => GenderData.fromJson(e))
             .toList();
-
         genderTypeList.assignAll(extractedList);
-
-        final int? genderIdFromProfile =
-            getHealthProfileData.value.healthProfileData?.gender;
-
-        if (genderIdFromProfile != null &&
-            genderIdFromProfile != 0 &&
-            genderTypeList.any((g) => g.id == genderIdFromProfile)) {
-          final matchedGender = genderTypeList.firstWhere(
-            (g) => g.id == genderIdFromProfile,
-          );
-          selectGenderType.value = matchedGender;
-          AppLogger.logD("Selected Gender from API: ${matchedGender.gender}");
-        } else {
-          selectGenderType.value =
-              null; // or GenderData(id: 0, gender: 'Select Gender') if needed
-          AppLogger.logD("No valid gender selected from profile");
-        }
-        AppLogger.logD(
-          "Available genders: ${genderTypeList.map((e) => '${e.id} - ${e.gender}').toList()}",
-        );
-        
+        // final int? genderIdFromProfile = getHealthProfileData.value.gender;
+        // if (genderIdFromProfile != null &&
+        //     genderIdFromProfile != 0 &&
+        //     genderTypeList.any((g) => g.id == genderIdFromProfile)) {
+        //   final matchedGender = genderTypeList.firstWhere(
+        //     (g) => g.id == genderIdFromProfile,
+        //   );
+        //   selectGenderType.value = matchedGender;
+        //   AppLogger.logD("Selected Gender from API: ${matchedGender.gender}");
+        // } else {
+        //   selectGenderType.value =
+        //       null; // or GenderData(id: 0, gender: 'Select Gender') if needed
+        //   AppLogger.logD("No valid gender selected from profile");
+        // }
+        // AppLogger.logD(
+        //   "Available genders: ${genderTypeList.map((e) => '${e.id} - ${e.gender}').toList()}",
+        // );
       } else {
         AppLogger.logD("Failed to fetch gender list  ${res['msg']}");
       }
@@ -210,6 +170,22 @@ class UpdateHealthProfileController extends GetxController {
             .map((e) => WeightUnitsData.fromJson(e))
             .toList();
         weightUnitList.assignAll(extractedList);
+
+        // final int? weightUnitGet = getHealthProfileData.value.weightUnit;
+
+        // if (weightUnitGet != null &&
+        //     weightUnitGet != 0 &&
+        //     genderTypeList.any((g) => g.id == weightUnitGet)) {
+        //   final matchedWeightUnit = weightUnitList.firstWhere(
+        //     (g) => g.id == weightUnitGet,
+        //   );
+        //   selectWeightUnit.value = matchedWeightUnit;
+        //   AppLogger.logD("Selected Gender from API: ${matchedWeightUnit.unit}");
+        // } else {
+        //   selectGenderType.value =
+        //       null; // or GenderData(id: 0, gender: 'Select Gender') if needed
+        //   AppLogger.logD("No valid gender selected from profile");
+        // }
       } else {
         // Handle the case where the API call was not successful
         AppLogger.logD("Failed to fetch weight units: ${res['msg']}");
@@ -252,6 +228,8 @@ class UpdateHealthProfileController extends GetxController {
             .map((e) => FitnessGoalList.fromJson(e))
             .toList();
         fitnessGoalList.assignAll(extractedList);
+
+        ////////////////Get data
       } else {
         AppLogger.logD("Failed to fetch gender list  ${res['msg']}");
       }
@@ -279,10 +257,10 @@ class UpdateHealthProfileController extends GetxController {
             .toList();
         fitnessLevelList.assignAll(extractedList);
       } else {
-        AppLogger.logD("Failed to fetch gender list  ${res['msg']}");
+        AppLogger.logD("Failed to fetch FitnessLevelList  ${res['msg']}");
       }
     } catch (e) {
-      AppLogger.logD("Error fetching gender list: $e");
+      AppLogger.logD("Error fetching FitnessLevelList: $e");
     } finally {
       isLoading.value = false;
     }

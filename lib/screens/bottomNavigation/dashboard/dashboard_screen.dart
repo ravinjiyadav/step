@@ -328,7 +328,7 @@ class _DashBoardScreenState extends State<DashBoardScreen> {
     dashBoardScreenProviderGlobal = context.read<DashBoardScreenProvider>();
     controller.getProfilePercent();
     AppLogger.logD(
-      "HealthData ${controller.percentModel.value.data ?? 0}",
+      "HealthData ${controller.percentModel.value.healthProfilePercentage ?? 0}",
     );
   }
 
@@ -375,8 +375,7 @@ class _DashBoardScreenState extends State<DashBoardScreen> {
                                             controller
                                                 .percentModel
                                                 .value
-                                                .data
-                                                ?.healthProfilePercentage ??
+                                                .healthProfilePercentage ??
                                             0,
                                       ),
                                     ),

@@ -167,14 +167,6 @@ class _UpdateHealthProfileScreenState extends State<UpdateHealthProfileScreen> {
                                   onChanged: (newValue) {
                                     controller.selectWeightUnit.value =
                                         newValue!;
-                                    // controller.selectWeightUnit.value =
-                                    //     newValue!;
-                                    AppLogger.logD(
-                                      'Selected weight unit: ${newValue.unit}',
-                                    );
-                                    // controller.weightUnitList.forEach((goal) {
-                                    //   AppLogger.logD('Selected goal: $goal');
-                                    // });
                                   },
                                   items: controller.weightUnitList
                                       .map(
@@ -229,9 +221,6 @@ class _UpdateHealthProfileScreenState extends State<UpdateHealthProfileScreen> {
                             value: controller.selectProfessionType,
                             onChanged: (newValue) {
                               controller.selectProfessionType.value = newValue!;
-                              // controller.fitnessGoals.forEach((goal) {
-                              //   AppLogger.logD('Selected goal: $goal');
-                              // });
                             },
                             items: controller.professionList
                                 .map(
