@@ -13,6 +13,7 @@ import 'package:step_app/screens/health_profile/health_profile_model/weight_unit
 
 class UpdateHealthProfileController extends GetxController {
   RxBool isLoading = false.obs;
+  RxBool isButtonLoading = false.obs;
 
   var selectedHeight = ''.obs;
   var selectedFeet = 0.obs;
@@ -31,12 +32,15 @@ class UpdateHealthProfileController extends GetxController {
   final TextEditingController heightController = TextEditingController();
 
   allApi() async {
+    isLoading.value = true;
     // healthDataIntialize();
+    await getHealthProfileDataApi();
     await getGenderListApi();
     await getWeightUnitsAPi();
     await getFitnessGoalListApi();
     await getFitnessLevelListApi();
     await getProfessionListApi();
+    isLoading.value = false;
   }
 
   healthDataIntialize() {
@@ -102,7 +106,6 @@ class UpdateHealthProfileController extends GetxController {
       update();
     }
     this.getHealthProfileData.value = getHealthProfileData;
-    update();
     healthDataIntialize();
     update();
 
@@ -116,7 +119,7 @@ class UpdateHealthProfileController extends GetxController {
 
   getGenderListApi() async {
     try {
-      isLoading.value = true;
+      // isLoading.value = true;
       final Map res = await ApiService.getGenderListApi();
       if (res["success"] == true) {
         final List dataList = res["data"] ?? [];
@@ -147,7 +150,7 @@ class UpdateHealthProfileController extends GetxController {
     } catch (e) {
       AppLogger.logD("Error fetching gender list: $e");
     } finally {
-      isLoading.value = false;
+      // isLoading.value = false;
     }
   }
 
@@ -158,7 +161,7 @@ class UpdateHealthProfileController extends GetxController {
 
   getWeightUnitsAPi() async {
     try {
-      isLoading.value = true;
+      // isLoading.value = true;
 
       final Map res = await ApiService.weightUnitsAPi();
 
@@ -193,7 +196,7 @@ class UpdateHealthProfileController extends GetxController {
     } catch (e) {
       AppLogger.logD("Error fetching weight units: $e");
     } finally {
-      isLoading.value = false;
+      // isLoading.value = false;
     }
   }
 
@@ -218,7 +221,7 @@ class UpdateHealthProfileController extends GetxController {
 
   getFitnessGoalListApi() async {
     try {
-      isLoading.value = true;
+      // isLoading.value = true;
 
       final Map res = await ApiService.fitnessGoalsListAPi();
 
@@ -252,7 +255,7 @@ class UpdateHealthProfileController extends GetxController {
     } catch (e) {
       AppLogger.logD("Error fetching gender list: $e");
     } finally {
-      isLoading.value = false;
+      // isLoading.value = false;
     }
   }
   // //////////////Fitness Level Api /////////////////////////////////////////
@@ -262,7 +265,7 @@ class UpdateHealthProfileController extends GetxController {
 
   getFitnessLevelListApi() async {
     try {
-      isLoading.value = true;
+      // isLoading.value = true;
 
       final Map res = await ApiService.fitnessLevelsListAPi();
 
@@ -297,7 +300,7 @@ class UpdateHealthProfileController extends GetxController {
     } catch (e) {
       AppLogger.logD("Error fetchingFitnessLevelList: $e");
     } finally {
-      isLoading.value = false;
+      // isLoading.value = false;
     }
   }
   // //////////////Profession Api /////////////////////////////////////////
@@ -307,7 +310,7 @@ class UpdateHealthProfileController extends GetxController {
 
   getProfessionListApi() async {
     try {
-      isLoading.value = true;
+      // isLoading.value = true;
 
       final Map res = await ApiService.professionsAPi();
 
@@ -339,11 +342,12 @@ class UpdateHealthProfileController extends GetxController {
     } catch (e) {
       AppLogger.logD("Error fetching gender list: $e");
     } finally {
-      isLoading.value = false;
+      // isLoading.value = false;
     }
   }
 
   Future<void> sendAllData() async {
+    isButtonLoading.value = true;
     final Map<String, dynamic> rawData = {
       "gender": selectGenderType.value?.id,
       // 1,
@@ -371,7 +375,6 @@ class UpdateHealthProfileController extends GetxController {
       AppLogger.logD(res["msg"]);
       Routes.bottomBarScreen();
     }
-
-    isLoading.value = false;
+    isButtonLoading.value = false;
   }
 }

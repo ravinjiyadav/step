@@ -25,6 +25,7 @@ class Preference {
   static const String _showWarning = "showWarning";
   static const String _fName = "_fName";
   static const String _healthScreen = "healthScreen";
+  static const String _isFirstTimeHealthScreen = "isFirstTimeHealthScreen";
 
   static seWalkId(int value) async {
     _pref?.setInt(_walkId, value);
@@ -88,6 +89,14 @@ class Preference {
 
   static bool getHealthScreenShow() {
     return _pref?.getBool(_healthScreen) ?? false;
+  }
+
+  static setFirstTimeLogin(bool value) async {
+    _pref?.setBool(_isFirstTimeHealthScreen, value);
+  }
+
+  static bool getFirstTimeLogin() {
+    return _pref?.getBool(_isFirstTimeHealthScreen) ?? false;
   }
 
   clearSharedPreference() {

@@ -109,7 +109,6 @@ class FitnessProfileController extends GetxController {
       "height_feet": healthProfileController.selectedFeet,
       "height_inches": healthProfileController.selectedInch,
       "fitness_goal": selectFitnessGoalType.value?.id,
-
       "fitness_level": selectFitnessLevelType.value?.id,
       "profession": selectProfessionType.value?.id,
     };
@@ -119,10 +118,10 @@ class FitnessProfileController extends GetxController {
 
     if (res["success"]) {
       AppNotifier.showSuccessSnackBar(message: res["msg"]);
-      // Routes.bottomBarScreen();
+      Routes.bottomBarScreen();
     } else {
       AppLogger.logD(res["msg"]);
-      // Routes.bottomBarScreen();
+      Routes.bottomBarScreen();
     }
 
     isLoading.value = false;

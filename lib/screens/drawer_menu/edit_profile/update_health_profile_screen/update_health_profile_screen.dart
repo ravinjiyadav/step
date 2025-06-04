@@ -27,7 +27,6 @@ class _UpdateHealthProfileScreenState extends State<UpdateHealthProfileScreen> {
   void initState() {
     super.initState();
     controller.allApi();
-    controller.getHealthProfileDataApi();
   }
 
   String selectedFeet = '4ft';
@@ -280,6 +279,7 @@ class _UpdateHealthProfileScreenState extends State<UpdateHealthProfileScreen> {
                           ),
                           Spacer(),
                           CustomButton(
+                            isLoading: controller.isButtonLoading.value,
                             buttonText: "Submit",
                             height: 44.h,
                             onTap: () async {

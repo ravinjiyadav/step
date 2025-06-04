@@ -38,6 +38,18 @@ class LoginController extends GetxController {
     getDeviceName();
   }
 
+  showHealthApi() async {
+    final Map res = await ApiService.showHealthFormApi();
+    if (res["success"]) {
+      final bool showHealthForm = res["data"] ?? false;
+      Preference.setHealthScreenShow(showHealthForm);
+      AppLogger.logD("Show Health Form: $showHealthForm");
+      if (showHealthForm) {
+        Routes.healthProfileScreen();
+      }
+    }
+  }
+
   getDeviceName() async {
     deviceName = await CommonMethod.getDeviceName();
     deviceId = await CommonMethod.getUniqueDeviceId();
@@ -81,7 +93,9 @@ class LoginController extends GetxController {
       Preference.setShowWarning(res['data']["showAlert"] ?? false);
 
       Preference.setFName(res['data']["name"] ?? "");
+      Preference.setFirstTimeLogin(true);
 
+      showHealthApi();
       if (userController.userData.value.countryId == -1 ||
           userController.userData.value.countryId == 0) {
         Routes.selectCountryScreen();
@@ -94,6 +108,12 @@ class LoginController extends GetxController {
         Routes.warningMessageScreen();
         return;
       }
+      if (Preference.getHealthScreenShow() && Preference.getFirstTimeLogin()) {
+        Routes.healthProfileScreen();
+
+        return;
+      }
+
       Routes.bottomBarScreen();
 
       // CommonMethod.showSuccessToast(msg: res["msg"] ?? "");

@@ -50,20 +50,13 @@ class UserController extends GetxController {
       return;
     }
     Routes.bottomBarScreen();
-   
   }
 
   afterLoginShowHealth() {
-    bool shown = Preference.getHealthScreenShow();
-
-    if (shown) {
-      // Health pages already shown, go to main screen
-      Routes.bottomBarScreen();
-    } else {
-      // Show health pages
+    if (Preference.getHealthScreenShow() && Preference.getFirstTimeLogin()) {
       Routes.healthProfileScreen();
-      // Set the flag to true so it won't show again
-      Preference.setHealthScreenShow(true);
+    } else {
+      Routes.bottomBarScreen();
     }
   }
 
@@ -93,6 +86,10 @@ class UserController extends GetxController {
 
     if (Preference.getShowWarning()) {
       Routes.warningMessageScreen();
+      return;
+    }
+    if (Preference.getHealthScreenShow() && Preference.getFirstTimeLogin()) {
+      Routes.healthProfileScreen();
       return;
     }
     Routes.bottomBarScreen();
