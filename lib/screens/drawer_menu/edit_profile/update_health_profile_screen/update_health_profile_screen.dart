@@ -26,12 +26,8 @@ class _UpdateHealthProfileScreenState extends State<UpdateHealthProfileScreen> {
   @override
   void initState() {
     super.initState();
+    controller.allApi();
     controller.getHealthProfileDataApi();
-    controller.getGenderListApi();
-    controller.getWeightUnitsAPi();
-    controller.getFitnessGoalListApi();
-    controller.getFitnessLevelListApi();
-    controller.getProfessionListApi();
   }
 
   void showHeightPicker(BuildContext context) {
@@ -106,7 +102,7 @@ class _UpdateHealthProfileScreenState extends State<UpdateHealthProfileScreen> {
             FooterGifWidget(),
             Obx(
               () => controller.isLoading.value
-                  ? CircularProgressIndicator()
+                  ? Center(child: CircularProgressIndicator())
                   : Padding(
                       padding: EdgeInsets.all(16.sp),
                       child: Column(

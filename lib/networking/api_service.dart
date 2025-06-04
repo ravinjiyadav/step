@@ -171,9 +171,9 @@ class ApiService {
         AppLogger.logD(
           '$apiTypeString jwt token ==>${_userController.userData.value.jwtToken}',
         );
-        AppLogger.logD(
-          '$apiTypeString api path ===> ${ApiEndPoint.baseURL1}$path, peram ==> $perms, queryParam ==> $queryParam , response ===> ${response.data}',
-        );
+        // AppLogger.logD(
+        //   '$apiTypeString api path ===> ${ApiEndPoint.baseURL1}$path, peram ==> $perms, queryParam ==> $queryParam , response ===> ${response.data}',
+        // );
       } else {
         AppLogger.logD(
           '$apiTypeString api run in loop path ===> ${ApiEndPoint.baseURL1}$path,',

@@ -30,29 +30,40 @@ class UpdateHealthProfileController extends GetxController {
   final TextEditingController weightController = TextEditingController();
   final TextEditingController heightController = TextEditingController();
 
+  allApi() async {
+    // healthDataIntialize();
+    await getGenderListApi();
+    await getWeightUnitsAPi();
+    await getFitnessGoalListApi();
+    await getFitnessLevelListApi();
+    await getProfessionListApi();
+  }
+
   healthDataIntialize() {
-    selectGenderType.value = genderTypeList.firstWhereOrNull(
-      (gender) => gender.id == getHealthProfileData.value.gender,
-    );
-    selectWeightUnit.value = weightUnitList.firstWhereOrNull(
-      (weightUnit) => weightUnit.id == getHealthProfileData.value.weightUnit,
-    );
+    // selectGenderType.value = genderTypeList.firstWhereOrNull(
+    //   (gender) => gender.id == getHealthProfileData.value.gender,
+    // );
+    // AppLogger.logD("selectGenderType.value ${selectGenderType.value}");
+    // selectWeightUnit.value = weightUnitList.firstWhereOrNull(
+    //   (weightUnit) => weightUnit.id == getHealthProfileData.value.weightUnit,
+    // );
+    // AppLogger.logD("selectWeightUnit.value ${selectWeightUnit.value}");
     dobController.text = getHealthProfileData.value.dob ?? '';
     weightController.text = getHealthProfileData.value.weight?.toString() ?? '';
     selectedFeet.value = getHealthProfileData.value.heightFeet ?? 0;
     selectedInch.value = getHealthProfileData.value.heightInches ?? 0;
 
-    selectProfessionType.value = professionList.firstWhereOrNull(
-      (profession) => profession.id == getHealthProfileData.value.profession,
-    );
-    selectFitnessLevelType.value = fitnessLevelList.firstWhereOrNull(
-      (fitnessLevel) =>
-          fitnessLevel.id == getHealthProfileData.value.fitnessLevel,
-    );
-    selectFitnessGoalType.value = fitnessGoalList.firstWhereOrNull(
-      (fitnessGoal) => fitnessGoal.id == getHealthProfileData.value.fitnessGoal,
-    );
-    AppLogger.logD("Health Data Initialized: ${getHealthProfileData.value.gender  }");
+    // selectProfessionType.value = professionList.firstWhereOrNull(
+    //   (profession) => profession.id == getHealthProfileData.value.profession,
+    // );
+    // selectFitnessLevelType.value = fitnessLevelList.firstWhereOrNull(
+    //   (fitnessLevel) =>
+    //       fitnessLevel.id == getHealthProfileData.value.fitnessLevel,
+    // );
+    // selectFitnessGoalType.value = fitnessGoalList.firstWhereOrNull(
+    //   (fitnessGoal) => fitnessGoal.id == getHealthProfileData.value.fitnessGoal,
+    // );
+    update();
   }
 
   void updateHeight(String feet, String inch) {
@@ -104,10 +115,13 @@ class UpdateHealthProfileController extends GetxController {
     HealthProfileData getHealthProfileData = HealthProfileData();
     if (res["success"]) {
       getHealthProfileData = HealthProfileData.fromJson(res["data"] ?? {});
-      AppLogger.logD("HealthData from API: ${getHealthProfileData..gender}");
+      update();
     }
     this.getHealthProfileData.value = getHealthProfileData;
+    update();
     healthDataIntialize();
+    update();
+
     isLoading.value = false;
   }
 
@@ -126,23 +140,23 @@ class UpdateHealthProfileController extends GetxController {
             .map((e) => GenderData.fromJson(e))
             .toList();
         genderTypeList.assignAll(extractedList);
-        // final int? genderIdFromProfile = getHealthProfileData.value.gender;
-        // if (genderIdFromProfile != null &&
-        //     genderIdFromProfile != 0 &&
-        //     genderTypeList.any((g) => g.id == genderIdFromProfile)) {
-        //   final matchedGender = genderTypeList.firstWhere(
-        //     (g) => g.id == genderIdFromProfile,
-        //   );
-        //   selectGenderType.value = matchedGender;
-        //   AppLogger.logD("Selected Gender from API: ${matchedGender.gender}");
-        // } else {
-        //   selectGenderType.value =
-        //       null; // or GenderData(id: 0, gender: 'Select Gender') if needed
-        //   AppLogger.logD("No valid gender selected from profile");
-        // }
-        // AppLogger.logD(
-        //   "Available genders: ${genderTypeList.map((e) => '${e.id} - ${e.gender}').toList()}",
-        // );
+        final int? genderIdFromProfile = getHealthProfileData.value.gender;
+        if (genderIdFromProfile != null &&
+            genderIdFromProfile != 0 &&
+            genderTypeList.any((g) => g.id == genderIdFromProfile)) {
+          final matchedGender = genderTypeList.firstWhere(
+            (g) => g.id == genderIdFromProfile,
+          );
+          selectGenderType.value = matchedGender;
+          AppLogger.logD("Selected Gender from API: ${matchedGender.gender}");
+        } else {
+          selectGenderType.value =
+              null; // or GenderData(id: 0, gender: 'Select Gender') if needed
+          AppLogger.logD("No valid gender selected from profile");
+        }
+        AppLogger.logD(
+          "Available genders: ${genderTypeList.map((e) => '${e.id} - ${e.gender}').toList()}",
+        );
       } else {
         AppLogger.logD("Failed to fetch gender list  ${res['msg']}");
       }
@@ -171,21 +185,23 @@ class UpdateHealthProfileController extends GetxController {
             .toList();
         weightUnitList.assignAll(extractedList);
 
-        // final int? weightUnitGet = getHealthProfileData.value.weightUnit;
+        final int? weightUnitGet = getHealthProfileData.value.weightUnit;
 
-        // if (weightUnitGet != null &&
-        //     weightUnitGet != 0 &&
-        //     genderTypeList.any((g) => g.id == weightUnitGet)) {
-        //   final matchedWeightUnit = weightUnitList.firstWhere(
-        //     (g) => g.id == weightUnitGet,
-        //   );
-        //   selectWeightUnit.value = matchedWeightUnit;
-        //   AppLogger.logD("Selected Gender from API: ${matchedWeightUnit.unit}");
-        // } else {
-        //   selectGenderType.value =
-        //       null; // or GenderData(id: 0, gender: 'Select Gender') if needed
-        //   AppLogger.logD("No valid gender selected from profile");
-        // }
+        if (weightUnitGet != null &&
+            weightUnitGet != 0 &&
+            genderTypeList.any((g) => g.id == weightUnitGet)) {
+          final matchedWeightUnit = weightUnitList.firstWhere(
+            (g) => g.id == weightUnitGet,
+          );
+          selectWeightUnit.value = matchedWeightUnit;
+          AppLogger.logD(
+            "Selected WeightUnit from API: ${matchedWeightUnit.unit}",
+          );
+        } else {
+          selectGenderType.value =
+              null; // or GenderData(id: 0, gender: 'Select Gender') if needed
+          AppLogger.logD("No valid gender selected from profile");
+        }
       } else {
         // Handle the case where the API call was not successful
         AppLogger.logD("Failed to fetch weight units: ${res['msg']}");
@@ -228,10 +244,26 @@ class UpdateHealthProfileController extends GetxController {
             .map((e) => FitnessGoalList.fromJson(e))
             .toList();
         fitnessGoalList.assignAll(extractedList);
-
+        final int? fitnessGoal = getHealthProfileData.value.fitnessGoal;
+        if (fitnessGoal != null &&
+            fitnessGoal != 0 &&
+            genderTypeList.any((g) => g.id == fitnessGoal)) {
+          final matchedFitnessGoal = fitnessGoalList.firstWhere(
+            (g) => g.id == fitnessGoal,
+          );
+          selectFitnessGoalType.value = matchedFitnessGoal;
+          AppLogger.logD("Selected Goal from API: ${matchedFitnessGoal.goal}");
+        } else {
+          selectGenderType.value =
+              null; // or GenderData(id: 0, gender: 'Select Gender') if needed
+          AppLogger.logD("No valid gender selected from profile");
+        }
+        AppLogger.logD(
+          "Available genders: ${genderTypeList.map((e) => '${e.id} - ${e.gender}').toList()}",
+        );
         ////////////////Get data
       } else {
-        AppLogger.logD("Failed to fetch gender list  ${res['msg']}");
+        AppLogger.logD("Failed to fetch fitnessGoal list  ${res['msg']}");
       }
     } catch (e) {
       AppLogger.logD("Error fetching gender list: $e");
@@ -256,11 +288,30 @@ class UpdateHealthProfileController extends GetxController {
             .map((e) => FitnessLevelList.fromJson(e))
             .toList();
         fitnessLevelList.assignAll(extractedList);
+        final int? fitnessLevel = getHealthProfileData.value.fitnessLevel;
+        if (fitnessLevel != null &&
+            fitnessLevel != 0 &&
+            genderTypeList.any((g) => g.id == fitnessLevel)) {
+          final matchedFitnessLevel = fitnessLevelList.firstWhere(
+            (g) => g.id == fitnessLevel,
+          );
+          selectFitnessLevelType.value = matchedFitnessLevel;
+          AppLogger.logD(
+            "Selected Level from API: ${matchedFitnessLevel.fitnessLevel}",
+          );
+        } else {
+          selectGenderType.value =
+              null; // or GenderData(id: 0, gender: 'Select Gender') if needed
+          AppLogger.logD("No valid gender selected from profile");
+        }
+        AppLogger.logD(
+          "Available genders: ${genderTypeList.map((e) => '${e.id} - ${e.gender}').toList()}",
+        );
       } else {
         AppLogger.logD("Failed to fetch FitnessLevelList  ${res['msg']}");
       }
     } catch (e) {
-      AppLogger.logD("Error fetching FitnessLevelList: $e");
+      AppLogger.logD("Error fetchingFitnessLevelList: $e");
     } finally {
       isLoading.value = false;
     }
@@ -282,6 +333,22 @@ class UpdateHealthProfileController extends GetxController {
             .map((e) => ProfessionList.fromJson(e))
             .toList();
         professionList.assignAll(extractedList);
+        final int? profession = getHealthProfileData.value.profession;
+        if (profession != null &&
+            profession != 0 &&
+            professionList.any((g) => g.id == profession)) {
+          final matchedProfession = professionList.firstWhere(
+            (g) => g.id == profession,
+          );
+          selectProfessionType.value = matchedProfession;
+          AppLogger.logD(
+            "Selected Level from API: ${matchedProfession.profession}",
+          );
+        } else {
+          selectGenderType.value =
+              null; // or GenderData(id: 0, gender: 'Select Gender') if needed
+          AppLogger.logD("No valid gender selected from profile");
+        }
       } else {
         AppLogger.logD("Failed to fetch gender list  ${res['msg']}");
       }
