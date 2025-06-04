@@ -30,14 +30,13 @@ class _UpdateHealthProfileScreenState extends State<UpdateHealthProfileScreen> {
     controller.getHealthProfileDataApi();
   }
 
+  String selectedFeet = '4ft';
+  String selectedInch = '0inch';
   void showHeightPicker(BuildContext context) {
     showModalBottomSheet(
       context: context,
       backgroundColor: Colors.black,
       builder: (context) {
-        String selectedFeet = '4ft';
-        String selectedInch = '0inch';
-
         return SizedBox(
           height: 250.sp,
           child: Row(

@@ -40,9 +40,9 @@ class UpdateHealthProfileController extends GetxController {
   }
 
   healthDataIntialize() {
-    // selectGenderType.value = genderTypeList.firstWhereOrNull(
-    //   (gender) => gender.id == getHealthProfileData.value.gender,
-    // );
+    selectGenderType.value = genderTypeList.firstWhereOrNull(
+      (gender) => gender.id == getHealthProfileData.value.gender,
+    );
     // AppLogger.logD("selectGenderType.value ${selectGenderType.value}");
     // selectWeightUnit.value = weightUnitList.firstWhereOrNull(
     //   (weightUnit) => weightUnit.id == getHealthProfileData.value.weightUnit,
@@ -189,7 +189,7 @@ class UpdateHealthProfileController extends GetxController {
 
         if (weightUnitGet != null &&
             weightUnitGet != 0 &&
-            genderTypeList.any((g) => g.id == weightUnitGet)) {
+            weightUnitList.any((g) => g.id == weightUnitGet)) {
           final matchedWeightUnit = weightUnitList.firstWhere(
             (g) => g.id == weightUnitGet,
           );
@@ -247,7 +247,7 @@ class UpdateHealthProfileController extends GetxController {
         final int? fitnessGoal = getHealthProfileData.value.fitnessGoal;
         if (fitnessGoal != null &&
             fitnessGoal != 0 &&
-            genderTypeList.any((g) => g.id == fitnessGoal)) {
+            fitnessGoalList.any((g) => g.id == fitnessGoal)) {
           final matchedFitnessGoal = fitnessGoalList.firstWhere(
             (g) => g.id == fitnessGoal,
           );
@@ -291,7 +291,7 @@ class UpdateHealthProfileController extends GetxController {
         final int? fitnessLevel = getHealthProfileData.value.fitnessLevel;
         if (fitnessLevel != null &&
             fitnessLevel != 0 &&
-            genderTypeList.any((g) => g.id == fitnessLevel)) {
+            fitnessLevelList.any((g) => g.id == fitnessLevel)) {
           final matchedFitnessLevel = fitnessLevelList.firstWhere(
             (g) => g.id == fitnessLevel,
           );
