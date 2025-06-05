@@ -2,7 +2,6 @@ import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
-import 'package:get/get_connect/http/src/utils/utils.dart';
 import 'package:step_app/logger/app_logger.dart';
 import 'package:step_app/routes/app_routes.dart';
 import 'package:step_app/screens/health_profile/health_profile_controller.dart';

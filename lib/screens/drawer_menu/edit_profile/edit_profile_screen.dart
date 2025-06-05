@@ -56,7 +56,7 @@ class _EditProfileScreenState extends State<EditProfileScreen> {
                                 crossAxisAlignment: CrossAxisAlignment.start,
                                 children: [
                             profileContainer(controller),
-                            PersonalAndFitnessInfo(),
+                            PersonalAndFitnessInfo(controller: controller,),
                             // sizedboxheight(16),
                             Form(
                               key: controller.profileformKey,
