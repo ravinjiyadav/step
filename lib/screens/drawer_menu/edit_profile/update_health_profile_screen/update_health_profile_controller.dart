@@ -10,6 +10,7 @@ import 'package:step_app/screens/health_profile/health_profile_model/fitness_lev
 import 'package:step_app/screens/health_profile/health_profile_model/gender_health_profile_model.dart';
 import 'package:step_app/screens/health_profile/health_profile_model/profession_model.dart';
 import 'package:step_app/screens/health_profile/health_profile_model/weight_units_model.dart';
+import 'package:step_app/utilities/app_notifier.dart';
 
 class UpdateHealthProfileController extends GetxController {
   RxBool isLoading = false.obs;
@@ -33,7 +34,7 @@ class UpdateHealthProfileController extends GetxController {
 
   allApi() async {
     isLoading.value = true;
-    // healthDataIntialize();
+    healthDataIntialize();
     await getHealthProfileDataApi();
     await getGenderListApi();
     await getWeightUnitsAPi();
@@ -44,9 +45,9 @@ class UpdateHealthProfileController extends GetxController {
   }
 
   healthDataIntialize() {
-    selectGenderType.value = genderTypeList.firstWhereOrNull(
-      (gender) => gender.id == getHealthProfileData.value.gender,
-    );
+    // selectGenderType.value = genderTypeList.firstWhereOrNull(
+    //   (gender) => gender.id == getHealthProfileData.value.gender,
+    // );
     dobController.text = getHealthProfileData.value.dob ?? '';
     weightController.text = getHealthProfileData.value.weight?.toString() ?? '';
     selectedFeet.value = getHealthProfileData.value.heightFeet ?? 0;
@@ -106,6 +107,11 @@ class UpdateHealthProfileController extends GetxController {
       update();
     }
     this.getHealthProfileData.value = getHealthProfileData;
+    // await getGenderListApi();
+    // await getWeightUnitsAPi();
+    // await getFitnessGoalListApi();
+    // await getFitnessLevelListApi();
+    // await getProfessionListApi();
     healthDataIntialize();
     update();
 
@@ -136,14 +142,12 @@ class UpdateHealthProfileController extends GetxController {
           );
           selectGenderType.value = matchedGender;
           AppLogger.logD("Selected Gender from API: ${matchedGender.gender}");
-        } else {
-          selectGenderType.value =
-              null; // or GenderData(id: 0, gender: 'Select Gender') if needed
-          AppLogger.logD("No valid gender selected from profile");
         }
-        AppLogger.logD(
-          "Available genders: ${genderTypeList.map((e) => '${e.id} - ${e.gender}').toList()}",
-        );
+        //  else {
+        //   selectGenderType.value =
+        //       null;
+
+        // }
       } else {
         AppLogger.logD("Failed to fetch gender list  ${res['msg']}");
       }
@@ -184,11 +188,11 @@ class UpdateHealthProfileController extends GetxController {
           AppLogger.logD(
             "Selected WeightUnit from API: ${matchedWeightUnit.unit}",
           );
-        } else {
-          selectGenderType.value =
-              null; // or GenderData(id: 0, gender: 'Select Gender') if needed
-          AppLogger.logD("No valid gender selected from profile");
         }
+        //  else {
+        //   selectWeightUnit.value =
+        //       null;
+        // }
       } else {
         // Handle the case where the API call was not successful
         AppLogger.logD("Failed to fetch weight units: ${res['msg']}");
@@ -201,19 +205,25 @@ class UpdateHealthProfileController extends GetxController {
   }
 
   Future<void> selectDate(BuildContext context) async {
+    final DateTime today = DateTime.now();
+    final DateTime earliestDate = DateTime(today.year - 120); // 120 years ago
+
     final DateTime? picked = await showDatePicker(
       context: context,
-      initialDate: DateTime.now(),
-      firstDate: DateTime(1900),
-      lastDate: DateTime.now(),
+      initialDate: today.subtract(
+        Duration(days: 365 * 25),
+      ), // default: ~25 years ago
+      firstDate: earliestDate,
+      lastDate: today,
     );
+
     if (picked != null) {
       String selectedDate = DateFormat("yyyy-MM-dd").format(picked);
-
       dobController.text = selectedDate;
-      AppLogger.logD("Selected date: ${dobController.text}");
+      AppLogger.logD("Selected date: $selectedDate");
     }
   }
+
   // //////////////FitnessGoal Api /////////////////////////////////////////
 
   RxList<FitnessGoalList> fitnessGoalList = <FitnessGoalList>[].obs;
@@ -240,14 +250,12 @@ class UpdateHealthProfileController extends GetxController {
           );
           selectFitnessGoalType.value = matchedFitnessGoal;
           AppLogger.logD("Selected Goal from API: ${matchedFitnessGoal.goal}");
-        } else {
-          selectGenderType.value =
-              null; // or GenderData(id: 0, gender: 'Select Gender') if needed
-          AppLogger.logD("No valid gender selected from profile");
         }
-        AppLogger.logD(
-          "Available genders: ${genderTypeList.map((e) => '${e.id} - ${e.gender}').toList()}",
-        );
+        // else {
+        //   selectFitnessGoalType.value =
+        //       null;
+        // }
+
         ////////////////Get data
       } else {
         AppLogger.logD("Failed to fetch fitnessGoal list  ${res['msg']}");
@@ -286,14 +294,11 @@ class UpdateHealthProfileController extends GetxController {
           AppLogger.logD(
             "Selected Level from API: ${matchedFitnessLevel.fitnessLevel}",
           );
-        } else {
-          selectGenderType.value =
-              null; // or GenderData(id: 0, gender: 'Select Gender') if needed
-          AppLogger.logD("No valid gender selected from profile");
         }
-        AppLogger.logD(
-          "Available genders: ${genderTypeList.map((e) => '${e.id} - ${e.gender}').toList()}",
-        );
+        // else {
+        //   selectFitnessLevelType.value =
+        //       null;
+        // }
       } else {
         AppLogger.logD("Failed to fetch FitnessLevelList  ${res['msg']}");
       }
@@ -331,11 +336,12 @@ class UpdateHealthProfileController extends GetxController {
           AppLogger.logD(
             "Selected Level from API: ${matchedProfession.profession}",
           );
-        } else {
-          selectGenderType.value =
-              null; // or GenderData(id: 0, gender: 'Select Gender') if needed
-          AppLogger.logD("No valid gender selected from profile");
         }
+        // else {
+        //   selectProfessionType.value =
+        //       null; // or GenderData(id: 0, gender: 'Select Gender') if needed
+        //   AppLogger.logD("No valid gender selected from profile");
+        // }
       } else {
         AppLogger.logD("Failed to fetch gender list  ${res['msg']}");
       }
@@ -346,8 +352,35 @@ class UpdateHealthProfileController extends GetxController {
     }
   }
 
+  //////////////Weight Validation and Sending Data
+  bool validateWeight() {
+    final String weightText = weightController.text.trim();
+    if (weightText.isEmpty) return false;
+
+    final double? weight = double.tryParse(weightText);
+    if (weight == null) return false;
+
+    final int? selectedUnitId = selectWeightUnit.value?.id;
+
+    if (selectedUnitId == 1 && weight > 317) {
+      AppLogger.logD("Weight cannot exceed 317 kg");
+      return false;
+    } else if (selectedUnitId == 2 && weight > 700) {
+      AppLogger.logD("Weight cannot exceed 700 pounds");
+      return false;
+    }
+
+    return true;
+  }
+
   Future<void> sendAllData() async {
     isButtonLoading.value = true;
+    if (!validateWeight()) {
+      AppNotifier.showErrorSnackBar(message: "Please enter a valid weight.");
+      weightController.clear();
+      isButtonLoading.value = false;
+      return;
+    }
     final Map<String, dynamic> rawData = {
       "gender": selectGenderType.value?.id,
       // 1,
@@ -369,11 +402,11 @@ class UpdateHealthProfileController extends GetxController {
     final Map res = await ApiService.healthProfileAPi(rawData);
 
     if (res["success"]) {
-      // AppNotifier.showSuccessSnackBar(message: res["msg"]);
+      AppNotifier.showSuccessSnackBar(message: res["msg"]);
       Routes.bottomBarScreen();
     } else {
       AppLogger.logD(res["msg"]);
-      Routes.bottomBarScreen();
+      // Routes.bottomBarScreen();
     }
     isButtonLoading.value = false;
   }

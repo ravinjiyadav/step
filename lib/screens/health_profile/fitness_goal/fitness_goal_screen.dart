@@ -1,8 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
-import 'package:step_app/logger/app_logger.dart';
-import 'package:step_app/routes/app_routes.dart';
 import 'package:step_app/screens/health_profile/fitness_goal/fitness_goal_controller.dart';
 import 'package:step_app/screens/health_profile/health_profile_controller.dart';
 import 'package:step_app/screens/health_profile/widgets/progress_bar_widget.dart';

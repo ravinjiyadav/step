@@ -94,7 +94,35 @@ class FitnessProfileController extends GetxController {
     }
   }
 
+  bool validateWeight() {
+    final String weightText = healthProfileController.weightController.text
+        .trim();
+    if (weightText.isEmpty) return false;
+
+    final double? weight = double.tryParse(weightText);
+    if (weight == null) return false;
+
+    final int? selectedUnitId =
+        healthProfileController.selectWeightUnit.value?.id;
+
+    if (selectedUnitId == 1 && weight > 317) {
+      AppLogger.logD("Weight cannot exceed 317 kg");
+      return false;
+    } else if (selectedUnitId == 2 && weight > 700) {
+      AppLogger.logD("Weight cannot exceed 700 pounds");
+      return false;
+    }
+
+    return true;
+  }
+
   Future<void> sendAllData() async {
+    
+    if (!validateWeight()) {
+      AppNotifier.showErrorSnackBar(message: "Please enter a valid weight.");
+      healthProfileController.weightController.clear();
+      return;
+    }
     final Map<String, dynamic> rawData = {
       "gender": healthProfileController.selectGenderType.value?.id,
       // 1,

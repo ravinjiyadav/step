@@ -121,7 +121,7 @@ class _UpdateHealthProfileScreenState extends State<UpdateHealthProfileScreen> {
                               onChanged: (newValue) {
                                 controller.selectGenderType.value = newValue;
                                 AppLogger.logD(
-                                  'Selected gender: ${newValue.gender}',
+                                  'Selected gender: ${controller.selectGenderType.value}',
                                 );
                               },
                               items: controller.genderTypeList
@@ -140,7 +140,7 @@ class _UpdateHealthProfileScreenState extends State<UpdateHealthProfileScreen> {
                               isEnable: false,
                               title: "Date of Birth",
                               isAstricShow: false,
-                              onTapTextField: (){
+                              onTapTextField: () {
                                 controller.selectDate(context);
                               },
                               controller: controller.dobController,

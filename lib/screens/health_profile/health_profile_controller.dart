@@ -91,17 +91,22 @@ class HealthProfileController extends GetxController {
   }
 
   Future<void> selectDate(BuildContext context) async {
+    final DateTime today = DateTime.now();
+    final DateTime earliestDate = DateTime(today.year - 120); // 120 years ago
+
     final DateTime? picked = await showDatePicker(
       context: context,
-      initialDate: DateTime.now(),
-      firstDate: DateTime(1900),
-      lastDate: DateTime.now(),
+      initialDate: today.subtract(
+        Duration(days: 365 * 25),
+      ), // default: ~25 years ago
+      firstDate: earliestDate,
+      lastDate: today,
     );
+
     if (picked != null) {
       String selectedDate = DateFormat("yyyy-MM-dd").format(picked);
-
       dobController.text = selectedDate;
-      AppLogger.logD("Selected date: ${dobController.text}");
+      AppLogger.logD("Selected date: $selectedDate");
     }
   }
 }
