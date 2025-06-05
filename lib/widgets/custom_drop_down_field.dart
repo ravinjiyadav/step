@@ -23,7 +23,7 @@ class CustomDropDownField<T> extends StatelessWidget {
     this.hintText,
     this.onTap,
   });
-  // {required List<DropdownMenuItem<T>>? items}
+
   @override
   Widget build(BuildContext context) {
     return DropdownButtonFormField<T>(
@@ -61,13 +61,13 @@ class CustomDropDownField<T> extends StatelessWidget {
           borderRadius: BorderRadius.circular(8.sp),
           borderSide: BorderSide(color: ColorUtility.colorEEEEEE, width: 1.0),
         ),
-        enabledBorder: OutlineInputBorder(
-          borderRadius: BorderRadius.circular(8.sp),
-          borderSide: const BorderSide(
-            color: ColorUtility.colorEEEEEE,
-            width: 1.0,
-          ),
-        ),
+        // enabledBorder: OutlineInputBorder(
+        //   borderRadius: BorderRadius.circular(8.sp),
+        //   borderSide: const BorderSide(
+        //     color: ColorUtility.colorEEEEEE,
+        //     width: 1.0,
+        //   ),
+        // ),
         focusedBorder: OutlineInputBorder(
           borderRadius: BorderRadius.circular(8.sp),
           borderSide: const BorderSide(

@@ -9,6 +9,9 @@ import 'package:step_app/screens/health_profile/health_profile_controller.dart';
 import 'package:step_app/screens/health_profile/health_profile_model/gender_health_profile_model.dart';
 import 'package:step_app/screens/health_profile/health_profile_model/weight_units_model.dart';
 import 'package:step_app/screens/health_profile/widgets/progress_bar_widget.dart';
+import 'package:step_app/utilities/color_utility.dart';
+import 'package:step_app/utilities/style_utility.dart';
+import 'package:step_app/utilities/text_size_utility.dart';
 import 'package:step_app/widgets/appbars/common_appbar.dart';
 import 'package:step_app/widgets/buttons/custom_button.dart';
 import 'package:step_app/widgets/custom_drop_down_field.dart';
@@ -34,7 +37,6 @@ class _HealthProfileScreenState extends State<HealthProfileScreen> {
 
   String selectedHeight = 'Select Height';
 
- 
   void showHeightPicker(BuildContext context) {
     showModalBottomSheet(
       context: context,
@@ -126,25 +128,30 @@ class _HealthProfileScreenState extends State<HealthProfileScreen> {
                             hintText: 'Select Gender',
                             value: controller.selectGenderType,
                             onChanged: (newValue) {
-                              controller.selectGenderType.value =
-                                  newValue ;
+                              controller.selectGenderType.value = newValue;
                               AppLogger.logD(
                                 'Selected gender: ${newValue.gender}',
                               );
                             },
                             items: controller.genderTypeList
                                 .map(
-                                  (GenderData value) => DropdownMenuItem<GenderData>(
-                                    value: value,
-                                    child: Text(value.gender ?? ''),
-                                  ),
+                                  (GenderData value) =>
+                                      DropdownMenuItem<GenderData>(
+                                        value: value,
+                                        child: Text(value.gender ?? ''),
+                                      ),
                                 )
                                 .toList(),
                           ),
                           SizedBox(height: 20.h),
                           BlacktextField(
                             title: "Date of Birth",
+                            readonly: true,
+                            isEnable: false,
                             controller: controller.dobController,
+                            onTapTextField: () {
+                              controller.selectDate(context);
+                            },
                             hintText: "DOB",
                             isAstricShow: false,
                             suffixWidget: InkWell(
@@ -212,22 +219,56 @@ class _HealthProfileScreenState extends State<HealthProfileScreen> {
                                     : '',
                               ),
                               readOnly: true,
-                              style: TextStyle(color: Colors.white),
+                              style: StyleUtility.ts14white400SoroFBF8FF
+                                  .copyWith(
+                                    fontSize: TextSizeUtility.textSize14.sp,
+                                  ),
                               onTap: () => showHeightPicker(context),
+
                               decoration: InputDecoration(
-                                hintText: 'Select Height',
-                                hintStyle: TextStyle(color: Colors.white60),
-                                labelText: controller.isHeightSelected.value
-                                    ? 'Height'
-                                    : null,
-                                labelStyle: TextStyle(color: Colors.white),
-                                enabledBorder: OutlineInputBorder(
-                                  borderRadius: BorderRadius.circular(8.r),
-                                  borderSide: BorderSide(color: Colors.white),
+                                contentPadding: EdgeInsets.only(
+                                  left: 16.w,
+                                  top: 12,
+                                  bottom: 12,
+                                  right: 8.w,
                                 ),
+                                hintText: 'Select Height',
+                                hintStyle: StyleUtility.hintTextStyle.copyWith(
+                                  color: ColorUtility.color999999,
+                                  fontSize: TextSizeUtility.textSize14.sp,
+                                ),
+                                labelText: 'Height',
+
+                                labelStyle: TextStyle(color: Colors.white),
+                                border: OutlineInputBorder(
+                                  borderRadius: BorderRadius.circular(8.r),
+                                  borderSide: BorderSide(
+                                    width: 1,
+                                    color: ColorUtility.colorEEEEEE,
+                                  ),
+                                ),
+                                disabledBorder: OutlineInputBorder(
+                                  borderRadius: BorderRadius.circular(8.r),
+                                  borderSide: BorderSide(
+                                    width: 1,
+                                    color: ColorUtility.color686868,
+                                  ),
+                                ),
+                                // enabledBorder: OutlineInputBorder(
+                                //   borderRadius: borderRadius ?? BorderRadius.circular(8.r),
+                                //   borderSide: BorderSide(
+                                //     width: 1,
+                                //     color: enabledBorderColor ??
+                                //         ColorUtility.colorEEEEEE,
+                                //   ),
+                                // ),
                                 focusedBorder: OutlineInputBorder(
                                   borderRadius: BorderRadius.circular(8.r),
-                                  borderSide: BorderSide(color: Colors.white),
+                                  borderSide: BorderSide(
+                                    width: 1,
+                                    color: ColorUtility.colorEEEEEE,
+                                    // focused color
+                                  ),
                                 ),
                               ),
                             ),
@@ -250,4 +291,3 @@ class _HealthProfileScreenState extends State<HealthProfileScreen> {
     );
   }
 }
-

@@ -117,7 +117,7 @@ class FitnessProfileController extends GetxController {
     final Map res = await ApiService.healthProfileAPi(rawData);
 
     if (res["success"]) {
-      AppNotifier.showSuccessSnackBar(message: res["msg"]);
+      // AppNotifier.showSuccessSnackBar(message: res["msg"]);
       Routes.bottomBarScreen();
     } else {
       AppLogger.logD(res["msg"]);

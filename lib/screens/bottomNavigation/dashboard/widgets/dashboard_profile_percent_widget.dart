@@ -25,7 +25,7 @@ class DashboarProfilePercentWidget extends StatelessWidget {
     }
     return InkWell(
       onTap: () {
-        Routes.healthProfileScreen();
+        Routes.updateHealthProfileScreen();
       },
       child: Container(
         width: double.infinity,
