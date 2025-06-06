@@ -8,6 +8,7 @@ import 'package:step_app/screens/health_profile/health_profile_controller.dart';
 import 'package:step_app/screens/health_profile/health_profile_model/gender_health_profile_model.dart';
 import 'package:step_app/screens/health_profile/health_profile_model/weight_units_model.dart';
 import 'package:step_app/screens/health_profile/widgets/progress_bar_widget.dart';
+import 'package:step_app/utilities/app_notifier.dart';
 import 'package:step_app/utilities/color_utility.dart';
 import 'package:step_app/utilities/style_utility.dart';
 import 'package:step_app/utilities/text_size_utility.dart';
@@ -181,17 +182,15 @@ class _HealthProfileScreenState extends State<HealthProfileScreen> {
                                 width: 125.w,
                                 child: CustomDropDownField(
                                   value: controller.selectWeightUnit,
+                                   label: 'Unit',
+                                    labelShow: true,
                                   onChanged: (newValue) {
                                     controller.selectWeightUnit.value =
                                         newValue!;
-                                    // controller.selectWeightUnit.value =
-                                    //     newValue!;
+
                                     AppLogger.logD(
                                       'Selected weight unit: ${newValue.unit}',
                                     );
-                                    // controller.weightUnitList.forEach((goal) {
-                                    //   AppLogger.logD('Selected goal: $goal');
-                                    // });
                                   },
                                   items: controller.weightUnitList
                                       .map(
@@ -253,20 +252,12 @@ class _HealthProfileScreenState extends State<HealthProfileScreen> {
                                     color: ColorUtility.color686868,
                                   ),
                                 ),
-                                // enabledBorder: OutlineInputBorder(
-                                //   borderRadius: borderRadius ?? BorderRadius.circular(8.r),
-                                //   borderSide: BorderSide(
-                                //     width: 1,
-                                //     color: enabledBorderColor ??
-                                //         ColorUtility.colorEEEEEE,
-                                //   ),
-                                // ),
+
                                 focusedBorder: OutlineInputBorder(
                                   borderRadius: BorderRadius.circular(8.r),
                                   borderSide: BorderSide(
                                     width: 1,
                                     color: ColorUtility.colorEEEEEE,
-                                    // focused color
                                   ),
                                 ),
                               ),
@@ -277,6 +268,16 @@ class _HealthProfileScreenState extends State<HealthProfileScreen> {
                             buttonText: "Next",
                             height: 44.h,
                             onTap: () {
+                              final isValid = controller.validateWeight();
+
+                              if (!isValid) {
+                                AppNotifier.showErrorSnackBar(
+                                  message: "Please enter a valid weight.",
+                                );
+                                controller.weightController.clear();
+                                return;
+                              }
+
                               Routes.fitnessGoalHealthProfileScreen();
                             },
                           ),

@@ -169,9 +169,12 @@ class _UpdateHealthProfileScreenState extends State<UpdateHealthProfileScreen> {
                                 ),
                                 SizedBox(width: 20.w),
                                 SizedBox(
-                                  width: 125.w,
+                                  width: 126.w,
                                   child: CustomDropDownField(
                                     value: controller.selectWeightUnit,
+                                    label: 'Unit',
+                                    hintText: 'Select Unit',
+                                    labelShow: true,
                                     onChanged: (newValue) {
                                       controller.selectWeightUnit.value =
                                           newValue!;
@@ -259,6 +262,7 @@ class _UpdateHealthProfileScreenState extends State<UpdateHealthProfileScreen> {
                             CustomDropDownField(
                               labelShow: true,
                               label: 'Profession',
+                              hintText: 'Select Profession',
                               value: controller.selectProfessionType,
                               onChanged: (newValue) {
                                 controller.selectProfessionType.value =
@@ -278,6 +282,7 @@ class _UpdateHealthProfileScreenState extends State<UpdateHealthProfileScreen> {
                             CustomDropDownField(
                               labelShow: true,
                               label: 'Fitness Level',
+                              hintText: 'Select Fitness Level',
                               value: controller.selectFitnessLevelType,
                               onChanged: (newValue) {
                                 controller.selectFitnessLevelType.value =
@@ -297,6 +302,7 @@ class _UpdateHealthProfileScreenState extends State<UpdateHealthProfileScreen> {
                             CustomDropDownField(
                               labelShow: true,
                               label: 'Fitness Goal',
+                              hintText: 'Select Fitness Goal',
                               value: controller.selectFitnessGoalType,
                               onChanged: (newValue) {
                                 controller.selectFitnessGoalType.value =

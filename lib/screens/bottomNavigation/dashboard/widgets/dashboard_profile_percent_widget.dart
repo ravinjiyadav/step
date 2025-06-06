@@ -30,7 +30,7 @@ class DashboarProfilePercentWidget extends StatelessWidget {
       child: Container(
         width: double.infinity,
         margin: EdgeInsets.only(left: 10.sp, right: 16.sp, top: 8.sp),
-        padding: EdgeInsets.symmetric(horizontal: 16.sp, vertical: 12.sp),
+        padding: EdgeInsets.symmetric(horizontal: 16.sp, vertical: 7.sp),
         decoration: BoxDecoration(
           color: ColorUtility.color5C65E1.withValues(alpha: 0.16),
           borderRadius: BorderRadius.circular(18.sp),
@@ -45,7 +45,7 @@ class DashboarProfilePercentWidget extends StatelessWidget {
               ),
             ),
             CircularPercentIndicator(
-              radius: 25.0,
+              radius: 23.0,
               lineWidth: 4.0,
               percent: percent,
               center: Text(

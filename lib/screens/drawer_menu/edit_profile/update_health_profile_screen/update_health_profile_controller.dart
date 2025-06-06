@@ -355,7 +355,7 @@ class UpdateHealthProfileController extends GetxController {
   //////////////Weight Validation and Sending Data
   bool validateWeight() {
     final String weightText = weightController.text.trim();
-    if (weightText.isEmpty) return false;
+    if (weightText.isEmpty) return true;
 
     final double? weight = double.tryParse(weightText);
     if (weight == null) return false;

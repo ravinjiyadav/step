@@ -109,4 +109,27 @@ class HealthProfileController extends GetxController {
       AppLogger.logD("Selected date: $selectedDate");
     }
   }
+
+  //////////////////////Weight Validation
+  
+
+  bool validateWeight() {
+    final String weightText = weightController.text.trim();
+    if (weightText.isEmpty) return true;
+
+    final double? weight = double.tryParse(weightText);
+    if (weight == null) return false;
+
+    final int? selectedUnitId = selectWeightUnit.value?.id;
+
+    if (selectedUnitId == 1 && weight > 317) {
+      AppLogger.logD("Weight cannot exceed 317 kg");
+      return false;
+    } else if (selectedUnitId == 2 && weight > 700) {
+      AppLogger.logD("Weight cannot exceed 700 pounds");
+      return false;
+    }
+
+    return true;
+  }
 }

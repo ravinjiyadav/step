@@ -62,6 +62,7 @@ class _FitnessGoalProfileScreenState extends State<FitnessGoalProfileScreen> {
                                 CustomDropDownField(
                                   labelShow: true,
                                   label: 'Profession',
+                                  hintText: 'Select Profession',
                                   value: controller.selectProfessionType,
                                   onChanged: (newValue) {
                                     controller.selectProfessionType.value =
@@ -84,11 +85,11 @@ class _FitnessGoalProfileScreenState extends State<FitnessGoalProfileScreen> {
                                 CustomDropDownField(
                                   labelShow: true,
                                   label: 'Fitness Level',
+                                  hintText: 'Select Fitness Level',
                                   value: controller.selectFitnessLevelType,
                                   onChanged: (newValue) {
                                     controller.selectFitnessLevelType.value =
                                         newValue!;
-                                  
                                   },
                                   items: controller.fitnessLevelList
                                       .map(
@@ -106,11 +107,11 @@ class _FitnessGoalProfileScreenState extends State<FitnessGoalProfileScreen> {
                                 CustomDropDownField(
                                   labelShow: true,
                                   label: 'Fitness Goal',
+                                  hintText: 'Select Fitness Goal',
                                   value: controller.selectFitnessGoalType,
                                   onChanged: (newValue) {
                                     controller.selectFitnessGoalType.value =
                                         newValue!;
-                                  
                                   },
                                   items: controller.fitnessGoalList
                                       .map(
