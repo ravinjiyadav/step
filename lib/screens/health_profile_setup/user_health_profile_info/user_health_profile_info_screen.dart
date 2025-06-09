@@ -112,7 +112,7 @@ class _HealthProfileScreenState extends State<UserHealthProfileInfoScreen> {
             FooterGifWidget(),
             SingleChildScrollView(
               child: Padding(
-                padding: EdgeInsets.symmetric(horizontal: 16.w, vertical: 24.h),
+                padding: EdgeInsets.symmetric(horizontal: 16.w, vertical: 20.h),
                 child: Obx(
                   () => controller.isLoading.value
                       ? Center(child: CircularProgressIndicator())
