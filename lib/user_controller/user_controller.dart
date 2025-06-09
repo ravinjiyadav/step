@@ -54,7 +54,8 @@ class UserController extends GetxController {
 
   afterLoginShowHealth() {
     if (Preference.getHealthScreenShow() && Preference.getFirstTimeLogin()) {
-      Routes.healthProfileScreen();
+      // Routes.healthProfileScreen();
+      Routes.stayHealthyHealthProfileScreen();
     } else {
       Routes.bottomBarScreen();
     }
@@ -89,7 +90,8 @@ class UserController extends GetxController {
       return;
     }
     if (Preference.getHealthScreenShow() && Preference.getFirstTimeLogin()) {
-      Routes.healthProfileScreen();
+      // Routes.healthProfileScreen();
+      Routes.stayHealthyHealthProfileScreen();
       return;
     }
     Routes.bottomBarScreen();

@@ -49,9 +49,7 @@ class LoginController extends GetxController {
       final bool showHealthForm = res["data"] ?? false;
       Preference.setHealthScreenShow(showHealthForm);
       AppLogger.logD("Show Health Form: $showHealthForm");
-      // if (showHealthForm) {
-      //   Routes.healthProfileScreen();
-      // }
+     
     }
   }
 
@@ -118,7 +116,8 @@ class LoginController extends GetxController {
           Preference.getFirstTimeLogin()) {
         AppLogger.logD("Show Alert is false and Health Screen is true");
 
-        Routes.healthProfileScreen();
+        // Routes.healthProfileScreen();
+        Routes.stayHealthyHealthProfileScreen();
         return;
       }
 

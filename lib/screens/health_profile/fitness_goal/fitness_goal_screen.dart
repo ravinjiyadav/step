@@ -125,6 +125,7 @@ class _FitnessGoalProfileScreenState extends State<FitnessGoalProfileScreen> {
                                 Spacer(),
                                 CustomButton(
                                   buttonText: "Submit",
+                                  isLoading: controller.isButtonLoading.value,
                                   height: 44.h,
                                   onTap: () async {
                                     await controller.sendAllData();

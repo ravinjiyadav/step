@@ -116,6 +116,8 @@ class ImageUtility {
       'assets/images/mask_with_sprinkle_img.png';
   static String profileInfoBgImage =
       'assets/images/profile_info_bg_image.png';
+  static String stayHealthyImage =
+      'assets/images/stay_healthy_image.png';
 
 
 

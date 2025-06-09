@@ -1,5 +1,6 @@
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
 import 'package:step_app/logger/app_logger.dart';
@@ -146,7 +147,7 @@ class _UpdateHealthProfileScreenState extends State<UpdateHealthProfileScreen> {
                               controller: controller.dobController,
                               hintText: "DOB",
                               suffixWidget: InkWell(
-                                onTap: () => controller.selectDate(context),
+                                // onTap: () => controller.selectDate(context),
                                 child: Icon(
                                   Icons.calendar_today,
                                   color: Colors.white,
@@ -162,6 +163,9 @@ class _UpdateHealthProfileScreenState extends State<UpdateHealthProfileScreen> {
                                   child: BlacktextField(
                                     controller: controller.weightController,
                                     textInputType: TextInputType.number,
+                                    inputFormatter: [
+                                      FilteringTextInputFormatter.digitsOnly,
+                                    ],
                                     title: "Weight",
                                     hintText: 'Weight',
                                     isAstricShow: false,

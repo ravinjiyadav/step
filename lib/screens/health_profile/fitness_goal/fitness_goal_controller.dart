@@ -11,6 +11,7 @@ import 'package:step_app/utilities/app_notifier.dart';
 
 class FitnessProfileController extends GetxController {
   RxBool isLoading = false.obs;
+  RxBool isButtonLoading = false.obs;
   final HealthProfileController healthProfileController = Get.put(
     HealthProfileController(),
   );
@@ -94,44 +95,42 @@ class FitnessProfileController extends GetxController {
     }
   }
 
- 
-
   Future<void> sendAllData() async {
-    
-    // if (!validateWeight()) {
-    //   AppNotifier.showErrorSnackBar(message: "Please enter a valid weight.");
-    //   healthProfileController.weightController.clear();
-    //   return;
-    // }
-    final Map<String, dynamic> rawData = {
-      "gender": healthProfileController.selectGenderType.value?.id,
-      // 1,
-      "dob": healthProfileController.dobController.text.trim(),
-      // "2001-11-02",
-      "weight": int.tryParse(
-        healthProfileController.weightController.text.trim(),
-      ),
+    try {
+      isButtonLoading.value = true;
 
-      "weight_unit": healthProfileController.selectWeightUnit.value?.id,
+      final Map<String, dynamic> rawData = {
+        "gender": healthProfileController.selectGenderType.value?.id,
+        // 1,
+        "dob": healthProfileController.dobController.text.trim(),
+        // "2001-11-02",
+        "weight": int.tryParse(
+          healthProfileController.weightController.text.trim(),
+        ),
 
-      "height_feet": healthProfileController.selectedFeet,
-      "height_inches": healthProfileController.selectedInch,
-      "fitness_goal": selectFitnessGoalType.value?.id,
-      "fitness_level": selectFitnessLevelType.value?.id,
-      "profession": selectProfessionType.value?.id,
-    };
-    AppLogger.logD("Raw Data: $rawData");
+        "weight_unit": healthProfileController.selectWeightUnit.value?.id,
 
-    final Map res = await ApiService.healthProfileAPi(rawData);
+        "height_feet": healthProfileController.selectedFeet,
+        "height_inches": healthProfileController.selectedInch,
+        "fitness_goal": selectFitnessGoalType.value?.id,
+        "fitness_level": selectFitnessLevelType.value?.id,
+        "profession": selectProfessionType.value?.id,
+      };
+      AppLogger.logD("Raw Data: $rawData");
 
-    if (res["success"]) {
-      // AppNotifier.showSuccessSnackBar(message: res["msg"]);
-      Routes.bottomBarScreen();
-    } else {
-      AppLogger.logD(res["msg"]);
-      Routes.bottomBarScreen();
+      final Map res = await ApiService.healthProfileAPi(rawData);
+
+      if (res["success"]) {
+        // AppNotifier.showSuccessSnackBar(message: res["msg"]);
+        Routes.bottomBarScreen();
+      } else {
+        AppLogger.logD(res["msg"]);
+        Routes.bottomBarScreen();
+      }
+    } catch (e) {
+      AppLogger.logD("Error sending data: $e");
+    } finally {
+      isButtonLoading.value = false;
     }
-
-    isLoading.value = false;
   }
 }
