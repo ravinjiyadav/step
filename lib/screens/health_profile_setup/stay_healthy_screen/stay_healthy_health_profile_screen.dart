@@ -5,7 +5,6 @@ import 'package:step_app/utilities/color_utility.dart';
 import 'package:step_app/utilities/image_utility.dart';
 import 'package:step_app/utilities/style_utility.dart';
 import 'package:step_app/widgets/buttons/custom_button.dart';
-// import 'package:step_app/utilities/color_utility.dart';
 
 class StayHealthyHealthProfileScreen extends StatelessWidget {
   const StayHealthyHealthProfileScreen({super.key});
@@ -13,7 +12,6 @@ class StayHealthyHealthProfileScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      // backgroundColor: ColorUtility.color0E0E0F,
       body: SafeArea(
         child: Padding(
           padding: EdgeInsets.all(16.h),

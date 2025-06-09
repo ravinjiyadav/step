@@ -1,19 +1,17 @@
 import 'package:get/get.dart';
 import 'package:step_app/logger/app_logger.dart';
 import 'package:step_app/networking/api_service.dart';
-import 'package:step_app/networking/common_show_dialogs.dart';
 import 'package:step_app/routes/app_routes.dart';
-import 'package:step_app/screens/health_profile/health_profile_controller.dart';
-import 'package:step_app/screens/health_profile/health_profile_model/fitness_goal_model.dart';
-import 'package:step_app/screens/health_profile/health_profile_model/fitness_level_model.dart';
-import 'package:step_app/screens/health_profile/health_profile_model/profession_model.dart';
-import 'package:step_app/utilities/app_notifier.dart';
+import 'package:step_app/screens/health_profile_setup/user_health_profile_info/user_health_profile_info_controller.dart';
+import 'package:step_app/screens/health_profile_setup/health_profile_model/fitness_goal_model.dart';
+import 'package:step_app/screens/health_profile_setup/health_profile_model/fitness_level_model.dart';
+import 'package:step_app/screens/health_profile_setup/health_profile_model/profession_model.dart';
 
-class FitnessProfileController extends GetxController {
+class LifeStyleGoalController extends GetxController {
   RxBool isLoading = false.obs;
   RxBool isButtonLoading = false.obs;
-  final HealthProfileController healthProfileController = Get.put(
-    HealthProfileController(),
+  final UserHealthProfileInfoController healthProfileController = Get.put(
+    UserHealthProfileInfoController(),
   );
 
   // //////////////FitnessGoal Api /////////////////////////////////////////

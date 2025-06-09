@@ -1,26 +1,26 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
-import 'package:step_app/screens/health_profile/fitness_goal/fitness_goal_controller.dart';
-import 'package:step_app/screens/health_profile/health_profile_controller.dart';
-import 'package:step_app/screens/health_profile/widgets/progress_bar_widget.dart';
+import 'package:step_app/screens/health_profile_setup/life_style_goal/life_style_goal_controller.dart';
+import 'package:step_app/screens/health_profile_setup/user_health_profile_info/user_health_profile_info_controller.dart';
+import 'package:step_app/screens/health_profile_setup/widgets/progress_bar_widget.dart';
 import 'package:step_app/widgets/appbars/common_appbar.dart';
 import 'package:step_app/widgets/buttons/custom_button.dart';
 import 'package:step_app/widgets/custom_drop_down_field.dart';
 import 'package:step_app/widgets/footer_gif_widget.dart';
 
-class FitnessGoalProfileScreen extends StatefulWidget {
-  const FitnessGoalProfileScreen({super.key});
+class LifestyleGoalsScreenScreen extends StatefulWidget {
+  const LifestyleGoalsScreenScreen({super.key});
 
   @override
-  State<FitnessGoalProfileScreen> createState() =>
-      _FitnessGoalProfileScreenState();
+  State<LifestyleGoalsScreenScreen> createState() =>
+      _LifestyleGoalsScreenScreenState();
 }
 
-class _FitnessGoalProfileScreenState extends State<FitnessGoalProfileScreen> {
-  final FitnessProfileController controller = Get.find();
-  final HealthProfileController healthProfileController = Get.put(
-    HealthProfileController(),
+class _LifestyleGoalsScreenScreenState extends State<LifestyleGoalsScreenScreen> {
+  final LifeStyleGoalController controller = Get.find();
+  final UserHealthProfileInfoController healthProfileController = Get.put(
+    UserHealthProfileInfoController(),
   );
   @override
   void initState() {
@@ -53,7 +53,8 @@ class _FitnessGoalProfileScreenState extends State<FitnessGoalProfileScreen> {
                           ProgressBarWidget(
                             stepIndex: 1,
                             quetionText: '2',
-                            titleText: 'Your Fitness Goals',
+                            titleText: 'Your Lifestyle & Goals',
+                            subText: 'Tell us how you live and what you aim to achieve',
                           ),
                           SizedBox(height: 24.h),
                           Expanded(

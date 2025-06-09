@@ -112,7 +112,7 @@ class _WarningMessageScreenState extends State<WarningMessageScreen> {
                                     CustomButton(
                                       onTap: () {
                                         if (Preference.getHealthScreenShow() ) {
-                                          // Routes.healthProfileScreen();
+                                   
                                           Routes.stayHealthyHealthProfileScreen();
                                         } else {
                                           Routes.bottomBarScreen();

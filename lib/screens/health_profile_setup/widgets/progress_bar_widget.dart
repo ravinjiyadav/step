@@ -7,11 +7,12 @@ class ProgressBarWidget extends StatelessWidget {
   final int stepIndex;
   final String quetionText;
   final String titleText;
+  final String? subText;
   const ProgressBarWidget(
       {super.key,
       required this.stepIndex,
       required this.quetionText,
-      required this.titleText});
+      required this.titleText,this.subText});
 
   @override
   Widget build(BuildContext context) {
@@ -53,7 +54,7 @@ class ProgressBarWidget extends StatelessWidget {
         SizedBox(
           height: 10.h,
         ),
-        Text(
+        Text(subText ?? 
           'This information will be used for personalizing your experience & services across Stepmint Platform.',
           style:
               StyleUtility.soraRegularE8E8E8TextStyle.copyWith(fontSize: 12.sp),

@@ -3,11 +3,10 @@ import 'package:get/get.dart';
 import 'package:intl/intl.dart';
 import 'package:step_app/logger/app_logger.dart';
 import 'package:step_app/networking/api_service.dart';
-import 'package:step_app/screens/health_profile/health_profile_model/gender_health_profile_model.dart';
-import 'package:step_app/screens/health_profile/health_profile_model/weight_units_model.dart';
-import 'package:step_app/utilities/app_notifier.dart';
+import 'package:step_app/screens/health_profile_setup/health_profile_model/gender_health_profile_model.dart';
+import 'package:step_app/screens/health_profile_setup/health_profile_model/weight_units_model.dart';
 
-class HealthProfileController extends GetxController {
+class UserHealthProfileInfoController extends GetxController {
   RxBool isLoading = false.obs;
 
   var selectedHeight = ''.obs;
@@ -21,8 +20,8 @@ class HealthProfileController extends GetxController {
     final numericFeet = feet.replaceAll(RegExp(r'[^0-9]'), '');
     final numericInch = inch.replaceAll(RegExp(r'[^0-9]'), '');
 
-    final feetValue = int.tryParse(numericFeet ?? '') ?? 0;
-    final inchValue = int.tryParse(numericInch ?? '') ?? 0;
+    final feetValue = int.tryParse(numericFeet) ?? 0;
+    final inchValue = int.tryParse(numericInch) ?? 0;
 
     isHeightSelected.value = true;
     selectedFeet = feetValue;
@@ -91,7 +90,7 @@ class HealthProfileController extends GetxController {
     }
   }
 
-   Future<void> selectDate(BuildContext context) async {
+  Future<void> selectDate(BuildContext context) async {
     DateTime today = DateTime.now();
     today = DateTime(today.year, today.month, today.day); // Remove time part
 
@@ -114,8 +113,6 @@ class HealthProfileController extends GetxController {
       AppLogger.logD("Selected date: ${dobController.text}");
     }
   }
-
-
 
   //////////////////////Weight Validation
   ///

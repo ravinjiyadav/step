@@ -5,11 +5,11 @@ import 'package:step_app/logger/app_logger.dart';
 import 'package:step_app/networking/api_service.dart';
 import 'package:step_app/routes/app_routes.dart';
 import 'package:step_app/screens/drawer_menu/edit_profile/update_health_profile_screen/get_health_data_model.dart';
-import 'package:step_app/screens/health_profile/health_profile_model/fitness_goal_model.dart';
-import 'package:step_app/screens/health_profile/health_profile_model/fitness_level_model.dart';
-import 'package:step_app/screens/health_profile/health_profile_model/gender_health_profile_model.dart';
-import 'package:step_app/screens/health_profile/health_profile_model/profession_model.dart';
-import 'package:step_app/screens/health_profile/health_profile_model/weight_units_model.dart';
+import 'package:step_app/screens/health_profile_setup/health_profile_model/fitness_goal_model.dart';
+import 'package:step_app/screens/health_profile_setup/health_profile_model/fitness_level_model.dart';
+import 'package:step_app/screens/health_profile_setup/health_profile_model/gender_health_profile_model.dart';
+import 'package:step_app/screens/health_profile_setup/health_profile_model/profession_model.dart';
+import 'package:step_app/screens/health_profile_setup/health_profile_model/weight_units_model.dart';
 import 'package:step_app/utilities/app_notifier.dart';
 
 class UpdateHealthProfileController extends GetxController {

@@ -4,7 +4,7 @@ import 'package:step_app/bindings/bottom_nav_bar_binding.dart';
 import 'package:step_app/bindings/business_expiry_bindings.dart';
 import 'package:step_app/bindings/challenger_ground_binding.dart';
 import 'package:step_app/bindings/chat_bindings.dart';
-import 'package:step_app/bindings/fitness_profile_bindings.dart';
+import 'package:step_app/bindings/life_style_goal_bindings.dart';
 import 'package:step_app/bindings/forgot_password_binding.dart';
 import 'package:step_app/bindings/edit_profile_binding.dart';
 import 'package:step_app/bindings/faq_binding.dart';
@@ -79,9 +79,9 @@ import 'package:step_app/screens/drawer_menu/wallet/screens/wallet/wallet_screen
 import 'package:step_app/screens/drawer_menu/wallet/vesting_transfer_amount/vesting_amount_transfer_screen.dart';
 import 'package:step_app/screens/drawer_menu/withdraw/withdraw_screen.dart';
 import 'package:step_app/screens/enums/wallet_withdrawal_type.dart';
-import 'package:step_app/screens/health_profile/fitness_goal/fitness_goal_screen.dart';
-import 'package:step_app/screens/health_profile/health_profile_screen.dart';
-import 'package:step_app/screens/health_profile/stay_healthy_health_profile_screen.dart';
+import 'package:step_app/screens/health_profile_setup/life_style_goal/life_style_goal_screen.dart';
+import 'package:step_app/screens/health_profile_setup/user_health_profile_info/user_health_profile_info_screen.dart';
+import 'package:step_app/screens/health_profile_setup/stay_healthy_screen/stay_healthy_health_profile_screen.dart';
 import 'package:step_app/utilities/enum.dart';
 import 'package:step_app/widgets/imagepicker/image_viewer_screen.dart';
 import 'package:step_app/widgets/webview/webview_screen.dart';
@@ -494,7 +494,7 @@ class Routes {
     ),
     GetPage(
       name: RouteName.healthProfileScreen,
-      page: () => HealthProfileScreen(),
+      page: () => UserHealthProfileInfoScreen(),
       popGesture: true,
       binding: HealthProfileBindings(),
     ),
@@ -506,9 +506,9 @@ class Routes {
     ),
     GetPage(
       name: RouteName.fitnessGoalHealthProfileScreen,
-      page: () => FitnessGoalProfileScreen(),
+      page: () => LifestyleGoalsScreenScreen(),
       popGesture: true,
-      binding: FitnessProfileBindings(),
+      binding: LifeStyleGoalProfilBindings(),
     ),
 
     GetPage(
