@@ -232,54 +232,33 @@ class _NftBoxScreenState extends State<NftBoxScreen> {
                                       SizedBox(
                                         height: 20.h,
                                       ),
-                                      Row(
-                                        children: [
-                                          SizedBox(
-                                            width: 65.w,
-                                            child: Image.asset(
-                                                ImageUtility.sprinkleLeft),
-                                          ),
-                                          Column(
-                                            children: [
-                                              SizedBox(
-                                                width: 205.w,
-                                                child: Image.asset(
-                                                  // ImageUtility.nftBoxGif,
-                                                  ImageUtility.nftBoxImg,
-                                                ),
-                                              ),
-                                              SizedBox(
-                                                height: 12.h,
-                                              ),
-                                              Text(
-                                                "Current Holdings",
-                                                style: StyleUtility
-                                                    .soraRegularFFFFFTextStyle
-                                                    .copyWith(fontSize: 12.sp),
-                                              ),
-                                              SizedBox(
-                                                height: 6.h,
-                                              ),
-                                              Text(
-                                                "\$${controller.boxValue.value.nftBoxValue ?? ""}",
-                                                style: StyleUtility
-                                                    .soraBoldFFFFFTextStyle
-                                                    .copyWith(fontSize: 18.sp),
-                                              )
-                                            ],
-                                          ),
-                                          SizedBox(
-                                            width: 65.w,
-                                            child: Image.asset(
-                                                ImageUtility.sprinkleLeft),
-                                          ),
-                                        ],
+                                      Container(
+                                        padding: EdgeInsets.all(10.w),
+                                        height: 200.h,
+                                        child: Image.asset(
+                                          ImageUtility.nftBoxImg,
+                                        ),
+                                      ),
+                                      SizedBox(
+                                        height: 12.h,
+                                      ),
+                                      Text(
+                                        "Current Holdings",
+                                        style: StyleUtility
+                                            .soraRegularFFFFFTextStyle
+                                            .copyWith(fontSize: 12.sp),
+                                      ),
+                                      SizedBox(
+                                        height: 6.h,
+                                      ),
+                                      Text(
+                                        "\$${controller.boxValue.value.nftBoxValue ?? ""}",
+                                        style: StyleUtility
+                                            .soraBoldFFFFFTextStyle
+                                            .copyWith(fontSize: 18.sp),
                                       ),
                                       SizedBox(
                                         height: 20.h,
-                                      ),
-                                      SizedBox(
-                                        height: 15.h,
                                       ),
                                       CustomButton(
                                         onTap: () {

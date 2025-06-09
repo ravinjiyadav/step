@@ -8,6 +8,7 @@ Widget messageBoxQueryTextField(
     String title,
     TextEditingController textEditingController,
     String? Function(String?)? validator1) {
+
   return BlacktextField(
     title: "Query",
     maxLine: 5,

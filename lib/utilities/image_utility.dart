@@ -117,6 +117,8 @@ class ImageUtility {
   static String profileInfoBgImage =
       'assets/images/profile_info_bg_image.png';
 
+
+
 ////icons
   static const String stepIcon = 'assets/icons/step_icon.png';
   static const String circleStepIcon = 'assets/icons/circle_step_icon.png';

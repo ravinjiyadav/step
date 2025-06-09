@@ -10,6 +10,7 @@ import 'package:step_app/screens/drawer_menu/wallet/controller/wallet_controller
 import 'package:step_app/screens/drawer_menu/wallet/screens/wallet/widgets/statics_list_view.dart';
 import 'package:step_app/screens/drawer_menu/wallet/screens/wallet/widgets/wallet_tab_view.dart';
 import 'package:step_app/screens/drawer_menu/wallet/screens/wallet/widgets/wallet_view.dart';
+import 'package:step_app/user_controller/crypto_controller.dart';
 import 'package:step_app/utilities/const_funtions.dart';
 import 'package:step_app/utilities/style_utility.dart';
 import 'package:step_app/utilities/text_size_utility.dart';
@@ -33,6 +34,8 @@ class _WalletScreenState extends State<WalletScreen> {
       Get.find();
 
   final ScrollController scrollController = ScrollController();
+
+  final CryptoController cryptoController = Get.find();
 
   @override
   void initState() {
@@ -62,6 +65,8 @@ class _WalletScreenState extends State<WalletScreen> {
         }
       }
     });
+
+    cryptoController.initAppKit(Get.context!);
   }
 
   @override
@@ -141,5 +146,17 @@ class _WalletScreenState extends State<WalletScreen> {
         ),
       ],
     )));
+  }
+
+  @override
+  Future<void> dispose() async {
+    super.dispose();
+    AppLogger.logD("Wallet screen dispose call");
+
+    cryptoController.reset();
+
+    controller.resetVariable();
+
+    //  Get.delete<CryptoController>(); // Disposes appKitModal
   }
 }

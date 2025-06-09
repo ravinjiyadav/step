@@ -14,7 +14,7 @@ class RouteName {
   static const String communityRewardScreen = "/communityRewardScreen";
   static const String editProfileScreen = "/editProfileScreen";
   static const String nftDetailScreen = "/NFTDetailScreen";
-  static const String walletScreen = "/WalletScreen";
+ // static const String walletScreen = "/WalletScreen";
   static const String leaderBoardScreen = "/leaderBoardScreen";
   static const String faqScreen = "/FaqScreen";
   static const String withdrawScreen = "/WithdrawScreen";

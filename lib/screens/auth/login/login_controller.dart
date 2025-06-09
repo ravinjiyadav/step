@@ -3,9 +3,9 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:step_app/helper/database_helper.dart';
 import 'package:step_app/logger/app_logger.dart';
-import 'package:step_app/networking/common_show_dialogs.dart';
 import 'package:step_app/networking/api_end_point.dart';
 import 'package:step_app/networking/api_service.dart';
+import 'package:step_app/networking/common_show_dialogs.dart';
 import 'package:step_app/routes/app_routes.dart';
 import 'package:step_app/user_controller/crypto_controller.dart';
 import 'package:step_app/user_controller/encrypt_hash.dart';
@@ -21,6 +21,7 @@ class LoginController extends GetxController {
 
   GlobalKey<FormState> formKey = GlobalKey();
 
+
   TextEditingController emailController = TextEditingController(
     text: kDebugMode ? "mahima@espsofttech.org" : "",
   );
@@ -32,10 +33,14 @@ class LoginController extends GetxController {
   String deviceName = "";
   String deviceId = "";
 
+  final CryptoController cryptoController = Get.find();
+
   @override
   void onInit() {
     super.onInit();
     getDeviceName();
+
+    cryptoController.initAppKit(Get.context!);
   }
 
   showHealthApi() async {
@@ -154,23 +159,91 @@ class LoginController extends GetxController {
     // Iterate through the logs and sum the steps
   }
 
+  bool connectInProgress = false;
+
+  bool isCancelled = false;
+
+  Future<void> connectWallet() async {
+    cryptoController.connectedWalletAddress = "";
+
+    // Initialize and open the modal to connect wallet
+    cryptoController.connectWalletOrDisconnectWallet();
+
+    if (connectInProgress) {
+      AppLogger.logD("Connect already in progress, skipping...");
+      return;
+    }
+
+    connectInProgress = true;
+
+    // Wait for the user to connect wallet
+    await Future.doWhile(() async {
+      if (isCancelled) {
+        AppLogger.logD("Wallet connect loop cancelled");
+        return false;
+      }
+      await Future.delayed(const Duration(milliseconds: 500));
+      return cryptoController.connectedWalletAddress.isEmpty;
+    });
+
+    // Wallet connected — get address
+    String address = cryptoController.connectedWalletAddress;
+
+    if (address == "") {
+      return;
+    }
+    AppLogger.logD("Address to login: $address");
+
+    AppLogger.logD("Update api call");
+
+    connectWalletAndroidBtnClick(address);
+
+    connectInProgress = false;
+  }
+
+  //
+  // Future<void> connectWallet() async {
+  //
+  //   cryptoController.connectedWalletAddress = "";
+  //   // Initialize and open the modal to connect wallet
+  //   cryptoController.connectWalletOrDisconnectWallet();
+  //
+  //   // Wait for the user to connect wallet
+  //   await Future.doWhile(() async {
+  //     AppLogger.logD("For loop call");
+  //
+  //     await Future.delayed(const Duration(milliseconds: 500));
+  //     return cryptoController.connectedWalletAddress.isEmpty;
+  //   });
+  //
+  //   // Wallet connected — get address
+  //   final address = cryptoController.connectedWalletAddress;
+  //   AppLogger.logD("Address to login: $address");
+  //
+  //
+  //   AppLogger.logD("Login api call");
+  //
+  //   connectWalletAndroidBtnClick(address);
+  // }
+
   RxBool isLoadingMeta = false.obs;
 
-  Future<void> connectWalletAndroidBtnClick() async {
+  Future<void> connectWalletAndroidBtnClick(String metamaskAddress) async {
     //  ---- metamask ------
 
     isLoadingMeta.value = true;
-    final CryptoController cryptoPaymentController = Get.find();
-    String? metamaskAddress = await cryptoPaymentController.metamaskConnect(
-      isLoadingMeta,
-    );
 
-    if (metamaskAddress == null) {
-      // CommonMethod.showSuccessToast(msg: "Please Re-connect", isSuccess: false);
-      AppNotifier.showErrorSnackBar(message: AppStrings.toastPleaseReconnect);
-      isLoadingMeta.value = false;
-      return;
-    }
+    // final CryptoController cryptoPaymentController = Get.find();
+    // String? metamaskAddress =
+    //     await cryptoPaymentController.metamaskConnect(isLoadingMeta);
+    //
+    // if (metamaskAddress == null) {
+    //   // CommonMethod.showSuccessToast(msg: "Please Re-connect", isSuccess: false);
+    //   AppNotifier.showErrorSnackBar(message: AppStrings.toastPleaseReconnect);
+    //   isLoadingMeta.value = false;
+    //   return;
+    // }
+
 
     String encryptedHash = encryptAESCryptoJS(
       metamaskAddress,
@@ -232,6 +305,14 @@ class LoginController extends GetxController {
 
     AppLogger.logD("Step last");
     isLoadingMeta.value = false;
+  }
+
+  @override
+  void onClose() {
+    isCancelled = true;
+
+    AppLogger.logD("on close call");
+    super.onClose();
   }
 
   resetVariable() {

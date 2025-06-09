@@ -6,6 +6,6 @@ class LoginBinding implements Bindings {
   @override
   void dependencies() {
     Get.lazyPut(() => LoginController());
-    Get.lazyPut(() => CryptoController());
+    Get.lazyPut(() => CryptoController(),fenix: true);
   }
 }

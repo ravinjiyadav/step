@@ -11,6 +11,7 @@ import 'package:step_app/utilities/app_notifier.dart';
 import 'package:step_app/utilities/app_strings.dart';
 import 'package:step_app/utilities/const_funtions.dart';
 import 'package:step_app/utilities/enum.dart';
+
 import 'nft_box_detail_model.dart';
 
 class NftBoxDetailController extends GetxController {
@@ -62,21 +63,65 @@ class NftBoxDetailController extends GetxController {
     }
   }
 
-  Future<void> connectWalletBtnClick() async {
+  final CryptoController cryptoController = Get.find();
+
+  bool connectInProgress = false;
+
+  bool isCancelled = false;
+
+  Future<void> connectWallet() async {
+    cryptoController.connectedWalletAddress = "";
+
+    // Initialize and open the modal to connect wallet
+    cryptoController.connectWalletOrDisconnectWallet();
+
+    if (connectInProgress) {
+      AppLogger.logD("Connect already in progress, skipping...");
+      return;
+    }
+
+    connectInProgress = true;
+
+    // Wait for the user to connect wallet
+    await Future.doWhile(() async {
+      if (isCancelled) {
+        AppLogger.logD("Wallet connect loop cancelled");
+        return false;
+      }
+      await Future.delayed(const Duration(milliseconds: 500));
+      return cryptoController.connectedWalletAddress.isEmpty;
+    });
+
+    // Wallet connected — get address
+    String address = cryptoController.connectedWalletAddress;
+
+    if (address == "") {
+      return;
+    }
+    AppLogger.logD("Address to login: $address");
+
+    AppLogger.logD("Update api call");
+
+    connectWalletBtnClick(address);
+
+    connectInProgress = false;
+  }
+
+  Future<void> connectWalletBtnClick(String metamaskAddress) async {
     //  ---- metamask ------
 
     isLoadingMeta.value = true;
-    final CryptoController cryptoPaymentController = Get.find();
-    String? metamaskAddress =
-        await cryptoPaymentController.metamaskConnect(isLoadingMeta);
-
-    if (metamaskAddress == null) {
-      // CommonMethod.showSuccessToast(msg: "Please Re-connect", isSuccess: false);
-      AppNotifier.showErrorSnackBar(message: AppStrings.toastPleaseReconnect);
-      isLoadingMeta.value = false;
-      //  Get.back();
-      return;
-    }
+    // final CryptoController cryptoPaymentController = Get.find();
+    // String? metamaskAddress =
+    //     await cryptoPaymentController.metamaskConnect(isLoadingMeta);
+    //
+    // if (metamaskAddress == null) {
+    //   // CommonMethod.showSuccessToast(msg: "Please Re-connect", isSuccess: false);
+    //   AppNotifier.showErrorSnackBar(message: AppStrings.toastPleaseReconnect);
+    //   isLoadingMeta.value = false;
+    //   //  Get.back();
+    //   return;
+    // }
 
     String encryptedHash =
         encryptAESCryptoJS(metamaskAddress, ApiEndPoint.encryptHashKey);
@@ -102,6 +147,13 @@ class NftBoxDetailController extends GetxController {
 
     AppLogger.logD("Step last");
     isLoadingMeta.value = false;
+  }
+
+  @override
+  void onClose() {
+    isCancelled = true;
+    AppLogger.logD("on close call");
+    super.onClose();
   }
 
   Future<void> buyBtnClick() async {

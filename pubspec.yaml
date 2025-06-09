@@ -51,11 +51,12 @@ dependencies:
   step_progress_indicator: ^1.0.2
   progress_indicator: ^0.2.2
   share_plus: ^7.2.1
-  intl: ^0.19.0
+  intl: ^0.20.2
   url_launcher: ^6.2.1
-  walletconnect_flutter_v2: ^2.1.10
+  #walletconnect_flutter_v2: ^2.1.10
   getwidget: ^6.0.0
   fl_chart: ^0.70.0
+  #image_cropper: ^5.0.1
  # file_picker: ^6.1.1
  # file_picker: ^8.0.0+1
   file_picker: ^8.1.6
@@ -76,7 +77,6 @@ dependencies:
   path: ^1.8.3
   device_info_plus: ^9.1.1
   mime: ^1.0.4
-  new_version_plus: ^0.0.11
   video_player: ^2.8.2
   badges: ^3.1.2
   dropdown_button2: ^2.3.9
@@ -100,7 +100,7 @@ dependencies:
   flutter_image_stack: ^0.0.7
 #  qr_code_scanner: ^1.0.1
   flutter_html: ^3.0.0-beta.2
-  in_app_review: ^2.0.9
+  in_app_review: ^2.0.10
  # firebase_core: ^2.27.0
   firebase_core: ^3.9.0
   #firebase_messaging: ^14.7.19
@@ -115,6 +115,7 @@ dependencies:
   dropdown_textfield: ^1.2.0
   percent_indicator: ^4.2.5
 
+  reown_appkit: ^1.4.3+1
 
 
 dev_dependencies:

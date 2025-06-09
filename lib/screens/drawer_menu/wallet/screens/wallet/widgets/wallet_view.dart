@@ -150,16 +150,23 @@ class WalletView extends StatelessWidget {
         ),
         child: MaterialButton(
           onPressed: () {
+
+
+           // controller.connectWallet();
+
             final UserController userController = Get.find();
             if (userController.userData.value.bnbAddress == "") {
               CommonDialogs.connectWalletDialog(onConnect: () {
-                controller.connectWalletBtnClick();
+              //  controller.connectWalletBtnClick();
+                controller.connectWallet();
               });
               return;
             } else {
               withdrawBottomSheet(controller);
               // Routes.withdrawScreen();
             }
+
+
           },
           child: Row(
             children: [
