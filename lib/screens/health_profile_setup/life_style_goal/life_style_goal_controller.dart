@@ -6,6 +6,7 @@ import 'package:step_app/screens/health_profile_setup/user_health_profile_info/u
 import 'package:step_app/screens/health_profile_setup/health_profile_model/fitness_goal_model.dart';
 import 'package:step_app/screens/health_profile_setup/health_profile_model/fitness_level_model.dart';
 import 'package:step_app/screens/health_profile_setup/health_profile_model/profession_model.dart';
+import 'package:step_app/utilities/app_notifier.dart';
 
 class LifeStyleGoalController extends GetxController {
   RxBool isLoading = false.obs;
@@ -119,7 +120,7 @@ class LifeStyleGoalController extends GetxController {
       final Map res = await ApiService.healthProfileAPi(rawData);
 
       if (res["success"]) {
-        // AppNotifier.showSuccessSnackBar(message: res["msg"]);
+        AppNotifier.showSuccessSnackBar(message: res["msg"]);
         Routes.bottomBarScreen();
       } else {
         AppLogger.logD(res["msg"]);
