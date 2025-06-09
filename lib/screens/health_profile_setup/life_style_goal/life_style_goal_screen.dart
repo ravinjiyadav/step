@@ -8,6 +8,7 @@ import 'package:step_app/widgets/appbars/common_appbar.dart';
 import 'package:step_app/widgets/buttons/custom_button.dart';
 import 'package:step_app/widgets/custom_drop_down_field.dart';
 import 'package:step_app/widgets/footer_gif_widget.dart';
+import 'package:step_app/widgets/no_data_found.dart';
 
 class LifestyleGoalsScreenScreen extends StatefulWidget {
   const LifestyleGoalsScreenScreen({super.key});
@@ -46,7 +47,7 @@ class _LifestyleGoalsScreenScreenState extends State<LifestyleGoalsScreenScreen>
               padding: EdgeInsets.symmetric(horizontal: 16.w, vertical: 24.h),
               child: Obx(
                 () => controller.isLoading.value
-                    ? Center(child: CircularProgressIndicator())
+                    ? circleProgressIndCustom()
                     : Column(
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
