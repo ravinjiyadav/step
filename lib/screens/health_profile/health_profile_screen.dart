@@ -1,5 +1,6 @@
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
 import 'package:step_app/logger/app_logger.dart';
@@ -172,6 +173,9 @@ class _HealthProfileScreenState extends State<HealthProfileScreen> {
                                 child: BlacktextField(
                                   controller: controller.weightController,
                                   textInputType: TextInputType.number,
+                                  inputFormatter: [
+                                    FilteringTextInputFormatter.digitsOnly,
+                                  ],
                                   title: "Weight",
                                   hintText: 'Weight',
                                   isAstricShow: false,
@@ -182,8 +186,9 @@ class _HealthProfileScreenState extends State<HealthProfileScreen> {
                                 width: 125.w,
                                 child: CustomDropDownField(
                                   value: controller.selectWeightUnit,
-                                   label: 'Unit',
-                                    labelShow: true,
+                                  label: 'Unit',
+                                  labelShow: true,
+                                  hintText: 'Select Unit',
                                   onChanged: (newValue) {
                                     controller.selectWeightUnit.value =
                                         newValue!;
@@ -208,7 +213,6 @@ class _HealthProfileScreenState extends State<HealthProfileScreen> {
                             ],
                           ),
                           SizedBox(height: 20.h),
-
                           Obx(
                             () => TextFormField(
                               controller: TextEditingController(
@@ -268,6 +272,19 @@ class _HealthProfileScreenState extends State<HealthProfileScreen> {
                             buttonText: "Next",
                             height: 44.h,
                             onTap: () {
+                              final String weightText = controller
+                                  .weightController
+                                  .text
+                                  .trim();
+
+                              if (weightText.isNotEmpty &&
+                                  controller.selectWeightUnit.value == null) {
+                                AppNotifier.showErrorSnackBar(
+                                  message: "Please select a weight unit.",
+                                );
+                                return;
+                              }
+
                               final isValid = controller.validateWeight();
 
                               if (!isValid) {
@@ -279,6 +296,24 @@ class _HealthProfileScreenState extends State<HealthProfileScreen> {
                               }
 
                               Routes.fitnessGoalHealthProfileScreen();
+
+                              // final isValid = controller.validateWeight();
+
+                              // if (!isValid) {
+                              //   AppNotifier.showErrorSnackBar(
+                              //     message: "Please enter a valid weight.",
+                              //   );
+                              //   controller.weightController.clear();
+                              //   if (controller.selectWeightUnit.value == null) {
+                              //     AppNotifier.showErrorSnackBar(
+                              //       message: "Please select a weight unit.",
+                              //     );
+                              //     return;
+                              //   }
+                              //   return;
+                              // }
+
+                              // Routes.fitnessGoalHealthProfileScreen();
                             },
                           ),
                         ],

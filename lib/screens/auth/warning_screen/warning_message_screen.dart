@@ -104,10 +104,10 @@ class _WarningMessageScreenState extends State<WarningMessageScreen> {
                                   ),
                                   CustomButton(
                                       onTap: () {
-                                        // Routes.bottomBarScreen();
+                             
                                         final UserController userController = Get.put(UserController());
                                         userController.afterLoginShowHealth();
-                                        // Routes.healthProfileScreen();
+                                    
                                       },
                                       buttonText: "Continue")
                                 ])),

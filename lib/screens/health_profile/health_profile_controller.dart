@@ -5,6 +5,7 @@ import 'package:step_app/logger/app_logger.dart';
 import 'package:step_app/networking/api_service.dart';
 import 'package:step_app/screens/health_profile/health_profile_model/gender_health_profile_model.dart';
 import 'package:step_app/screens/health_profile/health_profile_model/weight_units_model.dart';
+import 'package:step_app/utilities/app_notifier.dart';
 
 class HealthProfileController extends GetxController {
   RxBool isLoading = false.obs;
@@ -90,35 +91,45 @@ class HealthProfileController extends GetxController {
     }
   }
 
-  Future<void> selectDate(BuildContext context) async {
-    final DateTime today = DateTime.now();
+   Future<void> selectDate(BuildContext context) async {
+    DateTime today = DateTime.now();
+    today = DateTime(today.year, today.month, today.day); // Remove time part
+
     final DateTime earliestDate = DateTime(today.year - 120); // 120 years ago
+    final DateTime maximumValidDOB = DateTime(
+      today.year - 18,
+      today.month,
+      today.day,
+    ); // Must be born before this
 
     final DateTime? picked = await showDatePicker(
       context: context,
-      initialDate: today.subtract(
-        Duration(days: 365 * 25),
-      ), // default: ~25 years ago
+      initialDate: maximumValidDOB, // Default to ~18+ years old
       firstDate: earliestDate,
-      lastDate: today,
+      lastDate: maximumValidDOB, // Prevent selecting a date after 18 years ago
     );
 
     if (picked != null) {
-      String selectedDate = DateFormat("yyyy-MM-dd").format(picked);
-      dobController.text = selectedDate;
-      AppLogger.logD("Selected date: $selectedDate");
+      dobController.text = DateFormat("yyyy-MM-dd").format(picked);
+      AppLogger.logD("Selected date: ${dobController.text}");
     }
   }
 
-  //////////////////////Weight Validation
-  
 
+
+  //////////////////////Weight Validation
+  ///
   bool validateWeight() {
     final String weightText = weightController.text.trim();
+
     if (weightText.isEmpty) return true;
 
     final double? weight = double.tryParse(weightText);
-    if (weight == null) return false;
+
+    if (weight == null || weight <= 0) {
+      AppLogger.logD("Weight must be greater than 0");
+      return false;
+    }
 
     final int? selectedUnitId = selectWeightUnit.value?.id;
 

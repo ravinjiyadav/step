@@ -81,6 +81,7 @@ import 'package:step_app/screens/drawer_menu/withdraw/withdraw_screen.dart';
 import 'package:step_app/screens/enums/wallet_withdrawal_type.dart';
 import 'package:step_app/screens/health_profile/fitness_goal/fitness_goal_screen.dart';
 import 'package:step_app/screens/health_profile/health_profile_screen.dart';
+import 'package:step_app/screens/health_profile/stay_healthy_health_profile_screen.dart';
 import 'package:step_app/utilities/enum.dart';
 import 'package:step_app/widgets/imagepicker/image_viewer_screen.dart';
 import 'package:step_app/widgets/webview/webview_screen.dart';
@@ -496,6 +497,12 @@ class Routes {
       binding: HealthProfileBindings(),
     ),
     GetPage(
+      name: RouteName.stayHealthyHealthProfileScreen,
+      page: () => StayHealthyHealthProfileScreen(),
+      // popGesture: true,
+      // binding: HealthProfileBindings(),
+    ),
+    GetPage(
       name: RouteName.fitnessGoalHealthProfileScreen,
       page: () => FitnessGoalProfileScreen(),
       popGesture: true,
@@ -788,6 +795,9 @@ class Routes {
   ////////////////Health Profile
   static Future<void> healthProfileScreen() async {
     return await Get.offNamed(RouteName.healthProfileScreen);
+  }
+  static Future<void> stayHealthyHealthProfileScreen() async {
+    return await Get.offNamed(RouteName.stayHealthyHealthProfileScreen);
   }
 
   static Future<void> fitnessGoalHealthProfileScreen() async {
