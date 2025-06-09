@@ -91,13 +91,13 @@ class Preference {
     return _pref?.getBool(_healthScreen) ?? false;
   }
 
-  static setFirstTimeLogin(bool value) async {
-    _pref?.setBool(_isFirstTimeHealthScreen, value);
-  }
-
-  static bool getFirstTimeLogin() {
-    return _pref?.getBool(_isFirstTimeHealthScreen) ?? false;
-  }
+  // static setFirstTimeLogin(bool value) async {
+  //   _pref?.setBool(_isFirstTimeHealthScreen, value);
+  // }
+  //
+  // static bool getFirstTimeLogin() {
+  //   return _pref?.getBool(_isFirstTimeHealthScreen) ?? false;
+  // }
 
   clearSharedPreference() {
     _pref?.clear();

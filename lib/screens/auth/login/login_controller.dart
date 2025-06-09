@@ -21,12 +21,11 @@ class LoginController extends GetxController {
 
   GlobalKey<FormState> formKey = GlobalKey();
 
-
   TextEditingController emailController = TextEditingController(
-    text: kDebugMode ? "mahima@espsofttech.org" : "",
+    text: kDebugMode ? "ravindra@espsofttech.org" : "",
   );
   TextEditingController passwordController = TextEditingController(
-    text: kDebugMode ? "Mahima123#" : "",
+    text: kDebugMode ? "Espsoft123#" : "",
   );
   bool obscureTextPass = true;
 
@@ -43,14 +42,14 @@ class LoginController extends GetxController {
     cryptoController.initAppKit(Get.context!);
   }
 
-  showHealthApi() async {
+  Future<Map> showHealthApi() async {
     final Map res = await ApiService.showHealthFormApi();
     if (res["success"]) {
       final bool showHealthForm = res["data"] ?? false;
       Preference.setHealthScreenShow(showHealthForm);
       AppLogger.logD("Show Health Form: $showHealthForm");
-     
     }
+    return res;
   }
 
   getDeviceName() async {
@@ -96,9 +95,9 @@ class LoginController extends GetxController {
       Preference.setShowWarning(res['data']["showAlert"] ?? false);
 
       Preference.setFName(res['data']["name"] ?? "");
-      Preference.setFirstTimeLogin(true);
 
-      showHealthApi();
+      await showHealthApi();
+
       if (userController.userData.value.countryId == -1 ||
           userController.userData.value.countryId == 0) {
         Routes.selectCountryScreen();
@@ -112,10 +111,8 @@ class LoginController extends GetxController {
         Routes.warningMessageScreen();
         return;
       } else if ((res['data']["showAlert"] == false) &&
-          Preference.getHealthScreenShow() &&
-          Preference.getFirstTimeLogin()) {
+          Preference.getHealthScreenShow()) {
         AppLogger.logD("Show Alert is false and Health Screen is true");
-
         // Routes.healthProfileScreen();
         Routes.stayHealthyHealthProfileScreen();
         return;
@@ -242,7 +239,6 @@ class LoginController extends GetxController {
     //   isLoadingMeta.value = false;
     //   return;
     // }
-
 
     String encryptedHash = encryptAESCryptoJS(
       metamaskAddress,

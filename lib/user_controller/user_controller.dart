@@ -52,14 +52,7 @@ class UserController extends GetxController {
     Routes.bottomBarScreen();
   }
 
-  afterLoginShowHealth() {
-    if (Preference.getHealthScreenShow() && Preference.getFirstTimeLogin()) {
-      // Routes.healthProfileScreen();
-      Routes.stayHealthyHealthProfileScreen();
-    } else {
-      Routes.bottomBarScreen();
-    }
-  }
+
 
   Future<void> setOnConnectWallet(String bnbAddress) async {
     SharedPreferences pref = await SharedPreferences.getInstance();
@@ -89,7 +82,7 @@ class UserController extends GetxController {
       Routes.warningMessageScreen();
       return;
     }
-    if (Preference.getHealthScreenShow() && Preference.getFirstTimeLogin()) {
+    if (Preference.getHealthScreenShow()) {
       // Routes.healthProfileScreen();
       Routes.stayHealthyHealthProfileScreen();
       return;
