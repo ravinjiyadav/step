@@ -25,7 +25,7 @@ class LocalNotificationService {
     );
   }
 
-  static void display(RemoteMessage message) async {
+  static void display(RemoteMessage remote) async {
     try {
       bool isShow = true;
       if (isShow) {
@@ -34,8 +34,8 @@ class LocalNotificationService {
         final id = DateTime.now().millisecondsSinceEpoch ~/ 1000;
 
         String? imageUrl =
-            message.notification?.android?.imageUrl ??
-            message.notification?.apple?.imageUrl;
+            remote.notification?.android?.imageUrl ??
+            remote.notification?.apple?.imageUrl;
 
         // Download image to file
         final largeIconPath = await _downloadAndSaveFile(
@@ -46,8 +46,8 @@ class LocalNotificationService {
         final BigPictureStyleInformation bigPictureStyleInformation =
             BigPictureStyleInformation(
               FilePathAndroidBitmap(largeIconPath),
-              contentTitle: message.notification?.title,
-              summaryText: message.notification?.body,
+              contentTitle: remote.notification?.title,
+              summaryText: remote.notification?.body,
             );
 
         final NotificationDetails notificationDetails = NotificationDetails(
@@ -58,15 +58,16 @@ class LocalNotificationService {
             importance: Importance.high,
             priority: Priority.high,
             playSound: true,
+            sound: RawResourceAndroidNotificationSound('sound_tune')
           ),
         );
 
         await _notificationsPlugin.show(
           id,
-          message.notification!.title,
-          message.notification!.body,
+          remote.notification!.title,
+          remote.notification!.body,
           notificationDetails,
-          payload: message.data['route'],
+          payload: remote.data['route'],
         );
 
         await Future.delayed(Duration(seconds: 10));
