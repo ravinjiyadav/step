@@ -1,6 +1,9 @@
 // ignore_for_file: prefer_const_constructors, avoid_print
 import 'package:firebase_messaging/firebase_messaging.dart';
 import 'package:flutter_local_notifications/flutter_local_notifications.dart';
+import 'dart:io';
+import 'package:http/http.dart' as http;
+import 'package:path_provider/path_provider.dart';
 
 class LocalNotificationService {
   static final FlutterLocalNotificationsPlugin _notificationsPlugin =
@@ -9,14 +12,13 @@ class LocalNotificationService {
   static void initialize() {
     final InitializationSettings initializationSettings =
         InitializationSettings(
-            android: AndroidInitializationSettings(
-              "@mipmap/ic_launcher",
-            ),
-            iOS: DarwinInitializationSettings(
-              requestSoundPermission: true,
-              requestBadgePermission: true,
-              requestAlertPermission: true,
-            ));
+          android: AndroidInitializationSettings("@mipmap/ic_launcher"),
+          iOS: DarwinInitializationSettings(
+            requestSoundPermission: true,
+            requestBadgePermission: true,
+            requestAlertPermission: true,
+          ),
+        );
     _notificationsPlugin.initialize(
       initializationSettings,
       onDidReceiveNotificationResponse: (route) async {},
@@ -31,17 +33,41 @@ class LocalNotificationService {
 
         final id = DateTime.now().millisecondsSinceEpoch ~/ 1000;
 
-        final NotificationDetails notificationDetails = NotificationDetails(
-          android: AndroidNotificationDetails(
-              'stepmintchannelId', 'stepmint_notification_channel',
-              importance: Importance.high,
-              priority: Priority.high,
-              playSound: true),
+        String? imageUrl =
+            message.notification?.android?.imageUrl ??
+            message.notification?.apple?.imageUrl;
+
+        // Download image to file
+        final largeIconPath = await _downloadAndSaveFile(
+          imageUrl!,
+          'largeIcon',
         );
 
-        await _notificationsPlugin.show(id, message.notification!.title,
-            message.notification!.body, notificationDetails,
-            payload: message.data['route']);
+        final BigPictureStyleInformation bigPictureStyleInformation =
+            BigPictureStyleInformation(
+              FilePathAndroidBitmap(largeIconPath),
+              contentTitle: message.notification?.title,
+              summaryText: message.notification?.body,
+            );
+
+        final NotificationDetails notificationDetails = NotificationDetails(
+          android: AndroidNotificationDetails(
+            'stepmintchannelId',
+            'stepmint_notification_channel',
+            styleInformation: bigPictureStyleInformation,
+            importance: Importance.high,
+            priority: Priority.high,
+            playSound: true,
+          ),
+        );
+
+        await _notificationsPlugin.show(
+          id,
+          message.notification!.title,
+          message.notification!.body,
+          notificationDetails,
+          payload: message.data['route'],
+        );
 
         await Future.delayed(Duration(seconds: 10));
         isShow = true;
@@ -49,5 +75,17 @@ class LocalNotificationService {
     } on Exception catch (e) {
       print(e);
     }
+  }
+
+  static Future<String> _downloadAndSaveFile(
+    String url,
+    String fileName,
+  ) async {
+    final Directory directory = await getApplicationDocumentsDirectory();
+    final String filePath = '${directory.path}/$fileName';
+    final response = await http.get(Uri.parse(url));
+    final file = File(filePath);
+    await file.writeAsBytes(response.bodyBytes);
+    return filePath;
   }
 }

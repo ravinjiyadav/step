@@ -22,6 +22,8 @@ class FireBaseMessage{
     FirebaseMessaging.onMessage.listen(
           (message) async {
             AppLogger.logD('onMessage in App');
+            AppLogger.logD('onMessage in App ${message}');
+            AppLogger.logD('onMessage in App ${message.data}');
         if (message.notification != null) {
           LocalNotificationService.display(message);
         }
