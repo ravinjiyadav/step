@@ -5,6 +5,7 @@ import 'package:get/get.dart';
 import 'package:step_app/logger/app_logger.dart';
 import 'package:step_app/screens/drawer_menu/edit_profile/edit_profile_controller.dart';
 import 'package:step_app/screens/drawer_menu/edit_profile/edit_profile_widget.dart';
+import 'package:step_app/screens/drawer_menu/edit_profile/user_health_profile_header.dart';
 import 'package:step_app/utilities/app_notifier.dart';
 import 'package:step_app/utilities/app_strings.dart';
 import 'package:step_app/utilities/color_utility.dart';
@@ -55,7 +56,8 @@ class _EditProfileScreenState extends State<EditProfileScreen> {
                                 crossAxisAlignment: CrossAxisAlignment.start,
                                 children: [
                             profileContainer(controller),
-                            sizedboxheight(16),
+                            PersonalAndFitnessInfo(controller: controller,),
+                            // sizedboxheight(16),
                             Form(
                               key: controller.profileformKey,
                               child: Container(
@@ -64,14 +66,23 @@ class _EditProfileScreenState extends State<EditProfileScreen> {
                                     horizontal: 16.w, vertical: 16.h),
                                 decoration: BoxDecoration(
                                   borderRadius: BorderRadius.circular(16.r),
-                                 
                                 ),
                                 child: Column(
                                   children: [
                                     sizedboxheight(5.h),
-                                    firstNameTextFieldEditProfile(controller),
-                                    sizedboxheight(17.h),
-                                    lastNameTextFieldEditProfile(controller),
+                                    Row(
+                                      children: [
+                                        Expanded(
+                                            child:
+                                                firstNameTextFieldEditProfile(
+                                                    controller)),
+                                        sizedboxWidth(17.h),
+                                        Expanded(
+                                            child: lastNameTextFieldEditProfile(
+                                                controller)),
+                                      ],
+                                    ),
+
                                     sizedboxheight(17.h),
                                     countryNameField(controller),
                                     sizedboxheight(17.h),

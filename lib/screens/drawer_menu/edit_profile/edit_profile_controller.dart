@@ -21,6 +21,7 @@ import 'phone_otp_enter/phone_no_otp_model.dart';
 
 class EditProfileController extends GetxController {
   RxBool isLoading = false.obs;
+  RxInt isSelected = 0.obs;
   @override
   void onInit() {
     super.onInit();

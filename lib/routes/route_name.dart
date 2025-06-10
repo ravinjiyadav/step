@@ -46,7 +46,7 @@ class RouteName {
   static const String alphaNftTermConditionWebViewScreen =
       "/alphaNftTermConditionWebViewScreen";
 
-/////////////////////////////packageRenewal
+  /////////////////////////////packageRenewal
 
   static const String alphaPackageScreen = "/AlphapackageScreen";
 
@@ -83,4 +83,10 @@ class RouteName {
   static const String nftboxDetailScreen = "/nftboxDetailScreen";
   static const String nftboxHistoryScreen = "/nftboxHistoryScreen";
   static const String warningMessageScreen = "/warningMessageScreen";
+  static const String healthProfileScreen = "/healthProfileScreen";
+  static const String stayHealthyHealthProfileScreen =
+      "/stayHealthyHealthProfileScreen";
+  static const String fitnessGoalHealthProfileScreen =
+      "/fitnessGoalHealthProfileScreen";
+  static const String updateHealthProfileScreen = "/updateHealthProfileScreen";
 }

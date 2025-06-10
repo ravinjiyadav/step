@@ -18,18 +18,13 @@ class ApiEndPoint {
 
 // live
 
-  // static int androidAppVersion = 29; // 14 april 2025
-  // static int iosAppVersion = 29; // 14 april 2025
+  // static int androidAppVersion = 32; // 27 may
+  // static int iosAppVersion = 32; // 27 may
 
-  // static int androidAppVersion = 30; // 22 april
-  // static int iosAppVersion = 30; // // 22 april
-
-  // static int androidAppVersion = 31; // 16 may
-  // static int iosAppVersion = 31; // 16 may
-
-  static int androidAppVersion = 32; // 27 may
-  static int iosAppVersion = 32; // 27 may
+  static int androidAppVersion = 33; // 09  june
+  static int iosAppVersion = 33; // 09 june
   //nn
+
 
   // Date 9 sept 2024
   //   New data base url -
@@ -128,4 +123,15 @@ class ApiEndPoint {
 
 // /alertMessage
   static const alertMessageApi = "/alertMessage";
+
+  ///Health Profile
+  static const genderApi = "/v3/genders";
+  static const weightUnitsAPi = "/v3/weightUnits";
+  static const fitnessGoalsAPi = "/v3/fitnessGoals";
+  static const fitnessLevelsAPi = "/v3/fitnessLevels";
+  static const professionsAPi = "/v3/professions";
+  static const healthProfileAPi = "/v3/healthProfile";
+  static const profilePercentAPi = "/v3/profilePercent";
+  static const showHealthFormApi = "/v3/showHealthForm";
+
 }

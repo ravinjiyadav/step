@@ -46,43 +46,55 @@ class ApiService {
     return _dio;
   }
 
-  static Future<dynamic> getRequest(String path,
-      {Map<String, dynamic>? queryParameter,
-      CancelToken? cancelToken,
-      bool isPrint = true,
-      int baseUrl = 1}) async {
-    return await callApi(path,
-        queryParam: queryParameter,
-        cancelToken: cancelToken,
-        isPrint: isPrint,
-        apiType: ApiType.get);
+  static Future<dynamic> getRequest(
+    String path, {
+    Map<String, dynamic>? queryParameter,
+    CancelToken? cancelToken,
+    bool isPrint = true,
+    int baseUrl = 1,
+  }) async {
+    return await callApi(
+      path,
+      queryParam: queryParameter,
+      cancelToken: cancelToken,
+      isPrint: isPrint,
+      apiType: ApiType.get,
+    );
   }
 
-  static Future<dynamic> postRequest(String path,
-      {Map<String, dynamic>? queryParam,
-      dynamic perms,
-      CancelToken? cancelToken,
-      bool isPrint = true,
-      int baseUrl = 1}) async {
-    return await callApi(path,
-        queryParam: queryParam,
-        perms: perms,
-        cancelToken: cancelToken,
-        isPrint: isPrint,
-        apiType: ApiType.post);
+  static Future<dynamic> postRequest(
+    String path, {
+    Map<String, dynamic>? queryParam,
+    dynamic perms,
+    CancelToken? cancelToken,
+    bool isPrint = true,
+    int baseUrl = 1,
+  }) async {
+    return await callApi(
+      path,
+      queryParam: queryParam,
+      perms: perms,
+      cancelToken: cancelToken,
+      isPrint: isPrint,
+      apiType: ApiType.post,
+    );
   }
 
-  static Future<dynamic> putRequest(String path,
-      {Map<String, dynamic>? queryParam,
-      dynamic perms,
-      CancelToken? cancelToken,
-      bool isPrint = true}) async {
-    return await callApi(path,
-        queryParam: queryParam,
-        perms: perms,
-        cancelToken: cancelToken,
-        isPrint: isPrint,
-        apiType: ApiType.put);
+  static Future<dynamic> putRequest(
+    String path, {
+    Map<String, dynamic>? queryParam,
+    dynamic perms,
+    CancelToken? cancelToken,
+    bool isPrint = true,
+  }) async {
+    return await callApi(
+      path,
+      queryParam: queryParam,
+      perms: perms,
+      cancelToken: cancelToken,
+      isPrint: isPrint,
+      apiType: ApiType.put,
+    );
   }
 
   static Future<dynamic> callApi(
@@ -99,8 +111,8 @@ class ApiService {
     };
 
     try {
-      bool internetConnected =
-          await connectivityPlusController.checkInternetConnection();
+      bool internetConnected = await connectivityPlusController
+          .checkInternetConnection();
 
       if (internetConnected == false) {
         return {
@@ -157,12 +169,15 @@ class ApiService {
 
       if (isPrint) {
         AppLogger.logD(
-            '$apiTypeString jwt token ==>${_userController.userData.value.jwtToken}');
+          '$apiTypeString jwt token ==>${_userController.userData.value.jwtToken}',
+        );
         AppLogger.logD(
-            '$apiTypeString api path ===> ${ApiEndPoint.baseURL1}$path, peram ==> $perms, queryParam ==> $queryParam , response ===> ${response.data}');
+          '$apiTypeString api path ===> ${ApiEndPoint.baseURL1}$path, peram ==> $perms, queryParam ==> $queryParam , response ===> ${response.data}',
+        );
       } else {
         AppLogger.logD(
-            '$apiTypeString api run in loop path ===> ${ApiEndPoint.baseURL1}$path,');
+          '$apiTypeString api run in loop path ===> ${ApiEndPoint.baseURL1}$path,',
+        );
       }
 
       res = response.data;
@@ -184,7 +199,7 @@ class ApiService {
     }
   }
 
-// api call
+  // api call
 
   static Future<Map> getcountrylist() async {
     const String path = "/getcountrylist";
@@ -207,7 +222,8 @@ class ApiService {
   }
 
   static Future<Map> updateUserProfileforstepmint(
-      Map<String, dynamic> data) async {
+    Map<String, dynamic> data,
+  ) async {
     const String path = "/UpdateUserProfileforstepmint";
     return await postRequest(path, perms: FormData.fromMap(data), baseUrl: 2);
   }
@@ -269,11 +285,12 @@ class ApiService {
     return await getRequest(path);
   }
 
-//new api
+  //new api
 
   //end
   static Future<Map> userweeklyMonthlystatistics(
-      ActivityTab activityTab) async {
+    ActivityTab activityTab,
+  ) async {
     String path = activityTab == ActivityTab.week
         ? "/userweeklystatistics"
         : "/usermonthlystatistics";
@@ -350,17 +367,22 @@ class ApiService {
     return await getRequest(path);
   }
 
-  static Future<DashboardDataModel> dashboardDataApi(
-      {Map<String, dynamic>? queryParameter}) {
+  static Future<DashboardDataModel> dashboardDataApi({
+    Map<String, dynamic>? queryParameter,
+  }) {
     String path = "/mobiledashboard";
-    return getRequest(path, queryParameter: queryParameter)
-        .then((value) => DashboardDataModel.fromJson(value));
+    return getRequest(
+      path,
+      queryParameter: queryParameter,
+    ).then((value) => DashboardDataModel.fromJson(value));
   }
 
   static Future<VerifyUserTimeModel> verifyTimeApi(Map<String, dynamic> data) {
     String path = "/verfiyusertime";
-    return postRequest(path, perms: jsonEncode(data))
-        .then((value) => VerifyUserTimeModel.fromJson(value));
+    return postRequest(
+      path,
+      perms: jsonEncode(data),
+    ).then((value) => VerifyUserTimeModel.fromJson(value));
   }
 
   static Future<StartWalkModel> startWalkApi() {
@@ -370,14 +392,18 @@ class ApiService {
 
   static Future<StopWalkModel> updatestepcount(Map<String, dynamic> data) {
     String path = "/updatestepcount";
-    return postRequest(path, perms: jsonEncode(data))
-        .then((value) => StopWalkModel.fromJson(value));
+    return postRequest(
+      path,
+      perms: jsonEncode(data),
+    ).then((value) => StopWalkModel.fromJson(value));
   }
 
   static Future<StopWalkModel> syncfinalstepcount(Map<String, dynamic> data) {
     String path = "/syncfinalstepcount";
-    return postRequest(path, perms: jsonEncode(data))
-        .then((value) => StopWalkModel.fromJson(value));
+    return postRequest(
+      path,
+      perms: jsonEncode(data),
+    ).then((value) => StopWalkModel.fromJson(value));
   }
 
   static Future<Map> applicationstopflag(Map<String, dynamic> data) async {
@@ -395,14 +421,17 @@ class ApiService {
     return await postRequest(path, perms: jsonEncode(data));
   }
 
-  static Future<LoyaltyProgramDetailModel> getLoyaltyBonusDetails(
-      {Map<String, dynamic>? perms}) {
+  static Future<LoyaltyProgramDetailModel> getLoyaltyBonusDetails({
+    Map<String, dynamic>? perms,
+  }) {
     String path = "/getLoyaltyBonusDetails";
-    return postRequest(path, perms: perms)
-        .then((value) => LoyaltyProgramDetailModel.fromJson(value));
+    return postRequest(
+      path,
+      perms: perms,
+    ).then((value) => LoyaltyProgramDetailModel.fromJson(value));
   }
 
-////////////////////////
+  ////////////////////////
 
   //phase 2
 
@@ -412,7 +441,8 @@ class ApiService {
   }
 
   static Future<Map<String, dynamic>> signUpEmailOtpVerifyAPi(
-      Map<String, dynamic> data) async {
+    Map<String, dynamic> data,
+  ) async {
     const String path = "/v2/verifyEmailRegistrationOtp";
     return await postRequest(path, perms: jsonEncode(data), baseUrl: 2);
   }
@@ -423,13 +453,15 @@ class ApiService {
   }
 
   static Future<dynamic> signUpPhoneNumberVerifyApi(
-      Map<String, dynamic> data) async {
+    Map<String, dynamic> data,
+  ) async {
     String path = "/v2/generatePhoneRegistrationOtp";
     return await postRequest(path, perms: jsonEncode(data));
   }
 
   static Future<dynamic> signUpPhoneNumberOTPVerifyApi(
-      Map<String, dynamic> data) async {
+    Map<String, dynamic> data,
+  ) async {
     String path = "/v2/verifyPhoneRegistrationOtp";
     return await postRequest(path, perms: jsonEncode(data));
   }
@@ -451,11 +483,12 @@ class ApiService {
 
   static Future<CheckFreeSignUpModel> checkFreeUser() {
     String path = "/v2/checkFreeUser";
-    return getRequest(path)
-        .then((value) => CheckFreeSignUpModel.fromJson(value));
+    return getRequest(
+      path,
+    ).then((value) => CheckFreeSignUpModel.fromJson(value));
   }
 
-//nnll
+  //nnll
   static Future<Map> sendPhoneOtp(Map<String, dynamic> data) async {
     const String path = "/sendPhoneOtp";
     return await postRequest(path, perms: jsonEncode(data));
@@ -473,13 +506,59 @@ class ApiService {
 
   static Future<BusinessModel> getBusinessList(Map req) async {
     String path = ApiEndPoint.businessExpiryList;
-    return await ApiService.postRequest(path, perms: req)
-        .then((value) => BusinessModel.fromJson(value));
+    return await ApiService.postRequest(
+      path,
+      perms: req,
+    ).then((value) => BusinessModel.fromJson(value));
   }
 
   static Future<Map> alertMessage() async {
     String path = ApiEndPoint.alertMessageApi;
     return await getRequest(path);
+  }
+
+  static Future<dynamic> getGenderListApi() async {
+    String path = ApiEndPoint.genderApi;
+    return await ApiService.getRequest(path);
+  }
+
+  static Future<dynamic> weightUnitsAPi() async {
+    String path = ApiEndPoint.weightUnitsAPi;
+    return await ApiService.getRequest(path);
+  }
+
+  static Future<dynamic> fitnessGoalsListAPi() async {
+    String path = ApiEndPoint.fitnessGoalsAPi;
+    return await ApiService.getRequest(path);
+  }
+
+  static Future<dynamic> fitnessLevelsListAPi() async {
+    String path = ApiEndPoint.fitnessLevelsAPi;
+    return await ApiService.getRequest(path);
+  }
+
+  static Future<dynamic> professionsAPi() async {
+    String path = ApiEndPoint.professionsAPi;
+    return await ApiService.getRequest(path);
+  }
+
+  static Future<dynamic> profilePercentAPi() async {
+    String path = ApiEndPoint.profilePercentAPi;
+    return await ApiService.getRequest(path);
+  }
+
+  static Future<dynamic> healthProfileAPi(Map<String, dynamic> data) async {
+    String path = ApiEndPoint.healthProfileAPi;
+    return await ApiService.putRequest(path, perms: jsonEncode(data));
+  }
+
+  static Future<dynamic> getHealthProfileAPi() async {
+    String path = ApiEndPoint.healthProfileAPi;
+    return await ApiService.getRequest(path);
+  }
+  static Future<dynamic> showHealthFormApi() async {
+    String path = ApiEndPoint.showHealthFormApi;
+    return await ApiService.getRequest(path);
   }
 }
 

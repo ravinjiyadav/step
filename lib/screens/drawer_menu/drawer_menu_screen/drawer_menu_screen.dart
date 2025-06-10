@@ -81,13 +81,13 @@ class _DrawerMenuScreenState extends State<DrawerMenuScreen> {
                             Routes.communityRewardScreen();
                           },
                         ),
-                        DrawerTileWidget(
-                          title: "Walkers Loyalty Reward",
-                          image: ImageUtility.walkersLoyaltyProgram,
-                          onTap: () {
-                            Routes.rewardLevelShow();
-                          },
-                        ),
+                        // DrawerTileWidget(
+                        //   title: "Walkers Loyalty Reward",
+                        //   image: ImageUtility.walkersLoyaltyProgram,
+                        //   onTap: () {
+                        //     Routes.rewardLevelShow();
+                        //   },
+                        // ),
                       ]),
                   CustomExpansionTile(
                     expandedItem: _expanded,

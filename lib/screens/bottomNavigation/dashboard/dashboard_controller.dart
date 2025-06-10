@@ -1,11 +1,30 @@
-import 'package:flutter/widgets.dart';
 import 'package:get/get.dart';
+import 'package:step_app/logger/app_logger.dart';
+import 'package:step_app/networking/api_service.dart';
+import 'package:step_app/screens/bottomNavigation/dashboard/model/dashboard_profile_percent.dart';
 
 class DashboardController extends GetxController {
-  @override
-  void onInit() {
-    super.onInit();
-    WidgetsBinding.instance.addPostFrameCallback((_) async {});
+  ////////////Get  APi Profile Percent
+
+  Rx<DashboardProfilePercentModel> percentModel =
+      DashboardProfilePercentModel().obs;
+  Future<void> getProfilePercent() async {
+    final Map res = await ApiService.profilePercentAPi();
+
+    if (res["success"] == true) {
+      AppLogger.logD("HealthData from   ${res["data"]}");
+
+      final parsedModel = DashboardProfilePercentModel.fromJson(res["data"]);
+      percentModel.value = parsedModel;
+
+      AppLogger.logD(
+        "percent: ${percentModel.value.healthProfilePercentage}, " +
+            "as double: ${(percentModel.value.healthProfilePercentage ?? 0) / 100} ",
+      );
+      update();
+    } else {
+      AppLogger.logD("API failed: $res");
+    }
   }
 
   // ------- 1. Ldp1 qualifire user ---------------

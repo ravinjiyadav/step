@@ -7,11 +7,13 @@ class Preference {
 
   Future<SharedPreferences?> instance() async {
     if (_pref != null) return _pref;
-    await SharedPreferences.getInstance().then((onValue) {
-      _pref = onValue;
-    }).catchError((onError) {
-      _pref = null;
-    });
+    await SharedPreferences.getInstance()
+        .then((onValue) {
+          _pref = onValue;
+        })
+        .catchError((onError) {
+          _pref = null;
+        });
     return _pref;
   }
 
@@ -22,6 +24,8 @@ class Preference {
   static const String _10KStepSync = "10KStepSync";
   static const String _showWarning = "showWarning";
   static const String _fName = "_fName";
+  static const String _healthScreen = "healthScreen";
+  static const String _isFirstTimeHealthScreen = "isFirstTimeHealthScreen";
 
   static seWalkId(int value) async {
     _pref?.setInt(_walkId, value);
@@ -79,6 +83,21 @@ class Preference {
     return _pref?.getString(_fName) ?? "";
   }
 
+  static setHealthScreenShow(bool value) async {
+    _pref?.setBool(_healthScreen, value);
+  }
+
+  static bool getHealthScreenShow() {
+    return _pref?.getBool(_healthScreen) ?? false;
+  }
+
+  // static setFirstTimeLogin(bool value) async {
+  //   _pref?.setBool(_isFirstTimeHealthScreen, value);
+  // }
+  //
+  // static bool getFirstTimeLogin() {
+  //   return _pref?.getBool(_isFirstTimeHealthScreen) ?? false;
+  // }
 
   clearSharedPreference() {
     _pref?.clear();

@@ -21,10 +21,12 @@ class LoginController extends GetxController {
 
   GlobalKey<FormState> formKey = GlobalKey();
 
-  TextEditingController emailController =
-      TextEditingController(text: kDebugMode ? "ravindra@espsofttech.org" : "");
-  TextEditingController passwordController =
-      TextEditingController(text: kDebugMode ? "Espsoft123#" : "");
+  TextEditingController emailController = TextEditingController(
+    text: kDebugMode ? "ravindra@espsofttech.org" : "",
+  );
+  TextEditingController passwordController = TextEditingController(
+    text: kDebugMode ? "Espsoft123#" : "",
+  );
   bool obscureTextPass = true;
 
   String deviceName = "";
@@ -38,6 +40,16 @@ class LoginController extends GetxController {
     getDeviceName();
 
     cryptoController.initAppKit(Get.context!);
+  }
+
+  Future<Map> showHealthApi() async {
+    final Map res = await ApiService.showHealthFormApi();
+    if (res["success"]) {
+      final bool showHealthForm = res["data"] ?? false;
+      Preference.setHealthScreenShow(showHealthForm);
+      AppLogger.logD("Show Health Form: $showHealthForm");
+    }
+    return res;
   }
 
   getDeviceName() async {
@@ -84,6 +96,8 @@ class LoginController extends GetxController {
 
       Preference.setFName(res['data']["name"] ?? "");
 
+      await showHealthApi();
+
       if (userController.userData.value.countryId == -1 ||
           userController.userData.value.countryId == 0) {
         Routes.selectCountryScreen();
@@ -93,10 +107,19 @@ class LoginController extends GetxController {
 
       if ((res['data']["showAlert"] ?? false) == true) //showAlert
       {
+        AppLogger.logD("Show Alert is true");
         Routes.warningMessageScreen();
         return;
+      } else if ((res['data']["showAlert"] == false) &&
+          Preference.getHealthScreenShow()) {
+        AppLogger.logD("Show Alert is false and Health Screen is true");
+        // Routes.healthProfileScreen();
+        Routes.stayHealthyHealthProfileScreen();
+        return;
       }
+
       Routes.bottomBarScreen();
+
       // CommonMethod.showSuccessToast(msg: res["msg"] ?? "");
       resetVariable();
     } else {
@@ -174,37 +197,13 @@ class LoginController extends GetxController {
     connectInProgress = false;
   }
 
-  //
-  // Future<void> connectWallet() async {
-  //
-  //   cryptoController.connectedWalletAddress = "";
-  //   // Initialize and open the modal to connect wallet
-  //   cryptoController.connectWalletOrDisconnectWallet();
-  //
-  //   // Wait for the user to connect wallet
-  //   await Future.doWhile(() async {
-  //     AppLogger.logD("For loop call");
-  //
-  //     await Future.delayed(const Duration(milliseconds: 500));
-  //     return cryptoController.connectedWalletAddress.isEmpty;
-  //   });
-  //
-  //   // Wallet connected — get address
-  //   final address = cryptoController.connectedWalletAddress;
-  //   AppLogger.logD("Address to login: $address");
-  //
-  //
-  //   AppLogger.logD("Login api call");
-  //
-  //   connectWalletAndroidBtnClick(address);
-  // }
-
   RxBool isLoadingMeta = false.obs;
 
   Future<void> connectWalletAndroidBtnClick(String metamaskAddress) async {
     //  ---- metamask ------
 
     isLoadingMeta.value = true;
+
     // final CryptoController cryptoPaymentController = Get.find();
     // String? metamaskAddress =
     //     await cryptoPaymentController.metamaskConnect(isLoadingMeta);
@@ -216,8 +215,10 @@ class LoginController extends GetxController {
     //   return;
     // }
 
-    String encryptedHash =
-        encryptAESCryptoJS(metamaskAddress, ApiEndPoint.encryptHashKey);
+    String encryptedHash = encryptAESCryptoJS(
+      metamaskAddress,
+      ApiEndPoint.encryptHashKey,
+    );
 
     isLoadingMeta.value = true;
     final Map<String, dynamic> rawData = {
@@ -246,6 +247,8 @@ class LoginController extends GetxController {
       Preference.setShowWarning(res['data']["showAlert"] ?? false);
       Preference.setFName(res['data']["name"] ?? "");
 
+      await showHealthApi();
+
       if (userController.userData.value.countryId == -1 ||
           userController.userData.value.countryId == 0) {
         Routes.selectCountryScreen();
@@ -257,11 +260,18 @@ class LoginController extends GetxController {
       {
         Routes.warningMessageScreen();
         return;
+      } else if ((res['data']["showAlert"] == false) &&
+          Preference.getHealthScreenShow()) {
+        AppLogger.logD("Show Alert is false and Health Screen is true");
+        // Routes.healthProfileScreen();
+        Routes.stayHealthyHealthProfileScreen();
+        return;
       }
 
       // CommonMethod.showSuccessToast(msg: "Successfully logged in");
       AppNotifier.showSuccessSnackBar(
-          message: AppStrings.toastSuccessfullyLoggedIn);
+        message: AppStrings.toastSuccessfullyLoggedIn,
+      );
 
       Routes.bottomBarScreen();
       resetVariable();

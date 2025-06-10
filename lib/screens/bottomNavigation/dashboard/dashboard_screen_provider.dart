@@ -754,4 +754,7 @@ class DashBoardScreenProvider extends ChangeNotifier {
     service.invoke("stopService");
     AppLogger.logD("Clear dashboard data");
   }
+
+
+
 }
