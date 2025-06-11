@@ -42,8 +42,10 @@ class FireBaseMessage{
   }
 }
 
+@pragma('vm:entry-point')
 Future<void> backgroundHandler(RemoteMessage message) async {
 
+  AppLogger.logD("background call");
   if (message.notification != null) {
     LocalNotificationService.display(message);
   }

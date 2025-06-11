@@ -1,9 +1,13 @@
 // ignore_for_file: prefer_const_constructors, avoid_print
 import 'package:firebase_messaging/firebase_messaging.dart';
 import 'package:flutter_local_notifications/flutter_local_notifications.dart';
+import 'package:get/get.dart';
+import 'package:get/get_core/src/get_main.dart';
 import 'dart:io';
 import 'package:http/http.dart' as http;
 import 'package:path_provider/path_provider.dart';
+import 'package:step_app/logger/app_logger.dart';
+import 'package:step_app/routes/route_name.dart';
 
 class LocalNotificationService {
   static final FlutterLocalNotificationsPlugin _notificationsPlugin =
@@ -21,7 +25,14 @@ class LocalNotificationService {
         );
     _notificationsPlugin.initialize(
       initializationSettings,
-      onDidReceiveNotificationResponse: (route) async {},
+      onDidReceiveNotificationResponse: (NotificationResponse response) async {
+        AppLogger.logD("Clicked on local notification");
+        AppLogger.logD("Clicked on local $response");
+
+        Get.toNamed(RouteName.notificationListScreen);
+
+      },
+
     );
   }
 
@@ -33,34 +44,76 @@ class LocalNotificationService {
 
         final id = DateTime.now().millisecondsSinceEpoch ~/ 1000;
 
-        String? imageUrl =
-            remote.notification?.android?.imageUrl ??
+        String? imageUrl = remote.notification?.android?.imageUrl ??
             remote.notification?.apple?.imageUrl;
 
-        // Download image to file
-        final largeIconPath = await _downloadAndSaveFile(
-          imageUrl!,
-          'largeIcon',
-        );
+        NotificationDetails notificationDetails;
 
-        final BigPictureStyleInformation bigPictureStyleInformation =
-            BigPictureStyleInformation(
-              FilePathAndroidBitmap(largeIconPath),
-              contentTitle: remote.notification?.title,
-              summaryText: remote.notification?.body,
-            );
 
-        final NotificationDetails notificationDetails = NotificationDetails(
-          android: AndroidNotificationDetails(
-            'stepmintchannelId',
-            'stepmint_notification_channel',
-            styleInformation: bigPictureStyleInformation,
-            importance: Importance.high,
-            priority: Priority.high,
-            playSound: true,
-            sound: RawResourceAndroidNotificationSound('sound_tune')
-          ),
-        );
+        if (imageUrl != null && imageUrl.isNotEmpty) {
+          final largeIconPath = await _downloadAndSaveFile(imageUrl, 'largeIcon');
+
+          final BigPictureStyleInformation bigPictureStyleInformation =
+          BigPictureStyleInformation(
+            FilePathAndroidBitmap(largeIconPath),
+            contentTitle: remote.notification?.title,
+            summaryText: remote.notification?.body,
+          );
+
+          notificationDetails = NotificationDetails(
+            android: AndroidNotificationDetails(
+              'stepmintchannelId',
+              'stepmint_notification_channel',
+           //   styleInformation: bigPictureStyleInformation,
+              importance: Importance.high,
+              priority: Priority.high,
+              playSound: true,
+              sound: RawResourceAndroidNotificationSound('sound_tune'),
+            ),
+          );
+        } else {
+          // Normal notification without image
+          notificationDetails = NotificationDetails(
+            android: AndroidNotificationDetails(
+              'stepmintchannelId',
+              'stepmint_notification_channel',
+              importance: Importance.high,
+              priority: Priority.high,
+              playSound: true,
+              sound: RawResourceAndroidNotificationSound('sound_tune'),
+            ),
+          );
+        }
+
+
+        // String? imageUrl =
+        //     remote.notification?.android?.imageUrl ??
+        //     remote.notification?.apple?.imageUrl;
+        //
+        // // Download image to file
+        // final largeIconPath = await _downloadAndSaveFile(
+        //   imageUrl!,
+        //   'largeIcon',
+        // );
+        //
+        // final BigPictureStyleInformation bigPictureStyleInformation =
+        //     BigPictureStyleInformation(
+        //       FilePathAndroidBitmap(largeIconPath),
+        //       contentTitle: remote.notification?.title,
+        //       summaryText: remote.notification?.body,
+        //     );
+        //
+        // final NotificationDetails notificationDetails = NotificationDetails(
+        //   android: AndroidNotificationDetails(
+        //     'stepmintchannelId',
+        //     'stepmint_notification_channel',
+        //     styleInformation: bigPictureStyleInformation,
+        //     importance: Importance.high,
+        //     priority: Priority.high,
+        //     playSound: true,
+        //     sound: RawResourceAndroidNotificationSound('sound_tune')
+        //   ),
+        // );
 
         await _notificationsPlugin.show(
           id,

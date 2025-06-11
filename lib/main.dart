@@ -89,6 +89,7 @@ class _MyAppState extends State<MyApp> {
     String? fcmToken;
     try {
       fcmToken = await FirebaseMessaging.instance.getToken();
+      AppLogger.logD("FCM Token is =>  $fcmToken");
     } catch (e) {
       AppLogger.logD("FCM Token is =>  $fcmToken");
     }
