@@ -142,4 +142,6 @@ class ImageUtility {
   static const String otherIcon = 'assets/icons/other_icon.png';
   static const String fitnessInfoIcon = 'assets/icons/fitness_info_icon.png';
   static const String personalProfileIcon = 'assets/icons/personal_profile_icon.png';
+  static const String waterIcon = 'assets/icons/water_icon.png';
+  static const String reminderIcon = 'assets/icons/reminder_icon.png';
 }

@@ -41,12 +41,6 @@ class CustomDropDownField<T> extends StatelessWidget {
                   style: StyleUtility.ts14white400SoroFBF8FF.copyWith(
                     fontSize: TextSizeUtility.textSize16.sp,
                   ),
-                  // children: [
-                  //   TextSpan(
-                  //     text: '*',
-                  //     style: TextStyle(color: Colors.red),
-                  //   ),
-                  // ],
                 ),
               )
             : null,
@@ -61,13 +55,6 @@ class CustomDropDownField<T> extends StatelessWidget {
           borderRadius: BorderRadius.circular(8.sp),
           borderSide: BorderSide(color: ColorUtility.colorEEEEEE, width: 1.0),
         ),
-        // enabledBorder: OutlineInputBorder(
-        //   borderRadius: BorderRadius.circular(8.sp),
-        //   borderSide: const BorderSide(
-        //     color: ColorUtility.colorEEEEEE,
-        //     width: 1.0,
-        //   ),
-        // ),
         focusedBorder: OutlineInputBorder(
           borderRadius: BorderRadius.circular(8.sp),
           borderSide: const BorderSide(

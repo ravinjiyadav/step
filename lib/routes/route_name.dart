@@ -89,4 +89,10 @@ class RouteName {
   static const String fitnessGoalHealthProfileScreen =
       "/fitnessGoalHealthProfileScreen";
   static const String updateHealthProfileScreen = "/updateHealthProfileScreen";
+
+  ////Remainder And Notification
+  static const String setReminderScreen = "/setReminderScreen";
+  static const String reminderScreen = "/ReminderScreen";
+  static const String reminderInnerScreen = "/ReminderInnerScreen";
+  static const String newReminderScreen = "/NewReminderScreen";
 }

@@ -17,6 +17,7 @@ import 'package:step_app/bindings/nft_box_history_bindings.dart';
 import 'package:step_app/bindings/nft_box_detail_bindings.dart';
 import 'package:step_app/bindings/phone_verification_bindings.dart';
 import 'package:step_app/bindings/referral_system_bindings.dart';
+import 'package:step_app/bindings/reminder_bindings.dart';
 import 'package:step_app/bindings/rewarl_level_binding.dart';
 import 'package:step_app/bindings/select_country_binding.dart';
 import 'package:step_app/bindings/drawer_menu_bindings.dart';
@@ -82,6 +83,9 @@ import 'package:step_app/screens/enums/wallet_withdrawal_type.dart';
 import 'package:step_app/screens/health_profile_setup/life_style_goal/life_style_goal_screen.dart';
 import 'package:step_app/screens/health_profile_setup/user_health_profile_info/user_health_profile_info_screen.dart';
 import 'package:step_app/screens/health_profile_setup/stay_healthy_screen/stay_healthy_health_profile_screen.dart';
+import 'package:step_app/screens/set_reminder_module/new_reminder/new_reminder_screen.dart';
+import 'package:step_app/screens/set_reminder_module/reminder_inner_page/reminder_inner_screen.dart';
+import 'package:step_app/screens/set_reminder_module/reminder_page/reminder_screen.dart';
 import 'package:step_app/utilities/enum.dart';
 import 'package:step_app/widgets/imagepicker/image_viewer_screen.dart';
 import 'package:step_app/widgets/webview/webview_screen.dart';
@@ -252,7 +256,6 @@ class Routes {
     //   binding: NFTDetailBindings(),
     //   showCupertinoParallax: true,
     // ),
-
 
     // GetPage(
     //   name: RouteName.walletScreen,
@@ -516,6 +519,24 @@ class Routes {
       page: () => UpdateHealthProfileScreen(),
       popGesture: true,
       binding: UpdateHealthProfileBindings(),
+    ),
+    GetPage(
+      name: RouteName.reminderScreen,
+      page: () => ReminderScreen(),
+      popGesture: true,
+      binding: ReminderBindings(),
+    ),
+    GetPage(
+      name: RouteName.reminderInnerScreen,
+      page: () => ReminderInnerScreen(),
+      popGesture: true,
+      binding: ReminderBindings(),
+    ),
+    GetPage(
+      name: RouteName.newReminderScreen,
+      page: () => NewReminderScreen(),
+      popGesture: true,
+      binding: ReminderBindings(),
     ),
   ];
 
@@ -798,6 +819,7 @@ class Routes {
   static Future<void> healthProfileScreen() async {
     return await Get.offNamed(RouteName.healthProfileScreen);
   }
+
   static Future<void> stayHealthyHealthProfileScreen() async {
     return await Get.offNamed(RouteName.stayHealthyHealthProfileScreen);
   }
@@ -808,5 +830,18 @@ class Routes {
 
   static Future<void> updateHealthProfileScreen() async {
     return await Get.toNamed(RouteName.updateHealthProfileScreen);
+  }
+
+  //////Reminder and push notification
+  static Future<void> reminderScreen() async {
+    return await Get.toNamed(RouteName.reminderScreen);
+  }
+
+  static Future<void> reminderInnerScreen() async {
+    return await Get.toNamed(RouteName.reminderInnerScreen);
+  }
+
+  static Future<void> newReminderScreen() async {
+    return await Get.toNamed(RouteName.newReminderScreen);
   }
 }

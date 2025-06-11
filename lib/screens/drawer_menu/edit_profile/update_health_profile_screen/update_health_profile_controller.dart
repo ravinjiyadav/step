@@ -24,10 +24,6 @@ class UpdateHealthProfileController extends GetxController {
   int? feetValue;
   int? inchValue;
 
-  // When sending to the API
-
-  // Send heightData to your API
-
   final TextEditingController dobController = TextEditingController();
   final TextEditingController weightController = TextEditingController();
   final TextEditingController heightController = TextEditingController();
@@ -45,9 +41,6 @@ class UpdateHealthProfileController extends GetxController {
   }
 
   healthDataIntialize() {
-    // selectGenderType.value = genderTypeList.firstWhereOrNull(
-    //   (gender) => gender.id == getHealthProfileData.value.gender,
-    // );
     dobController.text = getHealthProfileData.value.dob ?? '';
     weightController.text = getHealthProfileData.value.weight?.toString() ?? '';
     selectedFeet.value = getHealthProfileData.value.heightFeet ?? 0;
