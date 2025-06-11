@@ -26,14 +26,21 @@ class LocalNotificationService {
     _notificationsPlugin.initialize(
       initializationSettings,
       onDidReceiveNotificationResponse: (NotificationResponse response) async {
-        AppLogger.logD("Clicked on local notification");
-        AppLogger.logD("Clicked on local $response");
+        AppLogger.logD("Clicked on local notification onDidReceiveNotificationResponse");
+
 
         Get.toNamed(RouteName.notificationListScreen);
 
       },
+      onDidReceiveBackgroundNotificationResponse: notificationTapBackground,
+
 
     );
+  }
+
+  @pragma('vm:entry-point')
+  static void notificationTapBackground(NotificationResponse notificationResponse) {
+
   }
 
   static void display(RemoteMessage remote) async {
@@ -117,7 +124,7 @@ class LocalNotificationService {
 
         await _notificationsPlugin.show(
           id,
-          remote.notification!.title,
+          remote.notification!.title! + "local",
           remote.notification!.body,
           notificationDetails,
           payload: remote.data['route'],

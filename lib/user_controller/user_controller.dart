@@ -53,6 +53,17 @@ class UserController extends GetxController {
   }
 
 
+  Future<void> setUserDataM() async {
+    SharedPreferences pref = await SharedPreferences.getInstance();
+    final String userDataString = pref.getString("userData") ?? "{}";
+    final bool allreadyLogin = pref.getBool('allreadyLogin') ?? false;
+    final Map userData1 = jsonDecode(userDataString);
+    await setvalueInVariable(userData1, allreadyLogin);
+
+  }
+
+
+
 
   Future<void> setOnConnectWallet(String bnbAddress) async {
     SharedPreferences pref = await SharedPreferences.getInstance();

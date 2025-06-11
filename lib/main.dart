@@ -28,6 +28,9 @@ void main() async {
     options: DefaultFirebaseOptions.currentPlatform,
   );
 
+  await dependencyInjection();
+
+
   await Permission.notification.request();
   await initializeService();
   FireBaseMessage.initFirebase();
@@ -41,7 +44,7 @@ void main() async {
   SystemChrome.setSystemUIOverlayStyle(SystemUiOverlayStyle(
       systemNavigationBarColor: Colors.black,
       systemNavigationBarIconBrightness: Brightness.light));
-  await dependencyInjection();
+ // await dependencyInjection();
   // runApp(const MyApp());
   // Register the controller
   runApp(
@@ -68,6 +71,8 @@ Future<void> dependencyInjection() async {
   Get.put(connectivityPlusController, permanent: true);
   // Get.put(themeController, permanent: true);
   // userController.alreadyLoginCheck();
+
+  userController.setUserDataM();
 }
 
 class MyApp extends StatefulWidget {
