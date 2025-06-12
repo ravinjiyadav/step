@@ -26,22 +26,20 @@ class LocalNotificationService {
     _notificationsPlugin.initialize(
       initializationSettings,
       onDidReceiveNotificationResponse: (NotificationResponse response) async {
-        AppLogger.logD("Clicked on local notification onDidReceiveNotificationResponse");
-
+        AppLogger.logD(
+          "Clicked on local notification onDidReceiveNotificationResponse",
+        );
 
         Get.offAllNamed(RouteName.notificationListScreen);
-
       },
       onDidReceiveBackgroundNotificationResponse: notificationTapBackground,
-
-
     );
   }
 
   @pragma('vm:entry-point')
-  static void notificationTapBackground(NotificationResponse notificationResponse) {
-
-  }
+  static void notificationTapBackground(
+    NotificationResponse notificationResponse,
+  ) {}
 
   static void display(RemoteMessage remote) async {
     try {
@@ -51,21 +49,24 @@ class LocalNotificationService {
 
         final id = DateTime.now().millisecondsSinceEpoch ~/ 1000;
 
-        String? imageUrl = remote.notification?.android?.imageUrl ??
+        String? imageUrl =
+            remote.notification?.android?.imageUrl ??
             remote.notification?.apple?.imageUrl;
 
         NotificationDetails notificationDetails;
 
-
         if (imageUrl != null && imageUrl.isNotEmpty) {
-          final largeIconPath = await _downloadAndSaveFile(imageUrl, 'largeIcon');
+          final largeIconPath = await _downloadAndSaveFile(
+            imageUrl,
+            'largeIcon',
+          );
 
           final BigPictureStyleInformation bigPictureStyleInformation =
-          BigPictureStyleInformation(
-            FilePathAndroidBitmap(largeIconPath),
-            contentTitle: remote.notification?.title,
-            summaryText: remote.notification?.body,
-          );
+              BigPictureStyleInformation(
+                FilePathAndroidBitmap(largeIconPath),
+                contentTitle: remote.notification?.title,
+                summaryText: remote.notification?.body,
+              );
 
           notificationDetails = NotificationDetails(
             android: AndroidNotificationDetails(
@@ -91,7 +92,6 @@ class LocalNotificationService {
             ),
           );
         }
-
 
         // String? imageUrl =
         //     remote.notification?.android?.imageUrl ??
