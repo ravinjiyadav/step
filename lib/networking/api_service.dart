@@ -577,6 +577,10 @@ class ApiService {
     String path = ApiEndPoint.reminderRepetitionApi;
     return await ApiService.getRequest(path);
   }
+  static Future<dynamic> reminderDaysApi() async {
+    String path = ApiEndPoint.reminderDaysApi;
+    return await ApiService.getRequest(path);
+  }
 }
 
 enum ApiType { get, post, put }

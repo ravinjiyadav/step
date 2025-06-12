@@ -2,7 +2,6 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:step_app/logger/app_logger.dart';
 import 'package:step_app/networking/api_service.dart';
-import 'package:step_app/screens/set_reminder_module/models/dropdownitem_model.dart';
 import 'package:step_app/screens/set_reminder_module/models/reminder_message_list_model.dart';
 import 'package:step_app/screens/set_reminder_module/models/reminder_titles_model.dart';
 import 'package:step_app/screens/set_reminder_module/models/repeat_reminder_model.dart';
@@ -73,10 +72,8 @@ class NewReminderController extends GetxController {
     }
   }
 
-
   //******************* Time Type **************//
 
-  // final GlobalKey messageGlobalKey = GlobalKey();
   final TextEditingController timeController = TextEditingController();
   var selectedHour = 1.obs;
   var selectedMinute = 5.obs;
@@ -98,6 +95,29 @@ class NewReminderController extends GetxController {
 
   Rx<RepeatType> selectedType = RepeatType.everyday.obs;
   RxSet<int> selectedCustomDays = <int>{}.obs;
+  Rx<RepeatType> selectedDayType = RepeatType.everyday.obs;
+  RxSet<int> selectedCustomDays1 = <int>{}.obs;
+
+  getDaysSelectApi() async {
+    try {
+      isLoading.value = true;
+      final Map res = await ApiService.reminderDaysApi();
+      if (res["success"] == true) {
+        final List dataList = res["data"] ?? [];
+        final List<ReminderTitlesList> extractedList = dataList
+            .map((e) => ReminderTitlesList.fromJson(e))
+            .toList();
+        reminderTitleList.assignAll(extractedList);
+        getReminderMessageListApi(selectReminderType.value?.id ?? 0);
+      } else {
+        AppLogger.logD("Failed to fetch gender list  ${res['msg']}");
+      }
+    } catch (e) {
+      AppLogger.logD("Error fetching gender list: $e");
+    } finally {
+      isLoading.value = false;
+    }
+  }
 
   String get repeatSummary {
     if (selectedType.value == RepeatType.everyday) {
@@ -136,7 +156,7 @@ class NewReminderController extends GetxController {
   //******************************Repeat  */
   final GlobalKey repeatGlobalKey = GlobalKey();
   final TextEditingController repeatController = TextEditingController();
- RxList<RepeatReminderList> repeatReminderList = <RepeatReminderList>[].obs;
+  RxList<RepeatReminderList> repeatReminderList = <RepeatReminderList>[].obs;
   Rx<RepeatReminderList?> selectRepeatType = Rx<RepeatReminderList?>(null);
 
   getRepeatReminderListApi() async {
@@ -149,7 +169,6 @@ class NewReminderController extends GetxController {
             .map((e) => RepeatReminderList.fromJson(e))
             .toList();
         repeatReminderList.assignAll(extractedList);
-
       } else {
         AppLogger.logD("Failed to fetch gender list  ${res['msg']}");
       }
@@ -159,5 +178,4 @@ class NewReminderController extends GetxController {
       isLoading.value = false;
     }
   }
-
 }

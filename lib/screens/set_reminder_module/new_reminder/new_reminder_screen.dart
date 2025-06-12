@@ -4,14 +4,12 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
 import 'package:step_app/logger/app_logger.dart';
 import 'package:step_app/networking/api_end_point.dart';
-import 'package:step_app/screens/set_reminder_module/models/dropdownitem_model.dart';
-import 'package:step_app/screens/set_reminder_module/models/reminder_message_list_model.dart';
+import 'package:step_app/screens/set_reminder_module/reminder_page/widgets/days_remider_menu_widget.dart';
 import 'package:step_app/screens/set_reminder_module/reminder_page/widgets/reminder_message_menu_widget.dart';
 import 'package:step_app/screens/set_reminder_module/reminder_page/widgets/reminder_title_menu_widget.dart';
 import 'package:step_app/screens/set_reminder_module/reminder_page/widgets/repeat_menu_widget.dart';
 import 'package:step_app/utilities/color_utility.dart';
 import 'package:step_app/utilities/const_funtions.dart';
-import 'package:step_app/utilities/style_utility.dart';
 import 'package:step_app/widgets/appbars/common_appbar.dart';
 import 'package:step_app/widgets/buttons/custom_button.dart';
 import 'package:step_app/widgets/footer_gif_widget.dart';
@@ -317,8 +315,10 @@ class _NewReminderScreenState extends State<NewReminderScreen> {
                         suffixIconSow: true,
                         suffixIcon: Icons.arrow_drop_down,
                         suffixIconColor: ColorUtility.colorFFFFF,
-                        prefixIcon: Icon(Icons.alarm,color: ColorUtility.colorFFFFF,)
-                      
+                        prefixIcon: Icon(
+                          Icons.alarm,
+                          color: ColorUtility.colorFFFFF,
+                        ),
                       ),
                       SizedBox(height: 280.h),
                       CustomButton(
@@ -339,131 +339,3 @@ class _NewReminderScreenState extends State<NewReminderScreen> {
   }
 }
 
-
-Future<void> showDaysPopupMenu({
-  required BuildContext context,
-  required GlobalKey key,
-  required NewReminderController controller,
-}) async {
-  final RenderBox renderBox =
-      key.currentContext!.findRenderObject() as RenderBox;
-  final Offset offset = renderBox.localToGlobal(Offset.zero);
-  final Size size = renderBox.size;
-
-  await showMenu(
-    context: context,
-    position: RelativeRect.fromLTRB(
-      offset.dx,
-      offset.dy + size.height,
-      offset.dx + size.width,
-      0,
-    ),
-    color: Color(0xFF171717),
-    constraints: BoxConstraints(
-      minWidth: size.width,
-      maxWidth: size.width,
-      maxHeight: 350,
-    ),
-    items: [
-      PopupMenuItem(
-        enabled: false,
-        child: GetBuilder<NewReminderController>(
-          builder: (_) => Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              _buildRadioOption(controller, "Everyday", RepeatType.everyday),
-              Divider(
-                color: ColorUtility.colorFFFFF.withAlpha(20),
-                thickness: 0.5,
-              ),
-              _buildRadioOption(controller, "Weekdays", RepeatType.weekdays),
-              Divider(
-                color: ColorUtility.colorFFFFF.withAlpha(20),
-                thickness: 0.5,
-              ),
-              _buildRadioOption(controller, "Custom", RepeatType.custom),
-              Divider(
-                color: ColorUtility.colorFFFFF.withAlpha(20),
-                thickness: 0.5,
-              ),
-              SizedBox(height: 10),
-              Text(
-                "Repeat: ${controller.repeatSummary}",
-                style: StyleUtility.soraNormalFFFFFTextStyle.copyWith(
-                  fontSize: 16.sp,
-                ),
-              ),
-              SizedBox(height: 10),
-              if (controller.selectedType.value == RepeatType.custom)
-                Row(
-                  mainAxisAlignment: MainAxisAlignment.spaceEvenly,
-                  children: List.generate(7, (index) {
-                    bool isSelected = controller.selectedCustomDays.contains(
-                      index,
-                    );
-                    const weekDays = ['S', 'M', 'T', 'W', 'T', 'F', 'S'];
-                    return GestureDetector(
-                      onTap: () {
-                        controller.toggleCustomDay(index);
-                        controller.update();
-                      },
-                      child: Container(
-                        height: 40.h,
-                        width: 40.w,
-                        alignment: Alignment.center,
-                        decoration: BoxDecoration(
-                          shape: BoxShape.circle,
-                          gradient: isSelected
-                              ? LinearGradient(
-                                  colors: ColorUtility.blueGradientColor,
-                                )
-                              : LinearGradient(
-                                  colors: [
-                                    Colors.transparent,
-                                    Colors.transparent,
-                                  ],
-                                ),
-                        ),
-                        child: Text(
-                          weekDays[index],
-                          style: StyleUtility.soraNormalFFFFFTextStyle,
-                        ),
-                      ),
-                    );
-                  }),
-                ),
-            ],
-          ),
-        ),
-      ),
-    ],
-  );
-}
-
-Widget _buildRadioOption(
-  NewReminderController controller,
-  String title,
-  RepeatType value,
-) {
-  return Row(
-    children: [
-      Radio<RepeatType>(
-        value: value,
-        groupValue: controller.selectedType.value,
-        onChanged: (val) {
-          controller.selectedType.value = val!;
-          if (val != RepeatType.custom) {
-            controller.selectedCustomDays.clear();
-          }
-          controller.update();
-        },
-        activeColor: Colors.white,
-      ),
-      // SizedBox(width: 4),
-      Text(
-        title,
-        style: StyleUtility.soraNormalFFFFFTextStyle.copyWith(fontSize: 16.sp),
-      ),
-    ],
-  );
-}
