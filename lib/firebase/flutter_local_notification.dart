@@ -29,7 +29,7 @@ class LocalNotificationService {
         AppLogger.logD("Clicked on local notification onDidReceiveNotificationResponse");
 
 
-        Get.toNamed(RouteName.notificationListScreen);
+        Get.offAllNamed(RouteName.notificationListScreen);
 
       },
       onDidReceiveBackgroundNotificationResponse: notificationTapBackground,

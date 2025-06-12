@@ -6,15 +6,19 @@ import 'package:step_app/firebase/flutter_local_notification.dart';
 import 'package:step_app/firebase_options.dart';
 import 'package:step_app/logger/app_logger.dart';
 
+import '../background_services/navigation_service.dart';
 import '../routes/route_name.dart';
 
 class FireBaseMessage {
+  static String? initialRouteFromFCM;
+
   static Future<void> initFirebase() async {
     FirebaseMessaging.instance.getInitialMessage().then((message) async {
       AppLogger.logD('InitialMessage ');
 
       if (message != null) {
-        Get.toNamed(RouteName.notificationListScreen);
+        AppLogger.logD('Set route ');
+        initialRouteFromFCM = RouteName.notificationListScreen;
       }
     });
 
@@ -40,9 +44,8 @@ class FireBaseMessage {
       AppLogger.logD(message.data);
 
       if (message.notification != null) {
-        Get.toNamed(RouteName.notificationListScreen);
+        Get.offAllNamed(RouteName.notificationListScreen);
       }
-
     });
 
     FirebaseMessaging.onBackgroundMessage(backgroundHandler);
@@ -53,9 +56,6 @@ class FireBaseMessage {
 Future<void> backgroundHandler(RemoteMessage message) async {
   await Firebase.initializeApp(options: DefaultFirebaseOptions.currentPlatform);
 
-   LocalNotificationService.initialize();
+  LocalNotificationService.initialize();
   AppLogger.logD("background call");
-  if (message.notification != null) {
-  //  LocalNotificationService.display(message);
-  }
 }

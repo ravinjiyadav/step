@@ -1,5 +1,7 @@
 // ignore_for_file: prefer_const_constructors
 
+import 'dart:async';
+
 import 'package:firebase_core/firebase_core.dart';
 import 'package:firebase_messaging/firebase_messaging.dart';
 import 'package:flutter/material.dart';
@@ -16,24 +18,23 @@ import 'package:step_app/routes/route_name.dart';
 import 'package:step_app/screens/bottomNavigation/dashboard/dashboard_screen_provider.dart';
 import 'package:step_app/background_services/navigation_service.dart';
 import 'package:step_app/background_services/custom_background_services.dart';
+import 'package:step_app/screens/bottomNavigation/notification/list/notification_list_screen.dart';
 import 'package:step_app/user_controller/crypto_controller.dart';
 import 'package:step_app/user_controller/user_controller.dart';
 import 'package:step_app/utilities/shared_preference.dart';
+import 'package:step_app/widgets/no_data_found.dart';
 import 'firebase/flutter_local_notification.dart';
 import 'firebase_options.dart';
 
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
-  await Firebase.initializeApp(
-    options: DefaultFirebaseOptions.currentPlatform,
-  );
+  await Firebase.initializeApp(options: DefaultFirebaseOptions.currentPlatform);
 
   await dependencyInjection();
 
-
   await Permission.notification.request();
   await initializeService();
-  FireBaseMessage.initFirebase();
+  await FireBaseMessage.initFirebase();
   LocalNotificationService.initialize();
 
   // FirebaseAnalytics analytics = FirebaseAnalytics.instance;
@@ -41,10 +42,13 @@ void main() async {
   // FirebaseAnalyticsObserver(analytics: analytics);
 
   await SystemChrome.setPreferredOrientations([DeviceOrientation.portraitUp]);
-  SystemChrome.setSystemUIOverlayStyle(SystemUiOverlayStyle(
+  SystemChrome.setSystemUIOverlayStyle(
+    SystemUiOverlayStyle(
       systemNavigationBarColor: Colors.black,
-      systemNavigationBarIconBrightness: Brightness.light));
- // await dependencyInjection();
+      systemNavigationBarIconBrightness: Brightness.light,
+    ),
+  );
+  // await dependencyInjection();
   // runApp(const MyApp());
   // Register the controller
   runApp(
@@ -98,6 +102,12 @@ class _MyAppState extends State<MyApp> {
     } catch (e) {
       AppLogger.logD("FCM Token is =>  $fcmToken");
     }
+
+    AppLogger.logD("Initial route ${FireBaseMessage.initialRouteFromFCM}");
+
+    AppLogger.logD(
+      "Initial route ${FireBaseMessage.initialRouteFromFCM ?? RouteName.splashScreen}",
+    );
   }
 
   // This widget is the root of your application.
@@ -106,25 +116,67 @@ class _MyAppState extends State<MyApp> {
     return ScreenUtilInit(
       designSize: const Size(375, 812),
       builder: (context, child) {
-      
-        return
-          
-            GetMaterialApp(
+        return GetMaterialApp(
           debugShowCheckedModeBanner: false,
           title: 'Step Mint',
           navigatorKey: NavigationService.navigatorKey,
-          theme: ThemeData(
-            scaffoldBackgroundColor: Colors.black,
-          ),
+          theme: ThemeData(scaffoldBackgroundColor: Colors.black),
 
-          initialRoute: RouteName.initialSplashScreen,
+          // initialRoute: RouteName.initialSplashScreen,
+          //   initialRoute: RouteName.notificationListScreen,
+          //  initialRoute: FireBaseMessage.initialRouteFromFCM ?? RouteName.splashScreen,
+          //    initialRoute: FireBaseMessage.initialRouteFromFCM,
+          //  home: RouteDecide(),
+          initialRoute: RouteName.routeDecide,
           popGesture: true,
           defaultTransition: Transition.cupertino,
           transitionDuration: const Duration(milliseconds: 450),
           getPages: Routes.getPages,
-         
         );
       },
+    );
+  }
+}
+
+class RouteDecide extends StatefulWidget {
+  const RouteDecide({super.key});
+
+  @override
+  State<RouteDecide> createState() => _RouteDecideState();
+}
+
+class _RouteDecideState extends State<RouteDecide> {
+  @override
+  void initState() {
+    super.initState();
+
+    Timer(Duration(milliseconds: 1), () {
+      AppLogger.logD("Navigate res ${FireBaseMessage.initialRouteFromFCM}");
+      AppLogger.logD(
+        "condition ${FireBaseMessage.initialRouteFromFCM != null}",
+      );
+
+      if (FireBaseMessage.initialRouteFromFCM != null) {
+        AppLogger.logD("Navigate to list screen");
+        Get.offAllNamed(RouteName.notificationListScreen);
+        return;
+      } else {
+        AppLogger.logD("Navigate to splash screen");
+
+        Get.offAllNamed(RouteName.initialSplashScreen);
+        return;
+      }
+    });
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      body: Center(
+
+         child: circleProgressIndCustom(),
+
+      ),
     );
   }
 }
