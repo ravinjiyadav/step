@@ -5,8 +5,6 @@ import 'package:get/get_core/src/get_main.dart';
 import 'package:step_app/firebase/flutter_local_notification.dart';
 import 'package:step_app/firebase_options.dart';
 import 'package:step_app/logger/app_logger.dart';
-
-import '../background_services/navigation_service.dart';
 import '../routes/route_name.dart';
 
 class FireBaseMessage {
