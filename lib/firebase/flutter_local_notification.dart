@@ -71,7 +71,7 @@ class LocalNotificationService {
             android: AndroidNotificationDetails(
               'stepmintchannelId',
               'stepmint_notification_channel',
-           //   styleInformation: bigPictureStyleInformation,
+              styleInformation: bigPictureStyleInformation,
               importance: Importance.high,
               priority: Priority.high,
               playSound: true,

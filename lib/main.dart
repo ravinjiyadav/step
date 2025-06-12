@@ -102,12 +102,6 @@ class _MyAppState extends State<MyApp> {
     } catch (e) {
       AppLogger.logD("FCM Token is =>  $fcmToken");
     }
-
-    AppLogger.logD("Initial route ${FireBaseMessage.initialRouteFromFCM}");
-
-    AppLogger.logD(
-      "Initial route ${FireBaseMessage.initialRouteFromFCM ?? RouteName.splashScreen}",
-    );
   }
 
   // This widget is the root of your application.
@@ -146,37 +140,62 @@ class RouteDecide extends StatefulWidget {
 }
 
 class _RouteDecideState extends State<RouteDecide> {
+
+  Future<void> checkNotificationAndNavigate() async {
+    // Wait for Firebase to return initial message (for cold start)
+    RemoteMessage? message = await FirebaseMessaging.instance.getInitialMessage();
+
+    AppLogger.logD("Navigate res ${message}");
+    AppLogger.logD("condition ${message != null}");
+
+    if (message != null) {
+      AppLogger.logD("Navigate to list screen");
+      Get.offAllNamed(RouteName.notificationListScreen);
+      return;
+    } else {
+      AppLogger.logD("Navigate to splash screen");
+
+      Get.offAllNamed(RouteName.initialSplashScreen);
+      return;
+    }
+
+
+  }
+
+
   @override
   void initState() {
     super.initState();
+    checkNotificationAndNavigate();
 
-    Timer(Duration(milliseconds: 1), () {
-      AppLogger.logD("Navigate res ${FireBaseMessage.initialRouteFromFCM}");
-      AppLogger.logD(
-        "condition ${FireBaseMessage.initialRouteFromFCM != null}",
-      );
 
-      if (FireBaseMessage.initialRouteFromFCM != null) {
-        AppLogger.logD("Navigate to list screen");
-        Get.offAllNamed(RouteName.notificationListScreen);
-        return;
-      } else {
-        AppLogger.logD("Navigate to splash screen");
 
-        Get.offAllNamed(RouteName.initialSplashScreen);
-        return;
-      }
-    });
+
+    //
+
+    // Timer(Duration(milliseconds: 250), () {
+    //   AppLogger.logD("Navigate res ${FireBaseMessage.initialRouteFromFCM}");
+    //   AppLogger.logD(
+    //     "condition ${FireBaseMessage.initialRouteFromFCM != null}",
+    //   );
+    //
+    //   if (FireBaseMessage.initialRouteFromFCM != null) {
+    //     AppLogger.logD("Navigate to list screen");
+    //     Get.offAllNamed(RouteName.notificationListScreen);
+    //     return;
+    //   } else {
+    //     AppLogger.logD("Navigate to splash screen");
+    //
+    //     Get.offAllNamed(RouteName.initialSplashScreen);
+    //     return;
+    //   }
+    // });
   }
 
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
-      body: Center(
-
-         child: circleProgressIndCustom(),
-
-      ),
-    );
+    return Scaffold(body: Center(child: SizedBox()
+    //circleProgressIndCustom()
+    ));
   }
 }

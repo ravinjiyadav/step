@@ -10,17 +10,17 @@ import '../background_services/navigation_service.dart';
 import '../routes/route_name.dart';
 
 class FireBaseMessage {
-  static String? initialRouteFromFCM;
+  //static String? initialRouteFromFCM;
 
   static Future<void> initFirebase() async {
-    FirebaseMessaging.instance.getInitialMessage().then((message) async {
-      AppLogger.logD('InitialMessage ');
-
-      if (message != null) {
-        AppLogger.logD('Set route ');
-        initialRouteFromFCM = RouteName.notificationListScreen;
-      }
-    });
+    // await FirebaseMessaging.instance.getInitialMessage().then((message) async {
+    //   AppLogger.logD('InitialMessage ');
+    //
+    //   if (message != null) {
+    //     AppLogger.logD('Set route ');
+    //     initialRouteFromFCM = RouteName.notificationListScreen;
+    //   }
+    // });
 
     // NotificationSettings settings =
     // await FirebaseMessaging.instance.requestPermission(
