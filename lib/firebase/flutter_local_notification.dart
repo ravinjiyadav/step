@@ -124,7 +124,7 @@ class LocalNotificationService {
 
         await _notificationsPlugin.show(
           id,
-          remote.notification!.title! + "local",
+          remote.notification!.title,
           remote.notification!.body,
           notificationDetails,
           payload: remote.data['route'],
