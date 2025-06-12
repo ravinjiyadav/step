@@ -134,4 +134,8 @@ class ApiEndPoint {
   static const profilePercentAPi = "/v3/profilePercent";
   static const showHealthFormApi = "/v3/showHealthForm";
 
+  /////Set Reminder
+  static const reminderTitlesApi = "/v3/reminderTitles";
+  static const reminderRepetitionApi = "/v3/reminderRepetition";
+  
 }

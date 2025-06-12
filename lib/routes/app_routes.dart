@@ -2,7 +2,6 @@
 import 'package:get/get.dart';
 import 'package:step_app/bindings/bottom_nav_bar_binding.dart';
 import 'package:step_app/bindings/business_expiry_bindings.dart';
-import 'package:step_app/bindings/challenger_ground_binding.dart';
 import 'package:step_app/bindings/chat_bindings.dart';
 import 'package:step_app/bindings/life_style_goal_bindings.dart';
 import 'package:step_app/bindings/forgot_password_binding.dart';
@@ -51,11 +50,6 @@ import 'package:step_app/screens/bottomNavigation/nft_box_history/nft_box_histor
 import 'package:step_app/screens/bottomNavigation/notification/details/notofication_detail_screen.dart';
 import 'package:step_app/screens/bottomNavigation/notification/list/notification_list_binding.dart';
 import 'package:step_app/screens/bottomNavigation/notification/list/notification_list_screen.dart';
-import 'package:step_app/screens/challenger_ground/challenger_ground_screen/challenger_ground_detail_screen/completed_challenger_detail_screen/completed_challenge_detail_screen.dart';
-import 'package:step_app/screens/challenger_ground/challenger_ground_screen/challenger_ground_detail_screen/joined_challenger_detail_screen/joined_challenge_detail_screen.dart';
-import 'package:step_app/screens/challenger_ground/challenger_ground_screen/challenger_ground_detail_screen/joined_challenger_detail_screen/view_team_performance_screen/view_team_performance_screen.dart';
-import 'package:step_app/screens/challenger_ground/challenger_ground_screen/challenger_ground_detail_screen/ongoing_challenger_detail_screen/ongoing_challenge_detail_screen.dart';
-import 'package:step_app/screens/challenger_ground/challenger_ground_screen/challenger_ground_screen.dart';
 import 'package:step_app/screens/drawer_menu/community_reward/business_expiry/business_expiry_screen.dart';
 import 'package:step_app/screens/drawer_menu/community_reward/community_reward_screen.dart';
 import 'package:step_app/screens/drawer_menu/edit_profile/update_health_profile_screen/update_health_profile_screen.dart';
@@ -83,6 +77,7 @@ import 'package:step_app/screens/enums/wallet_withdrawal_type.dart';
 import 'package:step_app/screens/health_profile_setup/life_style_goal/life_style_goal_screen.dart';
 import 'package:step_app/screens/health_profile_setup/user_health_profile_info/user_health_profile_info_screen.dart';
 import 'package:step_app/screens/health_profile_setup/stay_healthy_screen/stay_healthy_health_profile_screen.dart';
+import 'package:step_app/screens/set_reminder_module/edit_reminder/edit_reminder_screen.dart';
 import 'package:step_app/screens/set_reminder_module/new_reminder/new_reminder_screen.dart';
 import 'package:step_app/screens/set_reminder_module/reminder_inner_page/reminder_inner_screen.dart';
 import 'package:step_app/screens/set_reminder_module/reminder_page/reminder_screen.dart';
@@ -394,36 +389,7 @@ class Routes {
       binding: SignupBinding(),
       popGesture: true,
     ),
-    GetPage(
-      name: RouteName.challengerGroundScreen,
-      page: () => ChallengerGroundScreen(),
-      binding: ChallengerGroundBindings(),
-      popGesture: true,
-    ),
-    GetPage(
-      name: RouteName.ongoingChallengeDetailScreen,
-      page: () => OngoingChallengeDetailScreen(),
-      binding: OngoingChallengeDetailBindings(),
-      popGesture: true,
-    ),
-    GetPage(
-      name: RouteName.joinedChallengeDetailScreen,
-      page: () => JoinedChallengeDetailScreen(),
-      binding: JoinedChallengeDetailBinding(),
-      popGesture: true,
-    ),
-    GetPage(
-      name: RouteName.viewTeamPerformanceScreen,
-      page: () => ViewTeamPerformanceScreen(),
-      binding: JoinedChallengeDetailBinding(),
-      popGesture: true,
-    ),
-    GetPage(
-      name: RouteName.completedChallengeDetailScreen,
-      page: () => CompletedChallengeDetailScreen(),
-      binding: CompletedChallengeDetailBinding(),
-      popGesture: true,
-    ),
+   
     GetPage(
       name: RouteName.phoneNoOtpVerifySreen,
       page: () => PhoneNoOtpEnterScreen(),
@@ -536,7 +502,13 @@ class Routes {
       name: RouteName.newReminderScreen,
       page: () => NewReminderScreen(),
       popGesture: true,
-      binding: ReminderBindings(),
+      binding: NewReminderBindings(),
+    ),
+    GetPage(
+      name: RouteName.editReminderScreen,
+      page: () => EditReminderScreen(),
+      popGesture: true,
+      binding: NewReminderBindings(),
     ),
   ];
 
@@ -843,5 +815,9 @@ class Routes {
 
   static Future<void> newReminderScreen() async {
     return await Get.toNamed(RouteName.newReminderScreen);
+  }
+
+  static Future<void> editReminderScreen() async {
+    return await Get.toNamed(RouteName.editReminderScreen);
   }
 }

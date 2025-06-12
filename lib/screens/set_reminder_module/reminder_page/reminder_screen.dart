@@ -21,12 +21,11 @@ class ReminderScreen extends StatelessWidget {
             FooterGifWidget(),
             Padding(
               padding: const EdgeInsets.all(10.0),
-              child: Column(
-                children: [
-                  Expanded(child: ReminderListWidget()),
-                  FloatingButtonSetReminderWidget(),
-                ],
-              ),
+              child: Column(children: [Expanded(child: ReminderListWidget())]),
+            ),
+            Padding(
+              padding: const EdgeInsets.all(8.0),
+              child: FloatingButtonSetReminderWidget(),
             ),
           ],
         ),

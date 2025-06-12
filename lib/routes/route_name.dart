@@ -95,4 +95,5 @@ class RouteName {
   static const String reminderScreen = "/ReminderScreen";
   static const String reminderInnerScreen = "/ReminderInnerScreen";
   static const String newReminderScreen = "/NewReminderScreen";
+  static const String editReminderScreen = "/EditReminderScreen";
 }

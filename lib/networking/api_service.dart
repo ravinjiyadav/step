@@ -556,8 +556,25 @@ class ApiService {
     String path = ApiEndPoint.healthProfileAPi;
     return await ApiService.getRequest(path);
   }
+
   static Future<dynamic> showHealthFormApi() async {
     String path = ApiEndPoint.showHealthFormApi;
+    return await ApiService.getRequest(path);
+  }
+
+  //////////////////Set Reminder Apis
+  static Future<dynamic> reminderTitlesApi() async {
+    String path = ApiEndPoint.reminderTitlesApi;
+    return await ApiService.getRequest(path);
+  }
+
+  static Future<Map> reminderMessages(int id) async {
+    String path = "/v3/reminderMessages/$id";
+    return await getRequest(path);
+  }
+
+  static Future<dynamic> reminderRepetitionApi() async {
+    String path = ApiEndPoint.reminderRepetitionApi;
     return await ApiService.getRequest(path);
   }
 }

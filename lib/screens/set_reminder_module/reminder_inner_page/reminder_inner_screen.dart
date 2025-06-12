@@ -22,7 +22,7 @@ class ReminderInnerScreen extends StatelessWidget {
               padding: EdgeInsets.all(16.sp),
               child: Column(
                 children: [
-                  SizedBox(height: 25.h,),
+                  SizedBox(height: 45.h,),
                   Row(
                     crossAxisAlignment: CrossAxisAlignment.center,
                     children: [
