@@ -37,10 +37,6 @@ void main() async {
   await FireBaseMessage.initFirebase();
   LocalNotificationService.initialize();
 
-  // FirebaseAnalytics analytics = FirebaseAnalytics.instance;
-  // FirebaseAnalyticsObserver observer =
-  // FirebaseAnalyticsObserver(analytics: analytics);
-
   await SystemChrome.setPreferredOrientations([DeviceOrientation.portraitUp]);
   SystemChrome.setSystemUIOverlayStyle(
     SystemUiOverlayStyle(
@@ -115,12 +111,7 @@ class _MyAppState extends State<MyApp> {
           title: 'Step Mint',
           navigatorKey: NavigationService.navigatorKey,
           theme: ThemeData(scaffoldBackgroundColor: Colors.black),
-
           // initialRoute: RouteName.initialSplashScreen,
-          //   initialRoute: RouteName.notificationListScreen,
-          //  initialRoute: FireBaseMessage.initialRouteFromFCM ?? RouteName.splashScreen,
-          //    initialRoute: FireBaseMessage.initialRouteFromFCM,
-          //  home: RouteDecide(),
           initialRoute: RouteName.routeDecide,
           popGesture: true,
           defaultTransition: Transition.cupertino,
@@ -140,15 +131,11 @@ class RouteDecide extends StatefulWidget {
 }
 
 class _RouteDecideState extends State<RouteDecide> {
-
   Future<void> checkNotificationAndNavigate() async {
-    // Wait for Firebase to return initial message (for cold start)
-    RemoteMessage? message = await FirebaseMessaging.instance.getInitialMessage();
+    AppLogger.logD("Navigate res ${FireBaseMessage.initialRouteFromFCM}");
+    AppLogger.logD("condition ${FireBaseMessage.initialRouteFromFCM} != null}");
 
-    AppLogger.logD("Navigate res ${message}");
-    AppLogger.logD("condition ${message != null}");
-
-    if (message != null) {
+    if (FireBaseMessage.initialRouteFromFCM != null) {
       AppLogger.logD("Navigate to list screen");
       Get.offAllNamed(RouteName.notificationListScreen);
       return;
@@ -158,44 +145,18 @@ class _RouteDecideState extends State<RouteDecide> {
       Get.offAllNamed(RouteName.initialSplashScreen);
       return;
     }
-
-
   }
-
 
   @override
   void initState() {
     super.initState();
-    checkNotificationAndNavigate();
-
-
-
-
-    //
-
-    // Timer(Duration(milliseconds: 250), () {
-    //   AppLogger.logD("Navigate res ${FireBaseMessage.initialRouteFromFCM}");
-    //   AppLogger.logD(
-    //     "condition ${FireBaseMessage.initialRouteFromFCM != null}",
-    //   );
-    //
-    //   if (FireBaseMessage.initialRouteFromFCM != null) {
-    //     AppLogger.logD("Navigate to list screen");
-    //     Get.offAllNamed(RouteName.notificationListScreen);
-    //     return;
-    //   } else {
-    //     AppLogger.logD("Navigate to splash screen");
-    //
-    //     Get.offAllNamed(RouteName.initialSplashScreen);
-    //     return;
-    //   }
-    // });
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      checkNotificationAndNavigate();
+    });
   }
 
   @override
   Widget build(BuildContext context) {
-    return Scaffold(body: Center(child: SizedBox()
-    //circleProgressIndCustom()
-    ));
+    return Scaffold(body: Center(child: SizedBox()));
   }
 }

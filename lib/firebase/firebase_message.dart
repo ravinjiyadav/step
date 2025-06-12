@@ -10,9 +10,21 @@ import '../background_services/navigation_service.dart';
 import '../routes/route_name.dart';
 
 class FireBaseMessage {
-  //static String? initialRouteFromFCM;
+  static String? initialRouteFromFCM;
 
   static Future<void> initFirebase() async {
+
+    RemoteMessage? initialMessage = await FirebaseMessaging.instance.getInitialMessage();
+
+    // If the message is not null, it means the app was opened from a terminated state
+    // by tapping on a notification.
+
+    AppLogger.logD('InitialMessage ');
+    if (initialMessage != null) {
+      AppLogger.logD('Set route ');
+      initialRouteFromFCM = RouteName.notificationListScreen;
+    }
+
     // await FirebaseMessaging.instance.getInitialMessage().then((message) async {
     //   AppLogger.logD('InitialMessage ');
     //
