@@ -10,27 +10,26 @@ import '../routes/route_name.dart';
 class FireBaseMessage {
   static String? initialRouteFromFCM;
 
-  static Future<void> initFirebase() async {
+  // static RemoteMessage? message;
 
-    RemoteMessage? initialMessage = await FirebaseMessaging.instance.getInitialMessage();
+  static RemoteMessage? initialMessage;
+
+  static Future<void> initFirebase() async {
+    initialMessage = await FirebaseMessaging.instance.getInitialMessage();
+
+    // message = initialMessage;
 
     // If the message is not null, it means the app was opened from a terminated state
     // by tapping on a notification.
 
     AppLogger.logD('InitialMessage ');
-    if (initialMessage != null) {
+    AppLogger.logD('InitialMessage $initialMessage');
+    AppLogger.logD('InitialMessage ${initialMessage?.data}');
+
+    if (initialMessage?.data["screen"] != null) {
       AppLogger.logD('Set route ');
       initialRouteFromFCM = RouteName.notificationListScreen;
     }
-
-    // await FirebaseMessaging.instance.getInitialMessage().then((message) async {
-    //   AppLogger.logD('InitialMessage ');
-    //
-    //   if (message != null) {
-    //     AppLogger.logD('Set route ');
-    //     initialRouteFromFCM = RouteName.notificationListScreen;
-    //   }
-    // });
 
     // NotificationSettings settings =
     // await FirebaseMessaging.instance.requestPermission(
@@ -53,12 +52,26 @@ class FireBaseMessage {
       AppLogger.logD('onMessageOpenedApp');
       AppLogger.logD(message.data);
 
-      if (message.notification != null) {
-        Get.offAllNamed(RouteName.notificationListScreen);
-      }
+      handleNavigationFromNotification(message);
+
     });
 
     FirebaseMessaging.onBackgroundMessage(backgroundHandler);
+  }
+
+  static void handleNavigationFromNotification(RemoteMessage? message) {
+    final data = message?.data;
+    AppLogger.logD("Handling navigation for data: $data");
+
+    final screen = data?['screen'];
+    if (screen != null) {
+      if (screen == 'ReminderScreen') {
+        Get.offAllNamed(RouteName.notificationListScreen);
+      } else {
+        //Set when get invalid screen name
+        Get.offAllNamed(RouteName.initialSplashScreen);
+      }
+    }
   }
 }
 

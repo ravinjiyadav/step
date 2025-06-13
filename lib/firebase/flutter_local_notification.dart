@@ -26,10 +26,21 @@ class LocalNotificationService {
       initializationSettings,
       onDidReceiveNotificationResponse: (NotificationResponse response) async {
         AppLogger.logD(
-          "Clicked on local notification onDidReceiveNotificationResponse",
+          "Clicked on local notification onDidReceiveNotificationResponse $response",
         );
 
-        Get.offAllNamed(RouteName.notificationListScreen);
+        print('--- NotificationResponse Details ---');
+        print('Type: ${response.notificationResponseType}');
+        print('ID: ${response.id}');
+        print('Action ID: ${response.actionId}');
+        print('Input: ${response.input}');
+        print('Payload: ${response.payload}');
+
+        if (response.payload != null) {
+          if (response.payload == 'ReminderScreen') {
+            Get.offAllNamed(RouteName.notificationListScreen);
+          }
+        }
       },
       onDidReceiveBackgroundNotificationResponse: notificationTapBackground,
     );
@@ -54,7 +65,9 @@ class LocalNotificationService {
 
         NotificationDetails notificationDetails;
 
-        if (imageUrl != null && imageUrl.isNotEmpty && imageUrl.startsWith('http')) {
+        if (imageUrl != null &&
+            imageUrl.isNotEmpty &&
+            imageUrl.startsWith('http')) {
           final largeIconPath = await _downloadAndSaveFile(
             imageUrl,
             'largeIcon',
@@ -92,41 +105,12 @@ class LocalNotificationService {
           );
         }
 
-        // String? imageUrl =
-        //     remote.notification?.android?.imageUrl ??
-        //     remote.notification?.apple?.imageUrl;
-        //
-        // // Download image to file
-        // final largeIconPath = await _downloadAndSaveFile(
-        //   imageUrl!,
-        //   'largeIcon',
-        // );
-        //
-        // final BigPictureStyleInformation bigPictureStyleInformation =
-        //     BigPictureStyleInformation(
-        //       FilePathAndroidBitmap(largeIconPath),
-        //       contentTitle: remote.notification?.title,
-        //       summaryText: remote.notification?.body,
-        //     );
-        //
-        // final NotificationDetails notificationDetails = NotificationDetails(
-        //   android: AndroidNotificationDetails(
-        //     'stepmintchannelId',
-        //     'stepmint_notification_channel',
-        //     styleInformation: bigPictureStyleInformation,
-        //     importance: Importance.high,
-        //     priority: Priority.high,
-        //     playSound: true,
-        //     sound: RawResourceAndroidNotificationSound('sound_tune')
-        //   ),
-        // );
-
         await _notificationsPlugin.show(
           id,
           remote.notification!.title,
           remote.notification!.body,
           notificationDetails,
-          payload: remote.data['route'],
+          payload: remote.data['screen'],
         );
 
         await Future.delayed(Duration(seconds: 10));
