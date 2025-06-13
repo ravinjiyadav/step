@@ -138,8 +138,9 @@ class _RouteDecideState extends State<RouteDecide> {
     if (FireBaseMessage.initialRouteFromFCM != null) {
       AppLogger.logD("Navigate to list screen");
 
-      FireBaseMessage.handleNavigationFromNotification(FireBaseMessage.initialMessage);
-     // Get.offAllNamed(RouteName.notificationListScreen);
+      FireBaseMessage.handleNavigationFromNotification(
+        FireBaseMessage.initialMessage,
+      );
       return;
     } else {
       AppLogger.logD("Navigate to splash screen");

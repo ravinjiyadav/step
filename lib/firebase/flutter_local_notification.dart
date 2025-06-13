@@ -34,7 +34,6 @@ class LocalNotificationService {
         AppLogger.logD('--- NotificationResponse Details ---');
         AppLogger.logD('Payload: ${response.payload}');
 
-
         // if (response.payload != null) {
         //   if (response.payload == 'ReminderScreen') {
         //     Get.offAllNamed(RouteName.notificationListScreen);
@@ -42,17 +41,20 @@ class LocalNotificationService {
         // }
         // },
 
-
         try {
           if (response.payload != null && response.payload!.isNotEmpty) {
-            final payloadMap = jsonDecode(response.payload!) as Map<String, dynamic>;
+            final payloadMap =
+                jsonDecode(response.payload!) as Map<String, dynamic>;
 
             final screen = payloadMap['screen'];
             final id = payloadMap['data_id'];
 
             if (screen != null && screen == 'ReminderScreen' && id != null) {
               // Navigate to ReminderScreen and pass the ID
-              Get.offAllNamed(RouteName.notificationListScreen, arguments: {'id': id});
+              Get.offAllNamed(
+                RouteName.notificationListScreen,
+                arguments: {'id': id},
+              );
             }
           }
         } catch (e) {
@@ -60,10 +62,6 @@ class LocalNotificationService {
           Get.offAllNamed(RouteName.initialSplashScreen);
         }
       },
-
-
-
-
 
       onDidReceiveBackgroundNotificationResponse: notificationTapBackground,
     );
@@ -113,6 +111,11 @@ class LocalNotificationService {
               playSound: true,
               sound: RawResourceAndroidNotificationSound('sound_tune'),
             ),
+            iOS: DarwinNotificationDetails(
+              presentSound: true,
+              presentAlert: true,
+              presentBadge: true,
+            ),
           );
         } else {
           // Normal notification without image
@@ -133,8 +136,7 @@ class LocalNotificationService {
           remote.notification!.title,
           remote.notification!.body,
           notificationDetails,
-        //  payload: remote.data['screen'],
-            payload: jsonEncode(remote.data),
+          payload: jsonEncode(remote.data),
         );
 
         await Future.delayed(Duration(seconds: 10));

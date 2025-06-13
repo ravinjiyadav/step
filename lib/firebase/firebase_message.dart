@@ -51,7 +51,6 @@ class FireBaseMessage {
       AppLogger.logD(message.data);
 
       handleNavigationFromNotification(message);
-
     });
 
     FirebaseMessaging.onBackgroundMessage(backgroundHandler);
@@ -65,7 +64,10 @@ class FireBaseMessage {
     final id = data?['data_id'];
     if (screen != null) {
       if (screen == 'ReminderScreen' && id != null) {
-        Get.offAllNamed(RouteName.notificationListScreen, arguments: {'id': id});
+        Get.offAllNamed(
+          RouteName.notificationListScreen,
+          arguments: {'id': id},
+        );
       } else {
         //Set when get invalid screen name
         Get.offAllNamed(RouteName.initialSplashScreen);
