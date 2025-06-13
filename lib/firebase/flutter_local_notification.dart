@@ -54,7 +54,7 @@ class LocalNotificationService {
 
         NotificationDetails notificationDetails;
 
-        if (imageUrl != null && imageUrl.isNotEmpty) {
+        if (imageUrl != null && imageUrl.isNotEmpty && imageUrl.startsWith('http')) {
           final largeIconPath = await _downloadAndSaveFile(
             imageUrl,
             'largeIcon',
@@ -141,11 +141,15 @@ class LocalNotificationService {
     String url,
     String fileName,
   ) async {
-    final Directory directory = await getApplicationDocumentsDirectory();
-    final String filePath = '${directory.path}/$fileName';
-    final response = await http.get(Uri.parse(url));
-    final file = File(filePath);
-    await file.writeAsBytes(response.bodyBytes);
-    return filePath;
+    try {
+      final Directory directory = await getApplicationDocumentsDirectory();
+      final String filePath = '${directory.path}/$fileName';
+      final response = await http.get(Uri.parse(url));
+      final file = File(filePath);
+      await file.writeAsBytes(response.bodyBytes);
+      return filePath;
+    } catch (e) {
+      return "";
+    }
   }
 }
