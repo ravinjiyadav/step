@@ -40,8 +40,6 @@ class FireBaseMessage {
     // );
 
     FirebaseMessaging.onMessage.listen((message) async {
-      AppLogger.logD('onMessage in App');
-      AppLogger.logD('onMessage in App ${message}');
       AppLogger.logD('onMessage in App ${message.data}');
       if (message.notification != null) {
         LocalNotificationService.display(message);
@@ -64,9 +62,10 @@ class FireBaseMessage {
     AppLogger.logD("Handling navigation for data: $data");
 
     final screen = data?['screen'];
+    final id = data?['data_id'];
     if (screen != null) {
-      if (screen == 'ReminderScreen') {
-        Get.offAllNamed(RouteName.notificationListScreen);
+      if (screen == 'ReminderScreen' && id != null) {
+        Get.offAllNamed(RouteName.notificationListScreen, arguments: {'id': id});
       } else {
         //Set when get invalid screen name
         Get.offAllNamed(RouteName.initialSplashScreen);

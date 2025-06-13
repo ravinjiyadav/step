@@ -1,4 +1,6 @@
 // ignore_for_file: prefer_const_constructors, avoid_print
+import 'dart:convert';
+
 import 'package:firebase_messaging/firebase_messaging.dart';
 import 'package:flutter_local_notifications/flutter_local_notifications.dart';
 import 'package:get/get.dart';
@@ -29,19 +31,40 @@ class LocalNotificationService {
           "Clicked on local notification onDidReceiveNotificationResponse $response",
         );
 
-        print('--- NotificationResponse Details ---');
-        print('Type: ${response.notificationResponseType}');
-        print('ID: ${response.id}');
-        print('Action ID: ${response.actionId}');
-        print('Input: ${response.input}');
-        print('Payload: ${response.payload}');
+        AppLogger.logD('--- NotificationResponse Details ---');
+        AppLogger.logD('Payload: ${response.payload}');
 
-        if (response.payload != null) {
-          if (response.payload == 'ReminderScreen') {
-            Get.offAllNamed(RouteName.notificationListScreen);
+
+        // if (response.payload != null) {
+        //   if (response.payload == 'ReminderScreen') {
+        //     Get.offAllNamed(RouteName.notificationListScreen);
+        //   }
+        // }
+        // },
+
+
+        try {
+          if (response.payload != null && response.payload!.isNotEmpty) {
+            final payloadMap = jsonDecode(response.payload!) as Map<String, dynamic>;
+
+            final screen = payloadMap['screen'];
+            final id = payloadMap['data_id'];
+
+            if (screen != null && screen == 'ReminderScreen' && id != null) {
+              // Navigate to ReminderScreen and pass the ID
+              Get.offAllNamed(RouteName.notificationListScreen, arguments: {'id': id});
+            }
           }
+        } catch (e) {
+          AppLogger.logD('Payload parsing error: $e');
+          Get.offAllNamed(RouteName.initialSplashScreen);
         }
       },
+
+
+
+
+
       onDidReceiveBackgroundNotificationResponse: notificationTapBackground,
     );
   }
@@ -110,7 +133,8 @@ class LocalNotificationService {
           remote.notification!.title,
           remote.notification!.body,
           notificationDetails,
-          payload: remote.data['screen'],
+        //  payload: remote.data['screen'],
+            payload: jsonEncode(remote.data),
         );
 
         await Future.delayed(Duration(seconds: 10));
