@@ -3,7 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
 import 'package:step_app/screens/set_reminder_module/new_reminder/new_remainder_controller.dart';
-import 'package:step_app/screens/set_reminder_module/reminder_page/widgets/days_remider_menu_widget.dart';
+import 'package:step_app/screens/set_reminder_module/new_reminder/widgets/days_remider_menu_widget.dart';
 import 'package:step_app/utilities/color_utility.dart';
 import 'package:step_app/widgets/appbars/common_appbar.dart';
 import 'package:step_app/widgets/buttons/custom_button.dart';
@@ -219,11 +219,11 @@ class EditReminderScreen extends StatelessWidget {
                         isEnable: false,
                         title: 'Days',
                         onTapTextField: () async {
-                          await showDaysPopupMenu(
-                            context: context,
-                            key: controller.daysGlobalKey,
-                            controller: controller,
-                          );
+                          // await showDaysPopupMenu(
+                          //   context: context,
+                          //   key: controller.daysGlobalKey,
+                          //   controller: controller,
+                          // );
 
                           // Update text after popup closes
                           controller.selectDaysController.text =

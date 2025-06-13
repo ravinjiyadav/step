@@ -1,9 +1,95 @@
+import 'package:flutter/material.dart';
 import 'package:get/get.dart';
-class ReminderController  extends GetxController{
+import 'package:step_app/logger/app_logger.dart';
+import 'package:step_app/networking/api_service.dart';
+import 'package:step_app/screens/set_reminder_module/models/reminder_list_model.dart';
 
+class ReminderController extends GetxController {
   RxBool isLoading = false.obs;
-   RxBool isSwitched = false.obs;
+  RxBool isSwitched = false.obs;
+  RxList<AllReminderList> allReminderList = <AllReminderList>[].obs;
+  final ScrollController scrollController = ScrollController();
 
-
+  int page = 1;
+  int limit = 10;
+  RxBool hasMore = true.obs;
+  RxBool isFetchingMore = false.obs;
+  @override
+  void onInit() {
+    super.onInit();
+    getReminderListApi();
+    scrollController.addListener(() {
+      if (scrollController.position.pixels >=
+          scrollController.position.maxScrollExtent - 200) {
+        if (hasMore.value && !isFetchingMore.value) {
+          getReminderListApi(isLoadMore: true);
+        }
+      }
+    });
+  }
  
+
+  //  DAYS BINARY CONVERTER
+  List<String> getDayNamesFromDynamic(dynamic daysValue) {
+    if (daysValue == null) return [];
+    int value = 0;
+    if (daysValue is int) {
+      value = daysValue;
+    } else if (daysValue is String) {
+      value = int.tryParse(daysValue) ?? 0;
+    } else {
+      value = 0;
+    }
+    final dayMap = {
+      1: "Sun",
+      2: "Mon",
+      4: "Tue",
+      8: "Wed",
+      16: "Thu",
+      32: "Fri",
+      64: "Sat",
+    };
+
+    List<String> selectedDays = [];
+
+    dayMap.forEach((bit, dayName) {
+      if ((value & bit) != 0) {
+        selectedDays.add(dayName);
+      }
+    });
+
+    return selectedDays;
+  }
+
+  // API CALL WITH PAGINATION
+  Future<void> getReminderListApi({bool isLoadMore = false}) async {
+    if (isLoadMore) {
+      if (!hasMore.value) return; // Don't call if no more data
+      isFetchingMore.value = true;
+      page++;
+    } else {
+      isLoading.value = true;
+      page = 1;
+      allReminderList.clear();
+    }
+
+    try {
+      final Map res = await ApiService.getReminderListApi(page, limit);
+      if (res["success"] == true) {
+        final List dataList = res["data"] ?? [];
+        final List<AllReminderList> fetchedList = dataList
+            .map((e) => AllReminderList.fromJson(e))
+            .toList();
+        allReminderList.addAll(fetchedList);
+        hasMore.value = fetchedList.length == limit;
+      } else {
+        AppLogger.logD("Failed to fetch reminder list: ${res['msg']}");
+      }
+    } catch (e) {
+      AppLogger.logD("Error fetching reminder list: $e");
+    } finally {
+      isLoading.value = false;
+      isFetchingMore.value = false;
+    }
+  }
 }

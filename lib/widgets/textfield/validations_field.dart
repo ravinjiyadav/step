@@ -230,3 +230,45 @@ String? validateLastName(value) {
   }
   return null;
 }
+String? validateReminder(value) {
+  if (value.isEmpty) {
+    return 'Reminder type is required.';
+  }
+  return null;
+}
+String? validateMessageType(value) {
+  if (value.isEmpty) {
+    return 'Message is required.';
+  }
+  return null;
+}
+String? validateDayType(value) {
+  if (value.isEmpty) {
+    return 'Day is required.';
+  }
+  return null;
+}
+String? validateTime(value) {
+  if (value.isEmpty) {
+    return 'Time is required.';
+  }
+  return null;
+}
+String? validateRepeatReminder(value) {
+  if (value.isEmpty) {
+    return 'Repeat Reminder is required.';
+  }
+  return null;
+}
+String? validateCustomTitle(value) {
+  if (value.isEmpty) {
+    return 'Custom title is required.';
+  }
+  return null;
+}
+String? validateCustomMessage(value) {
+  if (value.isEmpty) {
+    return 'Custom Message is required.';
+  }
+  return null;
+}

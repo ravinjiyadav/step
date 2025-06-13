@@ -389,7 +389,7 @@ class Routes {
       binding: SignupBinding(),
       popGesture: true,
     ),
-   
+
     GetPage(
       name: RouteName.phoneNoOtpVerifySreen,
       page: () => PhoneNoOtpEnterScreen(),
@@ -809,8 +809,11 @@ class Routes {
     return await Get.toNamed(RouteName.reminderScreen);
   }
 
-  static Future<void> reminderInnerScreen() async {
-    return await Get.toNamed(RouteName.reminderInnerScreen);
+  static Future<void> reminderInnerScreen(id) async {
+    return await Get.toNamed(
+      RouteName.reminderInnerScreen,
+      arguments: {"id": id},
+    );
   }
 
   static Future<void> newReminderScreen() async {

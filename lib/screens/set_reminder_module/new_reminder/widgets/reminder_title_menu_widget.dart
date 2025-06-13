@@ -42,7 +42,6 @@ Future<ReminderTitlesList?> showReminderTitleListMenu({
                     ApiEndPoint.imageBaseURLProfilePic +
                         item.iconUrl.toString(),
                   ),
-                  // Image.asset(item.iconUrl.toString()),
                 ),
                 SizedBox(width: 8),
                 Text(

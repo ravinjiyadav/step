@@ -577,9 +577,28 @@ class ApiService {
     String path = ApiEndPoint.reminderRepetitionApi;
     return await ApiService.getRequest(path);
   }
+
   static Future<dynamic> reminderDaysApi() async {
     String path = ApiEndPoint.reminderDaysApi;
     return await ApiService.getRequest(path);
+  }
+
+  static Future<dynamic> addReminder(Map<String, dynamic> data) async {
+    const String path = ApiEndPoint.reminderAPi;
+    return await postRequest(path, perms: jsonEncode(data));
+  }
+
+  static Future<dynamic> getReminderApiById(int id) async {
+    String path = 'v3/reminder/$id';
+    return await getRequest(path);
+  }
+
+  static Future<dynamic> getReminderListApi(page, limit) async {
+    String path = '/v3/reminders';
+    return await getRequest(
+      path,
+      queryParameter: {'page': page, 'limit': limit},
+    );
   }
 }
 

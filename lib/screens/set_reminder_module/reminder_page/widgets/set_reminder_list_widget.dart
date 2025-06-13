@@ -1,162 +1,178 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
+import 'package:step_app/networking/api_end_point.dart';
 import 'package:step_app/routes/app_routes.dart';
+import 'package:step_app/screens/set_reminder_module/models/reminder_list_model.dart';
 import 'package:step_app/screens/set_reminder_module/reminder_page/reminder_controller.dart';
 import 'package:step_app/utilities/color_utility.dart';
-import 'package:step_app/utilities/image_utility.dart';
+import 'package:step_app/utilities/const_funtions.dart';
 import 'package:step_app/utilities/style_utility.dart';
 
-class ReminderListWidget extends StatelessWidget {
+class ReminderListWidget extends StatefulWidget {
   ReminderListWidget({super.key});
+  @override
+  State<ReminderListWidget> createState() => _ReminderListWidgetState();
+}
+
+class _ReminderListWidgetState extends State<ReminderListWidget> {
   final ReminderController controller = Get.find();
+
   @override
   Widget build(BuildContext context) {
-    return ListView.builder(
-      itemCount: 10,
-      shrinkWrap: true,
-      itemBuilder: (context, i) {
-        return InkWell(
-          onTap: () {
-            Routes.reminderInnerScreen();
-          },
-          child: Container(
-            width: double.infinity,
-            padding: EdgeInsets.all(12.sp),
-            margin: EdgeInsets.symmetric(horizontal: 20.w, vertical: 10.h),
-            decoration: BoxDecoration(
-              // gradient: LinearGradient(
-              //   colors: ColorUtility.btnDisableGradient40,
-              // ),
-              borderRadius: BorderRadius.circular(8.sp),
-              border: Border.all(
-                color: ColorUtility.colorF5F5F5.withValues(alpha: 0.12),
-              ),
+    return Obx(() {
+      if (controller.isLoading.value && controller.allReminderList.isEmpty) {
+        return const Center(child: CircularProgressIndicator());
+      }
+
+      return ListView.builder(
+        controller: controller.scrollController,
+        itemCount:
+            controller.allReminderList.length +
+            (controller.isFetchingMore.value ? 1 : 0),
+        itemBuilder: (context, index) {
+          if (index < controller.allReminderList.length) {
+            final item = controller.allReminderList[index];
+            return ReminderItem(item: item);
+          } else {
+            return const Padding(
+              padding: EdgeInsets.all(8.0),
+              child: Center(child: CircularProgressIndicator()),
+            );
+          }
+        },
+      );
+    });
+  }
+}
+
+class ReminderItem extends StatelessWidget {
+  final AllReminderList item;
+  final ReminderController controller = Get.find();
+  ReminderItem({super.key, required this.item});
+  @override
+  Widget build(BuildContext context) {
+    return InkWell(
+      onTap: () => Routes.reminderInnerScreen(item.id),
+      child: Container(
+        padding: EdgeInsets.all(12.sp),
+        margin: EdgeInsets.symmetric(horizontal: 20.w, vertical: 10.h),
+        decoration: BoxDecoration(
+          borderRadius: BorderRadius.circular(8.sp),
+          border: Border.all(color: ColorUtility.colorF5F5F5.withAlpha(30)),
+        ),
+        child: Column(
+          children: [
+            Row(
+              children: [
+                Container(
+                  width: 50.w,
+                  height: 50.h,
+                  padding: EdgeInsets.all(10.sp),
+                  decoration: BoxDecoration(
+                    shape: BoxShape.circle,
+                    color: Colors.white.withAlpha(30),
+                  ),
+                  child: cachedNetworkImageCustom(
+                    ApiEndPoint.imageBaseURLProfilePic +
+                            item.iconUrl.toString() ??
+                        '',
+                  ),
+                  //  Image.asset(ImageUtility.waterIcon),
+                ),
+                SizedBox(width: 10.w),
+                Expanded(
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Text(
+                        "${item.time} | ${item.title}",
+                        style: StyleUtility.soraSemiBoldFFFFFTextStyle.copyWith(
+                          fontSize: 14.sp,
+                        ),
+                      ),
+                      SizedBox(height: 5.h),
+                      Text(
+                        item.message ?? "",
+                        style: StyleUtility.soraRegularBDBDBDTextStyle.copyWith(
+                          fontSize: 12.sp,
+                        ),
+                      ),
+                      SizedBox(height: 5.h),
+                      // Text(
+                      // "Repeat: ${item.selectedDays}",
+                      Text(
+                        "Repeat: [${controller.getDayNamesFromDynamic(item.daysValue).join(", ")}]",
+
+                        style: StyleUtility.soraRegularFFFFFTextStyle.copyWith(
+                          fontSize: 12.sp,
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
+              ],
             ),
-            child: Column(
-              mainAxisAlignment: MainAxisAlignment.start,
+            SizedBox(height: 10.h),
+            Divider(
+              color: ColorUtility.colorF5F5F5.withAlpha(30),
+              thickness: 1.sp,
+            ),
+            Row(
+              mainAxisAlignment: MainAxisAlignment.spaceBetween,
               children: [
                 Row(
-                  crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    Container(
-                      width: 50.w,
-                      height: 50.h,
-                      padding: EdgeInsets.all(3.sp),
-                      decoration: BoxDecoration(
-                        shape: BoxShape.circle,
-                        color: Colors.white.withValues(alpha: 0.1),
-                      ),
-                      child: Image.asset(ImageUtility.waterIcon),
-                    ),
-                    SizedBox(width: 10.w),
-                    Expanded(
-                      child: Column(
-                        mainAxisAlignment: MainAxisAlignment.start,
-                        crossAxisAlignment: CrossAxisAlignment.start,
+                    InkWell(
+                      onTap: () => Routes.editReminderScreen(),
+                      child: Row(
                         children: [
-                          Text(
-                            "10:30 PM | Hydrate Reminder",
-                            style: StyleUtility.soraSemiBoldFFFFFTextStyle
-                                .copyWith(fontSize: 14.sp),
+                          Icon(
+                            Icons.edit,
+                            color: ColorUtility.colorFFFFF,
+                            size: 14.sp,
                           ),
-                          SizedBox(height: 5.h),
+                          SizedBox(width: 5.w),
                           Text(
-                            "Prepare for sleep. Aim for 7-8 hours of rest.",
-                            style: StyleUtility.soraRegularBDBDBDTextStyle
-                                .copyWith(fontSize: 12.sp),
-                          ),
-                          SizedBox(height: 5.h),
-
-                          Text(
-                            "Repeat: Daily",
+                            "Edit",
                             style: StyleUtility.soraRegularFFFFFTextStyle
-                                .copyWith(fontSize: 12.sp),
+                                .copyWith(fontSize: 14.sp),
                           ),
                         ],
                       ),
                     ),
-                  ],
-                ),
-
-                SizedBox(height: 10.h),
-                Divider(
-                  color: ColorUtility.colorF5F5F5.withValues(alpha: 0.12),
-                  thickness: 1.sp,
-                ),
-
-                Row(
-                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                  children: [
+                    SizedBox(width: 30.w),
                     Row(
                       children: [
-                        InkWell(
-                          onTap: () {
-                            Routes.editReminderScreen();
-                          },
-                          child: Container(
-                            height: 30.h,
-                            width: 70.w,
-                            alignment: Alignment.centerRight,
-
-                            child: Row(
-                              mainAxisAlignment: MainAxisAlignment.center,
-                              children: [
-                                Icon(
-                                  Icons.edit,
-                                  color: ColorUtility.colorFFFFF,
-                                  size: 14.sp,
-                                ),
-                                Text(
-                                  "Edit",
-                                  style: StyleUtility.soraRegularFFFFFTextStyle
-                                      .copyWith(fontSize: 14.sp),
-                                ),
-                              ],
-                            ),
-                          ),
+                        Icon(
+                          Icons.delete,
+                          color: ColorUtility.colorFF3B30,
+                          size: 14.sp,
                         ),
-                        SizedBox(width: 30.w),
-                        Container(
-                          height: 30.h,
-                          width: 70.w,
-                          alignment: Alignment.centerRight,
-                          child: Row(
-                            mainAxisAlignment: MainAxisAlignment.center,
-                            children: [
-                              Icon(
-                                Icons.delete,
+                        SizedBox(width: 5.w),
+                        Text(
+                          "Delete",
+                          style: StyleUtility.soraRegularBDBDBDTextStyle
+                              .copyWith(
+                                fontSize: 14.sp,
                                 color: ColorUtility.colorFF3B30,
-                                size: 14.sp,
                               ),
-                              Text(
-                                "Delete",
-                                style: StyleUtility.soraRegularBDBDBDTextStyle
-                                    .copyWith(
-                                      fontSize: 14.sp,
-                                      color: ColorUtility.colorFF3B30,
-                                    ),
-                              ),
-                            ],
-                          ),
                         ),
                       ],
                     ),
-                    Obx(
-                      () => CustomToggleSwitch(
-                        value: controller.isSwitched.value,
-                        onChanged: (val) {
-                          controller.isSwitched.value = val;
-                        },
-                      ),
-                    ),
                   ],
+                ),
+                Obx(
+                  () => CustomToggleSwitch(
+                    value: controller.isSwitched.value,
+                    onChanged: (val) => controller.isSwitched.value = val,
+                  ),
                 ),
               ],
             ),
-          ),
-        );
-      },
+          ],
+        ),
+      ),
     );
   }
 }

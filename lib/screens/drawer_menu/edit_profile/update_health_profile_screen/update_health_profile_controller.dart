@@ -304,7 +304,7 @@ class UpdateHealthProfileController extends GetxController {
           );
         }
       } else {
-        AppLogger.logD("Failed to fetch gender list  ${res['msg']}");
+        AppLogger.logD("Failed to Professional list  ${res['msg']}");
       }
     } catch (e) {
       AppLogger.logD("Error fetching gender list: $e");

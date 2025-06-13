@@ -13,7 +13,6 @@ Future<ReminderMessageList?> showPopMenuForReminderMessage({
       key.currentContext!.findRenderObject() as RenderBox;
   final Offset offset = renderBox.localToGlobal(Offset.zero);
   final Size size = renderBox.size;
-
   final selected = await showMenu(
     context: context,
     position: RelativeRect.fromLTRB(

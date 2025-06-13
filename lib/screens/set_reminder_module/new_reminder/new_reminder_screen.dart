@@ -1,19 +1,21 @@
-import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
-import 'package:step_app/logger/app_logger.dart';
 import 'package:step_app/networking/api_end_point.dart';
-import 'package:step_app/screens/set_reminder_module/reminder_page/widgets/days_remider_menu_widget.dart';
-import 'package:step_app/screens/set_reminder_module/reminder_page/widgets/reminder_message_menu_widget.dart';
-import 'package:step_app/screens/set_reminder_module/reminder_page/widgets/reminder_title_menu_widget.dart';
-import 'package:step_app/screens/set_reminder_module/reminder_page/widgets/repeat_menu_widget.dart';
+import 'package:step_app/screens/set_reminder_module/new_reminder/widgets/custom_time_picker.dart';
+import 'package:step_app/screens/set_reminder_module/new_reminder/widgets/days_remider_menu_widget.dart';
+import 'package:step_app/screens/set_reminder_module/new_reminder/widgets/reminder_message_menu_widget.dart';
+import 'package:step_app/screens/set_reminder_module/new_reminder/widgets/reminder_title_menu_widget.dart';
+import 'package:step_app/screens/set_reminder_module/new_reminder/widgets/repeat_menu_widget.dart';
+import 'package:step_app/utilities/app_notifier.dart';
 import 'package:step_app/utilities/color_utility.dart';
 import 'package:step_app/utilities/const_funtions.dart';
 import 'package:step_app/widgets/appbars/common_appbar.dart';
 import 'package:step_app/widgets/buttons/custom_button.dart';
 import 'package:step_app/widgets/footer_gif_widget.dart';
+import 'package:step_app/widgets/no_data_found.dart';
 import 'package:step_app/widgets/textfield/blacktextfield.dart';
+import 'package:step_app/widgets/textfield/validations_field.dart';
 import 'new_remainder_controller.dart';
 
 class NewReminderScreen extends StatefulWidget {
@@ -28,120 +30,7 @@ class _NewReminderScreenState extends State<NewReminderScreen> {
   @override
   void initState() {
     super.initState();
-    controller.getReminderTitleListApi();
-    controller.getRepeatReminderListApi();
-  }
-
-  void showTimePickerModal(controller, TextEditingController textController) {
-    showModalBottomSheet(
-      context: Get.context!,
-      backgroundColor: Colors.black,
-      shape: RoundedRectangleBorder(
-        borderRadius: BorderRadius.vertical(top: Radius.circular(20)),
-      ),
-      builder: (context) {
-        return SizedBox(
-          height: 300,
-          child: Column(
-            children: [
-              SizedBox(height: 10),
-              Container(
-                width: 50,
-                height: 5,
-                decoration: BoxDecoration(
-                  color: Colors.grey,
-                  borderRadius: BorderRadius.circular(5),
-                ),
-              ),
-              Expanded(
-                child: Row(
-                  children: [
-                    Expanded(
-                      child: Obx(
-                        () => CupertinoPicker(
-                          backgroundColor: Colors.transparent,
-                          scrollController: FixedExtentScrollController(
-                            initialItem: controller.selectedHour.value - 1,
-                          ),
-                          itemExtent: 40,
-                          onSelectedItemChanged: (index) {
-                            controller.selectedHour.value = index + 1;
-                            textController.text = controller.formattedTime;
-                          },
-                          children: List.generate(
-                            12,
-                            (index) => Center(
-                              child: Text(
-                                "${index + 1} h",
-                                style: TextStyle(color: Colors.white),
-                              ),
-                            ),
-                          ),
-                        ),
-                      ),
-                    ),
-                    Expanded(
-                      child: Obx(
-                        () => CupertinoPicker(
-                          backgroundColor: Colors.transparent,
-                          scrollController: FixedExtentScrollController(
-                            initialItem: controller.selectedMinute.value,
-                          ),
-                          itemExtent: 40,
-                          onSelectedItemChanged: (index) {
-                            controller.selectedMinute.value = index;
-                            textController.text = controller.formattedTime;
-                          },
-                          children: List.generate(
-                            60,
-                            (index) => Center(
-                              child: Text(
-                                "${index.toString().padLeft(2, '0')} min",
-                                style: TextStyle(color: Colors.white),
-                              ),
-                            ),
-                          ),
-                        ),
-                      ),
-                    ),
-                    Expanded(
-                      child: Obx(
-                        () => CupertinoPicker(
-                          backgroundColor: Colors.transparent,
-                          scrollController: FixedExtentScrollController(
-                            initialItem: controller.selectedPeriod.value == 'AM'
-                                ? 0
-                                : 1,
-                          ),
-                          itemExtent: 40,
-                          onSelectedItemChanged: (index) {
-                            controller.selectedPeriod.value = index == 0
-                                ? 'AM'
-                                : 'PM';
-                            textController.text = controller.formattedTime;
-                          },
-                          children: ['AM', 'PM']
-                              .map(
-                                (p) => Center(
-                                  child: Text(
-                                    p,
-                                    style: TextStyle(color: Colors.white),
-                                  ),
-                                ),
-                              )
-                              .toList(),
-                        ),
-                      ),
-                    ),
-                  ],
-                ),
-              ),
-              SizedBox(height: 10),
-            ],
-          ),
-        );
-      },
-    );
+    controller.newReminderApis();
   }
 
   @override
@@ -152,190 +41,226 @@ class _NewReminderScreenState extends State<NewReminderScreen> {
         isBackBtnShow: true,
         centerTitle: false,
       ),
-      body: Obx(
-        () => SafeArea(
-          child: Stack(
-            children: [
-              FooterGifWidget(),
-              SingleChildScrollView(
-                child: Padding(
-                  padding: EdgeInsets.all(16.sp),
-                  child: Column(
-                    children: [
-                      BlacktextField(
-                        controller: controller.typecontroller,
-                        key: controller.typeGlobalKey,
-                        hintText: 'Choose Reminder Type',
-                        isEnable: false,
-                        title: 'Type',
-                        onTapTextField: () async {
-                          final selected = await showReminderTitleListMenu(
-                            context: context,
-                            key: controller.typeGlobalKey,
-                            items: controller.reminderTitleList,
-                          );
-                          controller.messageController.text = '';
-                          if (selected != null) {
-                            controller.selectReminderType.value = selected;
-                            controller.typecontroller.text = selected.title
-                                .toString();
-                            controller.getReminderMessageListApi(selected.id);
-                          }
-                        },
-                        suffixIconSow: true,
-                        suffixIcon: Icons.arrow_drop_down,
-                        suffixIconColor: ColorUtility.colorFFFFF,
-                        prefixIcon: controller.selectedIcon != null
-                            ? cachedNetworkImageCustom(
-                                ApiEndPoint.imageBaseURLProfilePic +
-                                    controller.selectedIcon.toString(),
-                              )
-                            : null,
-                      ),
-                      SizedBox(height: 20.h),
-                      BlacktextField(
-                        controller: controller.messageController,
-                        key: controller.messageGlobalKey,
-                        hintText: 'Select One',
-                        isEnable: false,
-                        title: 'Message',
-                        onTapTextField: () async {
-                          if (controller.messageTypesList.isEmpty) {
-                            AppLogger.logD(
-                              "No message available. Please select reminder type first.",
-                            );
-                            // Optionally show snackbar or toast
-                            ScaffoldMessenger.of(context).showSnackBar(
-                              SnackBar(
-                                content: Text(
-                                  "Please select Reminder Type first",
+      body: SafeArea(
+        child: Stack(
+          children: [
+            FooterGifWidget(),
+            Obx(
+              () => controller.isLoading.value
+                  ? Center(child: circleProgressIndCustom())
+                  : SingleChildScrollView(
+                      child: Padding(
+                        padding: EdgeInsets.all(16.sp),
+                        child: Form(
+                          key: controller.formKey,
+                          child: Column(
+                            children: [
+                              BlacktextField(
+                                controller: controller.typecontroller,
+                                key: controller.typeGlobalKey,
+                                hintText: 'Choose Reminder Type',
+                                isEnable: false,
+                                title: 'Type',
+                                validators: validateReminder,
+                                onTapTextField: () async {
+                                  final selected =
+                                      await showReminderTitleListMenu(
+                                        context: context,
+                                        key: controller.typeGlobalKey,
+                                        items: controller.reminderTitleList,
+                                      );
+                                  controller.messageController.text = '';
+                                  if (selected != null) {
+                                    controller.selectReminderType.value =
+                                        selected;
+                                    controller.typecontroller.text = selected
+                                        .title
+                                        .toString();
+                                    controller.getReminderMessageListApi(
+                                      selected.id,
+                                    );
+
+                                    ///  Add this condition for 'Other'
+                                    if (selected.id == 1) {
+                                      controller.isOtherSelected.value = true;
+                                    } else {
+                                      controller.isOtherSelected.value = false;
+                                    }
+                                  }
+                                },
+                                suffixIconSow: true,
+                                suffixIcon: Icons.arrow_drop_down,
+                                suffixIconColor: ColorUtility.colorFFFFF,
+                                prefixIcon: controller.selectedIcon != null
+                                    ? cachedNetworkImageCustom(
+                                        ApiEndPoint.imageBaseURLProfilePic +
+                                            controller.selectedIcon.toString(),
+                                      )
+                                    : null,
+                              ),
+                              SizedBox(height: 20.h),
+
+                              ////Remindertype.id == 1 ? custom input show :  Custom message
+                              controller.isOtherSelected.value
+                                  ? BlacktextField(
+                                      validators: validateCustomTitle,
+                                      controller: controller.messageController,
+                                      hintText: 'Type your custom title',
+                                      title: 'Custom Title',
+                                    )
+                                  : BlacktextField(
+                                      controller: controller.messageController,
+                                      key: controller.messageGlobalKey,
+                                      hintText: 'Select One',
+                                      isEnable: false,
+                                      title: 'Message',
+                                      validators: validateMessageType,
+                                      onTapTextField: () async {
+                                        if (controller
+                                            .messageTypesList
+                                            .isEmpty) {
+                                          AppNotifier.showErrorSnackBar(
+                                            message:
+                                                "Please select Reminder Type first",
+                                          );
+                                          return;
+                                        }
+                                        final selected =
+                                            await showPopMenuForReminderMessage(
+                                              context: context,
+                                              key: controller.messageGlobalKey,
+                                              items:
+                                                  controller.messageTypesList,
+                                            );
+                                        if (selected != null) {
+                                          controller.selectMessageType.value =
+                                              selected;
+                                          controller.messageController.text =
+                                              selected.message.toString();
+
+                                          // ///  Add this condition for 'Other'
+                                          // if (selected.id == 1) {
+                                          //   controller.isOtherSelected.value = true;
+                                          // } else {
+                                          //   controller.isOtherSelected.value = false;
+                                          // }
+                                        }
+                                      },
+                                      suffixIconSow: true,
+                                      suffixIcon: Icons.arrow_drop_down,
+                                      suffixIconColor: ColorUtility.colorFFFFF,
+                                    ),
+                              SizedBox(height: 20.h),
+                              Obx(
+                                () => controller.isOtherSelected.value
+                                    ? Column(
+                                        children: [
+                                          BlacktextField(
+                                            validators: validateCustomMessage,
+                                            controller: controller
+                                                .otherMessageController,
+                                            hintText:
+                                                'Type your custom message',
+                                            title: 'Custom Message',
+                                          ),
+                                          SizedBox(height: 20.h),
+                                        ],
+                                      )
+                                    : SizedBox.shrink(),
+                              ),
+                              BlacktextField(
+                                controller: controller.timeController,
+                                hintText: 'Reminder Time',
+                                isEnable: false,
+                                title: 'Time',
+                                validators: validateTime,
+                                onTapTextField: () async {
+                                  showCustomTimePicker(
+                                    controller,
+                                    controller.timeController,
+                                  );
+                                },
+                                suffixIconSow: true,
+                                suffixIcon: Icons.arrow_drop_down,
+                                suffixIconColor: ColorUtility.colorFFFFF,
+                              ),
+                              SizedBox(height: 20.h),
+                              BlacktextField(
+                                controller: controller.selectDaysController,
+                                key: controller.daysGlobalKey,
+                                hintText: 'Select Days',
+                                isEnable: false,
+                                title: 'Days',
+                                validators: validateDayType,
+                                onTapTextField: () async {
+                                  await showDaysPopupMenu(
+                                    context: context,
+                                    key: controller.daysGlobalKey,
+                                    controller: controller,
+                                  );
+
+                                  controller.selectDaysController.text =
+                                      controller.repeatSummary;
+                                  controller.update();
+                                },
+                                suffixIconSow: true,
+                                suffixIcon: Icons.arrow_drop_down,
+                                suffixIconColor: Colors.white,
+                              ),
+
+                              SizedBox(height: 20.h),
+
+                              BlacktextField(
+                                controller: controller.repeatController,
+                                key: controller.repeatGlobalKey,
+                                hintText: 'Choose Repeat',
+                                isEnable: false,
+                                title: 'Repeat',
+                                validators: validateRepeatReminder,
+                                onTapTextField: () async {
+                                  final selected = await showRepeatReminderList(
+                                    context: context,
+                                    key: controller.repeatGlobalKey,
+                                    items: controller.repeatReminderList,
+                                  );
+                                  if (selected != null) {
+                                    controller.selectRepeatType.value =
+                                        selected;
+                                    controller.repeatController.text = selected
+                                        .description
+                                        .toString();
+                                  }
+                                },
+                                suffixIconSow: true,
+                                suffixIcon: Icons.arrow_drop_down,
+                                suffixIconColor: ColorUtility.colorFFFFF,
+                                prefixIcon: Icon(
+                                  Icons.alarm,
+                                  color: ColorUtility.colorFFFFF,
                                 ),
                               ),
-                            );
-                            return;
-                          }
-
-                          final selected = await showPopMenuForReminderMessage(
-                            context: context,
-                            key: controller.messageGlobalKey,
-                            items: controller.messageTypesList,
-                          );
-                          if (selected != null) {
-                            controller.selectMessageType.value = selected;
-                            controller.messageController.text = selected.message
-                                .toString();
-
-                            ///  Add this condition for 'Other'
-                            if (selected.id == 1) {
-                              controller.isOtherSelected.value = true;
-                            } else {
-                              controller.isOtherSelected.value = false;
-                            }
-                          }
-                        },
-                        suffixIconSow: true,
-                        suffixIcon: Icons.arrow_drop_down,
-                        suffixIconColor: ColorUtility.colorFFFFF,
-                      ),
-                      SizedBox(height: 20.h),
-                      Obx(
-                        () => controller.isOtherSelected.value
-                            ? Column(
-                                children: [
-                                  BlacktextField(
-                                    controller:
-                                        controller.otherMessageController,
-                                    hintText: 'Type your custom message',
-                                    title: 'Custom Message',
-                                  ),
-                                  SizedBox(height: 20.h),
-                                ],
-                              )
-                            : SizedBox.shrink(),
-                      ),
-                      BlacktextField(
-                        controller: controller.timeController,
-                        hintText: 'Reminder Time',
-                        isEnable: false,
-                        title: 'Time',
-                        onTapTextField: () async {
-                          showTimePickerModal(
-                            controller,
-                            controller.timeController,
-                          );
-                        },
-                        suffixIconSow: true,
-                        suffixIcon: Icons.arrow_drop_down,
-                        suffixIconColor: ColorUtility.colorFFFFF,
-                      ),
-                      SizedBox(height: 20.h),
-                      BlacktextField(
-                        controller: controller.selectDaysController,
-                        key: controller.daysGlobalKey,
-                        hintText: 'Select days',
-                        isEnable: false,
-                        title: 'Days',
-                        onTapTextField: () async {
-                          await showDaysPopupMenu(
-                            context: context,
-                            key: controller.daysGlobalKey,
-                            controller: controller,
-                          );
-
-                          // Update text after popup closes
-                          controller.selectDaysController.text =
-                              controller.repeatSummary;
-                          controller.update();
-                        },
-                        suffixIconSow: true,
-                        suffixIcon: Icons.arrow_drop_down,
-                        suffixIconColor: ColorUtility.colorFFFFF,
-                      ),
-                      SizedBox(height: 20.h),
-
-                      BlacktextField(
-                        controller: controller.repeatController,
-                        key: controller.repeatGlobalKey,
-                        hintText: 'Choose Repeat',
-                        isEnable: false,
-                        title: 'Repeat',
-                        onTapTextField: () async {
-                          final selected = await showRepeatReminderList(
-                            context: context,
-                            key: controller.repeatGlobalKey,
-                            items: controller.repeatReminderList,
-                          );
-                          if (selected != null) {
-                            controller.selectRepeatType.value = selected;
-                            controller.repeatController.text = selected
-                                .description
-                                .toString();
-                          }
-                        },
-                        suffixIconSow: true,
-                        suffixIcon: Icons.arrow_drop_down,
-                        suffixIconColor: ColorUtility.colorFFFFF,
-                        prefixIcon: Icon(
-                          Icons.alarm,
-                          color: ColorUtility.colorFFFFF,
+                              SizedBox(height: 110.h),
+                              CustomButton(
+                                buttonText: "Set Reminder",
+                                onTap: () {
+                                  //  CommonMethod.hideKeyBoard(Get.context!);
+                                  if (controller.formKey.currentState!
+                                      .validate()) {
+                                    controller.setReminderApi();
+                                  }
+                                  // controller.setReminderApi();
+                                  // Get.back();
+                                },
+                              ),
+                            ],
+                          ),
                         ),
                       ),
-                      SizedBox(height: 280.h),
-                      CustomButton(
-                        buttonText: "Set Reminder",
-                        onTap: () {
-                          Get.back();
-                        },
-                      ),
-                    ],
-                  ),
-                ),
-              ),
-            ],
-          ),
+                    ),
+            ),
+          ],
         ),
       ),
     );
   }
 }
-

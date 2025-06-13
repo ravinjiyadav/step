@@ -1,3 +1,6 @@
-import 'package:get/get_state_manager/get_state_manager.dart';
+import 'package:get/get.dart';
 
-class ReminderInnerController extends GetxController {}
+
+class ReminderInnerController extends GetxController {
+  
+}
