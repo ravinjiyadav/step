@@ -139,5 +139,8 @@ class ApiEndPoint {
   static const reminderRepetitionApi = "/v3/reminderRepetition";
   static const reminderDaysApi = "/v3/reminderDays";
   static const reminderAPi = "/v3/reminder";
+  static const toggleReminderStatusAPi = "/v3/reminderStatus";
+  static const deleteReminderAPi = "/v3/reminder";
+  static const editReminderAPi = "/v3/reminder";
   
 }

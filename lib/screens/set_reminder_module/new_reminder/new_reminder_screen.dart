@@ -243,13 +243,11 @@ class _NewReminderScreenState extends State<NewReminderScreen> {
                               CustomButton(
                                 buttonText: "Set Reminder",
                                 onTap: () {
-                                  //  CommonMethod.hideKeyBoard(Get.context!);
                                   if (controller.formKey.currentState!
                                       .validate()) {
+                                    //  CommonMethod.hideKeyBoard(Get.context!);
                                     controller.setReminderApi();
                                   }
-                                  // controller.setReminderApi();
-                                  // Get.back();
                                 },
                               ),
                             ],

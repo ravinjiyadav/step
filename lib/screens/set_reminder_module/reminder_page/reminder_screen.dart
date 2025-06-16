@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:step_app/screens/set_reminder_module/reminder_page/widgets/floating_button_set_reminder_widget.dart';
-import 'package:step_app/screens/set_reminder_module/reminder_page/widgets/set_reminder_list_widget.dart';
+import 'package:step_app/screens/set_reminder_module/reminder_page/widgets/reminder_list_widget.dart';
 import 'package:step_app/widgets/appbars/common_appbar.dart';
 import 'package:step_app/widgets/footer_gif_widget.dart';
 

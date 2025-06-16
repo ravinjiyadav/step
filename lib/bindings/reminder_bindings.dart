@@ -1,4 +1,5 @@
 import 'package:get/get.dart';
+import 'package:step_app/screens/set_reminder_module/edit_reminder/edit_reminder_controller.dart';
 import 'package:step_app/screens/set_reminder_module/new_reminder/new_remainder_controller.dart';
 import 'package:step_app/screens/set_reminder_module/reminder_page/reminder_controller.dart';
 
@@ -12,6 +13,12 @@ class NewReminderBindings implements Bindings {
   @override
   void dependencies() {
     Get.lazyPut<NewReminderController>(() => NewReminderController());
+  }
+}
+class EditReminderBindings implements Bindings {
+  @override
+  void dependencies() {
+    Get.lazyPut<EditReminderController>(() => EditReminderController());
   }
 }
 

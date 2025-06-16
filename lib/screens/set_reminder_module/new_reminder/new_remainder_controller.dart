@@ -2,10 +2,12 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:step_app/logger/app_logger.dart';
 import 'package:step_app/networking/api_service.dart';
+import 'package:step_app/routes/app_routes.dart';
 import 'package:step_app/screens/set_reminder_module/models/days_reminder_model.dart';
 import 'package:step_app/screens/set_reminder_module/models/reminder_message_list_model.dart';
 import 'package:step_app/screens/set_reminder_module/models/reminder_titles_model.dart';
 import 'package:step_app/screens/set_reminder_module/models/repeat_reminder_model.dart';
+import 'package:step_app/screens/set_reminder_module/reminder_page/reminder_controller.dart';
 import 'package:step_app/utilities/app_notifier.dart';
 
 class NewReminderController extends GetxController {
@@ -85,7 +87,7 @@ class NewReminderController extends GetxController {
   //******************* Time Type **************//
 
   final TextEditingController timeController = TextEditingController();
-  
+
   RxInt selectedHour = 1.obs;
   RxInt selectedMinute = 0.obs;
   RxString selectedPeriod = 'AM'.obs;
@@ -161,16 +163,17 @@ class NewReminderController extends GetxController {
   }
 
   int get daysValueForApi {
-  if (selectedDefaultDays != null && selectedDefaultDays != "Custom") {
-    /// find default value from defaultValues list
-    final match = defaultValues.firstWhereOrNull(
-        (element) => element.days == selectedDefaultDays);
-    return match?.value ?? 0;
-  } else {
-    if (selectedCustomDays.isEmpty) return 0;
-    return selectedCustomDays.reduce((a, b) => a + b);
+    if (selectedDefaultDays != null && selectedDefaultDays != "Custom") {
+      /// find default value from defaultValues list
+      final match = defaultValues.firstWhereOrNull(
+        (element) => element.days == selectedDefaultDays,
+      );
+      return match?.value ?? 0;
+    } else {
+      if (selectedCustomDays.isEmpty) return 0;
+      return selectedCustomDays.reduce((a, b) => a + b);
+    }
   }
-}
 
   void toggleCustomDay(int value) {
     if (selectedCustomDays.contains(value)) {
@@ -250,7 +253,7 @@ class NewReminderController extends GetxController {
       AppLogger.logD(" resresres Raw Data: $res");
       if (res["success"]) {
         AppNotifier.showSuccessSnackBar(message: res["msg"]);
-        // Routes.bottomBarScreen();
+        Routes.bottomBarScreen();
       } else {
         AppLogger.logD(res["msg"]);
       }
@@ -260,4 +263,6 @@ class NewReminderController extends GetxController {
       isButtonLoading.value = false;
     }
   }
+
+  
 }

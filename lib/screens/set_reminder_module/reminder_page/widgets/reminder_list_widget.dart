@@ -5,7 +5,9 @@ import 'package:step_app/networking/api_end_point.dart';
 import 'package:step_app/routes/app_routes.dart';
 import 'package:step_app/screens/set_reminder_module/models/reminder_list_model.dart';
 import 'package:step_app/screens/set_reminder_module/reminder_page/reminder_controller.dart';
+import 'package:step_app/utilities/app_strings.dart';
 import 'package:step_app/utilities/color_utility.dart';
+import 'package:step_app/utilities/common_alert_dialog.dart';
 import 'package:step_app/utilities/const_funtions.dart';
 import 'package:step_app/utilities/style_utility.dart';
 
@@ -68,17 +70,13 @@ class ReminderItem extends StatelessWidget {
                 Container(
                   width: 50.w,
                   height: 50.h,
-                  padding: EdgeInsets.all(10.sp),
-                  decoration: BoxDecoration(
-                    shape: BoxShape.circle,
-                    color: Colors.white.withAlpha(30),
-                  ),
+                  padding: EdgeInsets.all(1.sp),
+                  decoration: BoxDecoration(shape: BoxShape.circle),
                   child: cachedNetworkImageCustom(
                     ApiEndPoint.imageBaseURLProfilePic +
                             item.iconUrl.toString() ??
                         '',
                   ),
-                  //  Image.asset(ImageUtility.waterIcon),
                 ),
                 SizedBox(width: 10.w),
                 Expanded(
@@ -89,6 +87,9 @@ class ReminderItem extends StatelessWidget {
                         "${item.time} | ${item.title}",
                         style: StyleUtility.soraSemiBoldFFFFFTextStyle.copyWith(
                           fontSize: 14.sp,
+                          color: item.isActive == false
+                              ? ColorUtility.color1B1B1B
+                              : ColorUtility.colorFFFFF,
                         ),
                       ),
                       SizedBox(height: 5.h),
@@ -96,16 +97,19 @@ class ReminderItem extends StatelessWidget {
                         item.message ?? "",
                         style: StyleUtility.soraRegularBDBDBDTextStyle.copyWith(
                           fontSize: 12.sp,
+                          color: item.isActive == false
+                              ? ColorUtility.color1B1B1B
+                              : ColorUtility.colorFFFFF,
                         ),
                       ),
                       SizedBox(height: 5.h),
-                      // Text(
-                      // "Repeat: ${item.selectedDays}",
                       Text(
                         "Repeat: [${controller.getDayNamesFromDynamic(item.daysValue).join(", ")}]",
-
                         style: StyleUtility.soraRegularFFFFFTextStyle.copyWith(
                           fontSize: 12.sp,
+                          color: item.isActive == false
+                              ? ColorUtility.color1B1B1B
+                              : ColorUtility.colorFFFFF,
                         ),
                       ),
                     ],
@@ -124,7 +128,7 @@ class ReminderItem extends StatelessWidget {
                 Row(
                   children: [
                     InkWell(
-                      onTap: () => Routes.editReminderScreen(),
+                      onTap: () => Routes.editReminderScreen(item.id ?? 0),
                       child: Row(
                         children: [
                           Icon(
@@ -142,31 +146,38 @@ class ReminderItem extends StatelessWidget {
                       ),
                     ),
                     SizedBox(width: 30.w),
-                    Row(
-                      children: [
-                        Icon(
-                          Icons.delete,
-                          color: ColorUtility.colorFF3B30,
-                          size: 14.sp,
-                        ),
-                        SizedBox(width: 5.w),
-                        Text(
-                          "Delete",
-                          style: StyleUtility.soraRegularBDBDBDTextStyle
-                              .copyWith(
-                                fontSize: 14.sp,
-                                color: ColorUtility.colorFF3B30,
-                              ),
-                        ),
-                      ],
+                    InkWell(
+                      onTap: () async {
+                        await deleteReminderCard(controller, item.id);
+                      },
+                      child: Row(
+                        children: [
+                          Icon(
+                            Icons.delete,
+                            color: ColorUtility.colorFF3B30,
+                            size: 14.sp,
+                          ),
+                          SizedBox(width: 5.w),
+                          Text(
+                            "Delete",
+                            style: StyleUtility.soraRegularBDBDBDTextStyle
+                                .copyWith(
+                                  fontSize: 14.sp,
+                                  color: ColorUtility.colorFF3B30,
+                                ),
+                          ),
+                        ],
+                      ),
                     ),
                   ],
                 ),
-                Obx(
-                  () => CustomToggleSwitch(
-                    value: controller.isSwitched.value,
-                    onChanged: (val) => controller.isSwitched.value = val,
-                  ),
+                // Obx(
+                //   () =>
+                CustomToggleSwitch(
+                  value: item.isActive ?? false,
+                  onChanged: (val) {
+                    controller.toggleSwitch(item.id!, val);
+                  },
                 ),
               ],
             ),
@@ -175,6 +186,22 @@ class ReminderItem extends StatelessWidget {
       ),
     );
   }
+}
+
+Future<bool> deleteReminderCard(ReminderController controller, id) async {
+  final showPopUp = await CommonAlertDialog.showDialogCommonWithBoolValue(
+    "Are you sure you want to delete this reminder?",
+    AppStrings.buttonYes,
+    AppStrings.buttonNo,
+    () async {
+      // Navigator.of(Get.context!).pop(true);
+
+      await controller.getReminderDeleteApi(id);
+      Get.back();
+    },
+  );
+
+  return showPopUp ?? false;
 }
 
 class CustomToggleSwitch extends StatefulWidget {
@@ -203,7 +230,7 @@ class _CustomToggleSwitchState extends State<CustomToggleSwitch> {
         height: 30,
         padding: EdgeInsets.all(4),
         decoration: BoxDecoration(
-          color: Color(0xFF3A1C4D), // dark purple shades
+          color: ColorUtility.bgColor, // dark purple shades
           borderRadius: BorderRadius.circular(30),
         ),
         child: AnimatedAlign(

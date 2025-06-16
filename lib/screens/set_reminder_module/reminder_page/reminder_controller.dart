@@ -27,7 +27,6 @@ class ReminderController extends GetxController {
       }
     });
   }
- 
 
   //  DAYS BINARY CONVERTER
   List<String> getDayNamesFromDynamic(dynamic daysValue) {
@@ -91,5 +90,73 @@ class ReminderController extends GetxController {
       isLoading.value = false;
       isFetchingMore.value = false;
     }
+  }
+
+  ///////////////////////////////////////Toggle switch
+  void toggleSwitch(int id, bool val) async {
+    try {
+      int index = allReminderList.indexWhere((element) => element.id == id);
+      if (index == -1) {
+        AppLogger.logD("Item with id $id not found in list");
+        return;
+      }
+
+      // Local update
+      allReminderList[index].isActive = val;
+      allReminderList.refresh();
+
+      // API update
+      await getReminderActiveDeactiveApi(id);
+
+      // // Refresh entire list after update
+      // await getReminderListApi();
+    } catch (e) {
+      AppLogger.logD("Error in toggleSwitch: $e");
+    }
+  }
+
+  //apiiii
+  getReminderActiveDeactiveApi(id) async {
+    try {
+      isLoading.value = true;
+      final Map<String, dynamic> rawData = {'id': id};
+      final Map res = await ApiService.reminderStatusAPi(rawData);
+      if (res["success"] == true) {
+        getReminderListApi();
+        AppLogger.logD("Updated the status $id");
+      } else {
+        AppLogger.logD("Failed to fetch Reminder title list  ${res['msg']}");
+      }
+    } catch (e) {
+      AppLogger.logD("Error fetching gender list: $e");
+    } finally {
+      isLoading.value = false;
+    }
+  }
+
+  ////Delete  Api
+  getReminderDeleteApi(id) async {
+    try {
+      isLoading.value = true;
+      final Map<String, dynamic> rawData = {'id': id};
+      final Map res = await ApiService.reminderDeleteAPi(rawData);
+      if (res["success"] == true) {
+        getReminderListApi();
+        AppLogger.logD("Delete the status $id");
+      } else {
+        AppLogger.logD("Failed to fetch Reminder title list  ${res['msg']}");
+      }
+    } catch (e) {
+      AppLogger.logD("Error fetching gender list: $e");
+    } finally {
+      isLoading.value = false;
+    }
+  }
+
+  void resetData() {
+    AppLogger.logD("Reset Data");
+    isLoading.value = false; // Observable boolean
+    hasMore.value = true; // Observable boolean
+    page = 1; // Observable page counter
   }
 }

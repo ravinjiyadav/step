@@ -508,7 +508,7 @@ class Routes {
       name: RouteName.editReminderScreen,
       page: () => EditReminderScreen(),
       popGesture: true,
-      binding: NewReminderBindings(),
+      binding: EditReminderBindings(),
     ),
   ];
 
@@ -820,7 +820,10 @@ class Routes {
     return await Get.toNamed(RouteName.newReminderScreen);
   }
 
-  static Future<void> editReminderScreen() async {
-    return await Get.toNamed(RouteName.editReminderScreen);
+  static Future<void> editReminderScreen(id) async {
+    return await Get.toNamed(
+      RouteName.editReminderScreen,
+      arguments: {"id": id},
+    );
   }
 }
