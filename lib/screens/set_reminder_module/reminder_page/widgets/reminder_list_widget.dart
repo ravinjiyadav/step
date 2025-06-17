@@ -9,6 +9,7 @@ import 'package:step_app/utilities/app_strings.dart';
 import 'package:step_app/utilities/color_utility.dart';
 import 'package:step_app/utilities/common_alert_dialog.dart';
 import 'package:step_app/utilities/const_funtions.dart';
+import 'package:step_app/utilities/image_utility.dart';
 import 'package:step_app/utilities/style_utility.dart';
 
 class ReminderListWidget extends StatefulWidget {
@@ -24,9 +25,42 @@ class _ReminderListWidgetState extends State<ReminderListWidget> {
   Widget build(BuildContext context) {
     return Obx(() {
       if (controller.isLoading.value && controller.allReminderList.isEmpty) {
+        // Show loader only when initially loading and no data present
         return const Center(child: CircularProgressIndicator());
       }
 
+      if (controller.allReminderList.isEmpty) {
+        // No reminders available
+        return Padding(
+          padding: const EdgeInsets.all(16.0),
+          child: Column(
+            mainAxisAlignment: MainAxisAlignment.center,
+            children: [
+              Container(
+                padding: EdgeInsets.all(10.w),
+                child: Image.asset(ImageUtility.noReminderImage),
+              ),
+              SizedBox(height: 20.h),
+              Text(
+                "Set your Reminders Today!",
+                style: StyleUtility.soraBoldFBF8FFTextStyle.copyWith(
+                  fontSize: 22.sp,
+                ),
+              ),
+              SizedBox(height: 5.h),
+              Text(
+                "Smart reminders for smarter living.",
+                style: StyleUtility.soraRegularDBDBDBTextStyle.copyWith(
+                  fontSize: 16.sp,
+                  fontStyle: FontStyle.italic,
+                ),
+              ),
+            ],
+          ),
+        );
+      }
+
+      // Display list of reminders
       return ListView.builder(
         controller: controller.scrollController,
         itemCount:
@@ -37,6 +71,7 @@ class _ReminderListWidgetState extends State<ReminderListWidget> {
             final item = controller.allReminderList[index];
             return ReminderItem(item: item);
           } else {
+            // Show loader at the bottom when fetching more
             return const Padding(
               padding: EdgeInsets.all(8.0),
               child: Center(child: CircularProgressIndicator()),
@@ -55,7 +90,9 @@ class ReminderItem extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return InkWell(
-      onTap: () => Routes.reminderInnerScreen(item.id),
+      onTap: () {
+        Routes.reminderInnerScreen(item.id);
+      },
       child: Container(
         padding: EdgeInsets.all(12.sp),
         margin: EdgeInsets.symmetric(horizontal: 20.w, vertical: 10.h),

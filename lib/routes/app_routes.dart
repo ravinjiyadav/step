@@ -496,7 +496,7 @@ class Routes {
       name: RouteName.reminderInnerScreen,
       page: () => ReminderInnerScreen(),
       popGesture: true,
-      binding: ReminderBindings(),
+      binding:  ReminderInnerScreenBindings(),
     ),
     GetPage(
       name: RouteName.newReminderScreen,

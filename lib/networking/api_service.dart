@@ -613,6 +613,7 @@ class ApiService {
     const String path = ApiEndPoint.reminderAPi;
     return await postRequest(path, perms: jsonEncode(data));
   }
+
   static Future<dynamic> saveReminder(Map<String, dynamic> data) async {
     const String path = ApiEndPoint.reminderAPi;
     return await putRequest(path, perms: jsonEncode(data));
@@ -632,6 +633,11 @@ class ApiService {
     String path = '/v3/reminder/$id';
     return await getRequest(path);
   }
+  static Future<dynamic> getReminderScreenApi(int id) async {
+    // String path = '/v3/reminder/$id';
+     String path  = "/v3/reminderScreen/$id";
+    return await getRequest(path);
+  }
 
   static Future<dynamic> getReminderListApi(page, limit) async {
     String path = '/v3/reminders';
@@ -640,7 +646,8 @@ class ApiService {
       queryParameter: {'page': page, 'limit': limit},
     );
   }
-   static Future<dynamic> editReminderAPi(Map<String, dynamic> data) async {
+
+  static Future<dynamic> editReminderAPi(Map<String, dynamic> data) async {
     String path = ApiEndPoint.editReminderAPi;
     return await ApiService.putRequest(path, perms: jsonEncode(data));
   }

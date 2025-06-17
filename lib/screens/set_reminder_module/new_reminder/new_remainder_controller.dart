@@ -58,6 +58,7 @@ class NewReminderController extends GetxController {
   final GlobalKey messageGlobalKey = GlobalKey();
   final TextEditingController messageController = TextEditingController();
   final TextEditingController otherMessageController = TextEditingController();
+  final TextEditingController customTitleController = TextEditingController();
   RxBool isOtherSelected = false.obs;
 
   // reminderMessages(int id)
@@ -233,7 +234,7 @@ class NewReminderController extends GetxController {
         // selectMessageType.value?.id ?? 0,
         // 1, //1 to 17
         "custom_title": selectReminderType.value?.id == 1
-            ? otherMessageController.text
+            ? messageController.text
             : null,
         // "Other", // null or empty only if title_id is not 1
         "custom_message": selectReminderType.value?.id == 1

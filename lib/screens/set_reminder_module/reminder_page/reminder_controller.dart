@@ -100,6 +100,8 @@ class ReminderController extends GetxController {
         AppLogger.logD("Item with id $id not found in list");
         return;
       }
+      // await getReminderListApi();
+
 
       // Local update
       allReminderList[index].isActive = val;
@@ -109,7 +111,6 @@ class ReminderController extends GetxController {
       await getReminderActiveDeactiveApi(id);
 
       // // Refresh entire list after update
-      // await getReminderListApi();
     } catch (e) {
       AppLogger.logD("Error in toggleSwitch: $e");
     }
