@@ -242,6 +242,7 @@ class _NewReminderScreenState extends State<NewReminderScreen> {
                               SizedBox(height: 110.h),
                               CustomButton(
                                 buttonText: "Set Reminder",
+                                isLoading: controller.isButtonLoading.value,
                                 onTap: () {
                                   if (controller.formKey.currentState!
                                       .validate()) {

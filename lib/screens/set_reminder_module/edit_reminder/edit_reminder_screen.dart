@@ -242,6 +242,7 @@ class _EditReminderScreenState extends State<EditReminderScreen> {
                               SizedBox(height: 110.h),
                               CustomButton(
                                 buttonText: "Save Reminder",
+                                isLoading: controller.isButtonLoading.value,
                                 onTap: () {
                                   if (controller.formKey.currentState!
                                       .validate()) {

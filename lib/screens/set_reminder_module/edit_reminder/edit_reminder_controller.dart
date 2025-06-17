@@ -9,6 +9,7 @@ import 'package:step_app/screens/set_reminder_module/models/reminder_message_lis
 import 'package:step_app/screens/set_reminder_module/models/reminder_titles_model.dart';
 import 'package:step_app/screens/set_reminder_module/models/repeat_reminder_model.dart';
 import 'package:step_app/utilities/app_notifier.dart';
+import 'package:collection/collection.dart';
 
 class EditReminderController extends GetxController {
   RxBool isLoading = false.obs;
@@ -17,172 +18,145 @@ class EditReminderController extends GetxController {
   final GlobalKey<FormState> formKey = GlobalKey<FormState>();
 
   newReminderApis() {
-    // isLoading.value = true;
     getReminderTitleListApi();
     getDaysSelectApi();
     getRepeatReminderListApi();
-    // isLoading.value = false;
   }
 
-Future<void> getReminderById(int id) async {
-  try {
-    isLoading.value = true;
+  Future<void> getReminderById(int id) async {
+    try {
+      isLoading.value = true;
 
-    final res = await ApiService.getReminderApiById(id);
+      final res = await ApiService.getReminderApiById(id);
 
-    if (res["success"] == true && res["data"] is List && res["data"].isNotEmpty) {
-      final Map<String, dynamic> data = res["data"][0];
-      final reminder = GetReminderById.fromJson(data);
+      if (res["success"] == true &&
+          res["data"] is List &&
+          res["data"].isNotEmpty) {
+        final Map<String, dynamic> data = res["data"][0];
+        final reminder = GetReminderById.fromJson(data);
+        await getReminderTitleListApi();
+        await _setReminderTitle(reminder);
+        await _setReminderMessage(reminder);
+        _setTimeFromString(reminder.time ?? "");
+        await getRepeatReminderListApi();
+        _setRepeatReminder(reminder.repetition);
+        _setReminderDaysFromApi(reminder.days, reminder.selectedDays);
 
-      await _setReminderTitle(reminder);
-      await _setReminderMessage(reminder);
-      _setTimeFromString(reminder.time ?? "");
-      _setRepeatReminder(reminder.repetition);
-      _setDaysFromSelected(reminder.selectedDays ?? []);
-
-      update();
-    } else {
-      AppLogger.logD("API failed: ${res["msg"]}");
-    }
-  } catch (e) {
-    AppLogger.logD("Error in getReminderById: $e");
-  } finally {
-    isLoading.value = false;
-  }
-}
-
-//////////////////////
-Future<void> _setReminderTitle(GetReminderById reminder) async {
-  final matchedTitle = reminderTitleList.firstWhereOrNull(
-    (e) => e.id == reminder.titleId,
-  );
-  if (matchedTitle != null) {
-    selectReminderType.value = matchedTitle;
-    typecontroller.text = matchedTitle.title ?? "";
-
-    if (matchedTitle.id == 1) {
-      isOtherSelected.value = true;
-      messageController.text = reminder.title ?? "";
-    } else {
-      isOtherSelected.value = false;
+        update();
+      } else {
+        AppLogger.logD("API failed: ${res["msg"]}");
+      }
+    } catch (e) {
+      AppLogger.logD("Error in getReminderById: $e");
+    } finally {
+      isLoading.value = false;
     }
   }
-}
-Future<void> _setReminderMessage(GetReminderById reminder) async {
-  await getReminderMessageListApi(reminder.titleId ?? 0);
 
-  if (selectReminderType.value?.id == 1) {
-    // For 'Other' title
-    otherMessageController.text = reminder.message ?? "";
-  } else {
-    final matchedMessage = messageTypesList.firstWhereOrNull(
-      (e) => e.id == reminder.messageId,
+  void _setReminderDaysFromApi(String? days, List<String>? selectedDays) {
+    if (days == null) return;
+
+    setDefaultSelected(
+      days,
+    ); // This sets selectedDefaultDays and clears custom if needed
+
+    if (days == "Custom" && selectedDays != null && selectedDays.isNotEmpty) {
+      selectedCustomDays.clear();
+
+      for (var day in selectedDays) {
+        final entry = customValuesMap.entries.firstWhereOrNull(
+          (e) => e.value == day,
+        );
+        if (entry != null) {
+          selectedCustomDays.add(entry.key);
+        }
+      }
+
+      selectDaysController.text = selectedDays.join(', ');
+    } else {
+      selectDaysController.text = days;
+    }
+
+    update();
+  }
+
+  //////////////////////
+  Future<void> _setReminderTitle(GetReminderById reminder) async {
+    final matchedTitle = reminderTitleList.firstWhereOrNull(
+      (e) => e.id == reminder.titleId,
     );
-    if (matchedMessage != null) {
-      selectMessageType.value = matchedMessage;
-      messageController.text = matchedMessage.message ?? "";
-    }
-  }
-}
+    if (matchedTitle != null) {
+      selectReminderType.value = matchedTitle;
+      typecontroller.text = matchedTitle.title ?? "";
 
-void _setTimeFromString(String timeStr) {
-  timeController.text = timeStr;
-
-  if (timeStr.isNotEmpty) {
-    final parts = timeStr.split(" ");
-    if (parts.length == 2) {
-      final timeParts = parts[0].split(":");
-      if (timeParts.length == 2) {
-        selectedHour.value = int.tryParse(timeParts[0]) ?? 1;
-        selectedMinute.value = int.tryParse(timeParts[1]) ?? 0;
-        selectedPeriod.value = parts[1];
+      if (matchedTitle.id == 1) {
+        isOtherSelected.value = true;
+        messageController.text = reminder.title ?? "";
+      } else {
+        isOtherSelected.value = false;
       }
     }
   }
-}
 
-void _setRepeatReminder(String? repetition) {
-  final int? repeatInMinutes = int.tryParse(repetition ?? '');
+  Future<void> _setReminderMessage(GetReminderById reminder) async {
+    await getReminderMessageListApi(reminder.titleId ?? 0);
 
-  if (repeatInMinutes == null) return;
-
-  final matchedRepeat = repeatReminderList.firstWhereOrNull(
-    (e) => e.minutes == repeatInMinutes,
-  );
-
-  if (matchedRepeat != null) {
-    selectRepeatType.value = matchedRepeat;
-    repeatController.text = matchedRepeat.description ?? "";
-  }
-}
-
-void _setDaysFromSelected(List<dynamic> days) {
-  if (days.isEmpty) {
-    selectedDefaultDays = null;
-    selectedCustomDays.clear();
-    selectDaysController.clear();
-    return;
+    if (selectReminderType.value?.id == 1) {
+      // For 'Other' title
+      otherMessageController.text = reminder.message ?? "";
+    } else {
+      final matchedMessage = messageTypesList.firstWhereOrNull(
+        (e) => e.id == reminder.messageId,
+      );
+      if (matchedMessage != null) {
+        selectMessageType.value = matchedMessage;
+        messageController.text = matchedMessage.message ?? "";
+      }
+    }
   }
 
-  final customMatch = customValues
-      .where((e) => days.contains(e.day?.substring(0, 1))) // Match "M", "T" etc.
-      .toList();
+  void _setTimeFromString(String timeStr) {
+    timeController.text = timeStr;
 
-  if (customMatch.length == days.length) {
-    selectedDefaultDays = "Custom";
-    selectedCustomDays = customMatch.map((e) => e.value ?? 0).toList();
-  } else {
-    selectedDefaultDays = days.join(", ");
-    selectedCustomDays.clear();
+    if (timeStr.isNotEmpty) {
+      final parts = timeStr.split(" ");
+      if (parts.length == 2) {
+        final timeParts = parts[0].split(":");
+        if (timeParts.length == 2) {
+          selectedHour.value = int.tryParse(timeParts[0]) ?? 1;
+          selectedMinute.value = int.tryParse(timeParts[1]) ?? 0;
+          selectedPeriod.value = parts[1];
+        }
+      }
+    }
   }
 
-  selectDaysController.text = repeatSummary;
-}
+  void _setRepeatReminder(String? repetition) {
+    if (repetition == null) return;
 
-  // Future<void> getReminderById(int id) async {
-  //   final res = await ApiService.getReminderApiById(id);
+    final int? repeatInMinutes = int.tryParse(repetition);
+    if (repeatInMinutes == null) return;
 
-  //   if (res["success"] == true &&
-  //       res["data"] is List &&
-  //       res["data"].isNotEmpty) {
-  //     final Map<String, dynamic> data = res["data"][0];
-  //     final reminder = GetReminderById.fromJson(data);
+    final matchedRepeat = repeatReminderList.firstWhereOrNull(
+      (e) => e.minutes == repeatInMinutes,
+    );
 
-  //     selectReminderType.value = reminderTitleList.firstWhereOrNull(
-  //       (e) => e.id == reminder.titleId,
-  //     );
-  //     await getReminderMessageListApi(reminder.titleId ?? 0);
+    if (matchedRepeat != null) {
+      selectRepeatType.value = matchedRepeat;
+      repeatController.text = matchedRepeat.description ?? '';
+    } else {
+      selectRepeatType.value = null;
+      repeatController.clear();
+    }
 
-  //     if (selectReminderType.value?.id == 1) {
-  //       otherMessageController.text = reminder.title ?? "";
-  //       messageController.text = reminder.message ?? "";
-  //     } else {
-  //       selectMessageType.value = messageTypesList.firstWhereOrNull(
-  //         (e) => e.id == reminder.messageId,
-  //       );
-  //     }
-
-  //     setTimeFromString(reminder.time ?? "");
-  //     selectRepeatType.value = repeatReminderList.firstWhereOrNull(
-  //       (e) => e.minutes == reminder.repetition,
-  //     );
-  //     setDaysFromSelectedDays(reminder.selectedDays ?? []);
-  //     await newReminderApis();
-  //     update();
-  //   } else {
-  //     AppLogger.logD("Invalid response: ${res["data"]}");
-  //   }
-  // }
-
-
-
+    update();
+  }
 
   void setDaysFromSelectedDays(List<String> selectedDaysList) {
     if (selectedDaysList.isEmpty) {
       selectedDefaultDays = null;
       selectedCustomDays.clear();
     } else {
-      // Check if first day is matching any default day
       if (defaultValues.any((e) => e.days == selectedDaysList.first)) {
         selectedDefaultDays = selectedDaysList.first;
         selectedCustomDays.clear();
@@ -449,7 +423,7 @@ void _setDaysFromSelected(List<dynamic> days) {
       AppLogger.logD(" resresres Raw Data: $res");
       if (res["success"]) {
         AppNotifier.showSuccessSnackBar(message: res["msg"]);
-        Routes.reminderScreen();
+        Routes.bottomBarScreen();
       } else {
         AppLogger.logD(res["msg"]);
       }
