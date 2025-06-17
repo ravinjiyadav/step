@@ -40,13 +40,13 @@ class ReminderController extends GetxController {
       value = 0;
     }
     final dayMap = {
-      1: "Sun",
-      2: "Mon",
-      4: "Tue",
-      8: "Wed",
-      16: "Thu",
-      32: "Fri",
-      64: "Sat",
+      1: "Sunday",
+      2: "Monday",
+      4: "Tuesday",
+      8: "Wednesday",
+      16: "Thursday",
+      32: "Friday",
+      64: "Saturday",
     };
 
     List<String> selectedDays = [];
@@ -100,9 +100,6 @@ class ReminderController extends GetxController {
         AppLogger.logD("Item with id $id not found in list");
         return;
       }
-      // await getReminderListApi();
-
-
       // Local update
       allReminderList[index].isActive = val;
       allReminderList.refresh();
@@ -123,7 +120,6 @@ class ReminderController extends GetxController {
       final Map<String, dynamic> rawData = {'id': id};
       final Map res = await ApiService.reminderStatusAPi(rawData);
       if (res["success"] == true) {
-        // getReminderListApi();
         AppLogger.logD("Updated the status $id");
       } else {
         AppLogger.logD("Failed to fetch Reminder title list  ${res['msg']}");

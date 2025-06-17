@@ -7,7 +7,6 @@ import 'package:step_app/screens/set_reminder_module/reminder_inner_page/reminde
 import 'package:step_app/utilities/color_utility.dart';
 import 'package:step_app/utilities/const_funtions.dart';
 import 'package:step_app/utilities/enum.dart';
-import 'package:step_app/utilities/image_utility.dart';
 import 'package:step_app/utilities/style_utility.dart';
 import 'package:step_app/widgets/buttons/custom_button.dart';
 import 'package:step_app/widgets/footer_gif_widget.dart';
@@ -33,214 +32,7 @@ class _ReminderInnerScreenState extends State<ReminderInnerScreen> {
 
   @override
   Widget build(BuildContext context) {
-    // AppLogger.logD('Datafdgfhbjk ${controller.reminderScreenList.length}');
-    return
-    // Scaffold(
-    //   body: SafeArea(
-    //     child: Stack(
-    //       children: [
-    //         FooterGifWidget(),
-    //         Padding(
-    //           padding: EdgeInsets.all(16.sp),
-    //           child: Column(
-    //             children: [
-    //               SizedBox(height: 45.h),
-    //               Row(
-    //                 crossAxisAlignment: CrossAxisAlignment.center,
-    //                 children: [
-    //                   Container(
-    //                     width: 30.w,
-    //                     height: 30.h,
-    //                     padding: EdgeInsets.all(3.sp),
-    //                     decoration: BoxDecoration(
-    //                       shape: BoxShape.circle,
-    //                       color: Colors.white.withValues(alpha: 0.1),
-    //                     ),
-    //                     child: Image.asset(ImageUtility.waterIcon),
-    //                   ),
-    //                   SizedBox(width: 10.w),
-    //                   Column(
-    //                     mainAxisAlignment: MainAxisAlignment.start,
-    //                     crossAxisAlignment: CrossAxisAlignment.start,
-    //                     children: [
-    //                       Text(
-    //                         // "StepMint Reminder",
-    //                         controller.reminderScreenList[0].message ?? '',
-    //                         style: StyleUtility.soraRegularBDBDBDTextStyle
-    //                             .copyWith(fontSize: 12.sp),
-    //                       ),
-    //                       Text(
-    //                         "10:30 PM",
-    //                         style: StyleUtility.soraSemiBoldFFFFFTextStyle
-    //                             .copyWith(fontSize: 14.sp),
-    //                       ),
-    //                     ],
-    //                   ),
-    //                 ],
-    //               ),
-    //               SizedBox(height: 20.h),
-    //               Container(
-    //                 width: double.infinity,
-    //                 padding: EdgeInsets.all(16.sp),
-    //                 decoration: BoxDecoration(
-    //                   borderRadius: BorderRadius.circular(16.sp),
-    //                   gradient: LinearGradient(
-    //                     colors: ColorUtility.borderButtonColor10opacity,
-    //                   ),
-    //                 ),
-    //                 child: Column(
-    //                   children: [
-    //                     SizedBox(height: 20.h),
-    //                     Text(
-    //                       "Time to Hydrate",
-    //                       style: StyleUtility.soraSemiBoldFFFFFTextStyle
-    //                           .copyWith(fontSize: 22.sp),
-    //                     ),
-    //                     SizedBox(height: 15.h),
-    //                     Text(
-    //                       "Time for a sip! Your body will thank you Drink 300ml now!sbhfhjhsdhuhsggasiiaddiogif",
-    //                       textAlign: TextAlign.center,
-    //                       style: StyleUtility.soraRegular7D7D7DTextStyle
-    //                           .copyWith(fontSize: 16.sp),
-    //                     ),
-    //                     SizedBox(height: 15.h),
-    //                     Container(
-    //                       width: 120.w,
-    //                       height: 120.h,
-    //                       padding: EdgeInsets.all(3.sp),
-    //                       decoration: BoxDecoration(
-    //                         shape: BoxShape.circle,
-    //                         color: Colors.white.withValues(alpha: 0.1),
-    //                       ),
-    //                       child: Image.asset(ImageUtility.waterIcon),
-    //                     ),
-    //                     SizedBox(height: 15.h),
-    //                     CustomButton(
-    //                       buttonText: 'Done',
-    //                       onTap: () {
-    //                         Get.back();
-    //                       },
-    //                       buttonType: ButtonType.borderType,
-    //                     ),
-    //                   ],
-    //                 ),
-    //               ),
-    //             ],
-    //           ),
-    //         ),
-    //       ],
-    //     ),
-    //   ),
-    // );
-    //   Scaffold(
-    //   body: SafeArea(
-    //     child: Obx(() {
-    //       if (controller.isLoading.value) {
-    //         return Center(child: CircularProgressIndicator());
-    //       }
-    //       if (controller.reminderScreenList.isEmpty) {
-    //         return Center(child: Text("No Reminders Found"));
-    //       }
-    //       // For simplicity, I'm taking first item [0]
-    //       final reminder = controller.reminderScreenList[0];
-    //       return Stack(
-    //         children: [
-    //           FooterGifWidget(),
-    //           Padding(
-    //             padding: EdgeInsets.all(16.sp),
-    //             child: Column(
-    //               children: [
-    //                 SizedBox(height: 45.h),
-    //                 Row(
-    //                   crossAxisAlignment: CrossAxisAlignment.center,
-    //                   children: [
-    //                     Container(
-    //                       width: 30.w,
-    //                       height: 30.h,
-    //                       padding: EdgeInsets.all(3.sp),
-    //                       decoration: BoxDecoration(
-    //                         shape: BoxShape.circle,
-    //                         color: Colors.white.withOpacity(0.1), // fixed: withOpacity instead of withValues
-    //                       ),
-    //                       child: reminder.iconUrl != null
-    //                           ? Image.network(reminder.iconUrl!)
-    //                           : Image.asset(ImageUtility.waterIcon),
-    //                     ),
-    //                     SizedBox(width: 10.w),
-    //                     Column(
-    //                       crossAxisAlignment: CrossAxisAlignment.start,
-    //                       children: [
-    //                         Text(
-    //                           reminder.message ?? '',
-    //                           style: StyleUtility.soraRegularBDBDBDTextStyle.copyWith(fontSize: 12.sp),
-    //                         ),
-    //                         Text(
-    //                           reminder.time ?? '',   // Bind API time
-    //                           style: StyleUtility.soraSemiBoldFFFFFTextStyle.copyWith(fontSize: 14.sp),
-    //                         ),
-    //                       ],
-    //                     ),
-    //                   ],
-    //                 ),
-    //                 SizedBox(height: 20.h),
-    //                 Container(
-    //                   width: double.infinity,
-    //                   padding: EdgeInsets.all(16.sp),
-    //                   decoration: BoxDecoration(
-    //                     borderRadius: BorderRadius.circular(16.sp),
-    //                     gradient: LinearGradient(
-    //                       colors: ColorUtility.borderButtonColor10opacity,
-    //                     ),
-    //                   ),
-    //                   child: Column(
-    //                     children: [
-    //                       SizedBox(height: 20.h),
-    //                       Text(
-    //                         reminder.title ?? '',  // Bind API title
-    //                         style: StyleUtility.soraSemiBoldFFFFFTextStyle.copyWith(fontSize: 22.sp),
-    //                       ),
-    //                       SizedBox(height: 15.h),
-    //                       Text(
-    //                         reminder.message ?? '',  // Bind API message again (or create new description field)
-    //                         textAlign: TextAlign.center,
-    //                         style: StyleUtility.soraRegular7D7D7DTextStyle.copyWith(fontSize: 16.sp),
-    //                       ),
-    //                       SizedBox(height: 15.h),
-    //                       Container(
-    //                         width: 120.w,
-    //                         height: 120.h,
-    //                         padding: EdgeInsets.all(3.sp),
-    //                         decoration: BoxDecoration(
-    //                           shape: BoxShape.circle,
-    //                           color: Colors.white.withOpacity(0.1),
-    //                         ),
-    //                         child: reminder.imageUrl != null
-    //                             ? Image.network(reminder.imageUrl!)
-    //                             : Image.asset(ImageUtility.waterIcon),
-    //                       ),
-    //                       SizedBox(height: 15.h),
-    //                       CustomButton(
-    //                         buttonText: 'Done',
-    //                         onTap: () {
-    //                           Get.back();
-    //                         },
-    //                         buttonType: ButtonType.borderType,
-    //                       ),
-    //                     ],
-    //                   ),
-    //                 ),
-    //               ],
-    //             ),
-    //           ),
-    //         ],
-    //       );
-    //     }),
-    //   ),
-    // );
-    Scaffold(
-      // appBar: AppBar(
-
-      // ),
+    return Scaffold(
       body: SafeArea(
         child: Obx(() {
           if (controller.isLoading.value) {
@@ -266,43 +58,6 @@ class _ReminderInnerScreenState extends State<ReminderInnerScreen> {
                   crossAxisAlignment: CrossAxisAlignment.center,
                   mainAxisAlignment: MainAxisAlignment.center,
                   children: [
-                    // Row(
-                    //   crossAxisAlignment: CrossAxisAlignment.center,
-                    //   children: [
-                    //     Container(
-                    //       width: 30.w,
-                    //       height: 30.h,
-                    //       padding: EdgeInsets.all(5.sp),
-                    //       decoration: BoxDecoration(
-                    //         shape: BoxShape.circle,
-                    //         color: Colors.white.withOpacity(0.1),
-                    //       ),
-                    //       child: cachedNetworkImageCustom(
-                    //         ApiEndPoint.imageBaseURLProfilePic +
-                    //                 reminder.iconUrl.toString() ??
-                    //             '',
-                    //       ),
-                    //     ),
-                    //     SizedBox(width: 10.w),
-                    //     Column(
-                    //       crossAxisAlignment: CrossAxisAlignment.start,
-                    //       children: [
-                    //         Text(
-                    //           'Stepmint Reminder',
-                    //           style: StyleUtility.soraRegularBDBDBDTextStyle
-                    //               .copyWith(fontSize: 12.sp),
-                    //         ),
-                    //         Text(
-                    //           reminder.time ?? '',
-                    //           style: StyleUtility.soraSemiBoldFFFFFTextStyle
-                    //               .copyWith(fontSize: 14.sp),
-                    //         ),
-                    //       ],
-                    //     ),
-                    //   ],
-                    // ),
-
-                    // SizedBox(height: 20.h),
                     Container(
                       width: double.infinity,
                       padding: EdgeInsets.all(16.sp),
@@ -349,8 +104,7 @@ class _ReminderInnerScreenState extends State<ReminderInnerScreen> {
                             ),
                             child: cachedNetworkImageCustom(
                               ApiEndPoint.imageBaseURLProfilePic +
-                                      reminder.iconUrl.toString() ??
-                                  '',
+                                      reminder.iconUrl.toString() ,
                             ),
                           ),
                           SizedBox(height: 15.h),

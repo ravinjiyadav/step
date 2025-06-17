@@ -7,7 +7,6 @@ import 'package:step_app/screens/set_reminder_module/models/days_reminder_model.
 import 'package:step_app/screens/set_reminder_module/models/reminder_message_list_model.dart';
 import 'package:step_app/screens/set_reminder_module/models/reminder_titles_model.dart';
 import 'package:step_app/screens/set_reminder_module/models/repeat_reminder_model.dart';
-import 'package:step_app/screens/set_reminder_module/reminder_page/reminder_controller.dart';
 import 'package:step_app/utilities/app_notifier.dart';
 
 class NewReminderController extends GetxController {
@@ -264,6 +263,4 @@ class NewReminderController extends GetxController {
       isButtonLoading.value = false;
     }
   }
-
-  
 }

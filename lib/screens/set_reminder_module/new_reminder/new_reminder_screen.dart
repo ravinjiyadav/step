@@ -137,13 +137,6 @@ class _NewReminderScreenState extends State<NewReminderScreen> {
                                               selected;
                                           controller.messageController.text =
                                               selected.message.toString();
-
-                                          // ///  Add this condition for 'Other'
-                                          // if (selected.id == 1) {
-                                          //   controller.isOtherSelected.value = true;
-                                          // } else {
-                                          //   controller.isOtherSelected.value = false;
-                                          // }
                                         }
                                       },
                                       suffixIconSow: true,

@@ -109,6 +109,7 @@ dependencies:
   dropdown_textfield: ^1.2.0
   percent_indicator: ^4.2.5
   reown_appkit: ^1.4.3+1
+  collection: ^1.19.1
 
 
 dev_dependencies:

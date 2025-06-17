@@ -131,26 +131,7 @@ class EditReminderController extends GetxController {
     }
   }
 
-  // void _setRepeatReminder(String? repetition) {
-  //   if (repetition == null) return;
-
-  //   final int? repeatInMinutes = int.tryParse(repetition);
-  //   if (repeatInMinutes == null) return;
-
-  //   final matchedRepeat = repeatReminderList.firstWhereOrNull(
-  //     (e) => e.minutes == repeatInMinutes,
-  //   );
-
-  //   if (matchedRepeat != null) {
-  //     selectRepeatType.value = matchedRepeat;
-  //     repeatController.text = matchedRepeat.description ?? '';
-  //   } else {
-  //     selectRepeatType.value = null;
-  //     repeatController.clear();
-  //   }
-
-  //   update();
-  // }
+  
   void _setRepeatReminder(int? repetitionId) {
   if (repetitionId == null) return;
 

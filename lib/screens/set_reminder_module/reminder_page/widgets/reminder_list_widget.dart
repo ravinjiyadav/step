@@ -111,8 +111,7 @@ class ReminderItem extends StatelessWidget {
                   decoration: BoxDecoration(shape: BoxShape.circle),
                   child: cachedNetworkImageCustom(
                     ApiEndPoint.imageBaseURLProfilePic +
-                            item.iconUrl.toString() ??
-                        '',
+                        item.iconUrl.toString(),
                   ),
                 ),
                 SizedBox(width: 10.w),
@@ -208,8 +207,7 @@ class ReminderItem extends StatelessWidget {
                     ),
                   ],
                 ),
-                // Obx(
-                //   () =>
+
                 CustomToggleSwitch(
                   value: item.isActive ?? false,
                   onChanged: (val) {
@@ -231,8 +229,6 @@ Future<bool> deleteReminderCard(ReminderController controller, id) async {
     AppStrings.buttonYes,
     AppStrings.buttonNo,
     () async {
-      // Navigator.of(Get.context!).pop(true);
-
       await controller.getReminderDeleteApi(id);
       Get.back();
     },

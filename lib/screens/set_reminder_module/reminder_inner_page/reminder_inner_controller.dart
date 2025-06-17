@@ -28,33 +28,5 @@ class ReminderInnerController extends GetxController {
     }
   }
 
-  // Future<void> getReminderScreenApi(int id) async {
-  //   try {
-  //     isLoading.value = true;
 
-  //     final Map<String, dynamic> res = await ApiService.getReminderScreenApi(
-  //       id,
-  //     );
-
-  // //     ReminderScreenModel reminderScreenModel = ReminderScreenModel.fromJson(
-  // //       res,
-  // //     );
-
-  // //     if (reminderScreenModel.success == true) {
-  // //       final List<ReminderScreenList> fetchedList =
-  // //           reminderScreenModel.reminderScreen ?? [];
-
-  // //       reminderScreenList.addAll(fetchedList);
-  // //     } else {
-  // //       AppLogger.logD(
-  // //         "Failed to fetch reminder list: ${reminderScreenModel.msg}",
-  // //       );
-  // //     }
-  //   } catch (e, stackTrace) {
-  //     AppLogger.logD("Error fetching reminder list: $e");
-  //     AppLogger.logD("StackTrace: $stackTrace");
-  //   } finally {
-  //     isLoading.value = false;
-  //   }
-  // }
 }
