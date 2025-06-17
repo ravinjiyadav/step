@@ -121,6 +121,7 @@ class ReminderController extends GetxController {
       final Map res = await ApiService.reminderStatusAPi(rawData);
       if (res["success"] == true) {
         AppLogger.logD("Updated the status $id");
+        await getReminderListApi();
       } else {
         AppLogger.logD("Failed to fetch Reminder title list  ${res['msg']}");
       }

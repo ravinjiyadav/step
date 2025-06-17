@@ -23,6 +23,7 @@ class EditReminderController extends GetxController {
     getRepeatReminderListApi();
   }
 
+  //***************************Get Api of all data */
   Future<void> getReminderById(int id) async {
     try {
       isLoading.value = true;
@@ -98,6 +99,7 @@ class EditReminderController extends GetxController {
     }
   }
 
+  /////
   Future<void> _setReminderMessage(GetReminderById reminder) async {
     await getReminderMessageListApi(reminder.titleId ?? 0);
 
@@ -115,6 +117,7 @@ class EditReminderController extends GetxController {
     }
   }
 
+  //////////
   void _setTimeFromString(String timeStr) {
     timeController.text = timeStr;
 
@@ -131,64 +134,22 @@ class EditReminderController extends GetxController {
     }
   }
 
-  
   void _setRepeatReminder(int? repetitionId) {
-  if (repetitionId == null) return;
+    if (repetitionId == null) return;
 
-  final matchedRepeat = repeatReminderList.firstWhereOrNull(
-    (e) => e.id == repetitionId,
-  );
+    final matchedRepeat = repeatReminderList.firstWhereOrNull(
+      (e) => e.id == repetitionId,
+    );
 
-  if (matchedRepeat != null) {
-    selectRepeatType.value = matchedRepeat;
-    repeatController.text = matchedRepeat.description ?? '';
-  } else {
-    selectRepeatType.value = null;
-    repeatController.clear();
-  }
-
-  update();
-}
-
-
-  void setDaysFromSelectedDays(List<String> selectedDaysList) {
-    if (selectedDaysList.isEmpty) {
-      selectedDefaultDays = null;
-      selectedCustomDays.clear();
+    if (matchedRepeat != null) {
+      selectRepeatType.value = matchedRepeat;
+      repeatController.text = matchedRepeat.description ?? '';
     } else {
-      if (defaultValues.any((e) => e.days == selectedDaysList.first)) {
-        selectedDefaultDays = selectedDaysList.first;
-        selectedCustomDays.clear();
-      } else {
-        selectedDefaultDays = "Custom";
-        selectedCustomDays = selectedDaysList
-            .map((e) {
-              return customValuesMap.entries
-                  .firstWhere(
-                    (entry) => entry.value == e,
-                    orElse: () => MapEntry(0, ""),
-                  )
-                  .key;
-            })
-            .where((e) => e != 0)
-            .toList();
-      }
+      selectRepeatType.value = null;
+      repeatController.clear();
     }
+
     update();
-  }
-
-  void setTimeFromString(String timeString) {
-    if (timeString.isEmpty) return;
-
-    final parts = timeString.split(" ");
-    if (parts.length != 2) return;
-
-    final hm = parts[0].split(":");
-    final period = parts[1];
-
-    selectedHour.value = int.tryParse(hm[0]) ?? 1;
-    selectedMinute.value = int.tryParse(hm[1]) ?? 0;
-    selectedPeriod.value = period;
   }
 
   //******************* Reminder Type **************//
@@ -227,8 +188,6 @@ class EditReminderController extends GetxController {
   final TextEditingController messageController = TextEditingController();
   final TextEditingController otherMessageController = TextEditingController();
   RxBool isOtherSelected = false.obs;
-
-  // reminderMessages(int id)
 
   RxList<ReminderMessageList> messageTypesList = <ReminderMessageList>[].obs;
   Rx<ReminderMessageList?> selectMessageType = Rx<ReminderMessageList?>(null);
