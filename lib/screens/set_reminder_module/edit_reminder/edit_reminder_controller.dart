@@ -39,7 +39,7 @@ class EditReminderController extends GetxController {
         await _setReminderMessage(reminder);
         _setTimeFromString(reminder.time ?? "");
         await getRepeatReminderListApi();
-        _setRepeatReminder(reminder.repetition);
+        _setRepeatReminder(reminder.repetitionId);
         _setReminderDaysFromApi(reminder.days, reminder.selectedDays);
 
         update();
@@ -131,26 +131,44 @@ class EditReminderController extends GetxController {
     }
   }
 
-  void _setRepeatReminder(String? repetition) {
-    if (repetition == null) return;
+  // void _setRepeatReminder(String? repetition) {
+  //   if (repetition == null) return;
 
-    final int? repeatInMinutes = int.tryParse(repetition);
-    if (repeatInMinutes == null) return;
+  //   final int? repeatInMinutes = int.tryParse(repetition);
+  //   if (repeatInMinutes == null) return;
 
-    final matchedRepeat = repeatReminderList.firstWhereOrNull(
-      (e) => e.minutes == repeatInMinutes,
-    );
+  //   final matchedRepeat = repeatReminderList.firstWhereOrNull(
+  //     (e) => e.minutes == repeatInMinutes,
+  //   );
 
-    if (matchedRepeat != null) {
-      selectRepeatType.value = matchedRepeat;
-      repeatController.text = matchedRepeat.description ?? '';
-    } else {
-      selectRepeatType.value = null;
-      repeatController.clear();
-    }
+  //   if (matchedRepeat != null) {
+  //     selectRepeatType.value = matchedRepeat;
+  //     repeatController.text = matchedRepeat.description ?? '';
+  //   } else {
+  //     selectRepeatType.value = null;
+  //     repeatController.clear();
+  //   }
 
-    update();
+  //   update();
+  // }
+  void _setRepeatReminder(int? repetitionId) {
+  if (repetitionId == null) return;
+
+  final matchedRepeat = repeatReminderList.firstWhereOrNull(
+    (e) => e.id == repetitionId,
+  );
+
+  if (matchedRepeat != null) {
+    selectRepeatType.value = matchedRepeat;
+    repeatController.text = matchedRepeat.description ?? '';
+  } else {
+    selectRepeatType.value = null;
+    repeatController.clear();
   }
+
+  update();
+}
+
 
   void setDaysFromSelectedDays(List<String> selectedDaysList) {
     if (selectedDaysList.isEmpty) {
