@@ -3,6 +3,7 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
 import 'package:step_app/logger/app_logger.dart';
 import 'package:step_app/networking/api_end_point.dart';
+import 'package:step_app/routes/app_routes.dart';
 import 'package:step_app/screens/set_reminder_module/reminder_inner_page/reminder_inner_controller.dart';
 import 'package:step_app/utilities/color_utility.dart';
 import 'package:step_app/utilities/const_funtions.dart';
@@ -110,7 +111,9 @@ class _ReminderInnerScreenState extends State<ReminderInnerScreen> {
                           SizedBox(height: 15.h),
                           CustomButton(
                             buttonText: 'Done',
-                            onTap: () => Get.back(),
+                            onTap: (){
+                              Routes.bottomBarScreen();
+                            },
                             buttonType: ButtonType.borderType,
                           ),
                         ],
