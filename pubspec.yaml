@@ -111,6 +111,7 @@ dependencies:
   reown_appkit: ^1.4.3+1
   collection: ^1.19.1
   shimmer_animation: ^2.2.2
+  http: ^1.4.0
 
 
 dev_dependencies:

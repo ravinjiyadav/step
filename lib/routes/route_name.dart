@@ -2,6 +2,7 @@ class RouteName {
   // screens
   static const String splashScreen = "/";
   static const String initialSplashScreen = "/initialSplashScreen";
+  static const String routeDecide = "/routeDecide";
   static const String selectCountryScreen = "/SelectCountryScreen";
   static const String bottomBarScreen = "/bottomBarScreen";
   static const String drawerMenuScreen = "/drawerMenuScreen";
