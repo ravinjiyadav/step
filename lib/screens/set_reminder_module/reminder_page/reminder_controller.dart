@@ -16,20 +16,51 @@ class ReminderController extends GetxController {
   RxBool hasMore = true.obs;
   RxBool isFetchingMore = false.obs;
 
+  // @override
+  // void onInit() {
+  //   super.onInit();
+  //   getReminderListApi();
+  //   scrollController.addListener(() {
+  //     if (scrollController.position.pixels >=
+  //             scrollController.position.maxScrollExtent - 200 &&
+  //         hasMore.value &&
+  //         !isFetchingMore.value) {
+  //       getReminderListApi(isLoadMore: true);
+  //     }
+  //   });
+  // }
+  // @override
+  // void onInit() {
+  //   super.onInit();
+
+  //   // 🔁 Always reset when initialized
+  //   allReminderList.value = [];
+  //   page = 1;
+  //   hasMore.value = true;
+
+  //   getReminderListApi();
+
+  //   scrollController.addListener(() {
+  //     if (scrollController.position.pixels >=
+  //             scrollController.position.maxScrollExtent - 200 &&
+  //         hasMore.value &&
+  //         !isFetchingMore.value) {
+  //       getReminderListApi(isLoadMore: true);
+  //     }
+  //   });
+  // }
+
   @override
-  void onInit() {
-    super.onInit();
-    getReminderListApi();
-    scrollController.addListener(() {
-      if (scrollController.position.pixels >=
-              scrollController.position.maxScrollExtent - 200 &&
-          hasMore.value &&
-          !isFetchingMore.value) {
-        getReminderListApi(isLoadMore: true);
-      }
-    });
+  void onClose() {
+    scrollController.dispose(); 
+    super.onClose();
   }
 
+  @override
+  void dispose() {
+    scrollController.dispose(); 
+    super.dispose();
+  }
   //  DAYS BINARY CONVERTER
   List<String> getDayNamesFromDynamic(dynamic daysValue) {
     if (daysValue == null) return [];
@@ -71,7 +102,7 @@ class ReminderController extends GetxController {
     } else {
       isLoading.value = true;
       page = 1;
-      allReminderList.clear();
+      allReminderList.value = [];
     }
 
     try {
@@ -135,7 +166,7 @@ class ReminderController extends GetxController {
       final Map<String, dynamic> rawData = {'id': id};
       final Map res = await ApiService.reminderDeleteAPi(rawData);
       if (res["success"] == true) {
-        await getReminderListApi();
+        await getReminderListApi(isLoadMore: false);
         AppLogger.logD("Deleted the reminder \$id");
       } else {
         AppLogger.logD("Failed to delete reminder: \${res['msg']}");

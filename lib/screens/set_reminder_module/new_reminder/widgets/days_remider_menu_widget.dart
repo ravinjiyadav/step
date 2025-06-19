@@ -95,22 +95,48 @@ Future<void> showDaysPopupMenu({
   );
 }
 
+// Widget _buildRadioOption(
+//   NewReminderController controller,
+//   String title,
+//   String value,
+// ) {
+//   return Row(
+//     children: [
+//       Radio<String>(
+//         value: value,
+//         groupValue: controller.selectedDefaultDays,
+//         onChanged: (val) {
+//           controller.setDefaultSelected(val);
+//         },
+//         activeColor: Colors.white,
+//       ),
+//       Text(title, style: TextStyle(color: Colors.white, fontSize: 16)),
+//     ],
+//   );
+// }
+
 Widget _buildRadioOption(
   NewReminderController controller,
   String title,
   String value,
 ) {
-  return Row(
-    children: [
-      Radio<String>(
-        value: value,
-        groupValue: controller.selectedDefaultDays,
-        onChanged: (val) {
-          controller.setDefaultSelected(val);
-        },
-        activeColor: Colors.white,
+  return GestureDetector(
+    onTap: () =>
+        controller.setDefaultSelected(value), // ✅ Make entire row tappable
+    child: Container(
+      color: Colors.transparent,
+
+      child: Row(
+        children: [
+          Radio<String>(
+            value: value,
+            groupValue: controller.selectedDefaultDays,
+            onChanged: (val) => controller.setDefaultSelected(val),
+            activeColor: Colors.white,
+          ),
+          Text(title, style: TextStyle(color: Colors.white, fontSize: 16)),
+        ],
       ),
-      Text(title, style: TextStyle(color: Colors.white, fontSize: 16)),
-    ],
+    ),
   );
 }

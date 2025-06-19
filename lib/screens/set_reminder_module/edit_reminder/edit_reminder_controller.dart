@@ -379,7 +379,9 @@ class EditReminderController extends GetxController {
             ? otherMessageController.text
             : null,
         // "Other", // null or empty only if title_id is not 1
-        "custom_message": selectReminderType.value?.id == 1 || selectMessageType.value?.id == 1
+        "custom_message":
+            selectReminderType.value?.id == 1 ||
+                selectMessageType.value?.id == 1
             ? otherMessageController.text
             : null,
         // "Message for other", // null or empty only if message_id is not 1
@@ -396,7 +398,7 @@ class EditReminderController extends GetxController {
       AppLogger.logD(" resresres Raw Data: $res");
       if (res["success"]) {
         AppNotifier.showSuccessSnackBar(message: res["msg"]);
-        Routes.bottomBarScreen();
+        Get.back(result: true);
       } else {
         AppLogger.logD(res["msg"]);
       }

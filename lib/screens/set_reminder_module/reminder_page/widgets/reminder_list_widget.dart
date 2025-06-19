@@ -20,7 +20,7 @@ class ReminderListWidget extends StatefulWidget {
 }
 
 class _ReminderListWidgetState extends State<ReminderListWidget> {
-  final ReminderController controller = Get.find();
+  final ReminderController controller = Get.put(ReminderController());
 
   @override
   Widget build(BuildContext context) {
@@ -87,136 +87,131 @@ class ReminderItem extends StatelessWidget {
   ReminderItem({super.key, required this.item});
   @override
   Widget build(BuildContext context) {
-    return InkWell(
-      onTap: () {
-        Routes.reminderInnerScreen(item.id);
-      },
-      child: Container(
-        padding: EdgeInsets.all(12.sp),
-        margin: EdgeInsets.symmetric(horizontal: 20.w, vertical: 10.h),
-        decoration: BoxDecoration(
-          color: ColorUtility.color000000,
-          borderRadius: BorderRadius.circular(8.sp),
-          border: Border.all(color: ColorUtility.colorF5F5F5.withAlpha(30)),
-        ),
-        child: Column(
-          children: [
-            Row(
-              children: [
-                Container(
-                  width: 50.w,
-                  height: 50.h,
-                  padding: EdgeInsets.all(1.sp),
-                  decoration: BoxDecoration(shape: BoxShape.circle),
-                  child: cachedNetworkImageCustomLatest(
-                    ApiEndPoint.imageBaseURLProfilePic +
-                        item.iconUrl.toString(),
-                  ),
+    return Container(
+      padding: EdgeInsets.all(12.sp),
+      margin: EdgeInsets.symmetric(horizontal: 20.w, vertical: 10.h),
+      decoration: BoxDecoration(
+        color: ColorUtility.color000000,
+        borderRadius: BorderRadius.circular(8.sp),
+        border: Border.all(color: ColorUtility.colorF5F5F5.withAlpha(30)),
+      ),
+      child: Column(
+        children: [
+          Row(
+            children: [
+              Container(
+                width: 50.w,
+                height: 50.h,
+                padding: EdgeInsets.all(1.sp),
+                decoration: BoxDecoration(shape: BoxShape.circle),
+                child: cachedNetworkImageCustomLatest(
+                  ApiEndPoint.imageBaseURLProfilePic +
+                      item.iconUrl.toString(),
                 ),
-                SizedBox(width: 10.w),
-                Expanded(
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      Text(
-                        "${item.time} | ${item.title}",
-                        style: StyleUtility.soraSemiBoldFFFFFTextStyle.copyWith(
-                          fontSize: 14.sp,
-                          color: item.isActive == false
-                              ? Colors.grey
-                              : ColorUtility.colorFFFFF,
-                        ),
-                      ),
-                      SizedBox(height: 5.h),
-                      Text(
-                        item.message ?? "",
-                        style: StyleUtility.soraRegularBDBDBDTextStyle.copyWith(
-                          fontSize: 12.sp,
-                          color: item.isActive == false
-                              ? Colors.grey
-                              : ColorUtility.colorFFFFF,
-                        ),
-                      ),
-                      SizedBox(height: 5.h),
-                      Text(
-                        "Repeat: [${controller.getDayNamesFromDynamic(item.daysValue).join(", ")}]",
-                        style: StyleUtility.soraRegularFFFFFTextStyle.copyWith(
-                          fontSize: 12.sp,
-                          color: item.isActive == false
-                              ? Colors.grey
-                              : ColorUtility.colorFFFFF,
-                        ),
-                      ),
-                    ],
-                  ),
-                ),
-              ],
-            ),
-            SizedBox(height: 10.h),
-            Divider(
-              color: ColorUtility.colorF5F5F5.withAlpha(30),
-              thickness: 1.sp,
-            ),
-            Row(
-              mainAxisAlignment: MainAxisAlignment.spaceBetween,
-              children: [
-                Row(
+              ),
+              SizedBox(width: 10.w),
+              Expanded(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    InkWell(
-                      onTap: () => Routes.editReminderScreen(item.id ?? 0),
-                      child: Row(
-                        children: [
-                          Icon(
-                            Icons.edit,
-                            color: ColorUtility.colorFFFFF,
-                            size: 14.sp,
-                          ),
-                          SizedBox(width: 5.w),
-                          Text(
-                            "Edit",
-                            style: StyleUtility.soraRegularFFFFFTextStyle
-                                .copyWith(fontSize: 14.sp),
-                          ),
-                        ],
+                    Text(
+                      "${item.time} | ${item.title}",
+                      style: StyleUtility.soraSemiBoldFFFFFTextStyle.copyWith(
+                        fontSize: 14.sp,
+                        color: item.isActive == false
+                            ? Colors.grey
+                            : ColorUtility.colorFFFFF,
                       ),
                     ),
-                    SizedBox(width: 30.w),
-                    InkWell(
-                      onTap: () async {
-                        await deleteReminderCard(controller, item.id);
-                      },
-                      child: Row(
-                        children: [
-                          Icon(
-                            Icons.delete,
-                            color: ColorUtility.colorFF3B30,
-                            size: 14.sp,
-                          ),
-                          SizedBox(width: 5.w),
-                          Text(
-                            "Delete",
-                            style: StyleUtility.soraRegularBDBDBDTextStyle
-                                .copyWith(
-                                  fontSize: 14.sp,
-                                  color: ColorUtility.colorFF3B30,
-                                ),
-                          ),
-                        ],
+                    SizedBox(height: 5.h),
+                    Text(
+                      item.message ?? "",
+                      style: StyleUtility.soraRegularBDBDBDTextStyle.copyWith(
+                        fontSize: 12.sp,
+                        color: item.isActive == false
+                            ? Colors.grey
+                            : ColorUtility.colorFFFFF,
+                      ),
+                    ),
+                    SizedBox(height: 5.h),
+                    Text(
+                      "Repeat: [${controller.getDayNamesFromDynamic(item.daysValue).join(", ")}]",
+                      style: StyleUtility.soraRegularFFFFFTextStyle.copyWith(
+                        fontSize: 12.sp,
+                        color: item.isActive == false
+                            ? Colors.grey
+                            : ColorUtility.colorFFFFF,
                       ),
                     ),
                   ],
                 ),
-
-                CustomToggleSwitch(
-                  value: item.isActive ?? false,
-                  onChanged: (val) {
-                    controller.toggleSwitch(item.id!, val);
-                  },
-                ),
-              ],
-            ),
-          ],
-        ),
+              ),
+            ],
+          ),
+          SizedBox(height: 10.h),
+          Divider(
+            color: ColorUtility.colorF5F5F5.withAlpha(30),
+            thickness: 1.sp,
+          ),
+          Row(
+            mainAxisAlignment: MainAxisAlignment.spaceBetween,
+            children: [
+              Row(
+                children: [
+                  InkWell(
+                    onTap: () => Routes.editReminderScreen(item.id ?? 0),
+                    child: Row(
+                      children: [
+                        Icon(
+                          Icons.edit,
+                          color: ColorUtility.colorFFFFF,
+                          size: 14.sp,
+                        ),
+                        SizedBox(width: 5.w),
+                        Text(
+                          "Edit",
+                          style: StyleUtility.soraRegularFFFFFTextStyle
+                              .copyWith(fontSize: 14.sp),
+                        ),
+                      ],
+                    ),
+                  ),
+                  SizedBox(width: 30.w),
+                  InkWell(
+                    onTap: () async {
+                      await deleteReminderCard(controller, item.id);
+                    },
+                    child: Row(
+                      children: [
+                        Icon(
+                          Icons.delete,
+                          color: ColorUtility.colorFF3B30,
+                          size: 14.sp,
+                        ),
+                        SizedBox(width: 5.w),
+                        Text(
+                          "Delete",
+                          style: StyleUtility.soraRegularBDBDBDTextStyle
+                              .copyWith(
+                                fontSize: 14.sp,
+                                color: ColorUtility.colorFF3B30,
+                              ),
+                        ),
+                      ],
+                    ),
+                  ),
+                ],
+              ),
+    
+              CustomToggleSwitch(
+                value: item.isActive ?? false,
+                onChanged: (val) {
+                  controller.toggleSwitch(item.id!, val);
+                },
+              ),
+            ],
+          ),
+        ],
       ),
     );
   }
@@ -227,8 +222,8 @@ Future<bool> deleteReminderCard(ReminderController controller, id) async {
     "Are you sure you want to delete this reminder?",
     AppStrings.buttonYes,
     AppStrings.buttonNo,
-    // loadingShow: true,
-    // isLoading: controller.isLoading.value,
+    loadingShow: true,
+    isLoading: controller.isLoading.value,
     () async {
       await controller.getReminderDeleteApi(id);
       Get.back();
