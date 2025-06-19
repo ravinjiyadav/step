@@ -102,7 +102,7 @@ class _EditReminderScreenState extends State<EditReminderScreen> {
                                 suffixIcon: Icons.arrow_drop_down,
                                 suffixIconColor: ColorUtility.colorFFFFF,
                                 prefixIcon: controller.selectedIcon != null
-                                    ? cachedNetworkImageCustom(
+                                    ?cachedNetworkImageCustomLatest(
                                         ApiEndPoint.imageBaseURLProfilePic +
                                             controller.selectedIcon.toString(),
                                       )

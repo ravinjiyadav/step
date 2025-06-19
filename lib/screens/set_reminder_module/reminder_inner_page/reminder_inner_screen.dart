@@ -110,7 +110,7 @@ class _ReminderInnerScreenState extends State<ReminderInnerScreen> {
                                 shape: BoxShape.circle,
                                 color: Colors.white.withOpacity(0.1),
                               ),
-                              child: cachedNetworkImageCustom(
+                              child: cachedNetworkImageCustomLatest(
                                 ApiEndPoint.imageBaseURLProfilePic +
                                         reminder.iconUrl.toString() ,
                               ),

@@ -16,10 +16,11 @@ class NewReminderController extends GetxController {
   final GlobalKey<FormState> formKey = GlobalKey<FormState>();
   final ReminderController controller = Get.put(ReminderController());
   newReminderApis() {
+    isLoading.value = true;
     getReminderTitleListApi();
     getDaysSelectApi();
     getRepeatReminderListApi();
-
+    isLoading.value = false;
   }
 
   //******************* Reminder Type **************//
@@ -31,7 +32,7 @@ class NewReminderController extends GetxController {
 
   getReminderTitleListApi() async {
     try {
-      isLoading.value = true;
+      // isLoading.value = true;
       final Map res = await ApiService.reminderTitlesApi();
       if (res["success"] == true) {
         final List dataList = res["data"] ?? [];
@@ -46,7 +47,7 @@ class NewReminderController extends GetxController {
     } catch (e) {
       AppLogger.logD("Error fetching gender list: $e");
     } finally {
-      isLoading.value = false;
+      // isLoading.value = false;
     }
   }
 
@@ -68,7 +69,7 @@ class NewReminderController extends GetxController {
   Rx<ReminderMessageList?> selectMessageType = Rx<ReminderMessageList?>(null);
   getReminderMessageListApi(id) async {
     try {
-      isLoading.value = true;
+      // isLoading.value = true;
       final Map res = await ApiService.reminderMessages(id);
       if (res["success"] == true) {
         final List dataList = res["data"] ?? [];
@@ -82,7 +83,7 @@ class NewReminderController extends GetxController {
     } catch (e) {
       AppLogger.logD("Error fetching gender list: $e");
     } finally {
-      isLoading.value = false;
+      // isLoading.value = false;
     }
   }
 
@@ -136,7 +137,7 @@ class NewReminderController extends GetxController {
 
   Future<void> getDaysSelectApi() async {
     try {
-      isLoading.value = true;
+      // isLoading.value = true;
       final Map res = await ApiService.reminderDaysApi();
 
       if (res["success"] == true) {
@@ -159,7 +160,7 @@ class NewReminderController extends GetxController {
     } catch (e) {
       AppLogger.logD("Error fetching days: $e");
     } finally {
-      isLoading.value = false;
+      // isLoading.value = false;
       update();
     }
   }
@@ -202,7 +203,7 @@ class NewReminderController extends GetxController {
 
   getRepeatReminderListApi() async {
     try {
-      isLoading.value = true;
+      // isLoading.value = true;
       final Map res = await ApiService.reminderRepetitionApi();
       if (res["success"] == true) {
         final List dataList = res["data"] ?? [];
@@ -216,7 +217,7 @@ class NewReminderController extends GetxController {
     } catch (e) {
       AppLogger.logD("Error fetching gender list: $e");
     } finally {
-      isLoading.value = false;
+      // isLoading.value = false;
     }
   }
 
