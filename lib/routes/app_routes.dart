@@ -812,7 +812,7 @@ class Routes {
   static Future<void> reminderInnerScreen(id) async {
     return await Get.toNamed(
       RouteName.reminderInnerScreen,
-      arguments: {"id": id},
+      arguments: {"id": id.toString()},
     );
   }
 

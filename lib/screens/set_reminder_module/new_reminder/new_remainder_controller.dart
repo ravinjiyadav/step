@@ -7,19 +7,20 @@ import 'package:step_app/screens/set_reminder_module/models/days_reminder_model.
 import 'package:step_app/screens/set_reminder_module/models/reminder_message_list_model.dart';
 import 'package:step_app/screens/set_reminder_module/models/reminder_titles_model.dart';
 import 'package:step_app/screens/set_reminder_module/models/repeat_reminder_model.dart';
+import 'package:step_app/screens/set_reminder_module/reminder_page/reminder_controller.dart';
 import 'package:step_app/utilities/app_notifier.dart';
 
 class NewReminderController extends GetxController {
   RxBool isLoading = false.obs;
   RxBool isButtonLoading = false.obs;
   final GlobalKey<FormState> formKey = GlobalKey<FormState>();
-
+  final ReminderController controller = Get.put(ReminderController());
   newReminderApis() {
-    // isLoading.value = true;
+    isLoading.value = true;
     getReminderTitleListApi();
     getDaysSelectApi();
     getRepeatReminderListApi();
-    // isLoading.value = false;
+    isLoading.value = false;
   }
 
   //******************* Reminder Type **************//
@@ -31,7 +32,7 @@ class NewReminderController extends GetxController {
 
   getReminderTitleListApi() async {
     try {
-      isLoading.value = true;
+      // isLoading.value = true;
       final Map res = await ApiService.reminderTitlesApi();
       if (res["success"] == true) {
         final List dataList = res["data"] ?? [];
@@ -46,19 +47,21 @@ class NewReminderController extends GetxController {
     } catch (e) {
       AppLogger.logD("Error fetching gender list: $e");
     } finally {
-      isLoading.value = false;
+      // isLoading.value = false;
     }
   }
 
   String? get selectedIcon => selectReminderType.value?.iconUrl;
 
   //******************* Message Type **************//
+  RxBool isOtherTitleSelected = false.obs;
+  RxBool isOtherMessageSelected = false.obs;
 
   final GlobalKey messageGlobalKey = GlobalKey();
   final TextEditingController messageController = TextEditingController();
   final TextEditingController otherMessageController = TextEditingController();
   final TextEditingController customTitleController = TextEditingController();
-  RxBool isOtherSelected = false.obs;
+  // RxBool isOtherSelected = false.obs;
 
   // reminderMessages(int id)
 
@@ -66,7 +69,7 @@ class NewReminderController extends GetxController {
   Rx<ReminderMessageList?> selectMessageType = Rx<ReminderMessageList?>(null);
   getReminderMessageListApi(id) async {
     try {
-      isLoading.value = true;
+      // isLoading.value = true;
       final Map res = await ApiService.reminderMessages(id);
       if (res["success"] == true) {
         final List dataList = res["data"] ?? [];
@@ -80,7 +83,7 @@ class NewReminderController extends GetxController {
     } catch (e) {
       AppLogger.logD("Error fetching gender list: $e");
     } finally {
-      isLoading.value = false;
+      // isLoading.value = false;
     }
   }
 
@@ -134,7 +137,7 @@ class NewReminderController extends GetxController {
 
   Future<void> getDaysSelectApi() async {
     try {
-      isLoading.value = true;
+      // isLoading.value = true;
       final Map res = await ApiService.reminderDaysApi();
 
       if (res["success"] == true) {
@@ -157,7 +160,7 @@ class NewReminderController extends GetxController {
     } catch (e) {
       AppLogger.logD("Error fetching days: $e");
     } finally {
-      isLoading.value = false;
+      // isLoading.value = false;
       update();
     }
   }
@@ -200,7 +203,7 @@ class NewReminderController extends GetxController {
 
   getRepeatReminderListApi() async {
     try {
-      isLoading.value = true;
+      // isLoading.value = true;
       final Map res = await ApiService.reminderRepetitionApi();
       if (res["success"] == true) {
         final List dataList = res["data"] ?? [];
@@ -214,7 +217,7 @@ class NewReminderController extends GetxController {
     } catch (e) {
       AppLogger.logD("Error fetching gender list: $e");
     } finally {
-      isLoading.value = false;
+      // isLoading.value = false;
     }
   }
 
@@ -236,7 +239,9 @@ class NewReminderController extends GetxController {
             ? messageController.text
             : null,
         // "Other", // null or empty only if title_id is not 1
-        "custom_message": selectReminderType.value?.id == 1
+        "custom_message":
+            selectReminderType.value?.id == 1 ||
+                selectMessageType.value?.id == 1
             ? otherMessageController.text
             : null,
         // "Message for other", // null or empty only if message_id is not 1
@@ -253,6 +258,9 @@ class NewReminderController extends GetxController {
       AppLogger.logD(" resresres Raw Data: $res");
       if (res["success"]) {
         AppNotifier.showSuccessSnackBar(message: res["msg"]);
+        // Routes.bottomBarScreen();
+        //  restData();
+        // controller.resetData();
         Routes.bottomBarScreen();
       } else {
         AppLogger.logD(res["msg"]);
@@ -262,5 +270,15 @@ class NewReminderController extends GetxController {
     } finally {
       isButtonLoading.value = false;
     }
+  }
+
+  restData() {
+    typecontroller.clear();
+    messageController.clear();
+    otherMessageController.clear();
+    otherMessageController.clear();
+    timeController.clear();
+    selectDaysController.clear();
+    repeatController.clear();
   }
 }

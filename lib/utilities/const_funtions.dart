@@ -13,6 +13,7 @@ import 'package:step_app/utilities/color_utility.dart';
 import 'package:step_app/widgets/graident_text.dart';
 import 'package:step_app/utilities/style_utility.dart';
 import 'package:step_app/utilities/text_size_utility.dart';
+import 'package:step_app/widgets/shimmer_effect_animation.dart';
 import 'package:url_launcher/url_launcher_string.dart';
 import 'package:device_info_plus/device_info_plus.dart';
 
@@ -99,6 +100,40 @@ Widget cachedNetworkImageCustom(String imgUrl,
           imageUrl: imgUrl,
           placeholder: (context, url) =>
               const Center(child: CircularProgressIndicator()),
+          errorWidget: (context, url, error) => errorImgUrl == ''
+              ? const Icon(
+                  Icons.error,
+                  color: Colors.red,
+                )
+              : Image.asset(
+                  errorImgUrl,
+                  fit: BoxFit.contain,
+                ),
+          fit: fit ? BoxFit.contain : BoxFit.cover,
+        );
+}
+Widget cachedNetworkImageCustomLatest(String imgUrl,
+    {String errorImgUrl = '',
+    bool fit = false,
+    IconData errorIcon = Icons.error}) {
+  return imgUrl == '' ||
+          imgUrl == 'null' ||
+          imgUrl == ApiEndPoint.imageBaseURLProfilePic ||
+          imgUrl == ApiEndPoint.imageBaseURLNft
+      ? errorImgUrl == ''
+          ? Icon(
+              errorIcon,
+              size: 17.sp,
+              color: Colors.white,
+            )
+          : Image.asset(
+              errorImgUrl,
+              fit: BoxFit.contain,
+            )
+      : CachedNetworkImage(
+          imageUrl: imgUrl,
+          placeholder: (context, url) =>
+              const Center(child: ShimmerEffectAnimation()),
           errorWidget: (context, url, error) => errorImgUrl == ''
               ? const Icon(
                   Icons.error,

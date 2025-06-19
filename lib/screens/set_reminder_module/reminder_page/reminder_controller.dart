@@ -1,3 +1,4 @@
+
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:step_app/logger/app_logger.dart';
@@ -14,16 +15,17 @@ class ReminderController extends GetxController {
   int limit = 10;
   RxBool hasMore = true.obs;
   RxBool isFetchingMore = false.obs;
+
   @override
   void onInit() {
     super.onInit();
     getReminderListApi();
     scrollController.addListener(() {
       if (scrollController.position.pixels >=
-          scrollController.position.maxScrollExtent - 200) {
-        if (hasMore.value && !isFetchingMore.value) {
-          getReminderListApi(isLoadMore: true);
-        }
+              scrollController.position.maxScrollExtent - 200 &&
+          hasMore.value &&
+          !isFetchingMore.value) {
+        getReminderListApi(isLoadMore: true);
       }
     });
   }
@@ -92,29 +94,24 @@ class ReminderController extends GetxController {
     }
   }
 
-  ///////////////////////////////////////Toggle switch
+  /////////////////////////////////////// Toggle switch
   void toggleSwitch(int id, bool val) async {
     try {
       int index = allReminderList.indexWhere((element) => element.id == id);
       if (index == -1) {
-        AppLogger.logD("Item with id $id not found in list");
+        AppLogger.logD("Item with id \$id not found in list");
         return;
       }
-      // Local update
       allReminderList[index].isActive = val;
       allReminderList.refresh();
 
-      // API update
       await getReminderActiveDeactiveApi(id);
-
-      // // Refresh entire list after update
     } catch (e) {
-      AppLogger.logD("Error in toggleSwitch: $e");
+      AppLogger.logD("Error in toggleSwitch: \$e");
     }
   }
 
-  //apiiii
-  getReminderActiveDeactiveApi(id) async {
+  Future<void> getReminderActiveDeactiveApi(int id) async {
     try {
       isLoading.value = true;
       final Map<String, dynamic> rawData = {'id': id};
@@ -123,29 +120,28 @@ class ReminderController extends GetxController {
         AppLogger.logD("Updated the status $id");
         await getReminderListApi(isLoadMore: false);
       } else {
-        AppLogger.logD("Failed to fetch Reminder title list  ${res['msg']}");
+        AppLogger.logD("Failed to update status: \${res['msg']}");
       }
     } catch (e) {
-      AppLogger.logD("Error fetching gender list: $e");
+      AppLogger.logD("Error updating status: \$e");
     } finally {
       isLoading.value = false;
     }
   }
 
-  ////Delete  Api
-  getReminderDeleteApi(id) async {
+  Future<void> getReminderDeleteApi(int id) async {
     try {
       isLoading.value = true;
       final Map<String, dynamic> rawData = {'id': id};
       final Map res = await ApiService.reminderDeleteAPi(rawData);
       if (res["success"] == true) {
-        getReminderListApi();
-        AppLogger.logD("Delete the status $id");
+        await getReminderListApi();
+        AppLogger.logD("Deleted the reminder \$id");
       } else {
-        AppLogger.logD("Failed to fetch Reminder title list  ${res['msg']}");
+        AppLogger.logD("Failed to delete reminder: \${res['msg']}");
       }
     } catch (e) {
-      AppLogger.logD("Error fetching gender list: $e");
+      AppLogger.logD("Error deleting reminder: \$e");
     } finally {
       isLoading.value = false;
     }
@@ -153,8 +149,8 @@ class ReminderController extends GetxController {
 
   void resetData() {
     AppLogger.logD("Reset Data");
-    isLoading.value = false; // Observable boolean
-    hasMore.value = true; // Observable boolean
-    page = 1; // Observable page counter
+    isLoading.value = false;
+    hasMore.value = true;
+    page = 1;
   }
 }

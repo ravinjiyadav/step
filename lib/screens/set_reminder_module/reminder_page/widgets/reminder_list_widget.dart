@@ -11,6 +11,7 @@ import 'package:step_app/utilities/common_alert_dialog.dart';
 import 'package:step_app/utilities/const_funtions.dart';
 import 'package:step_app/utilities/image_utility.dart';
 import 'package:step_app/utilities/style_utility.dart';
+import 'package:step_app/widgets/shimmer_effect_animation.dart';
 
 class ReminderListWidget extends StatefulWidget {
   ReminderListWidget({super.key});
@@ -24,12 +25,7 @@ class _ReminderListWidgetState extends State<ReminderListWidget> {
   @override
   Widget build(BuildContext context) {
     return Obx(() {
-      if (controller.isLoading.value && controller.allReminderList.isEmpty) {
-        // Show loader only when initially loading and no data present
-        return const Center(child: CircularProgressIndicator());
-      }
-
-      if (controller.allReminderList.isEmpty) {
+      if (!controller.isLoading.value && controller.allReminderList.isEmpty) {
         // No reminders available
         return Padding(
           padding: const EdgeInsets.all(16.0),
@@ -59,7 +55,9 @@ class _ReminderListWidgetState extends State<ReminderListWidget> {
           ),
         );
       }
-
+      if (controller.isLoading.value && controller.allReminderList.isEmpty) {
+        return ShimmerEffectWithListView();
+      }
       // Display list of reminders
       return ListView.builder(
         controller: controller.scrollController,
@@ -97,6 +95,7 @@ class ReminderItem extends StatelessWidget {
         padding: EdgeInsets.all(12.sp),
         margin: EdgeInsets.symmetric(horizontal: 20.w, vertical: 10.h),
         decoration: BoxDecoration(
+          color: ColorUtility.color000000,
           borderRadius: BorderRadius.circular(8.sp),
           border: Border.all(color: ColorUtility.colorF5F5F5.withAlpha(30)),
         ),
@@ -109,7 +108,7 @@ class ReminderItem extends StatelessWidget {
                   height: 50.h,
                   padding: EdgeInsets.all(1.sp),
                   decoration: BoxDecoration(shape: BoxShape.circle),
-                  child: cachedNetworkImageCustom(
+                  child: cachedNetworkImageCustomLatest(
                     ApiEndPoint.imageBaseURLProfilePic +
                         item.iconUrl.toString(),
                   ),
@@ -124,7 +123,7 @@ class ReminderItem extends StatelessWidget {
                         style: StyleUtility.soraSemiBoldFFFFFTextStyle.copyWith(
                           fontSize: 14.sp,
                           color: item.isActive == false
-                              ? ColorUtility.color1B1B1B
+                              ? Colors.grey
                               : ColorUtility.colorFFFFF,
                         ),
                       ),
@@ -134,7 +133,7 @@ class ReminderItem extends StatelessWidget {
                         style: StyleUtility.soraRegularBDBDBDTextStyle.copyWith(
                           fontSize: 12.sp,
                           color: item.isActive == false
-                              ? ColorUtility.color1B1B1B
+                              ? Colors.grey
                               : ColorUtility.colorFFFFF,
                         ),
                       ),
@@ -144,7 +143,7 @@ class ReminderItem extends StatelessWidget {
                         style: StyleUtility.soraRegularFFFFFTextStyle.copyWith(
                           fontSize: 12.sp,
                           color: item.isActive == false
-                              ? ColorUtility.color1B1B1B
+                              ? Colors.grey
                               : ColorUtility.colorFFFFF,
                         ),
                       ),

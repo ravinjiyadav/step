@@ -38,7 +38,7 @@ Future<ReminderTitlesList?> showReminderTitleListMenu({
                 SizedBox(
                   height: 25.h,
                   width: 25.w,
-                  child: cachedNetworkImageCustom(
+                  child: cachedNetworkImageCustomLatest(
                     ApiEndPoint.imageBaseURLProfilePic +
                         item.iconUrl.toString(),
                   ),

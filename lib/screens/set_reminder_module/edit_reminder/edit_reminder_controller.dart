@@ -17,10 +17,12 @@ class EditReminderController extends GetxController {
   int id = 0;
   final GlobalKey<FormState> formKey = GlobalKey<FormState>();
 
-  newReminderApis() {
-    getReminderTitleListApi();
-    getDaysSelectApi();
-    getRepeatReminderListApi();
+  newReminderApis() async {
+    isLoading.value = true;
+    await getReminderTitleListApi();
+    await getDaysSelectApi();
+    await getRepeatReminderListApi();
+    isLoading.value = false;
   }
 
   //***************************Get Api of all data */
@@ -35,14 +37,12 @@ class EditReminderController extends GetxController {
           res["data"].isNotEmpty) {
         final Map<String, dynamic> data = res["data"][0];
         final reminder = GetReminderById.fromJson(data);
-        await getReminderTitleListApi();
+        await newReminderApis();
         await _setReminderTitle(reminder);
         await _setReminderMessage(reminder);
         _setTimeFromString(reminder.time ?? "");
-        await getRepeatReminderListApi();
         _setRepeatReminder(reminder.repetitionId);
         _setReminderDaysFromApi(reminder.days, reminder.selectedDays);
-
         update();
       } else {
         AppLogger.logD("API failed: ${res["msg"]}");
@@ -91,10 +91,10 @@ class EditReminderController extends GetxController {
       typecontroller.text = matchedTitle.title ?? "";
 
       if (matchedTitle.id == 1) {
-        isOtherSelected.value = true;
+        isOtherTitleSelected.value = true;
         messageController.text = reminder.title ?? "";
       } else {
-        isOtherSelected.value = false;
+        isOtherTitleSelected.value = false;
       }
     }
   }
@@ -104,15 +104,29 @@ class EditReminderController extends GetxController {
     await getReminderMessageListApi(reminder.titleId ?? 0);
 
     if (selectReminderType.value?.id == 1) {
-      // For 'Other' title
+      // Title is "Other", so custom message expected
       otherMessageController.text = reminder.message ?? "";
+      isOtherMessageSelected.value = true; // show custom message field
     } else {
       final matchedMessage = messageTypesList.firstWhereOrNull(
         (e) => e.id == reminder.messageId,
       );
+
       if (matchedMessage != null) {
         selectMessageType.value = matchedMessage;
         messageController.text = matchedMessage.message ?? "";
+
+        // If selected message is "Other" (id == 1), show custom message
+        if (matchedMessage.id == 1) {
+          otherMessageController.text = reminder.message ?? "";
+          isOtherMessageSelected.value = true;
+        } else {
+          isOtherMessageSelected.value = false;
+        }
+      } else {
+        // If no matched message found, assume it's a custom one
+        otherMessageController.text = reminder.message ?? "";
+        isOtherMessageSelected.value = true;
       }
     }
   }
@@ -161,7 +175,7 @@ class EditReminderController extends GetxController {
 
   getReminderTitleListApi() async {
     try {
-      isLoading.value = true;
+      // isLoading.value = true;
       final Map res = await ApiService.reminderTitlesApi();
       if (res["success"] == true) {
         final List dataList = res["data"] ?? [];
@@ -176,7 +190,7 @@ class EditReminderController extends GetxController {
     } catch (e) {
       AppLogger.logD("Error fetching gender list: $e");
     } finally {
-      isLoading.value = false;
+      // isLoading.value = false;
     }
   }
 
@@ -187,13 +201,14 @@ class EditReminderController extends GetxController {
   final GlobalKey messageGlobalKey = GlobalKey();
   final TextEditingController messageController = TextEditingController();
   final TextEditingController otherMessageController = TextEditingController();
-  RxBool isOtherSelected = false.obs;
+  RxBool isOtherTitleSelected = false.obs;
+  RxBool isOtherMessageSelected = false.obs;
 
   RxList<ReminderMessageList> messageTypesList = <ReminderMessageList>[].obs;
   Rx<ReminderMessageList?> selectMessageType = Rx<ReminderMessageList?>(null);
   getReminderMessageListApi(id) async {
     try {
-      isLoading.value = true;
+      // isLoading.value = true;
       final Map res = await ApiService.reminderMessages(id);
       if (res["success"] == true) {
         final List dataList = res["data"] ?? [];
@@ -207,7 +222,7 @@ class EditReminderController extends GetxController {
     } catch (e) {
       AppLogger.logD("Error fetching gender list: $e");
     } finally {
-      isLoading.value = false;
+      // isLoading.value = false;
     }
   }
 
@@ -261,7 +276,7 @@ class EditReminderController extends GetxController {
 
   Future<void> getDaysSelectApi() async {
     try {
-      isLoading.value = true;
+      // isLoading.value = true;
       final Map res = await ApiService.reminderDaysApi();
 
       if (res["success"] == true) {
@@ -284,7 +299,7 @@ class EditReminderController extends GetxController {
     } catch (e) {
       AppLogger.logD("Error fetching days: $e");
     } finally {
-      isLoading.value = false;
+      // isLoading.value = false;
       update();
     }
   }
@@ -327,7 +342,7 @@ class EditReminderController extends GetxController {
 
   getRepeatReminderListApi() async {
     try {
-      isLoading.value = true;
+      // isLoading.value = true;
       final Map res = await ApiService.reminderRepetitionApi();
       if (res["success"] == true) {
         final List dataList = res["data"] ?? [];
@@ -341,7 +356,7 @@ class EditReminderController extends GetxController {
     } catch (e) {
       AppLogger.logD("Error fetching gender list: $e");
     } finally {
-      isLoading.value = false;
+      // isLoading.value = false;
     }
   }
 
@@ -364,7 +379,7 @@ class EditReminderController extends GetxController {
             ? otherMessageController.text
             : null,
         // "Other", // null or empty only if title_id is not 1
-        "custom_message": selectReminderType.value?.id == 1
+        "custom_message": selectReminderType.value?.id == 1 || selectMessageType.value?.id == 1
             ? otherMessageController.text
             : null,
         // "Message for other", // null or empty only if message_id is not 1
