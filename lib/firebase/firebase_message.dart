@@ -28,7 +28,8 @@ class FireBaseMessage {
 
     if (initialMessage?.data["screen"] != null) {
       AppLogger.logD('Set route ');
-      initialRouteFromFCM = RouteName.notificationListScreen;
+      //  initialRouteFromFCM = RouteName.notificationListScreen;
+      initialRouteFromFCM = initialMessage?.data["screen"];
     }
 
     // NotificationSettings settings =
@@ -64,10 +65,18 @@ class FireBaseMessage {
     final id = data?['data_id'];
     if (screen != null) {
       if (screen == 'ReminderScreen' && id != null) {
+
+        // Get.offAllNamed(
+        //   RouteName.notificationListScreen,
+        //   arguments: {'id': id},
+        // );
+
         Get.offAllNamed(
-          RouteName.notificationListScreen,
-          arguments: {'id': id},
+          RouteName.reminderInnerScreen,
+          arguments: {"id": id},
         );
+
+
       } else {
         //Set when get invalid screen name
         Get.offAllNamed(RouteName.initialSplashScreen);

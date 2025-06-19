@@ -12,18 +12,18 @@ import 'package:step_app/routes/route_name.dart';
 
 class LocalNotificationService {
   static final FlutterLocalNotificationsPlugin _notificationsPlugin =
-      FlutterLocalNotificationsPlugin();
+  FlutterLocalNotificationsPlugin();
 
   static void initialize() {
     final InitializationSettings initializationSettings =
-        InitializationSettings(
-          android: AndroidInitializationSettings("@mipmap/ic_launcher"),
-          iOS: DarwinInitializationSettings(
-            requestSoundPermission: true,
-            requestBadgePermission: true,
-            requestAlertPermission: true,
-          ),
-        );
+    InitializationSettings(
+      android: AndroidInitializationSettings("@mipmap/ic_launcher"),
+      iOS: DarwinInitializationSettings(
+        requestSoundPermission: true,
+        requestBadgePermission: true,
+        requestAlertPermission: true,
+      ),
+    );
     _notificationsPlugin.initialize(
       initializationSettings,
       onDidReceiveNotificationResponse: (NotificationResponse response) async {
@@ -44,17 +44,23 @@ class LocalNotificationService {
         try {
           if (response.payload != null && response.payload!.isNotEmpty) {
             final payloadMap =
-                jsonDecode(response.payload!) as Map<String, dynamic>;
+            jsonDecode(response.payload!) as Map<String, dynamic>;
 
             final screen = payloadMap['screen'];
             final id = payloadMap['data_id'];
 
             if (screen != null && screen == 'ReminderScreen' && id != null) {
               // Navigate to ReminderScreen and pass the ID
+
               Get.offAllNamed(
-                RouteName.notificationListScreen,
-                arguments: {'id': id},
+                RouteName.reminderInnerScreen,
+                arguments: {"id": id},
               );
+
+              // Get.offAllNamed(
+              //   RouteName.notificationListScreen,
+              //   arguments: {'id': id},
+              // );
             }
           }
         } catch (e) {
@@ -69,8 +75,8 @@ class LocalNotificationService {
 
   @pragma('vm:entry-point')
   static void notificationTapBackground(
-    NotificationResponse notificationResponse,
-  ) {}
+      NotificationResponse notificationResponse,
+      ) {}
 
   static void display(RemoteMessage remote) async {
     try {
@@ -78,11 +84,21 @@ class LocalNotificationService {
       if (isShow) {
         isShow = false;
 
-        final id = DateTime.now().millisecondsSinceEpoch ~/ 1000;
+        //  final id = DateTime.now().millisecondsSinceEpoch ~/ 1000;
+        final id;
+        if (remote.data["data_id"] != null) {
+          id =
+              int.tryParse(remote.data["data_id"]) ??
+                  DateTime.now().microsecondsSinceEpoch;
+        } else {
+          id = DateTime.now().millisecondsSinceEpoch ~/ 1000;
+        }
+
+        AppLogger.logD("Id is ${remote.data["data_id"]}");
 
         String? imageUrl =
             remote.notification?.android?.imageUrl ??
-            remote.notification?.apple?.imageUrl;
+                remote.notification?.apple?.imageUrl;
 
         NotificationDetails notificationDetails;
 
@@ -95,11 +111,11 @@ class LocalNotificationService {
           );
 
           final BigPictureStyleInformation bigPictureStyleInformation =
-              BigPictureStyleInformation(
-                FilePathAndroidBitmap(largeIconPath),
-                contentTitle: remote.notification?.title,
-                summaryText: remote.notification?.body,
-              );
+          BigPictureStyleInformation(
+            FilePathAndroidBitmap(largeIconPath),
+            contentTitle: remote.notification?.title,
+            summaryText: remote.notification?.body,
+          );
 
           notificationDetails = NotificationDetails(
             android: AndroidNotificationDetails(
@@ -109,7 +125,7 @@ class LocalNotificationService {
               importance: Importance.high,
               priority: Priority.high,
               playSound: true,
-              sound: RawResourceAndroidNotificationSound('sound_tune'),
+              //  sound: RawResourceAndroidNotificationSound('sound_tune'),
             ),
             iOS: DarwinNotificationDetails(
               presentSound: true,
@@ -117,12 +133,8 @@ class LocalNotificationService {
               presentBadge: true,
               // Add attachments for iOS local notifications if image downloaded
               attachments: largeIconPath.isNotEmpty
-                  ? [
-                DarwinNotificationAttachment(
-                  largeIconPath,
-                ),
-              ]
-                  : null,// Pro
+                  ? [DarwinNotificationAttachment(largeIconPath)]
+                  : null, // Pro
             ),
           );
         } else {
@@ -134,12 +146,18 @@ class LocalNotificationService {
               importance: Importance.high,
               priority: Priority.high,
               playSound: true,
-              sound: RawResourceAndroidNotificationSound('sound_tune'),
+              //  sound: RawResourceAndroidNotificationSound('sound_tune'),
+            ),
+            iOS: DarwinNotificationDetails(
+              presentSound: true,
+              presentAlert: true,
+              presentBadge: true,
             ),
           );
         }
 
         await _notificationsPlugin.show(
+          //  id,
           id,
           remote.notification!.title,
           remote.notification!.body,
@@ -171,7 +189,10 @@ class LocalNotificationService {
   //   }
   // }
 
-  static Future<String> _downloadAndSaveFile(String url, String fileNamePrefix) async {
+  static Future<String> _downloadAndSaveFile(
+      String url,
+      String fileNamePrefix,
+      ) async {
     try {
       final directory = await getApplicationDocumentsDirectory();
 
@@ -189,7 +210,9 @@ class LocalNotificationService {
       return "";
     }
   }
-
 }
+
+
+
 
 
