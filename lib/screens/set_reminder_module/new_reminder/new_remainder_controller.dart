@@ -16,11 +16,10 @@ class NewReminderController extends GetxController {
   final GlobalKey<FormState> formKey = GlobalKey<FormState>();
   final ReminderController controller = Get.put(ReminderController());
   newReminderApis() {
-    // isLoading.value = true;
     getReminderTitleListApi();
     getDaysSelectApi();
     getRepeatReminderListApi();
-    // isLoading.value = false;
+
   }
 
   //******************* Reminder Type **************//
@@ -271,13 +270,14 @@ class NewReminderController extends GetxController {
       isButtonLoading.value = false;
     }
   }
-  restData(){
-   typecontroller.clear();
-   messageController.clear();
-   otherMessageController.clear();
-   otherMessageController.clear();
-   timeController.clear();
-   selectDaysController.clear();
-   repeatController.clear();
+
+  restData() {
+    typecontroller.clear();
+    messageController.clear();
+    otherMessageController.clear();
+    otherMessageController.clear();
+    timeController.clear();
+    selectDaysController.clear();
+    repeatController.clear();
   }
 }
