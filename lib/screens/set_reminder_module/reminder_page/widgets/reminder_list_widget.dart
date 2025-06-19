@@ -228,6 +228,8 @@ Future<bool> deleteReminderCard(ReminderController controller, id) async {
     "Are you sure you want to delete this reminder?",
     AppStrings.buttonYes,
     AppStrings.buttonNo,
+    // loadingShow: true,
+    // isLoading: controller.isLoading.value,
     () async {
       await controller.getReminderDeleteApi(id);
       Get.back();
