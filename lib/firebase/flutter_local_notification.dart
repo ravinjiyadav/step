@@ -115,6 +115,14 @@ class LocalNotificationService {
               presentSound: true,
               presentAlert: true,
               presentBadge: true,
+              // Add attachments for iOS local notifications if image downloaded
+              attachments: largeIconPath.isNotEmpty
+                  ? [
+                DarwinNotificationAttachment(
+                  largeIconPath,
+                ),
+              ]
+                  : null,// Pro
             ),
           );
         } else {
@@ -147,19 +155,41 @@ class LocalNotificationService {
     }
   }
 
-  static Future<String> _downloadAndSaveFile(
-    String url,
-    String fileName,
-  ) async {
+  // static Future<String> _downloadAndSaveFile(
+  //   String url,
+  //   String fileName,
+  // ) async {
+  //   try {
+  //     final Directory directory = await getApplicationDocumentsDirectory();
+  //     final String filePath = '${directory.path}/$fileName';
+  //     final response = await http.get(Uri.parse(url));
+  //     final file = File(filePath);
+  //     await file.writeAsBytes(response.bodyBytes);
+  //     return filePath;
+  //   } catch (e) {
+  //     return "";
+  //   }
+  // }
+
+  static Future<String> _downloadAndSaveFile(String url, String fileNamePrefix) async {
     try {
-      final Directory directory = await getApplicationDocumentsDirectory();
-      final String filePath = '${directory.path}/$fileName';
+      final directory = await getApplicationDocumentsDirectory();
+
+      // Extract file extension from the URL
+      final extension = url.split('.').last.split('?').first;
+      final fileName = '$fileNamePrefix.${extension.toLowerCase()}';
+
+      final filePath = '${directory.path}/$fileName';
       final response = await http.get(Uri.parse(url));
       final file = File(filePath);
       await file.writeAsBytes(response.bodyBytes);
       return filePath;
     } catch (e) {
+      print("File download error: $e");
       return "";
     }
   }
+
 }
+
+
