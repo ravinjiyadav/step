@@ -7,13 +7,14 @@ import 'package:step_app/screens/set_reminder_module/models/days_reminder_model.
 import 'package:step_app/screens/set_reminder_module/models/reminder_message_list_model.dart';
 import 'package:step_app/screens/set_reminder_module/models/reminder_titles_model.dart';
 import 'package:step_app/screens/set_reminder_module/models/repeat_reminder_model.dart';
+import 'package:step_app/screens/set_reminder_module/reminder_page/reminder_controller.dart';
 import 'package:step_app/utilities/app_notifier.dart';
 
 class NewReminderController extends GetxController {
   RxBool isLoading = false.obs;
   RxBool isButtonLoading = false.obs;
   final GlobalKey<FormState> formKey = GlobalKey<FormState>();
-
+  final ReminderController controller = Get.put(ReminderController());
   newReminderApis() {
     // isLoading.value = true;
     getReminderTitleListApi();
@@ -238,7 +239,9 @@ class NewReminderController extends GetxController {
             ? messageController.text
             : null,
         // "Other", // null or empty only if title_id is not 1
-        "custom_message": selectReminderType.value?.id == 1 || selectMessageType.value?.id == 1
+        "custom_message":
+            selectReminderType.value?.id == 1 ||
+                selectMessageType.value?.id == 1
             ? otherMessageController.text
             : null,
         // "Message for other", // null or empty only if message_id is not 1
@@ -255,7 +258,10 @@ class NewReminderController extends GetxController {
       AppLogger.logD(" resresres Raw Data: $res");
       if (res["success"]) {
         AppNotifier.showSuccessSnackBar(message: res["msg"]);
-        Routes.bottomBarScreen();
+        // Routes.bottomBarScreen();
+         restData();
+        controller.resetData();
+        Routes.reminderScreen();
       } else {
         AppLogger.logD(res["msg"]);
       }
@@ -264,5 +270,14 @@ class NewReminderController extends GetxController {
     } finally {
       isButtonLoading.value = false;
     }
+  }
+  restData(){
+   typecontroller.clear();
+   messageController.clear();
+   otherMessageController.clear();
+   otherMessageController.clear();
+   timeController.clear();
+   selectDaysController.clear();
+   repeatController.clear();
   }
 }

@@ -15,7 +15,7 @@ import 'package:step_app/utilities/const_funtions.dart';
 import 'package:step_app/widgets/appbars/common_appbar.dart';
 import 'package:step_app/widgets/buttons/custom_button.dart';
 import 'package:step_app/widgets/footer_gif_widget.dart';
-import 'package:step_app/widgets/no_data_found.dart';
+import 'package:step_app/widgets/shimmer_effect_animation.dart';
 import 'package:step_app/widgets/textfield/blacktextfield.dart';
 import 'package:step_app/widgets/textfield/validations_field.dart';
 
@@ -36,8 +36,9 @@ class _EditReminderScreenState extends State<EditReminderScreen> {
       AppLogger.logD('Reminderid ${controller.id}');
     }
 
-    controller.newReminderApis();
     controller.getReminderById(controller.id);
+    // controller.newReminderApis();
+
   }
 
   @override
@@ -54,7 +55,7 @@ class _EditReminderScreenState extends State<EditReminderScreen> {
             FooterGifWidget(),
             Obx(
               () => controller.isLoading.value
-                  ? Center(child: circleProgressIndCustom())
+                  ? ShimmerEffectWithListView()
                   : SingleChildScrollView(
                       child: Padding(
                         padding: EdgeInsets.all(16.sp),

@@ -11,6 +11,7 @@ import 'package:step_app/utilities/common_alert_dialog.dart';
 import 'package:step_app/utilities/const_funtions.dart';
 import 'package:step_app/utilities/image_utility.dart';
 import 'package:step_app/utilities/style_utility.dart';
+import 'package:step_app/widgets/shimmer_effect_animation.dart';
 
 class ReminderListWidget extends StatefulWidget {
   ReminderListWidget({super.key});
@@ -24,9 +25,6 @@ class _ReminderListWidgetState extends State<ReminderListWidget> {
   @override
   Widget build(BuildContext context) {
     return Obx(() {
-      if (controller.isLoading.value && controller.allReminderList.isEmpty) {
-        return const Center(child: CircularProgressIndicator());
-      }
       if (!controller.isLoading.value && controller.allReminderList.isEmpty) {
         // No reminders available
         return Padding(
@@ -57,7 +55,9 @@ class _ReminderListWidgetState extends State<ReminderListWidget> {
           ),
         );
       }
-
+      if (controller.isLoading.value && controller.allReminderList.isEmpty) {
+        return ShimmerEffectWithListView();
+      }
       // Display list of reminders
       return ListView.builder(
         controller: controller.scrollController,

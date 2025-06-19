@@ -806,7 +806,7 @@ class Routes {
 
   //////Reminder and push notification
   static Future<void> reminderScreen() async {
-    return await Get.toNamed(RouteName.reminderScreen);
+    return await Get.offNamed(RouteName.reminderScreen);
   }
 
   static Future<void> reminderInnerScreen(id) async {
