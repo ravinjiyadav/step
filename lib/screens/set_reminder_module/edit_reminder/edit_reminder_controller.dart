@@ -91,31 +91,62 @@ class EditReminderController extends GetxController {
       typecontroller.text = matchedTitle.title ?? "";
 
       if (matchedTitle.id == 1) {
-        isOtherSelected.value = true;
+        isOtherTitleSelected.value = true;
         messageController.text = reminder.title ?? "";
       } else {
-        isOtherSelected.value = false;
+        isOtherTitleSelected.value = false;
       }
     }
   }
 
   /////
-  Future<void> _setReminderMessage(GetReminderById reminder) async {
-    await getReminderMessageListApi(reminder.titleId ?? 0);
+  // Future<void> _setReminderMessage(GetReminderById reminder) async {
+  //   await getReminderMessageListApi(reminder.titleId ?? 0);
 
-    if (selectReminderType.value?.id == 1) {
-      // For 'Other' title
-      otherMessageController.text = reminder.message ?? "";
-    } else {
-      final matchedMessage = messageTypesList.firstWhereOrNull(
-        (e) => e.id == reminder.messageId,
-      );
-      if (matchedMessage != null) {
-        selectMessageType.value = matchedMessage;
-        messageController.text = matchedMessage.message ?? "";
+  //   if (selectReminderType.value?.id == 1) {
+  //     // For 'Other' title
+  //     otherMessageController.text = reminder.message ?? "";
+  //   } else {
+  //     final matchedMessage = messageTypesList.firstWhereOrNull(
+  //       (e) => e.id == reminder.messageId,
+  //     );
+  //     if (matchedMessage != null) {
+  //       selectMessageType.value = matchedMessage;
+  //       messageController.text = matchedMessage.message ?? "";
+  //     }
+  //   }
+  // }
+  Future<void> _setReminderMessage(GetReminderById reminder) async {
+  await getReminderMessageListApi(reminder.titleId ?? 0);
+
+  if (selectReminderType.value?.id == 1) {
+    // Title is "Other", so custom message expected
+    otherMessageController.text = reminder.message ?? "";
+    isOtherMessageSelected.value = true; // show custom message field
+  } else {
+    final matchedMessage = messageTypesList.firstWhereOrNull(
+      (e) => e.id == reminder.messageId,
+    );
+
+    if (matchedMessage != null) {
+      selectMessageType.value = matchedMessage;
+      messageController.text = matchedMessage.message ?? "";
+
+      // If selected message is "Other" (id == 1), show custom message
+      if (matchedMessage.id == 1) {
+        otherMessageController.text = reminder.message ?? "";
+        isOtherMessageSelected.value = true;
+      } else {
+        isOtherMessageSelected.value = false;
       }
+    } else {
+      // If no matched message found, assume it's a custom one
+      otherMessageController.text = reminder.message ?? "";
+      isOtherMessageSelected.value = true;
     }
   }
+}
+
 
   //////////
   void _setTimeFromString(String timeStr) {
@@ -187,7 +218,8 @@ class EditReminderController extends GetxController {
   final GlobalKey messageGlobalKey = GlobalKey();
   final TextEditingController messageController = TextEditingController();
   final TextEditingController otherMessageController = TextEditingController();
-  RxBool isOtherSelected = false.obs;
+  RxBool isOtherTitleSelected = false.obs;
+  RxBool isOtherMessageSelected = false.obs;
 
   RxList<ReminderMessageList> messageTypesList = <ReminderMessageList>[].obs;
   Rx<ReminderMessageList?> selectMessageType = Rx<ReminderMessageList?>(null);

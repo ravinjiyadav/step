@@ -53,12 +53,14 @@ class NewReminderController extends GetxController {
   String? get selectedIcon => selectReminderType.value?.iconUrl;
 
   //******************* Message Type **************//
+  RxBool isOtherTitleSelected = false.obs;
+  RxBool isOtherMessageSelected = false.obs;
 
   final GlobalKey messageGlobalKey = GlobalKey();
   final TextEditingController messageController = TextEditingController();
   final TextEditingController otherMessageController = TextEditingController();
   final TextEditingController customTitleController = TextEditingController();
-  RxBool isOtherSelected = false.obs;
+  // RxBool isOtherSelected = false.obs;
 
   // reminderMessages(int id)
 
@@ -236,7 +238,7 @@ class NewReminderController extends GetxController {
             ? messageController.text
             : null,
         // "Other", // null or empty only if title_id is not 1
-        "custom_message": selectReminderType.value?.id == 1
+        "custom_message": selectReminderType.value?.id == 1 || selectMessageType.value?.id == 1
             ? otherMessageController.text
             : null,
         // "Message for other", // null or empty only if message_id is not 1

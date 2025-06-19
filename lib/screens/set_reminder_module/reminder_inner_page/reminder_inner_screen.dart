@@ -25,7 +25,9 @@ class _ReminderInnerScreenState extends State<ReminderInnerScreen> {
   void initState() {
     super.initState();
     if (Get.arguments != null && Get.arguments?["id"] != null) {
-      controller.id = Get.arguments?["id"];
+
+      String id = Get.arguments?["id"];
+      controller.id = int.tryParse(id) ?? 0;
       AppLogger.logD('Reminderid ${controller.id}');
     }
     controller.getReminderScreenApi(controller.id);
@@ -33,98 +35,104 @@ class _ReminderInnerScreenState extends State<ReminderInnerScreen> {
 
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
-      body: SafeArea(
-        child: Obx(() {
-          if (controller.isLoading.value) {
-            return const Center(child: CircularProgressIndicator());
-          }
+    return WillPopScope(
+      onWillPop: () async {
+        Routes.bottomBarScreen();
+        return false; // Prevent default back navigation
+      },
+      child: Scaffold(
+        body: SafeArea(
+          child: Obx(() {
+            if (controller.isLoading.value) {
+              return const Center(child: CircularProgressIndicator());
+            }
 
-          final reminderList =
-              controller.reminderScreenList.value.reminderScreen;
+            final reminderList =
+                controller.reminderScreenList.value.reminderScreen;
 
-          if (reminderList == null || reminderList.isEmpty) {
-            return const Center(child: Text("No Reminders Found"));
-          }
+            if (reminderList == null || reminderList.isEmpty) {
+              return const Center(child: Text("No Reminders Found"));
+            }
 
-          final reminder = reminderList[0]; // First item logic retained
-          AppLogger.logD("reminder $reminder");
+            final reminder = reminderList[0]; // First item logic retained
+            AppLogger.logD("reminder $reminder");
 
-          return Stack(
-            children: [
-              FooterGifWidget(),
-              Padding(
-                padding: EdgeInsets.all(16.sp),
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.center,
-                  mainAxisAlignment: MainAxisAlignment.center,
-                  children: [
-                    Container(
-                      width: double.infinity,
-                      padding: EdgeInsets.all(16.sp),
-                      decoration: BoxDecoration(
-                        borderRadius: BorderRadius.circular(16.sp),
-                        gradient: LinearGradient(
-                          colors: ColorUtility.borderButtonColor10opacity,
+            return Stack(
+              children: [
+                FooterGifWidget(),
+                Padding(
+                  padding: EdgeInsets.all(16.sp),
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.center,
+                    mainAxisAlignment: MainAxisAlignment.center,
+                    children: [
+                      Container(
+                        width: double.infinity,
+                        padding: EdgeInsets.all(16.sp),
+                        decoration: BoxDecoration(
+                          borderRadius: BorderRadius.circular(16.sp),
+                          gradient: LinearGradient(
+                            colors: ColorUtility.borderButtonColor10opacity,
+                          ),
+                        ),
+                        child: Column(
+                          children: [
+                            Icon(
+                              Icons.alarm,
+                              color: ColorUtility.colorFFFFF,
+                              size: 30,
+                            ),
+                            SizedBox(height: 8.h),
+                            Text(
+                              reminder.time ?? '',
+                              style: StyleUtility.soraSemiBoldFFFFFTextStyle
+                                  .copyWith(fontSize: 28.sp),
+                            ),
+                            SizedBox(height: 11.h),
+                            Text(
+                              reminder.title ?? '',
+                              style: StyleUtility.soraSemiBoldFFFFFTextStyle
+                                  .copyWith(fontSize: 24.sp),
+                            ),
+                            SizedBox(height: 11.h),
+                            Text(
+                              reminder.message ?? '',
+                              textAlign: TextAlign.center,
+                              style: StyleUtility.soraRegular7D7D7DTextStyle
+                                  .copyWith(fontSize: 16.sp),
+                            ),
+                            SizedBox(height: 15.h),
+                            Container(
+                              width: 120.w,
+                              height: 120.h,
+                              padding: EdgeInsets.all(20.sp),
+                              decoration: BoxDecoration(
+                                shape: BoxShape.circle,
+                                color: Colors.white.withOpacity(0.1),
+                              ),
+                              child: cachedNetworkImageCustom(
+                                ApiEndPoint.imageBaseURLProfilePic +
+                                        reminder.iconUrl.toString() ,
+                              ),
+                            ),
+                            SizedBox(height: 15.h),
+                            CustomButton(
+                              buttonText: 'Done',
+                              onTap: (){
+                              Get.back();
+                              },
+                              buttonType: ButtonType.borderType,
+                            ),
+                          ],
                         ),
                       ),
-                      child: Column(
-                        children: [
-                          Icon(
-                            Icons.alarm,
-                            color: ColorUtility.colorFFFFF,
-                            size: 30,
-                          ),
-                          SizedBox(height: 8.h),
-                          Text(
-                            reminder.time ?? '',
-                            style: StyleUtility.soraSemiBoldFFFFFTextStyle
-                                .copyWith(fontSize: 28.sp),
-                          ),
-                          SizedBox(height: 11.h),
-                          Text(
-                            reminder.title ?? '',
-                            style: StyleUtility.soraSemiBoldFFFFFTextStyle
-                                .copyWith(fontSize: 24.sp),
-                          ),
-                          SizedBox(height: 11.h),
-                          Text(
-                            reminder.message ?? '',
-                            textAlign: TextAlign.center,
-                            style: StyleUtility.soraRegular7D7D7DTextStyle
-                                .copyWith(fontSize: 16.sp),
-                          ),
-                          SizedBox(height: 15.h),
-                          Container(
-                            width: 120.w,
-                            height: 120.h,
-                            padding: EdgeInsets.all(20.sp),
-                            decoration: BoxDecoration(
-                              shape: BoxShape.circle,
-                              color: Colors.white.withOpacity(0.1),
-                            ),
-                            child: cachedNetworkImageCustom(
-                              ApiEndPoint.imageBaseURLProfilePic +
-                                      reminder.iconUrl.toString() ,
-                            ),
-                          ),
-                          SizedBox(height: 15.h),
-                          CustomButton(
-                            buttonText: 'Done',
-                            onTap: (){
-                              Routes.bottomBarScreen();
-                            },
-                            buttonType: ButtonType.borderType,
-                          ),
-                        ],
-                      ),
-                    ),
-                  ],
+                    ],
+                  ),
                 ),
-              ),
-            ],
-          );
-        }),
+              ],
+            );
+          }),
+        ),
       ),
     );
   }

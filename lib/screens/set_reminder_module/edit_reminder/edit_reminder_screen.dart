@@ -89,9 +89,11 @@ class _EditReminderScreenState extends State<EditReminderScreen> {
 
                                     ///  Add this condition for 'Other'
                                     if (selected.id == 1) {
-                                      controller.isOtherSelected.value = true;
+                                      controller.isOtherTitleSelected.value =
+                                          true;
                                     } else {
-                                      controller.isOtherSelected.value = false;
+                                      controller.isOtherTitleSelected.value =
+                                          false;
                                     }
                                   }
                                 },
@@ -108,7 +110,7 @@ class _EditReminderScreenState extends State<EditReminderScreen> {
                               SizedBox(height: 20.h),
 
                               ////Remindertype.id == 1 ? custom input show :  Custom message
-                              controller.isOtherSelected.value
+                              controller.isOtherTitleSelected.value
                                   ? BlacktextField(
                                       validators: validateCustomTitle,
                                       controller: controller.messageController,
@@ -128,7 +130,7 @@ class _EditReminderScreenState extends State<EditReminderScreen> {
                                             .isEmpty) {
                                           AppNotifier.showErrorSnackBar(
                                             message:
-                                                "Please select Reminder Type first",
+                                                "Please select a reminder type first.",
                                           );
                                           return;
                                         }
@@ -145,6 +147,19 @@ class _EditReminderScreenState extends State<EditReminderScreen> {
                                           controller.messageController.text =
                                               selected.message.toString();
                                         }
+
+                                        ///  Add this condition for 'Other'
+                                        if (selected!.id == 1) {
+                                          controller
+                                                  .isOtherMessageSelected
+                                                  .value =
+                                              true;
+                                        } else {
+                                          controller
+                                                  .isOtherMessageSelected
+                                                  .value =
+                                              false;
+                                        }
                                       },
                                       suffixIconSow: true,
                                       suffixIcon: Icons.arrow_drop_down,
@@ -152,7 +167,9 @@ class _EditReminderScreenState extends State<EditReminderScreen> {
                                     ),
                               SizedBox(height: 20.h),
                               Obx(
-                                () => controller.isOtherSelected.value
+                                () =>
+                                    controller.isOtherTitleSelected.value ||
+                                        controller.isOtherMessageSelected.value
                                     ? Column(
                                         children: [
                                           BlacktextField(
