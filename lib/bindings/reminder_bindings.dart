@@ -14,6 +14,7 @@ class NewReminderBindings implements Bindings {
   @override
   void dependencies() {
     Get.lazyPut<NewReminderController>(() => NewReminderController());
+    Get.lazyPut(() => ReminderController());
   }
 }
 class EditReminderBindings implements Bindings {

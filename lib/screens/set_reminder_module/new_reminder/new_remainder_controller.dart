@@ -259,9 +259,9 @@ class NewReminderController extends GetxController {
       if (res["success"]) {
         AppNotifier.showSuccessSnackBar(message: res["msg"]);
         // Routes.bottomBarScreen();
-         restData();
-        controller.resetData();
-        Routes.reminderScreen();
+        //  restData();
+        // controller.resetData();
+        Routes.bottomBarScreen();
       } else {
         AppLogger.logD(res["msg"]);
       }
