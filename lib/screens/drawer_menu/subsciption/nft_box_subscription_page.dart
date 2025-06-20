@@ -6,6 +6,7 @@ import 'package:step_app/logger/app_logger.dart';
 import 'package:step_app/routes/app_routes.dart';
 import 'package:step_app/screens/drawer_menu/subsciption/expansion_container_list.dart';
 import 'package:step_app/screens/drawer_menu/subsciption/subscription_controller.dart';
+import 'package:step_app/screens/video_player/video_player_screen.dart';
 import 'package:step_app/utilities/app_notifier.dart';
 import 'package:step_app/utilities/app_strings.dart';
 import 'package:step_app/utilities/color_utility.dart';
@@ -82,9 +83,12 @@ class NftBoxSubscriptionPage extends StatelessWidget {
                     mainAxisAlignment: MainAxisAlignment.spaceAround,
                     children: [
                       SizedBox(
-                        width: 45.w,
-                        child: Image.asset(ImageUtility.sprinkleLeft),
-                      ),
+                        height: 30.h,
+                        child: VideoApp()),
+                      // SizedBox(
+                      //   width: 45.w,
+                      //   child: Image.asset(ImageUtility.sprinkleLeft),
+                      // ),
                       SizedBox(
                         width: 153.w,
                         child: Image.asset(

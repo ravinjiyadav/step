@@ -120,6 +120,10 @@ class ImageUtility {
       'assets/images/stay_healthy_image.png';
   static String noReminderImage =
       'assets/images/no_reminder_image.png';
+  static String nftBoxVideoAnimation =
+      'assets/images/nft_animation_video.mp4';
+  static String stepmintLogoVideoAnimation =
+      'assets/images/stepmint_logo_video.mp4';
 
 
 
