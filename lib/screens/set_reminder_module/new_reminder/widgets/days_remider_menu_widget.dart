@@ -1,4 +1,6 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:get/get.dart';
 import 'package:get/get_state_manager/src/simple/get_state.dart';
 import 'package:step_app/screens/set_reminder_module/new_reminder/new_remainder_controller.dart';
 import 'package:step_app/utilities/color_utility.dart';
@@ -100,21 +102,75 @@ Widget _buildRadioOption(
   String title,
   String value,
 ) {
+  bool isSelected = controller.selectedDefaultDays == value;
+
   return GestureDetector(
-    onTap: () => controller.setDefaultSelected(value),
+    onTap: () {
+      controller.setDefaultSelected(value);
+    },
     child: Container(
       color: Colors.transparent,
+      padding: const EdgeInsets.symmetric(vertical: 8),
       child: Row(
         children: [
-          Radio<String>(
-            value: value,
-            groupValue: controller.selectedDefaultDays,
-            onChanged: (val) => controller.setDefaultSelected(val),
-            activeColor: Colors.white,
+          Container(
+            height: 20,
+            width: 20,
+            margin: const EdgeInsets.only(right: 10),
+            decoration: BoxDecoration(
+              shape: BoxShape.circle,
+              border: Border.all(color: Colors.white, width: 2),
+            ),
+
+            child: isSelected
+                ? Center(
+                    child: Container(
+                      height: 10,
+                      width: 10,
+                      decoration: const BoxDecoration(
+                        color: Colors.white,
+                        shape: BoxShape.circle,
+                      ),
+                    ),
+                  )
+                : const SizedBox.shrink(),
           ),
-          Text(title, style: TextStyle(color: Colors.white, fontSize: 16)),
+          SizedBox(width: 5.w),
+          Text(
+            title,
+            style: const TextStyle(color: Colors.white, fontSize: 16),
+          ),
         ],
       ),
     ),
   );
 }
+
+// Widget _buildRadioOption(
+//   NewReminderController controller,
+//   String title,
+//   String value,
+// ) {
+//   return GestureDetector(
+//     onTap: () {
+//       controller.setDefaultSelected(value);
+//     },
+//     child: Container(
+//       color: Colors.transparent,
+
+//       child: Row(
+//         children: [
+//           Radio<String>(
+//             value: value,
+//             groupValue: controller.selectedDefaultDays,
+//             onChanged: (val) {
+//               controller.setDefaultSelected(val);
+//             },
+//             activeColor: Colors.white,
+//           ),
+//           Text(title, style: TextStyle(color: Colors.white, fontSize: 16)),
+//         ],
+//       ),
+//     ),
+//   );
+// }
