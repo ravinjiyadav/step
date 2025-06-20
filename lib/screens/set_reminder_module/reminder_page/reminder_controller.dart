@@ -1,9 +1,9 @@
-
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:step_app/logger/app_logger.dart';
 import 'package:step_app/networking/api_service.dart';
 import 'package:step_app/screens/set_reminder_module/models/reminder_list_model.dart';
+import 'package:step_app/utilities/app_notifier.dart';
 
 class ReminderController extends GetxController {
   RxBool isLoading = false.obs;
@@ -52,45 +52,22 @@ class ReminderController extends GetxController {
 
   @override
   void onClose() {
-    scrollController.dispose(); 
+    scrollController.dispose();
     super.onClose();
   }
 
   @override
   void dispose() {
-    scrollController.dispose(); 
+    scrollController.dispose();
     super.dispose();
   }
-  //  DAYS BINARY CONVERTER
-  List<String> getDayNamesFromDynamic(dynamic daysValue) {
-    if (daysValue == null) return [];
-    int value = 0;
-    if (daysValue is int) {
-      value = daysValue;
-    } else if (daysValue is String) {
-      value = int.tryParse(daysValue) ?? 0;
+
+  String getDayName(AllReminderList item) {
+    if (item.selectedDays?.isEmpty ?? false) {
+      return item.days ?? "";
     } else {
-      value = 0;
+      return (item.selectedDays as List<dynamic>).join(', ');
     }
-    final dayMap = {
-      1: "Sunday",
-      2: "Monday",
-      4: "Tuesday",
-      8: "Wednesday",
-      16: "Thursday",
-      32: "Friday",
-      64: "Saturday",
-    };
-
-    List<String> selectedDays = [];
-
-    dayMap.forEach((bit, dayName) {
-      if ((value & bit) != 0) {
-        selectedDays.add(dayName);
-      }
-    });
-
-    return selectedDays;
   }
 
   // API CALL WITH PAGINATION
@@ -136,27 +113,42 @@ class ReminderController extends GetxController {
       allReminderList[index].isActive = val;
       allReminderList.refresh();
 
-      await getReminderActiveDeactiveApi(id);
+      await reminderActiveDeactiveApi(id, val);
     } catch (e) {
       AppLogger.logD("Error in toggleSwitch: \$e");
     }
   }
 
-  Future<void> getReminderActiveDeactiveApi(int id) async {
+  Future<void> reminderActiveDeactiveApi(int id, bool value) async {
     try {
       isLoading.value = true;
       final Map<String, dynamic> rawData = {'id': id};
       final Map res = await ApiService.reminderStatusAPi(rawData);
       if (res["success"] == true) {
         AppLogger.logD("Updated the status $id");
-        await getReminderListApi(isLoadMore: false);
       } else {
+        toggleSwitchRevert(id, !value);
         AppLogger.logD("Failed to update status: \${res['msg']}");
       }
     } catch (e) {
+      toggleSwitchRevert(id, !value);
       AppLogger.logD("Error updating status: \$e");
     } finally {
       isLoading.value = false;
+    }
+  }
+
+  void toggleSwitchRevert(int id, bool val) async {
+    try {
+      int index = allReminderList.indexWhere((element) => element.id == id);
+      if (index == -1) {
+        AppLogger.logD("Item with id \$id not found in list");
+        return;
+      }
+      allReminderList[index].isActive = val;
+      allReminderList.refresh();
+    } catch (e) {
+      AppLogger.logD("Error in toggleSwitch: \$e");
     }
   }
 

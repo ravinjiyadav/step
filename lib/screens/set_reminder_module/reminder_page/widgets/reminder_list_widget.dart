@@ -147,7 +147,8 @@ class ReminderItem extends StatelessWidget {
                     ),
                     SizedBox(height: 5.h),
                     Text(
-                      "Repeat: [${controller.getDayNamesFromDynamic(item.daysValue).join(", ")}]",
+                     // "Repeat: [${controller.getDayNamesFromDynamic(item.daysValue).join(", ")}]",
+                      "Days: ${controller.getDayName(item)}",
                       style: StyleUtility.soraRegularFFFFFTextStyle.copyWith(
                         fontSize: 12.sp,
                         color: item.isActive == false

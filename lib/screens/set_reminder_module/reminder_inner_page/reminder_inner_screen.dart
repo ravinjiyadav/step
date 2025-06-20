@@ -120,7 +120,7 @@ class _ReminderInnerScreenState extends State<ReminderInnerScreen> {
                             CustomButton(
                               buttonText: 'Done',
                               onTap: (){
-                              Get.back();
+                                Routes.bottomBarScreen();
                               },
                               buttonType: ButtonType.borderType,
                             ),
