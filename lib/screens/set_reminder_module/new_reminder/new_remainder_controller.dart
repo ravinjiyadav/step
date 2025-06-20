@@ -191,6 +191,7 @@ class NewReminderController extends GetxController {
     selectedDefaultDays = days;
     if (days != "Custom") {
       selectedCustomDays.clear();
+      Get.back();
     }
 
     selectDaysController.text = repeatSummary;

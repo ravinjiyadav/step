@@ -1,3 +1,4 @@
+import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:step_app/logger/app_logger.dart';
 import 'package:step_app/networking/api_service.dart';
@@ -19,6 +20,13 @@ class LifeStyleGoalController extends GetxController {
 
   RxList<FitnessGoalList> fitnessGoalList = <FitnessGoalList>[].obs;
   Rx<FitnessGoalList?> selectFitnessGoalType = Rx<FitnessGoalList?>(null);
+
+  final TextEditingController professionController = TextEditingController();
+  final TextEditingController fitnessLevelController = TextEditingController();
+  final TextEditingController fitnessGoalControler = TextEditingController();
+  final GlobalKey professionTypeGlobalKey = GlobalKey();
+  final GlobalKey fitnessLevelKey = GlobalKey();
+  final GlobalKey fitnessGoalKey = GlobalKey();
 
   getFitnessGoalListApi() async {
     try {

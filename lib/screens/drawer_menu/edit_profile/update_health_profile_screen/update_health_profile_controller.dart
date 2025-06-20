@@ -24,9 +24,20 @@ class UpdateHealthProfileController extends GetxController {
   int? feetValue;
   int? inchValue;
 
+  final TextEditingController genderController = TextEditingController();
+  final TextEditingController unitController = TextEditingController();
   final TextEditingController dobController = TextEditingController();
   final TextEditingController weightController = TextEditingController();
   final TextEditingController heightController = TextEditingController();
+  final TextEditingController professionController = TextEditingController();
+  final TextEditingController fitnessLevelController = TextEditingController();
+  final TextEditingController fitnessGoalControler = TextEditingController();
+
+  final GlobalKey genderTypeGlobalKey = GlobalKey();
+  final GlobalKey unitTypeGlobalKey = GlobalKey();
+  final GlobalKey professionTypeGlobalKey = GlobalKey();
+  final GlobalKey fitnessLevelKey = GlobalKey();
+  final GlobalKey fitnessGoalKey = GlobalKey();
 
   allApi() async {
     isLoading.value = true;
@@ -109,26 +120,31 @@ class UpdateHealthProfileController extends GetxController {
 
   //////////////Gender Api /////////////////////////////////////////
   Rx<GenderHealthModel> genderHealthModel = GenderHealthModel().obs;
-  RxList<GenderData> genderTypeList = <GenderData>[].obs;
-  Rx<GenderData?> selectGenderType = Rx<GenderData?>(null);
+  // RxList<GenderData> genderTypeList = <GenderData>[].obs;
+  RxList<GenderDataList> genderTypeList1 = <GenderDataList>[].obs;
+  // Rx<GenderData?> selectGenderType = Rx<GenderData?>(null);
+  Rx<GenderDataList?> selectGenderType1 = Rx<GenderDataList?>(null);
+  // RxList<ReminderMessageList> messageTypesList = <ReminderMessageList>[].obs;
+  // Rx<ReminderMessageList?> selectMessageType = Rx<ReminderMessageList?>(null);
 
   getGenderListApi() async {
     try {
       final Map res = await ApiService.getGenderListApi();
       if (res["success"] == true) {
         final List dataList = res["data"] ?? [];
-        final List<GenderData> extractedList = dataList
-            .map((e) => GenderData.fromJson(e))
+        final List<GenderDataList> extractedList = dataList
+            .map((e) => GenderDataList.fromJson(e))
             .toList();
-        genderTypeList.assignAll(extractedList);
+        genderTypeList1.assignAll(extractedList);
         final int? genderIdFromProfile = getHealthProfileData.value.gender;
         if (genderIdFromProfile != null &&
             genderIdFromProfile != 0 &&
-            genderTypeList.any((g) => g.id == genderIdFromProfile)) {
-          final matchedGender = genderTypeList.firstWhere(
+            genderTypeList1.any((g) => g.id == genderIdFromProfile)) {
+          final matchedGender = genderTypeList1.firstWhere(
             (g) => g.id == genderIdFromProfile,
           );
-          selectGenderType.value = matchedGender;
+          selectGenderType1.value = matchedGender;
+          genderController.text = matchedGender.gender ?? '';
           AppLogger.logD("Selected Gender from API: ${matchedGender.gender}");
         }
       } else {
@@ -166,6 +182,7 @@ class UpdateHealthProfileController extends GetxController {
             (g) => g.id == weightUnitGet,
           );
           selectWeightUnit.value = matchedWeightUnit;
+          unitController.text = matchedWeightUnit.unit ?? '';
           AppLogger.logD(
             "Selected WeightUnit from API: ${matchedWeightUnit.unit}",
           );
@@ -227,6 +244,7 @@ class UpdateHealthProfileController extends GetxController {
             (g) => g.id == fitnessGoal,
           );
           selectFitnessGoalType.value = matchedFitnessGoal;
+          fitnessGoalControler.text = matchedFitnessGoal.goal ?? '';
           AppLogger.logD("Selected Goal from API: ${matchedFitnessGoal.goal}");
         }
 
@@ -265,6 +283,7 @@ class UpdateHealthProfileController extends GetxController {
             (g) => g.id == fitnessLevel,
           );
           selectFitnessLevelType.value = matchedFitnessLevel;
+          fitnessLevelController.text = matchedFitnessLevel.fitnessLevel ?? '';
           AppLogger.logD(
             "Selected Level from API: ${matchedFitnessLevel.fitnessLevel}",
           );
@@ -299,6 +318,7 @@ class UpdateHealthProfileController extends GetxController {
             (g) => g.id == profession,
           );
           selectProfessionType.value = matchedProfession;
+          professionController.text = matchedProfession.profession ?? '';
           AppLogger.logD(
             "Selected Level from API: ${matchedProfession.profession}",
           );
@@ -358,7 +378,7 @@ class UpdateHealthProfileController extends GetxController {
       return;
     }
     final Map<String, dynamic> rawData = {
-      "gender": selectGenderType.value?.id,
+      "gender": selectGenderType1.value?.id,
 
       "dob": dobController.text.trim(),
 
