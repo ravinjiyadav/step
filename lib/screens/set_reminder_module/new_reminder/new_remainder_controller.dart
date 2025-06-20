@@ -200,7 +200,7 @@ class NewReminderController extends GetxController {
   //******************************Repeat Reminder Api  */
   final GlobalKey repeatGlobalKey = GlobalKey();
   final TextEditingController repeatController = TextEditingController();
-  RxList<RepeatReminderList> repeatReminderList = <RepeatReminderList>[].obs; 
+  RxList<RepeatReminderList> repeatReminderList = <RepeatReminderList>[].obs;
   Rx<RepeatReminderList?> selectRepeatType = Rx<RepeatReminderList?>(null);
 
   getRepeatReminderListApi() async {

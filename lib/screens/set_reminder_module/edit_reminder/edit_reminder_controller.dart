@@ -331,6 +331,7 @@ class EditReminderController extends GetxController {
     if (days != "Custom") {
       selectedCustomDays.clear();
     }
+    selectDaysController.text = repeatSummary;
     update();
   }
 
