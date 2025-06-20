@@ -272,7 +272,7 @@ String? validateCustomTitle(value) {
   if (value.isEmpty) {
     return 'Please select custom title.';
   } else if (value.length > 100) {
-    return 'Title characters should be less than 100.';
+    return 'Title should be less than 100 characters.';
   }
 
   return null;
@@ -282,7 +282,7 @@ String? validateCustomMessage(value) {
   if (value.isEmpty) {
     return 'Please select custom message';
   } else if (value.length > 100) {
-    return 'Message characters should be less than 100.';
+    return 'Message should be less than 100 characters.';
   }
   return null;
 }
