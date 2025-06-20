@@ -106,7 +106,7 @@ class ReminderItem extends StatelessWidget {
       decoration: BoxDecoration(
         color: ColorUtility.color000000,
         borderRadius: BorderRadius.circular(8.sp),
-        border: Border.all(color: ColorUtility.colorF5F5F5.withAlpha(30)),
+        border: Border.all(color: ColorUtility.colorF5F5F5.withAlpha(50),width: 2.w),
       ),
       child: Column(
         children: [
@@ -118,8 +118,11 @@ class ReminderItem extends StatelessWidget {
                 padding: EdgeInsets.all(1.sp),
                 decoration: BoxDecoration(shape: BoxShape.circle),
                 child: cachedNetworkImageCustomLatest(
-                    item.isActive == true ?
-                  ApiEndPoint.imageBaseURLProfilePic + item.enabledIconUrl.toString() :ApiEndPoint.imageBaseURLProfilePic + item.disabledIconUrl.toString(),
+                  item.isActive == true
+                      ? ApiEndPoint.imageBaseURLProfilePic +
+                            item.enabledIconUrl.toString()
+                      : ApiEndPoint.imageBaseURLProfilePic +
+                            item.disabledIconUrl.toString(),
                 ),
               ),
               SizedBox(width: 10.w),
@@ -148,7 +151,7 @@ class ReminderItem extends StatelessWidget {
                     ),
                     SizedBox(height: 5.h),
                     Text(
-                     // "Repeat: [${controller.getDayNamesFromDynamic(item.daysValue).join(", ")}]",
+                      // "Repeat: [${controller.getDayNamesFromDynamic(item.daysValue).join(", ")}]",
                       "Days: ${controller.getDayName(item)}",
                       style: StyleUtility.soraRegularFFFFFTextStyle.copyWith(
                         fontSize: 12.sp,
