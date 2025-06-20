@@ -13,7 +13,6 @@ class CommonAlertDialog {
     String btnNameNo,
     VoidCallback onPressedYes, {
     String? title,
-    bool? loadingShow,
     isLoading,
   }) async {
     return await showDialog(
@@ -53,7 +52,6 @@ class CommonAlertDialog {
                   mainAxisAlignment: MainAxisAlignment.center,
                   children: [
                     CustomButton(
-                      isLoading: loadingShow == true ? isLoading : null,
                       buttonText: btnNameYes,
                       onTap: onPressedYes,
                       height: 32.h,
