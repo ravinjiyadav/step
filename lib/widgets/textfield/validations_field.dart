@@ -38,8 +38,9 @@ String? validateEmail(value) {
   if (domainName.length < 2) {
     return 'Invalid email'.tr;
   }
-  String middleName1 =
-      value.toString().substring(value.lastIndexOf("@") + 1); // gmail.com
+  String middleName1 = value.toString().substring(
+    value.lastIndexOf("@") + 1,
+  ); // gmail.com
 
   String middleName = middleName1.split('.').first;
 
@@ -89,7 +90,7 @@ String? validateQueryrequired(value) {
     return 'Description is required.'.tr;
   }
   return null;
-//  return restrictSpecialChar(value);
+  //  return restrictSpecialChar(value);
 }
 
 String? validaterequiredPass(value) {
@@ -152,6 +153,7 @@ String? validateWithdrawAmountrequired(value) {
   // }
   return restrictSpecialChar(value);
 }
+
 String? validateVestingAmountrequired(value) {
   if (value.isEmpty) {
     return 'Amount is required.';
@@ -230,45 +232,57 @@ String? validateLastName(value) {
   }
   return null;
 }
+
 String? validateReminder(value) {
   if (value.isEmpty) {
     return 'Please select a reminder type.';
   }
   return null;
 }
+
 String? validateMessageType(value) {
   if (value.isEmpty) {
     return 'Please enter a reminder message.';
   }
   return null;
 }
+
 String? validateDayType(value) {
   if (value.isEmpty) {
     return 'Please select at least one day.';
   }
   return null;
 }
+
 String? validateTime(value) {
   if (value.isEmpty) {
     return 'Please select a valid time for the reminder.';
   }
   return null;
 }
+
 String? validateRepeatReminder(value) {
   if (value.isEmpty) {
     return 'Please select frequency of reminders';
   }
   return null;
 }
+
 String? validateCustomTitle(value) {
   if (value.isEmpty) {
     return 'Please select custom title.';
+  } else if (value.length > 100) {
+    return 'Title characters should be less than 100.';
   }
+
   return null;
 }
+
 String? validateCustomMessage(value) {
   if (value.isEmpty) {
     return 'Please select custom message';
+  } else if (value.length > 100) {
+    return 'Message characters should be less than 100.';
   }
   return null;
 }
