@@ -13,7 +13,6 @@ import 'package:step_app/utilities/const_funtions.dart';
 import 'package:step_app/widgets/appbars/common_appbar.dart';
 import 'package:step_app/widgets/buttons/custom_button.dart';
 import 'package:step_app/widgets/footer_gif_widget.dart';
-import 'package:step_app/widgets/no_data_found.dart';
 import 'package:step_app/widgets/shimmer_effect_animation.dart';
 import 'package:step_app/widgets/textfield/blacktextfield.dart';
 import 'package:step_app/widgets/textfield/validations_field.dart';
@@ -186,6 +185,7 @@ class _NewReminderScreenState extends State<NewReminderScreen> {
                                 isEnable: false,
                                 title: 'Time',
                                 validators: validateTime,
+                                // prefixIcon: ,
                                 onTapTextField: () async {
                                   showCustomTimePicker(
                                     controller,
@@ -204,6 +204,10 @@ class _NewReminderScreenState extends State<NewReminderScreen> {
                                 isEnable: false,
                                 title: 'Days',
                                 validators: validateDayType,
+                                 prefixIcon: Icon(
+                                 Icons.calendar_today,
+                                  color: ColorUtility.colorFFFFF,
+                                ),
                                 onTapTextField: () async {
                                   await showDaysPopupMenu(
                                     context: context,

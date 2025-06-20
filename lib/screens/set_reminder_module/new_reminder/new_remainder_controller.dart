@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:step_app/logger/app_logger.dart';
 import 'package:step_app/networking/api_service.dart';
-import 'package:step_app/routes/app_routes.dart';
+import 'package:step_app/routes/route_name.dart';
 import 'package:step_app/screens/set_reminder_module/models/days_reminder_model.dart';
 import 'package:step_app/screens/set_reminder_module/models/reminder_message_list_model.dart';
 import 'package:step_app/screens/set_reminder_module/models/reminder_titles_model.dart';
@@ -14,7 +14,7 @@ class NewReminderController extends GetxController {
   RxBool isLoading = false.obs;
   RxBool isButtonLoading = false.obs;
   final GlobalKey<FormState> formKey = GlobalKey<FormState>();
-  final ReminderController controller = Get.put(ReminderController());
+  final ReminderController reminderController = Get.put(ReminderController());
   newReminderApis() {
     isLoading.value = true;
     getReminderTitleListApi();
@@ -192,13 +192,15 @@ class NewReminderController extends GetxController {
     if (days != "Custom") {
       selectedCustomDays.clear();
     }
+
+    selectDaysController.text = repeatSummary;
     update();
   }
 
   //******************************Repeat Reminder Api  */
   final GlobalKey repeatGlobalKey = GlobalKey();
   final TextEditingController repeatController = TextEditingController();
-  RxList<RepeatReminderList> repeatReminderList = <RepeatReminderList>[].obs;
+  RxList<RepeatReminderList> repeatReminderList = <RepeatReminderList>[].obs; 
   Rx<RepeatReminderList?> selectRepeatType = Rx<RepeatReminderList?>(null);
 
   getRepeatReminderListApi() async {
@@ -258,10 +260,7 @@ class NewReminderController extends GetxController {
       AppLogger.logD(" resresres Raw Data: $res");
       if (res["success"]) {
         AppNotifier.showSuccessSnackBar(message: res["msg"]);
-        // Routes.bottomBarScreen();
-        //  restData();
-        // controller.resetData();
-        Routes.bottomBarScreen();
+        Get.back(result: true); // this will return a result
       } else {
         AppLogger.logD(res["msg"]);
       }

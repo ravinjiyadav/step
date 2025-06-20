@@ -104,16 +104,16 @@ class _ReminderInnerScreenState extends State<ReminderInnerScreen> {
                             ),
                             SizedBox(height: 15.h),
                             Container(
-                              width: 120.w,
-                              height: 120.h,
-                              padding: EdgeInsets.all(20.sp),
+                              width: 150.w,
+                              height: 150.h,
+                              padding: EdgeInsets.all(5.sp),
                               decoration: BoxDecoration(
                                 shape: BoxShape.circle,
-                                color: Colors.white.withOpacity(0.1),
+                                // color: Colors.white.withOpacity(0.1),
                               ),
                               child: cachedNetworkImageCustomLatest(
                                 ApiEndPoint.imageBaseURLProfilePic +
-                                        reminder.iconUrl.toString() ,
+                                        reminder.imageUrl.toString() ,
                               ),
                             ),
                             SizedBox(height: 15.h),
