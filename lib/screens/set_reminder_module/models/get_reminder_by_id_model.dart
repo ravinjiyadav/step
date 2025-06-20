@@ -170,9 +170,9 @@ class GetReminderById {
   GetReminderById.fromJson(Map<String, dynamic> json) {
     id = json['id'];
     titleId = json['title_id'];
-    title = json['title'];
+    title = json['custom_title'];
     messageId = json['message_id'];
-    message = json['message'];
+    message = json['custom_message'];
     days = json['days'];
     selectedDays = json['selected_days'].cast<String>();
     iconUrl = json['icon_url'];
