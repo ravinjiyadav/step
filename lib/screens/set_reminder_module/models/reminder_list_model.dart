@@ -40,7 +40,8 @@ class AllReminderList {
   String? title;
   String? message;
   String? days;
-  String? iconUrl;
+  String? enabledIconUrl;
+  String? disabledIconUrl;
   String? time;
   int? repetitionMinutes;
   int? daysValue;
@@ -52,7 +53,6 @@ class AllReminderList {
       this.title,
       this.message,
       this.days,
-      this.iconUrl,
       this.time,
       this.repetitionMinutes,
       this.daysValue,
@@ -64,7 +64,8 @@ class AllReminderList {
     title = json['title'];
     message = json['message'];
     days = json['days'];
-    iconUrl = json['icon_url'];
+    enabledIconUrl = json['enabled_icon_url'];
+    disabledIconUrl = json['disabled_icon_url'];
     time = json['time'];
     repetitionMinutes = json['repetition_minutes'];
     daysValue = json['days_value'];
@@ -78,7 +79,8 @@ class AllReminderList {
     data['title'] = this.title;
     data['message'] = this.message;
     data['days'] = this.days;
-    data['icon_url'] = this.iconUrl;
+    data['enabled_icon_url'] = this.enabledIconUrl;
+    data['disabled_icon_url'] = this.disabledIconUrl;
     data['time'] = this.time;
     data['repetition_minutes'] = this.repetitionMinutes;
     data['days_value'] = this.daysValue;

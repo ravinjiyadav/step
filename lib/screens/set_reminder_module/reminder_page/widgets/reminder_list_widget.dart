@@ -118,7 +118,8 @@ class ReminderItem extends StatelessWidget {
                 padding: EdgeInsets.all(1.sp),
                 decoration: BoxDecoration(shape: BoxShape.circle),
                 child: cachedNetworkImageCustomLatest(
-                  ApiEndPoint.imageBaseURLProfilePic + item.iconUrl.toString(),
+                    item.isActive == true ?
+                  ApiEndPoint.imageBaseURLProfilePic + item.enabledIconUrl.toString() :ApiEndPoint.imageBaseURLProfilePic + item.disabledIconUrl.toString(),
                 ),
               ),
               SizedBox(width: 10.w),
