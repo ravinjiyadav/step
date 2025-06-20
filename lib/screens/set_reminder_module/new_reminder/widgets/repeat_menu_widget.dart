@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:step_app/screens/set_reminder_module/models/repeat_reminder_model.dart';
 import 'package:step_app/utilities/color_utility.dart';
+import 'package:step_app/utilities/image_utility.dart';
 import 'package:step_app/utilities/style_utility.dart';
 
 Future<RepeatReminderList?> showRepeatReminderList({
@@ -36,7 +37,7 @@ Future<RepeatReminderList?> showRepeatReminderList({
                 SizedBox(
                   height: 25.h,
                   width: 25.w,
-                  child: Icon(Icons.alarm, color: ColorUtility.colorFFFFF),
+                  child: Image.asset(ImageUtility.repeatIcon),
                 ),
                 SizedBox(width: 8),
                 Text(

@@ -146,4 +146,7 @@ class ImageUtility {
   static const String personalProfileIcon = 'assets/icons/personal_profile_icon.png';
   static const String waterIcon = 'assets/icons/water_icon.png';
   static const String reminderIcon = 'assets/icons/reminder_icon.png';
+  static const String timeIcon = 'assets/icons/time_icon.png';
+  static const String repeatIcon = 'assets/icons/repeat_icon.png';
+  static const String dayIcon = 'assets/icons/day_icon.png';
 }

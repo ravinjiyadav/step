@@ -3,6 +3,7 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
 import 'package:step_app/networking/api_end_point.dart';
 import 'package:step_app/routes/app_routes.dart';
+import 'package:step_app/routes/route_name.dart';
 import 'package:step_app/screens/set_reminder_module/models/reminder_list_model.dart';
 import 'package:step_app/screens/set_reminder_module/reminder_page/reminder_controller.dart';
 import 'package:step_app/utilities/app_strings.dart';
@@ -85,6 +86,18 @@ class ReminderItem extends StatelessWidget {
   final AllReminderList item;
   final ReminderController controller = Get.find();
   ReminderItem({super.key, required this.item});
+
+  Future<void> navigateToEditReminder(id) async {
+    var result = await Get.toNamed(
+      RouteName.editReminderScreen,
+      arguments: {"id": id},
+    );
+
+    if (result == true) {
+      controller.getReminderListApi(isLoadMore: false); // refresh after add
+    }
+  }
+
   @override
   Widget build(BuildContext context) {
     return Container(
@@ -105,8 +118,7 @@ class ReminderItem extends StatelessWidget {
                 padding: EdgeInsets.all(1.sp),
                 decoration: BoxDecoration(shape: BoxShape.circle),
                 child: cachedNetworkImageCustomLatest(
-                  ApiEndPoint.imageBaseURLProfilePic +
-                      item.iconUrl.toString(),
+                  ApiEndPoint.imageBaseURLProfilePic + item.iconUrl.toString(),
                 ),
               ),
               SizedBox(width: 10.w),
@@ -159,7 +171,9 @@ class ReminderItem extends StatelessWidget {
               Row(
                 children: [
                   InkWell(
-                    onTap: () => Routes.editReminderScreen(item.id ?? 0),
+                    onTap: () async {
+                      navigateToEditReminder(item.id ?? 0);
+                    },
                     child: Row(
                       children: [
                         Icon(
@@ -202,7 +216,7 @@ class ReminderItem extends StatelessWidget {
                   ),
                 ],
               ),
-    
+
               CustomToggleSwitch(
                 value: item.isActive ?? false,
                 onChanged: (val) {
