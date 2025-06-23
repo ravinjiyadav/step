@@ -35,48 +35,45 @@ Future<ReminderTitlesList?> showReminderTitleListMenu({
     items: [
       PopupMenuItem<ReminderTitlesList>(
         enabled: false,
-        child: SizedBox(
-          height: 250, // Fixed scrollable height
-          child: SingleChildScrollView(
-            child: Column(
-              children: items.map((item) {
-                return InkWell(
-                  onTap: () {
-                    Navigator.of(context).pop(item); // Return selected item
-                    selected = item;
-                  },
-                  child: Padding(
-                    padding: const EdgeInsets.symmetric(vertical: 6.0),
-                    child: Column(
-                      children: [
-                        Row(
-                          children: [
-                            SizedBox(
-                              height: 25.h,
-                              width: 25.w,
-                              child: cachedNetworkImageCustomLatest(
-                                ApiEndPoint.imageBaseURLProfilePic +
-                                    item.iconUrl.toString(),
-                              ),
+        child: SingleChildScrollView(
+          child: Column(
+            children: items.map((item) {
+              return InkWell(
+                onTap: () {
+                  Navigator.of(context).pop(item); // Return selected item
+                  selected = item;
+                },
+                child: Padding(
+                  padding: const EdgeInsets.symmetric(vertical: 6.0),
+                  child: Column(
+                    children: [
+                      Row(
+                        children: [
+                          SizedBox(
+                            height: 25.h,
+                            width: 25.w,
+                            child: cachedNetworkImageCustomLatest(
+                              ApiEndPoint.imageBaseURLProfilePic +
+                                  item.iconUrl.toString(),
                             ),
-                            SizedBox(width: 8),
-                            Text(
-                              item.title ?? '',
-                              style: StyleUtility.soraNormalFFFFFTextStyle,
-                            ),
-                          ],
-                        ),
-                        SizedBox(height: 5.h),
-                        Divider(
-                          color: ColorUtility.colorFFFFF.withAlpha(20),
-                          thickness: 0.5,
-                        ),
-                      ],
-                    ),
+                          ),
+                          SizedBox(width: 8),
+                          Text(
+                            item.title ?? '',
+                            style: StyleUtility.soraNormalFFFFFTextStyle,
+                          ),
+                        ],
+                      ),
+                      SizedBox(height: 5.h),
+                      Divider(
+                        color: ColorUtility.colorFFFFF.withAlpha(20),
+                        thickness: 0.5,
+                      ),
+                    ],
                   ),
-                );
-              }).toList(),
-            ),
+                ),
+              );
+            }).toList(),
           ),
         ),
       ),

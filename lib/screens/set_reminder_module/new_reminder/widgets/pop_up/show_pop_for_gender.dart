@@ -166,36 +166,33 @@ Future<ProfessionList?> showPopMenuFoProfession({
     items: [
       PopupMenuItem<ProfessionList>(
         enabled: false,
-        child: SizedBox(
-          height: 300.h, // Set height to allow scrolling inside
-          child: SingleChildScrollView(
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: items.map((item) {
-                return InkWell(
-                  onTap: () {
-                    Navigator.of(context).pop(item); // Return selected item
-                    selected = item;
-                  },
-                  child: Padding(
-                    padding: const EdgeInsets.symmetric(vertical: 8.0),
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        Text(
-                          item.profession ?? '',
-                          style: StyleUtility.soraNormalFFFFFTextStyle,
-                        ),
-                        Divider(
-                          color: ColorUtility.colorFFFFF.withAlpha(20),
-                          thickness: 0.5,
-                        ),
-                      ],
-                    ),
+        child: SingleChildScrollView(
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: items.map((item) {
+              return InkWell(
+                onTap: () {
+                  Navigator.of(context).pop(item); // Return selected item
+                  selected = item;
+                },
+                child: Padding(
+                  padding: const EdgeInsets.symmetric(vertical: 8.0),
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Text(
+                        item.profession ?? '',
+                        style: StyleUtility.soraNormalFFFFFTextStyle,
+                      ),
+                      Divider(
+                        color: ColorUtility.colorFFFFF.withAlpha(20),
+                        thickness: 0.5,
+                      ),
+                    ],
                   ),
-                );
-              }).toList(),
-            ),
+                ),
+              );
+            }).toList(),
           ),
         ),
       ),
@@ -229,41 +226,38 @@ Future<FitnessLevelList?> showPopMenuForFitnessLevel({
     constraints: BoxConstraints(
       minWidth: size.width,
       maxWidth: size.width,
-      maxHeight: 300, // Enable internal scroll
+      maxHeight:200, // Enable internal scroll
     ),
     items: [
       PopupMenuItem<FitnessLevelList>(
         enabled: false,
-        child: SizedBox(
-          height: 250, // Scrollable height
-          child: SingleChildScrollView(
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: items.map((item) {
-                return InkWell(
-                  onTap: () {
-                    Navigator.of(context).pop(item); // Return selected item
-                    selected = item;
-                  },
-                  child: Padding(
-                    padding: const EdgeInsets.symmetric(vertical: 8.0),
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        Text(
-                          item.fitnessLevel ?? '',
-                          style: StyleUtility.soraNormalFFFFFTextStyle,
-                        ),
-                        Divider(
-                          color: ColorUtility.colorFFFFF.withAlpha(20),
-                          thickness: 0.5,
-                        ),
-                      ],
-                    ),
+        child: SingleChildScrollView(
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: items.map((item) {
+              return InkWell(
+                onTap: () {
+                  Navigator.of(context).pop(item); // Return selected item
+                  selected = item;
+                },
+                child: Padding(
+                  padding: const EdgeInsets.symmetric(vertical: 8.0),
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Text(
+                        item.fitnessLevel ?? '',
+                        style: StyleUtility.soraNormalFFFFFTextStyle,
+                      ),
+                      Divider(
+                        color: ColorUtility.colorFFFFF.withAlpha(20),
+                        thickness: 0.5,
+                      ),
+                    ],
                   ),
-                );
-              }).toList(),
-            ),
+                ),
+              );
+            }).toList(),
           ),
         ),
       ),
@@ -297,13 +291,13 @@ Future<FitnessGoalList?> showPopMenuForFitnessGoal({
     constraints: BoxConstraints(
       minWidth: size.width,
       maxWidth: size.width,
-      maxHeight: 300, // Limit height to allow scroll
+      maxHeight: 150, // Limit height to allow scroll
     ),
     items: [
       PopupMenuItem<FitnessGoalList>(
         enabled: false,
         child: SizedBox(
-          height: 250, // Fixed height for scroll view
+          height: 170.h, // Fixed height for scroll view
           child: SingleChildScrollView(
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,

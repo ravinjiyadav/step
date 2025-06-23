@@ -72,41 +72,38 @@ Future<ReminderMessageList?> showPopMenuForReminderMessage({
     constraints: BoxConstraints(
       minWidth: size.width,
       maxWidth: size.width,
-      maxHeight: 300, // Scrollable height
+      maxHeight: 400, // Scrollable height
     ),
     items: [
       PopupMenuItem<ReminderMessageList>(
         enabled: false,
-        child: SizedBox(
-          height: 250,
-          child: SingleChildScrollView(
-            child: Column(
-              children: items.map((item) {
-                return InkWell(
-                  onTap: () {
-                    Navigator.of(context).pop(item);
-                    selected = item;
-                  },
-                  child: Padding(
-                    padding: const EdgeInsets.symmetric(vertical: 6.0),
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        Text(
-                          item.message ?? '',
-                          style: StyleUtility.soraNormalFFFFFTextStyle,
-                        ),
-                        SizedBox(height: 5.h),
-                        Divider(
-                          color: ColorUtility.colorFFFFF.withAlpha(20),
-                          thickness: 0.5,
-                        ),
-                      ],
-                    ),
+        child: SingleChildScrollView(
+          child: Column(
+            children: items.map((item) {
+              return InkWell(
+                onTap: () {
+                  Navigator.of(context).pop(item);
+                  selected = item;
+                },
+                child: Padding(
+                  padding: const EdgeInsets.symmetric(vertical: 6.0),
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Text(
+                        item.message ?? '',
+                        style: StyleUtility.soraNormalFFFFFTextStyle,
+                      ),
+                      SizedBox(height: 5.h),
+                      Divider(
+                        color: ColorUtility.colorFFFFF.withAlpha(20),
+                        thickness: 0.5,
+                      ),
+                    ],
                   ),
-                );
-              }).toList(),
-            ),
+                ),
+              );
+            }).toList(),
           ),
         ),
       ),
