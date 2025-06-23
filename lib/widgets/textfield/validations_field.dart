@@ -263,7 +263,7 @@ String? validateTime(value) {
 
 String? validateRepeatReminder(value) {
   if (value.isEmpty) {
-    return 'Please select frequency of reminders';
+    return 'Please select Frequency of Reminders.';
   }
   return null;
 }
