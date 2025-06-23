@@ -7,22 +7,24 @@ class ActivitiesController extends GetxController {
   RxBool isLoading = false.obs;
   RxBool isLoadingScreenShot = false.obs;
   Rx<ActivityTab> tabSelected = ActivityTab.week.obs;
+  Rx<ActivityStepAndHealthTab> tabActivitySelected =
+      ActivityStepAndHealthTab.step.obs;
 
   refreshPage() async {
     await getActivityWeekMonthlyApi();
   }
 
-/////current year
+  /////current year
   DateTime currentYear = DateTime.now();
 
-/////current week of the year Function
+  /////current week of the year Function
   int getCurrentWeekOfYear(DateTime date) {
     DateTime firstDayOfYear = DateTime(date.year, 1, 1);
     int daysDifference = date.difference(firstDayOfYear).inDays;
     return (daysDifference / 7).ceil();
   }
 
-/////current week of the year gett
+  /////current week of the year gett
 
   int get weekOfYear => getCurrentWeekOfYear(DateTime.now());
 
@@ -32,21 +34,30 @@ class ActivitiesController extends GetxController {
     await getActivityWeekMonthlyApi();
   }
 
+  Future<void> onClickActivityTab(
+    ActivityStepAndHealthTab activityTabValueStepHealth,
+  ) async {
+    tabActivitySelected.value = activityTabValueStepHealth;
+  }
+
   Rx<ActivityWeekMonthStaticModel> activityWeekMonthModel =
       ActivityWeekMonthStaticModel().obs;
 
   Future<void> getActivityWeekMonthlyApi() async {
     isLoading.value = true;
 
-    final Map res =
-        await ApiService.userweeklyMonthlystatistics(tabSelected.value);
+    final Map res = await ApiService.userweeklyMonthlystatistics(
+      tabSelected.value,
+    );
 
     ActivityWeekMonthStaticModel activityWeekMonthModel =
         ActivityWeekMonthStaticModel();
 
     if (res["success"]) {
       activityWeekMonthModel = ActivityWeekMonthStaticModel.fromMap(
-          res["data"] ?? {}, tabSelected.value);
+        res["data"] ?? {},
+        tabSelected.value,
+      );
     }
 
     this.activityWeekMonthModel.value = activityWeekMonthModel;
