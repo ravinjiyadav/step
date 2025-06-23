@@ -146,31 +146,3 @@ Widget _buildRadioOption(
   );
 }
 
-// Widget _buildRadioOption(
-//   NewReminderController controller,
-//   String title,
-//   String value,
-// ) {
-//   return GestureDetector(
-//     onTap: () {
-//       controller.setDefaultSelected(value);
-//     },
-//     child: Container(
-//       color: Colors.transparent,
-
-//       child: Row(
-//         children: [
-//           Radio<String>(
-//             value: value,
-//             groupValue: controller.selectedDefaultDays,
-//             onChanged: (val) {
-//               controller.setDefaultSelected(val);
-//             },
-//             activeColor: Colors.white,
-//           ),
-//           Text(title, style: TextStyle(color: Colors.white, fontSize: 16)),
-//         ],
-//       ),
-//     ),
-//   );
-// }
