@@ -12,6 +12,7 @@ import 'package:step_app/widgets/appbars/common_appbar.dart';
 import 'package:step_app/widgets/buttons/custom_button.dart';
 import 'package:step_app/widgets/custom_drop_down_field.dart';
 import 'package:step_app/widgets/footer_gif_widget.dart';
+import 'package:step_app/widgets/shimmer_effect_animation.dart';
 import 'package:step_app/widgets/textfield/blacktextfield.dart';
 import 'update_health_profile_controller.dart';
 
@@ -107,7 +108,7 @@ class _UpdateHealthProfileScreenState extends State<UpdateHealthProfileScreen> {
               /// Main scrollable content
               Obx(
                 () => controller.isLoading.value
-                    ? Center(child: CircularProgressIndicator())
+                    ? ShimmerEffectWithListView()
                     : SingleChildScrollView(
                         padding: EdgeInsets.all(16.sp),
                         child: Column(

@@ -103,7 +103,7 @@ class UpdateHealthProfileController extends GetxController {
   Rx<HealthProfileData> getHealthProfileData = HealthProfileData().obs;
 
   Future<void> getHealthProfileDataApi() async {
-    isLoading.value = true;
+    // isLoading.value = true;
     final Map res = await ApiService.getHealthProfileAPi();
     HealthProfileData getHealthProfileData = HealthProfileData();
     if (res["success"]) {
@@ -115,7 +115,7 @@ class UpdateHealthProfileController extends GetxController {
     healthDataIntialize();
     update();
 
-    isLoading.value = false;
+    // isLoading.value = false;
   }
 
   //////////////Gender Api /////////////////////////////////////////

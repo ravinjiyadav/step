@@ -2,7 +2,6 @@ import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
 import 'package:step_app/networking/api_end_point.dart';
-import 'package:step_app/routes/app_routes.dart';
 import 'package:step_app/routes/route_name.dart';
 import 'package:step_app/screens/set_reminder_module/models/reminder_list_model.dart';
 import 'package:step_app/screens/set_reminder_module/reminder_page/reminder_controller.dart';
@@ -106,7 +105,10 @@ class ReminderItem extends StatelessWidget {
       decoration: BoxDecoration(
         color: ColorUtility.color000000,
         borderRadius: BorderRadius.circular(8.sp),
-        border: Border.all(color: ColorUtility.colorF5F5F5.withAlpha(50),width: 2.w),
+        border: Border.all(
+          color: ColorUtility.colorF5F5F5.withAlpha(50),
+          width: 2.w,
+        ),
       ),
       child: Column(
         children: [
