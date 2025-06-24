@@ -210,7 +210,7 @@ class _NewReminderScreenState extends State<NewReminderScreen> {
                                                   controller: controller
                                                       .otherMessageController,
                                                   hintText:
-                                                      ' Enter your custom message',
+                                                      'Enter your custom message',
                                                   title:
                                                       'Enter your custom message',
                                                 ),

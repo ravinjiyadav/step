@@ -35,7 +35,7 @@ class _InitialSplashScreenState extends State<InitialSplashScreen> {
 
   void _navigateToNext() {
     _controller.dispose();
-    Routes.splashScreen(); // or your actual dashboard/home screen
+    Routes.splashScreen(); 
   }
 
   @override
@@ -63,7 +63,7 @@ class _InitialSplashScreenState extends State<InitialSplashScreen> {
                   child: VideoPlayer(_controller),
                 ),
               )
-            : const Center(child: CircularProgressIndicator()),
+            : const Center(child: SizedBox()),
       ),
     );
   }
