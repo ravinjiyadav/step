@@ -1565,6 +1565,14 @@ packages:
       url: "https://pub.dev"
     source: hosted
     version: "1.10.1"
+  speedometer_chart:
+    dependency: "direct main"
+    description:
+      name: speedometer_chart
+      sha256: d433a48431c4ed45df04a3328628c93b2d39dac2b2eb0dacc0ee647206ed9595
+      url: "https://pub.dev"
+    source: hosted
+    version: "1.0.8"
   sprintf:
     dependency: transitive
     description:
@@ -1653,6 +1661,22 @@ packages:
       url: "https://pub.dev"
     source: hosted
     version: "1.4.1"
+  syncfusion_flutter_core:
+    dependency: transitive
+    description:
+      name: syncfusion_flutter_core
+      sha256: bee87cdfe527b31705190162e3bd27bf468d591ae7c68182244bdfd94e21f737
+      url: "https://pub.dev"
+    source: hosted
+    version: "29.2.11"
+  syncfusion_flutter_gauges:
+    dependency: "direct main"
+    description:
+      name: syncfusion_flutter_gauges
+      sha256: "80d0d1a7dbf99272f6e181df9cd7567b6bff143bc010de0dcfde1410e6a62a20"
+      url: "https://pub.dev"
+    source: hosted
+    version: "29.2.11"
   synchronized:
     dependency: transitive
     description:

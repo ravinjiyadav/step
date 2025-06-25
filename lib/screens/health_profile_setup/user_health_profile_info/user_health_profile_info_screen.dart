@@ -3,11 +3,8 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
-import 'package:step_app/logger/app_logger.dart';
 import 'package:step_app/routes/app_routes.dart';
 import 'package:step_app/screens/health_profile_setup/user_health_profile_info/user_health_profile_info_controller.dart';
-import 'package:step_app/screens/health_profile_setup/health_profile_model/gender_health_profile_model.dart';
-import 'package:step_app/screens/health_profile_setup/health_profile_model/weight_units_model.dart';
 import 'package:step_app/screens/health_profile_setup/widgets/progress_bar_widget.dart';
 import 'package:step_app/screens/set_reminder_module/new_reminder/widgets/pop_up/show_pop_for_gender.dart';
 import 'package:step_app/utilities/app_notifier.dart';
@@ -16,7 +13,6 @@ import 'package:step_app/utilities/style_utility.dart';
 import 'package:step_app/utilities/text_size_utility.dart';
 import 'package:step_app/widgets/appbars/common_appbar.dart';
 import 'package:step_app/widgets/buttons/custom_button.dart';
-import 'package:step_app/widgets/custom_drop_down_field.dart';
 import 'package:step_app/widgets/footer_gif_widget.dart';
 import 'package:step_app/widgets/no_data_found.dart';
 import 'package:step_app/widgets/textfield/blacktextfield.dart';
@@ -131,28 +127,8 @@ class _HealthProfileScreenState extends State<UserHealthProfileInfoScreen> {
                               titleText: 'Your Health Profile',
                             ),
                             SizedBox(height: 24.h),
-                            // CustomDropDownField(
-                            //   labelShow: true,
-                            //   label: 'Gender',
-                            //   hintText: 'Select Gender',
-                            //   value: controller.selectGenderType,
-                            //   onChanged: (newValue) {
-                            //     controller.selectGenderType.value = newValue;
-                            //     AppLogger.logD(
-                            //       'Selected gender: ${newValue.gender}',
-                            //     );
-                            //   },
-                            //   items: controller.genderTypeList
-                            //       .map(
-                            //         (GenderData value) =>
-                            //             DropdownMenuItem<GenderData>(
-                            //               value: value,
-                            //               child: Text(value.gender ?? ''),
-                            //             ),
-                            //       )
-                            //       .toList(),
-                            // ),
-                             BlacktextField(
+
+                            BlacktextField(
                               key: controller.genderTypeGlobalKey,
                               controller: controller.genderController,
                               isAstricShow: false,
@@ -176,36 +152,9 @@ class _HealthProfileScreenState extends State<UserHealthProfileInfoScreen> {
                                       .gender
                                       .toString();
                                 }
-                                // final selected =
-                                //     await showCustomPopup<GenderData>(
-                                //       context: context,
-                                //       key: controller.genderTypeGlobalKey,
-                                //       items: controller.genderTypeList,
-                                //       itemBuilder: (item) => Column(
-                                //         children: [
-                                //           Text(
-                                //             item.gender ?? '',
-                                //             style: StyleUtility
-                                //                 .soraNormalFFFFFTextStyle,
-                                //           ),
-                                //           SizedBox(height: 5.h),
-                                //           Divider(
-                                //             color: ColorUtility.colorFFFFF
-                                //                 .withAlpha(20),
-                                //             thickness: 0.5,
-                                //           ),
-                                //         ],
-                                //       ),
-                                //     );
-
-                                // if (selected != null) {
-                                //   controller.selectGenderType.value = selected;
-                                //   controller.genderController.text =
-                                //       selected.gender ?? '';
-                                // }
                               },
                             ),
-                            
+
                             SizedBox(height: 20.h),
                             BlacktextField(
                               title: "Date of Birth",
@@ -246,8 +195,7 @@ class _HealthProfileScreenState extends State<UserHealthProfileInfoScreen> {
                                 SizedBox(width: 20.w),
                                 SizedBox(
                                   width: 125.w,
-                                  child:
-                                  BlacktextField(
+                                  child: BlacktextField(
                                     readonly: true,
                                     key: controller.unitTypeGlobalKey,
                                     isEnable: false,
@@ -269,6 +217,7 @@ class _HealthProfileScreenState extends State<UserHealthProfileInfoScreen> {
                                     controller: controller.unitController,
                                     hintText: "Select Unit",
                                   ),
+
                                   //  CustomDropDownField(
                                   //   value: controller.selectWeightUnit,
                                   //   label: 'Unit',
@@ -294,7 +243,6 @@ class _HealthProfileScreenState extends State<UserHealthProfileInfoScreen> {
                                   //       )
                                   //       .toList(),
                                   // ),
-                              
                                 ),
                               ],
                             ),

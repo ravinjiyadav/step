@@ -2,7 +2,6 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:step_app/logger/app_logger.dart';
 import 'package:step_app/networking/api_service.dart';
-import 'package:step_app/routes/route_name.dart';
 import 'package:step_app/screens/set_reminder_module/models/days_reminder_model.dart';
 import 'package:step_app/screens/set_reminder_module/models/reminder_message_list_model.dart';
 import 'package:step_app/screens/set_reminder_module/models/reminder_titles_model.dart';

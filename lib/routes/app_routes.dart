@@ -1,5 +1,6 @@
 // ignore_for_file: prefer_const_constructors
 import 'package:get/get.dart';
+import 'package:step_app/bindings/bmi_bmr_detail_bindings.dart';
 import 'package:step_app/bindings/bottom_nav_bar_binding.dart';
 import 'package:step_app/bindings/business_expiry_bindings.dart';
 import 'package:step_app/bindings/chat_bindings.dart';
@@ -45,6 +46,7 @@ import 'package:step_app/screens/auth/signup/screens/signup_mobile_otp_screen.da
 import 'package:step_app/screens/auth/signup/screens/signup_mobile_screen.dart';
 import 'package:step_app/screens/auth/splash/initial_splash_screen.dart';
 import 'package:step_app/screens/auth/warning_screen/warning_message_screen.dart';
+import 'package:step_app/screens/bottomNavigation/activities/bmi__bmr_detail/bmi_bmr_detail_screen.dart';
 import 'package:step_app/screens/bottomNavigation/bottom_navigation.dart';
 import 'package:step_app/screens/bottomNavigation/nft_box_detail/nft_box_detail_screen.dart';
 import 'package:step_app/screens/bottomNavigation/nft_box_history/nft_box_history_screen.dart';
@@ -504,7 +506,7 @@ class Routes {
       name: RouteName.reminderInnerScreen,
       page: () => ReminderInnerScreen(),
       popGesture: true,
-      binding:  ReminderInnerScreenBindings(),
+      binding: ReminderInnerScreenBindings(),
     ),
     GetPage(
       name: RouteName.newReminderScreen,
@@ -517,6 +519,12 @@ class Routes {
       page: () => EditReminderScreen(),
       popGesture: true,
       binding: EditReminderBindings(),
+    ),
+    GetPage(
+      name: RouteName.bmiBmrDetailScreen,
+      page: () => BMIBMRDetailScreen(),
+      popGesture: true,
+      binding: BmiBmrDetailBindings(),
     ),
   ];
 
@@ -832,6 +840,14 @@ class Routes {
     return await Get.toNamed(
       RouteName.editReminderScreen,
       arguments: {"id": id},
+    );
+  }
+
+  ///bmiBmrDetailScreen
+  static Future<void> bmiBmrDetailScreen() async {
+    return await Get.toNamed(
+      RouteName.bmiBmrDetailScreen,
+      // arguments: {"id": id},
     );
   }
 }

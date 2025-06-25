@@ -3,7 +3,6 @@ import 'package:get/get.dart';
 import 'package:step_app/logger/app_logger.dart';
 import 'package:step_app/networking/api_service.dart';
 import 'package:step_app/screens/set_reminder_module/models/reminder_list_model.dart';
-import 'package:step_app/utilities/app_notifier.dart';
 
 class ReminderController extends GetxController {
   RxBool isLoading = false.obs;
@@ -15,40 +14,6 @@ class ReminderController extends GetxController {
   int limit = 10;
   RxBool hasMore = true.obs;
   RxBool isFetchingMore = false.obs;
-
-  // @override
-  // void onInit() {
-  //   super.onInit();
-  //   getReminderListApi();
-  //   scrollController.addListener(() {
-  //     if (scrollController.position.pixels >=
-  //             scrollController.position.maxScrollExtent - 200 &&
-  //         hasMore.value &&
-  //         !isFetchingMore.value) {
-  //       getReminderListApi(isLoadMore: true);
-  //     }
-  //   });
-  // }
-  // @override
-  // void onInit() {
-  //   super.onInit();
-
-  //   // 🔁 Always reset when initialized
-  //   allReminderList.value = [];
-  //   page = 1;
-  //   hasMore.value = true;
-
-  //   getReminderListApi();
-
-  //   scrollController.addListener(() {
-  //     if (scrollController.position.pixels >=
-  //             scrollController.position.maxScrollExtent - 200 &&
-  //         hasMore.value &&
-  //         !isFetchingMore.value) {
-  //       getReminderListApi(isLoadMore: true);
-  //     }
-  //   });
-  // }
 
   @override
   void onClose() {

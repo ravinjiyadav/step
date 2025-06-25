@@ -7,7 +7,6 @@ import 'package:step_app/screens/health_profile_setup/widgets/progress_bar_widge
 import 'package:step_app/screens/set_reminder_module/new_reminder/widgets/pop_up/show_pop_for_gender.dart';
 import 'package:step_app/widgets/appbars/common_appbar.dart';
 import 'package:step_app/widgets/buttons/custom_button.dart';
-import 'package:step_app/widgets/custom_drop_down_field.dart';
 import 'package:step_app/widgets/footer_gif_widget.dart';
 import 'package:step_app/widgets/no_data_found.dart';
 import 'package:step_app/widgets/textfield/blacktextfield.dart';
@@ -65,69 +64,6 @@ class _LifestyleGoalsScreenScreenState
                           Expanded(
                             child: Column(
                               children: [
-                                // CustomDropDownField(
-                                //   labelShow: true,
-                                //   label: 'Profession',
-                                //   hintText: 'Select Profession',
-                                //   value: controller.selectProfessionType,
-                                //   onChanged: (newValue) {
-                                //     controller.selectProfessionType.value =
-                                //         newValue!;
-                                //     // controller.fitnessGoals.forEach((goal) {
-                                //     //   AppLogger.logD('Selected goal: $goal');
-                                //     // });
-                                //   },
-                                //   items: controller.professionList
-                                //       .map(
-                                //         (value) => DropdownMenuItem(
-                                //           value: value,
-                                //           child: Text(value.profession ?? ''),
-                                //         ),
-                                //       )
-                                //       .toList(),
-                                // ),
-                                // SizedBox(height: 20.h),
-
-                                // CustomDropDownField(
-                                //   labelShow: true,
-                                //   label: 'Fitness Level',
-                                //   hintText: 'Select Fitness Level',
-                                //   value: controller.selectFitnessLevelType,
-                                //   onChanged: (newValue) {
-                                //     controller.selectFitnessLevelType.value =
-                                //         newValue!;
-                                //   },
-                                //   items: controller.fitnessLevelList
-                                //       .map(
-                                //         (value) => DropdownMenuItem(
-                                //           enabled: true,
-
-                                //           value: value,
-                                //           child: Text(value.fitnessLevel ?? ''),
-                                //         ),
-                                //       )
-                                //       .toList(),
-                                // ),
-                                // SizedBox(height: 20.h),
-
-                                // CustomDropDownField(
-                                //   labelShow: true,
-                                //   label: 'Fitness Goal',
-                                //   hintText: 'Select Fitness Goal',
-                                //   value: controller.selectFitnessGoalType,
-                                //   onChanged: (newValue) {
-                                //     controller.selectFitnessGoalType.value =
-                                //         newValue!;
-                                //   },
-                                //   items: controller.fitnessGoalList
-                                //       .map(
-                                //         (value) => DropdownMenuItem(
-                                //           value: value,
-                                //           child: Text(value.goal ?? ''),
-                                //         ),
-                                //       )
-                                //       .toList(),
-                                // ),
                                 BlacktextField(
                                   readonly: true,
                                   key: controller.professionTypeGlobalKey,
@@ -157,24 +93,6 @@ class _LifestyleGoalsScreenScreenState
                                 ),
                                 SizedBox(height: 20.h),
 
-                                // CustomDropDownField(
-                                //   labelShow: true,
-                                //   label: 'Fitness Goal',
-                                //   hintText: 'Select Fitness Goal',
-                                //   value: controller.selectFitnessGoalType,
-                                //   onChanged: (newValue) {
-                                //     controller.selectFitnessGoalType.value =
-                                //         newValue!;
-                                //   },
-                                //   items: controller.fitnessGoalList
-                                //       .map(
-                                //         (value) => DropdownMenuItem(
-                                //           value: value,
-                                //           child: Text(value.goal ?? ''),
-                                //         ),
-                                //       )
-                                //       .toList(),
-                                // ),
                                 BlacktextField(
                                   readonly: true,
                                   key: controller.fitnessLevelKey,

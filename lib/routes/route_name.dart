@@ -97,4 +97,8 @@ class RouteName {
   static const String reminderInnerScreen = "/ReminderInnerScreen";
   static const String newReminderScreen = "/NewReminderScreen";
   static const String editReminderScreen = "/EditReminderScreen";
+
+  ///BMI BMR 
+  static const String bmiBmrDetailScreen = "/bmiBmrDetailScreen";
+  
 }
