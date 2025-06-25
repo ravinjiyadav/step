@@ -3,6 +3,7 @@ class ImageUtility {
   static const String splashBgImage = 'assets/images/splash_bg_image.png';
   static const String splashImage = 'assets/images/splash_image.png';
   static const String splashGif = 'assets/images/splash_gif.gif';
+  static const String logoGif = 'assets/images/logo_gif.gif';
   static const String logo = 'assets/images/logo.png';
   static const String stepMintTextImage =
       'assets/images/step_mint_text_image.png';
@@ -120,6 +121,10 @@ class ImageUtility {
       'assets/images/stay_healthy_image.png';
   static String noReminderImage =
       'assets/images/no_reminder_image.png';
+  static String nftBoxVideoAnimation =
+      'assets/images/nft_animation_video.mp4';
+  static String stepmintLogoVideoAnimation =
+      'assets/images/stepmint_logo_video.mp4';
 
 
 

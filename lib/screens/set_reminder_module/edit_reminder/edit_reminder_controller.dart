@@ -377,7 +377,7 @@ class EditReminderController extends GetxController {
         // selectMessageType.value?.id ?? 0,
         // 1, //1 to 17
         "custom_title": selectReminderType.value?.id == 1
-            ? otherMessageController.text
+            ? messageController.text
             : null,
         // "Other", // null or empty only if title_id is not 1
         "custom_message":

@@ -82,6 +82,21 @@ class _EditReminderScreenState extends State<EditReminderScreen> {
                                                   controller.reminderTitleList,
                                             );
                                         controller.messageController.text = '';
+                                          if (controller
+                                            .messageController
+                                            .text
+                                            .isEmpty) {
+                                          controller
+                                                  .isOtherTitleSelected
+                                                  .value =
+                                              false;
+                                          controller
+                                                  .isOtherMessageSelected
+                                                  .value =
+                                              false;
+                                          controller.otherMessageController
+                                              .clear();
+                                        }
                                         if (selected != null) {
                                           controller.selectReminderType.value =
                                               selected;
@@ -201,8 +216,8 @@ class _EditReminderScreenState extends State<EditReminderScreen> {
                                                   controller: controller
                                                       .otherMessageController,
                                                   hintText:
-                                                      'Type your custom message',
-                                                  title: 'Custom Message',
+                                                      'Enter your custom message',
+                                                  title: 'Enter your custom message',
                                                 ),
                                                 SizedBox(height: 20.h),
                                               ],
