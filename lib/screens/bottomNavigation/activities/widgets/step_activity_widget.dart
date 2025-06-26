@@ -18,6 +18,7 @@ class StepActivityWidget extends StatelessWidget {
   Widget build(BuildContext context) {
     return Column(
       children: [
+        SizedBox(height: 10.h),
         Obx(
           () => Row(
             children: [
@@ -26,7 +27,10 @@ class StepActivityWidget extends StatelessWidget {
                   await controller.onClickTab(ActivityTab.week);
                 },
                 child: Container(
-                  padding: EdgeInsets.all(8.w),
+                  padding: EdgeInsets.symmetric(
+                    horizontal: 20.w,
+                    vertical: 10.h,
+                  ),
                   alignment: Alignment.center,
                   decoration: BoxDecoration(
                     borderRadius: BorderRadius.circular(12.0),
@@ -54,7 +58,10 @@ class StepActivityWidget extends StatelessWidget {
                   await controller.onClickTab(ActivityTab.month);
                 },
                 child: Container(
-                  padding: EdgeInsets.all(8.w),
+                  padding: EdgeInsets.symmetric(
+                    horizontal: 20.w,
+                    vertical: 10.h,
+                  ),
                   alignment: Alignment.center,
                   decoration: BoxDecoration(
                     borderRadius: BorderRadius.circular(12.0),
@@ -77,7 +84,7 @@ class StepActivityWidget extends StatelessWidget {
             ],
           ),
         ),
-        SizedBox(height: 32.h),
+        SizedBox(height: 15.h),
         Row(
           mainAxisAlignment: MainAxisAlignment.spaceBetween,
           children: [

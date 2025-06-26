@@ -156,5 +156,6 @@ class ImageUtility {
   static const String bmiIcon = 'assets/icons/bmi_icon.png';
   static const String dayIcon = 'assets/icons/day_icon.png';
   static const String bmrIcon = 'assets/icons/bmr_icon.png';
+  static const String targetIcon = 'assets/icons/target_icon.png';
   // static const String dayIcon = 'assets/icons/day_icon.png';
 }

@@ -98,6 +98,7 @@ class HealthMetrixCommonContainer extends StatelessWidget {
         ),
       ),
       child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           SizedBox(height: 42.h, child: Image.asset(image)),
           SizedBox(height: 10.h),
@@ -110,7 +111,7 @@ class HealthMetrixCommonContainer extends StatelessWidget {
           Text(
             value,
             style: StyleUtility.soraBoldFFFFFTextStyle.copyWith(
-              fontSize: 24.sp,
+              fontSize: 22.sp,
             ),
           ),
           Text(
