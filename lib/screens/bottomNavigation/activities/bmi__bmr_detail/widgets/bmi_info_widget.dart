@@ -1,11 +1,13 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:step_app/screens/bottomNavigation/activities/activities_controller.dart';
 import 'package:step_app/utilities/color_utility.dart';
 import 'package:step_app/utilities/image_utility.dart';
 import 'package:step_app/utilities/style_utility.dart';
 
 class BmiInfoWidget extends StatelessWidget {
-  const BmiInfoWidget({super.key});
+  final ActivitiesController controller;
+  const BmiInfoWidget({super.key, required this.controller});
 
   @override
   Widget build(BuildContext context) {
@@ -15,28 +17,62 @@ class BmiInfoWidget extends StatelessWidget {
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Text(
-            'BMI Information',
+            controller.id.value == 1 ? 'BMI Information' : 'BMR Information',
             style: StyleUtility.soraSemiBoldFFFFFTextStyle.copyWith(
               fontSize: 16.sp,
             ),
           ),
           BMIInfoSingleData(
-            image: ImageUtility.bmrIcon,
-            title: 'BMR',
-            description: 'Basal Metabolic Rate',
-            value: '1756',
+            image: controller.id.value == 2
+                ? ImageUtility.bmiIcon
+                : ImageUtility.bmrIcon,
+            title: controller.id.value == 2 ? 'BMI' : 'BMR',
+            description: controller.id.value == 2
+                ? controller.calculateHealthMetrix.value.data?.bmi?.description
+                          .toString() ??
+                      ''
+                : controller.calculateHealthMetrix.value.data?.bmr?.description
+                          .toString() ??
+                      '',
+            // 'Basal Metabolic Rate',
+            value: controller.id.value == 2
+                ? controller.calculateHealthMetrix.value.data?.bmi?.value
+                          .toString() ??
+                      ''
+                : controller.calculateHealthMetrix.value.data?.bmr?.value
+                          .toString() ??
+                      '',
           ),
           BMIInfoSingleData(
             image: ImageUtility.caloriIcon,
             title: 'TDEE',
-            description: 'Total Daily Energy Expenditure',
-            value: '1756',
+            description:
+                controller
+                    .calculateHealthMetrix
+                    .value
+                    .data
+                    ?.tdee
+                    ?.description ??
+                '',
+            // 'Total Daily Energy Expenditure',
+            value:
+                '${controller.calculateHealthMetrix.value.data?.tdee?.value.toString()}' ??
+                '',
           ),
           BMIInfoSingleData(
             image: ImageUtility.targetIcon,
             title: 'Goal',
-            description: 'Basal Metabolic Rate',
-            value: '1756',
+            description:
+                controller
+                    .calculateHealthMetrix
+                    .value
+                    .data
+                    ?.goals
+                    ?.description ??
+                '',
+            //  'Basal Metabolic Rate',
+            value:
+                '${controller.calculateHealthMetrix.value.data?.goals?.goal.toString()}',
           ),
         ],
       ),
@@ -60,51 +96,50 @@ class BMIInfoSingleData extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         SizedBox(height: 22.h),
         Row(
-          mainAxisAlignment: MainAxisAlignment.spaceBetween,
+          crossAxisAlignment: CrossAxisAlignment.start,
           children: [
+            Container(
+              padding: EdgeInsets.all(8.w),
+              decoration: BoxDecoration(
+                borderRadius: BorderRadius.circular(5.w),
+                color: ColorUtility.color56E3FF.withAlpha(10),
+              ),
+              height: 40.h,
+              child: Image.asset(image),
+            ),
+            SizedBox(width: 10.w,),
             Expanded(
-              child: Row(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  Container(
-                    padding: EdgeInsets.all(8.w),
-                    decoration: BoxDecoration(
-                      borderRadius: BorderRadius.circular(5.w),
-                      color: ColorUtility.color56E3FF.withAlpha(10),
+                  Text(
+                    title,
+                    style: StyleUtility.soraRegularDBDBDBTextStyle.copyWith(
+                      fontSize: 16.sp,
                     ),
-                    height: 40.h,
-                    child: Image.asset(image),
                   ),
-                  Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      Text(
-                        title,
-                        style: StyleUtility.soraRegularDBDBDBTextStyle.copyWith(
-                          fontSize: 16.sp,
-                        ),
-                      ),
-                      Text(
-                        description,
-                        style: StyleUtility.soraRegular7D7D7DTextStyle.copyWith(
-                          fontSize: 14.sp,
-                        ),
-                      ),
-                    ],
+                  Text(
+                    description,
+                    style: StyleUtility.soraRegular7D7D7DTextStyle.copyWith(
+                      fontSize: 14.sp,
+                    ),
                   ),
                 ],
               ),
             ),
-            Text(
-              '$value Kcal',
-              style: StyleUtility.soraRegularE8E8E8TextStyle.copyWith(
-                fontSize: 16.sp,
-              ),
-            ),
+             Text(
+          '$value Kcal',
+          style: StyleUtility.soraRegularE8E8E8TextStyle.copyWith(
+            fontSize: 16.sp,
+          ),
+        ),
           ],
         ),
+       
       ],
     );
   }

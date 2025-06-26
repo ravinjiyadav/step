@@ -13,6 +13,7 @@ import 'package:step_app/utilities/style_utility.dart';
 import 'package:step_app/utilities/text_size_utility.dart';
 import 'package:step_app/widgets/footer_gif_widget.dart';
 
+
 class ActivitiesScreen extends StatefulWidget {
   const ActivitiesScreen({super.key});
 
@@ -156,7 +157,9 @@ class _ActivitiesScreenState extends State<ActivitiesScreen> {
                             controller.tabActivitySelected.value ==
                                     ActivityStepAndHealthTab.step
                                 ? StepActivityWidget(controller: controller)
-                                : HealthMetrixActivityScreen(),
+                                : HealthMetrixActivityScreen(
+                                    controller: controller,
+                                  ),
                           ],
                         ),
                       ),

@@ -144,4 +144,7 @@ class ApiEndPoint {
   static const toggleReminderStatusAPi = "/v3/reminderStatus";
   static const deleteReminderAPi = "/v3/reminder";
   static const editReminderAPi = "/v3/reminder";
+
+  ////////////Health Metrix BMI BMR  Api
+  static const calculateHealthMetrixApi = "/v3/calculateMetrics";
 }

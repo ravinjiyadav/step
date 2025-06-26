@@ -836,18 +836,18 @@ class Routes {
     return await Get.toNamed(RouteName.newReminderScreen);
   }
 
-  static Future<void> editReminderScreen(id) async {
-    return await Get.toNamed(
-      RouteName.editReminderScreen,
-      arguments: {"id": id},
-    );
-  }
+  // static Future<void> editReminderScreen(id) async {
+  //   return await Get.toNamed(
+  //     RouteName.editReminderScreen,
+  //     arguments: {"id": id},
+  //   );
+  // }
 
   ///bmiBmrDetailScreen
-  static Future<void> bmiBmrDetailScreen() async {
+  static Future<void> bmiBmrDetailScreen(id) async {
     return await Get.toNamed(
       RouteName.bmiBmrDetailScreen,
-      // arguments: {"id": id},
+      arguments: {"id": id},
     );
   }
 }

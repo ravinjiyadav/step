@@ -125,6 +125,7 @@ class _UpdateHealthProfileScreenState extends State<UpdateHealthProfileScreen> {
                               suffixIconSow: true,
                               suffixIcon: Icons.arrow_drop_down,
                               suffixIconColor: Colors.white,
+                              isAstricShow: false,
                               onTapTextField: () async {
                                 final selected = await showPopMenuForGenderData(
                                   context: context,
