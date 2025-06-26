@@ -1,7 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
-import 'package:get/get_state_manager/get_state_manager.dart';
 import 'package:step_app/routes/app_routes.dart';
 import 'package:step_app/screens/bottomNavigation/activities/activities_controller.dart';
 import 'package:step_app/utilities/color_utility.dart';
@@ -16,9 +15,7 @@ class HealthMetrixActivityScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Obx(() {
-      return controller.isHealthDataLoading.value == true
-          ? Center(child: circleProgressIndCustom())
-          : (controller.calculateHealthMetrix.value?.data?.isBlank ?? true)
+      return (controller.calculateHealthMetrix.value.data?.isBlank == true)
           ? SizedBox(
               height: 400.h,
               child: noDataFound(text: 'Your health profile data is empty'),

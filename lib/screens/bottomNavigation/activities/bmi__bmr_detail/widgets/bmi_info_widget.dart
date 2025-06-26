@@ -56,8 +56,7 @@ class BmiInfoWidget extends StatelessWidget {
                 '',
             // 'Total Daily Energy Expenditure',
             value:
-                '${controller.calculateHealthMetrix.value.data?.tdee?.value.toString()}' ??
-                '',
+                '${controller.calculateHealthMetrix.value.data?.tdee?.value.toString()}',
           ),
           BMIInfoSingleData(
             image: ImageUtility.targetIcon,
@@ -111,7 +110,7 @@ class BMIInfoSingleData extends StatelessWidget {
               height: 40.h,
               child: Image.asset(image),
             ),
-            SizedBox(width: 10.w,),
+            SizedBox(width: 10.w),
             Expanded(
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
@@ -131,15 +130,14 @@ class BMIInfoSingleData extends StatelessWidget {
                 ],
               ),
             ),
-             Text(
-          '$value Kcal',
-          style: StyleUtility.soraRegularE8E8E8TextStyle.copyWith(
-            fontSize: 16.sp,
-          ),
-        ),
+            Text(
+              '$value Kcal',
+              style: StyleUtility.soraRegularE8E8E8TextStyle.copyWith(
+                fontSize: 16.sp,
+              ),
+            ),
           ],
         ),
-       
       ],
     );
   }

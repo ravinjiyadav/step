@@ -5,7 +5,7 @@ import 'package:step_app/utilities/color_utility.dart';
 class SpeedometerWidget extends StatelessWidget {
   final double bmiValue;
 
-  SpeedometerWidget({Key? key, required this.bmiValue});
+   SpeedometerWidget({super.key,  required this.bmiValue});
 
   @override
   Widget build(BuildContext context) {
