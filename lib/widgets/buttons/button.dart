@@ -50,15 +50,17 @@ class Button extends StatelessWidget {
     double btnHeightFinal = btnHeight != null
         ? btnHeight!
         : isSmallBtn
-            ? getHeight(0.041)
-            : TextSizeUtility.buttonHeight;
+        ? getHeight(0.041)
+        : TextSizeUtility.buttonHeight;
 
     return Material(
       elevation: elevation ?? 0,
       shape: RoundedRectangleBorder(
-        borderRadius: borderRadius ??
+        borderRadius:
+            borderRadius ??
             BorderRadius.circular(
-                isSmallBtn ? 3.sp : TextSizeUtility.btnBorderRadius),
+              isSmallBtn ? 3.sp : TextSizeUtility.btnBorderRadius,
+            ),
         side: BorderSide(color: borderColor ?? Colors.transparent),
       ),
       child: Container(
@@ -66,22 +68,25 @@ class Button extends StatelessWidget {
         width: isSqureBtn
             ? btnHeightFinal
             : btnWidth != null
-                ? btnWidth
-                : isSmallBtn
-                    ? getWidth(0.235)
-                    : getWidth(),
+            ? btnWidth
+            : isSmallBtn
+            ? getWidth(0.235)
+            : getWidth(),
         decoration: BoxDecoration(
-            borderRadius: borderRadius ??
-                BorderRadius.circular(
-                    isSmallBtn ? 3.sp : TextSizeUtility.btnBorderRadius),
-            // color: isLoading
-            //     ? btnColor ?? ColorUtility.color5C65E1
-            //     : btnColor ?? ColorUtility.color5C65E1,
-            gradient: LinearGradient(
-              colors: isLoading
-                  ? ColorUtility.blueGradientColorDisable
-                  : ColorUtility.blueGradientColor,
-            )),
+          borderRadius:
+              borderRadius ??
+              BorderRadius.circular(
+                isSmallBtn ? 3.sp : TextSizeUtility.btnBorderRadius,
+              ),
+          // color: isLoading
+          //     ? btnColor ?? ColorUtility.color5C65E1
+          //     : btnColor ?? ColorUtility.color5C65E1,
+          gradient: LinearGradient(
+            colors: isLoading
+                ? ColorUtility.btnDisableGradient
+                : ColorUtility.blueGradientColor,
+          ),
+        ),
         child: MaterialButton(
           padding: EdgeInsets.all(0),
           splashColor: Colors.grey,
@@ -91,15 +96,15 @@ class Button extends StatelessWidget {
           child: imageAsset == null
               ? btnname(context, btnHeightFinal)
               : buttonName == null
-                  ? prefiximage(btnHeightFinal)
-                  : Row(
-                      mainAxisAlignment: MainAxisAlignment.center,
-                      children: [
-                        prefiximage(btnHeightFinal),
-                        sizedboxWidth(5.w),
-                        btnname(context, btnHeightFinal)
-                      ],
-                    ),
+              ? prefiximage(btnHeightFinal)
+              : Row(
+                  mainAxisAlignment: MainAxisAlignment.center,
+                  children: [
+                    prefiximage(btnHeightFinal),
+                    sizedboxWidth(5.w),
+                    btnname(context, btnHeightFinal),
+                  ],
+                ),
         ),
       ),
     );
@@ -132,22 +137,26 @@ class Button extends StatelessWidget {
           ),
         ),
         sizedboxWidth(10.w),
-        btnNameText('$buttonName...')
+        btnNameText('$buttonName...'),
       ],
     );
   }
 
   Widget btnNameText(String btnName) {
-    return Text(btnName,
-        maxLines: 1,
-        overflow: TextOverflow.ellipsis,
-        textAlign: TextAlign.center,
-        style: btnstyle ?? buttonTextstyle());
+    return Text(
+      btnName,
+      maxLines: 1,
+      overflow: TextOverflow.ellipsis,
+      textAlign: TextAlign.center,
+      style: btnstyle ?? buttonTextstyle(),
+    );
   }
 
   TextStyle buttonTextstyle() {
     return StyleUtility.soraRegularWhiteTextStyle.copyWith(
-        fontSize:
-            isSmallBtn ? 11.sp : btnfontsize ?? TextSizeUtility.textSize16.sp);
+      fontSize: isSmallBtn
+          ? 11.sp
+          : btnfontsize ?? TextSizeUtility.textSize16.sp,
+    );
   }
 }

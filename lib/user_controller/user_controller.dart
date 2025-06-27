@@ -11,6 +11,9 @@ import 'package:step_app/user_controller/user_model.dart';
 import 'package:step_app/utilities/app_notifier.dart';
 import 'package:step_app/utilities/shared_preference.dart';
 
+import '../logger/app_logger.dart';
+import '../networking/api_service.dart';
+
 class UserController extends GetxController {
   final Rx<UserModel> userData = UserModel().obs;
 
@@ -51,6 +54,17 @@ class UserController extends GetxController {
     }
     Routes.bottomBarScreen();
   }
+
+
+  Future<void> setUserDataM() async {
+    SharedPreferences pref = await SharedPreferences.getInstance();
+    final String userDataString = pref.getString("userData") ?? "{}";
+    final bool allreadyLogin = pref.getBool('allreadyLogin') ?? false;
+    final Map userData1 = jsonDecode(userDataString);
+    await setvalueInVariable(userData1, allreadyLogin);
+
+  }
+
 
 
 
@@ -133,10 +147,31 @@ class UserController extends GetxController {
     await databaseHelper.deleteAllRecords();
 
     // Routes.loginAndroidScreen(); // login
+
+    if(isfcmApiRun){
+      updateFcmToken();
+    }
     Get.offAllNamed(RouteName.loginScreen); //p2
     if (isTostShow) {
       // CommonMethod.showSuccessToast(msg: msg, isSuccess: false);
       AppNotifier.showErrorSnackBar(message: msg);
     }
   }
+
+  Future<void> updateFcmToken() async {
+
+
+    try {
+      var res = await ApiService.updateFcmToken({
+        "fcm_token": null,
+      });
+      AppLogger.logD('FCM Token update res -->$res');
+    } catch (e) {
+      AppLogger.logD('FCM Token error-->$e');
+    }
+  }
+
+
+
+
 }

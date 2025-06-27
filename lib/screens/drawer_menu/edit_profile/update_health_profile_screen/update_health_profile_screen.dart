@@ -3,9 +3,8 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
-import 'package:step_app/logger/app_logger.dart';
-import 'package:step_app/screens/health_profile_setup/health_profile_model/gender_health_profile_model.dart';
 import 'package:step_app/screens/health_profile_setup/health_profile_model/weight_units_model.dart';
+import 'package:step_app/screens/set_reminder_module/new_reminder/widgets/pop_up/show_pop_for_gender.dart';
 import 'package:step_app/utilities/color_utility.dart';
 import 'package:step_app/utilities/style_utility.dart';
 import 'package:step_app/utilities/text_size_utility.dart';
@@ -13,6 +12,7 @@ import 'package:step_app/widgets/appbars/common_appbar.dart';
 import 'package:step_app/widgets/buttons/custom_button.dart';
 import 'package:step_app/widgets/custom_drop_down_field.dart';
 import 'package:step_app/widgets/footer_gif_widget.dart';
+import 'package:step_app/widgets/shimmer_effect_animation.dart';
 import 'package:step_app/widgets/textfield/blacktextfield.dart';
 import 'update_health_profile_controller.dart';
 
@@ -108,33 +108,65 @@ class _UpdateHealthProfileScreenState extends State<UpdateHealthProfileScreen> {
               /// Main scrollable content
               Obx(
                 () => controller.isLoading.value
-                    ? Center(child: CircularProgressIndicator())
+                    ? ShimmerEffectWithListView()
                     : SingleChildScrollView(
                         padding: EdgeInsets.all(16.sp),
                         child: Column(
                           crossAxisAlignment: CrossAxisAlignment.start,
                           children: [
-                            CustomDropDownField(
-                              labelShow: true,
-                              label: 'Gender',
-                              hintText: 'Select Gender',
-                              value: controller.selectGenderType,
-                              onChanged: (newValue) {
-                                controller.selectGenderType.value = newValue;
-                                AppLogger.logD(
-                                  'Selected gender: ${controller.selectGenderType.value}',
+                            BlacktextField(
+                              key: controller.genderTypeGlobalKey,
+                              controller: controller.genderController,
+                              title: 'Gender',
+                              hintText:
+                                  controller.selectGenderType1.value?.gender ??
+                                  'Select Gender',
+                              isEnable: false,
+                              suffixIconSow: true,
+                              suffixIcon: Icons.arrow_drop_down,
+                              suffixIconColor: Colors.white,
+                              onTapTextField: () async {
+                                final selected = await showPopMenuForGenderData(
+                                  context: context,
+                                  key: controller.genderTypeGlobalKey,
+                                  items: controller.genderTypeList1,
                                 );
+                                if (selected != null) {
+                                  controller.selectGenderType1.value = selected;
+                                  controller.genderController.text = selected
+                                      .gender
+                                      .toString();
+                                }
+                                // final selected =
+                                //     await showCustomPopup<GenderData>(
+                                //       context: context,
+                                //       key: controller.genderTypeGlobalKey,
+                                //       items: controller.genderTypeList,
+                                //       itemBuilder: (item) => Column(
+                                //         children: [
+                                //           Text(
+                                //             item.gender ?? '',
+                                //             style: StyleUtility
+                                //                 .soraNormalFFFFFTextStyle,
+                                //           ),
+                                //           SizedBox(height: 5.h),
+                                //           Divider(
+                                //             color: ColorUtility.colorFFFFF
+                                //                 .withAlpha(20),
+                                //             thickness: 0.5,
+                                //           ),
+                                //         ],
+                                //       ),
+                                //     );
+
+                                // if (selected != null) {
+                                //   controller.selectGenderType.value = selected;
+                                //   controller.genderController.text =
+                                //       selected.gender ?? '';
+                                // }
                               },
-                              items: controller.genderTypeList
-                                  .map(
-                                    (GenderData value) =>
-                                        DropdownMenuItem<GenderData>(
-                                          value: value,
-                                          child: Text(value.gender ?? ''),
-                                        ),
-                                  )
-                                  .toList(),
                             ),
+
                             SizedBox(height: 20.h),
                             BlacktextField(
                               readonly: true,
@@ -147,7 +179,6 @@ class _UpdateHealthProfileScreenState extends State<UpdateHealthProfileScreen> {
                               controller: controller.dobController,
                               hintText: "DOB",
                               suffixWidget: InkWell(
-                                // onTap: () => controller.selectDate(context),
                                 child: Icon(
                                   Icons.calendar_today,
                                   color: Colors.white,
@@ -174,27 +205,50 @@ class _UpdateHealthProfileScreenState extends State<UpdateHealthProfileScreen> {
                                 SizedBox(width: 20.w),
                                 SizedBox(
                                   width: 126.w,
-                                  child: CustomDropDownField(
-                                    value: controller.selectWeightUnit,
-                                    label: 'Unit',
-                                    hintText: 'Select Unit',
-                                    labelShow: true,
-                                    onChanged: (newValue) {
-                                      controller.selectWeightUnit.value =
-                                          newValue!;
+                                  child: BlacktextField(
+                                    readonly: true,
+                                    key: controller.unitTypeGlobalKey,
+                                    isEnable: false,
+                                    title: "Unit",
+                                    isAstricShow: false,
+                                    onTapTextField: () async {
+                                      final selected = await showPopMenuForUnit(
+                                        context: context,
+                                        key: controller.unitTypeGlobalKey,
+                                        items: controller.weightUnitList,
+                                      );
+                                      if (selected != null) {
+                                        controller.selectWeightUnit.value =
+                                            selected;
+                                        controller.unitController.text =
+                                            selected.unit.toString();
+                                      }
                                     },
-                                    items: controller.weightUnitList
-                                        .map(
-                                          (WeightUnitsData value) =>
-                                              DropdownMenuItem<WeightUnitsData>(
-                                                value: value,
-                                                child: Text(
-                                                  value.unit?.capitalize ?? '',
-                                                ),
-                                              ),
-                                        )
-                                        .toList(),
+                                    controller: controller.unitController,
+                                    hintText: "Select Unit",
                                   ),
+
+                                  // CustomDropDownField(
+                                  //   value: controller.selectWeightUnit,
+                                  //   label: 'Unit',
+                                  //   hintText: 'Select Unit',
+                                  //   labelShow: true,
+                                  //   onChanged: (newValue) {
+                                  //     controller.selectWeightUnit.value =
+                                  //         newValue!;
+                                  //   },
+                                  //   items: controller.weightUnitList
+                                  //       .map(
+                                  //         (WeightUnitsData value) =>
+                                  //             DropdownMenuItem<WeightUnitsData>(
+                                  //               value: value,
+                                  //               child: Text(
+                                  //                 value.unit?.capitalize ?? '',
+                                  //               ),
+                                  //             ),
+                                  //       )
+                                  //       .toList(),
+                                  // ),
                                 ),
                               ],
                             ),
@@ -261,68 +315,144 @@ class _UpdateHealthProfileScreenState extends State<UpdateHealthProfileScreen> {
                                 ),
                               ),
                             ),
+
+                            // CustomDropDownField(
+                            //   labelShow: true,
+                            //   label: 'Profession',
+                            //   hintText: 'Select Profession',
+                            //   value: controller.selectProfessionType,
+                            //   onChanged: (newValue) {
+                            //     controller.selectProfessionType.value =
+                            //         newValue!;
+                            //   },
+                            //   items: controller.professionList
+                            //       .map(
+                            //         (value) => DropdownMenuItem(
+                            //           value: value,
+                            //           child: Text(value.profession ?? ''),
+                            //         ),
+                            //       )
+                            //       .toList(),
+                            // ),
                             SizedBox(height: 20.h),
 
-                            CustomDropDownField(
-                              labelShow: true,
-                              label: 'Profession',
-                              hintText: 'Select Profession',
-                              value: controller.selectProfessionType,
-                              onChanged: (newValue) {
-                                controller.selectProfessionType.value =
-                                    newValue!;
+                            // CustomDropDownField(
+                            //   labelShow: true,
+                            //   label: 'Fitness Level',
+                            //   hintText: 'Select Fitness Level',
+                            //   value: controller.selectFitnessLevelType,
+                            //   onChanged: (newValue) {
+                            //     controller.selectFitnessLevelType.value =
+                            //         newValue!;
+                            //   },
+                            //   items: controller.fitnessLevelList
+                            //       .map(
+                            //         (value) => DropdownMenuItem(
+                            //           value: value,
+                            //           child: Text(value.fitnessLevel ?? ''),
+                            //         ),
+                            //       )
+                            //       .toList(),
+                            // ),
+                            BlacktextField(
+                              readonly: true,
+                              key: controller.professionTypeGlobalKey,
+                              isEnable: false,
+                              title: "Profession",
+                              isAstricShow: false,
+                              onTapTextField: () async {
+                                final selected = await showPopMenuFoProfession(
+                                  context: context,
+                                  key: controller.professionTypeGlobalKey,
+                                  items: controller.professionList,
+                                );
+                                if (selected != null) {
+                                  controller.selectProfessionType.value =
+                                      selected;
+                                  controller.professionController.text =
+                                      selected.profession.toString();
+                                }
                               },
-                              items: controller.professionList
-                                  .map(
-                                    (value) => DropdownMenuItem(
-                                      value: value,
-                                      child: Text(value.profession ?? ''),
-                                    ),
-                                  )
-                                  .toList(),
+                              controller: controller.professionController,
+                              hintText: "Select Profession",
+                              suffixIconSow: true,
+                              suffixIcon: Icons.arrow_drop_down,
+                              suffixIconColor: Colors.white,
                             ),
                             SizedBox(height: 20.h),
 
-                            CustomDropDownField(
-                              labelShow: true,
-                              label: 'Fitness Level',
-                              hintText: 'Select Fitness Level',
-                              value: controller.selectFitnessLevelType,
-                              onChanged: (newValue) {
-                                controller.selectFitnessLevelType.value =
-                                    newValue!;
+                            // CustomDropDownField(
+                            //   labelShow: true,
+                            //   label: 'Fitness Goal',
+                            //   hintText: 'Select Fitness Goal',
+                            //   value: controller.selectFitnessGoalType,
+                            //   onChanged: (newValue) {
+                            //     controller.selectFitnessGoalType.value =
+                            //         newValue!;
+                            //   },
+                            //   items: controller.fitnessGoalList
+                            //       .map(
+                            //         (value) => DropdownMenuItem(
+                            //           value: value,
+                            //           child: Text(value.goal ?? ''),
+                            //         ),
+                            //       )
+                            //       .toList(),
+                            // ),
+                            BlacktextField(
+                              readonly: true,
+                              key: controller.fitnessLevelKey,
+                              isEnable: false,
+                              title: "Fitness Level",
+                              isAstricShow: false,
+                              onTapTextField: () async {
+                                final selected =
+                                    await showPopMenuForFitnessLevel(
+                                      context: context,
+                                      key: controller.fitnessLevelKey,
+                                      items: controller.fitnessLevelList,
+                                    );
+                                if (selected != null) {
+                                  controller.selectFitnessLevelType.value =
+                                      selected;
+                                  controller.fitnessLevelController.text =
+                                      selected.fitnessLevel.toString();
+                                }
                               },
-                              items: controller.fitnessLevelList
-                                  .map(
-                                    (value) => DropdownMenuItem(
-                                      value: value,
-                                      child: Text(value.fitnessLevel ?? ''),
-                                    ),
-                                  )
-                                  .toList(),
+                              controller: controller.fitnessLevelController,
+                              hintText: "Select Fitness Level",
+                              suffixIconSow: true,
+                              suffixIcon: Icons.arrow_drop_down,
+                              suffixIconColor: Colors.white,
                             ),
                             SizedBox(height: 20.h),
-
-                            CustomDropDownField(
-                              labelShow: true,
-                              label: 'Fitness Goal',
-                              hintText: 'Select Fitness Goal',
-                              value: controller.selectFitnessGoalType,
-                              onChanged: (newValue) {
-                                controller.selectFitnessGoalType.value =
-                                    newValue!;
+                            BlacktextField(
+                              readonly: true,
+                              key: controller.fitnessGoalKey,
+                              isEnable: false,
+                              title: "Fitness Goal",
+                              isAstricShow: false,
+                              onTapTextField: () async {
+                                final selected =
+                                    await showPopMenuForFitnessGoal(
+                                      context: context,
+                                      key: controller.fitnessGoalKey,
+                                      items: controller.fitnessGoalList,
+                                    );
+                                if (selected != null) {
+                                  controller.selectFitnessGoalType.value =
+                                      selected;
+                                  controller.fitnessGoalControler.text =
+                                      selected.goal.toString();
+                                }
                               },
-                              items: controller.fitnessGoalList
-                                  .map(
-                                    (value) => DropdownMenuItem(
-                                      value: value,
-                                      child: Text(value.goal ?? ''),
-                                    ),
-                                  )
-                                  .toList(),
+                              controller: controller.fitnessGoalControler,
+                              hintText: "Select Fitness Goal",
+                              suffixIconSow: true,
+                              suffixIcon: Icons.arrow_drop_down,
+                              suffixIconColor: Colors.white,
                             ),
                             SizedBox(height: 40.h),
-
                             CustomButton(
                               isLoading: controller.isButtonLoading.value,
                               buttonText: "Submit",
@@ -341,225 +471,6 @@ class _UpdateHealthProfileScreenState extends State<UpdateHealthProfileScreen> {
             ],
           ),
         ),
-
-        //  Stack(
-        //   children: [
-        //     FooterGifWidget(),
-        //     Obx(
-        //       () => controller.isLoading.value
-        //           ? Center(child: CircularProgressIndicator())
-        //           : Padding(
-        //               padding: EdgeInsets.all(16.sp),
-        //               child: Column(
-        //                 children: [
-        //                   CustomDropDownField(
-        //                     labelShow: true,
-        //                     label: 'Gender',
-        //                     hintText: 'Select Gender',
-        //                     value: controller.selectGenderType,
-        //                     onChanged: (newValue) {
-        //                       controller.selectGenderType.value = newValue;
-        //                       AppLogger.logD(
-        //                         'Selected gender: ${newValue.gender}',
-        //                       );
-        //                     },
-        //                     items: controller.genderTypeList
-        //                         .map(
-        //                           (GenderData value) =>
-        //                               DropdownMenuItem<GenderData>(
-        //                                 value: value,
-        //                                 child: Text(value.gender ?? ''),
-        //                               ),
-        //                         )
-        //                         .toList(),
-        //                   ),
-        //                   SizedBox(height: 20.h),
-        //                   BlacktextField(
-        //                     title: "Date of Birth",
-        //                     isAstricShow: false,
-        //                     controller: controller.dobController,
-        //                     hintText: "DOB",
-        //                     suffixWidget: InkWell(
-        //                       onTap: () {
-        //                         controller.selectDate(context);
-        //                       },
-        //                       child: Icon(
-        //                         Icons.calendar_today,
-        //                         color: Colors.white,
-        //                         size: 20.sp,
-        //                       ),
-        //                     ),
-        //                   ),
-        //                   SizedBox(height: 20.h),
-        //                   Row(
-        //                     children: [
-        //                       Expanded(
-        //                         child: BlacktextField(
-        //                           controller: controller.weightController,
-        //                           textInputType: TextInputType.number,
-        //                           title: "Weight",
-        //                           hintText: 'Weight',
-        //                           isAstricShow: false,
-        //                         ),
-        //                       ),
-        //                       SizedBox(width: 20.w),
-        //                       SizedBox(
-        //                         width: 125.w,
-        //                         child: CustomDropDownField(
-        //                           value: controller.selectWeightUnit,
-        //                           onChanged: (newValue) {
-        //                             controller.selectWeightUnit.value =
-        //                                 newValue!;
-        //                           },
-        //                           items: controller.weightUnitList
-        //                               .map(
-        //                                 (WeightUnitsData value) =>
-        //                                     DropdownMenuItem<WeightUnitsData>(
-        //                                       value: value,
-        //                                       child: Text(
-        //                                         value.unit!.capitalize ?? '',
-        //                                       ),
-        //                                     ),
-        //                               )
-        //                               .toList(),
-        //                         ),
-        //                       ),
-        //                     ],
-        //                   ),
-        //                   SizedBox(height: 20.h),
-        //                   Obx(
-        //                     () => TextFormField(
-        //                       controller: TextEditingController(
-        //                         text:
-        //                             (controller.selectedFeet.value != null) &&
-        //                                 (controller.selectedInch.value != null)
-        //                             ? '${controller.selectedFeet.value}ft ${controller.selectedInch.value}inches'
-        //                             : controller.isHeightSelected.value
-        //                             ? controller.selectedHeight.value
-        //                             : '',
-        //                       ),
-        //                       readOnly: true,
-        //                       style: TextStyle(color: Colors.white),
-        //                       onTap: () => showHeightPicker(context),
-        //                       decoration: InputDecoration(
-        //                         hintText: 'Select Height',
-        //                         hintStyle: TextStyle(color: Colors.white60),
-        //                         labelText: 'Height',
-
-        //                         labelStyle: TextStyle(color: Colors.white),
-        //                         border: OutlineInputBorder(
-        //                           borderRadius: BorderRadius.circular(8.r),
-        //                           borderSide: BorderSide(
-        //                             width: 1,
-        //                             color: ColorUtility.colorEEEEEE,
-        //                           ),
-        //                         ),
-        //                         disabledBorder: OutlineInputBorder(
-        //                           borderRadius: BorderRadius.circular(8.r),
-        //                           borderSide: BorderSide(
-        //                             width: 1,
-        //                             color: ColorUtility.color686868,
-        //                           ),
-        //                         ),
-        //                         // enabledBorder: OutlineInputBorder(
-        //                         //   borderRadius: borderRadius ?? BorderRadius.circular(8.r),
-        //                         //   borderSide: BorderSide(
-        //                         //     width: 1,
-        //                         //     color: enabledBorderColor ??
-        //                         //         ColorUtility.colorEEEEEE,
-        //                         //   ),
-        //                         // ),
-        //                         focusedBorder: OutlineInputBorder(
-        //                           borderRadius: BorderRadius.circular(8.r),
-        //                           borderSide: BorderSide(
-        //                             width: 1,
-        //                             color: ColorUtility.colorEEEEEE,
-        //                             // focused color
-        //                           ),
-        //                         ),
-        //                       ),
-        //                     ),
-        //                   ),
-        //                   SizedBox(height: 20.h),
-
-        //                   CustomDropDownField(
-        //                     labelShow: true,
-        //                     label: 'Profession',
-        //                     value: controller.selectProfessionType,
-        //                     onChanged: (newValue) {
-        //                       controller.selectProfessionType.value = newValue!;
-        //                     },
-        //                     items: controller.professionList
-        //                         .map(
-        //                           (value) => DropdownMenuItem(
-        //                             value: value,
-        //                             child: Text(value.profession ?? ''),
-        //                           ),
-        //                         )
-        //                         .toList(),
-        //                   ),
-        //                   SizedBox(height: 20.h),
-
-        //                   CustomDropDownField(
-        //                     labelShow: true,
-        //                     label: 'Fitness Level',
-        //                     value: controller.selectFitnessLevelType,
-        //                     onChanged: (newValue) {
-        //                       controller.selectFitnessLevelType.value =
-        //                           newValue!;
-        //                       // controller.fitnessGoals.forEach((goal) {
-        //                       //   AppLogger.logD('Selected goal: $goal');
-        //                       // });
-        //                     },
-        //                     items: controller.fitnessLevelList
-        //                         .map(
-        //                           (value) => DropdownMenuItem(
-        //                             enabled: true,
-
-        //                             value: value,
-        //                             child: Text(value.fitnessLevel ?? ''),
-        //                           ),
-        //                         )
-        //                         .toList(),
-        //                   ),
-        //                   SizedBox(height: 20.h),
-
-        //                   CustomDropDownField(
-        //                     labelShow: true,
-        //                     label: 'Fitness Goal',
-        //                     value: controller.selectFitnessGoalType,
-        //                     onChanged: (newValue) {
-        //                       controller.selectFitnessGoalType.value =
-        //                           newValue!;
-        //                       // controller.fitnessGoals.forEach((goal) {
-        //                       //   AppLogger.logD('Selected goal: $goal');
-        //                       // });
-        //                     },
-        //                     items: controller.fitnessGoalList
-        //                         .map(
-        //                           (value) => DropdownMenuItem(
-        //                             value: value,
-        //                             child: Text(value.goal ?? ''),
-        //                           ),
-        //                         )
-        //                         .toList(),
-        //                   ),
-        //                   Spacer(),
-        //                   CustomButton(
-        //                     isLoading: controller.isButtonLoading.value,
-        //                     buttonText: "Submit",
-        //                     height: 44.h,
-        //                     onTap: () async {
-        //                       await controller.sendAllData();
-        //                       // Routes.bottomBarScreen();
-        //                     },
-        //                   ),
-        //                 ],
-        //               ),
-        //             ),
-        //     ),
-        //   ],
-        // ),
       ),
     );
   }

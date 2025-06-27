@@ -92,7 +92,7 @@ class NftBoxDetailCategoryList extends StatelessWidget {
                                                   shape: BoxShape.circle,
                                                   gradient: LinearGradient(
                                                       colors: ColorUtility
-                                                          .blueGradientColorDisable)),
+                                                          .btnDisableGradient)),
                                               child: Container(
                                                 padding: EdgeInsets.all(3.w),
                                                 alignment: Alignment.center,

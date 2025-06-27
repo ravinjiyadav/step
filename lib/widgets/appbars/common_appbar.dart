@@ -57,6 +57,27 @@ AppBar appbarOnlyTitleCenterBackgroundColorBlack(String titleText,
     ),
   );
 }
+AppBar appbarOnlyTitleCenterBackgroundColorBlackCustomRoute(String titleText,
+    {bool centerTitle = true, bool isBackBtnShow = false,VoidCallback? ontap}) {
+  return AppBar(
+    centerTitle: centerTitle,
+    backgroundColor: Colors.black,
+    leading: !isBackBtnShow
+        ? Container()
+        : InkWell(
+            onTap:ontap,
+            child: Icon(
+              Icons.arrow_back_ios,
+              color: ColorUtility.whiteColor,
+              size: 20.h,
+            ),
+          ),
+    title: Text(
+      titleText,
+      style: StyleUtility.soraRegularWhiteTextStyle,
+    ),
+  );
+}
 
 AppBar appbarLogoWithNotificationLeaderboardProfile() {
   final EditProfileController editProfileController =

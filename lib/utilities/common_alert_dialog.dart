@@ -7,9 +7,14 @@ import 'package:step_app/utilities/style_utility.dart';
 import 'package:step_app/widgets/buttons/custom_button.dart';
 
 class CommonAlertDialog {
-  static Future<bool?> showDialogCommonWithBoolValue(String text,
-      String btnNameYes, String btnNameNo, VoidCallback onPressedYes,
-      {String? title}) async {
+  static Future<bool?> showDialogCommonWithBoolValue(
+    String text,
+    String btnNameYes,
+    String btnNameNo,
+    VoidCallback onPressedYes, {
+    String? title,
+    isLoading,
+  }) async {
     return await showDialog(
       context: Get.context!,
       builder: (BuildContext context) {
@@ -38,8 +43,9 @@ class CommonAlertDialog {
                 Text(
                   text,
                   textAlign: TextAlign.center,
-                  style: StyleUtility.soraRegularFBF8FFTextStyle
-                      .copyWith(fontSize: 14.sp),
+                  style: StyleUtility.soraRegularFBF8FFTextStyle.copyWith(
+                    fontSize: 14.sp,
+                  ),
                 ),
                 SizedBox(height: 16.h),
                 Row(
@@ -66,9 +72,7 @@ class CommonAlertDialog {
                     ),
                   ],
                 ),
-                SizedBox(
-                  height: 10.h,
-                )
+                SizedBox(height: 10.h),
               ],
             ),
           ),

@@ -97,6 +97,23 @@ class ApiService {
     );
   }
 
+  static Future<dynamic> deleteRequest(
+    String path, {
+    Map<String, dynamic>? queryParam,
+    dynamic perms,
+    CancelToken? cancelToken,
+    bool isPrint = true,
+  }) async {
+    return await callApi(
+      path,
+      queryParam: queryParam,
+      perms: perms,
+      cancelToken: cancelToken,
+      isPrint: isPrint,
+      apiType: ApiType.delete,
+    );
+  }
+
   static Future<dynamic> callApi(
     String path, {
     Map<String, dynamic>? queryParam,
@@ -157,6 +174,13 @@ class ApiService {
           options: options,
           cancelToken: cancelToken,
         );
+      } else if (apiType == ApiType.delete) {
+        response = await dio!.delete(
+          path,
+          data: perms,
+          options: options,
+          cancelToken: cancelToken,
+        );
       }
 
       if (response == null) {
@@ -196,6 +220,8 @@ class ApiService {
         return "POST";
       case ApiType.put:
         return "PUT";
+      case ApiType.delete:
+        return "DELETE";
     }
   }
 
@@ -556,10 +582,75 @@ class ApiService {
     String path = ApiEndPoint.healthProfileAPi;
     return await ApiService.getRequest(path);
   }
+
   static Future<dynamic> showHealthFormApi() async {
     String path = ApiEndPoint.showHealthFormApi;
     return await ApiService.getRequest(path);
   }
+
+  //////////////////Set Reminder Apis
+  static Future<dynamic> reminderTitlesApi() async {
+    String path = ApiEndPoint.reminderTitlesApi;
+    return await ApiService.getRequest(path);
+  }
+
+  static Future<Map> reminderMessages(int id) async {
+    String path = "/v3/reminderMessages/$id";
+    return await getRequest(path);
+  }
+
+  static Future<dynamic> reminderRepetitionApi() async {
+    String path = ApiEndPoint.reminderRepetitionApi;
+    return await ApiService.getRequest(path);
+  }
+
+  static Future<dynamic> reminderDaysApi() async {
+    String path = ApiEndPoint.reminderDaysApi;
+    return await ApiService.getRequest(path);
+  }
+
+  static Future<dynamic> addReminder(Map<String, dynamic> data) async {
+    const String path = ApiEndPoint.reminderAPi;
+    return await postRequest(path, perms: jsonEncode(data));
+  }
+
+  static Future<dynamic> saveReminder(Map<String, dynamic> data) async {
+    const String path = ApiEndPoint.reminderAPi;
+    return await putRequest(path, perms: jsonEncode(data));
+  }
+
+  static Future<dynamic> reminderStatusAPi(Map<String, dynamic> data) async {
+    String path = ApiEndPoint.toggleReminderStatusAPi;
+    return await ApiService.putRequest(path, perms: jsonEncode(data));
+  }
+
+  static Future<dynamic> reminderDeleteAPi(Map<String, dynamic> data) async {
+    String path = ApiEndPoint.deleteReminderAPi;
+    return await ApiService.deleteRequest(path, perms: jsonEncode(data));
+  }
+
+  static Future<dynamic> getReminderApiById(int id) async {
+    String path = '/v3/reminder/$id';
+    return await getRequest(path);
+  }
+  static Future<dynamic> getReminderScreenApi(int id) async {
+    // String path = '/v3/reminder/$id';
+     String path  = "/v3/reminderScreen/$id";
+    return await getRequest(path);
+  }
+
+  static Future<dynamic> getReminderListApi(page, limit) async {
+    String path = '/v3/reminders';
+    return await getRequest(
+      path,
+      queryParameter: {'page': page, 'limit': limit},
+    );
+  }
+
+  static Future<dynamic> editReminderAPi(Map<String, dynamic> data) async {
+    String path = ApiEndPoint.editReminderAPi;
+    return await ApiService.putRequest(path, perms: jsonEncode(data));
+  }
 }
 
-enum ApiType { get, post, put }
+enum ApiType { get, post, put, delete }

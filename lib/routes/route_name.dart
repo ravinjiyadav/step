@@ -2,6 +2,7 @@ class RouteName {
   // screens
   static const String splashScreen = "/";
   static const String initialSplashScreen = "/initialSplashScreen";
+  static const String routeDecide = "/routeDecide";
   static const String selectCountryScreen = "/SelectCountryScreen";
   static const String bottomBarScreen = "/bottomBarScreen";
   static const String drawerMenuScreen = "/drawerMenuScreen";
@@ -89,4 +90,11 @@ class RouteName {
   static const String fitnessGoalHealthProfileScreen =
       "/fitnessGoalHealthProfileScreen";
   static const String updateHealthProfileScreen = "/updateHealthProfileScreen";
+
+  ////Remainder And Notification
+  static const String setReminderScreen = "/setReminderScreen";
+  static const String reminderScreen = "/ReminderScreen";
+  static const String reminderInnerScreen = "/ReminderInnerScreen";
+  static const String newReminderScreen = "/NewReminderScreen";
+  static const String editReminderScreen = "/EditReminderScreen";
 }

@@ -3,6 +3,7 @@ class ImageUtility {
   static const String splashBgImage = 'assets/images/splash_bg_image.png';
   static const String splashImage = 'assets/images/splash_image.png';
   static const String splashGif = 'assets/images/splash_gif.gif';
+  static const String logoGif = 'assets/images/logo_gif.gif';
   static const String logo = 'assets/images/logo.png';
   static const String stepMintTextImage =
       'assets/images/step_mint_text_image.png';
@@ -118,6 +119,12 @@ class ImageUtility {
       'assets/images/profile_info_bg_image.png';
   static String stayHealthyImage =
       'assets/images/stay_healthy_image.png';
+  static String noReminderImage =
+      'assets/images/no_reminder_image.png';
+  static String nftBoxVideoAnimation =
+      'assets/images/nft_animation_video.mp4';
+  static String stepmintLogoVideoAnimation =
+      'assets/images/stepmint_logo_video.mp4';
 
 
 
@@ -142,4 +149,9 @@ class ImageUtility {
   static const String otherIcon = 'assets/icons/other_icon.png';
   static const String fitnessInfoIcon = 'assets/icons/fitness_info_icon.png';
   static const String personalProfileIcon = 'assets/icons/personal_profile_icon.png';
+  static const String waterIcon = 'assets/icons/water_icon.png';
+  static const String reminderIcon = 'assets/icons/reminder_icon.png';
+  static const String timeIcon = 'assets/icons/time_icon.png';
+  static const String repeatIcon = 'assets/icons/repeat_icon.png';
+  static const String dayIcon = 'assets/icons/day_icon.png';
 }

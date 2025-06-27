@@ -16,15 +16,17 @@ class ApiEndPoint {
   // ------1) for step mint ------
   static int appId = 1; //
 
-// live
+  // live
 
   // static int androidAppVersion = 32; // 27 may
   // static int iosAppVersion = 32; // 27 may
 
-  static int androidAppVersion = 33; // 09  june
-  static int iosAppVersion = 33; // 09 june
+  // static int androidAppVersion = 33; // 09  june
+  // static int iosAppVersion = 33; // 09 june
   //nn
-
+  static int androidAppVersion = 34; //24  june
+  static int iosAppVersion = 34; // 24 june
+  //nn
 
   // Date 9 sept 2024
   //   New data base url -
@@ -37,7 +39,7 @@ class ApiEndPoint {
 
   static String metamaskDAppBaseUrl = ApiConfig.metamaskDAppBaseUrl;
 
-//------------------ Base Url End
+  //------------------ Base Url End
 
   // static Dio? getDioInstance() {
   //   try {
@@ -121,7 +123,7 @@ class ApiEndPoint {
   static const boxInvestmentHistory = "/v3/boxInvestmentHistory";
   static const boxStepRewardHistory = "/v3/boxStepRewardHistory";
 
-// /alertMessage
+  // /alertMessage
   static const alertMessageApi = "/alertMessage";
 
   ///Health Profile
@@ -134,4 +136,12 @@ class ApiEndPoint {
   static const profilePercentAPi = "/v3/profilePercent";
   static const showHealthFormApi = "/v3/showHealthForm";
 
+  /////Set Reminder
+  static const reminderTitlesApi = "/v3/reminderTitles";
+  static const reminderRepetitionApi = "/v3/reminderRepetition";
+  static const reminderDaysApi = "/v3/reminderDays";
+  static const reminderAPi = "/v3/reminder";
+  static const toggleReminderStatusAPi = "/v3/reminderStatus";
+  static const deleteReminderAPi = "/v3/reminder";
+  static const editReminderAPi = "/v3/reminder";
 }

@@ -201,7 +201,7 @@ Widget emailTextFieldEditProfile(EditProfileController controller) {
         title: "Email",
         controller: controller.emailController,
         hintText: AppStrings.hintEnterYourEmailAddress,
-        
+        suffixIcon: Icons.verified,
         suffixIconSow:
             controller.userProfileData.value.isEmailVerify ? true : false,
       ));

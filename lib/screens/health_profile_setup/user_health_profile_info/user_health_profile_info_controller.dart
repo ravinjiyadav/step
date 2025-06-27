@@ -36,9 +36,16 @@ class UserHealthProfileInfoController extends GetxController {
   final TextEditingController heightController = TextEditingController();
 
   //////////////Gender Api /////////////////////////////////////////
-  Rx<GenderHealthModel> genderHealthModel = GenderHealthModel().obs;
-  RxList<GenderData> genderTypeList = <GenderData>[].obs;
-  Rx<GenderData?> selectGenderType = Rx<GenderData?>(null);
+  // Rx<GenderHealthModel> genderHealthModel = GenderHealthModel().obs;
+  RxList<GenderDataList> genderTypeList = <GenderDataList>[].obs;
+  Rx<GenderDataList?> selectGenderType = Rx<GenderDataList?>(null);
+  TextEditingController genderController = TextEditingController();
+
+  final TextEditingController unitController = TextEditingController();
+
+  final GlobalKey genderTypeGlobalKey = GlobalKey();
+  final GlobalKey unitTypeGlobalKey = GlobalKey();
+
 
   getGenderListApi() async {
     try {
@@ -48,8 +55,8 @@ class UserHealthProfileInfoController extends GetxController {
 
       if (res["success"] == true) {
         final List dataList = res["data"] ?? [];
-        final List<GenderData> extractedList = dataList
-            .map((e) => GenderData.fromJson(e))
+        final List<GenderDataList> extractedList = dataList
+            .map((e) => GenderDataList.fromJson(e))
             .toList();
         genderTypeList.assignAll(extractedList);
       } else {

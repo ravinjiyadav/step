@@ -10,6 +10,7 @@ import 'package:step_app/utilities/text_size_utility.dart';
 class BlacktextField extends StatelessWidget {
   const BlacktextField({
     super.key,
+
     this.controller,
     required this.hintText,
     this.hintTextStyle,
@@ -43,6 +44,9 @@ class BlacktextField extends StatelessWidget {
     this.suffixIconSow = false,
     this.isAstricShow = true,
     this.suffixWidget,
+    this.suffixIconWidget,
+    this.isSuffixIconWidgetShow = false,
+    this.suffixIconColor,
   });
 
   final TextEditingController? controller;
@@ -62,14 +66,14 @@ class BlacktextField extends StatelessWidget {
   final VoidCallback? onTapTextField;
   final VoidCallback? onTapObscure;
   final String? suffixImage;
-  final Icon? suffixIcon;
+  final IconData? suffixIcon;
   final bool? suffixIconSow;
   final FormFieldValidator? validator;
   final bool? isEnable;
   final int? maxLength;
   final ValueChanged<bool>? onFocusChange;
   final bool? isFocus;
-  final String? prefixIcon;
+  final Widget? prefixIcon;
   final String? title;
   final ValueChanged<String>? onChange;
   final String? counterText;
@@ -78,6 +82,9 @@ class BlacktextField extends StatelessWidget {
   final String? Function(String?)? validators;
   final bool? isAstricShow;
   final Widget? suffixWidget;
+  final Widget? suffixIconWidget;
+  final bool? isSuffixIconWidgetShow;
+  final Color? suffixIconColor;
 
   @override
   Widget build(BuildContext context) {
@@ -100,6 +107,7 @@ class BlacktextField extends StatelessWidget {
             child: TextFormField(
               maxLength: maxLength,
               enabled: isEnable ?? true,
+              readOnly: readonly ?? false,
               obscureText: passwordObscure ?? false,
               controller: controller,
               validator: validators ?? null,
@@ -164,20 +172,12 @@ class BlacktextField extends StatelessWidget {
                     color: disabledBorderColor ?? ColorUtility.color686868,
                   ),
                 ),
-                // enabledBorder: OutlineInputBorder(
-                //   borderRadius: borderRadius ?? BorderRadius.circular(8.r),
-                //   borderSide: BorderSide(
-                //     width: 1,
-                //     color: enabledBorderColor ??
-                //         ColorUtility.colorEEEEEE,
-                //   ),
-                // ),
+
                 focusedBorder: OutlineInputBorder(
                   borderRadius: borderRadius ?? BorderRadius.circular(8.r),
                   borderSide: BorderSide(
                     width: 1,
                     color: focusedBorderColor ?? ColorUtility.colorEEEEEE,
-                    // focused color
                   ),
                 ),
                 focusedErrorBorder: OutlineInputBorder(
@@ -200,49 +200,18 @@ class BlacktextField extends StatelessWidget {
                 prefixIcon: (prefixIcon != null)
                     ? Padding(
                         padding: EdgeInsets.all(10),
-                        child: Image.asset(prefixIcon ?? "", height: 10),
+                        child: SizedBox(
+                          height: 24,
+                          width: 24,
+                          child: Center(child: prefixIcon),
+                        ),
                       )
                     : null,
+
                 suffix: suffixWidget,
-                // suffixIcon: suffixImage != null && suffixImage == 'password'
-                //     ? passwordObscure == false
-                //           ? SizedBox(
-                //               height: 18.sp,
-                //               child: InkWell(
-                //                 onTap: onTapObscure,
-                //                 child: Icon(
-                //                   Icons.visibility_outlined,
-                //                   color: ColorUtility.color737373,
-                //                   weight: 1.0,
-                //                 ),
-                //               ),
-                //             )
-                //           : SizedBox(
-                //               height: 18.sp,
-                //               child: InkWell(
-                //                 onTap: onTapObscure,
-                //                 child: Icon(
-                //                   Icons.visibility_off_outlined,
-                //                   color: ColorUtility.color737373,
-                //                   weight: 1.0,
-                //                 ),
-                //               ),
-                //             )
-                //     : suffixImage != null
-                //     ? SizedBox(
-                //         height: 25.sp,
-                //         child: Container(
-                //           padding: EdgeInsets.symmetric(vertical: 10),
-                //           child: InkWell(
-                //             onTap: onsuffixIconTap,
-                //             child: Image.asset(suffixImage!),
-                //           ),
-                //         ),
-                //       )
-                //     : suffixIconSow == true
-                //     ? Icon(Icons.verified, color: Colors.green)
-                //     : null,
-                suffixIcon: _buildSuffixIcon(),
+                suffixIcon: isSuffixIconWidgetShow == true
+                    ? suffixIconWidget
+                    : _buildSuffixIcon(),
                 focusColor: Colors.white,
               ),
             ),
@@ -286,7 +255,9 @@ class BlacktextField extends StatelessWidget {
 
     // Case 3: Verified icon
     if (suffixIconSow == true) {
-      return const Icon(Icons.verified, color: Colors.green);
+      return
+      //
+      Icon(suffixIcon, color: suffixIconColor ?? Colors.green);
     }
 
     // Case 4: No icon
