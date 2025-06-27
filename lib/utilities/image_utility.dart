@@ -104,7 +104,7 @@ class ImageUtility {
   static const String stakeIcon = 'assets/icons/stake_icon.png';
   static const String walletIconWithBg = 'assets/icons/wallet_icon_with_bg.png';
 
-////Phase 3 images
+  ////Phase 3 images
   static String dashboardFooterBg = 'assets/images/dashboard_footer_bg_img.png';
   static String commonFooterBgImg =
       'assets/images/mask_common_footer_bg_img.png';
@@ -115,20 +115,14 @@ class ImageUtility {
   static String categoryBgImg = 'assets/images/category_bg_img.png';
   static String maskWithSprinkleImg =
       'assets/images/mask_with_sprinkle_img.png';
-  static String profileInfoBgImage =
-      'assets/images/profile_info_bg_image.png';
-  static String stayHealthyImage =
-      'assets/images/stay_healthy_image.png';
-  static String noReminderImage =
-      'assets/images/no_reminder_image.png';
-  static String nftBoxVideoAnimation =
-      'assets/images/nft_animation_video.mp4';
+  static String profileInfoBgImage = 'assets/images/profile_info_bg_image.png';
+  static String stayHealthyImage = 'assets/images/stay_healthy_image.png';
+  static String noReminderImage = 'assets/images/no_reminder_image.png';
+  static String bmrHeaderImage = 'assets/images/bmr_header_image.png';
   static String stepmintLogoVideoAnimation =
       'assets/images/stepmint_logo_video.mp4';
 
-
-
-////icons
+  ////icons
   static const String stepIcon = 'assets/icons/step_icon.png';
   static const String circleStepIcon = 'assets/icons/circle_step_icon.png';
   static const String goalIcon = 'assets/icons/goal_icon.png';
@@ -148,7 +142,8 @@ class ImageUtility {
   static const String femaleIcon = 'assets/icons/female_icon.png';
   static const String otherIcon = 'assets/icons/other_icon.png';
   static const String fitnessInfoIcon = 'assets/icons/fitness_info_icon.png';
-  static const String personalProfileIcon = 'assets/icons/personal_profile_icon.png';
+  static const String personalProfileIcon =
+      'assets/icons/personal_profile_icon.png';
   static const String waterIcon = 'assets/icons/water_icon.png';
   static const String reminderIcon = 'assets/icons/reminder_icon.png';
   static const String timeIcon = 'assets/icons/time_icon.png';

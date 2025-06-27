@@ -99,6 +99,7 @@ class RouteName {
   static const String editReminderScreen = "/EditReminderScreen";
 
   ///BMI BMR 
-  static const String bmiBmrDetailScreen = "/bmiBmrDetailScreen";
+  static const String bmiDetailScreen = "/bmiDetailScreen";
+  static const String bmrDetailScreen = "/bmrDetailScreen";
   
 }

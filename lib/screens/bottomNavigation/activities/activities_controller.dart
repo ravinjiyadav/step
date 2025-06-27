@@ -108,7 +108,7 @@ class ActivitiesController extends GetxController {
 
     if (res["success"] == true) {
       AppLogger.logD('success');
-      calculateHealthMetrix.value = CalculateHealthMetrixModel.fromJson(res);
+      calculateHealthMetrix.value = CalculateHealthMetrixModel.fromJson(res );
       update();
     } else {
       AppLogger.logD(res["msg"]);

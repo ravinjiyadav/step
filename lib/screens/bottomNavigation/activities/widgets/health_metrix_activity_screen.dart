@@ -15,136 +15,131 @@ class HealthMetrixActivityScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Obx(() {
-      return (controller.calculateHealthMetrix.value.data?.isBlank == true)
-          ? SizedBox(
-              height: 400.h,
-              child: noDataFound(text: 'Your health profile data is empty'),
-            )
-          : Column(
-              children: [
-                SizedBox(height: 20.h),
-                Row(
-                  children: [
-                    Expanded(
-                      child: InkWell(
-                        onTap: () {
-                          Routes.bmiBmrDetailScreen(1);
-                        },
-                        child: HealthMetrixCommonContainer(
-                          image: ImageUtility.bmrIcon,
-                          title:
-                              controller
-                                  .calculateHealthMetrix
-                                  .value
-                                  .data
-                                  ?.bmi
-                                  ?.title ??
-                              '',
-                          value:
-                              controller
-                                  .calculateHealthMetrix
-                                  .value
-                                  .data
-                                  ?.bmi
-                                  ?.value
-                                  .toString() ??
-                              '',
-                          textUnit:
-                              controller
-                                  .calculateHealthMetrix
-                                  .value
-                                  .data
-                                  ?.bmi
-                                  ?.category ??
-                              '',
-                        ),
-                      ),
-                    ),
-                    SizedBox(width: 20.w),
-                    Expanded(
-                      child: InkWell(
-                        onTap: () {
-                          Routes.bmiBmrDetailScreen(2);
-                        },
-                        child: HealthMetrixCommonContainer(
-                          image: ImageUtility.bmiIcon,
-                          title:
-                              controller
-                                  .calculateHealthMetrix
-                                  .value
-                                  .data
-                                  ?.bmr
-                                  ?.title ??
-                              '',
-                          value:
-                              controller
-                                  .calculateHealthMetrix
-                                  .value
-                                  .data
-                                  ?.bmr
-                                  ?.value
-                                  .toString() ??
-                              '',
-                          textUnit: 'Kcal/day',
-                        ),
-                      ),
-                    ),
-                  ],
+      if (controller.isHealthDataLoading.value &&
+          controller.calculateHealthMetrix.value.data.isBlank == true) {
+        return SizedBox(height: 200, child: circleProgressIndCustom());
+      }
+      if (!controller.isHealthDataLoading.value &&
+          controller.calculateHealthMetrix.value.data.isBlank == true) {
+        return Center(
+          child: Column(
+            children: [
+              SizedBox(height: 160.h),
+              noDataFound(text: 'Your data is not recorded yet.'),
+            ],
+          ),
+        );
+      }
+      return Column(
+        children: [
+          SizedBox(height: 20.h),
+          Row(
+            children: [
+              Expanded(
+                child: InkWell(
+                  onTap: () {
+                    Routes.bmiDetailScreen(1);
+                  },
+                  child: HealthMetrixCommonContainer(
+                    image: ImageUtility.bmrIcon,
+                    title:
+                        controller
+                            .calculateHealthMetrix
+                            .value
+                            .data
+                            ?.bmi
+                            ?.title ??
+                        '',
+                    value:
+                        controller.calculateHealthMetrix.value.data?.bmi?.value
+                            .toString() ??
+                        '',
+                    textUnit:
+                        controller
+                            .calculateHealthMetrix
+                            .value
+                            .data
+                            ?.bmi
+                            ?.category ??
+                        '',
+                  ),
                 ),
-                SizedBox(height: 20.h),
-                Row(
-                  children: [
-                    Expanded(
-                      child: HealthMetrixCommonContainer(
-                        image: ImageUtility.bmrIcon,
-                        title:
-                            controller
-                                .calculateHealthMetrix
-                                .value
-                                .data
-                                ?.tdee
-                                ?.title ??
-                            '',
-                        value:
-                            controller
-                                .calculateHealthMetrix
-                                .value
-                                .data
-                                ?.tdee
-                                ?.value
-                                .toString() ??
-                            '',
-                        textUnit: 'Kcal/day',
-                      ),
-                    ),
-                    SizedBox(width: 20.w),
-                    Expanded(
-                      child: HealthMetrixCommonContainer(
-                        image: ImageUtility.targetIcon,
-                        title:
-                            controller
-                                .calculateHealthMetrix
-                                .value
-                                .data
-                                ?.goals
-                                ?.title ??
-                            '',
-                        value:
-                            controller
-                                .calculateHealthMetrix
-                                .value
-                                .data
-                                ?.goals
-                                ?.dailyCalories
-                                ?.toString() ??
-                            '',
-                        textUnit: 'Kcal/day',
-                      ),
-                    ),
-                  ],
+              ),
+              SizedBox(width: 20.w),
+              Expanded(
+                child: InkWell(
+                  onTap: () {
+                    Routes.bmrDetailScreen();
+                  },
+                  child: HealthMetrixCommonContainer(
+                    image: ImageUtility.bmiIcon,
+                    title:
+                        controller
+                            .calculateHealthMetrix
+                            .value
+                            .data
+                            ?.bmr
+                            ?.title ??
+                        '',
+                    value:
+                        controller.calculateHealthMetrix.value.data?.bmr?.value
+                            .toString() ??
+                        '',
+                    textUnit: 'Kcal/day',
+                  ),
                 ),
-              ],
-            );
+              ),
+            ],
+          ),
+          SizedBox(height: 20.h),
+          Row(
+            children: [
+              Expanded(
+                child: HealthMetrixCommonContainer(
+                  image: ImageUtility.bmrIcon,
+                  title:
+                      controller
+                          .calculateHealthMetrix
+                          .value
+                          .data
+                          ?.tdee
+                          ?.title ??
+                      '',
+                  value:
+                      controller.calculateHealthMetrix.value.data?.tdee?.value
+                          .toString() ??
+                      '',
+                  textUnit: 'Kcal/day',
+                ),
+              ),
+              SizedBox(width: 20.w),
+              Expanded(
+                child: HealthMetrixCommonContainer(
+                  image: ImageUtility.targetIcon,
+                  title:
+                      controller
+                          .calculateHealthMetrix
+                          .value
+                          .data
+                          ?.goal
+                          ?.title ??
+                      '',
+                  value:
+                      controller
+                          .calculateHealthMetrix
+                          .value
+                          .data
+                          ?.goal
+                          ?.dailyCalories
+                          ?.toString() ??
+                      '',
+                  textUnit: 'Kcal/day',
+                ),
+              ),
+            ],
+          ),
+        ],
+      );
     });
   }
 }
