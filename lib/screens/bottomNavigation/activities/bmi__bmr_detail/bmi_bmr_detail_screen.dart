@@ -9,6 +9,7 @@ import 'package:step_app/utilities/color_utility.dart';
 import 'package:step_app/utilities/image_utility.dart';
 import 'package:step_app/utilities/style_utility.dart';
 import 'package:step_app/widgets/appbars/common_appbar.dart';
+import 'package:step_app/widgets/footer_gif_widget.dart';
 
 class BMIBMRDetailScreen extends StatefulWidget {
   const BMIBMRDetailScreen({super.key});
@@ -41,6 +42,7 @@ class _BMIBMRDetailScreenState extends State<BMIBMRDetailScreen> {
         ),
         body: Stack(
           children: [
+            FooterGifWidget(),
             Column(
               children: [
                 controller.id.value == 1
