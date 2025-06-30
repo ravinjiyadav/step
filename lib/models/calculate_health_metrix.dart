@@ -38,6 +38,10 @@ class Data {
 
   Data({this.bmi, this.bmr, this.bmrTable, this.tdee, this.goal});
 
+ // Add this method
+  bool get isEmpty {
+    return bmi == null && bmr == null && tdee == null && goal == null;
+  }
   Data.fromJson(Map<String, dynamic> json) {
     bmi = json['bmi'] != null ? new Bmi.fromJson(json['bmi']) : null;
     bmr = json['bmr'] != null ? new Bmr.fromJson(json['bmr']) : null;

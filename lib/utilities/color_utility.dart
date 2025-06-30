@@ -172,6 +172,13 @@ class ColorUtility {
   static const Color color1A1A1A = Color(0xFF1A1A1A);
   static const Color color001A09 = Color(0xFF001A09);
 
+  //////Bar Color
+  static const Color colorBC2020 = Color(0xFFBC2020);
+  static const Color colorD38888 = Color(0xFFD38888);
+  static const Color colorFCE400 = Color(0xFFFCE400);
+  static const Color color1C8137 = Color(0xFF1C8137);
+  static const Color color8A1001 = Color(0xFF8A1001);
+
   static Color borderColor = Colors.grey.withValues(alpha: 0.5);
 
   static Shader linearGradientText = const LinearGradient(

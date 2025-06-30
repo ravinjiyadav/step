@@ -116,15 +116,7 @@ class ActivitiesController extends GetxController {
     isHealthDataLoading.value = false;
   }
 
-  // resetVariable() {
-  //   isLoading.value = false;
-  //   // isLoadingScreenShot.value = false;
-  //   activityWeekMonthModel.value = ActivityWeekMonthStaticModel();
-  //   tabSelected.value = ActivityTab.week;
-  //   tabActivitySelected.value = ActivityStepAndHealthTab.step;
-  //   // amountcontroller.clear();
-  // }
-
+  
   @override
   void dispose() {
     super.dispose();
