@@ -52,13 +52,13 @@ class _UpdateHealthProfileScreenState extends State<UpdateHealthProfileScreen> {
                   backgroundColor: Colors.black,
                   itemExtent: 32,
                   onSelectedItemChanged: (int index) {
-                    selectedFeet = '${index + 4}ft';
+                    selectedFeet = '${index + 4} ft';
                     controller.updateHeight(selectedFeet, selectedInch);
                   },
                   children: List.generate(
                     4,
                     (index) => Text(
-                      '${index + 4}ft',
+                      '${index + 4} ft',
                       style: TextStyle(color: Colors.white),
                     ),
                   ),
@@ -71,13 +71,13 @@ class _UpdateHealthProfileScreenState extends State<UpdateHealthProfileScreen> {
                   backgroundColor: Colors.black,
                   itemExtent: 32,
                   onSelectedItemChanged: (int index) {
-                    selectedInch = '$index${index == 1 ? 'inch' : 'inches'}';
+                    selectedInch = '$index${index == 1 ? ' inch' : ' inches'}';
                     controller.updateHeight(selectedFeet, selectedInch);
                   },
                   children: List.generate(
                     12,
                     (index) => Text(
-                      '$index${index == 1 ? 'inch' : 'inches'}',
+                      '$index${index == 1 ? ' inch' : ' inches'}',
                       style: TextStyle(color: Colors.white),
                     ),
                   ),
@@ -228,28 +228,6 @@ class _UpdateHealthProfileScreenState extends State<UpdateHealthProfileScreen> {
                                     controller: controller.unitController,
                                     hintText: "Select Unit",
                                   ),
-
-                                  // CustomDropDownField(
-                                  //   value: controller.selectWeightUnit,
-                                  //   label: 'Unit',
-                                  //   hintText: 'Select Unit',
-                                  //   labelShow: true,
-                                  //   onChanged: (newValue) {
-                                  //     controller.selectWeightUnit.value =
-                                  //         newValue!;
-                                  //   },
-                                  //   items: controller.weightUnitList
-                                  //       .map(
-                                  //         (WeightUnitsData value) =>
-                                  //             DropdownMenuItem<WeightUnitsData>(
-                                  //               value: value,
-                                  //               child: Text(
-                                  //                 value.unit?.capitalize ?? '',
-                                  //               ),
-                                  //             ),
-                                  //       )
-                                  //       .toList(),
-                                  // ),
                                 ),
                               ],
                             ),
@@ -261,7 +239,7 @@ class _UpdateHealthProfileScreenState extends State<UpdateHealthProfileScreen> {
                                   text:
                                       (controller.selectedFeet.value != null &&
                                           controller.selectedInch.value != null)
-                                      ? '${controller.selectedFeet.value}ft ${controller.selectedInch.value}inches'
+                                      ? '${controller.selectedFeet.value} ft ${controller.selectedInch.value} inches'
                                       : controller.isHeightSelected.value
                                       ? controller.selectedHeight.value
                                       : '',
@@ -316,45 +294,7 @@ class _UpdateHealthProfileScreenState extends State<UpdateHealthProfileScreen> {
                                 ),
                               ),
                             ),
-
-                            // CustomDropDownField(
-                            //   labelShow: true,
-                            //   label: 'Profession',
-                            //   hintText: 'Select Profession',
-                            //   value: controller.selectProfessionType,
-                            //   onChanged: (newValue) {
-                            //     controller.selectProfessionType.value =
-                            //         newValue!;
-                            //   },
-                            //   items: controller.professionList
-                            //       .map(
-                            //         (value) => DropdownMenuItem(
-                            //           value: value,
-                            //           child: Text(value.profession ?? ''),
-                            //         ),
-                            //       )
-                            //       .toList(),
-                            // ),
                             SizedBox(height: 20.h),
-
-                            // CustomDropDownField(
-                            //   labelShow: true,
-                            //   label: 'Fitness Level',
-                            //   hintText: 'Select Fitness Level',
-                            //   value: controller.selectFitnessLevelType,
-                            //   onChanged: (newValue) {
-                            //     controller.selectFitnessLevelType.value =
-                            //         newValue!;
-                            //   },
-                            //   items: controller.fitnessLevelList
-                            //       .map(
-                            //         (value) => DropdownMenuItem(
-                            //           value: value,
-                            //           child: Text(value.fitnessLevel ?? ''),
-                            //         ),
-                            //       )
-                            //       .toList(),
-                            // ),
                             BlacktextField(
                               readonly: true,
                               key: controller.professionTypeGlobalKey,
@@ -381,25 +321,6 @@ class _UpdateHealthProfileScreenState extends State<UpdateHealthProfileScreen> {
                               suffixIconColor: Colors.white,
                             ),
                             SizedBox(height: 20.h),
-
-                            // CustomDropDownField(
-                            //   labelShow: true,
-                            //   label: 'Fitness Goal',
-                            //   hintText: 'Select Fitness Goal',
-                            //   value: controller.selectFitnessGoalType,
-                            //   onChanged: (newValue) {
-                            //     controller.selectFitnessGoalType.value =
-                            //         newValue!;
-                            //   },
-                            //   items: controller.fitnessGoalList
-                            //       .map(
-                            //         (value) => DropdownMenuItem(
-                            //           value: value,
-                            //           child: Text(value.goal ?? ''),
-                            //         ),
-                            //       )
-                            //       .toList(),
-                            // ),
                             BlacktextField(
                               readonly: true,
                               key: controller.fitnessLevelKey,

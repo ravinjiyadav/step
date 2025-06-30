@@ -13,15 +13,15 @@ class CalculateHealthMetrixModel {
     status = json['status'];
     msg = json['msg'];
     epoch = json['epoch'];
-    data = json['data'] != null ? new Data.fromJson(json['data']) : null;
+    data = json['data'] != null ?  Data.fromJson(json['data']) : null;
   }
 
   Map<String, dynamic> toJson() {
-    final Map<String, dynamic> data = new Map<String, dynamic>();
-    data['success'] = this.success;
-    data['status'] = this.status;
-    data['msg'] = this.msg;
-    data['epoch'] = this.epoch;
+    final Map<String, dynamic> data =  Map<String, dynamic>();
+    data['success'] = success;
+    data['status'] = status;
+    data['msg'] = msg;
+    data['epoch'] = epoch;
     if (this.data != null) {
       data['data'] = this.data!.toJson();
     }
@@ -43,35 +43,35 @@ class Data {
     return bmi == null && bmr == null && tdee == null && goal == null;
   }
   Data.fromJson(Map<String, dynamic> json) {
-    bmi = json['bmi'] != null ? new Bmi.fromJson(json['bmi']) : null;
-    bmr = json['bmr'] != null ? new Bmr.fromJson(json['bmr']) : null;
+    bmi = json['bmi'] != null ?  Bmi.fromJson(json['bmi']) : null;
+    bmr = json['bmr'] != null ?  Bmr.fromJson(json['bmr']) : null;
     if (json['bmrTable'] != null) {
       bmrTable = <BmrTable>[];
       json['bmrTable'].forEach((v) {
-        bmrTable!.add(new BmrTable.fromJson(v));
+        bmrTable!.add( BmrTable.fromJson(v));
       });
     }
-    tdee = json['tdee'] != null ? new Tdee.fromJson(json['tdee']) : null;
-    goal = json['goal'] != null ? new Goal.fromJson(json['goal']) : null;
+    tdee = json['tdee'] != null ?  Tdee.fromJson(json['tdee']) : null;
+    goal = json['goal'] != null ?  Goal.fromJson(json['goal']) : null;
     
   }
 
   Map<String, dynamic> toJson() {
-    final Map<String, dynamic> data = new Map<String, dynamic>();
-    if (this.bmi != null) {
-      data['bmi'] = this.bmi!.toJson();
+    final Map<String, dynamic> data =  Map<String, dynamic>();
+    if (bmi != null) {
+      data['bmi'] = bmi!.toJson();
     }
-    if (this.bmr != null) {
-      data['bmr'] = this.bmr!.toJson();
+    if (bmr != null) {
+      data['bmr'] = bmr!.toJson();
     }
-    if (this.bmrTable != null) {
-      data['bmrTable'] = this.bmrTable!.map((v) => v.toJson()).toList();
+    if (bmrTable != null) {
+      data['bmrTable'] = bmrTable!.map((v) => v.toJson()).toList();
     }
-    if (this.tdee != null) {
-      data['tdee'] = this.tdee!.toJson();
+    if (tdee != null) {
+      data['tdee'] = tdee!.toJson();
     }
-    if (this.goal != null) {
-      data['goal'] = this.goal!.toJson();
+    if (goal != null) {
+      data['goal'] = goal!.toJson();
     }
     
     return data;
@@ -79,7 +79,7 @@ class Data {
 }
 
 class Bmi {
-  double? value;
+  num? value;
   String? title;
   String? category;
   String? recommendation;
@@ -109,27 +109,27 @@ class Bmi {
     prime = json['prime'];
     ponderalIndex = json['ponderalIndex'];
     healthyRange = json['healthyRange'] != null
-        ? new HealthyRange.fromJson(json['healthyRange'])
+        ?  HealthyRange.fromJson(json['healthyRange'])
         : null;
     healthyWeightRangeKg = json['healthyWeightRangeKg'] != null
-        ? new HealthyRange.fromJson(json['healthyWeightRangeKg'])
+        ?  HealthyRange.fromJson(json['healthyWeightRangeKg'])
         : null;
   }
 
   Map<String, dynamic> toJson() {
-    final Map<String, dynamic> data = new Map<String, dynamic>();
-    data['value'] = this.value;
-    data['title'] = this.title;
-    data['category'] = this.category;
-    data['recommendation'] = this.recommendation;
-    data['description'] = this.description;
-    data['prime'] = this.prime;
-    data['ponderalIndex'] = this.ponderalIndex;
-    if (this.healthyRange != null) {
-      data['healthyRange'] = this.healthyRange!.toJson();
+    final Map<String, dynamic> data =  Map<String, dynamic>();
+    data['value'] = value;
+    data['title'] = title;
+    data['category'] = category;
+    data['recommendation'] = recommendation;
+    data['description'] = description;
+    data['prime'] = prime;
+    data['ponderalIndex'] = ponderalIndex;
+    if (healthyRange != null) {
+      data['healthyRange'] = healthyRange!.toJson();
     }
-    if (this.healthyWeightRangeKg != null) {
-      data['healthyWeightRangeKg'] = this.healthyWeightRangeKg!.toJson();
+    if (healthyWeightRangeKg != null) {
+      data['healthyWeightRangeKg'] = healthyWeightRangeKg!.toJson();
     }
     return data;
   }
@@ -147,9 +147,9 @@ class HealthyRange {
   }
 
   Map<String, dynamic> toJson() {
-    final Map<String, dynamic> data = new Map<String, dynamic>();
-    data['min'] = this.min;
-    data['max'] = this.max;
+    final Map<String, dynamic> data =  Map<String, dynamic>();
+    data['min'] = min;
+    data['max'] = max;
     return data;
   }
 }
@@ -168,10 +168,10 @@ class Bmr {
   }
 
   Map<String, dynamic> toJson() {
-    final Map<String, dynamic> data = new Map<String, dynamic>();
-    data['title'] = this.title;
-    data['value'] = this.value;
-    data['description'] = this.description;
+    final Map<String, dynamic> data =  Map<String, dynamic>();
+    data['title'] = title;
+    data['value'] = value;
+    data['description'] = description;
     return data;
   }
 }
@@ -188,9 +188,9 @@ class BmrTable {
   }
 
   Map<String, dynamic> toJson() {
-    final Map<String, dynamic> data = new Map<String, dynamic>();
-    data['level'] = this.level;
-    data['calories'] = this.calories;
+    final Map<String, dynamic> data =  Map<String, dynamic>();
+    data['level'] = level;
+    data['calories'] = calories;
     return data;
   }
 }
@@ -211,11 +211,11 @@ class Tdee {
   }
 
   Map<String, dynamic> toJson() {
-    final Map<String, dynamic> data = new Map<String, dynamic>();
-    data['value'] = this.value;
-    data['title'] = this.title;
-    data['fitnessLevel'] = this.fitnessLevel;
-    data['description'] = this.description;
+    final Map<String, dynamic> data =  Map<String, dynamic>();
+    data['value'] = value;
+    data['title'] = title;
+    data['fitnessLevel'] = fitnessLevel;
+    data['description'] = description;
     return data;
   }
 }
@@ -243,12 +243,20 @@ class Goal {
   }
 
   Map<String, dynamic> toJson() {
-    final Map<String, dynamic> data = new Map<String, dynamic>();
-    data['title'] = this.title;
-    data['goal'] = this.goal;
-    data['dailyCalories'] = this.dailyCalories;
-    data['description'] = this.description;
-    data['adjustment'] = this.adjustment;
+    final Map<String, dynamic> data =  Map<String, dynamic>();
+    data['title'] = title;
+    data['goal'] = goal;
+    data['dailyCalories'] = dailyCalories;
+    data['description'] = description;
+    data['adjustment'] = adjustment;
     return data;
   }
 }
+
+
+
+/////////////////////////////////////////////////////////////
+// Add this method
+  // bool get isEmpty {
+  //   return bmi == null && bmr == null && tdee == null && goal == null;
+  // }

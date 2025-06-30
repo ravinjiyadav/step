@@ -4,7 +4,7 @@ import 'package:step_app/utilities/color_utility.dart';
 import 'package:syncfusion_flutter_gauges/gauges.dart';
 
 class SpeedometerWidget extends StatelessWidget {
-  final double bmiValue;
+  final num bmiValue;
 
   SpeedometerWidget({super.key, required this.bmiValue});
 
@@ -45,7 +45,7 @@ class SpeedometerWidget extends StatelessWidget {
             pointers: [
               NeedlePointer(
                 needleColor: ColorUtility.colorFFFFF,
-                value: bmiValue,
+                value: bmiValue.toDouble(),
                 enableAnimation: true,
                 needleLength: 0.41,
                 needleStartWidth: 1,

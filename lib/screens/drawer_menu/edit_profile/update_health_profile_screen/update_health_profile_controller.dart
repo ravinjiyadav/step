@@ -62,7 +62,7 @@ class UpdateHealthProfileController extends GetxController {
   void updateHeight(String feet, String inch) {
     feet = feet.trim();
     inch = inch.trim();
-    selectedHeight.value = "${feetValue ?? ''}ft ${inchValue ?? ''}inches"
+    selectedHeight.value = "${feetValue ?? ''} ft ${inchValue ?? ''} inches"
         .trim(); // Show empty if null
     // Check if feet and inch are valid
     if (feet.isEmpty || inch.isEmpty) {

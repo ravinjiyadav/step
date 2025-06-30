@@ -76,13 +76,13 @@ class _HealthProfileScreenState extends State<UserHealthProfileInfoScreen> {
                   backgroundColor: Colors.black,
                   itemExtent: 32,
                   onSelectedItemChanged: (int index) {
-                    selectedInch = '$index${index == 1 ? 'inch' : 'inches'}';
+                    selectedInch = '$index${index == 1 ? ' inch' : ' inches'}';
                     controller.updateHeight(selectedFeet, selectedInch);
                   },
                   children: List.generate(
                     12,
                     (index) => Text(
-                      '$index${index == 1 ? 'inch' : 'inches'}',
+                      '$index${index == 1 ? ' inch' : ' inches'}',
                       style: TextStyle(color: Colors.white),
                     ),
                   ),
@@ -117,7 +117,7 @@ class _HealthProfileScreenState extends State<UserHealthProfileInfoScreen> {
                           horizontal: 16.w,
                           vertical: 20.h,
                         ),
-                        //Coment
+
                         child: Column(
                           crossAxisAlignment: CrossAxisAlignment.start,
                           children: [
@@ -217,32 +217,6 @@ class _HealthProfileScreenState extends State<UserHealthProfileInfoScreen> {
                                     controller: controller.unitController,
                                     hintText: "Select Unit",
                                   ),
-
-                                  //  CustomDropDownField(
-                                  //   value: controller.selectWeightUnit,
-                                  //   label: 'Unit',
-                                  //   labelShow: true,
-                                  //   hintText: 'Select Unit',
-                                  //   onChanged: (newValue) {
-                                  //     controller.selectWeightUnit.value =
-                                  //         newValue!;
-
-                                  //     AppLogger.logD(
-                                  //       'Selected weight unit: ${newValue.unit}',
-                                  //     );
-                                  //   },
-                                  //   items: controller.weightUnitList
-                                  //       .map(
-                                  //         (WeightUnitsData value) =>
-                                  //             DropdownMenuItem<WeightUnitsData>(
-                                  //               value: value,
-                                  //               child: Text(
-                                  //                 value.unit!.capitalize ?? '',
-                                  //               ),
-                                  //             ),
-                                  //       )
-                                  //       .toList(),
-                                  // ),
                                 ),
                               ],
                             ),
@@ -260,7 +234,6 @@ class _HealthProfileScreenState extends State<UserHealthProfileInfoScreen> {
                                       fontSize: TextSizeUtility.textSize14.sp,
                                     ),
                                 onTap: () => showHeightPicker(context),
-
                                 decoration: InputDecoration(
                                   contentPadding: EdgeInsets.only(
                                     left: 16.w,
