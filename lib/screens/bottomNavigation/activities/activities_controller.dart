@@ -48,10 +48,15 @@ class ActivitiesController extends GetxController {
     ActivityStepAndHealthTab activityTabValueStepHealth,
   ) async {
     tabActivitySelected.value = activityTabValueStepHealth;
-    if (tabActivitySelected.value == ActivityStepAndHealthTab.healthMatrix) {
+     if (!isFetchOnce.value) {
       await healthProfileController.getHealthProfileDataApi();
       await calculateHealthMetrixApi();
+      isFetchOnce.value = true; 
     }
+    // if (tabActivitySelected.value == ActivityStepAndHealthTab.healthMatrix) {
+    //   await healthProfileController.getHealthProfileDataApi();
+    //   await calculateHealthMetrixApi();
+    // }
   }
 
   Rx<ActivityWeekMonthStaticModel> activityWeekMonthModel =

@@ -84,7 +84,7 @@ class Bmi {
   String? category;
   String? recommendation;
   String? description;
-  double? prime;
+  num? prime;
   num? ponderalIndex;
   HealthyRange? healthyRange;
   HealthyRange? healthyWeightRangeKg;

@@ -59,55 +59,6 @@ class HealthMetrixActivityScreen extends StatelessWidget {
         );
       }
 
-      //   // ✅ Show actual data
-      //   return YourDataWidgets(); // same as before
-      // });
-      // final data = controller.calculateHealthMetrix.value.data;
-      // return controller.isHealthDataLoading.value &&
-      //         (controller.calculateHealthMetrix.value.data == null ||
-      //             controller.calculateHealthMetrix.value.data!.isEmpty)
-      //     ? SizedBox(height: 200.h, child: circleProgressIndCustom())
-      //     : (!controller.isHealthDataLoading.value &&
-      //               controller.calculateHealthMetrix.value.data == null ||
-      //           controller.calculateHealthMetrix.value.data!.isEmpty)
-      //     ? Center(
-      //         child: Column(
-      //           mainAxisAlignment: MainAxisAlignment.center,
-      //           children: [
-      //             SizedBox(height: 160.h),
-      //             RichText(
-      //               text: TextSpan(
-      //                 text:
-      //                     'Activate your Health Matrix for personalized insights.',
-      //                 style: StyleUtility.soraNormalFFFFFTextStyle.copyWith(
-      //                   fontSize: 14.sp,
-      //                 ),
-      //                 children: [
-      //                   TextSpan(
-      //                     text: ' Click here ',
-      //                     style: StyleUtility.soraNormalFFFFFTextStyle.copyWith(
-      //                       fontSize: 16.sp,
-      //                       color: ColorUtility.color19C5DC,
-      //                     ),
-      //                     recognizer: TapGestureRecognizer()
-      //                       ..onTap = () {
-      //                         Routes.updateHealthProfileScreen();
-      //                       },
-      //                   ),
-      //                   TextSpan(
-      //                     text: 'to update your health profile now!',
-      //                     style: StyleUtility.soraNormalFFFFFTextStyle.copyWith(
-      //                       fontSize: 14.sp,
-      //                     ),
-      //                   ),
-      //                 ],
-      //               ),
-      //             ),
-      //           ],
-      //         ),
-      //       )
-      //     :
-     
       return Column(
         children: [
           SizedBox(height: 20.h),
