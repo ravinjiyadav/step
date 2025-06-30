@@ -41,6 +41,7 @@ class _BMIDetailScreenState extends State<BMIDetailScreen> {
           children: [
             FooterGifWidget(),
             SingleChildScrollView(
+              physics: AlwaysScrollableScrollPhysics(),
               child: Column(
                 children: [
                   SpeedometerWidget(
@@ -126,6 +127,7 @@ class _BMIDetailScreenState extends State<BMIDetailScreen> {
                   ),
                   SizedBox(height: 15.h),
                   BmiInfoWidget(controller: controller),
+                  SizedBox(height: 100.h),
                 ],
               ),
             ),

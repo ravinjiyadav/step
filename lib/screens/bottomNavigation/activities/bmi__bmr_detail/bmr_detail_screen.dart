@@ -73,6 +73,7 @@ class BmrDetailScreen extends StatelessWidget {
                     ),
                     SizedBox(height: 10.h),
                     BmrInfoWidget(controller: controller),
+                    SizedBox(height: 100.h),
                   ],
                 ),
               ),

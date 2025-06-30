@@ -9,12 +9,12 @@ import 'package:step_app/utilities/enum.dart';
 class ActivitiesController extends GetxController {
   RxBool isLoading = false.obs;
   RxBool isHealthDataLoading = false.obs;
+  RxBool isFetchOnce = false.obs;
   Rx<ActivityTab> tabSelected = ActivityTab.week.obs;
   Rx<ActivityStepAndHealthTab> tabActivitySelected =
       ActivityStepAndHealthTab.step.obs;
 
   RxInt id = 0.obs;
-
 
   final UpdateHealthProfileController healthProfileController = Get.put(
     UpdateHealthProfileController(),
@@ -85,6 +85,7 @@ class ActivitiesController extends GetxController {
 
   Future<void> calculateHealthMetrixApi() async {
     isHealthDataLoading.value = true;
+    isFetchOnce.value = false;
     final Map<String, dynamic> rawData = {
       "weight": healthProfileController.getHealthProfileData.value.weight,
 
@@ -108,15 +109,16 @@ class ActivitiesController extends GetxController {
 
     if (res["success"] == true) {
       AppLogger.logD('success');
-      calculateHealthMetrix.value = CalculateHealthMetrixModel.fromJson(res );
+      calculateHealthMetrix.value = CalculateHealthMetrixModel.fromJson(res);
       update();
     } else {
       AppLogger.logD(res["msg"]);
     }
+    await Future.delayed(Duration(milliseconds: 100)); // small delay helps UI
     isHealthDataLoading.value = false;
+    isFetchOnce.value = true;
   }
 
-  
   @override
   void dispose() {
     super.dispose();

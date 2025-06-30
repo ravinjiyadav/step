@@ -17,122 +17,165 @@ class HealthMetrixActivityScreen extends StatelessWidget {
   Widget build(BuildContext context) {
     return Obx(() {
       final data = controller.calculateHealthMetrix.value.data;
-      return controller.isHealthDataLoading.value &&
-              (controller.calculateHealthMetrix.value.data == null ||
-                  controller.calculateHealthMetrix.value.data!.isEmpty)
-          ? SizedBox(height: 200.h, child: circleProgressIndCustom())
-          : (!controller.isHealthDataLoading.value &&
-                    controller.calculateHealthMetrix.value.data == null ||
-                controller.calculateHealthMetrix.value.data!.isEmpty)
-          ? Center(
-              child: Column(
-                mainAxisAlignment: MainAxisAlignment.center,
-                children: [
-                  SizedBox(height: 160.h),
-                  RichText(
-                    text: TextSpan(
-                      text:
-                          'Activate your Health Matrix for personalized insights.',
+      if (!controller.isFetchOnce.value) {
+        return SizedBox(height: 200.h, child: circleProgressIndCustom());
+      }
+      if (data == null || data.isEmpty) {
+        return Center(
+          child: Column(
+            mainAxisAlignment: MainAxisAlignment.center,
+            children: [
+              SizedBox(height: 160.h),
+              RichText(
+                text: TextSpan(
+                  text:
+                      'Activate your Health Matrix for personalized insights.',
+                  style: StyleUtility.soraNormalFFFFFTextStyle.copyWith(
+                    fontSize: 14.sp,
+                  ),
+                  children: [
+                    TextSpan(
+                      text: ' Click here ',
+                      style: StyleUtility.soraNormalFFFFFTextStyle.copyWith(
+                        fontSize: 16.sp,
+                        color: ColorUtility.color19C5DC,
+                      ),
+                      recognizer: TapGestureRecognizer()
+                        ..onTap = () {
+                          Routes.updateHealthProfileScreen();
+                        },
+                    ),
+                    TextSpan(
+                      text: 'to update your health profile now!',
                       style: StyleUtility.soraNormalFFFFFTextStyle.copyWith(
                         fontSize: 14.sp,
                       ),
-                      children: [
-                        TextSpan(
-                          text: ' Click here ',
-                          style: StyleUtility.soraNormalFFFFFTextStyle.copyWith(
-                            fontSize: 16.sp,
-                            color: ColorUtility.color19C5DC,
-                          ),
-                          recognizer: TapGestureRecognizer()
-                            ..onTap = () {
-                              Routes.updateHealthProfileScreen();
-                            },
-                        ),
-                        TextSpan(
-                          text: 'to update your health profile now!',
-                          style: StyleUtility.soraNormalFFFFFTextStyle.copyWith(
-                            fontSize: 14.sp,
-                          ),
-                        ),
-                      ],
                     ),
-                  ),
-                ],
+                  ],
+                ),
               ),
-            )
-          : Column(
-              children: [
-                SizedBox(height: 20.h),
-                Row(
-                  children: [
-                    Expanded(
-                      child: InkWell(
-                        onTap: () {
-                          Routes.bmiDetailScreen(1);
-                        },
-                        child: HealthMetrixCommonContainer(
-                          image: ImageUtility.bmrIcon,
-                          title: data?.bmi?.title ?? '',
-                          value: data?.bmi?.value.toString() ?? '',
-                          textUnit: data?.bmi?.category ?? '',
-                        ),
-                      ),
-                    ),
-                    SizedBox(width: 20.w),
-                    Expanded(
-                      child: InkWell(
-                        onTap: () {
-                          Routes.bmrDetailScreen();
-                        },
-                        child: HealthMetrixCommonContainer(
-                          image: ImageUtility.bmiIcon,
-                          title: data?.bmr?.title ?? '',
-                          value:
-                              controller
-                                  .calculateHealthMetrix
-                                  .value
-                                  .data
-                                  ?.bmr
-                                  ?.value
-                                  .toString() ??
-                              '',
-                          textUnit: 'Kcal/day',
-                        ),
-                      ),
-                    ),
-                  ],
+            ],
+          ),
+        );
+      }
+
+      //   // ✅ Show actual data
+      //   return YourDataWidgets(); // same as before
+      // });
+      // final data = controller.calculateHealthMetrix.value.data;
+      // return controller.isHealthDataLoading.value &&
+      //         (controller.calculateHealthMetrix.value.data == null ||
+      //             controller.calculateHealthMetrix.value.data!.isEmpty)
+      //     ? SizedBox(height: 200.h, child: circleProgressIndCustom())
+      //     : (!controller.isHealthDataLoading.value &&
+      //               controller.calculateHealthMetrix.value.data == null ||
+      //           controller.calculateHealthMetrix.value.data!.isEmpty)
+      //     ? Center(
+      //         child: Column(
+      //           mainAxisAlignment: MainAxisAlignment.center,
+      //           children: [
+      //             SizedBox(height: 160.h),
+      //             RichText(
+      //               text: TextSpan(
+      //                 text:
+      //                     'Activate your Health Matrix for personalized insights.',
+      //                 style: StyleUtility.soraNormalFFFFFTextStyle.copyWith(
+      //                   fontSize: 14.sp,
+      //                 ),
+      //                 children: [
+      //                   TextSpan(
+      //                     text: ' Click here ',
+      //                     style: StyleUtility.soraNormalFFFFFTextStyle.copyWith(
+      //                       fontSize: 16.sp,
+      //                       color: ColorUtility.color19C5DC,
+      //                     ),
+      //                     recognizer: TapGestureRecognizer()
+      //                       ..onTap = () {
+      //                         Routes.updateHealthProfileScreen();
+      //                       },
+      //                   ),
+      //                   TextSpan(
+      //                     text: 'to update your health profile now!',
+      //                     style: StyleUtility.soraNormalFFFFFTextStyle.copyWith(
+      //                       fontSize: 14.sp,
+      //                     ),
+      //                   ),
+      //                 ],
+      //               ),
+      //             ),
+      //           ],
+      //         ),
+      //       )
+      //     :
+     
+      return Column(
+        children: [
+          SizedBox(height: 20.h),
+          Row(
+            children: [
+              Expanded(
+                child: InkWell(
+                  onTap: () {
+                    Routes.bmiDetailScreen(1);
+                  },
+                  child: HealthMetrixCommonContainer(
+                    image: ImageUtility.bmrIcon,
+                    title: data?.bmi?.title ?? '',
+                    value: data?.bmi?.value.toString() ?? '',
+                    textUnit: data?.bmi?.category ?? '',
+                  ),
                 ),
-                SizedBox(height: 20.h),
-                Row(
-                  children: [
-                    Expanded(
-                      child: HealthMetrixCommonContainer(
-                        image: ImageUtility.bmrIcon,
-                        title:
-                            controller
-                                .calculateHealthMetrix
-                                .value
-                                .data
-                                ?.tdee
-                                ?.title ??
-                            '',
-                        value: data?.tdee?.value.toString() ?? '',
-                        textUnit: 'Kcal/day',
-                      ),
-                    ),
-                    SizedBox(width: 20.w),
-                    Expanded(
-                      child: HealthMetrixCommonContainer(
-                        image: ImageUtility.targetIcon,
-                        title: data?.goal?.title ?? '',
-                        value: data?.goal?.dailyCalories?.toString() ?? '',
-                        textUnit: 'Kcal/day',
-                      ),
-                    ),
-                  ],
+              ),
+              SizedBox(width: 20.w),
+              Expanded(
+                child: InkWell(
+                  onTap: () {
+                    Routes.bmrDetailScreen();
+                  },
+                  child: HealthMetrixCommonContainer(
+                    image: ImageUtility.bmiIcon,
+                    title: data?.bmr?.title ?? '',
+                    value:
+                        controller.calculateHealthMetrix.value.data?.bmr?.value
+                            .toString() ??
+                        '',
+                    textUnit: 'Kcal/day',
+                  ),
                 ),
-              ],
-            );
+              ),
+            ],
+          ),
+          SizedBox(height: 20.h),
+          Row(
+            children: [
+              Expanded(
+                child: HealthMetrixCommonContainer(
+                  image: ImageUtility.bmrIcon,
+                  title:
+                      controller
+                          .calculateHealthMetrix
+                          .value
+                          .data
+                          ?.tdee
+                          ?.title ??
+                      '',
+                  value: data?.tdee?.value.toString() ?? '',
+                  textUnit: 'Kcal/day',
+                ),
+              ),
+              SizedBox(width: 20.w),
+              Expanded(
+                child: HealthMetrixCommonContainer(
+                  image: ImageUtility.targetIcon,
+                  title: data?.goal?.title ?? '',
+                  value: data?.goal?.dailyCalories?.toString() ?? '',
+                  textUnit: 'Kcal/day',
+                ),
+              ),
+            ],
+          ),
+        ],
+      );
     });
   }
 }
