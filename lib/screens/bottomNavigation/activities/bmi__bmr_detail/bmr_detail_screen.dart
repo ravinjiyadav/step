@@ -30,7 +30,12 @@ class BmrDetailScreen extends StatelessWidget {
                 padding: EdgeInsets.all(16.w),
                 child: Column(
                   children: [
-                    SizedBox(child: Image.asset(ImageUtility.bmrHeaderImage)),
+                    SizedBox(
+                      child: Image.asset(
+                        ImageUtility.bmrHeaderImage,
+                        fit: BoxFit.cover,
+                      ),
+                    ),
                     SizedBox(height: 16.h),
                     Container(
                       padding: EdgeInsets.symmetric(

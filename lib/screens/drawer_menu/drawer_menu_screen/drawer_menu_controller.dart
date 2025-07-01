@@ -22,20 +22,21 @@ class DrawerMenuController extends GetxController {
     if (result == false) return;
 
     bool result2 = await showdialogDeleteAccount2(
-        "Alert",
-        "Please note\n that your data will be permanently deleted and will not be recoverable in the future.",
-        DialogType.deleteAcountConf);
+      "Alert",
+      "Please note\n that your data will be permanently deleted and will not be recoverable in the future.",
+      DialogType.deleteAcountConf,
+    );
     if (result2 == false) return;
 
     isLoading.value = true;
 
-// web view
+    // web view
     final UserController userController = Get.find();
     String deleteUrl =
         '${ApiEndPoint.deleteUserBaseUrl}{"id":${userController.userData.value.userId},"email":"${userController.userData.value.email}","bnb_address":"${userController.userData.value.bnbAddress}","authToken":"${userController.userData.value.jwtToken}"}';
     isLoading.value = false;
     await launchUrlBrowser(deleteUrl);
-// -------------
+    // -------------
 
     isLoading.value = false;
   }
@@ -48,22 +49,24 @@ class DrawerMenuController extends GetxController {
   helpSupportClick() async {
     CommonMethod.showLoadingDialog(Get.context!);
 
-    await ApiService.checkFreeUser().then((value) async {
-      Get.back();
-      if (value.success == true) {
-        checkFreeSignUpModel = value;
+    await ApiService.checkFreeUser()
+        .then((value) async {
+          Get.back();
+          if (value.success == true) {
+            checkFreeSignUpModel = value;
 
-        if (checkFreeSignUpModel?.data?.freeSignup == true) {
-          await showdialogApiError(value.msg ?? "");
-        } else {
-          Routes.ticketRaiseScreen();
-        }
-      } else {
-        await showdialogApiError(value.msg ?? "");
-      }
-    }).onError((error, stackTrace) async {
-      await showdialogApiError(error.toString());
-      Get.back();
-    });
+            if (checkFreeSignUpModel?.data?.freeSignup == true) {
+              await showdialogApiError(value.msg ?? "", isWarning: true);
+            } else {
+              Routes.ticketRaiseScreen();
+            }
+          } else {
+            await showdialogApiError(value.msg ?? "");
+          }
+        })
+        .onError((error, stackTrace) async {
+          await showdialogApiError(error.toString());
+          Get.back();
+        });
   }
 }

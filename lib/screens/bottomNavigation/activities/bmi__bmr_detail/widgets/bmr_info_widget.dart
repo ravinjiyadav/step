@@ -41,7 +41,7 @@ class BmrInfoWidget extends StatelessWidget {
               BMICommonContainerData(
                 titleText:data?[i].level ?? "" ,
                 valueText:
-                    '${data?[i].calories}',
+                    '${data?[i].calories} Calories/day',
               );
             },
           ),

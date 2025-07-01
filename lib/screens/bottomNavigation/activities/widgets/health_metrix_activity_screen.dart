@@ -60,6 +60,8 @@ class HealthMetrixActivityScreen extends StatelessWidget {
       }
 
       return Column(
+        // crossAxisAlignment: CrossAxisAlignment.start,
+        mainAxisAlignment: MainAxisAlignment.center,
         children: [
           SizedBox(height: 20.h),
           Row(
@@ -70,7 +72,7 @@ class HealthMetrixActivityScreen extends StatelessWidget {
                     Routes.bmiDetailScreen(1);
                   },
                   child: HealthMetrixCommonContainer(
-                    image: ImageUtility.bmrIcon,
+                    image: ImageUtility.bmiIcon,
                     title: data?.bmi?.title ?? '',
                     value: data?.bmi?.value.toString() ?? '',
                     textUnit: data?.bmi?.category ?? '',
@@ -84,7 +86,7 @@ class HealthMetrixActivityScreen extends StatelessWidget {
                     Routes.bmrDetailScreen();
                   },
                   child: HealthMetrixCommonContainer(
-                    image: ImageUtility.bmiIcon,
+                    image: ImageUtility.bmrIcon,
                     title: data?.bmr?.title ?? '',
                     value:
                         controller.calculateHealthMetrix.value.data?.bmr?.value
@@ -101,7 +103,7 @@ class HealthMetrixActivityScreen extends StatelessWidget {
             children: [
               Expanded(
                 child: HealthMetrixCommonContainer(
-                  image: ImageUtility.bmrIcon,
+                  image: ImageUtility.caloriIcon,
                   title:
                       controller
                           .calculateHealthMetrix
@@ -174,7 +176,7 @@ class HealthMetrixCommonContainer extends StatelessWidget {
           Text(
             value,
             style: StyleUtility.soraBoldFFFFFTextStyle.copyWith(
-              fontSize: 22.sp,
+              fontSize: 20.sp,
             ),
           ),
           Text(

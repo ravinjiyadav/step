@@ -54,7 +54,7 @@ class _BMIDetailScreenState extends State<BMIDetailScreen> {
                             ?.value ??
                         0.0,
                   ),
-
+                  SizedBox(height: 16.h),
                   Container(
                     margin: EdgeInsets.symmetric(horizontal: 16.w),
                     padding: EdgeInsets.symmetric(

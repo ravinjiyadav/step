@@ -1,3 +1,4 @@
+import 'package:collection/collection.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:intl/intl.dart';
@@ -15,6 +16,7 @@ import 'package:step_app/utilities/app_notifier.dart';
 class UpdateHealthProfileController extends GetxController {
   RxBool isLoading = false.obs;
   RxBool isButtonLoading = false.obs;
+  RxBool isSaveEnabled = false.obs;
 
   var selectedHeight = ''.obs;
   var selectedFeet = 0.obs;
@@ -215,6 +217,7 @@ class UpdateHealthProfileController extends GetxController {
 
     if (picked != null) {
       dobController.text = DateFormat("yyyy-MM-dd").format(picked);
+      checkIfDataChanged();
       AppLogger.logD("Selected date: ${dobController.text}");
     }
   }
@@ -358,9 +361,42 @@ class UpdateHealthProfileController extends GetxController {
     return true;
   }
 
+  Map<String, dynamic> getOriginalHealthData() {
+    return {
+      "gender": getHealthProfileData.value.gender,
+      "dob": getHealthProfileData.value.dob?.trim() ?? '',
+      "weight": getHealthProfileData.value.weight ?? '',
+      "weight_unit": getHealthProfileData.value.weightUnit,
+      "height_feet": getHealthProfileData.value.heightFeet,
+      "height_inches": getHealthProfileData.value.heightInches,
+      "fitness_goal": getHealthProfileData.value.fitnessGoal,
+      "fitness_level": getHealthProfileData.value.fitnessLevel,
+      "profession": getHealthProfileData.value.profession,
+    };
+  }
+
+  Map<String, dynamic> normalize(Map<String, dynamic> data) {
+    return data.map((key, value) {
+      // Treat both null and empty string as null
+      if (value == null || value.toString().trim().isEmpty) {
+        return MapEntry(key, null);
+      }
+      return MapEntry(key, value.toString().trim());
+    });
+  }
+
+  // void debugDiff(Map<String, dynamic> a, Map<String, dynamic> b) {
+  //   for (var key in a.keys) {
+  //     if ('${a[key]}' != '${b[key]}') {
+  //       print('❌ Field changed: $key → old: ${b[key]} | new: ${a[key]}');
+  //     }
+  //   }
+  // }
+
   Future<void> sendAllData() async {
     isButtonLoading.value = true;
 
+    // ✅ Validation checks
     if (weightController.text.isNotEmpty && selectWeightUnit.value == null) {
       AppNotifier.showErrorSnackBar(message: "Please select a weight unit.");
       isButtonLoading.value = false;
@@ -377,32 +413,134 @@ class UpdateHealthProfileController extends GetxController {
       isButtonLoading.value = false;
       return;
     }
-    final Map<String, dynamic> rawData = {
+
+    // // ✅ Build current form data for comparison (all as strings)
+    // final Map<String, dynamic> currentFormData = {
+    //   "gender": selectGenderType1.value?.id,
+    //   "dob": dobController.text.trim(),
+    //   "weight": weightController.text.trim(),
+    //   "weight_unit": selectWeightUnit.value?.id,
+    //   "height_feet": feetValue,
+    //   "height_inches": inchValue,
+    //   "fitness_goal": selectFitnessGoalType.value?.id,
+    //   "fitness_level": selectFitnessLevelType.value?.id,
+    //   "profession": selectProfessionType.value?.id,
+    // };
+
+    // final originalData = getOriginalHealthData();
+
+    // final isEqual = const DeepCollectionEquality().equals(
+    //   normalize(currentFormData),
+    //   normalize(originalData),
+    // );
+
+    // // ✅ Skip API if nothing changed
+    // if (isEqual) {
+    //   AppNotifier.showInfoSnackBar(message: "No changes detected.");
+    //   isButtonLoading.value = false;
+    //   return;
+    // }
+
+    // // ✅ Optional: show what's changed
+    // debugDiff(normalize(currentFormData), normalize(originalData));
+
+    // ✅ Prepare final payload (int/nullable-safe)
+    final Map<String, dynamic> finalPayload = {
       "gender": selectGenderType1.value?.id,
-
       "dob": dobController.text.trim(),
-
       "weight": int.tryParse(weightController.text.trim()),
-
       "weight_unit": selectWeightUnit.value?.id,
-
       "height_feet": feetValue,
       "height_inches": inchValue,
       "fitness_goal": selectFitnessGoalType.value?.id,
-
       "fitness_level": selectFitnessLevelType.value?.id,
       "profession": selectProfessionType.value?.id,
     };
-    AppLogger.logD("Raw Data: $rawData");
 
-    final Map res = await ApiService.healthProfileAPi(rawData);
+    // ✅ Submit to API
+    final Map res = await ApiService.healthProfileAPi(finalPayload);
 
-    if (res["success"]) {
+    if (res["success"] == true) {
       AppNotifier.showSuccessSnackBar(message: res["msg"]);
       Routes.bottomBarScreen();
     } else {
       AppLogger.logD(res["msg"]);
     }
+
     isButtonLoading.value = false;
+
+    checkIfDataChanged();
   }
+
+  void checkIfDataChanged() {
+    final currentFormData = {
+      "gender": selectGenderType1.value?.id,
+      "dob": dobController.text.trim(),
+      "weight": weightController.text.trim(),
+      "weight_unit": selectWeightUnit.value?.id,
+      "height_feet": feetValue,
+      "height_inches": inchValue,
+      "fitness_goal": selectFitnessGoalType.value?.id,
+      "fitness_level": selectFitnessLevelType.value?.id,
+      "profession": selectProfessionType.value?.id,
+    };
+
+    final originalData = getOriginalHealthData();
+
+    final isEqual = const DeepCollectionEquality().equals(
+      normalize(currentFormData),
+      normalize(originalData),
+    );
+
+    isSaveEnabled.value = !isEqual;
+  }
+
+ 
+  // Future<void> sendAllData() async {
+  //   isButtonLoading.value = true;
+
+  //   if (weightController.text.isNotEmpty && selectWeightUnit.value == null) {
+  //     AppNotifier.showErrorSnackBar(message: "Please select a weight unit.");
+  //     isButtonLoading.value = false;
+  //     return;
+  //   }
+  //   if (selectWeightUnit.value != null && weightController.text.isEmpty) {
+  //     AppNotifier.showErrorSnackBar(message: "Please enter a weight.");
+  //     isButtonLoading.value = false;
+  //     return;
+  //   }
+  //   if (!validateWeight()) {
+  //     AppNotifier.showErrorSnackBar(message: "Please enter a valid weight.");
+  //     weightController.clear();
+  //     isButtonLoading.value = false;
+  //     return;
+  //   }
+  //   final Map<String, dynamic> rawData = {
+  //     "gender": selectGenderType1.value?.id,
+
+  //     "dob": dobController.text.trim(),
+
+  //     "weight": int.tryParse(weightController.text.trim()),
+
+  //     "weight_unit": selectWeightUnit.value?.id,
+
+  //     "height_feet": feetValue,
+  //     "height_inches": inchValue,
+  //     "fitness_goal": selectFitnessGoalType.value?.id,
+
+  //     "fitness_level": selectFitnessLevelType.value?.id,
+  //     "profession": selectProfessionType.value?.id,
+  //   };
+  //   AppLogger.logD("Raw Data: $rawData");
+
+  //   final Map res = await ApiService.healthProfileAPi(rawData);
+
+  //   if (res["success"]) {
+  //     AppNotifier.showSuccessSnackBar(message: res["msg"]);
+  //     Routes.bottomBarScreen();
+  //   } else {
+  //     AppLogger.logD(res["msg"]);
+  //   }
+  //   isButtonLoading.value = false;
+  // }
 }

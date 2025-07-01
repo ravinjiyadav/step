@@ -37,10 +37,12 @@ class ActivitiesController extends GetxController {
   /////current week of the year gett
 
   int get weekOfYear => getCurrentWeekOfYear(DateTime.now());
-
   Future<void> onClickTab(ActivityTab activityTabValue) async {
-    tabSelected.value = activityTabValue;
+    if (tabSelected.value == activityTabValue) {
+      return;
+    }
 
+    tabSelected.value = activityTabValue;
     await getActivityWeekMonthlyApi();
   }
 
@@ -48,15 +50,11 @@ class ActivitiesController extends GetxController {
     ActivityStepAndHealthTab activityTabValueStepHealth,
   ) async {
     tabActivitySelected.value = activityTabValueStepHealth;
-     if (!isFetchOnce.value) {
+    if (!isFetchOnce.value) {
       await healthProfileController.getHealthProfileDataApi();
       await calculateHealthMetrixApi();
-      isFetchOnce.value = true; 
+      isFetchOnce.value = true;
     }
-    // if (tabActivitySelected.value == ActivityStepAndHealthTab.healthMatrix) {
-    //   await healthProfileController.getHealthProfileDataApi();
-    //   await calculateHealthMetrixApi();
-    // }
   }
 
   Rx<ActivityWeekMonthStaticModel> activityWeekMonthModel =
