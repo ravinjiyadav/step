@@ -85,45 +85,40 @@ class StepActivityWidget extends StatelessWidget {
           ),
         ),
         SizedBox(height: 15.h),
-        Row(
-          mainAxisAlignment: MainAxisAlignment.spaceBetween,
+
+        Obx(() => Column(
           children: [
-            Expanded(
-              child: Column(
-                children: [
-                  ActivityDataWidget(
-                    boldText: true,
-                    image: ImageUtility.stepIcon,
-                    title: 'Steps',
-                    subTitle:
-                        "${controller.activityWeekMonthModel.value.totalSteps} Steps",
-                  ),
-                  SizedBox(height: 8.h),
-                  ActivityDataWidget(
-                    image: ImageUtility.goalIcon,
-                    title: 'Daily Goal',
-                    subTitle:
-                        "${controller.activityWeekMonthModel.value.totalGoal} Steps",
-                  ),
-                  SizedBox(height: 8.h),
-                  ActivityDataWidget(
-                    image: ImageUtility.calenderIcon,
-                    title: 'Date',
-                    subTitle: CommonMethod.getDate(DateTime.now()),
-                  ),
-                  SizedBox(height: 8.h),
-                  // ),
-                  ActivityDataWidget(
-                    image: ImageUtility.avgDistanceIcon,
-                    title: 'Avg Daily Distance',
-                    subTitle:
-                        controller.activityWeekMonthModel.value.distanceAverage,
-                  ),
-                ],
-              ),
+            ActivityDataWidget(
+              boldText: true,
+              image: ImageUtility.stepIcon,
+              title: 'Steps',
+              subTitle:
+              "${controller.activityWeekMonthModel.value.totalSteps} Steps",
+            ),
+            SizedBox(height: 8.h),
+            ActivityDataWidget(
+              image: ImageUtility.goalIcon,
+              title: 'Daily Goal',
+              subTitle:
+              "${controller.activityWeekMonthModel.value.totalGoal} Steps",
+            ),
+            SizedBox(height: 8.h),
+            ActivityDataWidget(
+              image: ImageUtility.calenderIcon,
+              title: 'Date',
+              subTitle: CommonMethod.getDate(DateTime.now()),
+            ),
+            SizedBox(height: 8.h),
+            // ),
+            ActivityDataWidget(
+              image: ImageUtility.avgDistanceIcon,
+              title: 'Avg Daily Distance',
+              subTitle:
+              controller.activityWeekMonthModel.value.distanceAverage,
             ),
           ],
-        ),
+        ),),
+
         barChart(controller),
       ],
     );
