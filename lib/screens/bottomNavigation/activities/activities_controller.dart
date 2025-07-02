@@ -7,7 +7,6 @@ import 'package:step_app/utilities/enum.dart';
 
 class ActivitiesController extends GetxController {
   RxBool isLoading = false.obs;
-  RxBool isHealthDataLoading = false.obs;
   RxBool isFetchOnce = false.obs;
   Rx<ActivityTab> tabSelected = ActivityTab.week.obs;
   Rx<ActivityStepAndHealthTab> tabActivitySelected =
@@ -32,6 +31,7 @@ class ActivitiesController extends GetxController {
   /////current week of the year gett
 
   int get weekOfYear => getCurrentWeekOfYear(DateTime.now());
+
   Future<void> onClickTab(ActivityTab activityTabValue) async {
     if (tabSelected.value == activityTabValue) {
       return;
@@ -45,10 +45,6 @@ class ActivitiesController extends GetxController {
     ActivityStepAndHealthTab activityTabValueStepHealth,
   ) async {
     tabActivitySelected.value = activityTabValueStepHealth;
-    if (!isFetchOnce.value) {
-      await calculateHealthMetrixApi();
-      isFetchOnce.value = true;
-    }
   }
 
   Rx<ActivityWeekMonthStaticModel> activityWeekMonthModel =
@@ -81,7 +77,6 @@ class ActivitiesController extends GetxController {
       CalculateHealthMetrixModel().obs;
 
   Future<void> calculateHealthMetrixApi() async {
-    isHealthDataLoading.value = true;
     isFetchOnce.value = false;
 
     final Map res = await ApiService.calculateHealthMetrix();
@@ -94,7 +89,6 @@ class ActivitiesController extends GetxController {
       AppLogger.logD(res["msg"]);
     }
     await Future.delayed(Duration(milliseconds: 100)); // small delay helps UI
-    isHealthDataLoading.value = false;
     isFetchOnce.value = true;
   }
 
@@ -103,9 +97,7 @@ class ActivitiesController extends GetxController {
     super.dispose();
     activityWeekMonthModel.close();
     isLoading.close();
-    // isLoadingScreenShot.close();
     tabSelected.close();
-    isHealthDataLoading.close();
     tabActivitySelected.close();
   }
 }

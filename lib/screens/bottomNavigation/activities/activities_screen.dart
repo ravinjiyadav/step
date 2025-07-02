@@ -13,7 +13,6 @@ import 'package:step_app/utilities/style_utility.dart';
 import 'package:step_app/utilities/text_size_utility.dart';
 import 'package:step_app/widgets/footer_gif_widget.dart';
 
-
 class ActivitiesScreen extends StatefulWidget {
   const ActivitiesScreen({super.key});
 
@@ -180,6 +179,7 @@ class ActivityDataWidget extends StatelessWidget {
   final String image;
   final String subTitle;
   final bool? boldText;
+
   const ActivityDataWidget({
     super.key,
     required this.title,

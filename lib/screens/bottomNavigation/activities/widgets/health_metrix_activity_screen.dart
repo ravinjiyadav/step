@@ -11,6 +11,7 @@ import 'package:step_app/widgets/no_data_found.dart';
 
 class HealthMetrixActivityScreen extends StatelessWidget {
   final ActivitiesController controller;
+
   const HealthMetrixActivityScreen({super.key, required this.controller});
 
   @override
@@ -127,6 +128,7 @@ class HealthMetrixCommonContainer extends StatelessWidget {
   final String value;
   final String textUnit;
   final bool isActive;
+
   const HealthMetrixCommonContainer({
     super.key,
     required this.image,
