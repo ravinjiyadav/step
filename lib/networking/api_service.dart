@@ -652,9 +652,9 @@ class ApiService {
     return await ApiService.putRequest(path, perms: jsonEncode(data));
   }
 
-  static Future<dynamic> calculateHealthMetrix(Map<String, dynamic> data) async {
+  static Future<dynamic> calculateHealthMetrix() async {
     const String path = ApiEndPoint.calculateHealthMetrixApi;
-    return await postRequest(path, perms: jsonEncode(data));
+    return await getRequest(path);
   }
 }
 

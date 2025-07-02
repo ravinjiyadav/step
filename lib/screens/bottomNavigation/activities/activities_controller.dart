@@ -14,11 +14,6 @@ class ActivitiesController extends GetxController {
   Rx<ActivityStepAndHealthTab> tabActivitySelected =
       ActivityStepAndHealthTab.step.obs;
 
-
-  final UpdateHealthProfileController healthProfileController = Get.put(
-    UpdateHealthProfileController(),
-  );
-
   refreshPage() async {
     await getActivityWeekMonthlyApi();
   }
@@ -50,7 +45,6 @@ class ActivitiesController extends GetxController {
   ) async {
     tabActivitySelected.value = activityTabValueStepHealth;
     if (!isFetchOnce.value) {
-      await healthProfileController.getHealthProfileDataApi();
       await calculateHealthMetrixApi();
       isFetchOnce.value = true;
     }
@@ -88,26 +82,8 @@ class ActivitiesController extends GetxController {
   Future<void> calculateHealthMetrixApi() async {
     isHealthDataLoading.value = true;
     isFetchOnce.value = false;
-    final Map<String, dynamic> rawData = {
-      "weight": healthProfileController.getHealthProfileData.value.weight,
 
-      // 60,
-      "weightUnit":
-          healthProfileController.getHealthProfileData.value.weightUnit,
-      // 1,     // 2 = pound
-      "feet": healthProfileController.getHealthProfileData.value.heightFeet,
-      "inches": healthProfileController.getHealthProfileData.value.heightInches,
-      "dob": healthProfileController.getHealthProfileData.value.dob,
-      "gender": healthProfileController.getHealthProfileData.value.gender,
-
-      //  2,
-      "fitnessLevel":
-          healthProfileController.getHealthProfileData.value.fitnessLevel,
-      "goal": healthProfileController.getHealthProfileData.value.fitnessGoal,
-    };
-    AppLogger.logD("Raw Data: $rawData");
-
-    final Map res = await ApiService.calculateHealthMetrix(rawData);
+    final Map res = await ApiService.calculateHealthMetrix();
 
     if (res["success"] == true) {
       AppLogger.logD('success');
