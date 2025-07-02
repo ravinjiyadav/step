@@ -413,7 +413,7 @@ class _UpdateHealthProfileScreenState extends State<UpdateHealthProfileScreen> {
                                           .text
                                           .isEmpty) {
                                     AppNotifier.showErrorSnackBar(
-                                      message: "Please fill all the fields.",
+                                      message: "Please fill the data.",
                                     );
                                     return;
                                   } else {
