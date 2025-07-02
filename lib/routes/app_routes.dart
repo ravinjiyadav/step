@@ -844,8 +844,8 @@ class Routes {
   // }
 
   ///bmiBmrDetailScreen
-  static Future<void> bmiDetailScreen(id) async {
-    return await Get.toNamed(RouteName.bmiDetailScreen, arguments: {"id": id});
+  static Future<void> bmiDetailScreen() async {
+    return await Get.toNamed(RouteName.bmiDetailScreen);
   }
 
   static Future<void> bmrDetailScreen() async {

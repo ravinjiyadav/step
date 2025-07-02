@@ -14,7 +14,6 @@ class ActivitiesController extends GetxController {
   Rx<ActivityStepAndHealthTab> tabActivitySelected =
       ActivityStepAndHealthTab.step.obs;
 
-  RxInt id = 0.obs;
 
   final UpdateHealthProfileController healthProfileController = Get.put(
     UpdateHealthProfileController(),

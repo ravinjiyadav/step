@@ -21,10 +21,6 @@ class _BMIDetailScreenState extends State<BMIDetailScreen> {
   final ActivitiesController controller = Get.find();
   @override
   void initState() {
-    if (Get.arguments != null && Get.arguments?["id"] != null) {
-      int id = Get.arguments?["id"];
-      controller.id.value = id;
-    }
     super.initState();
   }
 
