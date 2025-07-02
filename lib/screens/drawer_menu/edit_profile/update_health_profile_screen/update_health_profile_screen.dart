@@ -186,7 +186,7 @@ class _UpdateHealthProfileScreenState extends State<UpdateHealthProfileScreen> {
                                   ),
                                 ),
                                 SizedBox(width: 20.w),
-                                SizedBox(
+                                Container(
                                   width: 126.w,
                                   child: BlacktextField(
                                     readonly: true,
@@ -194,6 +194,9 @@ class _UpdateHealthProfileScreenState extends State<UpdateHealthProfileScreen> {
                                     isEnable: false,
                                     title: "Unit",
                                     isAstricShow: false,
+                                    suffixIconSow: true,
+                                    suffixIcon: Icons.arrow_drop_down,
+                                    suffixIconColor: Colors.white,
                                     onTapTextField: () async {
                                       final selected = await showPopMenuForUnit(
                                         context: context,
@@ -206,7 +209,6 @@ class _UpdateHealthProfileScreenState extends State<UpdateHealthProfileScreen> {
                                         controller.unitController.text =
                                             selected.unit.toString();
                                       }
-                                      // controller.checkIfDataChanged();
                                     },
                                     controller: controller.unitController,
                                     hintText: "Select Unit",
@@ -382,7 +384,6 @@ class _UpdateHealthProfileScreenState extends State<UpdateHealthProfileScreen> {
                             //     ),
                             //   ),
                             // ),
-                          
                             Obx(
                               () => CustomButton(
                                 isLoading: controller.isButtonLoading.value,

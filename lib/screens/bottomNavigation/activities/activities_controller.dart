@@ -3,7 +3,6 @@ import 'package:step_app/logger/app_logger.dart';
 import 'package:step_app/models/activity_week_static_model.dart';
 import 'package:step_app/models/calculate_health_metrix.dart';
 import 'package:step_app/networking/api_service.dart';
-import 'package:step_app/screens/drawer_menu/edit_profile/update_health_profile_screen/update_health_profile_controller.dart';
 import 'package:step_app/utilities/enum.dart';
 
 class ActivitiesController extends GetxController {
@@ -16,6 +15,7 @@ class ActivitiesController extends GetxController {
 
   refreshPage() async {
     await getActivityWeekMonthlyApi();
+    await calculateHealthMetrixApi();
   }
 
   /////current year
