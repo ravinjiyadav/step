@@ -183,9 +183,14 @@ class _HealthProfileScreenState extends State<UserHealthProfileInfoScreen> {
                                 Expanded(
                                   child: BlacktextField(
                                     controller: controller.weightController,
-                                    textInputType: TextInputType.number,
+                                    textInputType:
+                                        TextInputType.numberWithOptions(
+                                          decimal: true,
+                                        ),
                                     inputFormatter: [
-                                      FilteringTextInputFormatter.digitsOnly,
+                                      FilteringTextInputFormatter.allow(
+                                        RegExp(r'^\d*\.?\d{0,2}'),
+                                      ),
                                     ],
                                     title: "Weight",
                                     hintText: 'Weight',

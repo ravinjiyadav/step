@@ -111,9 +111,7 @@ class LifeStyleGoalController extends GetxController {
         // 1,
         "dob": healthProfileController.dobController.text.trim(),
         // "2001-11-02",
-        "weight": int.tryParse(
-          healthProfileController.weightController.text.trim(),
-        ),
+        "weight": healthProfileController.weightController.text.trim(),
 
         "weight_unit": healthProfileController.selectWeightUnit.value?.id,
 

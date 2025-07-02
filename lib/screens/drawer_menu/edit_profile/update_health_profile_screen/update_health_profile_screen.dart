@@ -363,70 +363,65 @@ class _UpdateHealthProfileScreenState extends State<UpdateHealthProfileScreen> {
                             ),
                             SizedBox(height: 40.h),
 
-                            Obx(
-                              () => Opacity(
-                                opacity: controller.isAllFieldEmpty()
-                                    ? 0.5
-                                    : 1.0,
-                                child: IgnorePointer(
-                                  ignoring: controller
-                                      .isAllFieldEmpty(), // true = disables button
-                                  child: CustomButton(
-                                    isLoading: controller.isButtonLoading.value,
-                                    buttonText: "Submit",
-                                    height: 44.h,
-                                    onTap: controller.isAllFieldEmpty()
-                                        ? null
-                                        : controller.sendAllData,
-                                  ),
-                                ),
-                              ),
-                            ),
-
                             // Obx(
-                            //   () => CustomButton(
-                            //     isLoading: controller.isButtonLoading.value,
-                            //     buttonText: "Submit",
-                            //     height: 44.h,
-                            //     // onTap: controller.isSaveEnabled.value
-                            //     //     ? controller.sendAllData
-                            //     //     : () => AppNotifier.showErrorSnackBar(
-                            //     //         message: "No changes detected.",
-                            //     //       ),
-                            //     // onTap: () async {
-                            //     //   if (controller
-                            //     //           .genderController
-                            //     //           .text
-                            //     //           .isEmpty &&
-                            //     //       controller
-                            //     //           .weightController
-                            //     //           .text
-                            //     //           .isEmpty &&
-                            //     //       controller.unitController.text.isEmpty &&
-                            //     //       controller.dobController.text.isEmpty &&
-                            //     //       controller.selectedHeight.value.isEmpty &&
-                            //     //       controller
-                            //     //           .professionController
-                            //     //           .text
-                            //     //           .isEmpty &&
-                            //     //       controller
-                            //     //           .fitnessLevelController
-                            //     //           .text
-                            //     //           .isEmpty &&
-                            //     //       controller
-                            //     //           .fitnessGoalControler
-                            //     //           .text
-                            //     //           .isEmpty) {
-                            //     //     AppNotifier.showErrorSnackBar(
-                            //     //       message: "Please fill all the fields.",
-                            //     //     );
-                            //     //     return;
-                            //     //   } else {
-                            //     //     await controller.sendAllData();
-                            //       // }
-                            //     // },
+                            //   () => Opacity(
+                            //     opacity: controller.isAllFieldEmpty()
+                            //         ? 0.5
+                            //         : 1.0,
+                            //     child: IgnorePointer(
+                            //       ignoring: controller
+                            //           .isAllFieldEmpty(), // true = disables button
+                            //       child: CustomButton(
+                            //         isLoading: controller.isButtonLoading.value,
+                            //         buttonText: "Submit",
+                            //         height: 44.h,
+                            //         onTap: controller.isAllFieldEmpty()
+                            //             ? null
+                            //             : controller.sendAllData,
+                            //       ),
+                            //     ),
                             //   ),
                             // ),
+                          
+                            Obx(
+                              () => CustomButton(
+                                isLoading: controller.isButtonLoading.value,
+                                buttonText: "Submit",
+                                height: 44.h,
+                                onTap: () async {
+                                  if (controller
+                                          .genderController
+                                          .text
+                                          .isEmpty &&
+                                      controller
+                                          .weightController
+                                          .text
+                                          .isEmpty &&
+                                      controller.unitController.text.isEmpty &&
+                                      controller.dobController.text.isEmpty &&
+                                      controller.selectedHeight.value.isEmpty &&
+                                      controller
+                                          .professionController
+                                          .text
+                                          .isEmpty &&
+                                      controller
+                                          .fitnessLevelController
+                                          .text
+                                          .isEmpty &&
+                                      controller
+                                          .fitnessGoalControler
+                                          .text
+                                          .isEmpty) {
+                                    AppNotifier.showErrorSnackBar(
+                                      message: "Please fill all the fields.",
+                                    );
+                                    return;
+                                  } else {
+                                    await controller.sendAllData();
+                                  }
+                                },
+                              ),
+                            ),
                             SizedBox(
                               height: 30.h,
                             ), // padding at bottom for safe scroll

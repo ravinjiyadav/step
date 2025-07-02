@@ -357,28 +357,28 @@ class UpdateHealthProfileController extends GetxController {
     return true;
   }
 
-  Map<String, dynamic> getOriginalHealthData() {
-    return {
-      "gender": getHealthProfileData.value.gender,
-      "dob": getHealthProfileData.value.dob?.trim() ?? '',
-      "weight": getHealthProfileData.value.weight ?? '',
-      "weight_unit": getHealthProfileData.value.weightUnit,
-      "height_feet": getHealthProfileData.value.heightFeet,
-      "height_inches": getHealthProfileData.value.heightInches,
-      "fitness_goal": getHealthProfileData.value.fitnessGoal,
-      "fitness_level": getHealthProfileData.value.fitnessLevel,
-      "profession": getHealthProfileData.value.profession,
-    };
-  }
+  // Map<String, dynamic> getOriginalHealthData() {
+  //   return {
+  //     "gender": getHealthProfileData.value.gender,
+  //     "dob": getHealthProfileData.value.dob?.trim() ?? '',
+  //     "weight": getHealthProfileData.value.weight ?? '',
+  //     "weight_unit": getHealthProfileData.value.weightUnit,
+  //     "height_feet": getHealthProfileData.value.heightFeet,
+  //     "height_inches": getHealthProfileData.value.heightInches,
+  //     "fitness_goal": getHealthProfileData.value.fitnessGoal,
+  //     "fitness_level": getHealthProfileData.value.fitnessLevel,
+  //     "profession": getHealthProfileData.value.profession,
+  //   };
+  // }
 
-  Map<String, dynamic> normalize(Map<String, dynamic> data) {
-    return data.map((key, value) {
-      if (value == null || value.toString().trim().isEmpty) {
-        return MapEntry(key, null);
-      }
-      return MapEntry(key, value.toString().trim());
-    });
-  }
+  // Map<String, dynamic> normalize(Map<String, dynamic> data) {
+  //   return data.map((key, value) {
+  //     if (value == null || value.toString().trim().isEmpty) {
+  //       return MapEntry(key, null);
+  //     }
+  //     return MapEntry(key, value.toString().trim());
+  //   });
+  // }
 
   Future<void> sendAllData() async {
     isButtonLoading.value = true;
@@ -403,7 +403,7 @@ class UpdateHealthProfileController extends GetxController {
     final Map<String, dynamic> finalPayload = {
       "gender": selectGenderType1.value?.id,
       "dob": dobController.text.trim(),
-      "weight": int.tryParse(weightController.text.trim()),
+      "weight": weightController.text.trim(),
       "weight_unit": selectWeightUnit.value?.id,
       "height_feet": feetValue,
       "height_inches": inchValue,
@@ -422,45 +422,5 @@ class UpdateHealthProfileController extends GetxController {
     }
 
     isButtonLoading.value = false;
-
-    // checkIfDataChanged();
   }
-
-  //if all fields are empty, then save button should be disabled
-  bool isAllFieldEmpty() {
-    genderController.text.isEmpty &&
-        weightController.text.isEmpty &&
-        unitController.text.isEmpty &&
-        dobController.text.isEmpty &&
-        selectedHeight.value.isEmpty &&
-        professionController.text.isEmpty &&
-        fitnessLevelController.text.isEmpty &&
-        fitnessGoalControler.text.isEmpty;
-    return false;
-  }
-
-  // void checkIfDataChanged() {
-
-  // void checkIfDataChanged() {
-  //   final currentFormData = {
-  //     "gender": selectGenderType1.value?.id,
-  //     "dob": dobController.text.trim(),
-  //     "weight": weightController.text.trim(),
-  //     "weight_unit": selectWeightUnit.value?.id,
-  //     "height_feet": feetValue,
-  //     "height_inches": inchValue,
-  //     "fitness_goal": selectFitnessGoalType.value?.id,
-  //     "fitness_level": selectFitnessLevelType.value?.id,
-  //     "profession": selectProfessionType.value?.id,
-  //   };
-
-  //   final originalData = getOriginalHealthData();
-
-  //   final isEqual = const DeepCollectionEquality().equals(
-  //     normalize(currentFormData),
-  //     normalize(originalData),
-  //   );
-
-  //   isSaveEnabled.value = !isEqual;
-  // }
 }
