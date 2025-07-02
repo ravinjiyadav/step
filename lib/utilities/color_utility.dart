@@ -171,6 +171,7 @@ class ColorUtility {
   static const Color color090909 = Color(0xFF090909);
   static const Color color1A1A1A = Color(0xFF1A1A1A);
   static const Color color001A09 = Color(0xFF001A09);
+  static const Color color151A23 = Color(0xFF151A23);
 
   //////Bar Color
   static const Color colorBC2020 = Color(0xFFBC2020);

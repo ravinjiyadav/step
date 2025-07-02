@@ -119,6 +119,7 @@ class ImageUtility {
   static String stayHealthyImage = 'assets/images/stay_healthy_image.png';
   static String noReminderImage = 'assets/images/no_reminder_image.png';
   static String bmrHeaderImage = 'assets/images/bmr_header_image.png';
+  static String healthMetrixImage = 'assets/images/health_metrix_image.png';
   static String stepmintLogoVideoAnimation =
       'assets/images/stepmint_logo_video.mp4';
 

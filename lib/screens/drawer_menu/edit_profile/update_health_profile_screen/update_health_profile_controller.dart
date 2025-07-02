@@ -400,7 +400,7 @@ class UpdateHealthProfileController extends GetxController {
       return;
     }
 
-    final Map<String, dynamic> finalPayload = {
+    final Map<String, dynamic> rawData = {
       "gender": selectGenderType1.value?.id,
       "dob": dobController.text.trim(),
       "weight": weightController.text.trim(),
@@ -412,7 +412,7 @@ class UpdateHealthProfileController extends GetxController {
       "profession": selectProfessionType.value?.id,
     };
 
-    final Map res = await ApiService.healthProfileAPi(finalPayload);
+    final Map res = await ApiService.healthProfileAPi(rawData);
 
     if (res["success"] == true) {
       AppNotifier.showSuccessSnackBar(message: res["msg"]);

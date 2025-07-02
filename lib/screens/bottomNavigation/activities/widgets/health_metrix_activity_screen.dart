@@ -21,44 +21,50 @@ class HealthMetrixActivityScreen extends StatelessWidget {
         return SizedBox(height: 200.h, child: circleProgressIndCustom());
       }
       if (data == null || data.isEmpty) {
-        return Center(
-          child: Column(
-            mainAxisAlignment: MainAxisAlignment.center,
-            children: [
-              SizedBox(height: 160.h),
-              RichText(
-                text: TextSpan(
-                  text:
-                      'Activate your Health Matrix for personalized insights.',
-                  style: StyleUtility.soraNormalFFFFFTextStyle.copyWith(
-                    fontSize: 14.sp,
+        return Column(
+          mainAxisAlignment: MainAxisAlignment.center,
+          crossAxisAlignment: CrossAxisAlignment.center,
+          children: [
+            SizedBox(height: 50.h),
+            SizedBox(
+              height: 250.h,
+              child: Image.asset(ImageUtility.healthMetrixImage),
+            ),
+            SizedBox(height: 20.h),
+            Text(
+              "Activate your Health Matrix for personalized insights to update your health profile now!",
+              textAlign: TextAlign.center,
+              style: StyleUtility.soraNormalFFFFFTextStyle.copyWith(
+                fontSize: 14.sp,
+              ),
+            ),
+            SizedBox(height: 30.h),
+            GestureDetector(
+              onTap: () {
+                Routes.updateHealthProfileScreen();
+              },
+              child: Container(
+                width: 200.w,
+                padding: EdgeInsets.all(8.h),
+                decoration: BoxDecoration(
+                  color: ColorUtility.color151A23,
+                  borderRadius: BorderRadius.circular(12.r),
+                ),
+                child: Center(
+                  child: Text(
+                    "Click here",
+                    textAlign: TextAlign.center,
+                    style: StyleUtility.soraNormalFFFFFTextStyle.copyWith(
+                      fontSize: 14.sp,
+                      color: ColorUtility.color41D2FF,
+                    ),
                   ),
-                  children: [
-                    TextSpan(
-                      text: ' Click here ',
-                      style: StyleUtility.soraNormalFFFFFTextStyle.copyWith(
-                        fontSize: 16.sp,
-                        color: ColorUtility.color19C5DC,
-                      ),
-                      recognizer: TapGestureRecognizer()
-                        ..onTap = () {
-                          Routes.updateHealthProfileScreen();
-                        },
-                    ),
-                    TextSpan(
-                      text: 'to update your health profile now!',
-                      style: StyleUtility.soraNormalFFFFFTextStyle.copyWith(
-                        fontSize: 14.sp,
-                      ),
-                    ),
-                  ],
                 ),
               ),
-            ],
-          ),
+            ),
+          ],
         );
       }
-
       return Column(
         mainAxisAlignment: MainAxisAlignment.center,
         children: [
@@ -76,7 +82,6 @@ class HealthMetrixActivityScreen extends StatelessWidget {
             ),
           ),
           SizedBox(height: 20.h),
-
           InkWell(
             onTap: () {
               Routes.bmrDetailScreen();
