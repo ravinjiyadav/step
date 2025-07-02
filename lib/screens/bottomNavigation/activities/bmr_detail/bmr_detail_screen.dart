@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
 import 'package:step_app/screens/bottomNavigation/activities/activities_controller.dart';
-import 'package:step_app/screens/bottomNavigation/activities/bmi__bmr_detail/widgets/bmr_info_widget.dart';
+import 'package:step_app/screens/bottomNavigation/activities/bmr_detail/widgets/bmr_info_widget.dart';
 import 'package:step_app/utilities/color_utility.dart';
 import 'package:step_app/utilities/image_utility.dart';
 import 'package:step_app/utilities/style_utility.dart';
