@@ -14,6 +14,7 @@ class ActivitiesController extends GetxController {
       ActivityStepAndHealthTab.step.obs;
 
   refreshPage() async {
+    tabActivitySelected.value = ActivityStepAndHealthTab.step;
     await getActivityWeekMonthlyApi();
     await calculateHealthMetrixApi();
   }

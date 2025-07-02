@@ -365,25 +365,6 @@ class _UpdateHealthProfileScreenState extends State<UpdateHealthProfileScreen> {
                             ),
                             SizedBox(height: 40.h),
 
-                            // Obx(
-                            //   () => Opacity(
-                            //     opacity: controller.isAllFieldEmpty()
-                            //         ? 0.5
-                            //         : 1.0,
-                            //     child: IgnorePointer(
-                            //       ignoring: controller
-                            //           .isAllFieldEmpty(), // true = disables button
-                            //       child: CustomButton(
-                            //         isLoading: controller.isButtonLoading.value,
-                            //         buttonText: "Submit",
-                            //         height: 44.h,
-                            //         onTap: controller.isAllFieldEmpty()
-                            //             ? null
-                            //             : controller.sendAllData,
-                            //       ),
-                            //     ),
-                            //   ),
-                            // ),
                             Obx(
                               () => CustomButton(
                                 isLoading: controller.isButtonLoading.value,
