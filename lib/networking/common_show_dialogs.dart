@@ -29,7 +29,7 @@ showdialogApiError(
         contentPadding: EdgeInsets.all(16.h),
         shape: RoundedRectangleBorder(borderRadius: borderRadiuscircular(8.r)),
         title: Text(
-          isWarning ? 'Warning' : title,
+          isWarning ? 'Information' : title,
           style: StyleUtility.ts16white700SoroFBF8FF,
         ),
         content: SizedBox(

@@ -65,7 +65,7 @@ class HealthMetrixActivityScreen extends StatelessWidget {
           SizedBox(height: 30.h),
           InkWell(
             onTap: () {
-              Routes.bmiDetailScreen(1);
+              Routes.bmiDetailScreen();
             },
             child: HealthMetrixCommonContainer(
               image: ImageUtility.bmiIcon,
