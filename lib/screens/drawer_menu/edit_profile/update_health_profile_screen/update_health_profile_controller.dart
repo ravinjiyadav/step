@@ -213,7 +213,7 @@ class UpdateHealthProfileController extends GetxController {
 
     if (picked != null) {
       dobController.text = DateFormat("yyyy-MM-dd").format(picked);
-      checkIfDataChanged();
+      // checkIfDataChanged();
       AppLogger.logD("Selected date: ${dobController.text}");
     }
   }
@@ -423,29 +423,44 @@ class UpdateHealthProfileController extends GetxController {
 
     isButtonLoading.value = false;
 
-    checkIfDataChanged();
+    // checkIfDataChanged();
   }
 
-  void checkIfDataChanged() {
-    final currentFormData = {
-      "gender": selectGenderType1.value?.id,
-      "dob": dobController.text.trim(),
-      "weight": weightController.text.trim(),
-      "weight_unit": selectWeightUnit.value?.id,
-      "height_feet": feetValue,
-      "height_inches": inchValue,
-      "fitness_goal": selectFitnessGoalType.value?.id,
-      "fitness_level": selectFitnessLevelType.value?.id,
-      "profession": selectProfessionType.value?.id,
-    };
-
-    final originalData = getOriginalHealthData();
-
-    final isEqual = const DeepCollectionEquality().equals(
-      normalize(currentFormData),
-      normalize(originalData),
-    );
-
-    isSaveEnabled.value = !isEqual;
+  //if all fields are empty, then save button should be disabled
+  bool isAllFieldEmpty() {
+    genderController.text.isEmpty &&
+        weightController.text.isEmpty &&
+        unitController.text.isEmpty &&
+        dobController.text.isEmpty &&
+        selectedHeight.value.isEmpty &&
+        professionController.text.isEmpty &&
+        fitnessLevelController.text.isEmpty &&
+        fitnessGoalControler.text.isEmpty;
+    return false;
   }
+
+  // void checkIfDataChanged() {
+
+  // void checkIfDataChanged() {
+  //   final currentFormData = {
+  //     "gender": selectGenderType1.value?.id,
+  //     "dob": dobController.text.trim(),
+  //     "weight": weightController.text.trim(),
+  //     "weight_unit": selectWeightUnit.value?.id,
+  //     "height_feet": feetValue,
+  //     "height_inches": inchValue,
+  //     "fitness_goal": selectFitnessGoalType.value?.id,
+  //     "fitness_level": selectFitnessLevelType.value?.id,
+  //     "profession": selectProfessionType.value?.id,
+  //   };
+
+  //   final originalData = getOriginalHealthData();
+
+  //   final isEqual = const DeepCollectionEquality().equals(
+  //     normalize(currentFormData),
+  //     normalize(originalData),
+  //   );
+
+  //   isSaveEnabled.value = !isEqual;
+  // }
 }

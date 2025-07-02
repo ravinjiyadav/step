@@ -53,7 +53,7 @@ class _UpdateHealthProfileScreenState extends State<UpdateHealthProfileScreen> {
                   onSelectedItemChanged: (int index) {
                     selectedFeet = '${index + 4} ft';
                     controller.updateHeight(selectedFeet, selectedInch);
-                    controller.checkIfDataChanged();
+                    // controller.checkIfDataChanged();
                   },
                   children: List.generate(
                     4,
@@ -73,7 +73,7 @@ class _UpdateHealthProfileScreenState extends State<UpdateHealthProfileScreen> {
                   onSelectedItemChanged: (int index) {
                     selectedInch = '$index${index == 1 ? ' inch' : ' inches'}';
                     controller.updateHeight(selectedFeet, selectedInch);
-                    controller.checkIfDataChanged();
+                    // controller.checkIfDataChanged();
                   },
                   children: List.generate(
                     12,
@@ -135,7 +135,7 @@ class _UpdateHealthProfileScreenState extends State<UpdateHealthProfileScreen> {
                                   controller.genderController.text = selected
                                       .gender
                                       .toString();
-                                  controller.checkIfDataChanged();
+                                  // controller.checkIfDataChanged();
                                 }
                               },
                             ),
@@ -165,12 +165,21 @@ class _UpdateHealthProfileScreenState extends State<UpdateHealthProfileScreen> {
                                 Expanded(
                                   child: BlacktextField(
                                     controller: controller.weightController,
-                                    textInputType: TextInputType.number,
-                                    onChange: (value) =>
-                                        controller.checkIfDataChanged(),
+                                    textInputType:
+                                        TextInputType.numberWithOptions(
+                                          decimal: true,
+                                        ),
                                     inputFormatter: [
-                                      FilteringTextInputFormatter.digitsOnly,
+                                      FilteringTextInputFormatter.allow(
+                                        RegExp(r'^\d*\.?\d{0,2}'),
+                                      ),
                                     ],
+                                    // // onChange: (value) =>
+                                    // // controller.checkIfDataChanged(),
+                                    // inputFormatter: [
+                                    //   FilteringTextInputFormatter.digitsOnly,
+                                    //   FilteringTextInputFormatter.digitsOnly,
+                                    // ],
                                     title: "Weight",
                                     hintText: 'Weight',
                                     isAstricShow: false,
@@ -197,7 +206,7 @@ class _UpdateHealthProfileScreenState extends State<UpdateHealthProfileScreen> {
                                         controller.unitController.text =
                                             selected.unit.toString();
                                       }
-                                      controller.checkIfDataChanged();
+                                      // controller.checkIfDataChanged();
                                     },
                                     controller: controller.unitController,
                                     hintText: "Select Unit",
@@ -287,7 +296,7 @@ class _UpdateHealthProfileScreenState extends State<UpdateHealthProfileScreen> {
                                       selected;
                                   controller.professionController.text =
                                       selected.profession.toString();
-                                  controller.checkIfDataChanged();
+                                  // controller.checkIfDataChanged();
                                 }
                               },
                               controller: controller.professionController,
@@ -315,7 +324,7 @@ class _UpdateHealthProfileScreenState extends State<UpdateHealthProfileScreen> {
                                       selected;
                                   controller.fitnessLevelController.text =
                                       selected.fitnessLevel.toString();
-                                  controller.checkIfDataChanged();
+                                  // controller.checkIfDataChanged();
                                 }
                               },
                               controller: controller.fitnessLevelController,
@@ -343,7 +352,7 @@ class _UpdateHealthProfileScreenState extends State<UpdateHealthProfileScreen> {
                                       selected;
                                   controller.fitnessGoalControler.text =
                                       selected.goal.toString();
-                                  controller.checkIfDataChanged();
+                                  // controller.checkIfDataChanged();
                                 }
                               },
                               controller: controller.fitnessGoalControler,
@@ -353,22 +362,22 @@ class _UpdateHealthProfileScreenState extends State<UpdateHealthProfileScreen> {
                               suffixIconColor: Colors.white,
                             ),
                             SizedBox(height: 40.h),
+
                             Obx(
                               () => Opacity(
-                                opacity: controller.isSaveEnabled.value
-                                    ? 1.0
-                                    : 0.5,
+                                opacity: controller.isAllFieldEmpty()
+                                    ? 0.5
+                                    : 1.0,
                                 child: IgnorePointer(
-                                  ignoring: !controller.isSaveEnabled.value,
+                                  ignoring: controller
+                                      .isAllFieldEmpty(), // true = disables button
                                   child: CustomButton(
                                     isLoading: controller.isButtonLoading.value,
                                     buttonText: "Submit",
                                     height: 44.h,
-                                    onTap: controller.isSaveEnabled.value
-                                        ? controller.sendAllData
-                                        : () => AppNotifier.showErrorSnackBar(
-                                            message: "No changes detected.",
-                                          ),
+                                    onTap: controller.isAllFieldEmpty()
+                                        ? null
+                                        : controller.sendAllData,
                                   ),
                                 ),
                               ),
@@ -379,11 +388,43 @@ class _UpdateHealthProfileScreenState extends State<UpdateHealthProfileScreen> {
                             //     isLoading: controller.isButtonLoading.value,
                             //     buttonText: "Submit",
                             //     height: 44.h,
-                            //     onTap: controller.isSaveEnabled.value
-                            //         ? controller.sendAllData
-                            //         : () => AppNotifier.showErrorSnackBar(
-                            //             message: "No changes detected.",
-                            //           ),
+                            //     // onTap: controller.isSaveEnabled.value
+                            //     //     ? controller.sendAllData
+                            //     //     : () => AppNotifier.showErrorSnackBar(
+                            //     //         message: "No changes detected.",
+                            //     //       ),
+                            //     // onTap: () async {
+                            //     //   if (controller
+                            //     //           .genderController
+                            //     //           .text
+                            //     //           .isEmpty &&
+                            //     //       controller
+                            //     //           .weightController
+                            //     //           .text
+                            //     //           .isEmpty &&
+                            //     //       controller.unitController.text.isEmpty &&
+                            //     //       controller.dobController.text.isEmpty &&
+                            //     //       controller.selectedHeight.value.isEmpty &&
+                            //     //       controller
+                            //     //           .professionController
+                            //     //           .text
+                            //     //           .isEmpty &&
+                            //     //       controller
+                            //     //           .fitnessLevelController
+                            //     //           .text
+                            //     //           .isEmpty &&
+                            //     //       controller
+                            //     //           .fitnessGoalControler
+                            //     //           .text
+                            //     //           .isEmpty) {
+                            //     //     AppNotifier.showErrorSnackBar(
+                            //     //       message: "Please fill all the fields.",
+                            //     //     );
+                            //     //     return;
+                            //     //   } else {
+                            //     //     await controller.sendAllData();
+                            //       // }
+                            //     // },
                             //   ),
                             // ),
                             SizedBox(

@@ -62,69 +62,53 @@ class HealthMetrixActivityScreen extends StatelessWidget {
       return Column(
         mainAxisAlignment: MainAxisAlignment.center,
         children: [
-          SizedBox(height: 20.h),
-          Row(
-            children: [
-              Expanded(
-                child: InkWell(
-                  onTap: () {
-                    Routes.bmiDetailScreen(1);
-                  },
-                  child: HealthMetrixCommonContainer(
-                    image: ImageUtility.bmiIcon,
-                    title: data.bmi?.title ?? '',
-                    value: data.bmi?.value.toString() ?? '',
-                    textUnit: data.bmi?.category ?? '',
-                  ),
-                ),
-              ),
-              SizedBox(width: 20.w),
-              Expanded(
-                child: InkWell(
-                  onTap: () {
-                    Routes.bmrDetailScreen();
-                  },
-                  child: HealthMetrixCommonContainer(
-                    image: ImageUtility.bmrIcon,
-                    title: data.bmr?.title ?? '',
-                    value:
-                        controller.calculateHealthMetrix.value.data?.bmr?.value
-                            .toString() ??
-                        '',
-                    textUnit: 'Kcal/day',
-                  ),
-                ),
-              ),
-            ],
+          SizedBox(height: 30.h),
+          InkWell(
+            onTap: () {
+              Routes.bmiDetailScreen(1);
+            },
+            child: HealthMetrixCommonContainer(
+              image: ImageUtility.bmiIcon,
+              title: data.bmi?.title ?? '',
+              value: data.bmi?.value.toString() ?? '',
+              textUnit: data.bmi?.category ?? '',
+              isActive: true,
+            ),
           ),
           SizedBox(height: 20.h),
-          Row(
-            children: [
-              Expanded(
-                child: HealthMetrixCommonContainer(
-                  image: ImageUtility.caloriIcon,
-                  title:
-                      controller
-                          .calculateHealthMetrix
-                          .value
-                          .data
-                          ?.tdee
-                          ?.title ??
-                      '',
-                  value: data.tdee?.value.toString() ?? '',
-                  textUnit: 'Kcal/day',
-                ),
-              ),
-              SizedBox(width: 20.w),
-              Expanded(
-                child: HealthMetrixCommonContainer(
-                  image: ImageUtility.targetIcon,
-                  title: data.goal?.title ?? '',
-                  value: data.goal?.dailyCalories?.toString() ?? '',
-                  textUnit: 'Kcal/day',
-                ),
-              ),
-            ],
+
+          InkWell(
+            onTap: () {
+              Routes.bmrDetailScreen();
+            },
+            child: HealthMetrixCommonContainer(
+              image: ImageUtility.bmrIcon,
+              title: data.bmr?.title ?? '',
+              value:
+                  controller.calculateHealthMetrix.value.data?.bmr?.value
+                      .toString() ??
+                  '',
+              textUnit: 'Kcal/day',
+              isActive: true,
+            ),
+          ),
+          SizedBox(height: 20.h),
+          HealthMetrixCommonContainer(
+            image: ImageUtility.caloriIcon,
+            title:
+                controller.calculateHealthMetrix.value.data?.tdee?.title ?? '',
+            value: data.tdee?.value.toString() ?? '',
+            textUnit: 'Kcal/day',
+            isActive: false,
+          ),
+          SizedBox(height: 20.h),
+
+          HealthMetrixCommonContainer(
+            image: ImageUtility.targetIcon,
+            title: data.goal?.title ?? '',
+            value: data.goal?.dailyCalories?.toString() ?? '',
+            textUnit: 'Kcal/day',
+            isActive: false,
           ),
         ],
       );
@@ -137,17 +121,20 @@ class HealthMetrixCommonContainer extends StatelessWidget {
   final String title;
   final String value;
   final String textUnit;
+  final bool isActive;
   const HealthMetrixCommonContainer({
     super.key,
     required this.image,
     required this.title,
     required this.value,
     required this.textUnit,
+    required this.isActive,
   });
 
   @override
   Widget build(BuildContext context) {
     return Container(
+      // height:100.h,
       padding: EdgeInsets.all(14.h),
       decoration: BoxDecoration(
         color: ColorUtility.color0D0D0E,
@@ -158,32 +145,55 @@ class HealthMetrixCommonContainer extends StatelessWidget {
         borderRadius: BorderRadius.circular(13.r),
         image: DecorationImage(
           image: ExactAssetImage(ImageUtility.staticsBgImg),
-          fit: BoxFit.fill,
         ),
       ),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
+      child: Row(
+        crossAxisAlignment: CrossAxisAlignment.center,
+        mainAxisAlignment: MainAxisAlignment.spaceBetween,
         children: [
-          SizedBox(height: 42.h, child: Image.asset(image)),
-          SizedBox(height: 10.h),
-          Text(
-            title,
-            style: StyleUtility.soraRegularC3C3C3TextStyle.copyWith(
-              fontSize: 16.sp,
-            ),
+          Row(
+            children: [
+              SizedBox(height: 45.h, child: Image.asset(image)),
+              SizedBox(width: 10.w),
+              Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text(
+                    title,
+                    style: StyleUtility.soraRegularC3C3C3TextStyle.copyWith(
+                      fontSize: 16.sp,
+                    ),
+                  ),
+                  Row(
+                    children: [
+                      Text(
+                        value,
+                        style: StyleUtility.soraBoldFFFFFTextStyle.copyWith(
+                          fontSize: 18.sp,
+                        ),
+                      ),
+                      SizedBox(width: 7.w),
+                      Text(
+                        textUnit,
+                        style: StyleUtility.soraRegularFFFFFTextStyle.copyWith(
+                          fontSize: 14.sp,
+                          color: ColorUtility.color56E3FF,
+                        ),
+                      ),
+                    ],
+                  ),
+                ],
+              ),
+            ],
           ),
-          Text(
-            value,
-            style: StyleUtility.soraBoldFFFFFTextStyle.copyWith(
-              fontSize: 20.sp,
-            ),
-          ),
-          Text(
-            textUnit,
-            style: StyleUtility.soraRegularFFFFFTextStyle.copyWith(
-              fontSize: 16.sp,
-            ),
-          ),
+
+          isActive
+              ? Icon(
+                  Icons.arrow_forward_ios,
+                  color: ColorUtility.colorFFFFF,
+                  size: 16.sp,
+                )
+              : SizedBox.shrink(),
         ],
       ),
     );
