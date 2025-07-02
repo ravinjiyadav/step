@@ -60,7 +60,6 @@ class HealthMetrixActivityScreen extends StatelessWidget {
       }
 
       return Column(
-        // crossAxisAlignment: CrossAxisAlignment.start,
         mainAxisAlignment: MainAxisAlignment.center,
         children: [
           SizedBox(height: 20.h),
@@ -73,9 +72,9 @@ class HealthMetrixActivityScreen extends StatelessWidget {
                   },
                   child: HealthMetrixCommonContainer(
                     image: ImageUtility.bmiIcon,
-                    title: data?.bmi?.title ?? '',
-                    value: data?.bmi?.value.toString() ?? '',
-                    textUnit: data?.bmi?.category ?? '',
+                    title: data.bmi?.title ?? '',
+                    value: data.bmi?.value.toString() ?? '',
+                    textUnit: data.bmi?.category ?? '',
                   ),
                 ),
               ),
@@ -87,7 +86,7 @@ class HealthMetrixActivityScreen extends StatelessWidget {
                   },
                   child: HealthMetrixCommonContainer(
                     image: ImageUtility.bmrIcon,
-                    title: data?.bmr?.title ?? '',
+                    title: data.bmr?.title ?? '',
                     value:
                         controller.calculateHealthMetrix.value.data?.bmr?.value
                             .toString() ??
@@ -112,7 +111,7 @@ class HealthMetrixActivityScreen extends StatelessWidget {
                           ?.tdee
                           ?.title ??
                       '',
-                  value: data?.tdee?.value.toString() ?? '',
+                  value: data.tdee?.value.toString() ?? '',
                   textUnit: 'Kcal/day',
                 ),
               ),
@@ -120,8 +119,8 @@ class HealthMetrixActivityScreen extends StatelessWidget {
               Expanded(
                 child: HealthMetrixCommonContainer(
                   image: ImageUtility.targetIcon,
-                  title: data?.goal?.title ?? '',
-                  value: data?.goal?.dailyCalories?.toString() ?? '',
+                  title: data.goal?.title ?? '',
+                  value: data.goal?.dailyCalories?.toString() ?? '',
                   textUnit: 'Kcal/day',
                 ),
               ),

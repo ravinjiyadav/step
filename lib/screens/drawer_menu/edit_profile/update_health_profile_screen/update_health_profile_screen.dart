@@ -74,7 +74,6 @@ class _UpdateHealthProfileScreenState extends State<UpdateHealthProfileScreen> {
                     selectedInch = '$index${index == 1 ? ' inch' : ' inches'}';
                     controller.updateHeight(selectedFeet, selectedInch);
                     controller.checkIfDataChanged();
-
                   },
                   children: List.generate(
                     12,
@@ -104,10 +103,7 @@ class _UpdateHealthProfileScreenState extends State<UpdateHealthProfileScreen> {
         child: SafeArea(
           child: Stack(
             children: [
-              /// Background image or gif
               FooterGifWidget(),
-
-              /// Main scrollable content
               Obx(
                 () => controller.isLoading.value
                     ? ShimmerEffectWithListView()
@@ -229,7 +225,6 @@ class _UpdateHealthProfileScreenState extends State<UpdateHealthProfileScreen> {
                                     ),
                                 onTap: () {
                                   showHeightPicker(context);
-                                  // controller.checkIfDataChanged();
                                 },
                                 decoration: InputDecoration(
                                   hintText: 'Select Height',

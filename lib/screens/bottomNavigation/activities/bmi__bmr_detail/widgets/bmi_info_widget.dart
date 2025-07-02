@@ -39,18 +39,15 @@ class BmiInfoWidget extends StatelessWidget {
                   valueText:
                       '${data?.healthyRange?.min.toString() ?? ''} kg/m² - ${data?.healthyRange?.max.toString() ?? ''} kg/m²',
                 ),
-
                 BMICommonContainerData(
                   titleText: 'Healthy weight for the height',
                   valueText:
                       '${data?.healthyWeightRangeKg?.min.toString() ?? ''} kg - ${data?.healthyWeightRangeKg?.max.toString() ?? ''} kg',
                 ),
-
                 BMICommonContainerData(
                   titleText: 'BMI Prime',
                   valueText: data?.prime.toString() ?? '',
                 ),
-
                 BMICommonContainerData(
                   titleText: 'Ponderal Index',
                   valueText: '${data?.ponderalIndex.toString() ?? ''} kg/m³',

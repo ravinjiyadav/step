@@ -12,7 +12,6 @@ class BmrInfoWidget extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     var data = controller.calculateHealthMetrix.value.data?.bmrTable;
-
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [

@@ -122,12 +122,8 @@ class UpdateHealthProfileController extends GetxController {
 
   //////////////Gender Api /////////////////////////////////////////
   Rx<GenderHealthModel> genderHealthModel = GenderHealthModel().obs;
-  // RxList<GenderData> genderTypeList = <GenderData>[].obs;
   RxList<GenderDataList> genderTypeList1 = <GenderDataList>[].obs;
-  // Rx<GenderData?> selectGenderType = Rx<GenderData?>(null);
   Rx<GenderDataList?> selectGenderType1 = Rx<GenderDataList?>(null);
-  // RxList<ReminderMessageList> messageTypesList = <ReminderMessageList>[].obs;
-  // Rx<ReminderMessageList?> selectMessageType = Rx<ReminderMessageList?>(null);
 
   getGenderListApi() async {
     try {
@@ -377,7 +373,6 @@ class UpdateHealthProfileController extends GetxController {
 
   Map<String, dynamic> normalize(Map<String, dynamic> data) {
     return data.map((key, value) {
-      // Treat both null and empty string as null
       if (value == null || value.toString().trim().isEmpty) {
         return MapEntry(key, null);
       }
@@ -385,18 +380,9 @@ class UpdateHealthProfileController extends GetxController {
     });
   }
 
-  // void debugDiff(Map<String, dynamic> a, Map<String, dynamic> b) {
-  //   for (var key in a.keys) {
-  //     if ('${a[key]}' != '${b[key]}') {
-  //       print('❌ Field changed: $key → old: ${b[key]} | new: ${a[key]}');
-  //     }
-  //   }
-  // }
-
   Future<void> sendAllData() async {
     isButtonLoading.value = true;
 
-    // ✅ Validation checks
     if (weightController.text.isNotEmpty && selectWeightUnit.value == null) {
       AppNotifier.showErrorSnackBar(message: "Please select a weight unit.");
       isButtonLoading.value = false;
@@ -414,37 +400,6 @@ class UpdateHealthProfileController extends GetxController {
       return;
     }
 
-    // // ✅ Build current form data for comparison (all as strings)
-    // final Map<String, dynamic> currentFormData = {
-    //   "gender": selectGenderType1.value?.id,
-    //   "dob": dobController.text.trim(),
-    //   "weight": weightController.text.trim(),
-    //   "weight_unit": selectWeightUnit.value?.id,
-    //   "height_feet": feetValue,
-    //   "height_inches": inchValue,
-    //   "fitness_goal": selectFitnessGoalType.value?.id,
-    //   "fitness_level": selectFitnessLevelType.value?.id,
-    //   "profession": selectProfessionType.value?.id,
-    // };
-
-    // final originalData = getOriginalHealthData();
-
-    // final isEqual = const DeepCollectionEquality().equals(
-    //   normalize(currentFormData),
-    //   normalize(originalData),
-    // );
-
-    // // ✅ Skip API if nothing changed
-    // if (isEqual) {
-    //   AppNotifier.showInfoSnackBar(message: "No changes detected.");
-    //   isButtonLoading.value = false;
-    //   return;
-    // }
-
-    // // ✅ Optional: show what's changed
-    // debugDiff(normalize(currentFormData), normalize(originalData));
-
-    // ✅ Prepare final payload (int/nullable-safe)
     final Map<String, dynamic> finalPayload = {
       "gender": selectGenderType1.value?.id,
       "dob": dobController.text.trim(),
@@ -457,7 +412,6 @@ class UpdateHealthProfileController extends GetxController {
       "profession": selectProfessionType.value?.id,
     };
 
-    // ✅ Submit to API
     final Map res = await ApiService.healthProfileAPi(finalPayload);
 
     if (res["success"] == true) {
@@ -494,53 +448,4 @@ class UpdateHealthProfileController extends GetxController {
 
     isSaveEnabled.value = !isEqual;
   }
-
- 
-  // Future<void> sendAllData() async {
-  //   isButtonLoading.value = true;
-
-  //   if (weightController.text.isNotEmpty && selectWeightUnit.value == null) {
-  //     AppNotifier.showErrorSnackBar(message: "Please select a weight unit.");
-  //     isButtonLoading.value = false;
-  //     return;
-  //   }
-  //   if (selectWeightUnit.value != null && weightController.text.isEmpty) {
-  //     AppNotifier.showErrorSnackBar(message: "Please enter a weight.");
-  //     isButtonLoading.value = false;
-  //     return;
-  //   }
-  //   if (!validateWeight()) {
-  //     AppNotifier.showErrorSnackBar(message: "Please enter a valid weight.");
-  //     weightController.clear();
-  //     isButtonLoading.value = false;
-  //     return;
-  //   }
-  //   final Map<String, dynamic> rawData = {
-  //     "gender": selectGenderType1.value?.id,
-
-  //     "dob": dobController.text.trim(),
-
-  //     "weight": int.tryParse(weightController.text.trim()),
-
-  //     "weight_unit": selectWeightUnit.value?.id,
-
-  //     "height_feet": feetValue,
-  //     "height_inches": inchValue,
-  //     "fitness_goal": selectFitnessGoalType.value?.id,
-
-  //     "fitness_level": selectFitnessLevelType.value?.id,
-  //     "profession": selectProfessionType.value?.id,
-  //   };
-  //   AppLogger.logD("Raw Data: $rawData");
-
-  //   final Map res = await ApiService.healthProfileAPi(rawData);
-
-  //   if (res["success"]) {
-  //     AppNotifier.showSuccessSnackBar(message: res["msg"]);
-  //     Routes.bottomBarScreen();
-  //   } else {
-  //     AppLogger.logD(res["msg"]);
-  //   }
-  //   isButtonLoading.value = false;
-  // }
 }
