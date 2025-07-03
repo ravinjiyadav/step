@@ -18,11 +18,8 @@ import 'package:step_app/routes/route_name.dart';
 import 'package:step_app/screens/bottomNavigation/dashboard/dashboard_screen_provider.dart';
 import 'package:step_app/background_services/navigation_service.dart';
 import 'package:step_app/background_services/custom_background_services.dart';
-import 'package:step_app/screens/bottomNavigation/notification/list/notification_list_screen.dart';
-import 'package:step_app/user_controller/crypto_controller.dart';
 import 'package:step_app/user_controller/user_controller.dart';
 import 'package:step_app/utilities/shared_preference.dart';
-import 'package:step_app/widgets/no_data_found.dart';
 import 'firebase/flutter_local_notification.dart';
 import 'firebase_options.dart';
 

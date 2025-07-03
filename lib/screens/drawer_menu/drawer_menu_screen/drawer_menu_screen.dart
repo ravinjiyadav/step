@@ -87,13 +87,7 @@ class _DrawerMenuScreenState extends State<DrawerMenuScreen> {
                             Routes.communityRewardScreen();
                           },
                         ),
-                        // DrawerTileWidget(
-                        //   title: "Walkers Loyalty Reward",
-                        //   image: ImageUtility.walkersLoyaltyProgram,
-                        //   onTap: () {
-                        //     Routes.rewardLevelShow();
-                        //   },
-                        // ),
+                       
                       ],
                     ),
                     CustomExpansionTile(
@@ -136,22 +130,6 @@ class _DrawerMenuScreenState extends State<DrawerMenuScreen> {
                       ],
                     ),
 
-                    // DrawerTileWidget(
-                    //   title: "Wallet",
-                    //   image: ImageUtility.walletIcon,
-                    //   onTap: () {
-                    //     // final UserController userController = Get.find();
-                    //     // if (userController.userData.value.bnbAddress == "") {
-                    //     //   CommonDialogs.connectWalletDialog(onConnect: () {
-                    //     //     controller.connectWalletBtnClick();
-                    //     //   });
-                    //     //   return;
-                    //     // }else{
-                    //     //   Routes.walletScreen();
-                    //     // }
-                    //     Routes.walletScreen();
-                    //   },
-                    // ),
                     DrawerTileWidget(
                       title: "Reminder",
                       image: ImageUtility.reminderIcon,

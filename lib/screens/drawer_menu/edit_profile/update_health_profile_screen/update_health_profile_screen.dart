@@ -1,3 +1,5 @@
+// ignore_for_file: unnecessary_null_comparison
+
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
@@ -174,12 +176,7 @@ class _UpdateHealthProfileScreenState extends State<UpdateHealthProfileScreen> {
                                         RegExp(r'^\d*\.?\d{0,2}'),
                                       ),
                                     ],
-                                    // // onChange: (value) =>
-                                    // // controller.checkIfDataChanged(),
-                                    // inputFormatter: [
-                                    //   FilteringTextInputFormatter.digitsOnly,
-                                    //   FilteringTextInputFormatter.digitsOnly,
-                                    // ],
+
                                     title: "Weight",
                                     hintText: 'Weight',
                                     isAstricShow: false,

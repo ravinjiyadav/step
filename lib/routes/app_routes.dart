@@ -30,7 +30,6 @@ import 'package:step_app/bindings/transfer_bindings.dart';
 import 'package:step_app/bindings/update_health_profile_bindings.dart';
 import 'package:step_app/bindings/vesting_transfer_amount_bindings.dart';
 import 'package:step_app/bindings/staking_bindings.dart';
-import 'package:step_app/bindings/wallet_binding.dart';
 import 'package:step_app/bindings/warning_message_bindings.dart';
 import 'package:step_app/bindings/webview_buinding.dart';
 import 'package:step_app/bindings/withdraw_bindings.dart';
@@ -74,7 +73,6 @@ import 'package:step_app/screens/drawer_menu/ticket_raise/ticket_raise_screen.da
 import 'package:step_app/screens/drawer_menu/staking/staking_screen.dart';
 import 'package:step_app/screens/drawer_menu/ticket_raise/video_viewer_screen.dart';
 import 'package:step_app/screens/drawer_menu/wallet/screens/transfer/transfer_screen.dart';
-import 'package:step_app/screens/drawer_menu/wallet/screens/wallet/wallet_screen.dart';
 import 'package:step_app/screens/drawer_menu/wallet/vesting_transfer_amount/vesting_amount_transfer_screen.dart';
 import 'package:step_app/screens/drawer_menu/withdraw/withdraw_screen.dart';
 import 'package:step_app/screens/enums/wallet_withdrawal_type.dart';
@@ -220,13 +218,7 @@ class Routes {
       binding: WebViewBinding(PageType.howItIsWork),
       showCupertinoParallax: true,
     ),
-    // GetPage(
-    //   name: RouteName.eventScreen,
-    //   page: () => EventScreen(),
-    //   popGesture: true,
-    //   binding: EventBinding(),
-    //   showCupertinoParallax: true,
-    // ),
+
     GetPage(
       name: RouteName.withdrawScreen,
       page: () => WithdrawScreen(),
@@ -255,29 +247,7 @@ class Routes {
       binding: EditProfileBinding(),
       showCupertinoParallax: true,
     ),
-    // GetPage(
-    //   name: RouteName.nftDetailScreen,
-    //   page: () => NFTDetailScreen(),
-    //   popGesture: true,
-    //   binding: NFTDetailBindings(),
-    //   showCupertinoParallax: true,
-    // ),
 
-    // GetPage(
-    //   name: RouteName.walletScreen,
-    //   page: () => WalletScreen(),
-    //   popGesture: true,
-    //   binding: WalletBinding(),
-    //   showCupertinoParallax: true,
-    // ),
-
-    // GetPage(
-    //   name: RouteName.leaderBoardScreen,
-    //   page: () => LeaderBoardScreen(),
-    //   popGesture: true,
-    //   binding: LeaderBoardBinding(),
-    //   showCupertinoParallax: true,
-    // ),
     GetPage(
       name: RouteName.stepRewardHistory,
       page: () => StepRewardHistoryScreen(),
@@ -407,12 +377,7 @@ class Routes {
       binding: PhoneVerificationBindings(),
       popGesture: true,
     ),
-    // GetPage(
-    //   name: RouteName.alphaPackageScreen,
-    //   page: () => AlphaPackageScreen(),
-    //   binding: AlphaPackageBindings(),
-    //   popGesture: true,
-    // ),
+   
     GetPage(
       name: RouteName.notificationListScreen,
       page: () => NotificationListScreen(),
@@ -543,9 +508,7 @@ class Routes {
     return await Get.toNamed(RouteName.selectCountryScreen);
   }
 
-  static Future<void> eventScreen() async {
-    return await Get.toNamed(RouteName.eventScreen);
-  }
+
 
   static Future<void> changePasswordScreen() async {
     return await Get.toNamed(RouteName.changePasswordScreen);
@@ -628,7 +591,6 @@ class Routes {
   static Future<void> faqScreen() async {
     return await Get.toNamed(RouteName.faqScreen);
   }
-
 
   static Future<void> withdrawScreen(WalletWithdrawalType type) async {
     return await Get.toNamed(RouteName.withdrawScreen, arguments: type);
@@ -747,12 +709,6 @@ class Routes {
   }
 
   /////PackageRenewal
-  static Future<void> alphaPackageScreen(int id) async {
-    return await Get.toNamed(
-      RouteName.alphaPackageScreen,
-      arguments: {"id": id},
-    );
-  }
 
   static Future<void> notificationListScreen() async {
     return await Get.toNamed(RouteName.notificationListScreen);
