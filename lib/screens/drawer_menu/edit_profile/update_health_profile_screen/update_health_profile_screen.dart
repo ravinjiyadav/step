@@ -3,14 +3,13 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
-import 'package:step_app/screens/health_profile_setup/health_profile_model/weight_units_model.dart';
 import 'package:step_app/screens/set_reminder_module/new_reminder/widgets/pop_up/show_pop_for_gender.dart';
+import 'package:step_app/utilities/app_notifier.dart';
 import 'package:step_app/utilities/color_utility.dart';
 import 'package:step_app/utilities/style_utility.dart';
 import 'package:step_app/utilities/text_size_utility.dart';
 import 'package:step_app/widgets/appbars/common_appbar.dart';
 import 'package:step_app/widgets/buttons/custom_button.dart';
-import 'package:step_app/widgets/custom_drop_down_field.dart';
 import 'package:step_app/widgets/footer_gif_widget.dart';
 import 'package:step_app/widgets/shimmer_effect_animation.dart';
 import 'package:step_app/widgets/textfield/blacktextfield.dart';
@@ -52,13 +51,14 @@ class _UpdateHealthProfileScreenState extends State<UpdateHealthProfileScreen> {
                   backgroundColor: Colors.black,
                   itemExtent: 32,
                   onSelectedItemChanged: (int index) {
-                    selectedFeet = '${index + 4}ft';
+                    selectedFeet = '${index + 4} ft';
                     controller.updateHeight(selectedFeet, selectedInch);
+                    // controller.checkIfDataChanged();
                   },
                   children: List.generate(
                     4,
                     (index) => Text(
-                      '${index + 4}ft',
+                      '${index + 4} ft',
                       style: TextStyle(color: Colors.white),
                     ),
                   ),
@@ -71,13 +71,14 @@ class _UpdateHealthProfileScreenState extends State<UpdateHealthProfileScreen> {
                   backgroundColor: Colors.black,
                   itemExtent: 32,
                   onSelectedItemChanged: (int index) {
-                    selectedInch = '$index${index == 1 ? 'inch' : 'inches'}';
+                    selectedInch = '$index${index == 1 ? ' inch' : ' inches'}';
                     controller.updateHeight(selectedFeet, selectedInch);
+                    // controller.checkIfDataChanged();
                   },
                   children: List.generate(
                     12,
                     (index) => Text(
-                      '$index${index == 1 ? 'inch' : 'inches'}',
+                      '$index${index == 1 ? ' inch' : ' inches'}',
                       style: TextStyle(color: Colors.white),
                     ),
                   ),
@@ -102,10 +103,7 @@ class _UpdateHealthProfileScreenState extends State<UpdateHealthProfileScreen> {
         child: SafeArea(
           child: Stack(
             children: [
-              /// Background image or gif
               FooterGifWidget(),
-
-              /// Main scrollable content
               Obx(
                 () => controller.isLoading.value
                     ? ShimmerEffectWithListView()
@@ -125,6 +123,7 @@ class _UpdateHealthProfileScreenState extends State<UpdateHealthProfileScreen> {
                               suffixIconSow: true,
                               suffixIcon: Icons.arrow_drop_down,
                               suffixIconColor: Colors.white,
+                              isAstricShow: false,
                               onTapTextField: () async {
                                 final selected = await showPopMenuForGenderData(
                                   context: context,
@@ -136,37 +135,10 @@ class _UpdateHealthProfileScreenState extends State<UpdateHealthProfileScreen> {
                                   controller.genderController.text = selected
                                       .gender
                                       .toString();
+                                  // controller.checkIfDataChanged();
                                 }
-                                // final selected =
-                                //     await showCustomPopup<GenderData>(
-                                //       context: context,
-                                //       key: controller.genderTypeGlobalKey,
-                                //       items: controller.genderTypeList,
-                                //       itemBuilder: (item) => Column(
-                                //         children: [
-                                //           Text(
-                                //             item.gender ?? '',
-                                //             style: StyleUtility
-                                //                 .soraNormalFFFFFTextStyle,
-                                //           ),
-                                //           SizedBox(height: 5.h),
-                                //           Divider(
-                                //             color: ColorUtility.colorFFFFF
-                                //                 .withAlpha(20),
-                                //             thickness: 0.5,
-                                //           ),
-                                //         ],
-                                //       ),
-                                //     );
-
-                                // if (selected != null) {
-                                //   controller.selectGenderType.value = selected;
-                                //   controller.genderController.text =
-                                //       selected.gender ?? '';
-                                // }
                               },
                             ),
-
                             SizedBox(height: 20.h),
                             BlacktextField(
                               readonly: true,
@@ -193,17 +165,28 @@ class _UpdateHealthProfileScreenState extends State<UpdateHealthProfileScreen> {
                                 Expanded(
                                   child: BlacktextField(
                                     controller: controller.weightController,
-                                    textInputType: TextInputType.number,
+                                    textInputType:
+                                        TextInputType.numberWithOptions(
+                                          decimal: true,
+                                        ),
                                     inputFormatter: [
-                                      FilteringTextInputFormatter.digitsOnly,
+                                      FilteringTextInputFormatter.allow(
+                                        RegExp(r'^\d*\.?\d{0,2}'),
+                                      ),
                                     ],
+                                    // // onChange: (value) =>
+                                    // // controller.checkIfDataChanged(),
+                                    // inputFormatter: [
+                                    //   FilteringTextInputFormatter.digitsOnly,
+                                    //   FilteringTextInputFormatter.digitsOnly,
+                                    // ],
                                     title: "Weight",
                                     hintText: 'Weight',
                                     isAstricShow: false,
                                   ),
                                 ),
                                 SizedBox(width: 20.w),
-                                SizedBox(
+                                Container(
                                   width: 126.w,
                                   child: BlacktextField(
                                     readonly: true,
@@ -211,6 +194,9 @@ class _UpdateHealthProfileScreenState extends State<UpdateHealthProfileScreen> {
                                     isEnable: false,
                                     title: "Unit",
                                     isAstricShow: false,
+                                    suffixIconSow: true,
+                                    suffixIcon: Icons.arrow_drop_down,
+                                    suffixIconColor: Colors.white,
                                     onTapTextField: () async {
                                       final selected = await showPopMenuForUnit(
                                         context: context,
@@ -227,28 +213,6 @@ class _UpdateHealthProfileScreenState extends State<UpdateHealthProfileScreen> {
                                     controller: controller.unitController,
                                     hintText: "Select Unit",
                                   ),
-
-                                  // CustomDropDownField(
-                                  //   value: controller.selectWeightUnit,
-                                  //   label: 'Unit',
-                                  //   hintText: 'Select Unit',
-                                  //   labelShow: true,
-                                  //   onChanged: (newValue) {
-                                  //     controller.selectWeightUnit.value =
-                                  //         newValue!;
-                                  //   },
-                                  //   items: controller.weightUnitList
-                                  //       .map(
-                                  //         (WeightUnitsData value) =>
-                                  //             DropdownMenuItem<WeightUnitsData>(
-                                  //               value: value,
-                                  //               child: Text(
-                                  //                 value.unit?.capitalize ?? '',
-                                  //               ),
-                                  //             ),
-                                  //       )
-                                  //       .toList(),
-                                  // ),
                                 ),
                               ],
                             ),
@@ -260,7 +224,7 @@ class _UpdateHealthProfileScreenState extends State<UpdateHealthProfileScreen> {
                                   text:
                                       (controller.selectedFeet.value != null &&
                                           controller.selectedInch.value != null)
-                                      ? '${controller.selectedFeet.value}ft ${controller.selectedInch.value}inches'
+                                      ? '${controller.selectedFeet.value} ft ${controller.selectedInch.value} inches'
                                       : controller.isHeightSelected.value
                                       ? controller.selectedHeight.value
                                       : '',
@@ -270,10 +234,11 @@ class _UpdateHealthProfileScreenState extends State<UpdateHealthProfileScreen> {
                                     .copyWith(
                                       fontSize: TextSizeUtility.textSize14.sp,
                                     ),
-                                onTap: () => showHeightPicker(context),
+                                onTap: () {
+                                  showHeightPicker(context);
+                                },
                                 decoration: InputDecoration(
                                   hintText: 'Select Height',
-
                                   hintStyle: StyleUtility.hintTextStyle
                                       .copyWith(
                                         color: ColorUtility.color999999,
@@ -315,45 +280,7 @@ class _UpdateHealthProfileScreenState extends State<UpdateHealthProfileScreen> {
                                 ),
                               ),
                             ),
-
-                            // CustomDropDownField(
-                            //   labelShow: true,
-                            //   label: 'Profession',
-                            //   hintText: 'Select Profession',
-                            //   value: controller.selectProfessionType,
-                            //   onChanged: (newValue) {
-                            //     controller.selectProfessionType.value =
-                            //         newValue!;
-                            //   },
-                            //   items: controller.professionList
-                            //       .map(
-                            //         (value) => DropdownMenuItem(
-                            //           value: value,
-                            //           child: Text(value.profession ?? ''),
-                            //         ),
-                            //       )
-                            //       .toList(),
-                            // ),
                             SizedBox(height: 20.h),
-
-                            // CustomDropDownField(
-                            //   labelShow: true,
-                            //   label: 'Fitness Level',
-                            //   hintText: 'Select Fitness Level',
-                            //   value: controller.selectFitnessLevelType,
-                            //   onChanged: (newValue) {
-                            //     controller.selectFitnessLevelType.value =
-                            //         newValue!;
-                            //   },
-                            //   items: controller.fitnessLevelList
-                            //       .map(
-                            //         (value) => DropdownMenuItem(
-                            //           value: value,
-                            //           child: Text(value.fitnessLevel ?? ''),
-                            //         ),
-                            //       )
-                            //       .toList(),
-                            // ),
                             BlacktextField(
                               readonly: true,
                               key: controller.professionTypeGlobalKey,
@@ -371,6 +298,7 @@ class _UpdateHealthProfileScreenState extends State<UpdateHealthProfileScreen> {
                                       selected;
                                   controller.professionController.text =
                                       selected.profession.toString();
+                                  // controller.checkIfDataChanged();
                                 }
                               },
                               controller: controller.professionController,
@@ -380,25 +308,6 @@ class _UpdateHealthProfileScreenState extends State<UpdateHealthProfileScreen> {
                               suffixIconColor: Colors.white,
                             ),
                             SizedBox(height: 20.h),
-
-                            // CustomDropDownField(
-                            //   labelShow: true,
-                            //   label: 'Fitness Goal',
-                            //   hintText: 'Select Fitness Goal',
-                            //   value: controller.selectFitnessGoalType,
-                            //   onChanged: (newValue) {
-                            //     controller.selectFitnessGoalType.value =
-                            //         newValue!;
-                            //   },
-                            //   items: controller.fitnessGoalList
-                            //       .map(
-                            //         (value) => DropdownMenuItem(
-                            //           value: value,
-                            //           child: Text(value.goal ?? ''),
-                            //         ),
-                            //       )
-                            //       .toList(),
-                            // ),
                             BlacktextField(
                               readonly: true,
                               key: controller.fitnessLevelKey,
@@ -417,6 +326,7 @@ class _UpdateHealthProfileScreenState extends State<UpdateHealthProfileScreen> {
                                       selected;
                                   controller.fitnessLevelController.text =
                                       selected.fitnessLevel.toString();
+                                  // controller.checkIfDataChanged();
                                 }
                               },
                               controller: controller.fitnessLevelController,
@@ -444,6 +354,7 @@ class _UpdateHealthProfileScreenState extends State<UpdateHealthProfileScreen> {
                                       selected;
                                   controller.fitnessGoalControler.text =
                                       selected.goal.toString();
+                                  // controller.checkIfDataChanged();
                                 }
                               },
                               controller: controller.fitnessGoalControler,
@@ -453,13 +364,45 @@ class _UpdateHealthProfileScreenState extends State<UpdateHealthProfileScreen> {
                               suffixIconColor: Colors.white,
                             ),
                             SizedBox(height: 40.h),
-                            CustomButton(
-                              isLoading: controller.isButtonLoading.value,
-                              buttonText: "Submit",
-                              height: 44.h,
-                              onTap: () async {
-                                await controller.sendAllData();
-                              },
+
+                            Obx(
+                              () => CustomButton(
+                                isLoading: controller.isButtonLoading.value,
+                                buttonText: "Submit",
+                                height: 44.h,
+                                onTap: () async {
+                                  if (controller
+                                          .genderController
+                                          .text
+                                          .isEmpty &&
+                                      controller
+                                          .weightController
+                                          .text
+                                          .isEmpty &&
+                                      controller.unitController.text.isEmpty &&
+                                      controller.dobController.text.isEmpty &&
+                                      controller.selectedHeight.value.isEmpty &&
+                                      controller
+                                          .professionController
+                                          .text
+                                          .isEmpty &&
+                                      controller
+                                          .fitnessLevelController
+                                          .text
+                                          .isEmpty &&
+                                      controller
+                                          .fitnessGoalControler
+                                          .text
+                                          .isEmpty) {
+                                    AppNotifier.showErrorSnackBar(
+                                      message: "Please fill the data.",
+                                    );
+                                    return;
+                                  } else {
+                                    await controller.sendAllData();
+                                  }
+                                },
+                              ),
                             ),
                             SizedBox(
                               height: 30.h,

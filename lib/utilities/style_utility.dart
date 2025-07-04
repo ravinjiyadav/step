@@ -60,6 +60,10 @@ class StyleUtility {
     fontWeight: FontWeight.w400,
     color: ColorUtility.color999999,
   );
+  static TextStyle soraRegularC3C3C3TextStyle = GoogleFonts.sora(
+    fontWeight: FontWeight.w400,
+    color: ColorUtility.colorC3C3C3,
+  );
 
   static TextStyle soraSemiBoldFBF8FFTextStyle = GoogleFonts.sora(
     fontWeight: FontWeight.w600,

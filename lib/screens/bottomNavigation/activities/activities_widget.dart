@@ -13,23 +13,24 @@ import 'package:step_app/utilities/image_utility.dart';
 import 'package:step_app/utilities/style_utility.dart';
 
 Widget barChart(ActivitiesController controller) {
-  String dailyMonthly =
-      controller.tabSelected.value == ActivityTab.month ? "Monthly" : "Daily";
+  String dailyMonthly = controller.tabSelected.value == ActivityTab.month
+      ? "Monthly"
+      : "Daily";
 
   return Obx(() {
     return Column(
       children: [
         Padding(
-          padding:
-              EdgeInsets.only(top: 10.h, bottom: 15.h, right: 8.0, left: 8.0),
-          child: Divider(
-            color: ColorUtility.color2E2E2E,
+          padding: EdgeInsets.only(
+            top: 10.h,
+            bottom: 15.h,
+            right: 8.0,
+            left: 8.0,
           ),
+          child: Divider(color: ColorUtility.color2E2E2E),
         ),
         flBarColumnChartWidget(controller),
-        SizedBox(
-          height: 20.h,
-        ),
+        SizedBox(height: 20.h),
         Row(
           mainAxisAlignment: MainAxisAlignment.spaceEvenly,
           children: [
@@ -41,15 +42,15 @@ Widget barChart(ActivitiesController controller) {
             dailyStepsChartDetails(
               ImageUtility.distanceIcon,
               "Distance",
-              "${controller.activityWeekMonthModel.value.distanceTotal}",
+              controller.activityWeekMonthModel.value.distanceTotal,
             ),
             dailyStepsChartDetails(
               ImageUtility.caloriIcon,
               "Calories",
               controller.activityWeekMonthModel.value.calorieBurn,
-            )
+            ),
           ],
-        )
+        ),
       ],
     );
   });
@@ -57,31 +58,29 @@ Widget barChart(ActivitiesController controller) {
 
 Widget dailyStepsChartDetails(String image, String titile, String value) {
   return Container(
-    height: 135.h,
+    height: 125.h,
     width: 105.w,
     margin: EdgeInsets.all(3.w),
     padding: EdgeInsets.all(10.0),
     decoration: BoxDecoration(
-        color: ColorUtility.color0D0D0E,
-        borderRadius: BorderRadius.circular(5.0),
-        image: DecorationImage(
-            image: ExactAssetImage(ImageUtility.stakingImg), fit: BoxFit.fill)),
+      color: ColorUtility.color0D0D0E,
+      borderRadius: BorderRadius.circular(5.0),
+      image: DecorationImage(
+        image: ExactAssetImage(ImageUtility.stakingImg),
+        fit: BoxFit.fill,
+      ),
+    ),
     child: Column(
       mainAxisAlignment: MainAxisAlignment.spaceAround,
       children: [
-        SizedBox(
-          height: 1.0,
-        ),
-        SizedBox(
-          height: 34.h,
-          width: 32.w,
-          child: Image.asset(image),
-        ),
+        SizedBox(height: 34.h, width: 32.w, child: Image.asset(image)),
         Text(
           titile,
           textAlign: TextAlign.center,
-          style: StyleUtility.ts12white400Soro
-              .copyWith(color: ColorUtility.color999999, fontSize: 10.sp),
+          style: StyleUtility.ts12white400Soro.copyWith(
+            color: ColorUtility.color999999,
+            fontSize: 10.sp,
+          ),
         ),
         Text(
           value,
@@ -95,42 +94,19 @@ Widget dailyStepsChartDetails(String image, String titile, String value) {
   );
 }
 
-//
-//Widget highestRecordList(ActivitiesController controller) {
-//   return Obx(() => Column(
-//         crossAxisAlignment: CrossAxisAlignment.start,
-//         children: [
-//           Text(
-//             controller.tabSelected.value == ActivityTab.week
-//                 ? "Highest single week record"
-//                 : "Highest single month record",
-//             style: StyleUtility.soraSemiBoldFFFFFTextStyle
-//                 .copyWith(color: ColorUtility.colorE8E8E8, fontSize: 14.sp),
-//           ),
-//           sizedboxheight(15),
-//           staticsDetailWidget(
-//               controller.activityWeekMonthModel.value.dayWithMaxSteps),
-//           sizedboxheight(15),
-//           staticsDetailWidget(
-//               controller.activityWeekMonthModel.value.hourFromMin),
-//           sizedboxheight(15),
-//           staticsDetailWidget(
-//               "${controller.activityWeekMonthModel.value.maxSteps} Steps"),
-//         ],
-//       ));
-// }
-
 Widget staticsDetailWidget(String text) {
   return Container(
     width: getWidth(),
     padding: EdgeInsets.all(13.h),
     decoration: BoxDecoration(
-        color: ColorUtility.color181818,
-        borderRadius: borderRadiuscircular(10.r)),
+      color: ColorUtility.color181818,
+      borderRadius: borderRadiuscircular(10.r),
+    ),
     child: Text(
       text,
-      style: StyleUtility.ts14white400Soro
-          .copyWith(color: ColorUtility.colorFBF8FF),
+      style: StyleUtility.ts14white400Soro.copyWith(
+        color: ColorUtility.colorFBF8FF,
+      ),
     ),
   );
 }

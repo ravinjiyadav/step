@@ -3,6 +3,7 @@ enum ButtonType { enableType, borderType, disableType,greenButton,enabledBorder 
 enum PageType { termcondWebview, privecyPolicyWebview, howItIsWork ,ticketTermCondition,freeSignupTermCondition,nftDetailTermConditionWebViewScreen,alphaNftTermConditionWebViewScreen,termConditionSignupWebViewScreen,termConditionNftBoxScreen}
 
 enum ActivityTab { everyday, week, month }
+enum ActivityStepAndHealthTab {  step, healthMatrix }
 
 // claim btn enum
 enum ClaimBtnStatus { none, claimDisable, claimEnable, claimViewTrxEnable }

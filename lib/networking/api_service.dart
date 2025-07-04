@@ -633,9 +633,9 @@ class ApiService {
     String path = '/v3/reminder/$id';
     return await getRequest(path);
   }
+
   static Future<dynamic> getReminderScreenApi(int id) async {
-    // String path = '/v3/reminder/$id';
-     String path  = "/v3/reminderScreen/$id";
+    String path = "/v3/reminderScreen/$id";
     return await getRequest(path);
   }
 
@@ -650,6 +650,11 @@ class ApiService {
   static Future<dynamic> editReminderAPi(Map<String, dynamic> data) async {
     String path = ApiEndPoint.editReminderAPi;
     return await ApiService.putRequest(path, perms: jsonEncode(data));
+  }
+
+  static Future<dynamic> calculateHealthMetrix() async {
+    const String path = ApiEndPoint.calculateHealthMetrixApi;
+    return await getRequest(path);
   }
 }
 

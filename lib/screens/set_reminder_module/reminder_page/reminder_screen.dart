@@ -2,10 +2,8 @@ import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
 import 'package:step_app/logger/app_logger.dart';
-import 'package:step_app/routes/app_routes.dart';
 import 'package:step_app/routes/route_name.dart';
 import 'package:step_app/screens/set_reminder_module/reminder_page/reminder_controller.dart';
-import 'package:step_app/screens/set_reminder_module/reminder_page/widgets/floating_button_set_reminder_widget.dart';
 import 'package:step_app/screens/set_reminder_module/reminder_page/widgets/reminder_list_widget.dart';
 import 'package:step_app/utilities/color_utility.dart';
 import 'package:step_app/widgets/appbars/common_appbar.dart';
@@ -71,7 +69,7 @@ class _ReminderScreenState extends State<ReminderScreen> {
                   shape: const CircleBorder(),
                   backgroundColor: Colors.transparent,
                   onPressed: () {
-                  _navigateToAddReminder();
+                    _navigateToAddReminder();
                   },
                   child: Container(
                     width: 50.0,
@@ -90,7 +88,6 @@ class _ReminderScreenState extends State<ReminderScreen> {
                   ),
                 ),
               ),
-              // FloatingButtonSetReminderWidget(),
             ),
           ],
         ),

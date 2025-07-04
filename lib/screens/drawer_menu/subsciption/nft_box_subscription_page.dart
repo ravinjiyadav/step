@@ -57,7 +57,6 @@ class NftBoxSubscriptionPage extends StatelessWidget {
                       ),
                     ),
                     Text(
-                      //  "\$500",
                       controller.nftDetails.value.amountUsd ?? "\$0",
                       style: StyleUtility.soraSemiBoldFBF8FFTextStyle.copyWith(
                         fontSize: 16.sp,

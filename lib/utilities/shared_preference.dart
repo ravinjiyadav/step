@@ -25,7 +25,7 @@ class Preference {
   static const String _showWarning = "showWarning";
   static const String _fName = "_fName";
   static const String _healthScreen = "healthScreen";
-  static const String _isFirstTimeHealthScreen = "isFirstTimeHealthScreen";
+  // static const String _isFirstTimeHealthScreen = "isFirstTimeHealthScreen";
 
   static seWalkId(int value) async {
     _pref?.setInt(_walkId, value);

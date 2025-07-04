@@ -14,7 +14,7 @@ class _SplashScreenState extends State<InitialSplashScreen> {
   @override
   void initState() {
     super.initState();
-    Timer(Duration(seconds: 5), () {
+    Timer(Duration(seconds: 4), () {
       Routes.splashScreen();
     });
   }

@@ -15,7 +15,11 @@ import '../utilities/color_utility.dart';
 import '../utilities/const_funtions.dart';
 import '../utilities/enum.dart';
 
-showdialogApiError(String erroText, {String title = 'Error'}) {
+showdialogApiError(
+  String erroText, {
+  String title = 'Error',
+  bool isWarning = false,
+}) {
   return showDialog(
     context: Get.context!,
     builder: (BuildContext context) {
@@ -25,7 +29,7 @@ showdialogApiError(String erroText, {String title = 'Error'}) {
         contentPadding: EdgeInsets.all(16.h),
         shape: RoundedRectangleBorder(borderRadius: borderRadiuscircular(8.r)),
         title: Text(
-          title,
+          isWarning ? 'Information' : title,
           style: StyleUtility.ts16white700SoroFBF8FF,
         ),
         content: SizedBox(
@@ -41,9 +45,11 @@ showdialogApiError(String erroText, {String title = 'Error'}) {
               ),
               sizedboxWidth(5.0),
               Expanded(
-                child: Text(erroText,
-                    textAlign: TextAlign.left,
-                    style: StyleUtility.ts14white400Soro),
+                child: Text(
+                  erroText,
+                  textAlign: TextAlign.left,
+                  style: StyleUtility.ts14white400Soro,
+                ),
               ),
             ],
           ),
@@ -68,18 +74,23 @@ showdialogApiError(String erroText, {String title = 'Error'}) {
 // deleteAccount
 Future<bool> showdialogDeleteAccount() async {
   final showPopUp = await CommonAlertDialog.showDialogCommonWithBoolValue(
-      "Are you sure \n you want to delete this account?",
-      AppStrings.buttonYes,
-      AppStrings.buttonNo, () {
-    Navigator.of(Get.context!).pop(true);
-  });
+    "Are you sure \n you want to delete this account?",
+    AppStrings.buttonYes,
+    AppStrings.buttonNo,
+    () {
+      Navigator.of(Get.context!).pop(true);
+    },
+  );
 
   return showPopUp ?? false;
 }
 
 // confimation dialog
 Future<bool> showdialogDeleteAccount2(
-    String title, String text, DialogType dialogType) async {
+  String title,
+  String text,
+  DialogType dialogType,
+) async {
   final showPopUp = await CommonAlertDialog.showDialogCommonWithBoolValue(
     text,
     AppStrings.buttonProceed,
@@ -104,8 +115,9 @@ showDialogExitAppForTime({required String title, required String description}) {
           backgroundColor: ColorUtility.bgColor,
           titlePadding: EdgeInsets.all(22.h).copyWith(bottom: 5.h),
           contentPadding: EdgeInsets.all(16.h),
-          shape:
-              RoundedRectangleBorder(borderRadius: borderRadiuscircular(8.r)),
+          shape: RoundedRectangleBorder(
+            borderRadius: borderRadiuscircular(8.r),
+          ),
           title: Text(
             // "Device time not correct.",
             title,
@@ -118,9 +130,11 @@ showDialogExitAppForTime({required String title, required String description}) {
               mainAxisAlignment: MainAxisAlignment.start,
               children: [
                 Expanded(
-                  child: Text(description,
-                      textAlign: TextAlign.left,
-                      style: StyleUtility.ts14white400Soro),
+                  child: Text(
+                    description,
+                    textAlign: TextAlign.left,
+                    style: StyleUtility.ts14white400Soro,
+                  ),
                 ),
               ],
             ),
@@ -154,16 +168,19 @@ showDialogForFreeSignup(String title, description) {
           backgroundColor: ColorUtility.bgColor,
           titlePadding: EdgeInsets.all(22.h).copyWith(bottom: 5.h),
           contentPadding: EdgeInsets.all(16.h),
-          shape:
-              RoundedRectangleBorder(borderRadius: borderRadiuscircular(8.r)),
+          shape: RoundedRectangleBorder(
+            borderRadius: borderRadiuscircular(8.r),
+          ),
           actionsAlignment: MainAxisAlignment.center,
           title: Column(
             children: [
               Container(
                 height: 50.h,
                 width: 50.w,
-                decoration:
-                    BoxDecoration(shape: BoxShape.circle, color: Colors.white),
+                decoration: BoxDecoration(
+                  shape: BoxShape.circle,
+                  color: Colors.white,
+                ),
                 child: Icon(
                   Icons.check,
                   size: 40.w,
@@ -181,9 +198,11 @@ showDialogForFreeSignup(String title, description) {
           ),
           content: SizedBox(
             width: double.infinity,
-            child: Text(description,
-                textAlign: TextAlign.center,
-                style: StyleUtility.ts14white400Soro),
+            child: Text(
+              description,
+              textAlign: TextAlign.center,
+              style: StyleUtility.ts14white400Soro,
+            ),
           ),
           actions: <Widget>[
             Button(
@@ -205,16 +224,19 @@ showDialogForFreeSignup(String title, description) {
 
 // deleteAccount
 Future<bool> showdialogForRedirectingAppStorePlayStore(
-    DrawerMenuController controller) async {
+  DrawerMenuController controller,
+) async {
   final showPopUp = await CommonAlertDialog.showDialogCommonWithBoolValue(
-      Platform.isAndroid
-          ? "We're redirecting you to the Google Play Store to share your feedback."
-          : "We're redirecting you to the App Store to share your feedback.",
-      AppStrings.buttonYes,
-      AppStrings.buttonNo, () {
-    controller.openStoreListing();
-    Get.back();
-  });
+    Platform.isAndroid
+        ? "We're redirecting you to the Google Play Store to share your feedback."
+        : "We're redirecting you to the App Store to share your feedback.",
+    AppStrings.buttonYes,
+    AppStrings.buttonNo,
+    () {
+      controller.openStoreListing();
+      Get.back();
+    },
+  );
 
   return showPopUp ?? false;
 }

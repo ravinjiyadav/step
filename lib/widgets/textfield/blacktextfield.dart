@@ -114,9 +114,10 @@ class BlacktextField extends StatelessWidget {
               textAlign: TextAlign.start,
               keyboardType: textInputType ?? TextInputType.text,
               maxLines: maxLine ?? 1,
-              onChanged: (value) {
-                onChange?.call(value);
-              },
+              onChanged:onChange ?? null,
+              //  (value) {
+              //   onChange?.call(value);
+              // },
               style: StyleUtility.inputTextStyle.copyWith(
                 fontSize: TextSizeUtility.textSize14.sp,
               ),
