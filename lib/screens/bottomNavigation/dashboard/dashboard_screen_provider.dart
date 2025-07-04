@@ -82,7 +82,13 @@ class DashBoardScreenProvider extends ChangeNotifier {
     AppLogger.logD("getRecord length for today ${getRecord.length}");
   }
 
+  DateTime insertedStepTime = DateTime.now();
+
   Future<void> _insertRecord() async {
+
+    insertedStepTime = DateTime.now();
+
+
     int epochTime = CommonMethod.getEpochTime(DateTime.now());
 
     String id = "$epochTime$userId";
@@ -120,8 +126,39 @@ class DashBoardScreenProvider extends ChangeNotifier {
       int oldStepDifference =
           int.parse(records[records.length - 1]["steps"] ?? "0");
 
+      DateTime currentTime = DateTime.now();
+
+      // Calculate the time difference
+
+      Duration timeDifference = currentTime.difference(insertedStepTime);
+
+      // Calculate steps per second
+      double stepsPerSecond = ((stepDifference - oldStepDifference) /
+          timeDifference.inMilliseconds) *
+          1000;
+      AppLogger.logD("=====================");
+      AppLogger.logD("insertStepTime ${insertedStepTime}");
+      AppLogger.logD("Current time   ${currentTime}");
+      AppLogger.logD("timeDifference $timeDifference");
+      AppLogger.logD("timeDifference in millisecond ${timeDifference.inMilliseconds}");
+      AppLogger.logD("stepDifference ${(stepDifference - oldStepDifference)}");
+      AppLogger.logD("stepsPerSecond $stepsPerSecond ");
+      AppLogger.logD("======================");
+
+      int maxStepsPerSecond = 5;
+
+
+
+
+
+
       //  if (stepDifference >= 0) {
-      if (stepDifference >= 0 && stepDifference >= oldStepDifference) {
+   //   if (stepDifference >= 0 && stepDifference >= oldStepDifference)
+
+        if (stepDifference >= 0 &&
+            stepDifference >= oldStepDifference &&
+            stepsPerSecond <= maxStepsPerSecond)
+      {
         Map<String, dynamic> updatedValues = {
           'endSteps': endStep.toString(),
           'steps': stepDifference.toString()
@@ -131,6 +168,10 @@ class DashBoardScreenProvider extends ChangeNotifier {
         AppLogger.logD("insertedId $insertedId");
 
         await databaseHelper.updateRecord(insertedId ?? "0", updatedValues);
+
+        insertedStepTime = currentTime;
+
+
       } else {
         // here we are adding new walk in db and here is walk starting from end step.So startStep = endStep
         //And insertedId set null for insert new record
