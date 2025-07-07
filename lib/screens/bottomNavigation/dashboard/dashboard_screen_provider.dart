@@ -115,10 +115,10 @@ class DashBoardScreenProvider extends ChangeNotifier {
 
   int? a;
 
-  bool validateStepsPerSecondFromBackend = true;
+ // bool validateStepsPerSecondFromBackend = true;
 
   Future<void> _updateRecord() async {
-    if (validateStepsPerSecondFromBackend) {
+    if (dashboardDataModel?.data?.validateStepsPerSecondFromBackend == true) {
       AppLogger.logD("Update record - New");
       await _updateRecordNew();
     } else {
@@ -160,7 +160,7 @@ class DashBoardScreenProvider extends ChangeNotifier {
       } else {
         stepsPerSecond = 0;
       }
-      int maxStepsPerSecond = 5;
+      int maxStepsPerSecond = 8;
 
 
 
@@ -400,7 +400,8 @@ class DashBoardScreenProvider extends ChangeNotifier {
       "walkId": walkId,
       "deviceName": deviceName,
       "totalSteps": totalSteps,
-      "logs": getRecord
+     // "logs": getRecord
+      "logs": dashboardDataModel?.data?.validateStepsPerSecondFromBackend == true ? [] : getRecord
     }).then((value) {
       AppLogger.logD("Response update walk api == ");
       AppLogger.logD(value.toJson());
@@ -436,7 +437,8 @@ class DashBoardScreenProvider extends ChangeNotifier {
       "walkId": walkId,
       "deviceName": deviceName,
       "totalSteps": totalSteps,
-      "logs": getRecord
+    //  "logs": getRecord
+      "logs": dashboardDataModel?.data?.validateStepsPerSecondFromBackend == true ? [] : getRecord
     }).then((value) {
       AppLogger.logD("Response syncFinalStepCount Api == ");
       AppLogger.logD(value.toJson());

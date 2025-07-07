@@ -41,6 +41,7 @@ class Data {
   bool? timezone;
   int? maxSteps;
   int? maxDuration;
+  bool? validateStepsPerSecondFromBackend;
 
   Data(
       {this.walkId,
@@ -51,7 +52,8 @@ class Data {
       this.epoch,
       this.timezone,
       this.maxSteps,
-      this.maxDuration});
+      this.maxDuration,
+      this.validateStepsPerSecondFromBackend});
 
   Data.fromJson(Map<String, dynamic> json) {
     walkId = json['walkId'];
@@ -63,6 +65,7 @@ class Data {
     timezone = json['timezone'];
     maxSteps = json['max_steps'];
     maxDuration = json['max_duration'];
+    validateStepsPerSecondFromBackend = json['validateStepsPerSecondFromBackend'];
   }
 
   Map<String, dynamic> toJson() {
@@ -76,6 +79,7 @@ class Data {
     data['timezone'] = this.timezone;
     data['max_steps'] = this.maxSteps;
     data['max_duration'] = this.maxDuration;
+    data['validateStepsPerSecondFromBackend'] = this.validateStepsPerSecondFromBackend;
     return data;
   }
 }
