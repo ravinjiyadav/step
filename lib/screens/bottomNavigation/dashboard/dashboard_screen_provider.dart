@@ -115,7 +115,19 @@ class DashBoardScreenProvider extends ChangeNotifier {
 
   int? a;
 
+  bool validateStepsPerSecondFromBackend = true;
+
   Future<void> _updateRecord() async {
+    if (validateStepsPerSecondFromBackend) {
+      AppLogger.logD("Update record - New");
+      await _updateRecordNew();
+    } else {
+      AppLogger.logD("Update record - OLD");
+      await _updateRecordOld();
+    }
+  }
+
+  Future<void> _updateRecordNew() async {
     List<Map<String, dynamic>> records =
         await databaseHelper.getRecordsForToday();
     if (records.isNotEmpty) {
@@ -130,25 +142,37 @@ class DashBoardScreenProvider extends ChangeNotifier {
 
       // Calculate the time difference
 
+
+      ///Add condition
+
       Duration timeDifference = currentTime.difference(insertedStepTime);
 
-      // Calculate steps per second
-      double stepsPerSecond = ((stepDifference - oldStepDifference) /
-          timeDifference.inMilliseconds) *
-          1000;
+      if (timeDifference.inMilliseconds < 500) {
+        return;
+      }
+
+
+      double stepsPerSecond;
+
+      double timeInSeconds = timeDifference.inMilliseconds / 1000;
+      if (timeInSeconds > 0) {
+        stepsPerSecond = (stepDifference - oldStepDifference) / timeInSeconds;
+      } else {
+        stepsPerSecond = 0;
+      }
+      int maxStepsPerSecond = 5;
+
+
+
+
       AppLogger.logD("=====================");
-      AppLogger.logD("insertStepTime ${insertedStepTime}");
-      AppLogger.logD("Current time   ${currentTime}");
+      AppLogger.logD("insertStepTime $insertedStepTime");
+      AppLogger.logD("currentTime $currentTime");
       AppLogger.logD("timeDifference $timeDifference");
       AppLogger.logD("timeDifference in millisecond ${timeDifference.inMilliseconds}");
       AppLogger.logD("stepDifference ${(stepDifference - oldStepDifference)}");
       AppLogger.logD("stepsPerSecond $stepsPerSecond ");
       AppLogger.logD("======================");
-
-      int maxStepsPerSecond = 5;
-
-
-
 
 
 
@@ -177,10 +201,45 @@ class DashBoardScreenProvider extends ChangeNotifier {
         //And insertedId set null for insert new record
         startStep = endStep;
         insertedId = null;
+      await  insertUpdateRecord();
+      }
+    }
+  }
+
+  Future<void> _updateRecordOld() async {
+    List<Map<String, dynamic>> records = await databaseHelper
+        .getRecordsForToday();
+    if (records.isNotEmpty) {
+      //  AppLogger.logD("Record isr $records");
+
+      int stepDifference = endStep - startStep;
+
+      int oldStepDifference = int.parse(
+        records[records.length - 1]["steps"] ?? "0",
+      );
+
+      //  if (stepDifference >= 0) {
+      if (stepDifference >= 0 && stepDifference >= oldStepDifference) {
+        Map<String, dynamic> updatedValues = {
+          'endSteps': endStep.toString(),
+          'steps': stepDifference.toString(),
+        };
+        AppLogger.logD("Update record query call");
+        AppLogger.logD("stepDifference $stepDifference");
+        AppLogger.logD("insertedId $insertedId");
+
+        await databaseHelper.updateRecord(insertedId ?? "0", updatedValues);
+      } else {
+        // here we are adding new walk in db and here is walk starting from end step.So startStep = endStep
+        //And insertedId set null for insert new record
+        startStep = endStep;
+        insertedId = null;
         insertUpdateRecord();
       }
     }
   }
+
+
 
   getTotalStepFromDb() async {
     totalSteps = await databaseHelper.getTodayTotalStepSum();
@@ -204,7 +263,7 @@ class DashBoardScreenProvider extends ChangeNotifier {
     AppLogger.logD("Device Name is $deviceName");
   }
 
-  insertUpdateRecord() async {
+  Future<void> insertUpdateRecord() async {
     if (insertedId == null) {
       AppLogger.logD("Method Name Insert Record call");
       await _insertRecord();
@@ -550,7 +609,7 @@ class DashBoardScreenProvider extends ChangeNotifier {
     updateWalkApi(from: "StopButtonClick", onFailure: (msg) {});
   }
 
-  void onStepCount(StepCount event) {
+  Future<void> onStepCount(StepCount event) async {
     AppLogger.logD(event);
 
     AppLogger.logD("On Step count");
@@ -563,7 +622,7 @@ class DashBoardScreenProvider extends ChangeNotifier {
 
       endStep = event.steps;
 
-      insertUpdateRecord();
+     await insertUpdateRecord();
       notifyListeners();
       AppLogger.logD("Start value $startStep");
       AppLogger.logD("End value $endStep");
