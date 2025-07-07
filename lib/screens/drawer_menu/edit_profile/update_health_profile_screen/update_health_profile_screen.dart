@@ -183,7 +183,7 @@ class _UpdateHealthProfileScreenState extends State<UpdateHealthProfileScreen> {
                                   ),
                                 ),
                                 SizedBox(width: 20.w),
-                                Container(
+                                SizedBox(
                                   width: 126.w,
                                   child: BlacktextField(
                                     readonly: true,

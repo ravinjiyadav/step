@@ -377,7 +377,7 @@ class Routes {
       binding: PhoneVerificationBindings(),
       popGesture: true,
     ),
-   
+
     GetPage(
       name: RouteName.notificationListScreen,
       page: () => NotificationListScreen(),
@@ -507,8 +507,6 @@ class Routes {
   static Future<void> selectCountryScreen() async {
     return await Get.toNamed(RouteName.selectCountryScreen);
   }
-
-
 
   static Future<void> changePasswordScreen() async {
     return await Get.toNamed(RouteName.changePasswordScreen);

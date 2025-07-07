@@ -18,18 +18,18 @@ class GetHealthProfileDataModel {
     msg = json['msg'];
     epoch = json['epoch'];
     healthProfileData = json['healthProfileData'] != null
-        ? new HealthProfileData.fromJson(json['healthProfileData'])
+        ? HealthProfileData.fromJson(json['healthProfileData'])
         : null;
   }
 
   Map<String, dynamic> toJson() {
-    final Map<String, dynamic> data = new Map<String, dynamic>();
-    data['success'] = this.success;
-    data['status'] = this.status;
-    data['msg'] = this.msg;
-    data['epoch'] = this.epoch;
-    if (this.healthProfileData != null) {
-      data['healthProfileData'] = this.healthProfileData!.toJson();
+    final Map<String, dynamic> data = <String, dynamic>{};
+    data['success'] = success;
+    data['status'] = status;
+    data['msg'] = msg;
+    data['epoch'] = epoch;
+    if (healthProfileData != null) {
+      data['healthProfileData'] = healthProfileData!.toJson();
     }
     return data;
   }
@@ -76,18 +76,18 @@ class HealthProfileData {
   }
 
   Map<String, dynamic> toJson() {
-    final Map<String, dynamic> data = new Map<String, dynamic>();
-    data['user_id'] = this.userId;
-    data['gender'] = this.gender;
-    data['dob'] = this.dob;
-    data['weight'] = this.weight;
-    data['weight_unit'] = this.weightUnit;
-    data['height_in_cm'] = this.heightInCm;
-    data['fitness_goal'] = this.fitnessGoal;
-    data['fitness_level'] = this.fitnessLevel;
-    data['profession'] = this.profession;
-    data['height_feet'] = this.heightFeet;
-    data['height_inches'] = this.heightInches;
+    final Map<String, dynamic> data = <String, dynamic>{};
+    data['user_id'] = userId;
+    data['gender'] = gender;
+    data['dob'] = dob;
+    data['weight'] = weight;
+    data['weight_unit'] = weightUnit;
+    data['height_in_cm'] = heightInCm;
+    data['fitness_goal'] = fitnessGoal;
+    data['fitness_level'] = fitnessLevel;
+    data['profession'] = profession;
+    data['height_feet'] = heightFeet;
+    data['height_inches'] = heightInches;
     return data;
   }
 }

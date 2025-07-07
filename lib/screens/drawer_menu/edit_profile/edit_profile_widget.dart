@@ -37,50 +37,56 @@ Widget profileContainer(EditProfileController controller) {
                 sizedboxheight(10),
                 Center(
                   child: Container(
-                      width: 135,
-                      height: 135,
-                      decoration: BoxDecoration(
-                          border: borderCustom(),
-                          borderRadius: borderRadiuscircular(135 / 2)),
-                      child: InkWell(
-                        splashColor: Colors.transparent,
-                        onTap: () {
-                          controller.profilePictureOnClick();
-                        },
-                        child: Stack(children: [
+                    width: 135,
+                    height: 135,
+                    decoration: BoxDecoration(
+                      border: borderCustom(),
+                      borderRadius: borderRadiuscircular(135 / 2),
+                    ),
+                    child: InkWell(
+                      splashColor: Colors.transparent,
+                      onTap: () {
+                        controller.profilePictureOnClick();
+                      },
+                      child: Stack(
+                        children: [
                           Container(
-                              width: 135,
-                              height: 135,
-                              decoration: BoxDecoration(
-                                  border: borderCustom(),
-                                  borderRadius: borderRadiuscircular(135 / 2)),
-                              child: ClipOval(
-                                  child: Obx(() => controller.isLoading.value
-                                      ? circleProgressIndCustom()
-                                      : controller.selectImagePath.value ==
-                                                  "" &&
-                                              controller.userProfileData.value
-                                                      .profilePicName ==
-                                                  ""
-                                          ? Icon(
-                                              Icons.person_2_outlined,
-                                              color: Colors.grey,
-                                              size: getHeight(0.05),
-                                            )
-                                          : controller.selectImagePath.value ==
-                                                  ""
-                                              ? cachedNetworkImageCustom(
-                                                  ApiEndPoint
-                                                          .imageBaseURLProfilePic +
-                                                      controller.userProfileData
-                                                          .value.profilePicName)
-                                              : Image.file(
-                                                  File(
-                                                    controller
-                                                        .selectImagePath.value,
-                                                  ),
-                                                  fit: BoxFit.cover,
-                                                )))),
+                            width: 135,
+                            height: 135,
+                            decoration: BoxDecoration(
+                              border: borderCustom(),
+                              borderRadius: borderRadiuscircular(135 / 2),
+                            ),
+                            child: ClipOval(
+                              child: Obx(
+                                () => controller.isLoading.value
+                                    ? circleProgressIndCustom()
+                                    : controller.selectImagePath.value == "" &&
+                                          controller
+                                                  .userProfileData
+                                                  .value
+                                                  .profilePicName ==
+                                              ""
+                                    ? Icon(
+                                        Icons.person_2_outlined,
+                                        color: Colors.grey,
+                                        size: getHeight(0.05),
+                                      )
+                                    : controller.selectImagePath.value == ""
+                                    ? cachedNetworkImageCustom(
+                                        ApiEndPoint.imageBaseURLProfilePic +
+                                            controller
+                                                .userProfileData
+                                                .value
+                                                .profilePicName,
+                                      )
+                                    : Image.file(
+                                        File(controller.selectImagePath.value),
+                                        fit: BoxFit.cover,
+                                      ),
+                              ),
+                            ),
+                          ),
                           Positioned(
                             right: 0,
                             bottom: 25,
@@ -88,61 +94,74 @@ Widget profileContainer(EditProfileController controller) {
                               width: 25,
                               height: 25,
                               decoration: BoxDecoration(
-                                  gradient: LinearGradient(
-                                      colors: ColorUtility.borderButtonColor),
-                                  borderRadius: BorderRadius.circular(8.0)),
+                                gradient: LinearGradient(
+                                  colors: ColorUtility.borderButtonColor,
+                                ),
+                                borderRadius: BorderRadius.circular(8.0),
+                              ),
                               child: Image.asset(ImageUtility.camera),
                             ),
                           ),
-                        ]),
-                      )),
+                        ],
+                      ),
+                    ),
+                  ),
                 ),
                 sizedboxheight(10),
                 Column(
                   children: [
-                    Obx(() => Text(
-                          controller.userProfileData.value.name,
-                          style: StyleUtility.ts16white600SoroFBFBFF
-                              .copyWith(fontSize: 20.sp),
-                        )),
+                    Obx(
+                      () => Text(
+                        controller.userProfileData.value.name,
+                        style: StyleUtility.ts16white600SoroFBFBFF.copyWith(
+                          fontSize: 20.sp,
+                        ),
+                      ),
+                    ),
                     sizedboxheight(15.h),
                     Row(
                       mainAxisAlignment: MainAxisAlignment.center,
                       children: [
                         Container(
                           padding: EdgeInsets.symmetric(
-                              horizontal: 10.sp, vertical: 8.h),
+                            horizontal: 10.sp,
+                            vertical: 8.h,
+                          ),
                           decoration: BoxDecoration(
-                              borderRadius: BorderRadius.circular(6.0),
-                              border: Border.all(
-                                  color: ColorUtility.color595959, width: 0.5),
-                              gradient: LinearGradient(
-                                  colors:
-                                      ColorUtility.borderButtonColor10opacity)),
+                            borderRadius: BorderRadius.circular(6.0),
+                            border: Border.all(
+                              color: ColorUtility.color595959,
+                              width: 0.5,
+                            ),
+                            gradient: LinearGradient(
+                              colors: ColorUtility.borderButtonColor10opacity,
+                            ),
+                          ),
                           child: Row(
                             mainAxisAlignment: MainAxisAlignment.center,
                             children: [
                               Text(
                                 "Rank - ",
                                 style: StyleUtility.dmSasBoldFBFBFBTextStyle
-                                    .copyWith(
-                                  fontSize: 14.sp,
+                                    .copyWith(fontSize: 14.sp),
+                              ),
+                              Obx(
+                                () => Text(
+                                  controller.userProfileData.value.userRank,
+                                  style: StyleUtility.dmSasBoldFBFBFBTextStyle
+                                      .copyWith(
+                                        fontSize: 16.sp,
+                                        color: ColorUtility.color56E3FF,
+                                      ),
                                 ),
                               ),
-                              Obx(() => Text(
-                                    controller.userProfileData.value.userRank,
-                                    style: StyleUtility.dmSasBoldFBFBFBTextStyle
-                                        .copyWith(
-                                            fontSize: 16.sp,
-                                            color: ColorUtility.color56E3FF),
-                                  ))
                             ],
                           ),
                         ),
                       ],
-                    )
+                    ),
                   ],
-                )
+                ),
               ],
             ),
           ],
@@ -158,140 +177,115 @@ Widget firstNameTextFieldEditProfile(EditProfileController controller) {
     controller: controller.firstNameController,
     validators: validateName,
     hintText: AppStrings.hintFirstname,
-
   );
-  
 }
 
 Widget lastNameTextFieldEditProfile(EditProfileController controller) {
   return BlacktextField(
-      title: "Last Name",
-      controller: controller.lastNameController,
-      validators: validateLastName,
-      hintText: AppStrings.hintLastName);
-
-  // SimpleTextField(
-  //     borderTransparent: true,
-  //     inputTextHeader: "Last Name",
-  //     fillColor: ColorUtility.color202020,
-  //     // validators: validateName,
-  //     controller: controller.lastNameController,
-  //     hintText: AppStrings.hintLastName);
+    title: "Last Name",
+    controller: controller.lastNameController,
+    validators: validateLastName,
+    hintText: AppStrings.hintLastName,
+  );
 }
 
 Widget countryNameField(EditProfileController controller) {
   return BlacktextField(
-      isEnable: false,
-      title: "Country",
-      controller: controller.countryName,
-      hintText: AppStrings.hintLastName);
-  // SimpleTextField(
-  //     inputTextHeader: "Country",
-  //     borderDisableTransparent: true,
-  //     enabled: false,
-  //     controller: controller.countryName,
-  //     fillColor: Colors.grey.withValues(alpha: 0.2),
-  //     inputTextStyle: StyleUtility.inputTextStyle.copyWith(color: Colors.grey),
-  //     hintText: controller.countryName.text);
+    isEnable: false,
+    title: "Country",
+    controller: controller.countryName,
+    hintText: AppStrings.hintLastName,
+  );
 }
 
 Widget emailTextFieldEditProfile(EditProfileController controller) {
-  return Obx(() => BlacktextField(
-        isEnable: controller.userProfileData.value.isEmailVerify ? false : true,
-        title: "Email",
-        controller: controller.emailController,
-        hintText: AppStrings.hintEnterYourEmailAddress,
-        suffixIcon: Icons.verified,
-        suffixIconSow:
-            controller.userProfileData.value.isEmailVerify ? true : false,
-      ));
-  // ProfileEmailTextField(
-  //     borderDisableTransparent: true,
-  //     borderTransparent: true,
-  //     enabled: controller.userProfileData.value.isEmailVerify ? false : true,
-  //     inputTextHeader: "Email",
-  //     validators: validateEmail,
-  //     fillColor: Colors.grey.withValues(alpha: 0.2),
-  //     controller: controller.emailController,
-  //     inputTextStyle: StyleUtility.inputTextStyle.copyWith(
-  //         color: controller.userProfileData.value.isEmailVerify == false
-  //             ? Colors.white
-  //             : Colors.grey),
-  //     suffixImageShow: controller.userProfileData.value.isEmailVerify,
-  //     hintText: "Enter your email address"
-  //     ));
+  return Obx(
+    () => BlacktextField(
+      isEnable: controller.userProfileData.value.isEmailVerify ? false : true,
+      title: "Email",
+      controller: controller.emailController,
+      hintText: AppStrings.hintEnterYourEmailAddress,
+      suffixIcon: Icons.verified,
+      suffixIconSow: controller.userProfileData.value.isEmailVerify
+          ? true
+          : false,
+    ),
+  );
 }
 
 Widget mobileNumberTextFieldEditProfile(EditProfileController controller) {
-  return Obx(() => PhoneNumberTextField(
-        title: "Whatsapp Number",
-        disabledBorderRadius: BorderRadius.circular(6.r),
-        isEnable: controller.userProfileData.value.isPhoneVerify ? false : true,
-        controller: controller.mobileNumber,
-        style: StyleUtility.ts16white400SoroFBF8FF.copyWith(
-          color: controller.userProfileData.value.isPhoneVerify == false
-              ? Colors.white
-              : Colors.grey,
-        ),
-        borderTransparent: true,
-        
-        hintText: AppStrings.hintEnterYourWhatsappNumber,
-        suffixIcon: controller.userProfileData.value.isPhoneVerify == false
-            ? null
-            : const Icon(
-                Icons.verified,
-                color: Colors.green,
-              ),
-        hintTextStyle: StyleUtility.hintTextStyle.copyWith(
-          color: controller.userProfileData.value.isPhoneVerify == false
-              ? Colors.white
-              : Colors.grey,
-        ),
-        onChanged: (value) {
-          AppLogger.logD("Value number${value!.completeNumber}");
-          controller.countryCode.value = value.countryCode;
-          AppLogger.logD(
-              "country code is from input number ${controller.countryCode}");
-          controller.update();
-          return null;
-        },
-        initialValue: controller.countryCode.value,
-        onCountryChanged: (country) {
-          controller.mobileNumber.clear();
-          return null;
-        },
-        dropdownTextStyle: StyleUtility.ts16white400SoroFBF8FF.copyWith(
-          color: controller.userProfileData.value.isPhoneVerify == false
-              ? Colors.white
-              : Colors.grey,
-        ),
-      ));
+  return Obx(
+    () => PhoneNumberTextField(
+      title: "Whatsapp Number",
+      disabledBorderRadius: BorderRadius.circular(6.r),
+      isEnable: controller.userProfileData.value.isPhoneVerify ? false : true,
+      controller: controller.mobileNumber,
+      style: StyleUtility.ts16white400SoroFBF8FF.copyWith(
+        color: controller.userProfileData.value.isPhoneVerify == false
+            ? Colors.white
+            : Colors.grey,
+      ),
+      borderTransparent: true,
+
+      hintText: AppStrings.hintEnterYourWhatsappNumber,
+      suffixIcon: controller.userProfileData.value.isPhoneVerify == false
+          ? null
+          : const Icon(Icons.verified, color: Colors.green),
+      hintTextStyle: StyleUtility.hintTextStyle.copyWith(
+        color: controller.userProfileData.value.isPhoneVerify == false
+            ? Colors.white
+            : Colors.grey,
+      ),
+      onChanged: (value) {
+        AppLogger.logD("Value number${value!.completeNumber}");
+        controller.countryCode.value = value.countryCode;
+        AppLogger.logD(
+          "country code is from input number ${controller.countryCode}",
+        );
+        controller.update();
+        return null;
+      },
+      initialValue: controller.countryCode.value,
+      onCountryChanged: (country) {
+        controller.mobileNumber.clear();
+        return null;
+      },
+      dropdownTextStyle: StyleUtility.ts16white400SoroFBF8FF.copyWith(
+        color: controller.userProfileData.value.isPhoneVerify == false
+            ? Colors.white
+            : Colors.grey,
+      ),
+    ),
+  );
 }
 
 Widget referralNumberField(EditProfileController controller) {
   return SimpleTextField(
-      // enabled: false,
-      readOnly: true,
-      fillColor: ColorUtility.color202020,
-      suffix: InkWell(
-        onTap: () {
-          Clipboard.setData(ClipboardData(text: controller.referredBy.text));
-          AppNotifier.showSuccessSnackBar(message: AppStrings.toastCopied);
-        },
-        child: Container(
-          // height: 34,
-          width: 38,
-          padding: EdgeInsets.all(6.0),
-          alignment: Alignment.center,
-          decoration: BoxDecoration(
-              borderRadius: BorderRadius.circular(8.0),
-              gradient: LinearGradient(colors: ColorUtility.blueGradientColor)),
-          child: SizedBox(
-              height: 16.h, width: 16.w, child: Image.asset(ImageUtility.copy)),
+    readOnly: true,
+    fillColor: ColorUtility.color202020,
+    suffix: InkWell(
+      onTap: () {
+        Clipboard.setData(ClipboardData(text: controller.referredBy.text));
+        AppNotifier.showSuccessSnackBar(message: AppStrings.toastCopied);
+      },
+      child: Container(
+        width: 38,
+        padding: EdgeInsets.all(6.0),
+        alignment: Alignment.center,
+        decoration: BoxDecoration(
+          borderRadius: BorderRadius.circular(8.0),
+          gradient: LinearGradient(colors: ColorUtility.blueGradientColor),
+        ),
+        child: SizedBox(
+          height: 16.h,
+          width: 16.w,
+          child: Image.asset(ImageUtility.copy),
         ),
       ),
-      inputTextHeader: "Referred By",
-      controller: controller.referredBy,
-      inputTextStyle: StyleUtility.inputTextStyle.copyWith(color: Colors.grey),
-      hintText: controller.referredBy.text);
+    ),
+    inputTextHeader: "Referred By",
+    controller: controller.referredBy,
+    inputTextStyle: StyleUtility.inputTextStyle.copyWith(color: Colors.grey),
+    hintText: controller.referredBy.text,
+  );
 }

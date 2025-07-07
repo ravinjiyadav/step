@@ -71,7 +71,7 @@ class PhoneNoOtpEnterScreen extends StatelessWidget {
                           sizedboxheight(40),
                           verifyOtpPhoneNoVerifyBtn(controller),
                           sizedboxheight(5),
-                          //  resentOtpBtn(controller),
+
                           SizedBox(height: 35.h),
                         ],
                       ),

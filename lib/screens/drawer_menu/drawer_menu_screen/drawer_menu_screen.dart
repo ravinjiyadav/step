@@ -87,7 +87,6 @@ class _DrawerMenuScreenState extends State<DrawerMenuScreen> {
                             Routes.communityRewardScreen();
                           },
                         ),
-                       
                       ],
                     ),
                     CustomExpansionTile(
@@ -154,26 +153,10 @@ class _DrawerMenuScreenState extends State<DrawerMenuScreen> {
                       },
                     ),
 
-                    // DrawerTileWidget(
-                    //   title: "Leaderboard",
-                    //   image: ImageUtility.leaderboardIcon,
-                    //   onTap: () {
-                    //     Routes.leaderBoardScreen();
-                    //   },
-                    // ),
-                    // DrawerTileWidget(
-                    //   title: "Events",
-                    //   image: ImageUtility.eventsIcon,
-                    //   onTap: () {
-                    //     Routes.eventScreen();
-                    //   },
-                    // ),
                     DrawerTileWidget(
                       title: "Help & Support",
                       image: ImageUtility.helpSupportIcon,
                       onTap: () {
-                        // Routes.ticketRaiseScreen();
-
                         controller.helpSupportClick();
                       },
                     ),

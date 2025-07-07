@@ -15,7 +15,6 @@ import 'package:step_app/utilities/app_notifier.dart';
 class UpdateHealthProfileController extends GetxController {
   RxBool isLoading = false.obs;
   RxBool isButtonLoading = false.obs;
-  RxBool isSaveEnabled = false.obs;
 
   var selectedHeight = ''.obs;
   var selectedFeet = 0.obs;
@@ -224,8 +223,6 @@ class UpdateHealthProfileController extends GetxController {
 
   getFitnessGoalListApi() async {
     try {
-      // isLoading.value = true;
-
       final Map res = await ApiService.fitnessGoalsListAPi();
 
       if (res["success"] == true) {
@@ -263,8 +260,6 @@ class UpdateHealthProfileController extends GetxController {
 
   getFitnessLevelListApi() async {
     try {
-      // isLoading.value = true;
-
       final Map res = await ApiService.fitnessLevelsListAPi();
 
       if (res["success"] == true) {
@@ -356,7 +351,6 @@ class UpdateHealthProfileController extends GetxController {
     return true;
   }
 
- 
   Future<void> sendAllData() async {
     isButtonLoading.value = true;
 

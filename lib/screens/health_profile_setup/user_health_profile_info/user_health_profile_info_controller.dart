@@ -27,8 +27,8 @@ class UserHealthProfileInfoController extends GetxController {
     selectedFeet = feetValue;
     selectedInch = inchValue;
 
-    AppLogger.logD("SelectedFeet: ${selectedFeet}");
-    AppLogger.logD("Selected Inch: ${selectedInch}");
+    AppLogger.logD("SelectedFeet: $selectedFeet");
+    AppLogger.logD("Selected Inch: $selectedInch");
   }
 
   final TextEditingController dobController = TextEditingController();

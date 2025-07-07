@@ -160,12 +160,6 @@ class _EditProfileScreenState extends State<EditProfileScreen> {
                                                   ),
                                                 ),
 
-                                          // controller.userProfileData.value
-                                          //         .mobileNumber.isEmpty
-                                          //     ?
-
-                                          // Container()
-                                          //  :
                                           Form(
                                             key: controller.mobileFormKey,
                                             child:
@@ -251,11 +245,6 @@ class _EditProfileScreenState extends State<EditProfileScreen> {
                                                   .isEmpty
                                               ? Container()
                                               : referralNumberField(controller),
-                                          // sizedboxheight(10),
-
-                                          // walletAddressField(controller)
-                                          // sizedboxheight(10),
-                                          // bioTextFieldEditProfile(controller),
                                         ],
                                       ),
                                     ),

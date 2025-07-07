@@ -37,7 +37,8 @@ class EditProfileController extends GetxController {
 
     final UserController userController = Get.find();
     final Map res = await ApiService.getUserProfileforstepmint(
-        userController.userData.value.userId);
+      userController.userData.value.userId,
+    );
 
     UserProfileModel userProfileData = UserProfileModel();
 
@@ -80,7 +81,7 @@ class EditProfileController extends GetxController {
   TextEditingController countryName = TextEditingController();
   TextEditingController mobileNumber = TextEditingController();
   TextEditingController referredBy = TextEditingController();
-  TextEditingController walletAddressField= TextEditingController();
+  TextEditingController walletAddressField = TextEditingController();
 
   TextEditingController bioController = TextEditingController();
 
@@ -90,8 +91,8 @@ class EditProfileController extends GetxController {
   Future<void> profilePictureOnClick() async {
     final ImagePickerController imagepickerController = Get.find();
 
-    String selectImagePathString =
-        await imagepickerController.getImageFromImagePicker(true, isLoading);
+    String selectImagePathString = await imagepickerController
+        .getImageFromImagePicker(true, isLoading);
 
     if (selectImagePathString != '') {
       selectImagePath.value = selectImagePathString;
@@ -112,9 +113,10 @@ class EditProfileController extends GetxController {
           lookupMimeType(selectImagePath.value) ?? 'image/jpeg'; // 'image/jpeg'
       List mediaType = mimeType.split('/');
       multipartFileProfilePic = await dio.MultipartFile.fromFile(
-          selectImagePath.value,
-          filename: basename(selectImagePath.value),
-          contentType: MediaType(mediaType[0], mediaType[1]));
+        selectImagePath.value,
+        filename: basename(selectImagePath.value),
+        contentType: MediaType(mediaType[0], mediaType[1]),
+      );
     }
 
     isProfileLoading.value = true;
@@ -129,14 +131,15 @@ class EditProfileController extends GetxController {
       "old_profile_pic": userProfileData.value.profilePicName,
       "whichquerytorun": emailController.text == userProfileData.value.email
           ? "updateuser_without_email"
-          : "updateuser_with_email"
+          : "updateuser_with_email",
     };
 
     AppLogger.logD('raw data--->$rawData');
     // printDebugCustom(
     // 'raw data multipartFileProfilePic?.filename--->${multipartFileProfilePic?}');
     AppLogger.logD(
-        'raw data multipartFileProfilePic?.filename--->${multipartFileProfilePic?.filename}');
+      'raw data multipartFileProfilePic?.filename--->${multipartFileProfilePic?.filename}',
+    );
 
     final Map res = await ApiService.updateUserProfileforstepmint(rawData);
 
@@ -145,19 +148,6 @@ class EditProfileController extends GetxController {
       AppNotifier.showSuccessSnackBar(message: res["msg"]);
 
       Preference.setFName(firstNameController.text);
-
-
-      // await refreshPage();
-
-      // if (oldEmail.value != emailController.text.trim()) {
-      //   // means email changed
-      //   // final UserController userController = Get.find();
-      //   // userController.userLogout("Please Login Again!");
-      //
-      //   await CommonMethod.logoutApp(Get.context!, isLogoutDialogShow: false);
-      // } else {
-      //   Routes.bottomBarScreen();
-      // }
 
       Routes.bottomBarScreen();
     } else {
@@ -179,9 +169,7 @@ class EditProfileController extends GetxController {
     if (!emailFormKey.currentState!.validate()) return;
     getOtpLoading.value = true;
 
-    final Map<String, dynamic> rawData = {
-      "email": emailController.text.trim(),
-    };
+    final Map<String, dynamic> rawData = {"email": emailController.text.trim()};
 
     final Map res = await ApiService.sendEmailOtp(rawData);
 
@@ -211,7 +199,7 @@ class EditProfileController extends GetxController {
 
       final Map<String, dynamic> rawData = {
         "phone": mobileNumber.text,
-        "countryCode": countryCode.value
+        "countryCode": countryCode.value,
       };
       print("Raww  dataa $rawData");
 

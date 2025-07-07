@@ -1,4 +1,4 @@
-// ignore_for_file: prefer_const_constructors, avoid_print
+// ignore_for_file: prefer_const_constructors, avoid_print, prefer_typing_uninitialized_variables
 import 'dart:convert';
 
 import 'package:firebase_messaging/firebase_messaging.dart';

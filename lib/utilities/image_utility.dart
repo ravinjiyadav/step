@@ -26,8 +26,8 @@ class ImageUtility {
       'assets/icons/unselect_activity.png';
   static const String selectActivityIcon =
       'assets/icons/select_activity_icon.png';
-  static const String unselectLeaderboardIcon =
-      'assets/icons/unselect_leaderboard_icon.png';
+  // static const String unselectLeaderboardIcon =
+  //     'assets/icons/unselect_leaderboard_icon.png';
   static const String selectWalletIcon = 'assets/icons/select_wallet_icon.png';
   static const String unSelectWalletIcon =
       'assets/icons/unselect_wallet_icon.png';
@@ -85,7 +85,6 @@ class ImageUtility {
   static String stakingGradientImg = 'assets/images/staking_gradient.png';
 
   ////icons
-  static const String notificationIcon = 'assets/icons/notification_icon.png';
   // static const String shareIcon = 'assets/icons/share_icon.png';
   // static const String winDesignIcon = 'assets/icons/win_design_icon.png';
   // static const String greenUpwardIcon = 'assets/icons/green_upward_icon.png';
@@ -108,8 +107,6 @@ class ImageUtility {
   static String noReminderImage = 'assets/images/no_reminder_image.png';
   static String bmrHeaderImage = 'assets/images/bmr_header_image.png';
   static String healthMetrixImage = 'assets/images/health_metrix_image.png';
-  // static String stepmintLogoVideoAnimation =
-  //     'assets/images/stepmint_logo_video.mp4';
 
   ////icons
   static const String stepIcon = 'assets/icons/step_icon.png';
