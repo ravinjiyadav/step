@@ -115,7 +115,8 @@ class DashBoardScreenProvider extends ChangeNotifier {
 
   int? a;
 
- // bool validateStepsPerSecondFromBackend = true;
+
+
 
   Future<void> _updateRecord() async {
     if (dashboardDataModel?.data?.validateStepsPerSecondFromBackend == true) {
@@ -160,7 +161,9 @@ class DashBoardScreenProvider extends ChangeNotifier {
       } else {
         stepsPerSecond = 0;
       }
-      int maxStepsPerSecond = 8;
+
+    //  int maxStepsPerSecond = 8;
+      int maxStepsPerSecond = dashboardDataModel?.data!.stepAllowPerSecond ?? 8;
 
 
 
