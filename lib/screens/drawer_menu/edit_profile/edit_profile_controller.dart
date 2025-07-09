@@ -1,6 +1,5 @@
 // ignore_for_file: avoid_print, depend_on_referenced_packages
 import 'dart:async';
-
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:path/path.dart';
@@ -8,6 +7,7 @@ import 'package:step_app/logger/app_logger.dart';
 import 'package:step_app/models/user_profile_model.dart';
 import 'package:step_app/networking/api_service.dart';
 import 'package:step_app/routes/app_routes.dart';
+import 'package:step_app/screens/auth/signup/controller/sign_up_controller.dart';
 import 'package:step_app/user_controller/user_controller.dart';
 import 'package:step_app/utilities/app_notifier.dart';
 import 'package:step_app/utilities/const_funtions.dart';
@@ -61,7 +61,7 @@ class EditProfileController extends GetxController {
     lastNameController.text = userProfileData.value.lastName;
     emailController.text = userProfileData.value.email;
     oldEmail.value = userProfileData.value.email;
-    bioController.text = userProfileData.value.bio;
+    // bioController.text = userProfileData.value.bio;
     countryName.text = userProfileData.value.countryName;
     mobileNumber.text = userProfileData.value.mobileNumber;
     countryCode.value = userProfileData.value.countryCode;
@@ -75,15 +75,55 @@ class EditProfileController extends GetxController {
   }
 
   GlobalKey<FormState> profileformKey = GlobalKey();
+  final GlobalKey countryGlobalKey = GlobalKey();
+  final GlobalKey stateGlobalKey = GlobalKey();
+  final GlobalKey cityGlobalKey = GlobalKey();
   TextEditingController firstNameController = TextEditingController();
   TextEditingController lastNameController = TextEditingController();
   TextEditingController emailController = TextEditingController();
   TextEditingController countryName = TextEditingController();
+  TextEditingController stateNameController = TextEditingController();
+  TextEditingController cityNameController = TextEditingController();
   TextEditingController mobileNumber = TextEditingController();
   TextEditingController referredBy = TextEditingController();
   TextEditingController walletAddressField = TextEditingController();
 
-  TextEditingController bioController = TextEditingController();
+  // TextEditingController bioController = TextEditingController();
+  final countryList = [
+    Country("India"),
+    Country("USA"),
+    Country("London"),
+    Country("UK"),
+    Country("Dubai"),
+    Country("Nepal"),
+    Country("China"),
+    Country("Shimla"),
+    Country("UK"),
+    Country("India"),
+    Country("USA"),
+    Country("UK"),
+    Country("Dubai"),
+    Country("Nepal"),
+    Country("China"),
+    Country("Shimla"),
+    Country("UK"),
+    Country("India"),
+    Country("USA"),
+    Country("UKuyuy"),
+    Country("Nepal"),
+    Country("China"),
+    Country("Shimla"),
+    Country("UK"),
+    Country("India"),
+    Country("USA"),
+    Country("UKuyuy"),
+  ];
+  final stateList = [StateModel("Madhya Pradesh"), StateModel("Texas")];
+  final cityList = [City("Indore"), City("Austin"), City("London")];
+
+  RxString selectCountryType = "".obs;
+  RxString selectStateType = "".obs;
+  RxString selectCityType = "".obs;
 
   RxString selectImagePath = "".obs;
 

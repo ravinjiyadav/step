@@ -6,6 +6,7 @@ import 'package:get/get.dart';
 import 'package:step_app/logger/app_logger.dart';
 import 'package:step_app/networking/api_end_point.dart';
 import 'package:step_app/screens/drawer_menu/edit_profile/edit_profile_controller.dart';
+import 'package:step_app/screens/set_reminder_module/new_reminder/widgets/pop_up/show_pop_for_gender.dart';
 import 'package:step_app/utilities/app_notifier.dart';
 import 'package:step_app/utilities/app_strings.dart';
 import 'package:step_app/utilities/color_utility.dart';
@@ -210,6 +211,193 @@ Widget emailTextFieldEditProfile(EditProfileController controller) {
           ? true
           : false,
     ),
+  );
+}
+
+Widget countryFieldDropDown(EditProfileController controller) {
+  return BlacktextField(
+    readonly: true,
+    key: controller.countryGlobalKey,
+    isEnable: false,
+    title: "Country",
+    onTapTextField: () async {
+      final selected = await showSelectionDialog(
+        context: Get.context!,
+        key: controller.countryGlobalKey,
+        items: controller.countryList,
+        itemBuilder: (item, isLast) {
+          return Padding(
+            padding: const EdgeInsets.symmetric(vertical: 8.0),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(
+                  item.name ?? '',
+                  style: StyleUtility.soraNormalFFFFFTextStyle,
+                ),
+                Divider(
+                  color: ColorUtility.colorFFFFF.withAlpha(20),
+                  thickness: 0.5,
+                ),
+              ],
+            ),
+          );
+          // Column(
+          //   crossAxisAlignment: CrossAxisAlignment.start,
+          //   children: [
+          //     Text(
+          //       item.name,
+          //       style: TextStyle(
+          //         fontSize: 16,
+          //         color: Colors.white,
+          //         fontWeight: FontWeight.w500,
+          //       ),
+          //     ),
+          //     if (!isLast) Divider(color: Colors.grey.shade600, thickness: 0.5),
+          //   ],
+          // );
+        },
+      );
+
+      if (selected != null) {
+        controller.selectCountryType.value = selected.toString();
+        controller.countryName.text = selected.name;
+
+        // Optionally reset state and city
+        // controller.selectedState.value = '';
+        // controller.selectedCity.value = '';
+      }
+    },
+ 
+    controller: controller.countryName,
+    hintText: "Select Country",
+    suffixIconSow: true,
+    suffixIcon: Icons.arrow_drop_down,
+    suffixIconColor: Colors.white,
+  );
+
+
+}
+
+// Widget countryFieldDropDown(EditProfileController controller) {
+//   return BlacktextField(
+//     readonly: true,
+//     key: controller.countryGlobalKey,
+//     isEnable: false,
+//     title: "Country",
+//     onTapTextField: () async {
+//       final selected = await showCustomPopupMenu(
+//         context: Get.context!,
+//         key: controller.countryGlobalKey,
+//         items: controller.countryList,
+//         itemBuilder: (item, bool isLast) {
+//           return ListTile(
+//             title: Text(item.name),
+//             onTap: () {
+//               controller.countryName.text = item.name;
+//               Navigator.pop(Get.context!);
+//             },
+//           );
+//         },
+//       );
+//       if (selected != null) {
+//         controller.selectCountryType.value = selected.toString();
+//         controller.countryName.text = selected.name.toString();
+//       }
+//     },
+//     controller: controller.countryName,
+//     hintText: "Select Country",
+//     suffixIconSow: true,
+//     suffixIcon: Icons.arrow_drop_down,
+//     suffixIconColor: Colors.white,
+//   );
+// }
+
+Widget stateFieldDropDown(EditProfileController controller) {
+  return BlacktextField(
+    readonly: true,
+    key: controller.stateGlobalKey,
+    isEnable: false,
+    title: "State",
+
+    onTapTextField: () async {
+       final selected = await showSelectionDialog(
+        context: Get.context!,
+        key: controller.countryGlobalKey,
+        items: controller.countryList,
+        itemBuilder: (item, isLast) {
+          return Padding(
+            padding: const EdgeInsets.symmetric(vertical: 8.0),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(
+                  item.name ?? '',
+                  style: StyleUtility.soraNormalFFFFFTextStyle,
+                ),
+                Divider(
+                  color: ColorUtility.colorFFFFF.withAlpha(20),
+                  thickness: 0.5,
+                ),
+              ],
+            ),
+          );
+        },
+      );
+      if (selected != null) {
+        controller.selectStateType.value = selected.toString();
+        controller.stateNameController.text = selected.name.toString();
+      }
+    },
+    controller: controller.stateNameController,
+    hintText: "Select State",
+    suffixIconSow: true,
+    suffixIcon: Icons.arrow_drop_down,
+    suffixIconColor: Colors.white,
+  );
+}
+
+Widget cityFieldDropDown(EditProfileController controller) {
+  return BlacktextField(
+    readonly: true,
+    key: controller.cityGlobalKey,
+    isEnable: false,
+    title: "City",
+
+    onTapTextField: () async {
+     final selected = await showSelectionDialog(
+        context: Get.context!,
+        key: controller.countryGlobalKey,
+        items: controller.countryList,
+        itemBuilder: (item, isLast) {
+          return Padding(
+            padding: const EdgeInsets.symmetric(vertical: 8.0),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(
+                  item.name ?? '',
+                  style: StyleUtility.soraNormalFFFFFTextStyle,
+                ),
+                Divider(
+                  color: ColorUtility.colorFFFFF.withAlpha(20),
+                  thickness: 0.5,
+                ),
+              ],
+            ),
+          );
+        });
+
+      if (selected != null) {
+        controller.selectCityType.value = selected.toString();
+        controller.cityNameController.text = selected.name.toString();
+      }
+    },
+    controller: controller.cityNameController,
+    hintText: "Select City",
+    suffixIconSow: true,
+    suffixIcon: Icons.arrow_drop_down,
+    suffixIconColor: Colors.white,
   );
 }
 

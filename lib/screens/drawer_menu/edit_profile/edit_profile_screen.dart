@@ -98,7 +98,13 @@ class _EditProfileScreenState extends State<EditProfileScreen> {
                                           ),
 
                                           sizedboxheight(17.h),
-                                          countryNameField(controller),
+                                          // countryNameField(controller),
+                                          // sizedboxheight(17.h),
+                                          countryFieldDropDown(controller),
+                                          sizedboxheight(17.h),
+                                          stateFieldDropDown(controller),
+                                          sizedboxheight(17.h),
+                                          cityFieldDropDown(controller),
                                           sizedboxheight(17.h),
                                           Form(
                                             key: controller.emailFormKey,

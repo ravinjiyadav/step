@@ -94,49 +94,6 @@ Future<WeightUnitsData?> showPopMenuForUnit({
   return selected;
 }
 
-// Future<ProfessionList?> showPopMenuFoProfession({
-//   required BuildContext context,
-//   required GlobalKey key,
-//   required List<ProfessionList> items,
-// }) async {
-//   final RenderBox renderBox =
-//       key.currentContext!.findRenderObject() as RenderBox;
-//   final Offset offset = renderBox.localToGlobal(Offset.zero);
-//   final Size size = renderBox.size;
-//   final selected = await showMenu(
-//     context: context,
-//     position: RelativeRect.fromLTRB(
-//       offset.dx,
-//       offset.dy + size.height,
-//       offset.dx + size.width,
-//       0,
-//     ),
-//     color: ColorUtility.color171717,
-//     constraints: BoxConstraints(minWidth: size.width, maxWidth: size.width),
-//     items: items.map((item) {
-//       return PopupMenuItem<ProfessionList>(
-//         value: item,
-//         child: Column(
-//           crossAxisAlignment: CrossAxisAlignment.start,
-//           children: [
-//             SizedBox(height: 5.h),
-//             Text(
-//               item.profession.toString(),
-//               style: StyleUtility.soraNormalFFFFFTextStyle,
-//             ),
-//             SizedBox(height: 5.h),
-//             Divider(
-//               color: ColorUtility.colorFFFFF.withAlpha(20),
-//               thickness: 0.5,
-//             ),
-//           ],
-//         ),
-//       );
-//     }).toList(),
-//   );
-//   return selected;
-// }
-
 Future<ProfessionList?> showPopMenuFoProfession({
   required BuildContext context,
   required GlobalKey key,
@@ -226,7 +183,7 @@ Future<FitnessLevelList?> showPopMenuForFitnessLevel({
     constraints: BoxConstraints(
       minWidth: size.width,
       maxWidth: size.width,
-      maxHeight:200, // Enable internal scroll
+      maxHeight: 200, // Enable internal scroll
     ),
     items: [
       PopupMenuItem<FitnessLevelList>(
@@ -333,4 +290,64 @@ Future<FitnessGoalList?> showPopMenuForFitnessGoal({
   );
 
   return selected;
+}
+
+
+Future<T?> showSelectionDialog<T>({
+  required BuildContext context,
+  required GlobalKey key,
+  required List<T> items,
+  required Widget Function(T item, bool isLast) itemBuilder,
+  double borderRadius = 8.0,
+  EdgeInsets padding = const EdgeInsets.symmetric(horizontal: 12),
+}) async {
+  final renderBox = key.currentContext?.findRenderObject() as RenderBox?;
+  if (renderBox == null) return null;
+  return await showDialog<T>(
+    context: context,
+    barrierColor: Colors.transparent,
+    builder: (BuildContext dialogContext) {
+      return Padding(
+        padding: EdgeInsets.all(16.h),
+        child: SafeArea(
+          child: Center(
+            child: Material(
+              color: ColorUtility.color171717,
+              elevation: 4,
+              borderRadius: BorderRadius.circular(borderRadius),
+              child: Container(
+                constraints: BoxConstraints(
+                  minWidth: renderBox.size.width,
+                  maxWidth: renderBox.size.width,
+                ),
+                child: Column(
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    Flexible(
+                      child: ListView.builder(
+                        padding: EdgeInsets.zero,
+                        shrinkWrap: true,
+                        itemCount: items.length,
+                        itemBuilder: (context, index) {
+                          final item = items[index];
+                          final isLast = index == items.length - 1;
+                          return InkWell(
+                            onTap: () => Navigator.pop(context, item),
+                            child: Padding(
+                              padding: padding,
+                              child: itemBuilder(item, isLast),
+                            ),
+                          );
+                        },
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+            ),
+          ),
+        ),
+      );
+    },
+  );
 }
