@@ -261,7 +261,7 @@ Future<FitnessGoalList?> showPopMenuForFitnessGoal({
               children: items.map((item) {
                 return InkWell(
                   onTap: () {
-                    Navigator.of(context).pop(item); // Return selected item
+                    Navigator.of(context).pop(item);
                     selected = item;
                   },
                   child: Padding(
@@ -292,7 +292,6 @@ Future<FitnessGoalList?> showPopMenuForFitnessGoal({
   return selected;
 }
 
-
 Future<T?> showSelectionDialog<T>({
   required BuildContext context,
   required GlobalKey key,
@@ -308,7 +307,7 @@ Future<T?> showSelectionDialog<T>({
     barrierColor: Colors.transparent,
     builder: (BuildContext dialogContext) {
       return Padding(
-        padding: EdgeInsets.all(16.h),
+        padding: EdgeInsets.symmetric(vertical: 20.h, horizontal: 18.w),
         child: SafeArea(
           child: Center(
             child: Material(

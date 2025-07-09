@@ -231,10 +231,7 @@ Widget countryFieldDropDown(EditProfileController controller) {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Text(
-                  item.name ?? '',
-                  style: StyleUtility.soraNormalFFFFFTextStyle,
-                ),
+                Text(item.name, style: StyleUtility.soraNormalFFFFFTextStyle),
                 Divider(
                   color: ColorUtility.colorFFFFF.withAlpha(20),
                   thickness: 0.5,
@@ -242,20 +239,6 @@ Widget countryFieldDropDown(EditProfileController controller) {
               ],
             ),
           );
-          // Column(
-          //   crossAxisAlignment: CrossAxisAlignment.start,
-          //   children: [
-          //     Text(
-          //       item.name,
-          //       style: TextStyle(
-          //         fontSize: 16,
-          //         color: Colors.white,
-          //         fontWeight: FontWeight.w500,
-          //       ),
-          //     ),
-          //     if (!isLast) Divider(color: Colors.grey.shade600, thickness: 0.5),
-          //   ],
-          // );
         },
       );
 
@@ -268,50 +251,14 @@ Widget countryFieldDropDown(EditProfileController controller) {
         // controller.selectedCity.value = '';
       }
     },
- 
+
     controller: controller.countryName,
     hintText: "Select Country",
     suffixIconSow: true,
     suffixIcon: Icons.arrow_drop_down,
     suffixIconColor: Colors.white,
   );
-
-
 }
-
-// Widget countryFieldDropDown(EditProfileController controller) {
-//   return BlacktextField(
-//     readonly: true,
-//     key: controller.countryGlobalKey,
-//     isEnable: false,
-//     title: "Country",
-//     onTapTextField: () async {
-//       final selected = await showCustomPopupMenu(
-//         context: Get.context!,
-//         key: controller.countryGlobalKey,
-//         items: controller.countryList,
-//         itemBuilder: (item, bool isLast) {
-//           return ListTile(
-//             title: Text(item.name),
-//             onTap: () {
-//               controller.countryName.text = item.name;
-//               Navigator.pop(Get.context!);
-//             },
-//           );
-//         },
-//       );
-//       if (selected != null) {
-//         controller.selectCountryType.value = selected.toString();
-//         controller.countryName.text = selected.name.toString();
-//       }
-//     },
-//     controller: controller.countryName,
-//     hintText: "Select Country",
-//     suffixIconSow: true,
-//     suffixIcon: Icons.arrow_drop_down,
-//     suffixIconColor: Colors.white,
-//   );
-// }
 
 Widget stateFieldDropDown(EditProfileController controller) {
   return BlacktextField(
@@ -321,7 +268,7 @@ Widget stateFieldDropDown(EditProfileController controller) {
     title: "State",
 
     onTapTextField: () async {
-       final selected = await showSelectionDialog(
+      final selected = await showSelectionDialog(
         context: Get.context!,
         key: controller.countryGlobalKey,
         items: controller.countryList,
@@ -331,10 +278,7 @@ Widget stateFieldDropDown(EditProfileController controller) {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Text(
-                  item.name ?? '',
-                  style: StyleUtility.soraNormalFFFFFTextStyle,
-                ),
+                Text(item.name, style: StyleUtility.soraNormalFFFFFTextStyle),
                 Divider(
                   color: ColorUtility.colorFFFFF.withAlpha(20),
                   thickness: 0.5,
@@ -365,7 +309,7 @@ Widget cityFieldDropDown(EditProfileController controller) {
     title: "City",
 
     onTapTextField: () async {
-     final selected = await showSelectionDialog(
+      final selected = await showSelectionDialog(
         context: Get.context!,
         key: controller.countryGlobalKey,
         items: controller.countryList,
@@ -375,10 +319,7 @@ Widget cityFieldDropDown(EditProfileController controller) {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Text(
-                  item.name ?? '',
-                  style: StyleUtility.soraNormalFFFFFTextStyle,
-                ),
+                Text(item.name, style: StyleUtility.soraNormalFFFFFTextStyle),
                 Divider(
                   color: ColorUtility.colorFFFFF.withAlpha(20),
                   thickness: 0.5,
@@ -386,7 +327,8 @@ Widget cityFieldDropDown(EditProfileController controller) {
               ],
             ),
           );
-        });
+        },
+      );
 
       if (selected != null) {
         controller.selectCityType.value = selected.toString();
