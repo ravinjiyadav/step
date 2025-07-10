@@ -16,15 +16,8 @@ class SignUpController extends GetxController {
   bool isLoading = false;
   RxBool termCondCheckBox = false.obs;
 
-  final GlobalKey countryGlobalKey = GlobalKey();
-  final GlobalKey stateGlobalKey = GlobalKey();
-  final GlobalKey cityGlobalKey = GlobalKey();
-
   final TextEditingController firstNameController = TextEditingController();
   final TextEditingController lastNameController = TextEditingController();
-  final TextEditingController countryController = TextEditingController();
-  final TextEditingController stateController = TextEditingController();
-  final TextEditingController cityController = TextEditingController();
   final TextEditingController passwordController = TextEditingController();
   final TextEditingController confirmPasswordController =
       TextEditingController();
@@ -33,26 +26,7 @@ class SignUpController extends GetxController {
   final SignupMobileController mobileController = Get.find();
   final SignupEmailController emailController = Get.find();
 
-  final countryList = [
-    Country("India"),
-    Country("USA"),
-    Country("London"),
-    Country("UK"),
-    Country("Dubai"),
-    Country("Nepal"),
-    Country("China"),
-    Country("Shimla"),
-    Country("UK"),
-    Country("India"),
-    Country("USA"),
-    Country("UK"),
-  ];
-  final stateList = [StateModel("Madhya Pradesh"), StateModel("Texas")];
-  final cityList = [City("Indore"), City("Austin"), City("London")];
-
-  RxString selectCountryType = "".obs;
-
-  //////////////////Signup Api
+//////////////////Signup Api
   Future<void> signupBtnClick() async {
     bool isMobileSkip = Get.arguments?["isMobileSkip"] ?? false;
 
@@ -98,19 +72,4 @@ class SignUpController extends GetxController {
     }
     isLoading = false;
   }
-}
-
-class Country {
-  final String name;
-  Country(this.name);
-}
-
-class StateModel {
-  final String name;
-  StateModel(this.name);
-}
-
-class City {
-  final String name;
-  City(this.name);
 }

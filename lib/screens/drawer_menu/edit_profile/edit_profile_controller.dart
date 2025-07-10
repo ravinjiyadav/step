@@ -4,10 +4,10 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:path/path.dart';
 import 'package:step_app/logger/app_logger.dart';
+import 'package:step_app/models/country_state_city_model.dart';
 import 'package:step_app/models/user_profile_model.dart';
 import 'package:step_app/networking/api_service.dart';
 import 'package:step_app/routes/app_routes.dart';
-import 'package:step_app/screens/auth/signup/controller/sign_up_controller.dart';
 import 'package:step_app/user_controller/user_controller.dart';
 import 'package:step_app/utilities/app_notifier.dart';
 import 'package:step_app/utilities/const_funtions.dart';
@@ -88,7 +88,6 @@ class EditProfileController extends GetxController {
   TextEditingController referredBy = TextEditingController();
   TextEditingController walletAddressField = TextEditingController();
 
-  // TextEditingController bioController = TextEditingController();
   final countryList = [
     Country("India"),
     Country("USA"),
