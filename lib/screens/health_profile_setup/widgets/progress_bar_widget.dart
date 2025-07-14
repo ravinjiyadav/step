@@ -21,7 +21,7 @@ class ProgressBarWidget extends StatelessWidget {
       children: [
         Row(
           children: List.generate(
-            2,
+            3,
             (index) => Expanded(
               child: Container(
                 margin: EdgeInsets.symmetric(horizontal: 3.w),
@@ -40,7 +40,7 @@ class ProgressBarWidget extends StatelessWidget {
           height: 10.h,
         ),
         Text(
-          'Question $quetionText of 2',
+          'Question $quetionText of 3',
           style:
               StyleUtility.soraRegularE8E8E8TextStyle.copyWith(fontSize: 10.sp),
         ),

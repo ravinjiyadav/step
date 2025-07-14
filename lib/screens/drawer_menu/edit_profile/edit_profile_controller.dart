@@ -33,6 +33,7 @@ class EditProfileController extends GetxController {
     CountryStateCityController(),
   );
   final GlobalKey<FormState> formKey = GlobalKey();
+  final GlobalKey<FormState> profileSetUpformKey = GlobalKey();
 
   Rx<UserProfileModel> userProfileData = UserProfileModel().obs;
 
@@ -71,6 +72,12 @@ class EditProfileController extends GetxController {
     countryName.text = userProfileData.value.countryName;
     mobileNumber.text = userProfileData.value.mobileNumber;
     countryCode.value = userProfileData.value.countryCode;
+    countryStateCityController.countryController.text =
+        userProfileData.value.country;
+    countryStateCityController.stateController.text =
+        userProfileData.value.stateName;
+    countryStateCityController.cityController.text =
+        userProfileData.value.cityName;
     print("Initialized country code: ${countryCode.value}");
 
     if (countryCode.value == "") {
@@ -135,7 +142,7 @@ class EditProfileController extends GetxController {
       // "bio": bioController.text.trim(),
       "profile_pic": multipartFileProfilePic ?? "",
       "old_profile_pic": userProfileData.value.profilePicName,
-      "city_id": countryStateCityController.selectCityId,
+      "city_id": countryStateCityController.selectCityId.value,
       "whichquerytorun": emailController.text == userProfileData.value.email
           ? "updateuser_without_email"
           : "updateuser_with_email",

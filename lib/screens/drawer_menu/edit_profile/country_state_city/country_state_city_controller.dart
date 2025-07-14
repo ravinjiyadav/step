@@ -20,6 +20,8 @@ class CountryStateCityController extends GetxController {
   // Rx<CountryModelDataList?> selectStateId = Rx<CountryModelDataList?>(null);
   // Rx<CountryModelDataList?> selectCityId = Rx<CountryModelDataList?>(null);
   RxInt selectCityId = 0.obs;
+  RxInt selectCountryId = 0.obs;
+  RxInt selectStateId = 0.obs;
 
   Future<void> getUserCountryList() async {
     final Map res = await ApiService.getUserCountryList();

@@ -38,7 +38,7 @@ class _LifestyleGoalsScreenScreenState
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: appbarOnlyTitleCenterBackgroundColorBlack(
-        "Health Profile Setup",
+        "Profile Setup",
         isBackBtnShow: true,
         centerTitle: false,
       ),
@@ -160,12 +160,16 @@ class _LifestyleGoalsScreenScreenState
                                     isLoading: controller.isButtonLoading.value,
                                     height: 44.h,
                                     onTap: () async {
-                                      if (controller.formKey.currentState!
-                                          .validate())
-                                        return;
-                                      await controller.sendAllData();
-                                      // Routes.bottomBarScreen();
-                                    },
+                                      // if (controller.formKey.currentState ==
+                                      //         null ||
+                                      //     !controller.formKey.currentState!
+                                      //         .validate()) {
+                                      //   return;
+                                      // } else {
+                                        await controller.sendAllData();
+                                      }
+                                   
+                                    // },
                                   ),
                                 ],
                               ),
@@ -179,5 +183,7 @@ class _LifestyleGoalsScreenScreenState
         ),
       ),
     );
+ 
+ 
   }
 }

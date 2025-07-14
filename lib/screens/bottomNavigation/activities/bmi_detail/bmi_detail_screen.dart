@@ -99,7 +99,37 @@ class _BMIDetailScreenState extends State<BMIDetailScreen> {
                                         .toString() ??
                                     '',
                                 style: StyleUtility.soraRegularFFFFFTextStyle
-                                    .copyWith(color: ColorUtility.color00FF26),
+                                    .copyWith(
+                                      color:
+                                          (controller
+                                                  .calculateHealthMetrix
+                                                  .value
+                                                  .data
+                                                  ?.bmi
+                                                  ?.category ==
+                                              'Underweight')
+                                          ? ColorUtility.colorFCE400
+                                          : (controller
+                                                    .calculateHealthMetrix
+                                                    .value
+                                                    .data
+                                                    ?.bmi
+                                                    ?.category ==
+                                                'Normal')
+                                          ? ColorUtility.color1C8137
+                                          : (controller
+                                                        .calculateHealthMetrix
+                                                        .value
+                                                        .data
+                                                        ?.bmi
+                                                        ?.category ??
+                                                    '') ==
+                                                'Overweight'
+                                          ? Colors.orangeAccent
+                                          : ColorUtility.colorBC2020,
+                                      //  ColorUtility.color00FF26
+                                    ),
+                              
                               ),
                             ),
                           ],

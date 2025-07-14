@@ -120,7 +120,7 @@ class LifeStyleGoalController extends GetxController {
         "height_inches": healthProfileController.selectedInch.value,
         "fitness_goal": selectFitnessGoalType.value?.id,
         "fitness_level": selectFitnessLevelType.value?.id,
-        "profession": selectProfessionType.value?.id,
+      "profession": selectProfessionType.value?.id,
       };
       AppLogger.logD("Raw Data: $rawData");
 
@@ -128,10 +128,13 @@ class LifeStyleGoalController extends GetxController {
 
       if (res["success"]) {
         AppNotifier.showSuccessSnackBar(message: res["msg"]);
-        Routes.bottomBarScreen();
+        // Routes.bottomBarScreen();
+        Routes.profileInfoCountry();
+
       } else {
         AppLogger.logD(res["msg"]);
-        Routes.bottomBarScreen();
+        Routes.profileInfoCountry();
+        // Routes.bottomBarScreen();
       }
     } catch (e) {
       AppLogger.logD("Error sending data: $e");

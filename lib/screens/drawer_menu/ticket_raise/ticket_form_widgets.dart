@@ -1,5 +1,4 @@
 import 'dart:io';
-import 'package:dropdown_button2/dropdown_button2.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
@@ -18,7 +17,6 @@ import 'package:step_app/utilities/image_utility.dart';
 import 'package:step_app/utilities/style_utility.dart';
 import 'package:step_app/utilities/text_size_utility.dart';
 import 'package:step_app/widgets/textfield/blacktextfield.dart';
-import 'package:step_app/widgets/textfield/textfield.dart';
 import 'package:step_app/widgets/buttons/custom_button.dart';
 import 'package:step_app/widgets/checkbox.dart';
 import 'package:step_app/widgets/no_data_found.dart';
@@ -267,8 +265,7 @@ Widget ticketType(TicketRaiseController controller) {
                         )
                       ],
                     ),
-                  ) ??
-                  null,
+                  ) ,
               labelStyle: StyleUtility.hintTextStyle.copyWith(
                 fontSize: TextSizeUtility.textSize14.sp,
                 color: Colors.white,

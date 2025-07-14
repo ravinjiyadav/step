@@ -104,10 +104,8 @@ class _EditProfileScreenState extends State<EditProfileScreen> {
                                                 ),
                                               ],
                                             ),
+                                            sizedboxheight(17.h),
 
-                                            sizedboxheight(17.h),
-                                            countryNameField(controller),
-                                            sizedboxheight(17.h),
                                             CountryStateCityScreen(),
                                             Form(
                                               key: controller.emailFormKey,
@@ -169,12 +167,6 @@ class _EditProfileScreenState extends State<EditProfileScreen> {
                                                     ),
                                                   ),
 
-                                            // controller.userProfileData.value
-                                            //         .mobileNumber.isEmpty
-                                            //     ?
-
-                                            // Container()
-                                            //  :
                                             Form(
                                               key: controller.mobileFormKey,
                                               child:
@@ -251,6 +243,8 @@ class _EditProfileScreenState extends State<EditProfileScreen> {
                                                       ),
                                                     ],
                                                   ),
+                                            sizedboxheight(17.h),
+                                            countryNameField(controller),
 
                                             sizedboxheight(10),
                                             controller

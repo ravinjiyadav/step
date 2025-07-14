@@ -7,6 +7,7 @@ import 'package:step_app/networking/api_service.dart';
 import 'package:step_app/routes/route_name.dart';
 import 'package:step_app/screens/auth/signup/controller/signup_email_controller.dart';
 import 'package:step_app/screens/auth/signup/controller/signup_mobile_controller.dart';
+import 'package:step_app/screens/drawer_menu/edit_profile/country_state_city/country_state_city_controller.dart';
 import 'package:step_app/utilities/app_notifier.dart';
 import 'package:step_app/utilities/const_funtions.dart';
 
@@ -25,7 +26,10 @@ class SignUpController extends GetxController {
 
   final SignupMobileController mobileController = Get.find();
   final SignupEmailController emailController = Get.find();
+ final CountryStateCityController countryStateCityController = Get.put(
 
+    CountryStateCityController(),
+  );
 //////////////////Signup Api
   Future<void> signupBtnClick() async {
     bool isMobileSkip = Get.arguments?["isMobileSkip"] ?? false;
@@ -46,6 +50,7 @@ class SignUpController extends GetxController {
       "referralAddress": referralController.text.trim(),
       "password": passwordController.text.trim(),
       "confirmPassword": confirmPasswordController.text.trim(),
+       "city_id": countryStateCityController.selectCityId.value,
     };
 
     AppLogger.logD('signup raw data==>$rawData');

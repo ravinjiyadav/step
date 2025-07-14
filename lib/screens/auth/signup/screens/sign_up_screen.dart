@@ -7,6 +7,8 @@ import 'package:get/get.dart';
 import 'package:step_app/logger/app_logger.dart';
 import 'package:step_app/routes/app_routes.dart';
 import 'package:step_app/screens/auth/signup/controller/sign_up_controller.dart';
+import 'package:step_app/screens/drawer_menu/edit_profile/country_state_city/country_state_city_controller.dart';
+import 'package:step_app/screens/drawer_menu/edit_profile/country_state_city/country_state_city_screen.dart';
 import 'package:step_app/utilities/app_notifier.dart';
 import 'package:step_app/utilities/app_strings.dart';
 import 'package:step_app/utilities/color_utility.dart';
@@ -32,10 +34,23 @@ class SignUpScreen extends StatefulWidget {
 class _SignUpScreenState extends State<SignUpScreen> {
   final SignUpController controller = Get.find();
   final formKey = GlobalKey<FormState>();
+  final CountryStateCityController countryStateCityController = Get.put(
+    CountryStateCityController(),
+  );
+
+  // @override
+  // void initState() {
+  //   super.initState();
+  //   controller.getUserProfileDataApi();
+  //   countryStateCityController.getUserCountryList();
+  //   AppLogger.logD("Image path is ${controller.selectImagePath.value}");
+  // }
 
   @override
   void initState() {
     super.initState();
+    countryStateCityController.getUserCountryList();
+
     bool isMobileSkip = Get.arguments?["isMobileSkip"] ?? false;
     AppLogger.logD("isMobileSkip $isMobileSkip");
   }
@@ -151,6 +166,7 @@ class _SignUpScreenState extends State<SignUpScreen> {
                               },
                             ),
                             sizedboxheight(12.h),
+                            CountryStateCityScreen(),
                             Column(
                               crossAxisAlignment: CrossAxisAlignment.start,
                               children: [

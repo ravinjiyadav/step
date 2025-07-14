@@ -3,7 +3,6 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
-import 'package:get/get_connect/http/src/utils/utils.dart';
 import 'package:step_app/routes/app_routes.dart';
 import 'package:step_app/screens/health_profile_setup/user_health_profile_info/user_health_profile_info_controller.dart';
 import 'package:step_app/screens/health_profile_setup/widgets/progress_bar_widget.dart';
@@ -103,7 +102,7 @@ class _HealthProfileScreenState extends State<UserHealthProfileInfoScreen> {
     return Scaffold(
       backgroundColor: Colors.black,
       appBar: appbarOnlyTitleCenterBackgroundColorBlack(
-        "Health Profile Setup",
+        "Profile Setup",
         isBackBtnShow: true,
         centerTitle: false,
       ),
@@ -295,7 +294,7 @@ class _HealthProfileScreenState extends State<UserHealthProfileInfoScreen> {
                                   ),
                                 ),
                               ),
-                              SizedBox(height: 150.h),
+                              SizedBox(height: 130.h),
                               CustomButton(
                                 buttonText: "Next",
                                 height: 44.h,

@@ -16,6 +16,7 @@ import 'package:step_app/bindings/community_reward_binding.dart';
 import 'package:step_app/bindings/nft_box_history_bindings.dart';
 import 'package:step_app/bindings/nft_box_detail_bindings.dart';
 import 'package:step_app/bindings/phone_verification_bindings.dart';
+import 'package:step_app/bindings/profile_info_country_bindings.dart';
 import 'package:step_app/bindings/referral_system_bindings.dart';
 import 'package:step_app/bindings/reminder_bindings.dart';
 import 'package:step_app/bindings/rewarl_level_binding.dart';
@@ -30,7 +31,6 @@ import 'package:step_app/bindings/transfer_bindings.dart';
 import 'package:step_app/bindings/update_health_profile_bindings.dart';
 import 'package:step_app/bindings/vesting_transfer_amount_bindings.dart';
 import 'package:step_app/bindings/staking_bindings.dart';
-import 'package:step_app/bindings/wallet_binding.dart';
 import 'package:step_app/bindings/warning_message_bindings.dart';
 import 'package:step_app/bindings/webview_buinding.dart';
 import 'package:step_app/bindings/withdraw_bindings.dart';
@@ -74,11 +74,11 @@ import 'package:step_app/screens/drawer_menu/ticket_raise/ticket_raise_screen.da
 import 'package:step_app/screens/drawer_menu/staking/staking_screen.dart';
 import 'package:step_app/screens/drawer_menu/ticket_raise/video_viewer_screen.dart';
 import 'package:step_app/screens/drawer_menu/wallet/screens/transfer/transfer_screen.dart';
-import 'package:step_app/screens/drawer_menu/wallet/screens/wallet/wallet_screen.dart';
 import 'package:step_app/screens/drawer_menu/wallet/vesting_transfer_amount/vesting_amount_transfer_screen.dart';
 import 'package:step_app/screens/drawer_menu/withdraw/withdraw_screen.dart';
 import 'package:step_app/screens/enums/wallet_withdrawal_type.dart';
 import 'package:step_app/screens/health_profile_setup/life_style_goal/life_style_goal_screen.dart';
+import 'package:step_app/screens/health_profile_setup/profile_info_with_country/profile_info_country_screen.dart';
 import 'package:step_app/screens/health_profile_setup/user_health_profile_info/user_health_profile_info_screen.dart';
 import 'package:step_app/screens/health_profile_setup/stay_healthy_screen/stay_healthy_health_profile_screen.dart';
 import 'package:step_app/screens/set_reminder_module/edit_reminder/edit_reminder_screen.dart';
@@ -533,6 +533,12 @@ class Routes {
       popGesture: true,
       binding: BmiBmrDetailBindings(),
     ),
+    GetPage(
+      name: RouteName.profileInfoCountry,
+      page: () => ProfileInfoCountryScreen(),
+      popGesture: true,
+      binding: ProfileInfoCountryBindings(),
+    ),
   ];
 
   static Future<void> splashScreen() async {
@@ -850,5 +856,8 @@ class Routes {
 
   static Future<void> bmrDetailScreen() async {
     return await Get.toNamed(RouteName.bmrDetailScreen);
+  }
+  static Future<void> profileInfoCountry() async {
+    return await Get.toNamed(RouteName.profileInfoCountry);
   }
 }

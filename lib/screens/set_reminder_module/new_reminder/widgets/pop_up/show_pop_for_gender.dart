@@ -226,7 +226,7 @@ Future<FitnessLevelList?> showPopMenuForFitnessLevel({
     constraints: BoxConstraints(
       minWidth: size.width,
       maxWidth: size.width,
-      maxHeight:200, // Enable internal scroll
+      maxHeight: 200, // Enable internal scroll
     ),
     items: [
       PopupMenuItem<FitnessLevelList>(
@@ -335,7 +335,6 @@ Future<FitnessGoalList?> showPopMenuForFitnessGoal({
   return selected;
 }
 
-
 Future<T?> showSelectionDialogCommon<T>({
   required BuildContext context,
   required GlobalKey key,
@@ -366,29 +365,7 @@ Future<T?> showSelectionDialogCommon<T>({
                 ),
                 child: Column(
                   mainAxisSize: MainAxisSize.min,
-                  children: [
-                    Flexible(
-                      child: widget
-                      
-                      // ListView.builder(
-                      //   padding: EdgeInsets.zero,
-                      //   shrinkWrap: true,
-                      //   itemCount: items.length,
-                      //   itemBuilder: (context, index) {
-                      //     final item = items[index];
-                      //     final isLast = index == items.length - 1;
-                      //     return InkWell(
-                      //       onTap: () => Navigator.pop(context, item),
-                      //       child: Padding(
-                      //         padding: padding,
-                      //         child: itemBuilder(item, isLast),
-                      //       ),
-                      //     );
-                      //   },
-                      // ),
-                  
-                    ),
-                  ],
+                  children: [Flexible(child: widget)],
                 ),
               ),
             ),

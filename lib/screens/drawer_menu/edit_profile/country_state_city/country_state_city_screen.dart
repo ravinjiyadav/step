@@ -110,41 +110,51 @@ class ListViewCommon extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return ListView.builder(
-      padding: EdgeInsets.symmetric(vertical: 15.h),
-      shrinkWrap: true,
-      itemCount: itemList.length,
-      itemBuilder: (context, index) {
-        CountryModelDataList itemModel = itemList[index];
-        return InkWell(
-          onTap: () {
-            itemModel = itemModel;
-            Navigator.pop(context, itemModel);
-          },
-          child: Padding(
-            padding: EdgeInsets.symmetric(vertical: 6.h),
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Padding(
-                  padding: EdgeInsets.symmetric(horizontal: 16.w),
-                  child: Text(
-                    itemModel.name.toString(),
-                    style: StyleUtility.soraNormalFFFFFTextStyle.copyWith(
-                      fontSize: 14.sp,
-                    ),
+    return itemList.isEmpty
+        ? Container(
+            padding: EdgeInsets.all(16.w),
+            child: Text(
+              "There is no data. Please select Country first, then State, and finally City.",
+              style: StyleUtility.soraBoldFBF8FFTextStyle.copyWith(
+                fontSize: 14.sp,
+              ),
+            ),
+          )
+        : ListView.builder(
+            padding: EdgeInsets.symmetric(vertical: 15.h),
+            shrinkWrap: true,
+            itemCount: itemList.length,
+            itemBuilder: (context, index) {
+              CountryModelDataList itemModel = itemList[index];
+              return InkWell(
+                onTap: () {
+                  itemModel = itemModel;
+                  Navigator.pop(context, itemModel);
+                },
+                child: Padding(
+                  padding: EdgeInsets.symmetric(vertical: 6.h),
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Padding(
+                        padding: EdgeInsets.symmetric(horizontal: 16.w),
+                        child: Text(
+                          itemModel.name.toString(),
+                          style: StyleUtility.soraNormalFFFFFTextStyle.copyWith(
+                            fontSize: 14.sp,
+                          ),
+                        ),
+                      ),
+                      SizedBox(height: 10.h),
+                      Divider(
+                        color: ColorUtility.colorFFFFF.withAlpha(20),
+                        thickness: 0.5,
+                      ),
+                    ],
                   ),
                 ),
-                SizedBox(height: 10.h),
-                Divider(
-                  color: ColorUtility.colorFFFFF.withAlpha(20),
-                  thickness: 0.5,
-                ),
-              ],
-            ),
-          ),
-        );
-      },
-    );
+              );
+            },
+          );
   }
 }

@@ -101,5 +101,6 @@ class RouteName {
   ///BMI BMR 
   static const String bmiDetailScreen = "/bmiDetailScreen";
   static const String bmrDetailScreen = "/bmrDetailScreen";
+  static const String profileInfoCountry = "/profileInfoCountry";
   
 }
