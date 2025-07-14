@@ -656,6 +656,21 @@ class ApiService {
     const String path = ApiEndPoint.calculateHealthMetrixApi;
     return await getRequest(path);
   }
+
+  static Future<dynamic> getUserCountryList() async {
+    const String path = '/getusercountrylist';
+    return await getRequest(path);
+  }
+
+  static Future<dynamic> getuserStateList(int stateId) async {
+    String path = '/getstatelist?countryid=$stateId';
+    return await getRequest(path);
+  }
+
+  static Future<dynamic> getCityList(int cityId) async {
+    final String path = '/getcitylist?stateid=$cityId';
+    return await getRequest(path);
+  }
 }
 
 enum ApiType { get, post, put, delete }

@@ -334,3 +334,67 @@ Future<FitnessGoalList?> showPopMenuForFitnessGoal({
 
   return selected;
 }
+
+
+Future<T?> showSelectionDialogCommon<T>({
+  required BuildContext context,
+  required GlobalKey key,
+  required List<T> items,
+  // required Widget Function(T item, bool isLast) itemBuilder,
+  required Widget widget,
+  double borderRadius = 8.0,
+  EdgeInsets padding = const EdgeInsets.symmetric(horizontal: 12),
+}) async {
+  final renderBox = key.currentContext?.findRenderObject() as RenderBox?;
+  if (renderBox == null) return null;
+  return await showDialog<T>(
+    context: context,
+    barrierColor: Colors.transparent,
+    builder: (BuildContext dialogContext) {
+      return Padding(
+        padding: EdgeInsets.symmetric(vertical: 20.h, horizontal: 18.w),
+        child: SafeArea(
+          child: Center(
+            child: Material(
+              color: ColorUtility.color171717,
+              elevation: 4,
+              borderRadius: BorderRadius.circular(borderRadius),
+              child: Container(
+                constraints: BoxConstraints(
+                  minWidth: renderBox.size.width,
+                  maxWidth: renderBox.size.width,
+                ),
+                child: Column(
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    Flexible(
+                      child: widget
+                      
+                      // ListView.builder(
+                      //   padding: EdgeInsets.zero,
+                      //   shrinkWrap: true,
+                      //   itemCount: items.length,
+                      //   itemBuilder: (context, index) {
+                      //     final item = items[index];
+                      //     final isLast = index == items.length - 1;
+                      //     return InkWell(
+                      //       onTap: () => Navigator.pop(context, item),
+                      //       child: Padding(
+                      //         padding: padding,
+                      //         child: itemBuilder(item, isLast),
+                      //       ),
+                      //     );
+                      //   },
+                      // ),
+                  
+                    ),
+                  ],
+                ),
+              ),
+            ),
+          ),
+        ),
+      );
+    },
+  );
+}

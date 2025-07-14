@@ -3,6 +3,8 @@ import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
 import 'package:step_app/logger/app_logger.dart';
+import 'package:step_app/screens/drawer_menu/edit_profile/country_state_city/country_state_city_controller.dart';
+import 'package:step_app/screens/drawer_menu/edit_profile/country_state_city/country_state_city_screen.dart';
 import 'package:step_app/screens/drawer_menu/edit_profile/edit_profile_controller.dart';
 import 'package:step_app/screens/drawer_menu/edit_profile/edit_profile_widget.dart';
 import 'package:step_app/screens/drawer_menu/edit_profile/user_health_profile_header.dart';
@@ -26,11 +28,15 @@ class EditProfileScreen extends StatefulWidget {
 
 class _EditProfileScreenState extends State<EditProfileScreen> {
   final EditProfileController controller = Get.find();
+  final CountryStateCityController countryStateCityController = Get.put(
+    CountryStateCityController(),
+  );
 
   @override
   void initState() {
     super.initState();
     controller.getUserProfileDataApi();
+    countryStateCityController.getUserCountryList();
     AppLogger.logD("Image path is ${controller.selectImagePath.value}");
   }
 
@@ -56,132 +62,70 @@ class _EditProfileScreenState extends State<EditProfileScreen> {
                         ? Center(child: circleProgressIndCustom())
                         : SafeArea(
                             child: SingleChildScrollView(
-                              child: Column(
-                                crossAxisAlignment: CrossAxisAlignment.start,
-                                children: [
-                                  profileContainer(controller),
-                                  PersonalAndFitnessInfo(
-                                    controller: controller,
-                                  ),
-                                  Form(
-                                    key: controller.profileformKey,
-                                    child: Container(
-                                      width: getWidth(),
-                                      padding: EdgeInsets.symmetric(
-                                        horizontal: 16.w,
-                                        vertical: 16.h,
-                                      ),
-                                      decoration: BoxDecoration(
-                                        borderRadius: BorderRadius.circular(
-                                          16.r,
+                              child: Form(
+                                key: controller.formKey,
+                                child: Column(
+                                  crossAxisAlignment: CrossAxisAlignment.start,
+                                  children: [
+                                    profileContainer(controller),
+                                    PersonalAndFitnessInfo(
+                                      controller: controller,
+                                    ),
+                                    Form(
+                                      key: controller.profileformKey,
+                                      child: Container(
+                                        width: getWidth(),
+                                        padding: EdgeInsets.symmetric(
+                                          horizontal: 16.w,
+                                          vertical: 16.h,
                                         ),
-                                      ),
-                                      child: Column(
-                                        children: [
-                                          sizedboxheight(5.h),
-                                          Row(
-                                            children: [
-                                              Expanded(
-                                                child:
-                                                    firstNameTextFieldEditProfile(
-                                                      controller,
-                                                    ),
-                                              ),
-                                              sizedboxWidth(17.h),
-                                              Expanded(
-                                                child:
-                                                    lastNameTextFieldEditProfile(
-                                                      controller,
-                                                    ),
-                                              ),
-                                            ],
+                                        decoration: BoxDecoration(
+                                          borderRadius: BorderRadius.circular(
+                                            16.r,
                                           ),
-
-                                          sizedboxheight(17.h),
-                                          countryNameField(controller),
-                                          sizedboxheight(17.h),
-                                          Form(
-                                            key: controller.emailFormKey,
-                                            child: emailTextFieldEditProfile(
-                                              controller,
+                                        ),
+                                        child: Column(
+                                          children: [
+                                            sizedboxheight(5.h),
+                                            Row(
+                                              children: [
+                                                Expanded(
+                                                  child:
+                                                      firstNameTextFieldEditProfile(
+                                                        controller,
+                                                      ),
+                                                ),
+                                                sizedboxWidth(17.h),
+                                                Expanded(
+                                                  child:
+                                                      lastNameTextFieldEditProfile(
+                                                        controller,
+                                                      ),
+                                                ),
+                                              ],
                                             ),
-                                          ),
-                                          sizedboxheight(15.h),
-                                          controller
-                                                  .userProfileData
-                                                  .value
-                                                  .isEmailVerify
-                                              ? SizedBox()
-                                              : Padding(
-                                                  padding: EdgeInsets.only(
-                                                    bottom: 10.h,
-                                                  ),
-                                                  child: Container(
-                                                    alignment:
-                                                        Alignment.centerRight,
-                                                    child: Container(
-                                                      height: 44.h,
-                                                      decoration: BoxDecoration(
-                                                        gradient: const LinearGradient(
-                                                          colors: ColorUtility
-                                                              .blueGradientColor,
-                                                        ),
-                                                        borderRadius:
-                                                            BorderRadius.circular(
-                                                              8,
-                                                            ),
-                                                      ),
-                                                      child: MaterialButton(
-                                                        onPressed: () {
-                                                          controller
-                                                              .getOtpBtnClick();
-                                                        },
-                                                        child: Padding(
-                                                          padding:
-                                                              EdgeInsets.symmetric(
-                                                                horizontal:
-                                                                    10.w,
-                                                              ),
-                                                          child: Text(
-                                                            "Get OTP",
-                                                            maxLines: 1,
-                                                            style: StyleUtility
-                                                                .soraRegularWhiteTextStyle
-                                                                .copyWith(
-                                                                  fontSize:
-                                                                      TextSizeUtility
-                                                                          .textSize14
-                                                                          .sp,
-                                                                ),
-                                                          ),
-                                                        ),
-                                                      ),
+
+                                            sizedboxheight(17.h),
+                                            countryNameField(controller),
+                                            sizedboxheight(17.h),
+                                            CountryStateCityScreen(),
+                                            Form(
+                                              key: controller.emailFormKey,
+                                              child: emailTextFieldEditProfile(
+                                                controller,
+                                              ),
+                                            ),
+                                            sizedboxheight(15.h),
+                                            controller
+                                                    .userProfileData
+                                                    .value
+                                                    .isEmailVerify
+                                                ? SizedBox()
+                                                : Padding(
+                                                    padding: EdgeInsets.only(
+                                                      bottom: 10.h,
                                                     ),
-                                                  ),
-                                                ),
-
-                                          // controller.userProfileData.value
-                                          //         .mobileNumber.isEmpty
-                                          //     ?
-
-                                          // Container()
-                                          //  :
-                                          Form(
-                                            key: controller.mobileFormKey,
-                                            child:
-                                                mobileNumberTextFieldEditProfile(
-                                                  controller,
-                                                ),
-                                          ),
-                                          controller
-                                                  .userProfileData
-                                                  .value
-                                                  .isPhoneVerify
-                                              ? SizedBox()
-                                              : Column(
-                                                  children: [
-                                                    sizedboxheight(10),
-                                                    Container(
+                                                    child: Container(
                                                       alignment:
                                                           Alignment.centerRight,
                                                       child: Container(
@@ -198,25 +142,8 @@ class _EditProfileScreenState extends State<EditProfileScreen> {
                                                         ),
                                                         child: MaterialButton(
                                                           onPressed: () {
-                                                            if (controller
-                                                                    .mobileNumber
-                                                                    .text
-                                                                    .length <
-                                                                6) {
-                                                              AppNotifier.showErrorSnackBar(
-                                                                message: AppStrings
-                                                                    .toastPleaseEnterWhatsappNumber,
-                                                              );
-                                                              CommonMethod.hideKeyBoard(
-                                                                Get.context!,
-                                                              );
-                                                            } else {
-                                                              controller
-                                                                  .getOtpPhoneNoBtnClick();
-                                                              CommonMethod.hideKeyBoard(
-                                                                Get.context!,
-                                                              );
-                                                            }
+                                                            controller
+                                                                .getOtpBtnClick();
                                                           },
                                                           child: Padding(
                                                             padding:
@@ -240,44 +167,130 @@ class _EditProfileScreenState extends State<EditProfileScreen> {
                                                         ),
                                                       ),
                                                     ),
-                                                  ],
-                                                ),
+                                                  ),
 
-                                          sizedboxheight(10),
-                                          controller
-                                                  .userProfileData
-                                                  .value
-                                                  .referredBy
-                                                  .isEmpty
-                                              ? Container()
-                                              : referralNumberField(controller),
-                                          // sizedboxheight(10),
+                                            // controller.userProfileData.value
+                                            //         .mobileNumber.isEmpty
+                                            //     ?
 
-                                          // walletAddressField(controller)
-                                          // sizedboxheight(10),
-                                          // bioTextFieldEditProfile(controller),
-                                        ],
+                                            // Container()
+                                            //  :
+                                            Form(
+                                              key: controller.mobileFormKey,
+                                              child:
+                                                  mobileNumberTextFieldEditProfile(
+                                                    controller,
+                                                  ),
+                                            ),
+                                            controller
+                                                    .userProfileData
+                                                    .value
+                                                    .isPhoneVerify
+                                                ? SizedBox()
+                                                : Column(
+                                                    children: [
+                                                      sizedboxheight(10),
+                                                      Container(
+                                                        alignment: Alignment
+                                                            .centerRight,
+                                                        child: Container(
+                                                          height: 44.h,
+                                                          decoration: BoxDecoration(
+                                                            gradient: const LinearGradient(
+                                                              colors: ColorUtility
+                                                                  .blueGradientColor,
+                                                            ),
+                                                            borderRadius:
+                                                                BorderRadius.circular(
+                                                                  8,
+                                                                ),
+                                                          ),
+                                                          child: MaterialButton(
+                                                            onPressed: () {
+                                                              if (controller
+                                                                      .mobileNumber
+                                                                      .text
+                                                                      .length <
+                                                                  6) {
+                                                                AppNotifier.showErrorSnackBar(
+                                                                  message:
+                                                                      AppStrings
+                                                                          .toastPleaseEnterWhatsappNumber,
+                                                                );
+                                                                CommonMethod.hideKeyBoard(
+                                                                  Get.context!,
+                                                                );
+                                                              } else {
+                                                                controller
+                                                                    .getOtpPhoneNoBtnClick();
+                                                                CommonMethod.hideKeyBoard(
+                                                                  Get.context!,
+                                                                );
+                                                              }
+                                                            },
+                                                            child: Padding(
+                                                              padding:
+                                                                  EdgeInsets.symmetric(
+                                                                    horizontal:
+                                                                        10.w,
+                                                                  ),
+                                                              child: Text(
+                                                                "Get OTP",
+                                                                maxLines: 1,
+                                                                style: StyleUtility
+                                                                    .soraRegularWhiteTextStyle
+                                                                    .copyWith(
+                                                                      fontSize: TextSizeUtility
+                                                                          .textSize14
+                                                                          .sp,
+                                                                    ),
+                                                              ),
+                                                            ),
+                                                          ),
+                                                        ),
+                                                      ),
+                                                    ],
+                                                  ),
+
+                                            sizedboxheight(10),
+                                            controller
+                                                    .userProfileData
+                                                    .value
+                                                    .referredBy
+                                                    .isEmpty
+                                                ? Container()
+                                                : referralNumberField(
+                                                    controller,
+                                                  ),
+                                          ],
+                                        ),
                                       ),
                                     ),
-                                  ),
-                                  sizedboxheight(16),
-                                  Obx(
-                                    () => Padding(
-                                      padding: EdgeInsets.symmetric(
-                                        horizontal: 16.w,
-                                      ),
-                                      child: CustomButton(
-                                        isLoading:
-                                            controller.isProfileLoading.value,
-                                        buttonText: AppStrings.buttonUpdate,
-                                        onTap: () {
-                                          controller.updateBtnClick();
-                                        },
+                                    sizedboxheight(16),
+                                    Obx(
+                                      () => Padding(
+                                        padding: EdgeInsets.symmetric(
+                                          horizontal: 16.w,
+                                        ),
+                                        child: CustomButton(
+                                          isLoading:
+                                              controller.isProfileLoading.value,
+                                          buttonText: AppStrings.buttonUpdate,
+                                          onTap: () {
+                                            if (!controller
+                                                .formKey
+                                                .currentState!
+                                                .validate()) {
+                                              return;
+                                            }
+                                            controller.updateBtnClick();
+                                          },
+                                        ),
                                       ),
                                     ),
-                                  ),
-                                  sizedboxheight(16),
-                                ],
+                                    sizedboxheight(16),
+                                  ],
+                                ),
                               ),
                             ),
                           ),

@@ -17,7 +17,6 @@ class UpdateHealthProfileController extends GetxController {
   RxBool isLoading = false.obs;
   RxBool isButtonLoading = false.obs;
   RxBool isSaveEnabled = false.obs;
-
   var selectedHeight = ''.obs;
   var selectedFeet = 0.obs;
   var selectedInch = 0.obs;

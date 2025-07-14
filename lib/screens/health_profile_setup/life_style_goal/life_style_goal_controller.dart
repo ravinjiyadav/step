@@ -18,6 +18,7 @@ class LifeStyleGoalController extends GetxController {
 
   // //////////////FitnessGoal Api /////////////////////////////////////////
 
+  final GlobalKey<FormState> formKey = GlobalKey();
   RxList<FitnessGoalList> fitnessGoalList = <FitnessGoalList>[].obs;
   Rx<FitnessGoalList?> selectFitnessGoalType = Rx<FitnessGoalList?>(null);
 
@@ -115,8 +116,8 @@ class LifeStyleGoalController extends GetxController {
 
         "weight_unit": healthProfileController.selectWeightUnit.value?.id,
 
-        "height_feet": healthProfileController.selectedFeet,
-        "height_inches": healthProfileController.selectedInch,
+        "height_feet": healthProfileController.selectedFeet.value,
+        "height_inches": healthProfileController.selectedInch.value,
         "fitness_goal": selectFitnessGoalType.value?.id,
         "fitness_level": selectFitnessLevelType.value?.id,
         "profession": selectProfessionType.value?.id,

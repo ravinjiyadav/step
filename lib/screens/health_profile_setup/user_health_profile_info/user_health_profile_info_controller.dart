@@ -3,15 +3,18 @@ import 'package:get/get.dart';
 import 'package:intl/intl.dart';
 import 'package:step_app/logger/app_logger.dart';
 import 'package:step_app/networking/api_service.dart';
+import 'package:step_app/screens/drawer_menu/edit_profile/update_health_profile_screen/get_health_data_model.dart';
 import 'package:step_app/screens/health_profile_setup/health_profile_model/gender_health_profile_model.dart';
 import 'package:step_app/screens/health_profile_setup/health_profile_model/weight_units_model.dart';
 
 class UserHealthProfileInfoController extends GetxController {
   RxBool isLoading = false.obs;
-
+  final GlobalKey<FormState> formKey = GlobalKey();
   var selectedHeight = ''.obs;
-  int? selectedFeet;
-  int? selectedInch;
+  // int? selectedFeet;
+  // int? selectedInch;
+  var selectedFeet = 0.obs;
+  var selectedInch = 0.obs;
   var isHeightSelected = false.obs;
 
   void updateHeight(String feet, String inch) {
@@ -24,11 +27,11 @@ class UserHealthProfileInfoController extends GetxController {
     final inchValue = int.tryParse(numericInch) ?? 0;
 
     isHeightSelected.value = true;
-    selectedFeet = feetValue;
-    selectedInch = inchValue;
+    selectedFeet.value = feetValue;
+    selectedInch.value = inchValue;
 
-    AppLogger.logD("SelectedFeet: ${selectedFeet}");
-    AppLogger.logD("Selected Inch: ${selectedInch}");
+    AppLogger.logD("SelectedFeet: ${selectedFeet.value}");
+    AppLogger.logD("Selected Inch: ${selectedInch.value}");
   }
 
   final TextEditingController dobController = TextEditingController();
@@ -46,6 +49,33 @@ class UserHealthProfileInfoController extends GetxController {
   final GlobalKey genderTypeGlobalKey = GlobalKey();
   final GlobalKey unitTypeGlobalKey = GlobalKey();
 
+  /////Get Health Profile Data
+  ///
+  Rx<HealthProfileData> getHealthProfileData = HealthProfileData().obs;
+
+  Future<void> getHealthProfileDataApi() async {
+    // isLoading.value = true;
+    final Map res = await ApiService.getHealthProfileAPi();
+    HealthProfileData getHealthProfileData = HealthProfileData();
+    if (res["success"]) {
+      getHealthProfileData = HealthProfileData.fromJson(res["data"] ?? {});
+      update();
+    }
+    this.getHealthProfileData.value = getHealthProfileData;
+
+    healthDataIntialize();
+    update();
+
+    // isLoading.value = false;
+  }
+
+  healthDataIntialize() {
+    dobController.text = getHealthProfileData.value.dob ?? '';
+    weightController.text = getHealthProfileData.value.weight?.toString() ?? '';
+    selectedFeet.value = getHealthProfileData.value.heightFeet ?? 0;
+    selectedInch.value = getHealthProfileData.value.heightInches ?? 0;
+    update();
+  }
 
   getGenderListApi() async {
     try {
@@ -59,8 +89,18 @@ class UserHealthProfileInfoController extends GetxController {
             .map((e) => GenderDataList.fromJson(e))
             .toList();
         genderTypeList.assignAll(extractedList);
+        final int? genderId = getHealthProfileData.value.gender;
+        if (genderId != null &&
+            genderId != 0 &&
+            genderTypeList.any((g) => g.id == genderId)) {
+          final updateGender = genderTypeList.firstWhere(
+            (g) => g.id == genderId,
+          );
+          selectGenderType.value = updateGender;
+          genderController.text = updateGender.gender ?? '';
+        }
       } else {
-        AppLogger.logD("Failed to fetch gender list  ${res['msg']}");
+        AppLogger.logD("Failed to Firstly fetch gender list  ${res['msg']}");
       }
     } catch (e) {
       AppLogger.logD("Error fetching gender list: $e");

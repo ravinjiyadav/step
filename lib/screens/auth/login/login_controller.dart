@@ -22,7 +22,7 @@ class LoginController extends GetxController {
   GlobalKey<FormState> formKey = GlobalKey();
 
   TextEditingController emailController = TextEditingController(
-    text: kDebugMode ? "ravindra@espsofttech.org" : "",
+    text: kDebugMode ? "mahima@espsofttech.org" : "",
   );
   TextEditingController passwordController = TextEditingController(
     text: kDebugMode ? "Espsoft123#" : "",
@@ -260,8 +260,10 @@ class LoginController extends GetxController {
       {
         Routes.warningMessageScreen();
         return;
-      } else if ((res['data']["showAlert"] == false) &&
-          Preference.getHealthScreenShow()) {
+      } else if ((res['data']["showAlert"] == false) 
+      &&
+          Preference.getHealthScreenShow()
+          ) {
         AppLogger.logD("Show Alert is false and Health Screen is true");
         // Routes.healthProfileScreen();
         Routes.stayHealthyHealthProfileScreen();
