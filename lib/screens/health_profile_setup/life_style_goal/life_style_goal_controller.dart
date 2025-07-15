@@ -3,7 +3,6 @@ import 'package:get/get.dart';
 import 'package:step_app/logger/app_logger.dart';
 import 'package:step_app/networking/api_service.dart';
 import 'package:step_app/routes/app_routes.dart';
-import 'package:step_app/screens/drawer_menu/edit_profile/update_health_profile_screen/get_health_data_model.dart';
 import 'package:step_app/screens/health_profile_setup/user_health_profile_info/user_health_profile_info_controller.dart';
 import 'package:step_app/screens/health_profile_setup/health_profile_model/fitness_goal_model.dart';
 import 'package:step_app/screens/health_profile_setup/health_profile_model/fitness_level_model.dart';
@@ -39,24 +38,7 @@ class LifeStyleGoalController extends GetxController {
   final GlobalKey fitnessLevelKey = GlobalKey();
   final GlobalKey fitnessGoalKey = GlobalKey();
 
-  /////Get Health Profile Data
-  ///
-  // Rx<HealthProfileData> getHealthProfileData = HealthProfileData().obs;
-
-  // Future<void> getHealthProfileDataApi() async {
-  //   // isLoading.value = true;
-  //   final Map res = await ApiService.getHealthProfileAPi();
-  //   HealthProfileData getHealthProfileData = HealthProfileData();
-  //   if (res["success"]) {
-  //     getHealthProfileData = HealthProfileData.fromJson(res["data"] ?? {});
-  //     update();
-  //   }
-  //   this.getHealthProfileData.value = getHealthProfileData;
-  //   update();
-
-  //   // isLoading.value = false;
-  // }
-
+ 
   getFitnessGoalListApi() async {
     try {
       // isLoading.value = true;

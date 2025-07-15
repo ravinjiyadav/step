@@ -39,6 +39,10 @@ class UpdateHealthProfileController extends GetxController {
   final GlobalKey fitnessLevelKey = GlobalKey();
   final GlobalKey fitnessGoalKey = GlobalKey();
 
+
+  final GlobalKey<FormState> formKey = GlobalKey();
+
+
   allApi() async {
     isLoading.value = true;
     healthDataIntialize();

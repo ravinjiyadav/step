@@ -66,29 +66,13 @@ class UserHealthProfileInfoController extends GetxController {
     AppLogger.logD("Selected Inch: ${selectedInch.value}");
   }
 
-  // void updateHeight(String feet, String inch) {
-  //   selectedHeight.value = "$feet $inch";
-
-  //   final numericFeet = feet.replaceAll(RegExp(r'[^0-9]'), '');
-  //   final numericInch = inch.replaceAll(RegExp(r'[^0-9]'), '');
-
-  //   final feetValue = int.tryParse(numericFeet) ?? 0;
-  //   final inchValue = int.tryParse(numericInch) ?? 0;
-
-  //   isHeightSelected.value = true;
-  //   selectedFeet.value = feetValue;
-  //   selectedInch.value = inchValue;
-
-  //   AppLogger.logD("SelectedFeet: ${selectedFeet.value}");
-  //   AppLogger.logD("Selected Inch: ${selectedInch.value}");
-  // }
+  
 
   final TextEditingController dobController = TextEditingController();
   final TextEditingController weightController = TextEditingController();
   final TextEditingController heightController = TextEditingController();
 
   //////////////Gender Api /////////////////////////////////////////
-  // Rx<GenderHealthModel> genderHealthModel = GenderHealthModel().obs;
   RxList<GenderDataList> genderTypeList = <GenderDataList>[].obs;
   Rx<GenderDataList?> selectGenderType = Rx<GenderDataList?>(null);
   TextEditingController genderController = TextEditingController();
