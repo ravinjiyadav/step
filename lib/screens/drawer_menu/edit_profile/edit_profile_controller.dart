@@ -29,9 +29,7 @@ class EditProfileController extends GetxController {
     getUserProfileDataApi();
   }
 
-  final CountryStateCityController countryStateCityController = Get.put(
-    CountryStateCityController(),
-  );
+  final CountryStateCityController countryStateCityController = Get.find();
   final GlobalKey<FormState> formKey = GlobalKey();
   final GlobalKey<FormState> profileSetUpformKey = GlobalKey();
 

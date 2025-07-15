@@ -29,7 +29,7 @@ class BottomNavBarController extends GetxController {
         ? ForecastScreen(isComeFromBottomNavBar: true)
         //  : NftPackagesScreen() //  ios -- android
         : NftBoxScreen(), //  ios -- android,
-    WalletScreen()
+    WalletScreen(),
   ].obs;
 
   onitemtap(index) {

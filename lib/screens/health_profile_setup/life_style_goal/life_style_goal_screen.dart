@@ -23,9 +23,7 @@ class LifestyleGoalsScreenScreen extends StatefulWidget {
 class _LifestyleGoalsScreenScreenState
     extends State<LifestyleGoalsScreenScreen> {
   final LifeStyleGoalController controller = Get.find();
-  final UserHealthProfileInfoController healthProfileController = Get.put(
-    UserHealthProfileInfoController(),
-  );
+  final UserHealthProfileInfoController healthProfileController = Get.find();
   @override
   void initState() {
     super.initState();
@@ -173,7 +171,7 @@ class _LifestyleGoalsScreenScreenState
                                       //         .validate()) {
                                       //   return;
                                       // } else {
-                                        await controller.sendAllData();
+                                      await controller.sendAllData();
                                       // }
                                     },
                                   ),

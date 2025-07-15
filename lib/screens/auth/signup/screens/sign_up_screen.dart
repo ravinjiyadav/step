@@ -34,9 +34,7 @@ class SignUpScreen extends StatefulWidget {
 class _SignUpScreenState extends State<SignUpScreen> {
   final SignUpController controller = Get.find();
   final formKey = GlobalKey<FormState>();
-  final CountryStateCityController countryStateCityController = Get.put(
-    CountryStateCityController(),
-  );
+  final CountryStateCityController countryStateCityController = Get.find();
 
   // @override
   // void initState() {

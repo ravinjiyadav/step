@@ -26,11 +26,8 @@ class SignUpController extends GetxController {
 
   final SignupMobileController mobileController = Get.find();
   final SignupEmailController emailController = Get.find();
- final CountryStateCityController countryStateCityController = Get.put(
-
-    CountryStateCityController(),
-  );
-//////////////////Signup Api
+  final CountryStateCityController countryStateCityController = Get.find();
+  //////////////////Signup Api
   Future<void> signupBtnClick() async {
     bool isMobileSkip = Get.arguments?["isMobileSkip"] ?? false;
 
@@ -50,7 +47,7 @@ class SignUpController extends GetxController {
       "referralAddress": referralController.text.trim(),
       "password": passwordController.text.trim(),
       "confirmPassword": confirmPasswordController.text.trim(),
-       "city_id": countryStateCityController.selectCityId.value,
+      "city_id": countryStateCityController.selectCityId.value,
     };
 
     AppLogger.logD('signup raw data==>$rawData');

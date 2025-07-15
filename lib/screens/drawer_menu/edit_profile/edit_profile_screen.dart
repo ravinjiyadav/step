@@ -37,6 +37,12 @@ class _EditProfileScreenState extends State<EditProfileScreen> {
     super.initState();
     controller.getUserProfileDataApi();
     countryStateCityController.getUserCountryList();
+    // countryStateCityController.getStateListApi(
+    //   controller.userProfileData.value.country,
+    // );
+    // countryStateCityController.getCityListApi(
+    //   countryStateCityController.selectStateId.value,
+    // );
     AppLogger.logD("Image path is ${controller.selectImagePath.value}");
   }
 

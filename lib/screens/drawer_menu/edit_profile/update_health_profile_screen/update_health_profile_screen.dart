@@ -4,7 +4,6 @@ import 'package:flutter/services.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
 import 'package:step_app/screens/set_reminder_module/new_reminder/widgets/pop_up/show_pop_for_gender.dart';
-import 'package:step_app/utilities/app_notifier.dart';
 import 'package:step_app/utilities/color_utility.dart';
 import 'package:step_app/utilities/style_utility.dart';
 import 'package:step_app/utilities/text_size_utility.dart';
@@ -380,34 +379,7 @@ class _UpdateHealthProfileScreenState extends State<UpdateHealthProfileScreen> {
                                 height: 44.h,
                                 onTap: () async {
                                   if (!controller.formKey.currentState!
-                                      .validate()
-                                  // controller
-                                  //       .genderController
-                                  //       .text
-                                  //       .isEmpty &&
-                                  //   controller
-                                  //       .weightController
-                                  //       .text
-                                  //       .isEmpty &&
-                                  //   controller.unitController.text.isEmpty &&
-                                  //   controller.dobController.text.isEmpty &&
-                                  //   controller.selectedHeight.value.isEmpty &&
-                                  //   controller
-                                  //       .professionController
-                                  //       .text
-                                  //       .isEmpty &&
-                                  //   controller
-                                  //       .fitnessLevelController
-                                  //       .text
-                                  //       .isEmpty &&
-                                  //   controller
-                                  //       .fitnessGoalControler
-                                  //       .text
-                                  //       .isEmpty
-                                  ) {
-                                    // AppNotifier.showErrorSnackBar(
-                                    //   message: "Please fill the data.",
-                                    // );
+                                      .validate()) {
                                     return;
                                   } else {
                                     await controller.sendAllData();

@@ -19,7 +19,7 @@ class ProfileInfoCountryScreen extends StatefulWidget {
 }
 
 class _ProfileInfoCountryScreenState extends State<ProfileInfoCountryScreen> {
-  final countryController = Get.put(CountryStateCityController());
+  final CountryStateCityController countryController = Get.find();
 
   final ProfileInfoWithCountryController controller = Get.find();
   @override

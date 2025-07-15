@@ -1,8 +1,11 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
+import 'package:reown_appkit/reown_appkit.dart';
+import 'package:step_app/logger/app_logger.dart';
 import 'package:step_app/models/country_state_city_model.dart';
 import 'package:step_app/screens/drawer_menu/edit_profile/country_state_city/country_state_city_controller.dart';
+import 'package:step_app/screens/drawer_menu/edit_profile/edit_profile_controller.dart';
 import 'package:step_app/screens/set_reminder_module/new_reminder/widgets/pop_up/show_pop_for_gender.dart';
 import 'package:step_app/utilities/color_utility.dart';
 import 'package:step_app/utilities/style_utility.dart';
@@ -13,6 +16,7 @@ class CountryStateCityScreen extends StatelessWidget {
   CountryStateCityScreen({super.key});
 
   final controller = Get.put(CountryStateCityController());
+  final editProfilecontroller = Get.put(EditProfileController());
   @override
   Widget build(BuildContext context) {
     return Column(
@@ -32,9 +36,9 @@ class CountryStateCityScreen extends StatelessWidget {
             );
 
             if (selected != null) {
-              // controller.selectCountryType.value = selected as String;
               controller.countryController.text = selected.name.toString();
               controller.getStateListApi(selected.id);
+              controller.selectCountryId.value = selected.id ?? 0;
               controller.stateController.clear();
               controller.cityController.clear();
             }
@@ -59,8 +63,14 @@ class CountryStateCityScreen extends StatelessWidget {
               widget: ListViewCommon(itemList: controller.stateList),
             );
 
+            AppLogger.logD(
+              "CountryId ${editProfilecontroller.userProfileData.value.countryId}",
+            );
+            controller.getStateListApi(
+              editProfilecontroller.userProfileData.value.countryId.toInt(),
+            );
             if (selected != null) {
-              // controller.selectCountryType.value = selected.toString();
+              controller.selectStateId.value = selected.id ?? 0;
               controller.stateController.text = selected.name.toString();
               controller.getCityListApi(selected.id);
               controller.cityController.clear();
@@ -87,6 +97,12 @@ class CountryStateCityScreen extends StatelessWidget {
               items: controller.cityList,
               widget: ListViewCommon(itemList: controller.cityList),
             );
+            AppLogger.logD(
+              "StateId ${editProfilecontroller.userProfileData.value.stateId}",
+            );
+            controller.getCityListApi(
+              editProfilecontroller.userProfileData.value.stateId.toInt(),
+            );
             if (selected != null) {
               controller.selectCityId.value = selected.id ?? 0;
               controller.cityController.text = selected.name.toString();
@@ -110,51 +126,41 @@ class ListViewCommon extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return itemList.isEmpty
-        ? Container(
-            padding: EdgeInsets.all(16.w),
-            child: Text(
-              "There is no data. Please select Country first, then State, and finally City.",
-              style: StyleUtility.soraBoldFBF8FFTextStyle.copyWith(
-                fontSize: 14.sp,
-              ),
-            ),
-          )
-        : ListView.builder(
-            padding: EdgeInsets.symmetric(vertical: 15.h),
-            shrinkWrap: true,
-            itemCount: itemList.length,
-            itemBuilder: (context, index) {
-              CountryModelDataList itemModel = itemList[index];
-              return InkWell(
-                onTap: () {
-                  itemModel = itemModel;
-                  Navigator.pop(context, itemModel);
-                },
-                child: Padding(
-                  padding: EdgeInsets.symmetric(vertical: 6.h),
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      Padding(
-                        padding: EdgeInsets.symmetric(horizontal: 16.w),
-                        child: Text(
-                          itemModel.name.toString(),
-                          style: StyleUtility.soraNormalFFFFFTextStyle.copyWith(
-                            fontSize: 14.sp,
-                          ),
-                        ),
-                      ),
-                      SizedBox(height: 10.h),
-                      Divider(
-                        color: ColorUtility.colorFFFFF.withAlpha(20),
-                        thickness: 0.5,
-                      ),
-                    ],
+    return ListView.builder(
+      padding: EdgeInsets.symmetric(vertical: 15.h),
+      shrinkWrap: true,
+      itemCount: itemList.length,
+      itemBuilder: (context, index) {
+        CountryModelDataList itemModel = itemList[index];
+        return InkWell(
+          onTap: () {
+            itemModel = itemModel;
+            Navigator.pop(context, itemModel);
+          },
+          child: Padding(
+            padding: EdgeInsets.symmetric(vertical: 6.h),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Padding(
+                  padding: EdgeInsets.symmetric(horizontal: 16.w),
+                  child: Text(
+                    itemModel.name.toString(),
+                    style: StyleUtility.soraNormalFFFFFTextStyle.copyWith(
+                      fontSize: 14.sp,
+                    ),
                   ),
                 ),
-              );
-            },
-          );
+                SizedBox(height: 10.h),
+                Divider(
+                  color: ColorUtility.colorFFFFF.withAlpha(20),
+                  thickness: 0.5,
+                ),
+              ],
+            ),
+          ),
+        );
+      },
+    );
   }
 }

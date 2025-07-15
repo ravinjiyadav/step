@@ -339,7 +339,6 @@ Future<T?> showSelectionDialogCommon<T>({
   required BuildContext context,
   required GlobalKey key,
   required List<T> items,
-  // required Widget Function(T item, bool isLast) itemBuilder,
   required Widget widget,
   double borderRadius = 8.0,
   EdgeInsets padding = const EdgeInsets.symmetric(horizontal: 12),

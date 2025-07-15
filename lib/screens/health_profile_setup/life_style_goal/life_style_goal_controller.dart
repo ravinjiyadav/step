@@ -12,8 +12,7 @@ import 'package:step_app/utilities/app_notifier.dart';
 class LifeStyleGoalController extends GetxController {
   RxBool isLoading = false.obs;
   RxBool isButtonLoading = false.obs;
-  final UserHealthProfileInfoController healthProfileController = Get.put(
-    UserHealthProfileInfoController(),
+  final UserHealthProfileInfoController healthProfileController = Get.find(
   );
 
   allApiLifeStyle() async {

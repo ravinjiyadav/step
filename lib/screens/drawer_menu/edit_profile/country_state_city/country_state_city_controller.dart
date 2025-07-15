@@ -16,9 +16,6 @@ class CountryStateCityController extends GetxController {
   RxList<CountryModelDataList> stateList = <CountryModelDataList>[].obs;
   RxList<CountryModelDataList> cityList = <CountryModelDataList>[].obs;
 
-  // Rx<CountryModelDataList?> selectCountryId = Rx<CountryModelDataList?>(null);
-  // Rx<CountryModelDataList?> selectStateId = Rx<CountryModelDataList?>(null);
-  // Rx<CountryModelDataList?> selectCityId = Rx<CountryModelDataList?>(null);
   RxInt selectCityId = 0.obs;
   RxInt selectCountryId = 0.obs;
   RxInt selectStateId = 0.obs;
