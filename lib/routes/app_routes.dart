@@ -635,7 +635,6 @@ class Routes {
     return await Get.toNamed(RouteName.faqScreen);
   }
 
-
   static Future<void> withdrawScreen(WalletWithdrawalType type) async {
     return await Get.toNamed(RouteName.withdrawScreen, arguments: type);
   }
@@ -857,7 +856,8 @@ class Routes {
   static Future<void> bmrDetailScreen() async {
     return await Get.toNamed(RouteName.bmrDetailScreen);
   }
+
   static Future<void> profileInfoCountry() async {
-    return await Get.toNamed(RouteName.profileInfoCountry);
+    return await Get.toNamed(RouteName.profileInfoCountry, );
   }
 }

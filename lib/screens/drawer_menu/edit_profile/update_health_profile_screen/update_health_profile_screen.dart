@@ -17,7 +17,6 @@ import 'update_health_profile_controller.dart';
 
 class UpdateHealthProfileScreen extends StatefulWidget {
   UpdateHealthProfileScreen({super.key});
-
   @override
   State<UpdateHealthProfileScreen> createState() =>
       _UpdateHealthProfileScreenState();
@@ -25,7 +24,6 @@ class UpdateHealthProfileScreen extends StatefulWidget {
 
 class _UpdateHealthProfileScreenState extends State<UpdateHealthProfileScreen> {
   final UpdateHealthProfileController controller = Get.find();
-
   @override
   void initState() {
     super.initState();

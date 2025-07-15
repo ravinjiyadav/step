@@ -301,8 +301,8 @@ String? validateDob(value) {
   return null;
 }
 
-String? validateHeight(value) {
-  if (value.isEmpty) {
+String? validateHeight(String? value) {
+  if (value == null || value.isEmpty || value == '0 ft 0 inches') {
     return 'Height is required.';
   }
   return null;

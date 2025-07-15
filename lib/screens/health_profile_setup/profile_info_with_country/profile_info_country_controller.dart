@@ -9,23 +9,21 @@ import 'package:step_app/utilities/app_notifier.dart';
 
 class ProfileInfoWithCountryController extends GetxController {
   RxBool isLoading = false.obs;
+  // RxInt stepBarCount
   final countryController = Get.put(CountryStateCityController());
-
 
   final GlobalKey<FormState> formKey = GlobalKey();
 
   updateCountryStateCity() async {
-    // isLoading.value = true;
+    isLoading.value = true;
 
-    // final UserController userController = Get.find();
     final Map<String, dynamic> rawData = {
-      // "user_id": userController.userData.value.userId,
       "city_id": countryController.selectCityId.value,
     };
 
     AppLogger.logD('raw data--->$rawData');
 
-    final Map res = await ApiService.updateUserProfileforstepmint(rawData);
+    final Map res = await ApiService.updateCityAPi(rawData);
 
     if (res["success"]) {
       AppNotifier.showSuccessSnackBar(message: res["msg"]);

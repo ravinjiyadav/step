@@ -47,6 +47,7 @@ class HealthProfileData {
   int? profession;
   int? heightFeet;
   int? heightInches;
+  bool? cityAdded;
 
   HealthProfileData(
       {this.userId,
@@ -59,7 +60,9 @@ class HealthProfileData {
       this.fitnessLevel,
       this.profession,
       this.heightFeet,
-      this.heightInches});
+      this.heightInches,
+      this.cityAdded
+      });
 
   HealthProfileData.fromJson(Map<String, dynamic> json) {
     userId = json['user_id'];
@@ -73,6 +76,7 @@ class HealthProfileData {
     profession = json['profession'];
     heightFeet = json['height_feet'];
     heightInches = json['height_inches'];
+    cityAdded = json['city_added'];
   }
 
   Map<String, dynamic> toJson() {
@@ -88,6 +92,7 @@ class HealthProfileData {
     data['profession'] = this.profession;
     data['height_feet'] = this.heightFeet;
     data['height_inches'] = this.heightInches;
+    data['city_added'] = this.cityAdded;
     return data;
   }
 }

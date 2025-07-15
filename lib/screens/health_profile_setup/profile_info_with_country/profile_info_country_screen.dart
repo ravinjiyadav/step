@@ -8,6 +8,7 @@ import 'package:step_app/screens/health_profile_setup/widgets/progress_bar_widge
 import 'package:step_app/widgets/appbars/common_appbar.dart';
 import 'package:step_app/widgets/buttons/custom_button.dart';
 import 'package:step_app/widgets/footer_gif_widget.dart';
+import 'package:step_app/widgets/shimmer_effect_animation.dart';
 
 class ProfileInfoCountryScreen extends StatefulWidget {
   const ProfileInfoCountryScreen({super.key});
@@ -19,7 +20,7 @@ class ProfileInfoCountryScreen extends StatefulWidget {
 
 class _ProfileInfoCountryScreenState extends State<ProfileInfoCountryScreen> {
   final countryController = Get.put(CountryStateCityController());
-  // final controller = Get.find<controller>();
+
   final ProfileInfoWithCountryController controller = Get.find();
   @override
   void initState() {
@@ -41,42 +42,42 @@ class _ProfileInfoCountryScreenState extends State<ProfileInfoCountryScreen> {
             FooterGifWidget(),
             Padding(
               padding: EdgeInsets.symmetric(horizontal: 16.w, vertical: 24.h),
-              child:
-                  //  Obx(
-                  //   () => controller.isLoading.value
-                  //       ? circleProgressIndCustom()
-                  //       :
-                  Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      ProgressBarWidget(
-                        stepIndex: 2,
-                        quetionText: '3',
-                        titleText: 'Complete Your Profile: Location Details',
-                        subText:
-                            'Select your country, state, and city to personalize your experience.',
+              child: Obx(
+                () => controller.isLoading.value
+                    ? ShimmerEffectWithListView()
+                    : Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          ProgressBarWidget(
+                            stepIndex: 2,
+                            totalSteps: 3,
+                            quetionText: '3',
+                            titleText: 'Complete Your Profile',
+                            subText:
+                                'Select your country, state, and city to personalize your experience.',
+                          ),
+                          SizedBox(height: 24.h),
+                          Expanded(
+                            child: Form(
+                              key: controller.formKey,
+                              child: CountryStateCityScreen(),
+                            ),
+                          ),
+                          CustomButton(
+                            buttonText: "Submit",
+                            isLoading: controller.isLoading.value,
+                            height: 44.h,
+                            onTap: () async {
+                              if (!controller.formKey.currentState!
+                                  .validate()) {
+                                return;
+                              }
+                              controller.updateCountryStateCity();
+                            },
+                          ),
+                        ],
                       ),
-                      SizedBox(height: 24.h),
-                      Expanded(
-                        child: Form(
-                          key: controller.formKey,
-                          child: CountryStateCityScreen(),
-                        ),
-                      ),
-                      CustomButton(
-                        buttonText: "Submit",
-                        isLoading: controller.isLoading.value,
-                        height: 44.h,
-                        onTap: () async {
-                          if (!controller.formKey.currentState!
-                              .validate()) {
-                            return;
-                          }
-                          controller.updateCountryStateCity();
-                        },
-                      ),
-                    ],
-                  ),
+              ),
             ),
           ],
         ),

@@ -29,9 +29,7 @@ class _LifestyleGoalsScreenScreenState
   @override
   void initState() {
     super.initState();
-    controller.getFitnessGoalListApi();
-    controller.getFitnessLevelListApi();
-    controller.getProfessionListApi();
+    controller.allApiLifeStyle();
   }
 
   @override
@@ -56,6 +54,15 @@ class _LifestyleGoalsScreenScreenState
                         children: [
                           ProgressBarWidget(
                             stepIndex: 1,
+                            totalSteps:
+                                controller
+                                        .healthProfileController
+                                        .getHealthProfileData
+                                        .value
+                                        .cityAdded ==
+                                    false
+                                ? 3
+                                : 2,
                             quetionText: '2',
                             titleText: 'Your Lifestyle & Goals',
                             subText:
@@ -167,9 +174,8 @@ class _LifestyleGoalsScreenScreenState
                                       //   return;
                                       // } else {
                                         await controller.sendAllData();
-                                      }
-                                   
-                                    // },
+                                      // }
+                                    },
                                   ),
                                 ],
                               ),
@@ -183,7 +189,5 @@ class _LifestyleGoalsScreenScreenState
         ),
       ),
     );
- 
- 
   }
 }

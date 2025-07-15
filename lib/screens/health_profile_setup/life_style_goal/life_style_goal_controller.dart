@@ -3,6 +3,7 @@ import 'package:get/get.dart';
 import 'package:step_app/logger/app_logger.dart';
 import 'package:step_app/networking/api_service.dart';
 import 'package:step_app/routes/app_routes.dart';
+import 'package:step_app/screens/drawer_menu/edit_profile/update_health_profile_screen/get_health_data_model.dart';
 import 'package:step_app/screens/health_profile_setup/user_health_profile_info/user_health_profile_info_controller.dart';
 import 'package:step_app/screens/health_profile_setup/health_profile_model/fitness_goal_model.dart';
 import 'package:step_app/screens/health_profile_setup/health_profile_model/fitness_level_model.dart';
@@ -15,6 +16,15 @@ class LifeStyleGoalController extends GetxController {
   final UserHealthProfileInfoController healthProfileController = Get.put(
     UserHealthProfileInfoController(),
   );
+
+  allApiLifeStyle() async {
+    isLoading.value = true;
+    // await getHealthProfileDataApi();
+    await getFitnessGoalListApi();
+    await getFitnessLevelListApi();
+    await getProfessionListApi();
+    isLoading.value = false;
+  }
 
   // //////////////FitnessGoal Api /////////////////////////////////////////
 
@@ -29,9 +39,27 @@ class LifeStyleGoalController extends GetxController {
   final GlobalKey fitnessLevelKey = GlobalKey();
   final GlobalKey fitnessGoalKey = GlobalKey();
 
+  /////Get Health Profile Data
+  ///
+  // Rx<HealthProfileData> getHealthProfileData = HealthProfileData().obs;
+
+  // Future<void> getHealthProfileDataApi() async {
+  //   // isLoading.value = true;
+  //   final Map res = await ApiService.getHealthProfileAPi();
+  //   HealthProfileData getHealthProfileData = HealthProfileData();
+  //   if (res["success"]) {
+  //     getHealthProfileData = HealthProfileData.fromJson(res["data"] ?? {});
+  //     update();
+  //   }
+  //   this.getHealthProfileData.value = getHealthProfileData;
+  //   update();
+
+  //   // isLoading.value = false;
+  // }
+
   getFitnessGoalListApi() async {
     try {
-      isLoading.value = true;
+      // isLoading.value = true;
 
       final Map res = await ApiService.fitnessGoalsListAPi();
 
@@ -41,13 +69,25 @@ class LifeStyleGoalController extends GetxController {
             .map((e) => FitnessGoalList.fromJson(e))
             .toList();
         fitnessGoalList.assignAll(extractedList);
+        final int? fitnessGoal =
+            healthProfileController.getHealthProfileData.value.fitnessGoal;
+        if (fitnessGoal != null &&
+            fitnessGoal != 0 &&
+            fitnessGoalList.any((g) => g.id == fitnessGoal)) {
+          final matchedFitnessGoal = fitnessGoalList.firstWhere(
+            (g) => g.id == fitnessGoal,
+          );
+          selectFitnessGoalType.value = matchedFitnessGoal;
+          fitnessGoalControler.text = matchedFitnessGoal.goal ?? '';
+          AppLogger.logD("Selected Goal from API: ${matchedFitnessGoal.goal}");
+        }
       } else {
         AppLogger.logD("Failed to fetch Fitness list  ${res['msg']}");
       }
     } catch (e) {
       AppLogger.logD("Error fetching gender list: $e");
     } finally {
-      isLoading.value = false;
+      // isLoading.value = false;
     }
   }
   // //////////////Fitness Level Api /////////////////////////////////////////
@@ -57,7 +97,7 @@ class LifeStyleGoalController extends GetxController {
 
   getFitnessLevelListApi() async {
     try {
-      isLoading.value = true;
+      // isLoading.value = true;
 
       final Map res = await ApiService.fitnessLevelsListAPi();
 
@@ -67,13 +107,27 @@ class LifeStyleGoalController extends GetxController {
             .map((e) => FitnessLevelList.fromJson(e))
             .toList();
         fitnessLevelList.assignAll(extractedList);
+        final int? fitnessLevel =
+            healthProfileController.getHealthProfileData.value.fitnessLevel;
+        if (fitnessLevel != null &&
+            fitnessLevel != 0 &&
+            fitnessLevelList.any((g) => g.id == fitnessLevel)) {
+          final matchedFitnessLevel = fitnessLevelList.firstWhere(
+            (g) => g.id == fitnessLevel,
+          );
+          selectFitnessLevelType.value = matchedFitnessLevel;
+          fitnessLevelController.text = matchedFitnessLevel.fitnessLevel ?? '';
+          AppLogger.logD(
+            "Selected Level from API: ${matchedFitnessLevel.fitnessLevel}",
+          );
+        }
       } else {
         AppLogger.logD("Failed to fetch gender list  ${res['msg']}");
       }
     } catch (e) {
       AppLogger.logD("Error fetching gender list: $e");
     } finally {
-      isLoading.value = false;
+      // isLoading.value = false;
     }
   }
   // //////////////Profession Api /////////////////////////////////////////
@@ -83,7 +137,7 @@ class LifeStyleGoalController extends GetxController {
 
   getProfessionListApi() async {
     try {
-      isLoading.value = true;
+      // isLoading.value = true;
 
       final Map res = await ApiService.professionsAPi();
 
@@ -93,13 +147,27 @@ class LifeStyleGoalController extends GetxController {
             .map((e) => ProfessionList.fromJson(e))
             .toList();
         professionList.assignAll(extractedList);
+        final int? profession =
+            healthProfileController.getHealthProfileData.value.profession;
+        if (profession != null &&
+            profession != 0 &&
+            professionList.any((g) => g.id == profession)) {
+          final matchedProfession = professionList.firstWhere(
+            (g) => g.id == profession,
+          );
+          selectProfessionType.value = matchedProfession;
+          professionController.text = matchedProfession.profession ?? '';
+          AppLogger.logD(
+            "Selected Level from API: ${matchedProfession.profession}",
+          );
+        }
       } else {
         AppLogger.logD("Failed to fetch profession list  ${res['msg']}");
       }
     } catch (e) {
       AppLogger.logD("Error fetching gender list: $e");
     } finally {
-      isLoading.value = false;
+      // isLoading.value = false;
     }
   }
 
@@ -116,11 +184,11 @@ class LifeStyleGoalController extends GetxController {
 
         "weight_unit": healthProfileController.selectWeightUnit.value?.id,
 
-        "height_feet": healthProfileController.selectedFeet.value,
-        "height_inches": healthProfileController.selectedInch.value,
+        "height_feet": healthProfileController.feetValue,
+        "height_inches": healthProfileController.inchValue,
         "fitness_goal": selectFitnessGoalType.value?.id,
         "fitness_level": selectFitnessLevelType.value?.id,
-      "profession": selectProfessionType.value?.id,
+        "profession": selectProfessionType.value?.id,
       };
       AppLogger.logD("Raw Data: $rawData");
 
@@ -128,12 +196,15 @@ class LifeStyleGoalController extends GetxController {
 
       if (res["success"]) {
         AppNotifier.showSuccessSnackBar(message: res["msg"]);
-        // Routes.bottomBarScreen();
-        Routes.profileInfoCountry();
-
+        if (healthProfileController.getHealthProfileData.value.cityAdded ==
+            false) {
+          Routes.profileInfoCountry();
+        } else {
+          Routes.bottomBarScreen();
+        }
       } else {
         AppLogger.logD(res["msg"]);
-        Routes.profileInfoCountry();
+        // Routes.profileInfoCountry();
         // Routes.bottomBarScreen();
       }
     } catch (e) {

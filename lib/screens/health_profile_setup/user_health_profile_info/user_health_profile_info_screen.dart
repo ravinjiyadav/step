@@ -15,6 +15,7 @@ import 'package:step_app/widgets/appbars/common_appbar.dart';
 import 'package:step_app/widgets/buttons/custom_button.dart';
 import 'package:step_app/widgets/footer_gif_widget.dart';
 import 'package:step_app/widgets/no_data_found.dart';
+import 'package:step_app/widgets/shimmer_effect_animation.dart';
 import 'package:step_app/widgets/textfield/blacktextfield.dart';
 import 'package:step_app/widgets/textfield/validations_field.dart';
 
@@ -32,20 +33,20 @@ class _HealthProfileScreenState extends State<UserHealthProfileInfoScreen> {
   @override
   void initState() {
     super.initState();
-    controller.getHealthProfileDataApi();
-    controller.getGenderListApi();
-    controller.getWeightUnitsAPi();
+    controller.allApiOfHealth();
   }
 
-  String selectedHeight = 'Select Height';
+
+  String selectedFeet = '4ft';
+  String selectedInch = '0inch';
 
   void showHeightPicker(BuildContext context) {
     showModalBottomSheet(
       context: context,
       backgroundColor: Colors.black,
       builder: (context) {
-        String selectedFeet = '4ft';
-        String selectedInch = '0inch';
+        // String selectedFeet = '4ft';
+        // String selectedInch = '0inch';
 
         return SizedBox(
           height: 250,
@@ -112,7 +113,7 @@ class _HealthProfileScreenState extends State<UserHealthProfileInfoScreen> {
             FooterGifWidget(),
             Obx(
               () => controller.isLoading.value
-                  ? circleProgressIndCustom()
+                  ? ShimmerEffectWithListView()
                   : SingleChildScrollView(
                       child: Padding(
                         padding: EdgeInsets.symmetric(
@@ -125,6 +126,14 @@ class _HealthProfileScreenState extends State<UserHealthProfileInfoScreen> {
                             crossAxisAlignment: CrossAxisAlignment.start,
                             children: [
                               ProgressBarWidget(
+                                totalSteps:
+                                    controller
+                                            .getHealthProfileData
+                                            .value
+                                            .cityAdded ==
+                                        false
+                                    ? 3
+                                    : 2,
                                 stepIndex: 0,
                                 quetionText: '1',
                                 titleText: 'Your Health Profile',
@@ -242,9 +251,16 @@ class _HealthProfileScreenState extends State<UserHealthProfileInfoScreen> {
                               Obx(
                                 () => TextFormField(
                                   controller: TextEditingController(
-                                    text: controller.isHeightSelected.value
-                                        ? controller.selectedHeight.value
-                                        : '',
+                                    text:
+                                        // (controller.selectedFeet.value !=
+                                        //         null &&
+                                        //     controller.selectedInch.value !=
+                                        //         null)
+                                        // ?
+                                         '${controller.selectedFeet.value} ft ${controller.selectedInch.value} inches'
+                                        // : controller.isHeightSelected.value
+                                        // ? controller.selectedHeight.value
+                                        // : '',
                                   ),
                                   readOnly: true,
                                   style: StyleUtility.ts14white400SoroFBF8FF
@@ -294,16 +310,17 @@ class _HealthProfileScreenState extends State<UserHealthProfileInfoScreen> {
                                   ),
                                 ),
                               ),
+                           
                               SizedBox(height: 130.h),
                               CustomButton(
                                 buttonText: "Next",
                                 height: 44.h,
                                 onTap: () {
-                                  // if (controller.formKey.currentState == null ||
-                                  //     !controller.formKey.currentState!
-                                  //         .validate()) {
-                                  //   return;
-                                  // } else {
+                                  if (controller.formKey.currentState == null ||
+                                      !controller.formKey.currentState!
+                                          .validate()) {
+                                    return;
+                                  } else {
                                     final String weightText = controller
                                         .weightController
                                         .text
@@ -329,7 +346,7 @@ class _HealthProfileScreenState extends State<UserHealthProfileInfoScreen> {
                                     }
 
                                     Routes.fitnessGoalHealthProfileScreen();
-                                  // }
+                                  }
                                 },
                               ),
                             ],

@@ -355,29 +355,7 @@ class UpdateHealthProfileController extends GetxController {
     return true;
   }
 
-  // Map<String, dynamic> getOriginalHealthData() {
-  //   return {
-  //     "gender": getHealthProfileData.value.gender,
-  //     "dob": getHealthProfileData.value.dob?.trim() ?? '',
-  //     "weight": getHealthProfileData.value.weight ?? '',
-  //     "weight_unit": getHealthProfileData.value.weightUnit,
-  //     "height_feet": getHealthProfileData.value.heightFeet,
-  //     "height_inches": getHealthProfileData.value.heightInches,
-  //     "fitness_goal": getHealthProfileData.value.fitnessGoal,
-  //     "fitness_level": getHealthProfileData.value.fitnessLevel,
-  //     "profession": getHealthProfileData.value.profession,
-  //   };
-  // }
-
-  // Map<String, dynamic> normalize(Map<String, dynamic> data) {
-  //   return data.map((key, value) {
-  //     if (value == null || value.toString().trim().isEmpty) {
-  //       return MapEntry(key, null);
-  //     }
-  //     return MapEntry(key, value.toString().trim());
-  //   });
-  // }
-
+ 
   Future<void> sendAllData() async {
     isButtonLoading.value = true;
 
