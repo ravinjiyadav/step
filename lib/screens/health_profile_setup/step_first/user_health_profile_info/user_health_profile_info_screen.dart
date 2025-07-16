@@ -130,9 +130,9 @@ class _HealthProfileScreenState extends State<UserHealthProfileInfoScreen> {
                                             .getHealthProfileData
                                             .value
                                             .cityAdded ==
-                                        false
-                                    ? 3
-                                    : 2,
+                                        true
+                                    ? 2
+                                    : 3,
                                 stepIndex: 0,
                                 quetionText: '1',
                                 titleText: 'Your Health Profile',
