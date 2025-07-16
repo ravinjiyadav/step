@@ -1,6 +1,5 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
-//import 'package:qr_code_scanner/qr_code_scanner.dart';
 import 'package:step_app/logger/app_logger.dart';
 import 'package:step_app/models/country_state_city_model.dart';
 import 'package:step_app/networking/common_show_dialogs.dart';
@@ -8,7 +7,6 @@ import 'package:step_app/networking/api_service.dart';
 import 'package:step_app/routes/route_name.dart';
 import 'package:step_app/screens/auth/signup/controller/signup_email_controller.dart';
 import 'package:step_app/screens/auth/signup/controller/signup_mobile_controller.dart';
-import 'package:step_app/screens/drawer_menu/edit_profile/country_state_city/country_state_city_controller.dart';
 import 'package:step_app/utilities/app_notifier.dart';
 import 'package:step_app/utilities/const_funtions.dart';
 

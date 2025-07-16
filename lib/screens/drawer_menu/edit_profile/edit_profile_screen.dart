@@ -4,7 +4,6 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
 import 'package:reown_appkit/reown_appkit.dart';
 import 'package:step_app/logger/app_logger.dart';
-import 'package:step_app/screens/drawer_menu/edit_profile/country_state_city/country_state_city_controller.dart';
 import 'package:step_app/screens/drawer_menu/edit_profile/country_state_city/country_state_city_screen.dart';
 import 'package:step_app/screens/drawer_menu/edit_profile/edit_profile_controller.dart';
 import 'package:step_app/screens/drawer_menu/edit_profile/edit_profile_widget.dart';
@@ -212,13 +211,17 @@ class _EditProfileScreenState extends State<EditProfileScreen> {
                                                     validators: validateState,
                                                     onTapTextField: () async {
                                                       if (controller
-                                                              .userProfileData
-                                                              .value
-                                                              .countryId ==
-                                                          0 || controller
-                                                              .userProfileData
-                                                              .value
-                                                              .countryId == null) {
+                                                                  .userProfileData
+                                                                  .value
+                                                                  .countryId
+                                                                  .toInt() ==
+                                                              0 ||
+                                                          controller
+                                                                  .userProfileData
+                                                                  .value
+                                                                  .countryId
+                                                                  .toInt() ==
+                                                              null) {
                                                         AppNotifier.showErrorSnackBar(
                                                           message:
                                                               "Please select country first.",
@@ -283,10 +286,17 @@ class _EditProfileScreenState extends State<EditProfileScreen> {
                                                     validators: validateCity,
                                                     onTapTextField: () async {
                                                       if (controller
-                                                              .userProfileData
-                                                              .value
-                                                              .stateId ==
-                                                          0) {
+                                                                  .userProfileData
+                                                                  .value
+                                                                  .stateId
+                                                                  .toInt() ==
+                                                              0 ||
+                                                          controller
+                                                                  .userProfileData
+                                                                  .value
+                                                                  .stateId
+                                                                  .toInt() ==
+                                                              null) {
                                                         AppNotifier.showErrorSnackBar(
                                                           message:
                                                               "Please select state first.",
@@ -475,7 +485,6 @@ class _EditProfileScreenState extends State<EditProfileScreen> {
                                                   ),
                                             sizedboxheight(17.h),
                                             countryNameField(controller),
-
                                             sizedboxheight(10),
                                             controller
                                                     .userProfileData
@@ -535,6 +544,5 @@ class _EditProfileScreenState extends State<EditProfileScreen> {
     controller.selectCityId.value = 0;
     controller.selectCountryId.value = 0;
     controller.selectStateId.value = 0;
-  
   }
 }
