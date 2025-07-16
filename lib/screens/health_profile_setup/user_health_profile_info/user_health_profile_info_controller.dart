@@ -66,8 +66,6 @@ class UserHealthProfileInfoController extends GetxController {
     AppLogger.logD("Selected Inch: ${selectedInch.value}");
   }
 
-  
-
   final TextEditingController dobController = TextEditingController();
   final TextEditingController weightController = TextEditingController();
   final TextEditingController heightController = TextEditingController();
@@ -87,7 +85,6 @@ class UserHealthProfileInfoController extends GetxController {
   Rx<HealthProfileData> getHealthProfileData = HealthProfileData().obs;
 
   Future<void> getHealthProfileDataApi() async {
-    // isLoading.value = true;
     final Map res = await ApiService.getHealthProfileAPi();
     HealthProfileData getHealthProfileData = HealthProfileData();
     if (res["success"]) {
@@ -98,8 +95,6 @@ class UserHealthProfileInfoController extends GetxController {
 
     healthDataIntialize();
     update();
-
-    // isLoading.value = false;
   }
 
   healthDataIntialize() {
@@ -112,8 +107,6 @@ class UserHealthProfileInfoController extends GetxController {
 
   getGenderListApi() async {
     try {
-      // isLoading.value = true;
-
       final Map res = await ApiService.getGenderListApi();
 
       if (res["success"] == true) {
@@ -137,9 +130,7 @@ class UserHealthProfileInfoController extends GetxController {
       }
     } catch (e) {
       AppLogger.logD("Error fetching gender list: $e");
-    } finally {
-      // isLoading.value = false;
-    }
+    } finally {}
   }
 
   //////////////Gender Api /////////////////////////////////////////
@@ -149,7 +140,6 @@ class UserHealthProfileInfoController extends GetxController {
 
   getWeightUnitsAPi() async {
     try {
-      // isLoading.value = true;
 
       final Map res = await ApiService.weightUnitsAPi();
 
@@ -180,7 +170,6 @@ class UserHealthProfileInfoController extends GetxController {
     } catch (e) {
       AppLogger.logD("Error fetching weight units: $e");
     } finally {
-      // isLoading.value = false;
     }
   }
 
