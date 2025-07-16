@@ -60,7 +60,7 @@ class _ProfileInfoCountryScreenState extends State<ProfileInfoCountryScreen> {
                           Expanded(
                             child: Form(
                               key: controller.formKey,
-                              child: CountryStateCityScreen(),
+                              child: CountryStateCityScreen(isEditProfile: false,),
                             ),
                           ),
                           CustomButton(

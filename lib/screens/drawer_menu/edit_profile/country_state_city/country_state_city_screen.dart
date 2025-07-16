@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
 import 'package:reown_appkit/reown_appkit.dart';
+import 'package:step_app/logger/app_logger.dart';
 import 'package:step_app/models/country_state_city_model.dart';
 import 'package:step_app/screens/drawer_menu/edit_profile/country_state_city/country_state_city_controller.dart';
 import 'package:step_app/screens/drawer_menu/edit_profile/edit_profile_controller.dart';
@@ -21,13 +22,15 @@ class CountryStateCityScreen extends StatefulWidget {
 
 class _CountryStateCityScreenState extends State<CountryStateCityScreen> {
   final controller = Get.put(CountryStateCityController());
-  final editProfileController = Get.put(EditProfileController());
 
   @override
   void initState() {
     super.initState();
     controller.getUserCountryList();
+    AppLogger.logD("widget.isEditProfile ${widget.isEditProfile}");
     if (widget.isEditProfile == true) {
+      final editProfileController = Get.put(EditProfileController());
+
       if (editProfileController.userProfileData.value.countryId.toInt() !=
           null) {
         controller.getStateListApi(
@@ -81,7 +84,9 @@ class _CountryStateCityScreenState extends State<CountryStateCityScreen> {
             prefixIcon: Padding(
               padding: EdgeInsets.symmetric(horizontal: 8.w),
               child: Text(
-           controller.countryEmoji.value == null ?'':     controller.countryEmoji.value,
+                controller.countryEmoji.value == null
+                    ? ''
+                    : controller.countryEmoji.value,
                 style: StyleUtility.soraBoldFBF8FFTextStyle.copyWith(
                   fontSize: 18.w,
                 ),

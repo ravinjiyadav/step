@@ -165,14 +165,14 @@ class _LifestyleGoalsScreenScreenState
                                     isLoading: controller.isButtonLoading.value,
                                     height: 44.h,
                                     onTap: () async {
-                                      // if (controller.formKey.currentState ==
-                                      //         null ||
-                                      //     !controller.formKey.currentState!
-                                      //         .validate()) {
-                                      //   return;
-                                      // } else {
+                                      if (controller.formKey.currentState ==
+                                              null ||
+                                          !controller.formKey.currentState!
+                                              .validate()) {
+                                        return;
+                                      } else {
                                       await controller.sendAllData();
-                                      // }
+                                      }
                                     },
                                   ),
                                 ],

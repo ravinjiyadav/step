@@ -47,7 +47,7 @@ class _SignUpScreenState extends State<SignUpScreen> {
   @override
   void initState() {
     super.initState();
-    countryStateCityController.getUserCountryList();
+    // countryStateCityController.getUserCountryList();
 
     bool isMobileSkip = Get.arguments?["isMobileSkip"] ?? false;
     AppLogger.logD("isMobileSkip $isMobileSkip");
@@ -164,7 +164,7 @@ class _SignUpScreenState extends State<SignUpScreen> {
                               },
                             ),
                             sizedboxheight(12.h),
-                            CountryStateCityScreen(),
+                            CountryStateCityScreen(isEditProfile: false,),
                             Column(
                               crossAxisAlignment: CrossAxisAlignment.start,
                               children: [
