@@ -9,6 +9,7 @@ class DashboardController extends GetxController {
 
   Rx<DashboardProfilePercentModel> percentModel =
       DashboardProfilePercentModel().obs;
+
   Future<void> getProfilePercent() async {
     final Map res = await ApiService.profilePercentAPi();
 
@@ -23,10 +24,10 @@ class DashboardController extends GetxController {
             "as double: ${(percentModel.value.healthProfilePercentage ?? 0) / 100} ",
       );
 
-    //  if(percentModel.value.isShow == true || percentModel.value.isCityId == null){
-    //  if(percentModel.value.isShow == true ){
-     //   Routes.stayHealthyHealthProfileScreen();
-      //}
+      if (percentModel.value.isShow == true ||
+          percentModel.value.isCityId == null) {
+        Routes.stayHealthyHealthProfileScreen();
+      }
 
       update();
     } else {
