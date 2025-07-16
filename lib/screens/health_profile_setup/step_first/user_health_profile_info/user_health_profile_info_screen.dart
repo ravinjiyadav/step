@@ -4,7 +4,7 @@ import 'package:flutter/services.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
 import 'package:step_app/routes/app_routes.dart';
-import 'package:step_app/screens/health_profile_setup/user_health_profile_info/user_health_profile_info_controller.dart';
+import 'package:step_app/screens/health_profile_setup/step_first/user_health_profile_info/user_health_profile_info_controller.dart';
 import 'package:step_app/screens/health_profile_setup/widgets/progress_bar_widget.dart';
 import 'package:step_app/utilities/pop_up/show_pop_common.dart';
 import 'package:step_app/utilities/app_notifier.dart';

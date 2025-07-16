@@ -75,13 +75,9 @@ class EditProfileController extends GetxController {
     cityController.text = userProfileData.value.cityName;
     countryEmoji.value = userProfileData.value.emoji;
 
-
-
-     selectCountryId.value = userProfileData.value.countryId;
-     selectStateId.value =  userProfileData.value.stateId;
+    selectCountryId.value = userProfileData.value.countryId;
+    selectStateId.value = userProfileData.value.stateId;
     selectCityId.value = userProfileData.value.cityId;
-
-
 
     print("Initialized country code: ${countryCode.value}");
 
@@ -218,7 +214,6 @@ class EditProfileController extends GetxController {
 
     getOtpLoading.value = false;
   }
-
 
   RxString countryEmoji = ''.obs;
 

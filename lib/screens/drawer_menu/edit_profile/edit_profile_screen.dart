@@ -38,12 +38,8 @@ class _EditProfileScreenState extends State<EditProfileScreen> {
     controller.getUserProfileDataApi();
     controller.getUserCountryList();
     if (controller.userProfileData.value.countryId != 0) {
-      controller.getStateListApi(
-        controller.userProfileData.value.countryId,
-      );
-      controller.getCityListApi(
-        controller.userProfileData.value.stateId,
-      );
+      controller.getStateListApi(controller.userProfileData.value.countryId);
+      controller.getCityListApi(controller.userProfileData.value.stateId);
     }
     AppLogger.logD("Image path is ${controller.selectImagePath.value}");
   }
@@ -142,18 +138,35 @@ class _EditProfileScreenState extends State<EditProfileScreen> {
                                                           );
 
                                                       if (selected != null) {
-                                                        controller.selectCountryId.value =
+                                                        controller
+                                                                .selectCountryId
+                                                                .value =
                                                             selected.id ?? 0;
 
-                                                        AppLogger.logD("id is ${controller.selectCountryId.value}");
+                                                        AppLogger.logD(
+                                                          "id is ${controller.selectCountryId.value}",
+                                                        );
 
+                                                        controller
+                                                                .countryEmoji
+                                                                .value =
+                                                            selected.emoji ??
+                                                            '';
+                                                        controller
+                                                                .countryController
+                                                                .text =
+                                                            selected.name ?? '';
 
-                                                        controller.countryEmoji.value = selected.emoji ?? '';
-                                                        controller.countryController.text = selected.name ?? '';
-
-                                                        controller.getStateListApi(selected.id,);
-                                                        controller.stateController.clear();
-                                                        controller.cityController.clear();
+                                                        controller
+                                                            .getStateListApi(
+                                                              selected.id,
+                                                            );
+                                                        controller
+                                                            .stateController
+                                                            .clear();
+                                                        controller
+                                                            .cityController
+                                                            .clear();
                                                       }
                                                     },
                                                     controller: controller
@@ -164,21 +177,36 @@ class _EditProfileScreenState extends State<EditProfileScreen> {
                                                         Icons.arrow_drop_down,
                                                     suffixIconColor:
                                                         Colors.white,
-                                                    prefixIcon: Padding(
-                                                      padding:
-                                                          EdgeInsets.symmetric(
-                                                            horizontal: 8.w,
-                                                          ),
-                                                      child: Text(controller
+                                                    prefixIcon:
+                                                        controller
+                                                            .countryEmoji
+                                                            .value
+                                                            .isNotEmpty
+                                                        ? Padding(
+                                                            padding:
+                                                                EdgeInsets.symmetric(
+                                                                  horizontal:
+                                                                      8.w,
+                                                                ),
+                                                            child: Text(
+                                                              controller
                                                                   .countryEmoji
                                                                   .value,
-                                                        style: StyleUtility
-                                                            .soraBoldFBF8FFTextStyle
-                                                            .copyWith(
-                                                              fontSize: 18.w,
+                                                              style: StyleUtility
+                                                                  .soraBoldFBF8FFTextStyle
+                                                                  .copyWith(
+                                                                    fontSize:
+                                                                        18.w,
+                                                                  ),
                                                             ),
-                                                      ),
-                                                    ),
+                                                          )
+                                                        : Container(
+                                                            child: Icon(
+                                                              Icons.flag,
+                                                              color: ColorUtility
+                                                                  .colorFFFFF,
+                                                            ),
+                                                          ),
                                                   ),
 
                                                   SizedBox(height: 17.h),
@@ -192,8 +220,13 @@ class _EditProfileScreenState extends State<EditProfileScreen> {
                                                     title: "State",
                                                     validators: validateState,
                                                     onTapTextField: () async {
-                                                      AppLogger.logD("Value is ${controller.selectCountryId.value}");
-                                                      if (controller.selectCountryId.value == 0) {
+                                                      AppLogger.logD(
+                                                        "Value is ${controller.selectCountryId.value}",
+                                                      );
+                                                      if (controller
+                                                              .selectCountryId
+                                                              .value ==
+                                                          0) {
                                                         AppNotifier.showErrorSnackBar(
                                                           message:
                                                               "Please select country first.",
@@ -217,8 +250,10 @@ class _EditProfileScreenState extends State<EditProfileScreen> {
                                                             );
 
                                                         if (selected != null) {
-                                                          controller.selectStateId
-                                                                  .value = selected.id ?? 0;
+                                                          controller
+                                                                  .selectStateId
+                                                                  .value =
+                                                              selected.id ?? 0;
                                                           controller
                                                                   .stateController
                                                                   .text =
@@ -255,7 +290,10 @@ class _EditProfileScreenState extends State<EditProfileScreen> {
                                                     title: "City",
                                                     validators: validateCity,
                                                     onTapTextField: () async {
-                                                      if (controller.selectStateId.value == 0) {
+                                                      if (controller
+                                                              .selectStateId
+                                                              .value ==
+                                                          0) {
                                                         AppNotifier.showErrorSnackBar(
                                                           message:
                                                               "Please select state first.",

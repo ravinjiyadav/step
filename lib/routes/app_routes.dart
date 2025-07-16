@@ -77,10 +77,10 @@ import 'package:step_app/screens/drawer_menu/wallet/screens/transfer/transfer_sc
 import 'package:step_app/screens/drawer_menu/wallet/vesting_transfer_amount/vesting_amount_transfer_screen.dart';
 import 'package:step_app/screens/drawer_menu/withdraw/withdraw_screen.dart';
 import 'package:step_app/screens/enums/wallet_withdrawal_type.dart';
-import 'package:step_app/screens/health_profile_setup/life_style_goal/life_style_goal_screen.dart';
-import 'package:step_app/screens/health_profile_setup/profile_info_with_country/profile_info_country_screen.dart';
-import 'package:step_app/screens/health_profile_setup/user_health_profile_info/user_health_profile_info_screen.dart';
-import 'package:step_app/screens/health_profile_setup/stay_healthy_screen/stay_healthy_health_profile_screen.dart';
+import 'package:step_app/screens/health_profile_setup/step_second/life_style_goal_screen.dart';
+import 'package:step_app/screens/health_profile_setup/step_third/profile_info_country_screen.dart';
+import 'package:step_app/screens/health_profile_setup/step_first/user_health_profile_info/user_health_profile_info_screen.dart';
+import 'package:step_app/screens/health_profile_setup/step_first/stay_healthy_screen/stay_healthy_health_profile_screen.dart';
 import 'package:step_app/screens/set_reminder_module/edit_reminder/edit_reminder_screen.dart';
 import 'package:step_app/screens/set_reminder_module/new_reminder/new_reminder_screen.dart';
 import 'package:step_app/screens/set_reminder_module/reminder_inner_page/reminder_inner_screen.dart';

@@ -3,7 +3,7 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
 import 'package:step_app/logger/app_logger.dart';
 import 'package:step_app/screens/drawer_menu/edit_profile/country_state_city/country_state_city_screen.dart';
-import 'package:step_app/screens/health_profile_setup/profile_info_with_country/profile_info_country_controller.dart';
+import 'package:step_app/screens/health_profile_setup/step_third/profile_info_country_controller.dart';
 import 'package:step_app/screens/health_profile_setup/widgets/progress_bar_widget.dart';
 import 'package:step_app/utilities/app_notifier.dart';
 import 'package:step_app/utilities/const_funtions.dart';
