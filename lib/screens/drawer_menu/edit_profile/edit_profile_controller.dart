@@ -5,10 +5,10 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:path/path.dart';
 import 'package:step_app/logger/app_logger.dart';
+import 'package:step_app/models/country_state_city_model.dart';
 import 'package:step_app/models/user_profile_model.dart';
 import 'package:step_app/networking/api_service.dart';
 import 'package:step_app/routes/app_routes.dart';
-import 'package:step_app/screens/drawer_menu/edit_profile/country_state_city/country_state_city_controller.dart';
 import 'package:step_app/user_controller/user_controller.dart';
 import 'package:step_app/utilities/app_notifier.dart';
 import 'package:step_app/utilities/const_funtions.dart';
@@ -29,7 +29,7 @@ class EditProfileController extends GetxController {
     getUserProfileDataApi();
   }
 
-  final CountryStateCityController countryStateCityController = Get.find();
+  // final CountryStateCityController countryStateCityController = Get.find();
   final GlobalKey<FormState> formKey = GlobalKey();
   final GlobalKey<FormState> profileSetUpformKey = GlobalKey();
 
@@ -70,12 +70,10 @@ class EditProfileController extends GetxController {
     countryName.text = userProfileData.value.countryName;
     mobileNumber.text = userProfileData.value.mobileNumber;
     countryCode.value = userProfileData.value.countryCode;
-    countryStateCityController.countryController.text =
-        userProfileData.value.country;
-    countryStateCityController.stateController.text =
-        userProfileData.value.stateName;
-    countryStateCityController.cityController.text =
-        userProfileData.value.cityName;
+    countryController.text = userProfileData.value.country;
+    stateController.text = userProfileData.value.stateName;
+    cityController.text = userProfileData.value.cityName;
+    countryEmoji.value = userProfileData.value.emoji;
     print("Initialized country code: ${countryCode.value}");
 
     if (countryCode.value == "") {
@@ -137,10 +135,9 @@ class EditProfileController extends GetxController {
       "user_id": userController.userData.value.userId,
       "first_name": firstNameController.text.trim(),
       "last_name": lastNameController.text.trim(),
-      // "bio": bioController.text.trim(),
       "profile_pic": multipartFileProfilePic ?? "",
       "old_profile_pic": userProfileData.value.profilePicName,
-      "city_id": countryStateCityController.selectCityId.value,
+      "city_id": selectCityId.value,
       "whichquerytorun": emailController.text == userProfileData.value.email
           ? "updateuser_without_email"
           : "updateuser_with_email",
@@ -211,6 +208,78 @@ class EditProfileController extends GetxController {
     }
 
     getOtpLoading.value = false;
+  }
+
+  RxInt countryIdforcheck = 0.obs;
+  RxInt stateIdforcheck = 0.obs;
+  RxString countryEmoji = ''.obs;
+
+  final GlobalKey countryGlobalKey = GlobalKey();
+  final GlobalKey stateGlobalKey = GlobalKey();
+  final GlobalKey cityGlobalKey = GlobalKey();
+
+  final TextEditingController countryController = TextEditingController();
+  final TextEditingController stateController = TextEditingController();
+  final TextEditingController cityController = TextEditingController();
+
+  RxList<CountryModelDataList> countryList = <CountryModelDataList>[].obs;
+  RxList<CountryModelDataList> stateList = <CountryModelDataList>[].obs;
+  RxList<CountryModelDataList> cityList = <CountryModelDataList>[].obs;
+
+  RxInt selectCityId = 0.obs;
+  RxInt selectCountryId = 0.obs;
+  RxInt selectStateId = 0.obs;
+
+  Future<void> getUserCountryList() async {
+    final Map res = await ApiService.getUserCountryList();
+
+    List<CountryModelDataList> countryList = <CountryModelDataList>[];
+
+    if (res["success"]) {
+      final List data = res["data"] ?? [];
+
+      for (Map d in data) {
+        countryList.add(CountryModelDataList.fromJson(d));
+      }
+    }
+
+    this.countryList.assignAll(countryList);
+  }
+
+  Future<void> getStateListApi(id) async {
+    try {
+      final Map res = await ApiService.getuserStateList(id);
+
+      List<CountryModelDataList> stateList = <CountryModelDataList>[];
+
+      if (res["success"]) {
+        final List data = res["data"] ?? [];
+
+        for (Map d in data) {
+          stateList.add(CountryModelDataList.fromJson(d));
+        }
+      }
+
+      this.stateList.assignAll(stateList);
+    } catch (e) {
+      AppLogger.logD("e $e");
+    }
+  }
+
+  Future<void> getCityListApi(id) async {
+    final Map res = await ApiService.getCityList(id);
+
+    List<CountryModelDataList> cityList = <CountryModelDataList>[];
+
+    if (res["success"]) {
+      final List data = res["data"] ?? [];
+
+      for (Map d in data) {
+        cityList.add(CountryModelDataList.fromJson(d));
+      }
+    }
+
+    this.cityList.assignAll(cityList);
   }
 
   Future<void> getOtpPhoneNoBtnClick() async {

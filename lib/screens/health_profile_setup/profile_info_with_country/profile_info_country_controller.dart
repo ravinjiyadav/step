@@ -1,25 +1,89 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:step_app/logger/app_logger.dart';
+import 'package:step_app/models/country_state_city_model.dart';
 import 'package:step_app/networking/api_service.dart';
 import 'package:step_app/networking/common_show_dialogs.dart';
 import 'package:step_app/routes/app_routes.dart';
-import 'package:step_app/screens/drawer_menu/edit_profile/country_state_city/country_state_city_controller.dart';
 import 'package:step_app/utilities/app_notifier.dart';
 
 class ProfileInfoWithCountryController extends GetxController {
   RxBool isLoading = false.obs;
-  // RxInt stepBarCount
-  final countryController = Get.put(CountryStateCityController());
+  // // RxInt stepBarCount
+  // final countryController = Get.put(CountryStateCityController());
 
   final GlobalKey<FormState> formKey = GlobalKey();
+
+  RxString countryEmoji = ''.obs;
+
+  final GlobalKey countryGlobalKey = GlobalKey();
+  final GlobalKey stateGlobalKey = GlobalKey();
+  final GlobalKey cityGlobalKey = GlobalKey();
+
+  final TextEditingController countryController = TextEditingController();
+  final TextEditingController stateController = TextEditingController();
+  final TextEditingController cityController = TextEditingController();
+
+  RxList<CountryModelDataList> countryList = <CountryModelDataList>[].obs;
+  RxList<CountryModelDataList> stateList = <CountryModelDataList>[].obs;
+  RxList<CountryModelDataList> cityList = <CountryModelDataList>[].obs;
+
+  RxInt selectCityId = 0.obs;
+  RxInt selectCountryId = 0.obs;
+  RxInt selectStateId = 0.obs;
+
+  Future<void> getUserCountryList() async {
+    final Map res = await ApiService.getUserCountryList();
+
+    List<CountryModelDataList> countryList = <CountryModelDataList>[];
+
+    if (res["success"]) {
+      final List data = res["data"] ?? [];
+
+      for (Map d in data) {
+        countryList.add(CountryModelDataList.fromJson(d));
+      }
+    }
+
+    this.countryList.assignAll(countryList);
+  }
+
+  Future<void> getStateListApi(id) async {
+    final Map res = await ApiService.getuserStateList(id);
+
+    List<CountryModelDataList> stateList = <CountryModelDataList>[];
+
+    if (res["success"]) {
+      final List data = res["data"] ?? [];
+
+      for (Map d in data) {
+        stateList.add(CountryModelDataList.fromJson(d));
+      }
+    }
+
+    this.stateList.assignAll(stateList);
+  }
+
+  Future<void> getCityListApi(id) async {
+    final Map res = await ApiService.getCityList(id);
+
+    List<CountryModelDataList> cityList = <CountryModelDataList>[];
+
+    if (res["success"]) {
+      final List data = res["data"] ?? [];
+
+      for (Map d in data) {
+        cityList.add(CountryModelDataList.fromJson(d));
+      }
+    }
+
+    this.cityList.assignAll(cityList);
+  }
 
   updateCountryStateCity() async {
     isLoading.value = true;
 
-    final Map<String, dynamic> rawData = {
-      "city_id": countryController.selectCityId.value,
-    };
+    final Map<String, dynamic> rawData = {"city_id": selectCityId.value};
 
     AppLogger.logD('raw data--->$rawData');
 

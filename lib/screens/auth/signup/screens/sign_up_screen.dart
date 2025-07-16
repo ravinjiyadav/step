@@ -7,7 +7,6 @@ import 'package:get/get.dart';
 import 'package:step_app/logger/app_logger.dart';
 import 'package:step_app/routes/app_routes.dart';
 import 'package:step_app/screens/auth/signup/controller/sign_up_controller.dart';
-import 'package:step_app/screens/drawer_menu/edit_profile/country_state_city/country_state_city_controller.dart';
 import 'package:step_app/screens/drawer_menu/edit_profile/country_state_city/country_state_city_screen.dart';
 import 'package:step_app/utilities/app_notifier.dart';
 import 'package:step_app/utilities/app_strings.dart';
@@ -16,6 +15,7 @@ import 'package:step_app/utilities/common_alert_dialog.dart';
 import 'package:step_app/utilities/common_method.dart';
 import 'package:step_app/utilities/const_funtions.dart';
 import 'package:step_app/utilities/image_utility.dart';
+import 'package:step_app/utilities/pop_up/show_pop_common.dart';
 import 'package:step_app/utilities/style_utility.dart';
 import 'package:step_app/utilities/text_size_utility.dart';
 import 'package:step_app/widgets/appbars/common_appbar.dart';
@@ -47,7 +47,7 @@ class _SignUpScreenState extends State<SignUpScreen> {
   @override
   void initState() {
     super.initState();
-    // countryStateCityController.getUserCountryList();
+    controller.getUserCountryList();
 
     bool isMobileSkip = Get.arguments?["isMobileSkip"] ?? false;
     AppLogger.logD("isMobileSkip $isMobileSkip");
@@ -164,7 +164,143 @@ class _SignUpScreenState extends State<SignUpScreen> {
                               },
                             ),
                             sizedboxheight(12.h),
-                            CountryStateCityScreen(isEditProfile: false,),
+                            // CountryStateCityScreen(isEditProfile: false,),
+                            Obx(
+                              () => BlacktextField(
+                                readonly: true,
+                                key: controller.countryGlobalKey,
+                                isEnable: false,
+                                title: "Country",
+                                validators: validateCountry,
+                                onTapTextField: () async {
+                                  final selected =
+                                      await showSelectionDialogCommon(
+                                        context: Get.context!,
+                                        key: controller.countryGlobalKey,
+                                        items: controller.countryList,
+                                        widget: ListViewCommon(
+                                          itemList: controller.countryList,
+                                          isFlag: true,
+                                        ),
+                                      );
+
+                                  if (selected != null) {
+                                    controller.selectCountryId.value =
+                                        selected.id ?? 0;
+                                    controller.countryEmoji.value =
+                                        selected.emoji ?? '';
+                                    controller.countryController.text =
+                                        selected.name ?? '';
+                                    controller.getStateListApi(selected.id);
+                                    controller.stateController.clear();
+                                    controller.cityController.clear();
+                                  }
+                                },
+                                controller: controller.countryController,
+                                hintText: "Select Country",
+                                suffixIconSow: true,
+                                suffixIcon: Icons.arrow_drop_down,
+                                suffixIconColor: Colors.white,
+                                prefixIcon: Padding(
+                                  padding: EdgeInsets.symmetric(
+                                    horizontal: 8.w,
+                                  ),
+                                  child: Text(
+                                    controller.countryEmoji.value == null
+                                        ? ''
+                                        : controller.countryEmoji.value,
+                                    style: StyleUtility.soraBoldFBF8FFTextStyle
+                                        .copyWith(fontSize: 18.w),
+                                  ),
+                                ),
+                              ),
+                            ),
+
+                            SizedBox(height: 17.h),
+
+                            // State Selection
+                            BlacktextField(
+                              readonly: true,
+                              key: controller.stateGlobalKey,
+                              isEnable: false,
+                              title: "State",
+                              validators: validateState,
+                              onTapTextField: () async {
+                                if (controller.selectCountryId.value == 0) {
+                                  AppNotifier.showErrorSnackBar(
+                                    message: "Please select country first.",
+                                  );
+                                  return;
+                                } else {
+                                  final selected =
+                                      await showSelectionDialogCommon(
+                                        context: Get.context!,
+                                        key: controller.stateGlobalKey,
+                                        items: controller.stateList,
+                                        widget: ListViewCommon(
+                                          itemList: controller.stateList,
+                                          isFlag: false,
+                                        ),
+                                      );
+                                  if (selected != null) {
+                                    controller.selectStateId.value =
+                                        selected.id ?? 0;
+                                    controller.stateController.text =
+                                        selected.name ?? '';
+                                    controller.getCityListApi(selected.id);
+                                    controller.cityController.clear();
+                                  }
+                                }
+                              },
+                              controller: controller.stateController,
+                              hintText: "Select State",
+                              suffixIconSow: true,
+                              suffixIcon: Icons.arrow_drop_down,
+                              suffixIconColor: Colors.white,
+                            ),
+
+                            SizedBox(height: 17.h),
+
+                            // City Selection
+                            BlacktextField(
+                              readonly: true,
+                              key: controller.cityGlobalKey,
+                              isEnable: false,
+                              title: "City",
+                              validators: validateCity,
+                              onTapTextField: () async {
+                                if (controller.selectStateId.value == 0) {
+                                  AppNotifier.showErrorSnackBar(
+                                    message: "Please select state first.",
+                                  );
+                                  return;
+                                } else {
+                                  final selected =
+                                      await showSelectionDialogCommon(
+                                        context: Get.context!,
+                                        key: controller.cityGlobalKey,
+                                        items: controller.cityList,
+                                        widget: ListViewCommon(
+                                          itemList: controller.cityList,
+                                          isFlag: false,
+                                        ),
+                                      );
+                                  if (selected != null) {
+                                    controller.selectCityId.value =
+                                        selected.id ?? 0;
+                                    controller.cityController.text =
+                                        selected.name ?? '';
+                                    AppLogger.logD("cityID ${selected.id}");
+                                  }
+                                }
+                              },
+                              controller: controller.cityController,
+                              hintText: "Select City",
+                              suffixIconSow: true,
+                              suffixIcon: Icons.arrow_drop_down,
+                              suffixIconColor: Colors.white,
+                            ),
+                            sizedboxheight(12.h),
                             Column(
                               crossAxisAlignment: CrossAxisAlignment.start,
                               children: [

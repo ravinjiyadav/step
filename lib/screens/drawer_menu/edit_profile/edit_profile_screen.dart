@@ -2,6 +2,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
+import 'package:reown_appkit/reown_appkit.dart';
 import 'package:step_app/logger/app_logger.dart';
 import 'package:step_app/screens/drawer_menu/edit_profile/country_state_city/country_state_city_controller.dart';
 import 'package:step_app/screens/drawer_menu/edit_profile/country_state_city/country_state_city_screen.dart';
@@ -13,11 +14,14 @@ import 'package:step_app/utilities/app_strings.dart';
 import 'package:step_app/utilities/color_utility.dart';
 import 'package:step_app/utilities/common_method.dart';
 import 'package:step_app/utilities/const_funtions.dart';
+import 'package:step_app/utilities/pop_up/show_pop_common.dart';
 import 'package:step_app/utilities/style_utility.dart';
 import 'package:step_app/utilities/text_size_utility.dart';
 import 'package:step_app/widgets/appbars/common_appbar.dart';
 import 'package:step_app/widgets/buttons/custom_button.dart';
 import 'package:step_app/widgets/no_data_found.dart';
+import 'package:step_app/widgets/textfield/blacktextfield.dart';
+import 'package:step_app/widgets/textfield/validations_field.dart';
 
 class EditProfileScreen extends StatefulWidget {
   const EditProfileScreen({super.key});
@@ -28,14 +32,20 @@ class EditProfileScreen extends StatefulWidget {
 
 class _EditProfileScreenState extends State<EditProfileScreen> {
   final EditProfileController controller = Get.find();
-  final CountryStateCityController countryStateCityController = Get.put(
-    CountryStateCityController(),
-  );
 
   @override
   void initState() {
     super.initState();
     controller.getUserProfileDataApi();
+    controller.getUserCountryList();
+    if (controller.userProfileData.value.countryId.toInt() != null) {
+      controller.getStateListApi(
+        controller.userProfileData.value.countryId.toInt(),
+      );
+      controller.getCityListApi(
+        controller.userProfileData.value.stateId.toInt(),
+      );
+    }
     AppLogger.logD("Image path is ${controller.selectImagePath.value}");
   }
 
@@ -105,7 +115,228 @@ class _EditProfileScreenState extends State<EditProfileScreen> {
                                             ),
                                             sizedboxheight(17.h),
 
-                                            CountryStateCityScreen(isEditProfile: true,),
+                                            Obx(
+                                              () => Column(
+                                                children: [
+                                                  // Country Selection
+                                                  BlacktextField(
+                                                    readonly: true,
+                                                    key: controller
+                                                        .countryGlobalKey,
+                                                    isEnable: false,
+                                                    title: "Country",
+                                                    validators: validateCountry,
+                                                    onTapTextField: () async {
+                                                      final selected =
+                                                          await showSelectionDialogCommon(
+                                                            context:
+                                                                Get.context!,
+                                                            key: controller
+                                                                .countryGlobalKey,
+                                                            items: controller
+                                                                .countryList,
+                                                            widget: ListViewCommon(
+                                                              itemList: controller
+                                                                  .countryList,
+                                                              isFlag: true,
+                                                            ),
+                                                          );
+
+                                                      if (selected != null) {
+                                                        controller
+                                                                .selectCountryId
+                                                                .value =
+                                                            selected.id ?? 0;
+                                                        controller
+                                                                .countryEmoji
+                                                                .value =
+                                                            selected.emoji ??
+                                                            '';
+                                                        controller
+                                                                .countryController
+                                                                .text =
+                                                            selected.name ?? '';
+
+                                                        controller
+                                                            .getStateListApi(
+                                                              selected.id,
+                                                            );
+                                                        controller
+                                                            .stateController
+                                                            .clear();
+                                                        controller
+                                                            .cityController
+                                                            .clear();
+                                                      }
+                                                    },
+                                                    controller: controller
+                                                        .countryController,
+                                                    hintText: "Select Country",
+                                                    suffixIconSow: true,
+                                                    suffixIcon:
+                                                        Icons.arrow_drop_down,
+                                                    suffixIconColor:
+                                                        Colors.white,
+                                                    prefixIcon: Padding(
+                                                      padding:
+                                                          EdgeInsets.symmetric(
+                                                            horizontal: 8.w,
+                                                          ),
+                                                      child: Text(
+                                                        controller
+                                                                    .countryEmoji
+                                                                    .value ==
+                                                                null
+                                                            ? ''
+                                                            : controller
+                                                                  .countryEmoji
+                                                                  .value,
+                                                        style: StyleUtility
+                                                            .soraBoldFBF8FFTextStyle
+                                                            .copyWith(
+                                                              fontSize: 18.w,
+                                                            ),
+                                                      ),
+                                                    ),
+                                                  ),
+
+                                                  SizedBox(height: 17.h),
+
+                                                  // State Selection
+                                                  BlacktextField(
+                                                    readonly: true,
+                                                    key: controller
+                                                        .stateGlobalKey,
+                                                    isEnable: false,
+                                                    title: "State",
+                                                    validators: validateState,
+                                                    onTapTextField: () async {
+                                                      if (controller
+                                                              .userProfileData
+                                                              .value
+                                                              .countryId ==
+                                                          0 || controller
+                                                              .userProfileData
+                                                              .value
+                                                              .countryId == null) {
+                                                        AppNotifier.showErrorSnackBar(
+                                                          message:
+                                                              "Please select country first.",
+                                                        );
+                                                        return;
+                                                      } else {
+                                                        final selected =
+                                                            await showSelectionDialogCommon(
+                                                              context:
+                                                                  Get.context!,
+                                                              key: controller
+                                                                  .stateGlobalKey,
+                                                              items: controller
+                                                                  .stateList,
+                                                              widget: ListViewCommon(
+                                                                itemList:
+                                                                    controller
+                                                                        .stateList,
+                                                                isFlag: false,
+                                                              ),
+                                                            );
+
+                                                        if (selected != null) {
+                                                          controller
+                                                                  .selectStateId
+                                                                  .value =
+                                                              selected.id ?? 0;
+                                                          controller
+                                                                  .stateController
+                                                                  .text =
+                                                              selected.name ??
+                                                              '';
+                                                          controller
+                                                              .getCityListApi(
+                                                                selected.id,
+                                                              );
+                                                          controller
+                                                              .cityController
+                                                              .clear();
+                                                        }
+                                                      }
+                                                    },
+                                                    controller: controller
+                                                        .stateController,
+                                                    hintText: "Select State",
+                                                    suffixIconSow: true,
+                                                    suffixIcon:
+                                                        Icons.arrow_drop_down,
+                                                    suffixIconColor:
+                                                        Colors.white,
+                                                  ),
+
+                                                  SizedBox(height: 17.h),
+
+                                                  // City Selection
+                                                  BlacktextField(
+                                                    readonly: true,
+                                                    key: controller
+                                                        .cityGlobalKey,
+                                                    isEnable: false,
+                                                    title: "City",
+                                                    validators: validateCity,
+                                                    onTapTextField: () async {
+                                                      if (controller
+                                                              .userProfileData
+                                                              .value
+                                                              .stateId ==
+                                                          0) {
+                                                        AppNotifier.showErrorSnackBar(
+                                                          message:
+                                                              "Please select state first.",
+                                                        );
+                                                        return;
+                                                      } else {
+                                                        final selected =
+                                                            await showSelectionDialogCommon(
+                                                              context:
+                                                                  Get.context!,
+                                                              key: controller
+                                                                  .cityGlobalKey,
+                                                              items: controller
+                                                                  .cityList,
+                                                              widget: ListViewCommon(
+                                                                itemList:
+                                                                    controller
+                                                                        .cityList,
+                                                                isFlag: false,
+                                                              ),
+                                                            );
+
+                                                        if (selected != null) {
+                                                          controller
+                                                                  .selectCityId
+                                                                  .value =
+                                                              selected.id ?? 0;
+                                                          controller
+                                                                  .cityController
+                                                                  .text =
+                                                              selected.name ??
+                                                              '';
+                                                        }
+                                                      }
+                                                    },
+                                                    controller: controller
+                                                        .cityController,
+                                                    hintText: "Select City",
+                                                    suffixIconSow: true,
+                                                    suffixIcon:
+                                                        Icons.arrow_drop_down,
+                                                    suffixIconColor:
+                                                        Colors.white,
+                                                  ),
+
+                                                  SizedBox(height: 17.h),
+                                                ],
+                                              ),
+                                            ),
+
                                             Form(
                                               key: controller.emailFormKey,
                                               child: emailTextFieldEditProfile(
@@ -301,5 +532,9 @@ class _EditProfileScreenState extends State<EditProfileScreen> {
   void dispose() {
     super.dispose();
     controller.selectImagePath.value = "";
+    controller.selectCityId.value = 0;
+    controller.selectCountryId.value = 0;
+    controller.selectStateId.value = 0;
+  
   }
 }

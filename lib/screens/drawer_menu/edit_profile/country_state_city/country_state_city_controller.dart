@@ -1,74 +1,76 @@
-import 'package:flutter/material.dart';
-import 'package:get/get.dart';
-import 'package:step_app/models/country_state_city_model.dart';
-import 'package:step_app/networking/api_service.dart';
+// import 'package:flutter/material.dart';
+// import 'package:get/get.dart';
+// import 'package:step_app/models/country_state_city_model.dart';
+// import 'package:step_app/networking/api_service.dart';
 
-class CountryStateCityController extends GetxController {
-  final GlobalKey countryGlobalKey = GlobalKey();
-  final GlobalKey stateGlobalKey = GlobalKey();
-  final GlobalKey cityGlobalKey = GlobalKey();
+// class CountryStateCityController extends GetxController {
+//   RxInt countryIdforcheck = 0.obs;
+//   RxInt stateIdforcheck = 0.obs;
+//    RxString countryEmoji = ''.obs;
 
-  RxString countryEmoji = ''.obs;
-  RxInt countryIdforcheck = 0.obs;
-  RxInt stateIdforcheck = 0.obs;
+//   final GlobalKey countryGlobalKey = GlobalKey();
+//   final GlobalKey stateGlobalKey = GlobalKey();
+//   final GlobalKey cityGlobalKey = GlobalKey();
 
-  final TextEditingController countryController = TextEditingController();
-  final TextEditingController stateController = TextEditingController();
-  final TextEditingController cityController = TextEditingController();
 
-  RxList<CountryModelDataList> countryList = <CountryModelDataList>[].obs;
-  RxList<CountryModelDataList> stateList = <CountryModelDataList>[].obs;
-  RxList<CountryModelDataList> cityList = <CountryModelDataList>[].obs;
 
-  RxInt selectCityId = 0.obs;
-  RxInt selectCountryId = 0.obs;
-  RxInt selectStateId = 0.obs;
+//   final TextEditingController countryController = TextEditingController();
+//   final TextEditingController stateController = TextEditingController();
+//   final TextEditingController cityController = TextEditingController();
 
-  Future<void> getUserCountryList() async {
-    final Map res = await ApiService.getUserCountryList();
+//   RxList<CountryModelDataList> countryList = <CountryModelDataList>[].obs;
+//   RxList<CountryModelDataList> stateList = <CountryModelDataList>[].obs;
+//   RxList<CountryModelDataList> cityList = <CountryModelDataList>[].obs;
 
-    List<CountryModelDataList> countryList = <CountryModelDataList>[];
+//   RxInt selectCityId = 0.obs;
+//   RxInt selectCountryId = 0.obs;
+//   RxInt selectStateId = 0.obs;
 
-    if (res["success"]) {
-      final List data = res["data"] ?? [];
+//   Future<void> getUserCountryList() async {
+//     final Map res = await ApiService.getUserCountryList();
 
-      for (Map d in data) {
-        countryList.add(CountryModelDataList.fromJson(d));
-      }
-    }
+//     List<CountryModelDataList> countryList = <CountryModelDataList>[];
 
-    this.countryList.assignAll(countryList);
-  }
+//     if (res["success"]) {
+//       final List data = res["data"] ?? [];
 
-  Future<void> getStateListApi(id) async {
-    final Map res = await ApiService.getuserStateList(id);
+//       for (Map d in data) {
+//         countryList.add(CountryModelDataList.fromJson(d));
+//       }
+//     }
 
-    List<CountryModelDataList> stateList = <CountryModelDataList>[];
+//     this.countryList.assignAll(countryList);
+//   }
 
-    if (res["success"]) {
-      final List data = res["data"] ?? [];
+//   Future<void> getStateListApi(id) async {
+//     final Map res = await ApiService.getuserStateList(id);
 
-      for (Map d in data) {
-        stateList.add(CountryModelDataList.fromJson(d));
-      }
-    }
+//     List<CountryModelDataList> stateList = <CountryModelDataList>[];
 
-    this.stateList.assignAll(stateList);
-  }
+//     if (res["success"]) {
+//       final List data = res["data"] ?? [];
 
-  Future<void> getCityListApi(id) async {
-    final Map res = await ApiService.getCityList(id);
+//       for (Map d in data) {
+//         stateList.add(CountryModelDataList.fromJson(d));
+//       }
+//     }
 
-    List<CountryModelDataList> cityList = <CountryModelDataList>[];
+//     this.stateList.assignAll(stateList);
+//   }
 
-    if (res["success"]) {
-      final List data = res["data"] ?? [];
+//   Future<void> getCityListApi(id) async {
+//     final Map res = await ApiService.getCityList(id);
 
-      for (Map d in data) {
-        cityList.add(CountryModelDataList.fromJson(d));
-      }
-    }
+//     List<CountryModelDataList> cityList = <CountryModelDataList>[];
 
-    this.cityList.assignAll(cityList);
-  }
-}
+//     if (res["success"]) {
+//       final List data = res["data"] ?? [];
+
+//       for (Map d in data) {
+//         cityList.add(CountryModelDataList.fromJson(d));
+//       }
+//     }
+
+//     this.cityList.assignAll(cityList);
+//   }
+// }

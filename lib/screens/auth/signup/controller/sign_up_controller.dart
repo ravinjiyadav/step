@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 //import 'package:qr_code_scanner/qr_code_scanner.dart';
 import 'package:step_app/logger/app_logger.dart';
+import 'package:step_app/models/country_state_city_model.dart';
 import 'package:step_app/networking/common_show_dialogs.dart';
 import 'package:step_app/networking/api_service.dart';
 import 'package:step_app/routes/route_name.dart';
@@ -26,7 +27,71 @@ class SignUpController extends GetxController {
 
   final SignupMobileController mobileController = Get.find();
   final SignupEmailController emailController = Get.find();
-  final CountryStateCityController countryStateCityController = Get.find();
+
+  final GlobalKey countryGlobalKey = GlobalKey();
+  final GlobalKey stateGlobalKey = GlobalKey();
+  final GlobalKey cityGlobalKey = GlobalKey();
+
+  final TextEditingController countryController = TextEditingController();
+  final TextEditingController stateController = TextEditingController();
+  final TextEditingController cityController = TextEditingController();
+
+  RxList<CountryModelDataList> countryList = <CountryModelDataList>[].obs;
+  RxList<CountryModelDataList> stateList = <CountryModelDataList>[].obs;
+  RxList<CountryModelDataList> cityList = <CountryModelDataList>[].obs;
+  RxString countryEmoji = ''.obs;
+  RxInt selectCityId = 0.obs;
+  RxInt selectCountryId = 0.obs;
+  RxInt selectStateId = 0.obs;
+
+  Future<void> getUserCountryList() async {
+    final Map res = await ApiService.getUserCountryList();
+
+    List<CountryModelDataList> countryList = <CountryModelDataList>[];
+
+    if (res["success"]) {
+      final List data = res["data"] ?? [];
+
+      for (Map d in data) {
+        countryList.add(CountryModelDataList.fromJson(d));
+      }
+    }
+
+    this.countryList.assignAll(countryList);
+  }
+
+  Future<void> getStateListApi(id) async {
+    final Map res = await ApiService.getuserStateList(id);
+
+    List<CountryModelDataList> stateList = <CountryModelDataList>[];
+
+    if (res["success"]) {
+      final List data = res["data"] ?? [];
+
+      for (Map d in data) {
+        stateList.add(CountryModelDataList.fromJson(d));
+      }
+    }
+
+    this.stateList.assignAll(stateList);
+  }
+
+  Future<void> getCityListApi(id) async {
+    final Map res = await ApiService.getCityList(id);
+
+    List<CountryModelDataList> cityList = <CountryModelDataList>[];
+
+    if (res["success"]) {
+      final List data = res["data"] ?? [];
+
+      for (Map d in data) {
+        cityList.add(CountryModelDataList.fromJson(d));
+      }
+    }
+
+    this.cityList.assignAll(cityList);
+  }
+
   //////////////////Signup Api
   Future<void> signupBtnClick() async {
     bool isMobileSkip = Get.arguments?["isMobileSkip"] ?? false;
@@ -47,7 +112,7 @@ class SignUpController extends GetxController {
       "referralAddress": referralController.text.trim(),
       "password": passwordController.text.trim(),
       "confirmPassword": confirmPasswordController.text.trim(),
-      "city_id": countryStateCityController.selectCityId.value,
+      "city_id": selectCityId.value,
     };
 
     AppLogger.logD('signup raw data==>$rawData');
