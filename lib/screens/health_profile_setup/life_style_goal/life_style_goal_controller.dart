@@ -185,8 +185,8 @@ class LifeStyleGoalController extends GetxController {
         }
       } else {
         AppLogger.logD(res["msg"]);
-        // Routes.profileInfoCountry();
-        // Routes.bottomBarScreen();
+        AppNotifier.showErrorSnackBar(message: res["msg"]);
+
       }
     } catch (e) {
       AppLogger.logD("Error sending data: $e");
