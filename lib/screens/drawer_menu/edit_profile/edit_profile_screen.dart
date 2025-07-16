@@ -36,13 +36,6 @@ class _EditProfileScreenState extends State<EditProfileScreen> {
   void initState() {
     super.initState();
     controller.getUserProfileDataApi();
-    countryStateCityController.getUserCountryList();
-    // countryStateCityController.getStateListApi(
-    //   controller.userProfileData.value.country,
-    // );
-    // countryStateCityController.getCityListApi(
-    //   countryStateCityController.selectStateId.value,
-    // );
     AppLogger.logD("Image path is ${controller.selectImagePath.value}");
   }
 
@@ -112,7 +105,7 @@ class _EditProfileScreenState extends State<EditProfileScreen> {
                                             ),
                                             sizedboxheight(17.h),
 
-                                            CountryStateCityScreen(),
+                                            CountryStateCityScreen(isEditProfile: true,),
                                             Form(
                                               key: controller.emailFormKey,
                                               child: emailTextFieldEditProfile(

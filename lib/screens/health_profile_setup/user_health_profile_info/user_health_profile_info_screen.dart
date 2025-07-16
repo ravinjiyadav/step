@@ -6,7 +6,7 @@ import 'package:get/get.dart';
 import 'package:step_app/routes/app_routes.dart';
 import 'package:step_app/screens/health_profile_setup/user_health_profile_info/user_health_profile_info_controller.dart';
 import 'package:step_app/screens/health_profile_setup/widgets/progress_bar_widget.dart';
-import 'package:step_app/screens/set_reminder_module/new_reminder/widgets/pop_up/show_pop_for_gender.dart';
+import 'package:step_app/utilities/pop_up/show_pop_common.dart';
 import 'package:step_app/utilities/app_notifier.dart';
 import 'package:step_app/utilities/color_utility.dart';
 import 'package:step_app/utilities/style_utility.dart';

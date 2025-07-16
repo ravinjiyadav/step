@@ -8,6 +8,8 @@ class CountryStateCityController extends GetxController {
   final GlobalKey stateGlobalKey = GlobalKey();
   final GlobalKey cityGlobalKey = GlobalKey();
 
+  RxString countryEmoji = ''.obs;
+
   final TextEditingController countryController = TextEditingController();
   final TextEditingController stateController = TextEditingController();
   final TextEditingController cityController = TextEditingController();

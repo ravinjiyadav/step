@@ -4,7 +4,7 @@ import 'package:get/get.dart';
 import 'package:step_app/screens/health_profile_setup/life_style_goal/life_style_goal_controller.dart';
 import 'package:step_app/screens/health_profile_setup/user_health_profile_info/user_health_profile_info_controller.dart';
 import 'package:step_app/screens/health_profile_setup/widgets/progress_bar_widget.dart';
-import 'package:step_app/screens/set_reminder_module/new_reminder/widgets/pop_up/show_pop_for_gender.dart';
+import 'package:step_app/utilities/pop_up/show_pop_common.dart';
 import 'package:step_app/widgets/appbars/common_appbar.dart';
 import 'package:step_app/widgets/buttons/custom_button.dart';
 import 'package:step_app/widgets/footer_gif_widget.dart';
