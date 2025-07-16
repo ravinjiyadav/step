@@ -6,6 +6,7 @@ import 'package:step_app/logger/app_logger.dart';
 import 'package:step_app/models/country_state_city_model.dart';
 import 'package:step_app/screens/drawer_menu/edit_profile/country_state_city/country_state_city_controller.dart';
 import 'package:step_app/screens/drawer_menu/edit_profile/edit_profile_controller.dart';
+import 'package:step_app/utilities/app_notifier.dart';
 import 'package:step_app/utilities/pop_up/show_pop_common.dart';
 import 'package:step_app/utilities/color_utility.dart';
 import 'package:step_app/utilities/style_utility.dart';
@@ -32,6 +33,16 @@ class _CountryStateCityScreenState extends State<CountryStateCityScreen> {
       final editProfileController = Get.put(EditProfileController());
       controller.countryEmoji.value =
           editProfileController.userProfileData.value.emoji;
+      controller.countryIdforcheck.value = editProfileController
+          .userProfileData
+          .value
+          .countryId
+          .toInt()!;
+      controller.stateIdforcheck.value = editProfileController
+          .userProfileData
+          .value
+          .stateId
+          .toInt()!;
       if (editProfileController.userProfileData.value.countryId.toInt() !=
           null) {
         controller.getStateListApi(
@@ -105,21 +116,29 @@ class _CountryStateCityScreenState extends State<CountryStateCityScreen> {
             title: "State",
             validators: validateState,
             onTapTextField: () async {
-              final selected = await showSelectionDialogCommon(
-                context: Get.context!,
-                key: controller.stateGlobalKey,
-                items: controller.stateList,
-                widget: ListViewCommon(
-                  itemList: controller.stateList,
-                  isFlag: false,
-                ),
-              );
+              if (controller.countryIdforcheck.value == 0 ||
+                  controller.countryIdforcheck.value == null) {
+                AppNotifier.showErrorSnackBar(
+                  message: "Please select country first.",
+                );
+                return;
+              } else {
+                final selected = await showSelectionDialogCommon(
+                  context: Get.context!,
+                  key: controller.stateGlobalKey,
+                  items: controller.stateList,
+                  widget: ListViewCommon(
+                    itemList: controller.stateList,
+                    isFlag: false,
+                  ),
+                );
 
-              if (selected != null) {
-                controller.selectStateId.value = selected.id ?? 0;
-                controller.stateController.text = selected.name ?? '';
-                controller.getCityListApi(selected.id);
-                controller.cityController.clear();
+                if (selected != null) {
+                  controller.selectStateId.value = selected.id ?? 0;
+                  controller.stateController.text = selected.name ?? '';
+                  controller.getCityListApi(selected.id);
+                  controller.cityController.clear();
+                }
               }
             },
             controller: controller.stateController,
@@ -139,19 +158,27 @@ class _CountryStateCityScreenState extends State<CountryStateCityScreen> {
             title: "City",
             validators: validateCity,
             onTapTextField: () async {
-              final selected = await showSelectionDialogCommon(
-                context: Get.context!,
-                key: controller.cityGlobalKey,
-                items: controller.cityList,
-                widget: ListViewCommon(
-                  itemList: controller.cityList,
-                  isFlag: false,
-                ),
-              );
+              if (controller.stateIdforcheck.value == 0 ||
+                  controller.stateIdforcheck == null) {
+                AppNotifier.showErrorSnackBar(
+                  message: "Please select state first.",
+                );
+                return;
+              } else {
+                final selected = await showSelectionDialogCommon(
+                  context: Get.context!,
+                  key: controller.cityGlobalKey,
+                  items: controller.cityList,
+                  widget: ListViewCommon(
+                    itemList: controller.cityList,
+                    isFlag: false,
+                  ),
+                );
 
-              if (selected != null) {
-                controller.selectCityId.value = selected.id ?? 0;
-                controller.cityController.text = selected.name ?? '';
+                if (selected != null) {
+                  controller.selectCityId.value = selected.id ?? 0;
+                  controller.cityController.text = selected.name ?? '';
+                }
               }
             },
             controller: controller.cityController,

@@ -171,7 +171,7 @@ class _LifestyleGoalsScreenScreenState
                                               .validate()) {
                                         return;
                                       } else {
-                                      await controller.sendAllData();
+                                        await controller.sendAllData();
                                       }
                                     },
                                   ),
