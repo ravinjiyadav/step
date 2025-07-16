@@ -30,7 +30,8 @@ class _CountryStateCityScreenState extends State<CountryStateCityScreen> {
     AppLogger.logD("widget.isEditProfile ${widget.isEditProfile}");
     if (widget.isEditProfile == true) {
       final editProfileController = Get.put(EditProfileController());
-
+      controller.countryEmoji.value =
+          editProfileController.userProfileData.value.emoji;
       if (editProfileController.userProfileData.value.countryId.toInt() !=
           null) {
         controller.getStateListApi(
@@ -84,7 +85,7 @@ class _CountryStateCityScreenState extends State<CountryStateCityScreen> {
             prefixIcon: Padding(
               padding: EdgeInsets.symmetric(horizontal: 8.w),
               child: Text(
-                controller.countryEmoji.value == null
+                 controller.countryEmoji.value == null
                     ? ''
                     : controller.countryEmoji.value,
                 style: StyleUtility.soraBoldFBF8FFTextStyle.copyWith(

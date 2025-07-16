@@ -27,6 +27,7 @@ class UserProfileModel {
   String _stateId = '';
   String _cityName = '';
   String _cityId = '';
+  String _emoji = '';
 
   UserProfileModel();
 
@@ -56,6 +57,7 @@ class UserProfileModel {
     _stateName = apiPeramString(data['state']);
     _cityId = apiPeramString(data['city_id']);
     _stateId = apiPeramString(data['state_id']);
+    _emoji = apiPeramString(data['emoji']);
   }
 
   num get mainBalance => _mainBalance;
@@ -84,4 +86,5 @@ class UserProfileModel {
   String get stateName => _stateName;
   String get cityId => _cityId;
   String get cityName => _cityName;
+  String get emoji => _emoji;
 }
