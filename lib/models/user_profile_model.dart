@@ -22,11 +22,11 @@ class UserProfileModel {
   String _countryName = '';
   String _countryCode = '';
   String _country = '';
-  String _countryId = '';
+  int _countryId = 0;
   String _stateName = '';
-  String _stateId = '';
+  int _stateId = 0;
   String _cityName = '';
-  String _cityId = '';
+  int _cityId = 0;
   String _emoji = '';
 
   UserProfileModel();
@@ -52,11 +52,11 @@ class UserProfileModel {
     _countryCode = apiPeramString(data['country_code']);
     _userRank = apiPeramString(data['user_rank']);
     _country = apiPeramString(data['country']);
-    _countryId = apiPeramString(data['country_id']);
+    _countryId = apiPeramInt(data['country_id']);
     _cityName = apiPeramString(data['city']);
     _stateName = apiPeramString(data['state']);
-    _cityId = apiPeramString(data['city_id']);
-    _stateId = apiPeramString(data['state_id']);
+    _cityId = apiPeramInt(data['city_id']);
+    _stateId = apiPeramInt(data['state_id']);
     _emoji = apiPeramString(data['emoji']);
   }
 
@@ -81,10 +81,10 @@ class UserProfileModel {
   String get countryCode => _countryCode;
   String get userRank => _userRank;
   String get country => _country;
-  String get countryId => _countryId;
-  String get stateId => _stateId;
+  int get countryId => _countryId;
+  int get stateId => _stateId;
   String get stateName => _stateName;
-  String get cityId => _cityId;
+  int get cityId => _cityId;
   String get cityName => _cityName;
   String get emoji => _emoji;
 }

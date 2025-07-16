@@ -368,24 +368,24 @@ class _DashBoardScreenState extends State<DashBoardScreen> {
                                       editProfileController:
                                           editProfileController,
                                     ),
-                                    Obx(
-                                      () =>
-                                          controller
-                                                  .percentModel
-                                                  .value
-                                                  .isShow ==
-                                              true
-                                          ? DashboarProfilePercentWidget(
-                                              controller: controller,
-                                              percentData:
-                                                  controller
-                                                      .percentModel
-                                                      .value
-                                                      .healthProfilePercentage ??
-                                                  0,
-                                            )
-                                          : Container(),
-                                    ),
+                                    // Obx(
+                                    //   () =>
+                                    //       controller
+                                    //               .percentModel
+                                    //               .value
+                                    //               .isShow ==
+                                    //           true
+                                    //       ? DashboarProfilePercentWidget(
+                                    //           controller: controller,
+                                    //           percentData:
+                                    //               controller
+                                    //                   .percentModel
+                                    //                   .value
+                                    //                   .healthProfilePercentage ??
+                                    //               0,
+                                    //         )
+                                    //       : Container(),
+                                    // ),
                                     StepProgressWidget(provider),
                                     SizedBox(height: 10.h),
                                     Text(

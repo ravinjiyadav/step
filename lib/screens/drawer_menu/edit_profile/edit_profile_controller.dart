@@ -74,6 +74,15 @@ class EditProfileController extends GetxController {
     stateController.text = userProfileData.value.stateName;
     cityController.text = userProfileData.value.cityName;
     countryEmoji.value = userProfileData.value.emoji;
+
+
+
+     selectCountryId.value = userProfileData.value.countryId;
+     selectStateId.value =  userProfileData.value.stateId;
+    selectCityId.value = userProfileData.value.cityId;
+
+
+
     print("Initialized country code: ${countryCode.value}");
 
     if (countryCode.value == "") {
@@ -210,8 +219,7 @@ class EditProfileController extends GetxController {
     getOtpLoading.value = false;
   }
 
-  RxInt countryIdforcheck = 0.obs;
-  RxInt stateIdforcheck = 0.obs;
+
   RxString countryEmoji = ''.obs;
 
   final GlobalKey countryGlobalKey = GlobalKey();

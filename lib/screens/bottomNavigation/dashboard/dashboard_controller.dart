@@ -1,6 +1,7 @@
 import 'package:get/get.dart';
 import 'package:step_app/logger/app_logger.dart';
 import 'package:step_app/networking/api_service.dart';
+import 'package:step_app/routes/app_routes.dart';
 import 'package:step_app/screens/bottomNavigation/dashboard/model/dashboard_profile_percent.dart';
 
 class DashboardController extends GetxController {
@@ -21,6 +22,12 @@ class DashboardController extends GetxController {
         "percent: ${percentModel.value.healthProfilePercentage}, " +
             "as double: ${(percentModel.value.healthProfilePercentage ?? 0) / 100} ",
       );
+
+    //  if(percentModel.value.isShow == true || percentModel.value.isCityId == null){
+    //  if(percentModel.value.isShow == true ){
+     //   Routes.stayHealthyHealthProfileScreen();
+      //}
+
       update();
     } else {
       AppLogger.logD("API failed: $res");

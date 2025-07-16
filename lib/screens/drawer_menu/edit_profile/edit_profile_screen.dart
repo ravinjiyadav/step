@@ -37,12 +37,12 @@ class _EditProfileScreenState extends State<EditProfileScreen> {
     super.initState();
     controller.getUserProfileDataApi();
     controller.getUserCountryList();
-    if (controller.userProfileData.value.countryId.toInt() != null) {
+    if (controller.userProfileData.value.countryId != 0) {
       controller.getStateListApi(
-        controller.userProfileData.value.countryId.toInt(),
+        controller.userProfileData.value.countryId,
       );
       controller.getCityListApi(
-        controller.userProfileData.value.stateId.toInt(),
+        controller.userProfileData.value.stateId,
       );
     }
     AppLogger.logD("Image path is ${controller.selectImagePath.value}");
@@ -142,30 +142,18 @@ class _EditProfileScreenState extends State<EditProfileScreen> {
                                                           );
 
                                                       if (selected != null) {
-                                                        controller
-                                                                .selectCountryId
-                                                                .value =
+                                                        controller.selectCountryId.value =
                                                             selected.id ?? 0;
-                                                        controller
-                                                                .countryEmoji
-                                                                .value =
-                                                            selected.emoji ??
-                                                            '';
-                                                        controller
-                                                                .countryController
-                                                                .text =
-                                                            selected.name ?? '';
 
-                                                        controller
-                                                            .getStateListApi(
-                                                              selected.id,
-                                                            );
-                                                        controller
-                                                            .stateController
-                                                            .clear();
-                                                        controller
-                                                            .cityController
-                                                            .clear();
+                                                        AppLogger.logD("id is ${controller.selectCountryId.value}");
+
+
+                                                        controller.countryEmoji.value = selected.emoji ?? '';
+                                                        controller.countryController.text = selected.name ?? '';
+
+                                                        controller.getStateListApi(selected.id,);
+                                                        controller.stateController.clear();
+                                                        controller.cityController.clear();
                                                       }
                                                     },
                                                     controller: controller
@@ -181,13 +169,7 @@ class _EditProfileScreenState extends State<EditProfileScreen> {
                                                           EdgeInsets.symmetric(
                                                             horizontal: 8.w,
                                                           ),
-                                                      child: Text(
-                                                        controller
-                                                                    .countryEmoji
-                                                                    .value ==
-                                                                null
-                                                            ? ''
-                                                            : controller
+                                                      child: Text(controller
                                                                   .countryEmoji
                                                                   .value,
                                                         style: StyleUtility
@@ -210,12 +192,8 @@ class _EditProfileScreenState extends State<EditProfileScreen> {
                                                     title: "State",
                                                     validators: validateState,
                                                     onTapTextField: () async {
-                                                      if (controller
-                                                                  .userProfileData
-                                                                  .value
-                                                                  .countryId
-                                                                  .toInt() ==
-                                                              0 ) {
+                                                      AppLogger.logD("Value is ${controller.selectCountryId.value}");
+                                                      if (controller.selectCountryId.value == 0) {
                                                         AppNotifier.showErrorSnackBar(
                                                           message:
                                                               "Please select country first.",
@@ -239,10 +217,8 @@ class _EditProfileScreenState extends State<EditProfileScreen> {
                                                             );
 
                                                         if (selected != null) {
-                                                          controller
-                                                                  .selectStateId
-                                                                  .value =
-                                                              selected.id ?? 0;
+                                                          controller.selectStateId
+                                                                  .value = selected.id ?? 0;
                                                           controller
                                                                   .stateController
                                                                   .text =
@@ -279,12 +255,7 @@ class _EditProfileScreenState extends State<EditProfileScreen> {
                                                     title: "City",
                                                     validators: validateCity,
                                                     onTapTextField: () async {
-                                                      if (controller
-                                                                  .userProfileData
-                                                                  .value
-                                                                  .stateId
-                                                                  .toInt() ==
-                                                              0 ) {
+                                                      if (controller.selectStateId.value == 0) {
                                                         AppNotifier.showErrorSnackBar(
                                                           message:
                                                               "Please select state first.",
