@@ -215,13 +215,7 @@ class _EditProfileScreenState extends State<EditProfileScreen> {
                                                                   .value
                                                                   .countryId
                                                                   .toInt() ==
-                                                              0 ||
-                                                          controller
-                                                                  .userProfileData
-                                                                  .value
-                                                                  .countryId
-                                                                  .toInt() ==
-                                                              null) {
+                                                              0 ) {
                                                         AppNotifier.showErrorSnackBar(
                                                           message:
                                                               "Please select country first.",
@@ -290,13 +284,7 @@ class _EditProfileScreenState extends State<EditProfileScreen> {
                                                                   .value
                                                                   .stateId
                                                                   .toInt() ==
-                                                              0 ||
-                                                          controller
-                                                                  .userProfileData
-                                                                  .value
-                                                                  .stateId
-                                                                  .toInt() ==
-                                                              null) {
+                                                              0 ) {
                                                         AppNotifier.showErrorSnackBar(
                                                           message:
                                                               "Please select state first.",
