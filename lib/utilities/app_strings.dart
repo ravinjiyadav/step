@@ -41,8 +41,8 @@ class AppStrings {
   // Enter your email address
   static const String hintEnterYourEmailAddress = 'Enter your email address';
   static const String hintAstrik = '*******';
-  static const String hintFirstname = "Enter your first name ";
-  static const String hintLastName = "Enter your last name";
+  static const String hintFirstname = "Enter first name ";
+  static const String hintLastName = "Enter last name";
   static const String hintEnterReferralCode = "Enter referral code";
   static const String hintEnterYourWhatsappNumber =
       "Enter your whatsapp number";

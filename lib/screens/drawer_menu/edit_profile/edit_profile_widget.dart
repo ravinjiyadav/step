@@ -12,6 +12,7 @@ import 'package:step_app/utilities/color_utility.dart';
 import 'package:step_app/utilities/const_funtions.dart';
 import 'package:step_app/utilities/image_utility.dart';
 import 'package:step_app/utilities/style_utility.dart';
+import 'package:step_app/utilities/text_size_utility.dart';
 import 'package:step_app/widgets/no_data_found.dart';
 import 'package:step_app/widgets/textfield/blacktextfield.dart';
 import 'package:step_app/widgets/textfield/phone_number_field.dart';
@@ -175,6 +176,7 @@ Widget firstNameTextFieldEditProfile(EditProfileController controller) {
   return BlacktextField(
     title: "First Name",
     controller: controller.firstNameController,
+    inputFormatter: [FilteringTextInputFormatter.deny(RegExp(r'\s'))],
     validators: validateName,
     hintText: AppStrings.hintFirstname,
   );
@@ -185,6 +187,7 @@ Widget lastNameTextFieldEditProfile(EditProfileController controller) {
     title: "Last Name",
     controller: controller.lastNameController,
     validators: validateLastName,
+    inputFormatter: [FilteringTextInputFormatter.deny(RegExp(r'\s'))],
     hintText: AppStrings.hintLastName,
   );
 }
@@ -194,7 +197,12 @@ Widget countryNameField(EditProfileController controller) {
     isEnable: false,
     title: "Country Timezone",
     controller: controller.countryName,
+    inputTextStyle: StyleUtility.inputTextStyle.copyWith(
+      fontSize: TextSizeUtility.textSize14.sp,
+      color: Colors.grey,
+    ),
     hintText: AppStrings.hintLastName,
+    hintTextStyle: StyleUtility.inputTextStyle.copyWith(color: Colors.grey),
   );
 }
 
@@ -204,7 +212,14 @@ Widget emailTextFieldEditProfile(EditProfileController controller) {
       isEnable: controller.userProfileData.value.isEmailVerify ? false : true,
       title: "Email",
       controller: controller.emailController,
+
       hintText: AppStrings.hintEnterYourEmailAddress,
+      inputTextStyle: StyleUtility.inputTextStyle.copyWith(
+        fontSize: TextSizeUtility.textSize14.sp,
+        color: controller.userProfileData.value.isEmailVerify == false
+            ? Colors.white
+            : Colors.grey,
+      ),
       suffixIcon: Icons.verified,
       suffixIconSow: controller.userProfileData.value.isEmailVerify
           ? true

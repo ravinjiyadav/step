@@ -140,7 +140,6 @@ class UserHealthProfileInfoController extends GetxController {
 
   getWeightUnitsAPi() async {
     try {
-
       final Map res = await ApiService.weightUnitsAPi();
 
       if (res["success"] == true) {
@@ -169,8 +168,7 @@ class UserHealthProfileInfoController extends GetxController {
       }
     } catch (e) {
       AppLogger.logD("Error fetching weight units: $e");
-    } finally {
-    }
+    } finally {}
   }
 
   Future<void> selectDate(BuildContext context) async {

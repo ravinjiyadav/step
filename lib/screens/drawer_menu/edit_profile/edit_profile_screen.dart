@@ -186,7 +186,7 @@ class _EditProfileScreenState extends State<EditProfileScreen> {
                                                             padding:
                                                                 EdgeInsets.symmetric(
                                                                   horizontal:
-                                                                      8.w,
+                                                                      1.w,
                                                                 ),
                                                             child: Text(
                                                               controller

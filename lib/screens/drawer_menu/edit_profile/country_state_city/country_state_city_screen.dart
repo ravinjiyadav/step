@@ -13,20 +13,22 @@ class ListViewCommon extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return ListView.builder(
-      padding: EdgeInsets.symmetric(vertical: 15.h),
+      padding: EdgeInsets.only(top: 15.h),
       shrinkWrap: true,
       itemCount: itemList.length,
       itemBuilder: (context, index) {
         CountryModelDataList item = itemList[index];
         return InkWell(
-          onTap: () => Navigator.pop(context, item),
-          child: Padding(
-            padding: EdgeInsets.symmetric(vertical: 6.h),
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Padding(
-                  padding: EdgeInsets.symmetric(horizontal: 10.w),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              InkWell(
+                onTap: () => Navigator.pop(context, item),
+                child: Padding(
+                  padding: EdgeInsets.symmetric(
+                    horizontal: 10.w,
+                    vertical: 10.h,
+                  ),
                   child: Row(
                     children: [
                       if (isFlag == true)
@@ -45,13 +47,9 @@ class ListViewCommon extends StatelessWidget {
                     ],
                   ),
                 ),
-                SizedBox(height: 10.h),
-                Divider(
-                  color: ColorUtility.colorFFFFF.withAlpha(20),
-                  thickness: 0.5,
-                ),
-              ],
-            ),
+              ),
+              Divider(color: ColorUtility.colorFFFFF.withAlpha(40)),
+            ],
           ),
         );
       },

@@ -105,21 +105,20 @@ class _ProfileInfoCountryScreenState extends State<ProfileInfoCountryScreen> {
                                       suffixIconSow: true,
                                       suffixIcon: Icons.arrow_drop_down,
                                       suffixIconColor: Colors.white,
-                                      // prefixIcon: 
-                                        prefixIcon:
-                                    controller.selectCountryId.value != 0
-                                    ? Padding(
-                                        padding: EdgeInsets.symmetric(
-                                          horizontal: 8.w,
-                                        ),
-                                        child: Text(
-                                          controller.countryEmoji.value,
-                                          style: StyleUtility
-                                              .soraBoldFBF8FFTextStyle
-                                              .copyWith(fontSize: 18.w),
-                                        ),
-                                      )
-                                    : null,
+                                      prefixIcon:
+                                          controller.selectCountryId.value != 0
+                                          ? Padding(
+                                              padding: EdgeInsets.symmetric(
+                                                horizontal: 1.w,
+                                              ),
+                                              child: Text(
+                                                controller.countryEmoji.value,
+                                                style: StyleUtility
+                                                    .soraBoldFBF8FFTextStyle
+                                                    .copyWith(fontSize: 18.w),
+                                              ),
+                                            )
+                                          : null,
                                       // Padding(
                                       //   padding: EdgeInsets.symmetric(
                                       //     horizontal: 8.w,
@@ -135,9 +134,7 @@ class _ProfileInfoCountryScreenState extends State<ProfileInfoCountryScreen> {
                                       // ),
                                     ),
                                   ),
-
                                   SizedBox(height: 17.h),
-
                                   // State Selection
                                   BlacktextField(
                                     readonly: true,

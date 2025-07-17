@@ -317,7 +317,7 @@ String? validateWeight(value) {
 
 String? validateWeightUnit(value) {
   if (value.isEmpty) {
-    return 'Weight unit is required.';
+    return 'Unit is required.';
   }
   return null;
 }

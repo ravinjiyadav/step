@@ -35,7 +35,6 @@ class _HealthProfileScreenState extends State<UserHealthProfileInfoScreen> {
     controller.allApiOfHealth();
   }
 
-
   String selectedFeet = '4ft';
   String selectedInch = '0inch';
 
@@ -80,6 +79,10 @@ class _HealthProfileScreenState extends State<UserHealthProfileInfoScreen> {
                   onSelectedItemChanged: (int index) {
                     selectedInch = '$index${index == 1 ? ' inch' : ' inches'}';
                     controller.updateHeight(selectedFeet, selectedInch);
+
+                    Future.delayed(Duration(seconds: 1), () {
+                      Get.back();
+                    });
                   },
                   children: List.generate(
                     12,
@@ -215,7 +218,7 @@ class _HealthProfileScreenState extends State<UserHealthProfileInfoScreen> {
                                   ),
                                   SizedBox(width: 20.w),
                                   SizedBox(
-                                    width: 125.w,
+                                    width: 130.w,
                                     child: BlacktextField(
                                       readonly: true,
                                       key: controller.unitTypeGlobalKey,
@@ -256,10 +259,10 @@ class _HealthProfileScreenState extends State<UserHealthProfileInfoScreen> {
                                         //     controller.selectedInch.value !=
                                         //         null)
                                         // ?
-                                         '${controller.selectedFeet.value} ft ${controller.selectedInch.value} inches'
-                                        // : controller.isHeightSelected.value
-                                        // ? controller.selectedHeight.value
-                                        // : '',
+                                        '${controller.selectedFeet.value} ft ${controller.selectedInch.value} inches',
+                                    // : controller.isHeightSelected.value
+                                    // ? controller.selectedHeight.value
+                                    // : '',
                                   ),
                                   readOnly: true,
                                   style: StyleUtility.ts14white400SoroFBF8FF
@@ -298,7 +301,9 @@ class _HealthProfileScreenState extends State<UserHealthProfileInfoScreen> {
                                         color: ColorUtility.color686868,
                                       ),
                                     ),
-
+                                    errorStyle: StyleUtility
+                                        .soraRegularC80000extStyle
+                                        .copyWith(fontSize: 12.sp),
                                     focusedBorder: OutlineInputBorder(
                                       borderRadius: BorderRadius.circular(8.r),
                                       borderSide: BorderSide(
@@ -309,7 +314,7 @@ class _HealthProfileScreenState extends State<UserHealthProfileInfoScreen> {
                                   ),
                                 ),
                               ),
-                           
+
                               SizedBox(height: 130.h),
                               CustomButton(
                                 buttonText: "Next",

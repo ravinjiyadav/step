@@ -2,6 +2,7 @@
 
 import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
 import 'package:step_app/logger/app_logger.dart';
@@ -101,12 +102,18 @@ class _SignUpScreenState extends State<SignUpScreen> {
                               title: "First Name",
                               hintText: AppStrings.hintFirstname,
                               validators: validateFirstName,
+                              inputFormatter: [
+                                FilteringTextInputFormatter.deny(RegExp(r'\s')),
+                              ],
                             ),
                             sizedboxheight(12.h),
                             BlacktextField(
                               controller: controller.lastNameController,
                               title: "Last Name",
                               validators: validateLastName,
+                              inputFormatter: [
+                                FilteringTextInputFormatter.deny(RegExp(r'\s')),
+                              ],
                               hintText: AppStrings.hintLastName,
                             ),
                             sizedboxheight(12.h),
@@ -129,7 +136,7 @@ class _SignUpScreenState extends State<SignUpScreen> {
                               style: StyleUtility.soraRegular2F3034TextStyle
                                   .copyWith(
                                     color: ColorUtility.colorE8E8E8.withValues(
-                                      alpha: 0.7,
+                                      alpha: 0.9,
                                     ),
                                   ),
                             ),
@@ -195,7 +202,7 @@ class _SignUpScreenState extends State<SignUpScreen> {
                                     controller.selectCountryId.value != 0
                                     ? Padding(
                                         padding: EdgeInsets.symmetric(
-                                          horizontal: 8.w,
+                                          horizontal: 1.w,
                                         ),
                                         child: Text(
                                           controller.countryEmoji.value,

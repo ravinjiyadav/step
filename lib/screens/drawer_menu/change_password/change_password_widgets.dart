@@ -21,7 +21,7 @@ Widget passwordTextFieldChangePassword(ChangePasswordController controller) {
   return Obx(() => BlacktextField(
         title: "Password",
         controller: controller.passwordController,
-        validators: validaterequiredPass,
+        validators: validatePassword,
         hintText: AppStrings.hintAstrik,
         suffixImage: 'password',
         passwordObscure: controller.obscureTextPass1.value,

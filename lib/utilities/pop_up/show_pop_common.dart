@@ -17,7 +17,9 @@ Future<GenderDataList?> showPopMenuForGenderData({
       key.currentContext!.findRenderObject() as RenderBox;
   final Offset offset = renderBox.localToGlobal(Offset.zero);
   final Size size = renderBox.size;
-  final selected = await showMenu(
+  GenderDataList? selected;
+
+  await showMenu(
     context: context,
     position: RelativeRect.fromLTRB(
       offset.dx,
@@ -27,27 +29,74 @@ Future<GenderDataList?> showPopMenuForGenderData({
     ),
     color: ColorUtility.color171717,
     constraints: BoxConstraints(minWidth: size.width, maxWidth: size.width),
-    items: items.map((item) {
-      return PopupMenuItem<GenderDataList>(
-        value: item,
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            SizedBox(height: 5.h),
-            Text(
-              item.gender.toString(),
-              style: StyleUtility.soraNormalFFFFFTextStyle,
-            ),
-            SizedBox(height: 5.h),
-            Divider(
-              color: ColorUtility.colorFFFFF.withAlpha(20),
-              thickness: 0.5,
-            ),
-          ],
+
+    items: [
+      PopupMenuItem<GenderDataList>(
+        enabled: false,
+        child: SingleChildScrollView(
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: items.map((item) {
+              return Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  InkWell(
+                    onTap: () {
+                      Navigator.of(context).pop(item);
+                      selected = item;
+                    },
+                    child: Container(
+                      margin: EdgeInsets.only(bottom: 5.h, top: 10),
+                      alignment: Alignment.centerLeft,
+
+                      width: double.infinity,
+                      child: Column(
+                        mainAxisSize: MainAxisSize.max,
+
+                        children: [
+                          Text(
+                            item.gender ?? '',
+                            style: StyleUtility.soraNormalFFFFFTextStyle,
+                          ),
+                          SizedBox(height: 15.h),
+                        ],
+                      ),
+                    ),
+                  ),
+                  Divider(
+                    color: ColorUtility.colorFFFFF.withAlpha(20),
+
+                    thickness: 0.5,
+                  ),
+                ],
+              );
+            }).toList(),
+          ),
         ),
-      );
-    }).toList(),
+      ),
+    ],
+    // items:  // items.map((item) {
+    // return       PopupMenuItem<GenderDataList>(
+    //         value: item,
+    //         child: Column(
+    //           crossAxisAlignment: CrossAxisAlignment.start,
+    //           children: [
+    //             SizedBox(height: 5.h),
+    //             Text(
+    //               item.gender.toString(),
+    //               style: StyleUtility.soraNormalFFFFFTextStyle,
+    //             ),
+    //             SizedBox(height: 5.h),
+    //             Divider(
+    //               color: ColorUtility.colorFFFFF.withAlpha(40),
+    //               thickness: 0.5,
+    //             ),
+    //           ],
+    //         ),
+    //       );
+    //     }).toList(),
   );
+
   return selected;
 }
 
@@ -60,7 +109,10 @@ Future<WeightUnitsData?> showPopMenuForUnit({
       key.currentContext!.findRenderObject() as RenderBox;
   final Offset offset = renderBox.localToGlobal(Offset.zero);
   final Size size = renderBox.size;
-  final selected = await showMenu(
+  // final selected =
+
+  WeightUnitsData? selected;
+  await showMenu(
     context: context,
     position: RelativeRect.fromLTRB(
       offset.dx,
@@ -70,26 +122,70 @@ Future<WeightUnitsData?> showPopMenuForUnit({
     ),
     color: ColorUtility.color171717,
     constraints: BoxConstraints(minWidth: size.width, maxWidth: size.width),
-    items: items.map((item) {
-      return PopupMenuItem<WeightUnitsData>(
-        value: item,
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            SizedBox(height: 5.h),
-            Text(
-              item.unit.toString(),
-              style: StyleUtility.soraNormalFFFFFTextStyle,
-            ),
-            SizedBox(height: 5.h),
-            Divider(
-              color: ColorUtility.colorFFFFF.withAlpha(20),
-              thickness: 0.5,
-            ),
-          ],
+    // items: items.map((item) {
+    //   return PopupMenuItem<WeightUnitsData>(
+    //     value: item,
+    //     child: Column(
+    //       crossAxisAlignment: CrossAxisAlignment.start,
+    //       children: [
+    //         SizedBox(height: 5.h),
+    //         Text(
+    //           item.unit.toString(),
+    //           style: StyleUtility.soraNormalFFFFFTextStyle,
+    //         ),
+    //         SizedBox(height: 5.h),
+    //         Divider(
+    //           color: ColorUtility.colorFFFFF.withAlpha(20),
+    //           thickness: 0.5,
+    //         ),
+    //       ],
+    //     ),
+    //   );
+    // }).toList(),
+    items: [
+      PopupMenuItem<WeightUnitsData>(
+        enabled: false,
+        child: SingleChildScrollView(
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: items.map((item) {
+              return Padding(
+                padding: const EdgeInsets.symmetric(vertical: 8.0),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    InkWell(
+                      onTap: () {
+                        Navigator.of(context).pop(item); // Return selected item
+                        selected = item;
+                      },
+                      child: Container(
+                        alignment: Alignment.centerLeft,
+                        width: double.infinity,
+                        child: Column(
+                          mainAxisSize: MainAxisSize.max,
+                          children: [
+                            Text(
+                              item.unit ?? '',
+                              style: StyleUtility.soraNormalFFFFFTextStyle,
+                            ),
+                            SizedBox(height: 10.h),
+                          ],
+                        ),
+                      ),
+                    ),
+                    Divider(
+                      color: ColorUtility.colorFFFFF.withAlpha(20),
+                      thickness: 0.5,
+                    ),
+                  ],
+                ),
+              );
+            }).toList(),
+          ),
         ),
-      );
-    }).toList(),
+      ),
+    ],
   );
   return selected;
 }
@@ -170,26 +266,37 @@ Future<ProfessionList?> showPopMenuFoProfession({
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: items.map((item) {
-              return InkWell(
-                onTap: () {
-                  Navigator.of(context).pop(item); // Return selected item
-                  selected = item;
-                },
-                child: Padding(
-                  padding: const EdgeInsets.symmetric(vertical: 8.0),
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      Text(
-                        item.profession ?? '',
-                        style: StyleUtility.soraNormalFFFFFTextStyle,
+              return Padding(
+                padding: const EdgeInsets.symmetric(vertical: 8.0),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    InkWell(
+                      onTap: () {
+                        Navigator.of(context).pop(item); // Return selected item
+                        selected = item;
+                      },
+                      child: SizedBox(
+                        width: double.infinity,
+                        child: Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            SizedBox(height: 10.h),
+                            Text(
+                              item.profession ?? '',
+                              style: StyleUtility.soraNormalFFFFFTextStyle,
+                            ),
+                            SizedBox(height: 10.h),
+                          ],
+                        ),
                       ),
-                      Divider(
-                        color: ColorUtility.colorFFFFF.withAlpha(20),
-                        thickness: 0.5,
-                      ),
-                    ],
-                  ),
+                    ),
+
+                    Divider(
+                      color: ColorUtility.colorFFFFF.withAlpha(20),
+                      thickness: 0.5,
+                    ),
+                  ],
                 ),
               );
             }).toList(),
@@ -235,28 +342,42 @@ Future<FitnessLevelList?> showPopMenuForFitnessLevel({
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: items.map((item) {
-              return InkWell(
-                onTap: () {
-                  Navigator.of(context).pop(item); // Return selected item
-                  selected = item;
-                },
-                child: Padding(
-                  padding: const EdgeInsets.symmetric(vertical: 8.0),
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      Text(
-                        item.fitnessLevel ?? '',
-                        style: StyleUtility.soraNormalFFFFFTextStyle,
+              return 
+             Padding(
+                padding: const EdgeInsets.symmetric(vertical: 8.0),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    InkWell(
+                      onTap: () {
+                        Navigator.of(context).pop(item); // Return selected item
+                        selected = item;
+                      },
+                      child: SizedBox(
+                        width: double.infinity,
+                        child: Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            SizedBox(height: 10.h),
+                            Text(
+                              item.fitnessLevel ?? '',
+                              style: StyleUtility.soraNormalFFFFFTextStyle,
+                            ),
+                            SizedBox(height: 10.h),
+                          ],
+                        ),
                       ),
-                      Divider(
-                        color: ColorUtility.colorFFFFF.withAlpha(20),
-                        thickness: 0.5,
-                      ),
-                    ],
-                  ),
+                    ),
+
+                    Divider(
+                      color: ColorUtility.colorFFFFF.withAlpha(20),
+                      thickness: 0.5,
+                    ),
+                  ],
                 ),
               );
+           
+           
             }).toList(),
           ),
         ),
@@ -302,28 +423,41 @@ Future<FitnessGoalList?> showPopMenuForFitnessGoal({
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: items.map((item) {
-                return InkWell(
-                  onTap: () {
-                    Navigator.of(context).pop(item); // Return selected item
-                    selected = item;
-                  },
-                  child: Padding(
-                    padding: const EdgeInsets.symmetric(vertical: 8.0),
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        Text(
-                          item.goal ?? '',
-                          style: StyleUtility.soraNormalFFFFFTextStyle,
+                return 
+               Padding(
+                padding: const EdgeInsets.symmetric(vertical: 6.0),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    InkWell(
+                      onTap: () {
+                        Navigator.of(context).pop(item); // Return selected item
+                        selected = item;
+                      },
+                      child: SizedBox(
+                        width: double.infinity,
+                        child: Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            SizedBox(height: 10.h),
+                            Text(
+                              item.goal ?? '',
+                              style: StyleUtility.soraNormalFFFFFTextStyle,
+                            ),
+                            SizedBox(height: 10.h),
+                          ],
                         ),
-                        Divider(
-                          color: ColorUtility.colorFFFFF.withAlpha(20),
-                          thickness: 0.5,
-                        ),
-                      ],
+                      ),
                     ),
-                  ),
-                );
+
+                    Divider(
+                      color: ColorUtility.colorFFFFF.withAlpha(20),
+                      thickness: 0.5,
+                    ),
+                  ],
+                ),
+              );
+             
               }).toList(),
             ),
           ),
