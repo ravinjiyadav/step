@@ -200,13 +200,7 @@ class _EditProfileScreenState extends State<EditProfileScreen> {
                                                                   ),
                                                             ),
                                                           )
-                                                        : Container(
-                                                            child: Icon(
-                                                              Icons.flag,
-                                                              color: ColorUtility
-                                                                  .colorFFFFF,
-                                                            ),
-                                                          ),
+                                                        : null,
                                                   ),
 
                                                   SizedBox(height: 17.h),

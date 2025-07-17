@@ -34,21 +34,11 @@ class SignUpScreen extends StatefulWidget {
 class _SignUpScreenState extends State<SignUpScreen> {
   final SignUpController controller = Get.find();
   final formKey = GlobalKey<FormState>();
-  // final CountryStateCityController countryStateCityController = Get.find();
-
-  // @override
-  // void initState() {
-  //   super.initState();
-  //   controller.getUserProfileDataApi();
-  //   countryStateCityController.getUserCountryList();
-  //   AppLogger.logD("Image path is ${controller.selectImagePath.value}");
-  // }
 
   @override
   void initState() {
     super.initState();
     controller.getUserCountryList();
-
     bool isMobileSkip = Get.arguments?["isMobileSkip"] ?? false;
     AppLogger.logD("isMobileSkip $isMobileSkip");
   }
@@ -201,18 +191,20 @@ class _SignUpScreenState extends State<SignUpScreen> {
                                 suffixIconSow: true,
                                 suffixIcon: Icons.arrow_drop_down,
                                 suffixIconColor: Colors.white,
-                                prefixIcon: Padding(
-                                  padding: EdgeInsets.symmetric(
-                                    horizontal: 8.w,
-                                  ),
-                                  child: Text(
-                                    controller.countryEmoji.value == null
-                                        ? ''
-                                        : controller.countryEmoji.value,
-                                    style: StyleUtility.soraBoldFBF8FFTextStyle
-                                        .copyWith(fontSize: 18.w),
-                                  ),
-                                ),
+                                prefixIcon:
+                                    controller.selectCountryId.value != 0
+                                    ? Padding(
+                                        padding: EdgeInsets.symmetric(
+                                          horizontal: 8.w,
+                                        ),
+                                        child: Text(
+                                          controller.countryEmoji.value,
+                                          style: StyleUtility
+                                              .soraBoldFBF8FFTextStyle
+                                              .copyWith(fontSize: 18.w),
+                                        ),
+                                      )
+                                    : null,
                               ),
                             ),
 

@@ -105,19 +105,34 @@ class _ProfileInfoCountryScreenState extends State<ProfileInfoCountryScreen> {
                                       suffixIconSow: true,
                                       suffixIcon: Icons.arrow_drop_down,
                                       suffixIconColor: Colors.white,
-                                      prefixIcon: Padding(
+                                      // prefixIcon: 
+                                        prefixIcon:
+                                    controller.selectCountryId.value != 0
+                                    ? Padding(
                                         padding: EdgeInsets.symmetric(
                                           horizontal: 8.w,
                                         ),
                                         child: Text(
-                                          controller.countryEmoji.value == null
-                                              ? ''
-                                              : controller.countryEmoji.value,
+                                          controller.countryEmoji.value,
                                           style: StyleUtility
                                               .soraBoldFBF8FFTextStyle
                                               .copyWith(fontSize: 18.w),
                                         ),
-                                      ),
+                                      )
+                                    : null,
+                                      // Padding(
+                                      //   padding: EdgeInsets.symmetric(
+                                      //     horizontal: 8.w,
+                                      //   ),
+                                      //   child: Text(
+                                      //     controller.countryEmoji.value == null
+                                      //         ? ''
+                                      //         : controller.countryEmoji.value,
+                                      //     style: StyleUtility
+                                      //         .soraBoldFBF8FFTextStyle
+                                      //         .copyWith(fontSize: 18.w),
+                                      //   ),
+                                      // ),
                                     ),
                                   ),
 
