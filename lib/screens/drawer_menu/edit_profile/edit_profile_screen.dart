@@ -161,43 +161,16 @@ class _EditProfileScreenState extends State<EditProfileScreen> {
                                                             controller
                                                                 .countryList,
                                                           );
-                                                      final selected = await showSelectionDialogCommon(
+                                                      final selected = await showCommonDialogForCountryStateCity(
                                                         context: Get.context!,
                                                         key: controller
                                                             .countryGlobalKey,
                                                         items: controller
                                                             .countryList,
-                                                        widget: StatefulBuilder(
-                                                          builder: (context, setState) {
-                                                            return Column(
-                                                              children: [
-                                                                filterSearch((
-                                                                  val,
-                                                                ) {
-                                                                  controller
-                                                                      .filterCountries(
-                                                                        val,
-                                                                      );
-                                                                }),
-                                                                Expanded(
-                                                                  child: Obx(() {
-                                                                    AppLogger.logD(
-                                                                      "UI rebuild. Filtered count: ${controller.filteredCountryList.length}",
-                                                                    );
-                                                                    return ListViewCommon(
-                                                                      itemList:
-                                                                          controller
-                                                                              .filteredCountryList,
-                                                                      isFlag:
-                                                                          true,
-                                                                    );
-                                                                  }),
-                                                                ),
-                                                              ],
-                                                            );
-                                                          },
-                                                        ),
+                                                          isFlag: true
+
                                                       );
+
 
                                                       if (selected != null) {
                                                         controller
@@ -255,41 +228,13 @@ class _EditProfileScreenState extends State<EditProfileScreen> {
                                                         );
                                                         return;
                                                       } else {
-                                                        final selected = await showSelectionDialogCommon(
+                                                        final selected = await showCommonDialogForCountryStateCity(
                                                           context: Get.context!,
                                                           key: controller
                                                               .stateGlobalKey,
                                                           items: controller
                                                               .stateList,
-                                                          widget: StatefulBuilder(
-                                                            builder: (context, _) {
-                                                              return Column(
-                                                                children: [
-                                                                  filterSearch((
-                                                                    val,
-                                                                  ) {
-                                                                    controller
-                                                                        .filterState(
-                                                                          val,
-                                                                        );
-                                                                  }),
-                                                                  Expanded(
-                                                                    child: Obx(() {
-                                                                      AppLogger.logD(
-                                                                        "State List filter ${controller.filteredStateList.length}",
-                                                                      );
-                                                                      return ListViewCommon(
-                                                                        itemList:
-                                                                            controller.filteredStateList,
-                                                                        isFlag:
-                                                                            false,
-                                                                      );
-                                                                    }),
-                                                                  ),
-                                                                ],
-                                                              );
-                                                            },
-                                                          ),
+
                                                         );
                                                         if (selected != null) {
                                                           controller
@@ -342,50 +287,14 @@ class _EditProfileScreenState extends State<EditProfileScreen> {
                                                         );
                                                         return;
                                                       } else {
-                                                        final selected = await showSelectionDialogCommon(
+                                                        final selected = await showCommonDialogForCountryStateCity(
                                                           context: Get.context!,
                                                           key: controller
                                                               .cityGlobalKey,
                                                           items: controller
                                                               .cityList,
-                                                          widget:
-                                                          
-                                                           StatefulBuilder(
-                                                            builder: (context, _) {
-                                                              return Column(
-                                                                children: [
-                                                                  filterSearch((
-                                                                    val,
-                                                                  ) {
-                                                                    controller
-                                                                        .filterCity(
-                                                                          val,
-                                                                        );
-                                                                  }),
-                                                                  Expanded(
-                                                                    child: Obx(() {
-                                                                      AppLogger.logD(
-                                                                        "City List filter ${controller.filteredCityList.length}",
-                                                                      );
-                                                                      return ListViewCommon(
-                                                                        itemList:
-                                                                            controller.filteredCityList,
-                                                                        isFlag:
-                                                                            false,
-                                                                      );
-                                                                    }),
-                                                                  ),
-                                                                ],
-                                                              );
-                                                            },
-                                                          ),
-                                                          
-                                                          //  ListViewCommon(
-                                                          //   itemList:
-                                                          //       controller
-                                                          //           .cityList,
-                                                          //   isFlag: false,
-                                                          // ),
+
+
                                                         );
 
                                                         if (selected != null) {

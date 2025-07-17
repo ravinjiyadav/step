@@ -75,15 +75,13 @@ class _ProfileInfoCountryScreenState extends State<ProfileInfoCountryScreen> {
                                       validators: validateCountry,
                                       onTapTextField: () async {
                                         final selected =
-                                            await showSelectionDialogCommon(
+                                            await showCommonDialogForCountryStateCity(
                                               context: Get.context!,
                                               key: controller.countryGlobalKey,
                                               items: controller.countryList,
-                                              widget: ListViewCommon(
-                                                itemList:
-                                                    controller.countryList,
-                                                isFlag: true,
-                                              ),
+
+                                                isFlag: true
+
                                             );
 
                                         if (selected != null) {
@@ -152,14 +150,11 @@ class _ProfileInfoCountryScreenState extends State<ProfileInfoCountryScreen> {
                                         return;
                                       } else {
                                         final selected =
-                                            await showSelectionDialogCommon(
+                                            await showCommonDialogForCountryStateCity(
                                               context: Get.context!,
                                               key: controller.stateGlobalKey,
                                               items: controller.stateList,
-                                              widget: ListViewCommon(
-                                                itemList: controller.stateList,
-                                                isFlag: false,
-                                              ),
+
                                             );
                                         if (selected != null) {
                                           controller.selectStateId.value =
@@ -197,14 +192,11 @@ class _ProfileInfoCountryScreenState extends State<ProfileInfoCountryScreen> {
                                         return;
                                       } else {
                                         final selected =
-                                            await showSelectionDialogCommon(
+                                            await showCommonDialogForCountryStateCity(
                                               context: Get.context!,
                                               key: controller.cityGlobalKey,
                                               items: controller.cityList,
-                                              widget: ListViewCommon(
-                                                itemList: controller.cityList,
-                                                isFlag: false,
-                                              ),
+
                                             );
                                         if (selected != null) {
                                           controller.selectCityId.value =

@@ -1,5 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:get/get.dart';
+import 'package:get/get_state_manager/src/rx_flutter/rx_obx_widget.dart';
+import 'package:step_app/logger/app_logger.dart';
+import 'package:step_app/screens/drawer_menu/edit_profile/country_state_city/country_state_city_screen.dart';
 import 'package:step_app/screens/health_profile_setup/health_profile_model/fitness_goal_model.dart';
 import 'package:step_app/screens/health_profile_setup/health_profile_model/fitness_level_model.dart';
 import 'package:step_app/screens/health_profile_setup/health_profile_model/gender_health_profile_model.dart';
@@ -7,6 +11,9 @@ import 'package:step_app/screens/health_profile_setup/health_profile_model/profe
 import 'package:step_app/screens/health_profile_setup/health_profile_model/weight_units_model.dart';
 import 'package:step_app/utilities/color_utility.dart';
 import 'package:step_app/utilities/style_utility.dart';
+
+import '../../models/country_state_city_model.dart';
+import '../../screens/drawer_menu/edit_profile/edit_profile_widget.dart';
 
 Future<GenderDataList?> showPopMenuForGenderData({
   required BuildContext context,
@@ -342,8 +349,7 @@ Future<FitnessLevelList?> showPopMenuForFitnessLevel({
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: items.map((item) {
-              return 
-             Padding(
+              return Padding(
                 padding: const EdgeInsets.symmetric(vertical: 8.0),
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
@@ -376,8 +382,6 @@ Future<FitnessLevelList?> showPopMenuForFitnessLevel({
                   ],
                 ),
               );
-           
-           
             }).toList(),
           ),
         ),
@@ -423,41 +427,41 @@ Future<FitnessGoalList?> showPopMenuForFitnessGoal({
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: items.map((item) {
-                return 
-               Padding(
-                padding: const EdgeInsets.symmetric(vertical: 6.0),
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    InkWell(
-                      onTap: () {
-                        Navigator.of(context).pop(item); // Return selected item
-                        selected = item;
-                      },
-                      child: SizedBox(
-                        width: double.infinity,
-                        child: Column(
-                          crossAxisAlignment: CrossAxisAlignment.start,
-                          children: [
-                            SizedBox(height: 10.h),
-                            Text(
-                              item.goal ?? '',
-                              style: StyleUtility.soraNormalFFFFFTextStyle,
-                            ),
-                            SizedBox(height: 10.h),
-                          ],
+                return Padding(
+                  padding: const EdgeInsets.symmetric(vertical: 6.0),
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      InkWell(
+                        onTap: () {
+                          Navigator.of(
+                            context,
+                          ).pop(item); // Return selected item
+                          selected = item;
+                        },
+                        child: SizedBox(
+                          width: double.infinity,
+                          child: Column(
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            children: [
+                              SizedBox(height: 10.h),
+                              Text(
+                                item.goal ?? '',
+                                style: StyleUtility.soraNormalFFFFFTextStyle,
+                              ),
+                              SizedBox(height: 10.h),
+                            ],
+                          ),
                         ),
                       ),
-                    ),
 
-                    Divider(
-                      color: ColorUtility.colorFFFFF.withAlpha(20),
-                      thickness: 0.5,
-                    ),
-                  ],
-                ),
-              );
-             
+                      Divider(
+                        color: ColorUtility.colorFFFFF.withAlpha(20),
+                        thickness: 0.5,
+                      ),
+                    ],
+                  ),
+                );
               }).toList(),
             ),
           ),
@@ -469,16 +473,22 @@ Future<FitnessGoalList?> showPopMenuForFitnessGoal({
   return selected;
 }
 
-Future<T?> showSelectionDialogCommon<T>({
+
+
+Future<T?> showCommonDialogForCountryStateCity<T>({
   required BuildContext context,
   required GlobalKey key,
-  required List<T> items,
-  required Widget widget,
+   bool isFlag = false,
+  required List<CountryModelDataList> items,
   double borderRadius = 8.0,
   EdgeInsets padding = const EdgeInsets.symmetric(horizontal: 12),
 }) async {
   final renderBox = key.currentContext?.findRenderObject() as RenderBox?;
   if (renderBox == null) return null;
+
+  // Declare outside StatefulBuilder to persist across rebuilds
+  List<CountryModelDataList> filteredCountryList = [...items];
+
   return await showDialog<T>(
     context: context,
     barrierColor: Colors.transparent,
@@ -496,9 +506,58 @@ Future<T?> showSelectionDialogCommon<T>({
                   minWidth: renderBox.size.width,
                   maxWidth: renderBox.size.width,
                 ),
-                child: Column(
-                  mainAxisSize: MainAxisSize.min,
-                  children: [Flexible(child: widget)],
+                child: StatefulBuilder(
+                  builder: (context, setState) {
+                    return Column(
+                      mainAxisSize: MainAxisSize.min,
+                      children: [
+                        TextField(
+                          onChanged: (val) {
+                            final query = val.trim().toLowerCase();
+
+                            setState(() {
+                              if (query.isEmpty) {
+                                filteredCountryList = [...items];
+                              } else {
+                                filteredCountryList = items
+                                    .where((c) =>
+                                c.name?.toLowerCase().contains(query) ?? false)
+                                    .toList();
+                              }
+                            });
+
+                            AppLogger.logD(
+                                "List length is ${filteredCountryList.length}");
+                          },
+                          style: StyleUtility.soraRegularFFFFFTextStyle.copyWith(
+                            fontSize: 14.sp,
+                            color: Colors.white,
+                          ),
+                          decoration: InputDecoration(
+                            labelText: 'Search country',
+                            labelStyle: TextStyle(color: Colors.white54),
+                            filled: true,
+                            fillColor: Colors.grey[900],
+                            enabledBorder: OutlineInputBorder(
+                              borderRadius: BorderRadius.circular(8),
+                              borderSide: BorderSide(color: Colors.grey),
+                            ),
+                            focusedBorder: OutlineInputBorder(
+                              borderRadius: BorderRadius.circular(8),
+                              borderSide: BorderSide(color: Colors.deepPurple),
+                            ),
+                          ),
+                        ),
+                        SizedBox(height: 12.h),
+                        Expanded(
+                          child: ListViewCommon(
+                            itemList: filteredCountryList,
+                            isFlag: isFlag,
+                          ),
+                        ),
+                      ],
+                    );
+                  },
                 ),
               ),
             ),
@@ -508,3 +567,8 @@ Future<T?> showSelectionDialogCommon<T>({
     },
   );
 }
+
+
+
+
+
