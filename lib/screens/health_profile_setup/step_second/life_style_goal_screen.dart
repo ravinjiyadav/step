@@ -57,10 +57,10 @@ class _LifestyleGoalsScreenScreenState
                                         .healthProfileController
                                         .getHealthProfileData
                                         .value
-                                        .cityAdded ==
-                                    false
-                                ? 3
-                                : 2,
+                                    .cityAdded ==
+                                    true
+                                    ? 2
+                                    : 3,
                             quetionText: '2',
                             titleText: 'Your Lifestyle & Goals',
                             subText:

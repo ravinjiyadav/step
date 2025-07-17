@@ -178,10 +178,10 @@ class LifeStyleGoalController extends GetxController {
       if (res["success"]) {
         AppNotifier.showSuccessSnackBar(message: res["msg"]);
         if (healthProfileController.getHealthProfileData.value.cityAdded ==
-            false) {
-          Routes.profileInfoCountry();
-        } else {
+            true) {
           Routes.bottomBarScreen();
+        } else {
+          Routes.profileInfoCountry();
         }
       } else {
         AppLogger.logD(res["msg"]);
