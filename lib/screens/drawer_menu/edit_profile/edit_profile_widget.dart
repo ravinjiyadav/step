@@ -60,31 +60,31 @@ Widget profileContainer(EditProfileController controller) {
                             ),
                             child: ClipOval(
                               child: Obx(
-                                    () => controller.isLoading.value
+                                () => controller.isLoading.value
                                     ? circleProgressIndCustom()
                                     : controller.selectImagePath.value == "" &&
-                                    controller
-                                        .userProfileData
-                                        .value
-                                        .profilePicName ==
-                                        ""
+                                          controller
+                                                  .userProfileData
+                                                  .value
+                                                  .profilePicName ==
+                                              ""
                                     ? Icon(
-                                  Icons.person_2_outlined,
-                                  color: Colors.grey,
-                                  size: getHeight(0.05),
-                                )
+                                        Icons.person_2_outlined,
+                                        color: Colors.grey,
+                                        size: getHeight(0.05),
+                                      )
                                     : controller.selectImagePath.value == ""
                                     ? cachedNetworkImageCustom(
-                                  ApiEndPoint.imageBaseURLProfilePic +
-                                      controller
-                                          .userProfileData
-                                          .value
-                                          .profilePicName,
-                                )
+                                        ApiEndPoint.imageBaseURLProfilePic +
+                                            controller
+                                                .userProfileData
+                                                .value
+                                                .profilePicName,
+                                      )
                                     : Image.file(
-                                  File(controller.selectImagePath.value),
-                                  fit: BoxFit.cover,
-                                ),
+                                        File(controller.selectImagePath.value),
+                                        fit: BoxFit.cover,
+                                      ),
                               ),
                             ),
                           ),
@@ -112,7 +112,7 @@ Widget profileContainer(EditProfileController controller) {
                 Column(
                   children: [
                     Obx(
-                          () => Text(
+                      () => Text(
                         controller.userProfileData.value.name,
                         style: StyleUtility.ts16white600SoroFBFBFF.copyWith(
                           fontSize: 20.sp,
@@ -147,13 +147,13 @@ Widget profileContainer(EditProfileController controller) {
                                     .copyWith(fontSize: 14.sp),
                               ),
                               Obx(
-                                    () => Text(
+                                () => Text(
                                   controller.userProfileData.value.userRank,
                                   style: StyleUtility.dmSasBoldFBFBFBTextStyle
                                       .copyWith(
-                                    fontSize: 16.sp,
-                                    color: ColorUtility.color56E3FF,
-                                  ),
+                                        fontSize: 16.sp,
+                                        color: ColorUtility.color56E3FF,
+                                      ),
                                 ),
                               ),
                             ],
@@ -208,7 +208,7 @@ Widget countryNameField(EditProfileController controller) {
 
 Widget emailTextFieldEditProfile(EditProfileController controller) {
   return Obx(
-        () => BlacktextField(
+    () => BlacktextField(
       isEnable: controller.userProfileData.value.isEmailVerify ? false : true,
       title: "Email",
       controller: controller.emailController,
@@ -230,7 +230,7 @@ Widget emailTextFieldEditProfile(EditProfileController controller) {
 
 Widget mobileNumberTextFieldEditProfile(EditProfileController controller) {
   return Obx(
-        () => PhoneNumberTextField(
+    () => PhoneNumberTextField(
       title: "Whatsapp Number",
       disabledBorderRadius: BorderRadius.circular(6.r),
       isEnable: controller.userProfileData.value.isPhoneVerify ? false : true,
@@ -306,3 +306,42 @@ Widget referralNumberField(EditProfileController controller) {
     hintText: controller.referredBy.text,
   );
 }
+
+// Widget filterSearch(filterProductsByCountry) {
+//   return Padding(
+//     padding: const EdgeInsets.all(16.0),
+//     child: TextField(
+//       style: StyleUtility.soraRegularFFFFFTextStyle.copyWith(fontSize: 14.sp),
+//       decoration: InputDecoration(labelText: 'Search Country'),
+//       onChanged: filterProductsByCountry,
+//     ),
+//   );
+// }
+
+Widget filterSearch(Function(String) onChanged) {
+  return Padding(
+    padding: const EdgeInsets.all(16.0),
+    child: TextField(
+      onChanged: onChanged,
+      style: StyleUtility.soraRegularFFFFFTextStyle.copyWith(
+        fontSize: 14.sp,
+        color: Colors.white,
+      ),
+      decoration: InputDecoration(
+        labelText: 'Search country',
+        labelStyle: TextStyle(color: Colors.white54),
+        filled: true,
+        fillColor: Colors.grey[900],
+        enabledBorder: OutlineInputBorder(
+          borderRadius: BorderRadius.circular(8),
+          borderSide: BorderSide(color: Colors.grey),
+        ),
+        focusedBorder: OutlineInputBorder(
+          borderRadius: BorderRadius.circular(8),
+          borderSide: BorderSide(color: Colors.deepPurple),
+        ),
+      ),
+    ),
+  );
+}
+

@@ -71,9 +71,9 @@ class _UpdateHealthProfileScreenState extends State<UpdateHealthProfileScreen> {
                   onSelectedItemChanged: (int index) {
                     selectedInch = '$index${index == 1 ? ' inch' : ' inches'}';
                     controller.updateHeight(selectedFeet, selectedInch);
-                    Future.delayed(Duration(seconds: 1), () {
-                      Get.back();
-                    });
+                    // Future.delayed(Duration(seconds: 1), () {
+                    //   Get.back();
+                    // });
                   },
                   children: List.generate(
                     12,

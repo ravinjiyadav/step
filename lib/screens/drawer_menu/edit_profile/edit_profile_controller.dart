@@ -233,6 +233,47 @@ class EditProfileController extends GetxController {
   RxInt selectCountryId = 0.obs;
   RxInt selectStateId = 0.obs;
 
+  RxList<CountryModelDataList> filteredCountryList =
+      <CountryModelDataList>[].obs;
+  RxList<CountryModelDataList> filteredStateList = <CountryModelDataList>[].obs;
+  RxList<CountryModelDataList> filteredCityList = <CountryModelDataList>[].obs;
+
+  void filterCountries(String countryName) {
+    final country = countryName.trim().toLowerCase();
+    filteredCountryList.assignAll(
+      countryList
+          .where((c) => c.name?.toLowerCase().contains(country) ?? false)
+          .toList(),
+    );
+    AppLogger.logD(
+      "Filtered country names: ${filteredCountryList.map((e) => e.name).toList()}",
+    );
+  }
+
+  void filterState(String stateName) {
+    final state = stateName.trim().toLowerCase();
+    filteredStateList.assignAll(
+      stateList
+          .where((c) => c.name?.toLowerCase().contains(state) ?? false)
+          .toList(),
+    );
+    AppLogger.logD(
+      "Filtered country names: ${filteredStateList.map((e) => e.name).toList()}",
+    );
+  }
+
+  void filterCity(String cityName) {
+    final city = cityName.trim().toLowerCase();
+    filteredCityList.assignAll(
+      cityList
+          .where((c) => c.name?.toLowerCase().contains(city) ?? false)
+          .toList(),
+    );
+    AppLogger.logD(
+      "Filtered country names: ${filteredCityList.map((e) => e.name).toList()}",
+    );
+  }
+
   Future<void> getUserCountryList() async {
     final Map res = await ApiService.getUserCountryList();
 
@@ -247,6 +288,8 @@ class EditProfileController extends GetxController {
     }
 
     this.countryList.assignAll(countryList);
+    // countryList.assignAll(countryList);
+    filteredCountryList.assignAll(countryList); // initialize filtered list
   }
 
   Future<void> getStateListApi(id) async {
@@ -264,6 +307,7 @@ class EditProfileController extends GetxController {
       }
 
       this.stateList.assignAll(stateList);
+      filteredStateList.assignAll(stateList); // initialize filtered list
     } catch (e) {
       AppLogger.logD("e $e");
     }
@@ -283,6 +327,7 @@ class EditProfileController extends GetxController {
     }
 
     this.cityList.assignAll(cityList);
+    filteredCityList.assignAll(cityList); // initialize filtered list
   }
 
   Future<void> getOtpPhoneNoBtnClick() async {
