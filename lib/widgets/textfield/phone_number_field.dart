@@ -198,20 +198,23 @@ class PhoneNumberTextField extends StatelessWidget {
             searchFieldCursorColor: Colors.black,
             searchFieldInputDecoration: InputDecoration(
               hintText: 'Search country',
-              filled: true,
-              fillColor: Colors.white,
-              border: OutlineInputBorder(
-                borderRadius: BorderRadius.circular(8),
-                borderSide: BorderSide(color: Colors.white),
-              ),
-              enabledBorder: OutlineInputBorder(
-                borderRadius: BorderRadius.circular(8),
-                borderSide: BorderSide(color: Colors.white),
-              ),
-              focusedBorder: OutlineInputBorder(
-                borderRadius: BorderRadius.circular(8),
-                borderSide: BorderSide(color: Colors.white),
-              ),
+              hintStyle: TextStyle(
+                color: Colors.white
+              )
+              // filled: true,
+              // fillColor: Colors.white,
+              // border: OutlineInputBorder(
+              //   borderRadius: BorderRadius.circular(8),
+              //   borderSide: BorderSide(color: Colors.white),
+              // ),
+              // enabledBorder: OutlineInputBorder(
+              //   borderRadius: BorderRadius.circular(8),
+              //   borderSide: BorderSide(color: Colors.white),
+              // ),
+              // focusedBorder: OutlineInputBorder(
+              //   borderRadius: BorderRadius.circular(8),
+              //   borderSide: BorderSide(color: Colors.white),
+              // ),
             ),
             countryNameStyle: TextStyle(
               color: Colors.white,
