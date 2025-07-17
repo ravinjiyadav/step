@@ -161,16 +161,16 @@ class _EditProfileScreenState extends State<EditProfileScreen> {
                                                             controller
                                                                 .countryList,
                                                           );
-                                                      final selected = await showCommonDialogForCountryStateCity(
-                                                        context: Get.context!,
-                                                        key: controller
-                                                            .countryGlobalKey,
-                                                        items: controller
-                                                            .countryList,
-                                                          isFlag: true
-
-                                                      );
-
+                                                      final selected =
+                                                          await showCommonDialogForCountryStateCity(
+                                                            context:
+                                                                Get.context!,
+                                                            key: controller
+                                                                .countryGlobalKey,
+                                                            items: controller
+                                                                .countryList,
+                                                            isFlag: true,
+                                                          );
 
                                                       if (selected != null) {
                                                         controller
@@ -228,14 +228,15 @@ class _EditProfileScreenState extends State<EditProfileScreen> {
                                                         );
                                                         return;
                                                       } else {
-                                                        final selected = await showCommonDialogForCountryStateCity(
-                                                          context: Get.context!,
-                                                          key: controller
-                                                              .stateGlobalKey,
-                                                          items: controller
-                                                              .stateList,
-
-                                                        );
+                                                        final selected =
+                                                            await showCommonDialogForCountryStateCity(
+                                                              context:
+                                                                  Get.context!,
+                                                              key: controller
+                                                                  .stateGlobalKey,
+                                                              items: controller
+                                                                  .stateList,
+                                                            );
                                                         if (selected != null) {
                                                           controller
                                                                   .selectStateId
@@ -287,15 +288,15 @@ class _EditProfileScreenState extends State<EditProfileScreen> {
                                                         );
                                                         return;
                                                       } else {
-                                                        final selected = await showCommonDialogForCountryStateCity(
-                                                          context: Get.context!,
-                                                          key: controller
-                                                              .cityGlobalKey,
-                                                          items: controller
-                                                              .cityList,
-
-
-                                                        );
+                                                        final selected =
+                                                            await showCommonDialogForCountryStateCity(
+                                                              context:
+                                                                  Get.context!,
+                                                              key: controller
+                                                                  .cityGlobalKey,
+                                                              items: controller
+                                                                  .cityList,
+                                                            );
 
                                                         if (selected != null) {
                                                           controller

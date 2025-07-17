@@ -473,12 +473,10 @@ Future<FitnessGoalList?> showPopMenuForFitnessGoal({
   return selected;
 }
 
-
-
 Future<T?> showCommonDialogForCountryStateCity<T>({
   required BuildContext context,
   required GlobalKey key,
-   bool isFlag = false,
+  bool isFlag = false,
   required List<CountryModelDataList> items,
   double borderRadius = 8.0,
   EdgeInsets padding = const EdgeInsets.symmetric(horizontal: 12),
@@ -486,7 +484,6 @@ Future<T?> showCommonDialogForCountryStateCity<T>({
   final renderBox = key.currentContext?.findRenderObject() as RenderBox?;
   if (renderBox == null) return null;
 
-  // Declare outside StatefulBuilder to persist across rebuilds
   List<CountryModelDataList> filteredCountryList = [...items];
 
   return await showDialog<T>(
@@ -511,40 +508,59 @@ Future<T?> showCommonDialogForCountryStateCity<T>({
                     return Column(
                       mainAxisSize: MainAxisSize.min,
                       children: [
-                        TextField(
-                          onChanged: (val) {
-                            final query = val.trim().toLowerCase();
-
-                            setState(() {
-                              if (query.isEmpty) {
-                                filteredCountryList = [...items];
-                              } else {
-                                filteredCountryList = items
-                                    .where((c) =>
-                                c.name?.toLowerCase().contains(query) ?? false)
-                                    .toList();
-                              }
-                            });
-
-                            AppLogger.logD(
-                                "List length is ${filteredCountryList.length}");
-                          },
-                          style: StyleUtility.soraRegularFFFFFTextStyle.copyWith(
-                            fontSize: 14.sp,
-                            color: Colors.white,
+                        SizedBox(height: 10.h),
+                        Padding(
+                          padding: EdgeInsets.symmetric(
+                            horizontal: 14.w,
+                            vertical: 8.h,
                           ),
-                          decoration: InputDecoration(
-                            labelText: 'Search country',
-                            labelStyle: TextStyle(color: Colors.white54),
-                            filled: true,
-                            fillColor: Colors.grey[900],
-                            enabledBorder: OutlineInputBorder(
-                              borderRadius: BorderRadius.circular(8),
-                              borderSide: BorderSide(color: Colors.grey),
-                            ),
-                            focusedBorder: OutlineInputBorder(
-                              borderRadius: BorderRadius.circular(8),
-                              borderSide: BorderSide(color: Colors.deepPurple),
+                          child: TextField(
+                            onChanged: (val) {
+                              final query = val.trim().toLowerCase();
+
+                              setState(() {
+                                if (query.isEmpty) {
+                                  filteredCountryList = [...items];
+                                } else {
+                                  filteredCountryList = items
+                                      .where(
+                                        (c) =>
+                                            c.name?.toLowerCase().contains(
+                                              query,
+                                            ) ??
+                                            false,
+                                      )
+                                      .toList();
+                                }
+                              });
+
+                              AppLogger.logD(
+                                "List length is ${filteredCountryList.length}",
+                              );
+                            },
+                            style: StyleUtility.soraRegularFFFFFTextStyle
+                                .copyWith(fontSize: 14.sp, color: Colors.white),
+                            cursorColor: Colors.white,
+                            decoration: InputDecoration(
+                              labelText: 'Search ',
+
+                              labelStyle: TextStyle(color: Colors.white54),
+                              filled: true,
+                              fillColor: Colors.grey[900],
+                              enabledBorder: OutlineInputBorder(
+                                borderRadius: BorderRadius.circular(8.r),
+                                borderSide: BorderSide(
+                                  width: 1,
+                                  color: ColorUtility.colorEEEEEE,
+                                ),
+                              ),
+                              focusedBorder: OutlineInputBorder(
+                                borderRadius: BorderRadius.circular(8.r),
+                                borderSide: BorderSide(
+                                  width: 1,
+                                  color: ColorUtility.colorEEEEEE,
+                                ),
+                              ),
                             ),
                           ),
                         ),
@@ -567,8 +583,3 @@ Future<T?> showCommonDialogForCountryStateCity<T>({
     },
   );
 }
-
-
-
-
-
