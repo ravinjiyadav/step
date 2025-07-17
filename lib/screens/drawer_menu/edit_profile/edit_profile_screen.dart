@@ -164,6 +164,10 @@ class _EditProfileScreenState extends State<EditProfileScreen> {
                                                   controller
                                                       .stateController
                                                       .clear();
+
+                                                  // controller
+                                                  //     .selectStateId
+                                                  //     .value = 0;
                                                   controller
                                                       .cityController
                                                       .clear();
