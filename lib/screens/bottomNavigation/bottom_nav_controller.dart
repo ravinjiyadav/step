@@ -43,8 +43,6 @@ class BottomNavBarController extends GetxController {
       final ActivitiesController activitiesController = Get.find();
       await activitiesController.refreshPage();
     } else if (bottomNavBarCurrentIndex.value == 2) {
-      // final WalletController walletController = Get.find();
-      // await walletController.refreshPage();
       if (deviceTypeIsIos()) {
         final ForecastController forecastController = Get.find();
         await forecastController.userforecast();

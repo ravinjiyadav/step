@@ -22,7 +22,6 @@ class TicketRaiseScreen extends StatelessWidget {
           removeFocusTwo();
         },
         child: Scaffold(
-            // backgroundColor: ColorUtility.bgColor,
             appBar: appbarOnlyTitleCenter("Help & Support",
                 isBackBtnShow: true, centerTitle: false),
             body: Column(children: [

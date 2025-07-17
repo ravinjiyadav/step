@@ -17,7 +17,7 @@ class DashboarProfilePercentWidget extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    double percent = (percentData ?? 0) / 100;
+    double percent = (percentData) / 100;
     if (percent < 0) {
       percent = 0.0;
     } else if (percent > 1) {

@@ -7,7 +7,6 @@ class RouteName {
   static const String bottomBarScreen = "/bottomBarScreen";
   static const String drawerMenuScreen = "/drawerMenuScreen";
   static const String howItWorkScreen = "/howItWorkScreen";
-  static const String eventScreen = "/eventScreen";
   static const String rewardLevelShow = "/rewardLevelShow";
   static const String loyaltyProgramDetailScreen =
       "/loyaltyProgramDetailScreen";
@@ -15,7 +14,6 @@ class RouteName {
   static const String communityRewardScreen = "/communityRewardScreen";
   static const String editProfileScreen = "/editProfileScreen";
   static const String nftDetailScreen = "/NFTDetailScreen";
- // static const String walletScreen = "/WalletScreen";
   static const String leaderBoardScreen = "/leaderBoardScreen";
   static const String faqScreen = "/FaqScreen";
   static const String withdrawScreen = "/WithdrawScreen";
@@ -48,8 +46,6 @@ class RouteName {
       "/alphaNftTermConditionWebViewScreen";
 
   /////////////////////////////packageRenewal
-
-  static const String alphaPackageScreen = "/AlphapackageScreen";
 
   // phase 2
   static const String loginScreen = "/LoginScreen";
@@ -98,9 +94,8 @@ class RouteName {
   static const String newReminderScreen = "/NewReminderScreen";
   static const String editReminderScreen = "/EditReminderScreen";
 
-  ///BMI BMR 
+  ///BMI BMR
   static const String bmiDetailScreen = "/bmiDetailScreen";
   static const String bmrDetailScreen = "/bmrDetailScreen";
   static const String profileInfoCountry = "/profileInfoCountry";
-  
 }

@@ -40,278 +40,259 @@ class _LoyaltyProgramDetailScreenState
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: appbarOnlyTitleCenter('Loyalty Bonus Details',
-          isBackBtnShow: true, centerTitle: false),
-      body: Obx(() => controller.isLoading.value
-          ? circleProgressIndCustom()
-          : controller.loyaltyProgramDetailModel.isEmpty
-              ? noDataFound()
-              : Column(
-                  crossAxisAlignment: CrossAxisAlignment.end,
-                  children: [
-                    Padding(
-                      padding: EdgeInsets.only(
-                          left: 16.w, right: 16.w, bottom: 10.h),
-                      child: Row(
-                        mainAxisAlignment: MainAxisAlignment.end,
-                        children: [
-                          Text(
-                            "Date : ",
-                            style: StyleUtility.soraRegular2F3034TextStyle
-                                .copyWith(
-                                    color: ColorUtility.colorFBF8FF,
-                                    fontSize: TextSizeUtility.textSize14.sp),
-                          ),
-                          SizedBox(height: 7.h),
-                          Text(
-                            dateTimeFormatedDMMHHMMAm(Get.arguments["date"]),
-                            style: StyleUtility.soraRegular2F3034TextStyle
-                                .copyWith(
-                                    color: ColorUtility.colorFBF8FF,
-                                    fontSize: TextSizeUtility.textSize14.sp),
-                          ),
-                        ],
-                      ),
+      appBar: appbarOnlyTitleCenter(
+        'Loyalty Bonus Details',
+        isBackBtnShow: true,
+        centerTitle: false,
+      ),
+      body: Obx(
+        () => controller.isLoading.value
+            ? circleProgressIndCustom()
+            : controller.loyaltyProgramDetailModel.isEmpty
+            ? noDataFound()
+            : Column(
+                crossAxisAlignment: CrossAxisAlignment.end,
+                children: [
+                  Padding(
+                    padding: EdgeInsets.only(
+                      left: 16.w,
+                      right: 16.w,
+                      bottom: 10.h,
                     ),
-                    Expanded(
-                      child: ListView.builder(
-                          controller: _scrollController,
-                          itemCount:
-                              controller.loyaltyProgramDetailModel.length,
-                          // Add 1 for loader
-                          itemBuilder: (context, index) {
-                            AppLogger.logD(
-                                "Condition ${index == controller.loyaltyProgramDetailModel.length}");
-
-                            // if (index == controller.loyaltyProgramDetailModel.length) {
-                            //   AppLogger.logD("Loading more ui");
-                            //   AppLogger.logD("Loading more ui ${controller.isLoadingMore.value}");
-                            //   return controller.isLoadingMore.value == true
-                            //       ? Padding(
-                            //           padding: const EdgeInsets.all(16.0),
-                            //           child: Container(
-                            //
-                            //             height: 100,
-                            //             child: circleProgressIndCustom(),
-                            //           ),
-                            //         )
-                            //       : SizedBox(); // Otherwise, return an empty container
-                            // }
-                            //
-                            Rows data =
-                                controller.loyaltyProgramDetailModel[index];
-                            return Container(
-                              margin: EdgeInsets.only(
-                                  top: 10.0, left: 16.w, right: 16.w),
-                              decoration: BoxDecoration(
-                                color: ColorUtility.color050505
-                                    .withValues(alpha: 0.10),
-                                border: Border.all(
-                                    color: ColorUtility.color999999,
-                                    width: 0.5),
-                                borderRadius: BorderRadius.circular(12.0),
-                                // gradient: LinearGradient(
-                                //     colors: ColorUtility.borderButtonColor)
+                    child: Row(
+                      mainAxisAlignment: MainAxisAlignment.end,
+                      children: [
+                        Text(
+                          "Date : ",
+                          style: StyleUtility.soraRegular2F3034TextStyle
+                              .copyWith(
+                                color: ColorUtility.colorFBF8FF,
+                                fontSize: TextSizeUtility.textSize14.sp,
                               ),
-                              child: Column(
-                                children: [
-                                  Container(
-                                    padding: EdgeInsets.symmetric(
-                                        horizontal: 10.0, vertical: 10.h),
-                                    decoration: BoxDecoration(
-                                        borderRadius: BorderRadius.only(
-                                            topLeft: Radius.circular(12.w),
-                                            topRight: Radius.circular(12.w)),
-                                        color: ColorUtility.color5383D2
-                                            .withValues(alpha: 0.20)),
+                        ),
+                        SizedBox(height: 7.h),
+                        Text(
+                          dateTimeFormatedDMMHHMMAm(Get.arguments["date"]),
+                          style: StyleUtility.soraRegular2F3034TextStyle
+                              .copyWith(
+                                color: ColorUtility.colorFBF8FF,
+                                fontSize: TextSizeUtility.textSize14.sp,
+                              ),
+                        ),
+                      ],
+                    ),
+                  ),
+                  Expanded(
+                    child: ListView.builder(
+                      controller: _scrollController,
+                      itemCount: controller.loyaltyProgramDetailModel.length,
+                      // Add 1 for loader
+                      itemBuilder: (context, index) {
+                        AppLogger.logD(
+                          "Condition ${index == controller.loyaltyProgramDetailModel.length}",
+                        );
+
+                        Rows data = controller.loyaltyProgramDetailModel[index];
+                        return Container(
+                          margin: EdgeInsets.only(
+                            top: 10.0,
+                            left: 16.w,
+                            right: 16.w,
+                          ),
+                          decoration: BoxDecoration(
+                            color: ColorUtility.color050505.withValues(
+                              alpha: 0.10,
+                            ),
+                            border: Border.all(
+                              color: ColorUtility.color999999,
+                              width: 0.5,
+                            ),
+                            borderRadius: BorderRadius.circular(12.0),
+                            // gradient: LinearGradient(
+                            //     colors: ColorUtility.borderButtonColor)
+                          ),
+                          child: Column(
+                            children: [
+                              Container(
+                                padding: EdgeInsets.symmetric(
+                                  horizontal: 10.0,
+                                  vertical: 10.h,
+                                ),
+                                decoration: BoxDecoration(
+                                  borderRadius: BorderRadius.only(
+                                    topLeft: Radius.circular(12.w),
+                                    topRight: Radius.circular(12.w),
                                   ),
-                                  Padding(
-                                    padding:  EdgeInsets.all(8.w),
-                                    child: Column(
+                                  color: ColorUtility.color5383D2.withValues(
+                                    alpha: 0.20,
+                                  ),
+                                ),
+                              ),
+                              Padding(
+                                padding: EdgeInsets.all(8.w),
+                                child: Column(
+                                  children: [
+                                    Row(
+                                      mainAxisAlignment:
+                                          MainAxisAlignment.spaceBetween,
                                       children: [
-                                         Row(
-                                    mainAxisAlignment:
-                                        MainAxisAlignment.spaceBetween,
-                                    children: [
-                                      Column(
-                                        crossAxisAlignment:
-                                            CrossAxisAlignment.start,
-                                        children: [
-                                          Text(
-                                            "NFT ID",
-                                            style: StyleUtility
-                                                .soraRegular2F3034TextStyle
-                                                .copyWith(
+                                        Column(
+                                          crossAxisAlignment:
+                                              CrossAxisAlignment.start,
+                                          children: [
+                                            Text(
+                                              "NFT ID",
+                                              style: StyleUtility
+                                                  .soraRegular2F3034TextStyle
+                                                  .copyWith(
                                                     color: ColorUtility
                                                         .color999999,
                                                     fontSize: TextSizeUtility
-                                                        .textSize12.sp),
-                                          ),
-                                          SizedBox(height: 7.h),
-                                          Text(
-                                            data.uniqueid ?? "",
-                                            style: StyleUtility
-                                                .soraRegular2F3034TextStyle
-                                                .copyWith(
+                                                        .textSize12
+                                                        .sp,
+                                                  ),
+                                            ),
+                                            SizedBox(height: 7.h),
+                                            Text(
+                                              data.uniqueid ?? "",
+                                              style: StyleUtility
+                                                  .soraRegular2F3034TextStyle
+                                                  .copyWith(
                                                     color: ColorUtility
                                                         .colorFBF8FF,
                                                     fontSize: TextSizeUtility
-                                                        .textSize14.sp),
-                                          ),
-                                        ],
-                                      ),
-                                      Column(
-                                        crossAxisAlignment:
-                                            CrossAxisAlignment.end,
-                                        children: [
-                                          Text(
-                                            "Level",
-                                            style: StyleUtility
-                                                .soraRegular2F3034TextStyle
-                                                .copyWith(
+                                                        .textSize14
+                                                        .sp,
+                                                  ),
+                                            ),
+                                          ],
+                                        ),
+                                        Column(
+                                          crossAxisAlignment:
+                                              CrossAxisAlignment.end,
+                                          children: [
+                                            Text(
+                                              "Level",
+                                              style: StyleUtility
+                                                  .soraRegular2F3034TextStyle
+                                                  .copyWith(
                                                     color: ColorUtility
                                                         .color999999,
                                                     fontSize: TextSizeUtility
-                                                        .textSize12.sp),
-                                          ),
-                                          SizedBox(height: 7.h),
-                                          Text(
-                                            "${data.level ?? ""}",
-                                            style: StyleUtility
-                                                .soraRegular2F3034TextStyle
-                                                .copyWith(
+                                                        .textSize12
+                                                        .sp,
+                                                  ),
+                                            ),
+                                            SizedBox(height: 7.h),
+                                            Text(
+                                              "${data.level ?? ""}",
+                                              style: StyleUtility
+                                                  .soraRegular2F3034TextStyle
+                                                  .copyWith(
                                                     color: ColorUtility
                                                         .colorFBF8FF,
                                                     fontSize: TextSizeUtility
-                                                        .textSize14.sp),
-                                          ),
-                                        ],
-                                      )
-                                    ],
-                                  ),
-                                  SizedBox(height: 10.h,),
-                                  // Divider(
-                                  //     color: ColorUtility.color999999
-                                  //         .withValues(alpha: 0.20)),
-                                  Row(
-                                    mainAxisAlignment:
-                                        MainAxisAlignment.spaceBetween,
-                                    children: [
-                                      Column(
-                                        crossAxisAlignment:
-                                            CrossAxisAlignment.start,
-                                        children: [
-                                          Text(
-                                            "Amount",
-                                            style: StyleUtility
-                                                .soraRegular2F3034TextStyle
-                                                .copyWith(
-                                                    color: ColorUtility
-                                                        .color999999,
-                                                    fontSize: TextSizeUtility
-                                                        .textSize12.sp),
-                                          ),
-                                          SizedBox(height: 7.h),
-                                          Text(
-                                            "${data.amount} MNT",
-                                            style: StyleUtility
-                                                .soraRegular2F3034TextStyle
-                                                .copyWith(
-                                                    color: ColorUtility
-                                                        .colorFBF8FF,
-                                                    fontSize: TextSizeUtility
-                                                        .textSize14.sp),
-                                          ),
-                                        ],
-                                      ),
-                                      Column(
-                                        crossAxisAlignment:
-                                            CrossAxisAlignment.end,
-                                        children: [
-                                          Text(
-                                            "Percent",
-                                            style: StyleUtility
-                                                .soraRegular2F3034TextStyle
-                                                .copyWith(
-                                                    color: ColorUtility
-                                                        .color999999,
-                                                    fontSize: TextSizeUtility
-                                                        .textSize12.sp),
-                                          ),
-                                          SizedBox(height: 7.h),
-                                          Text(
-                                            '${data.percent}%',
-                                            style: StyleUtility
-                                                .soraRegular2F3034TextStyle
-                                                .copyWith(
-                                                    color: ColorUtility
-                                                        .colorFBF8FF,
-                                                    fontSize: TextSizeUtility
-                                                        .textSize14.sp),
-                                          )
-                                        ],
-                                      )
-                                    ],
-                                  ),
-                                  // Divider(
-                                  //     color: ColorUtility.color999999
-                                  //          .withValues(alpha:0.20)),
-                                  // Row(
-                                  //   mainAxisAlignment:
-                                  //       MainAxisAlignment.spaceBetween,
-                                  //   children: [
-                                  //     Column(
-                                  //       crossAxisAlignment:
-                                  //           CrossAxisAlignment.start,
-                                  //       children: [
-                                  //         Text(
-                                  //           "Date",
-                                  //           style: StyleUtility
-                                  //               .soraRegular2F3034TextStyle
-                                  //               .copyWith(
-                                  //                   color: ColorUtility
-                                  //                       .color999999,
-                                  //                   fontSize: TextSizeUtility
-                                  //                       .textSize12.sp),
-                                  //         ),
-                                  //         SizedBox(height: 7.h),
-                                  //         Text(
-                                  //           data.date ?? "",
-                                  //           style: StyleUtility
-                                  //               .soraRegular2F3034TextStyle
-                                  //               .copyWith(
-                                  //                   color: ColorUtility
-                                  //                       .colorFBF8FF,
-                                  //                   fontSize: TextSizeUtility
-                                  //                       .textSize14.sp),
-                                  //         ),
-                                  //       ],
-                                  //     ),
-                                  //   ],
-                                  // ),
-                                  // Divider(
-                                  //     color: ColorUtility.color999999
-                                  //         .withValues(alpha: 0.20))
+                                                        .textSize14
+                                                        .sp,
+                                                  ),
+                                            ),
+                                          ],
+                                        ),
                                       ],
                                     ),
-                                  )
-                                 
-                                ],
+                                    SizedBox(height: 10.h),
+                                    // Divider(
+                                    //     color: ColorUtility.color999999
+                                    //         .withValues(alpha: 0.20)),
+                                    Row(
+                                      mainAxisAlignment:
+                                          MainAxisAlignment.spaceBetween,
+                                      children: [
+                                        Column(
+                                          crossAxisAlignment:
+                                              CrossAxisAlignment.start,
+                                          children: [
+                                            Text(
+                                              "Amount",
+                                              style: StyleUtility
+                                                  .soraRegular2F3034TextStyle
+                                                  .copyWith(
+                                                    color: ColorUtility
+                                                        .color999999,
+                                                    fontSize: TextSizeUtility
+                                                        .textSize12
+                                                        .sp,
+                                                  ),
+                                            ),
+                                            SizedBox(height: 7.h),
+                                            Text(
+                                              "${data.amount} MNT",
+                                              style: StyleUtility
+                                                  .soraRegular2F3034TextStyle
+                                                  .copyWith(
+                                                    color: ColorUtility
+                                                        .colorFBF8FF,
+                                                    fontSize: TextSizeUtility
+                                                        .textSize14
+                                                        .sp,
+                                                  ),
+                                            ),
+                                          ],
+                                        ),
+                                        Column(
+                                          crossAxisAlignment:
+                                              CrossAxisAlignment.end,
+                                          children: [
+                                            Text(
+                                              "Percent",
+                                              style: StyleUtility
+                                                  .soraRegular2F3034TextStyle
+                                                  .copyWith(
+                                                    color: ColorUtility
+                                                        .color999999,
+                                                    fontSize: TextSizeUtility
+                                                        .textSize12
+                                                        .sp,
+                                                  ),
+                                            ),
+                                            SizedBox(height: 7.h),
+                                            Text(
+                                              '${data.percent}%',
+                                              style: StyleUtility
+                                                  .soraRegular2F3034TextStyle
+                                                  .copyWith(
+                                                    color: ColorUtility
+                                                        .colorFBF8FF,
+                                                    fontSize: TextSizeUtility
+                                                        .textSize14
+                                                        .sp,
+                                                  ),
+                                            ),
+                                          ],
+                                        ),
+                                      ],
+                                    ),
+                                  ],
+                                ),
                               ),
-                            );
-                          }),
+                            ],
+                          ),
+                        );
+                      },
                     ),
-                    controller.isLoadingMore.value == true
-                        ? Padding(
-                            padding: const EdgeInsets.all(16.0),
-                            child: SizedBox(
-                              height: 50.h,
-                              child: circleProgressIndCustom(),
-                            ),
-                          )
-                        : const SizedBox()
-                  ],
-                )),
+                  ),
+                  controller.isLoadingMore.value == true
+                      ? Padding(
+                          padding: const EdgeInsets.all(16.0),
+                          child: SizedBox(
+                            height: 50.h,
+                            child: circleProgressIndCustom(),
+                          ),
+                        )
+                      : const SizedBox(),
+                ],
+              ),
+      ),
     );
   }
 }

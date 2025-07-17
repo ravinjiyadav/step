@@ -29,12 +29,16 @@ class CustomExpansionTile extends StatefulWidget {
 
 class _CustomExpansionTileState extends State<CustomExpansionTile>
     with SingleTickerProviderStateMixin {
-  static final Animatable<double> _easeOutTween =
-      CurveTween(curve: Curves.easeOut);
-  static final Animatable<double> _easeInTween =
-      CurveTween(curve: Curves.easeIn);
-  static final Animatable<double> _halfTween =
-      Tween<double>(begin: 0.0, end: 0.5);
+  static final Animatable<double> _easeOutTween = CurveTween(
+    curve: Curves.easeOut,
+  );
+  static final Animatable<double> _easeInTween = CurveTween(
+    curve: Curves.easeIn,
+  );
+  static final Animatable<double> _halfTween = Tween<double>(
+    begin: 0.0,
+    end: 0.5,
+  );
 
   final ColorTween _borderColorTween = ColorTween();
   final ColorTween _headerColorTween = ColorTween();
@@ -60,8 +64,9 @@ class _CustomExpansionTileState extends State<CustomExpansionTile>
     _borderColor = _controller.drive(_borderColorTween.chain(_easeOutTween));
     _headerColor = _controller.drive(_headerColorTween.chain(_easeInTween));
     _iconColor = _controller.drive(_iconColorTween.chain(_easeInTween));
-    _backgroundColor =
-        _controller.drive(_backgroundColorTween.chain(_easeOutTween));
+    _backgroundColor = _controller.drive(
+      _backgroundColorTween.chain(_easeOutTween),
+    );
 
     _isExpanded = widget.expandedItem.value == widget.key;
     if (_isExpanded) _controller.value = 1.0;
@@ -121,34 +126,25 @@ class _CustomExpansionTileState extends State<CustomExpansionTile>
               leading: widget.leading,
               title: widget.title,
               contentPadding: EdgeInsets.symmetric(horizontal: 16.w),
-              trailing: widget.trailing ??
+              trailing:
+                  widget.trailing ??
                   RotationTransition(
-                      turns: _iconTurns,
-                      child: IconTheme(
-                        data: IconThemeData(
-                            weight: 100), // 100–700 (100 = thinnest)
-                        child: Icon(
-                          Icons.expand_more,
-                          color: Colors.white,
-                          size: 32.sp,
-                        ),
-                      )
-                      // Icon(
-                      //   Icons.keyboard_arrow_down,
-                      //   color: Colors.white,
-                      //   // size: 32.sp,
-                      //   // Icons.arrow_forward_ios,
-                      //   // color: Colors.white,
-                      //   size: 20.sp,
-                      // ),
+                    turns: _iconTurns,
+                    child: IconTheme(
+                      data: IconThemeData(
+                        weight: 100,
+                      ), // 100–700 (100 = thinnest)
+                      child: Icon(
+                        Icons.expand_more,
+                        color: Colors.white,
+                        size: 32.sp,
                       ),
+                    ),
+                  ),
             ),
           ),
           ClipRect(
-            child: Align(
-              heightFactor: _heightFactor.value,
-              child: child,
-            ),
+            child: Align(heightFactor: _heightFactor.value, child: child),
           ),
         ],
       ),

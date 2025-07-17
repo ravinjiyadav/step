@@ -129,7 +129,6 @@ class _BMIDetailScreenState extends State<BMIDetailScreen> {
                                           : ColorUtility.colorBC2020,
                                       //  ColorUtility.color00FF26
                                     ),
-                              
                               ),
                             ),
                           ],

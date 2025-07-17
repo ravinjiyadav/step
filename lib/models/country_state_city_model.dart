@@ -75,7 +75,7 @@ class CountryListModel {
 //   }
 // }
 
-class CountryModelDataList{
+class CountryModelDataList {
   int? id;
   String? name;
   String? emojiU;

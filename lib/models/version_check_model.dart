@@ -1,24 +1,5 @@
 import 'package:step_app/networking/uitil_function.dart';
 
-// class NewVersionModel {
-//   bool _approval = false;
-//   String _appLink = '';
-//   String _msg = '';
-//
-//   NewVersionModel();
-//
-//   NewVersionModel.fromMap(Map data, String msg) {
-//     _approval = apiPeramBool(data['approval']);
-//     _appLink = apiPeramString(data['app_link']);
-//     _msg = apiPeramString(msg);
-//   }
-//
-//   bool get approval => _approval;
-//
-//   String get appLink => _appLink;
-//   String get msg => _msg;
-// }
-
 class NewVersionModel {
   bool _approval = false;
   String _appLink = '';

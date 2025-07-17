@@ -33,7 +33,6 @@ class HealthMetrixActivityScreen extends StatelessWidget {
             SizedBox(height: 20.h),
             Text(
               'Activate your Health Matrix for personalized insights by updating your health profile!',
-
               textAlign: TextAlign.center,
               style: StyleUtility.soraNormalFFFFFTextStyle.copyWith(
                 fontSize: 14.sp,
@@ -115,7 +114,6 @@ class HealthMetrixActivityScreen extends StatelessWidget {
             isActive: false,
           ),
           SizedBox(height: 20.h),
-
           HealthMetrixCommonContainer(
             image: ImageUtility.targetIcon,
             title: data.goal?.title ?? '',

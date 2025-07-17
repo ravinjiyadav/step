@@ -120,7 +120,7 @@ class UserHealthProfileInfoController extends GetxController {
             genderId != 0 &&
             genderTypeList.any((g) => g.id == genderId)) {
           final updateGender = genderTypeList.firstWhere(
-            (g) => g.id == genderId,
+                (g) => g.id == genderId,
           );
           selectGenderType.value = updateGender;
           genderController.text = updateGender.gender ?? '';
@@ -154,7 +154,7 @@ class UserHealthProfileInfoController extends GetxController {
             weightUnitGet != 0 &&
             weightUnitList.any((g) => g.id == weightUnitGet)) {
           final matchedWeightUnit = weightUnitList.firstWhere(
-            (g) => g.id == weightUnitGet,
+                (g) => g.id == weightUnitGet,
           );
           selectWeightUnit.value = matchedWeightUnit;
           unitController.text = matchedWeightUnit.unit ?? '';

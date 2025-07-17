@@ -15,8 +15,9 @@ class PhoneNoOtpEnterScreen extends StatelessWidget {
   PhoneNoOtpEnterScreen({Key? key}) : super(key: key);
 
   final PhoneNoOtpEnterController controller = Get.find();
-  final EditProfileController editProfilecontroller =
-      Get.put(EditProfileController());
+  final EditProfileController editProfilecontroller = Get.put(
+    EditProfileController(),
+  );
 
   @override
   Widget build(BuildContext context) {
@@ -37,12 +38,11 @@ class PhoneNoOtpEnterScreen extends StatelessWidget {
                   children: [
                     Container(
                       margin: EdgeInsets.symmetric(
-                          horizontal: TextSizeUtility.scafoldPadding),
+                        horizontal: TextSizeUtility.scafoldPadding,
+                      ),
                       width: getWidth(),
                       padding: EdgeInsets.symmetric(horizontal: 16.w),
-                      // decoration: BoxDecoration(
-                      //     borderRadius: BorderRadius.circular(16.r),
-                      //     image: decorationAssetImage(ImageUtility.signupBg)),
+
                       child: Column(
                         crossAxisAlignment: CrossAxisAlignment.center,
                         children: [
@@ -51,36 +51,40 @@ class PhoneNoOtpEnterScreen extends StatelessWidget {
                             "OTP Verification",
                             textAlign: TextAlign.center,
                             style: StyleUtility.headerTextStyle.copyWith(
-                                fontSize: 20.sp, fontWeight: FontWeight.w600),
+                              fontSize: 20.sp,
+                              fontWeight: FontWeight.w600,
+                            ),
                           ),
                           sizedboxheight(20),
                           Align(
                             alignment: Alignment.centerLeft,
-                            child: Obx(() => Text(
-                                  "Enter code that we have sent to your whatsapp number ${editProfilecontroller.phoneOTPDataModel.value.data![0].countryCode}${editProfilecontroller.phoneOTPDataModel.value.data![0].phone}",
-                                  style: StyleUtility.ts16white400SoroFBF8FF
-                                      .copyWith(fontSize: 15.sp),
-                                )),
+                            child: Obx(
+                              () => Text(
+                                "Enter code that we have sent to your whatsapp number ${editProfilecontroller.phoneOTPDataModel.value.data![0].countryCode}${editProfilecontroller.phoneOTPDataModel.value.data![0].phone}",
+                                style: StyleUtility.ts16white400SoroFBF8FF
+                                    .copyWith(fontSize: 15.sp),
+                              ),
+                            ),
                           ),
                           sizedboxheight(40),
                           enterOtpPhonePinCodeFiledWidget(controller),
                           sizedboxheight(40),
                           verifyOtpPhoneNoVerifyBtn(controller),
                           sizedboxheight(5),
-                          //  resentOtpBtn(controller),
-                          SizedBox(
-                            height: 35.h,
-                          )
+
+                          SizedBox(height: 35.h),
                         ],
                       ),
-                    )
+                    ),
                   ],
                 ),
               ),
             ),
-            Obx(() => controller.isLoadingStack.value
-                ? circleProgressIndCustomDialogBehv()
-                : Container())
+            Obx(
+              () => controller.isLoadingStack.value
+                  ? circleProgressIndCustomDialogBehv()
+                  : Container(),
+            ),
           ],
         ),
       ),

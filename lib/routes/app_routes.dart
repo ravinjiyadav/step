@@ -220,13 +220,7 @@ class Routes {
       binding: WebViewBinding(PageType.howItIsWork),
       showCupertinoParallax: true,
     ),
-    // GetPage(
-    //   name: RouteName.eventScreen,
-    //   page: () => EventScreen(),
-    //   popGesture: true,
-    //   binding: EventBinding(),
-    //   showCupertinoParallax: true,
-    // ),
+
     GetPage(
       name: RouteName.withdrawScreen,
       page: () => WithdrawScreen(),
@@ -255,29 +249,7 @@ class Routes {
       binding: EditProfileBinding(),
       showCupertinoParallax: true,
     ),
-    // GetPage(
-    //   name: RouteName.nftDetailScreen,
-    //   page: () => NFTDetailScreen(),
-    //   popGesture: true,
-    //   binding: NFTDetailBindings(),
-    //   showCupertinoParallax: true,
-    // ),
 
-    // GetPage(
-    //   name: RouteName.walletScreen,
-    //   page: () => WalletScreen(),
-    //   popGesture: true,
-    //   binding: WalletBinding(),
-    //   showCupertinoParallax: true,
-    // ),
-
-    // GetPage(
-    //   name: RouteName.leaderBoardScreen,
-    //   page: () => LeaderBoardScreen(),
-    //   popGesture: true,
-    //   binding: LeaderBoardBinding(),
-    //   showCupertinoParallax: true,
-    // ),
     GetPage(
       name: RouteName.stepRewardHistory,
       page: () => StepRewardHistoryScreen(),
@@ -407,12 +379,7 @@ class Routes {
       binding: PhoneVerificationBindings(),
       popGesture: true,
     ),
-    // GetPage(
-    //   name: RouteName.alphaPackageScreen,
-    //   page: () => AlphaPackageScreen(),
-    //   binding: AlphaPackageBindings(),
-    //   popGesture: true,
-    // ),
+
     GetPage(
       name: RouteName.notificationListScreen,
       page: () => NotificationListScreen(),
@@ -547,10 +514,6 @@ class Routes {
 
   static Future<void> selectCountryScreen() async {
     return await Get.toNamed(RouteName.selectCountryScreen);
-  }
-
-  static Future<void> eventScreen() async {
-    return await Get.toNamed(RouteName.eventScreen);
   }
 
   static Future<void> changePasswordScreen() async {
@@ -752,12 +715,6 @@ class Routes {
   }
 
   /////PackageRenewal
-  static Future<void> alphaPackageScreen(int id) async {
-    return await Get.toNamed(
-      RouteName.alphaPackageScreen,
-      arguments: {"id": id},
-    );
-  }
 
   static Future<void> notificationListScreen() async {
     return await Get.toNamed(RouteName.notificationListScreen);

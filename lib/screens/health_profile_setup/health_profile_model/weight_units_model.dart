@@ -15,17 +15,17 @@ class WeightUnitModel {
     if (json['data'] != null) {
       data = <WeightUnitsData>[];
       json['data'].forEach((v) {
-        data!.add(new WeightUnitsData.fromJson(v));
+        data!.add(WeightUnitsData.fromJson(v));
       });
     }
   }
 
   Map<String, dynamic> toJson() {
-    final Map<String, dynamic> data = new Map<String, dynamic>();
-    data['success'] = this.success;
-    data['status'] = this.status;
-    data['msg'] = this.msg;
-    data['epoch'] = this.epoch;
+    final Map<String, dynamic> data = <String, dynamic>{};
+    data['success'] = success;
+    data['status'] = status;
+    data['msg'] = msg;
+    data['epoch'] = epoch;
     if (this.data != null) {
       data['data'] = this.data!.map((v) => v.toJson()).toList();
     }
@@ -45,9 +45,9 @@ class WeightUnitsData {
   }
 
   Map<String, dynamic> toJson() {
-    final Map<String, dynamic> data = new Map<String, dynamic>();
-    data['id'] = this.id;
-    data['unit'] = this.unit;
+    final Map<String, dynamic> data = <String, dynamic>{};
+    data['id'] = id;
+    data['unit'] = unit;
     return data;
   }
 }

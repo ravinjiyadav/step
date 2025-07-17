@@ -7,10 +7,10 @@ class GetHealthProfileDataModel {
 
   GetHealthProfileDataModel(
       {this.success,
-      this.status,
-      this.msg,
-      this.epoch,
-      this.healthProfileData});
+        this.status,
+        this.msg,
+        this.epoch,
+        this.healthProfileData});
 
   GetHealthProfileDataModel.fromJson(Map<String, dynamic> json) {
     success = json['success'];
@@ -51,17 +51,17 @@ class HealthProfileData {
 
   HealthProfileData(
       {this.userId,
-      this.gender,
-      this.dob,
-      this.weight,
-      this.weightUnit,
-      this.heightInCm,
-      this.fitnessGoal,
-      this.fitnessLevel,
-      this.profession,
-      this.heightFeet,
-      this.heightInches,
-      this.cityAdded
+        this.gender,
+        this.dob,
+        this.weight,
+        this.weightUnit,
+        this.heightInCm,
+        this.fitnessGoal,
+        this.fitnessLevel,
+        this.profession,
+        this.heightFeet,
+        this.heightInches,
+        this.cityAdded
       });
 
   HealthProfileData.fromJson(Map<String, dynamic> json) {

@@ -5,9 +5,7 @@ import 'package:pinput/pinput.dart';
 import 'package:step_app/logger/app_logger.dart';
 import 'package:step_app/utilities/app_strings.dart';
 import 'package:step_app/utilities/color_utility.dart';
-import 'package:step_app/utilities/style_utility.dart';
 import '../../../../widgets/buttons/button.dart';
-import 'package:otp_timer_button/otp_timer_button.dart';
 import 'otp_enter_controller.dart';
 
 Widget enterOtpPinCodeFiledWidget(OtpEnterForEmailVerifyController controller) {
@@ -60,21 +58,3 @@ Widget verifyOtpEmailVerifyBtn(OtpEnterForEmailVerifyController controller) {
       ));
 }
 
-Widget resentOtpBtn(OtpEnterForEmailVerifyController controller) {
-  return OtpTimerButton(
-    onPressed: () {
-      AppLogger.logD('resent btn click');
-      controller.reSendOtpBtnClick();
-    },
-    buttonType: ButtonType.text_button,
-    loadingIndicator: const CircularProgressIndicator(
-      strokeWidth: 2,
-      color: ColorUtility.color5C65E1,
-    ),
-    text: Text(
-      'Resend OTP',
-      style: StyleUtility.ts14white400Soro.copyWith(),
-    ),
-    duration: 60,
-  );
-}

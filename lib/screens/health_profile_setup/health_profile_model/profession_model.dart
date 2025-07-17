@@ -16,20 +16,20 @@ class ProfessionModel {
     if (json['professionList'] != null) {
       professionList = <ProfessionList>[];
       json['professionList'].forEach((v) {
-        professionList!.add(new ProfessionList.fromJson(v));
+        professionList!.add(ProfessionList.fromJson(v));
       });
     }
   }
 
   Map<String, dynamic> toJson() {
-    final Map<String, dynamic> data = new Map<String, dynamic>();
-    data['success'] = this.success;
-    data['status'] = this.status;
-    data['msg'] = this.msg;
-    data['epoch'] = this.epoch;
-    if (this.professionList != null) {
+    final Map<String, dynamic> data = <String, dynamic>{};
+    data['success'] = success;
+    data['status'] = status;
+    data['msg'] = msg;
+    data['epoch'] = epoch;
+    if (professionList != null) {
       data['professionList'] =
-          this.professionList!.map((v) => v.toJson()).toList();
+          professionList!.map((v) => v.toJson()).toList();
     }
     return data;
   }
@@ -47,9 +47,9 @@ class ProfessionList {
   }
 
   Map<String, dynamic> toJson() {
-    final Map<String, dynamic> data = new Map<String, dynamic>();
-    data['id'] = this.id;
-    data['profession'] = this.profession;
+    final Map<String, dynamic> data = <String, dynamic>{};
+    data['id'] = id;
+    data['profession'] = profession;
     return data;
   }
 }

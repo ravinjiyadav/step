@@ -141,7 +141,7 @@ class UpdateHealthProfileController extends GetxController {
             genderIdFromProfile != 0 &&
             genderTypeList1.any((g) => g.id == genderIdFromProfile)) {
           final matchedGender = genderTypeList1.firstWhere(
-            (g) => g.id == genderIdFromProfile,
+                (g) => g.id == genderIdFromProfile,
           );
           selectGenderType1.value = matchedGender;
           genderController.text = matchedGender.gender ?? '';
@@ -179,7 +179,7 @@ class UpdateHealthProfileController extends GetxController {
             weightUnitGet != 0 &&
             weightUnitList.any((g) => g.id == weightUnitGet)) {
           final matchedWeightUnit = weightUnitList.firstWhere(
-            (g) => g.id == weightUnitGet,
+                (g) => g.id == weightUnitGet,
           );
           selectWeightUnit.value = matchedWeightUnit;
           unitController.text = matchedWeightUnit.unit ?? '';
@@ -242,7 +242,7 @@ class UpdateHealthProfileController extends GetxController {
             fitnessGoal != 0 &&
             fitnessGoalList.any((g) => g.id == fitnessGoal)) {
           final matchedFitnessGoal = fitnessGoalList.firstWhere(
-            (g) => g.id == fitnessGoal,
+                (g) => g.id == fitnessGoal,
           );
           selectFitnessGoalType.value = matchedFitnessGoal;
           fitnessGoalControler.text = matchedFitnessGoal.goal ?? '';
@@ -281,7 +281,7 @@ class UpdateHealthProfileController extends GetxController {
             fitnessLevel != 0 &&
             fitnessLevelList.any((g) => g.id == fitnessLevel)) {
           final matchedFitnessLevel = fitnessLevelList.firstWhere(
-            (g) => g.id == fitnessLevel,
+                (g) => g.id == fitnessLevel,
           );
           selectFitnessLevelType.value = matchedFitnessLevel;
           fitnessLevelController.text = matchedFitnessLevel.fitnessLevel ?? '';
@@ -316,7 +316,7 @@ class UpdateHealthProfileController extends GetxController {
             profession != 0 &&
             professionList.any((g) => g.id == profession)) {
           final matchedProfession = professionList.firstWhere(
-            (g) => g.id == profession,
+                (g) => g.id == profession,
           );
           selectProfessionType.value = matchedProfession;
           professionController.text = matchedProfession.profession ?? '';
@@ -359,7 +359,7 @@ class UpdateHealthProfileController extends GetxController {
     return true;
   }
 
- 
+
   Future<void> sendAllData() async {
     isButtonLoading.value = true;
 
