@@ -275,7 +275,7 @@ class EditProfileController extends GetxController {
   }
 
   Future<void> getUserCountryList() async {
-    isLoading.value = true;
+    // isLoading.value = true;
     final Map res = await ApiService.getUserCountryList();
 
     List<CountryModelDataList> countryList = <CountryModelDataList>[];
@@ -291,12 +291,12 @@ class EditProfileController extends GetxController {
     this.countryList.assignAll(countryList);
     // countryList.assignAll(countryList);
     filteredCountryList.assignAll(countryList); // initialize filtered list
-    isLoading.value = false;
+    // isLoading.value = false;
   }
 
   Future<void> getStateListApi(id) async {
     try {
-      isLoading.value = true;
+      // isLoading.value = true;
       final Map res = await ApiService.getuserStateList(id);
 
       List<CountryModelDataList> stateList = <CountryModelDataList>[];
@@ -314,7 +314,7 @@ class EditProfileController extends GetxController {
     } catch (e) {
       AppLogger.logD("e $e");
     } finally {
-      isLoading.value = false;
+      // isLoading.value = false;
     }
   }
 

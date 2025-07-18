@@ -2,10 +2,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
-import 'package:reown_appkit/reown_appkit.dart';
 import 'package:step_app/logger/app_logger.dart';
-import 'package:step_app/models/country_state_city_model.dart';
-import 'package:step_app/screens/drawer_menu/edit_profile/country_state_city/country_state_city_screen.dart';
 import 'package:step_app/screens/drawer_menu/edit_profile/edit_profile_controller.dart';
 import 'package:step_app/screens/drawer_menu/edit_profile/edit_profile_widget.dart';
 import 'package:step_app/screens/drawer_menu/edit_profile/user_health_profile_header.dart';

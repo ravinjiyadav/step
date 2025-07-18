@@ -12,17 +12,17 @@ Widget enterOtpPhonePinCodeFiledWidget(PhoneNoOtpEnterController controller) {
   return CustomOtpField(controller: controller.otpController);
 }
 
-final defaultPinTheme = PinTheme(
-  width: 80.h,
-  height: 60.h,
-  textStyle: TextStyle(fontSize: 22.sp, color: ColorUtility.whiteColor),
-  margin: EdgeInsets.only(right: 8.w),
-  decoration: BoxDecoration(
-    color: ColorUtility.bgColor,
-    borderRadius: BorderRadius.circular(8.0),
-    border: Border.all(color: ColorUtility.color5C65E1, width: 1.0),
-  ),
-);
+// final defaultPinTheme = PinTheme(
+//   width: 80.h,
+//   height: 60.h,
+//   textStyle: TextStyle(fontSize: 22.sp, color: ColorUtility.whiteColor),
+//   margin: EdgeInsets.only(right: 8.w),
+//   decoration: BoxDecoration(
+//     color: ColorUtility.bgColor,
+//     borderRadius: BorderRadius.circular(8.0),
+//     border: Border.all(color: ColorUtility.color5C65E1, width: 1.0),
+//   ),
+// );
 
 Widget verifyOtpPhoneNoVerifyBtn(PhoneNoOtpEnterController controller) {
   return Obx(
