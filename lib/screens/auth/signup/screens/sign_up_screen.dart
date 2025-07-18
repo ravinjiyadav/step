@@ -175,8 +175,8 @@ class _SignUpScreenState extends State<SignUpScreen> {
                                         context: Get.context!,
                                         key: controller.countryGlobalKey,
                                         items: controller.countryList,
-                                        isFlag: true
-
+                                        isFlag: true,
+                                   
                                       );
 
                                   if (selected != null) {
@@ -186,6 +186,8 @@ class _SignUpScreenState extends State<SignUpScreen> {
                                         selected.emoji ?? '';
                                     controller.countryController.text =
                                         selected.name ?? '';
+                                    controller.stateList.value = [];
+                                     controller.cityList.value = [];
                                     controller.getStateListApi(selected.id);
                                     controller.stateController.clear();
                                     controller.cityController.clear();
@@ -229,19 +231,27 @@ class _SignUpScreenState extends State<SignUpScreen> {
                                   );
                                   return;
                                 } else {
-                                  final selected =
-                                      await showCommonDialogForCountryStateCity(
-                                        context: Get.context!,
-                                        key: controller.stateGlobalKey,
-                                        items: controller.stateList
-                                      );
-                                  if (selected != null) {
-                                    controller.selectStateId.value =
-                                        selected.id ?? 0;
-                                    controller.stateController.text =
-                                        selected.name ?? '';
-                                    controller.getCityListApi(selected.id);
-                                    controller.cityController.clear();
+                                  if (controller.stateList.isEmpty) {
+                                    AppNotifier.showInfoSnackBar(
+                                      message: "Please wait state is loading..",
+                                    );
+                                  } else {
+                                    final selected =
+                                        await showCommonDialogForCountryStateCity(
+                                          context: Get.context!,
+                                          key: controller.stateGlobalKey,
+                                          items: controller.stateList,
+                                        
+                                        );
+                                    if (selected != null) {
+                                      controller.selectStateId.value =
+                                          selected.id ?? 0;
+                                      controller.stateController.text =
+                                          selected.name ?? '';
+                                      controller.cityList.value = [];
+                                      controller.getCityListApi(selected.id);
+                                      controller.cityController.clear();
+                                    }
                                   }
                                 }
                               },
@@ -268,18 +278,25 @@ class _SignUpScreenState extends State<SignUpScreen> {
                                   );
                                   return;
                                 } else {
-                                  final selected =
-                                      await showCommonDialogForCountryStateCity(
-                                        context: Get.context!,
-                                        key: controller.cityGlobalKey,
-                                        items: controller.cityList
-                                      );
-                                  if (selected != null) {
-                                    controller.selectCityId.value =
-                                        selected.id ?? 0;
-                                    controller.cityController.text =
-                                        selected.name ?? '';
-                                    AppLogger.logD("cityID ${selected.id}");
+                                  if (controller.cityList.isEmpty) {
+                                    AppNotifier.showInfoSnackBar(
+                                      message: "Please wait city is loading..",
+                                    );
+                                  } else {
+                                    final selected =
+                                        await showCommonDialogForCountryStateCity(
+                                          context: Get.context!,
+                                          key: controller.cityGlobalKey,
+                                          items: controller.cityList,
+                                      
+                                        );
+                                    if (selected != null) {
+                                      controller.selectCityId.value =
+                                          selected.id ?? 0;
+                                      controller.cityController.text =
+                                          selected.name ?? '';
+                                      AppLogger.logD("cityID ${selected.id}");
+                                    }
                                   }
                                 }
                               },

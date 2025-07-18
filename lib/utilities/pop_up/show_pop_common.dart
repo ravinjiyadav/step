@@ -13,7 +13,6 @@ import 'package:step_app/utilities/color_utility.dart';
 import 'package:step_app/utilities/style_utility.dart';
 
 import '../../models/country_state_city_model.dart';
-import '../../screens/drawer_menu/edit_profile/edit_profile_widget.dart';
 
 Future<GenderDataList?> showPopMenuForGenderData({
   required BuildContext context,
@@ -82,26 +81,6 @@ Future<GenderDataList?> showPopMenuForGenderData({
         ),
       ),
     ],
-    // items:  // items.map((item) {
-    // return       PopupMenuItem<GenderDataList>(
-    //         value: item,
-    //         child: Column(
-    //           crossAxisAlignment: CrossAxisAlignment.start,
-    //           children: [
-    //             SizedBox(height: 5.h),
-    //             Text(
-    //               item.gender.toString(),
-    //               style: StyleUtility.soraNormalFFFFFTextStyle,
-    //             ),
-    //             SizedBox(height: 5.h),
-    //             Divider(
-    //               color: ColorUtility.colorFFFFF.withAlpha(40),
-    //               thickness: 0.5,
-    //             ),
-    //           ],
-    //         ),
-    //       );
-    //     }).toList(),
   );
 
   return selected;
@@ -129,26 +108,6 @@ Future<WeightUnitsData?> showPopMenuForUnit({
     ),
     color: ColorUtility.color171717,
     constraints: BoxConstraints(minWidth: size.width, maxWidth: size.width),
-    // items: items.map((item) {
-    //   return PopupMenuItem<WeightUnitsData>(
-    //     value: item,
-    //     child: Column(
-    //       crossAxisAlignment: CrossAxisAlignment.start,
-    //       children: [
-    //         SizedBox(height: 5.h),
-    //         Text(
-    //           item.unit.toString(),
-    //           style: StyleUtility.soraNormalFFFFFTextStyle,
-    //         ),
-    //         SizedBox(height: 5.h),
-    //         Divider(
-    //           color: ColorUtility.colorFFFFF.withAlpha(20),
-    //           thickness: 0.5,
-    //         ),
-    //       ],
-    //     ),
-    //   );
-    // }).toList(),
     items: [
       PopupMenuItem<WeightUnitsData>(
         enabled: false,
@@ -416,13 +375,13 @@ Future<FitnessGoalList?> showPopMenuForFitnessGoal({
     constraints: BoxConstraints(
       minWidth: size.width,
       maxWidth: size.width,
-      maxHeight: 150, // Limit height to allow scroll
+      maxHeight: 200, // Limit height to allow scroll
     ),
     items: [
       PopupMenuItem<FitnessGoalList>(
         enabled: false,
         child: SizedBox(
-          height: 170.h, // Fixed height for scroll view
+          height: 200.h, // Fixed height for scroll view
           child: SingleChildScrollView(
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
@@ -476,6 +435,7 @@ Future<FitnessGoalList?> showPopMenuForFitnessGoal({
 Future<T?> showCommonDialogForCountryStateCity<T>({
   required BuildContext context,
   required GlobalKey key,
+
   bool isFlag = false,
   required List<CountryModelDataList> items,
   double borderRadius = 8.0,
