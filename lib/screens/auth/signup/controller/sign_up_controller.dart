@@ -60,7 +60,6 @@ class SignUpController extends GetxController {
   }
 
   Future<void> getStateListApi(id) async {
-    loading.value = true;
     final Map res = await ApiService.getuserStateList(id);
 
     List<CountryModelDataList> stateList = <CountryModelDataList>[];
@@ -74,12 +73,10 @@ class SignUpController extends GetxController {
     }
 
     this.stateList.assignAll(stateList);
-    loading.value = false;
 
   }
 
   Future<void> getCityListApi(id) async {
-    loading.value = true;
 
     final Map res = await ApiService.getCityList(id);
 
@@ -94,7 +91,6 @@ class SignUpController extends GetxController {
     }
 
     this.cityList.assignAll(cityList);
-    loading.value = false;
 
   }
 
