@@ -92,7 +92,7 @@ class _UpdateHealthProfileScreenState extends State<UpdateHealthProfileScreen> {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: appbarOnlyTitleCenterBackgroundColorBlack(
-        "Health Profile Setup",
+        "Health Profile",
         isBackBtnShow: true,
         centerTitle: false,
       ),

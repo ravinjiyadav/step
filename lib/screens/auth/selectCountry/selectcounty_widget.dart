@@ -24,11 +24,21 @@ Widget textNote() {
   return Center(
     child: Padding(
       padding: EdgeInsets.only(left: 20.w),
-      child: Text(
-         // "Selecting the right country is essential : an incorrect choice might cause disruptions.",
-          "Please choose your accurate timezone to ensure smooth platform functionality.Incorrect selection may lead to disruptions in platform operations.",
-          style: StyleUtility.ts15white600SoroFBF8FF.copyWith(
-              fontSize: TextSizeUtility.textSize14.sp, color: Colors.orange)),
+      child: Column(
+        children: [
+          Text(
+             // "Selecting the right country is essential : an incorrect choice might cause disruptions.",
+              "Please choose your accurate timezone to ensure smooth platform functionality.",
+              style: StyleUtility.ts15white600SoroFBF8FF.copyWith(
+                  fontSize: TextSizeUtility.textSize14.sp, color: Colors.orange)),
+          Text(
+             // "Selecting the right country is essential : an incorrect choice might cause disruptions.",
+              "Incorrect selection may lead to disruptions in platform operations.",
+              style: StyleUtility.ts15white600SoroFBF8FF.copyWith(
+                fontStyle: FontStyle.italic,
+                  fontSize: TextSizeUtility.textSize14.sp, color: Colors.orange)),
+        ],
+      ),
     ),
   );
 }
