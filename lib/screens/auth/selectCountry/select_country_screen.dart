@@ -46,7 +46,7 @@ class SelectCountryScreen extends StatelessWidget {
               },
               buttonText: AppStrings.buttonContinue,
             ),
-            SizedBox(height: 17.h),
+            SizedBox(height: 35.h),
           ],
         ),
       ),
