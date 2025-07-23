@@ -22,14 +22,14 @@ class ReminderScreenModel {
   }
 
   Map<String, dynamic> toJson() {
-    final Map<String, dynamic> data = new Map<String, dynamic>();
-    data['success'] = this.success;
-    data['status'] = this.status;
-    data['msg'] = this.msg;
-    data['epoch'] = this.epoch;
-    if (this.reminderScreen != null) {
+    final Map<String, dynamic> data = <String, dynamic>{};
+    data['success'] = success;
+    data['status'] = status;
+    data['msg'] = msg;
+    data['epoch'] = epoch;
+    if (reminderScreen != null) {
       data['reminderScreen'] =
-          this.reminderScreen!.map((v) => v.toJson()).toList();
+          reminderScreen!.map((v) => v.toJson()).toList();
     }
     return data;
   }
@@ -54,12 +54,12 @@ class ReminderScreenList {
   }
 
   Map<String, dynamic> toJson() {
-    final Map<String, dynamic> data = new Map<String, dynamic>();
-    data['icon_url'] = this.iconUrl;
-    data['time'] = this.time;
-    data['title'] = this.title;
-    data['message'] = this.message;
-    data['image_url'] = this.imageUrl;
+    final Map<String, dynamic> data = <String, dynamic>{};
+    data['icon_url'] = iconUrl;
+    data['time'] = time;
+    data['title'] = title;
+    data['message'] = message;
+    data['image_url'] = imageUrl;
     return data;
   }
 }

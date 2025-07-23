@@ -18,14 +18,12 @@ class ApiEndPoint {
 
   // live
 
+  // static int androidAppVersion = 35; //2  july
+  // static int iosAppVersion = 35; // 2 july
 
 
-  // static int androidAppVersion = 34; //24  june
-  // static int iosAppVersion = 34; // 24 june
-
-  static int androidAppVersion = 35; //2  july
-  static int iosAppVersion = 35; // 2 july
-
+  static int androidAppVersion = 36; //22  july
+  static int iosAppVersion = 36; // 22 july
 
   // Date 9 sept 2024
   //   New data base url -
@@ -143,7 +141,12 @@ class ApiEndPoint {
   static const toggleReminderStatusAPi = "/v3/reminderStatus";
   static const deleteReminderAPi = "/v3/reminder";
   static const editReminderAPi = "/v3/reminder";
+  static const updatecityAPi = "/v3/updatecity";
 
   ////////////Health Metrix BMI BMR  Api
   static const calculateHealthMetrixApi = "/v3/calculateMetrics";
+
+
+
+
 }

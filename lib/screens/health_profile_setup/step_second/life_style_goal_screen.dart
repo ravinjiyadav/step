@@ -1,0 +1,191 @@
+import 'package:flutter/material.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:get/get.dart';
+import 'package:step_app/screens/health_profile_setup/step_second/life_style_goal_controller.dart';
+import 'package:step_app/screens/health_profile_setup/step_first/user_health_profile_info/user_health_profile_info_controller.dart';
+import 'package:step_app/screens/health_profile_setup/widgets/progress_bar_widget.dart';
+import 'package:step_app/utilities/pop_up/show_pop_common.dart';
+import 'package:step_app/widgets/appbars/common_appbar.dart';
+import 'package:step_app/widgets/buttons/custom_button.dart';
+import 'package:step_app/widgets/footer_gif_widget.dart';
+import 'package:step_app/widgets/no_data_found.dart';
+import 'package:step_app/widgets/textfield/blacktextfield.dart';
+import 'package:step_app/widgets/textfield/validations_field.dart';
+
+class LifestyleGoalsScreenScreen extends StatefulWidget {
+  const LifestyleGoalsScreenScreen({super.key});
+
+  @override
+  State<LifestyleGoalsScreenScreen> createState() =>
+      _LifestyleGoalsScreenScreenState();
+}
+
+class _LifestyleGoalsScreenScreenState
+    extends State<LifestyleGoalsScreenScreen> {
+  final LifeStyleGoalController controller = Get.find();
+  final UserHealthProfileInfoController healthProfileController = Get.find();
+  @override
+  void initState() {
+    super.initState();
+    controller.allApiLifeStyle();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      appBar: appbarOnlyTitleCenterBackgroundColorBlack(
+        "Profile Setup",
+        isBackBtnShow: true,
+        centerTitle: false,
+      ),
+      body: SafeArea(
+        child: Stack(
+          children: [
+            FooterGifWidget(),
+            Padding(
+              padding: EdgeInsets.symmetric(horizontal: 16.w, vertical: 24.h),
+              child: Obx(
+                () => controller.isLoading.value
+                    ? circleProgressIndCustom()
+                    : Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          ProgressBarWidget(
+                            stepIndex: 1,
+                            totalSteps:
+                                controller
+                                        .healthProfileController
+                                        .getHealthProfileData
+                                        .value
+                                    .cityAdded ==
+                                    true
+                                    ? 2
+                                    : 3,
+                            quetionText: '2',
+                            titleText: 'Your Lifestyle & Goals',
+                            subText:
+                                'Tell us how you live and what you aim to achieve',
+                          ),
+                          SizedBox(height: 24.h),
+                          Expanded(
+                            child: Form(
+                              key: controller.formKey,
+                              child: Column(
+                                children: [
+                                  BlacktextField(
+                                    readonly: true,
+                                    key: controller.professionTypeGlobalKey,
+                                    isEnable: false,
+                                    title: "Profession",
+                                    isAstricShow: false,
+                                    suffixIconSow: true,
+                                    suffixIcon: Icons.arrow_drop_down,
+                                    suffixIconColor: Colors.white,
+                                    onTapTextField: () async {
+                                      final selected =
+                                          await showPopMenuFoProfession(
+                                            context: context,
+                                            key: controller
+                                                .professionTypeGlobalKey,
+                                            items: controller.professionList,
+                                          );
+                                      if (selected != null) {
+                                        controller.selectProfessionType.value =
+                                            selected;
+                                        controller.professionController.text =
+                                            selected.profession.toString();
+                                      }
+                                    },
+                                    controller: controller.professionController,
+                                    hintText: "Select Profession",
+                                    validators: validateProfession,
+                                  ),
+                                  SizedBox(height: 20.h),
+                                  BlacktextField(
+                                    readonly: true,
+                                    key: controller.fitnessLevelKey,
+                                    isEnable: false,
+                                    title: "Fitness Level",
+                                    isAstricShow: false,
+                                    suffixIconSow: true,
+                                    suffixIcon: Icons.arrow_drop_down,
+                                    suffixIconColor: Colors.white,
+                                    onTapTextField: () async {
+                                      final selected =
+                                          await showPopMenuForFitnessLevel(
+                                            context: context,
+                                            key: controller.fitnessLevelKey,
+                                            items: controller.fitnessLevelList,
+                                          );
+                                      if (selected != null) {
+                                        controller
+                                                .selectFitnessLevelType
+                                                .value =
+                                            selected;
+                                        controller.fitnessLevelController.text =
+                                            selected.fitnessLevel.toString();
+                                      }
+                                    },
+                                    controller:
+                                        controller.fitnessLevelController,
+                                    hintText: "Select Fitness Level",
+                                    validators: validateFitnessLevel,
+                                  ),
+                                  SizedBox(height: 20.h),
+                                  BlacktextField(
+                                    readonly: true,
+                                    key: controller.fitnessGoalKey,
+                                    isEnable: false,
+                                    title: "Fitness Goal",
+                                    isAstricShow: false,
+                                    suffixIconSow: true,
+                                    suffixIcon: Icons.arrow_drop_down,
+                                    suffixIconColor: Colors.white,
+                                    onTapTextField: () async {
+                                      final selected =
+                                          await showPopMenuForFitnessGoal(
+                                            context: context,
+                                            key: controller.fitnessGoalKey,
+                                            items: controller.fitnessGoalList,
+                                          );
+                                      if (selected != null) {
+                                        controller.selectFitnessGoalType.value =
+                                            selected;
+                                        controller.fitnessGoalControler.text =
+                                            selected.goal.toString();
+                                      }
+                                    },
+                                    controller: controller.fitnessGoalControler,
+                                    hintText: "Select Fitness Goal",
+                                    validators: validateFitnessGoal,
+                                  ),
+                                  Spacer(),
+                                  CustomButton(
+                                    buttonText: "Submit",
+                                    isLoading: controller.isButtonLoading.value,
+                                    height: 44.h,
+                                    onTap: () async {
+                                      if (controller.formKey.currentState ==
+                                              null ||
+                                          !controller.formKey.currentState!
+                                              .validate()) {
+                                        return;
+                                      } else {
+                                        await controller.sendAllData();
+                                      }
+                                    },
+                                  ),
+                                ],
+                              ),
+                            ),
+                          ),
+                        ],
+                      ),
+              ),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+}

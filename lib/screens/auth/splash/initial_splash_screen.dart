@@ -31,32 +31,7 @@ class _SplashScreenState extends State<InitialSplashScreen> {
             fit: BoxFit.fill,
           ),
         ),
-        child: 
-        Image.asset(ImageUtility.logoGif)
-        // Column(
-        //   crossAxisAlignment: CrossAxisAlignment.center,
-        //   mainAxisAlignment: MainAxisAlignment.center,
-        //   children: [
-        //     Image.asset(ImageUtility.logo, width: 162.w, fit: BoxFit.fill),
-        //     SizedBox(height: 14.h, width: double.infinity),
-        //     Image.asset(
-        //       ImageUtility.stepMintTextImage,
-        //       height: 56.h,
-        //       fit: BoxFit.fill,
-        //     ),
-        //     SizedBox(height: 14.h),
-        //     Padding(
-        //       padding: EdgeInsets.symmetric(horizontal: 20.w),
-        //       child: Text(
-        //         "Transform Steps into\nStrength & Rewards",
-        //         style: StyleUtility.soro400colorD2D2D2.copyWith(
-        //           fontSize: TextSizeUtility.textSize16.sp,
-        //         ),
-        //         textAlign: TextAlign.center,
-        //       ),
-        //     ),
-        //   ],
-        // ),
+        child: Image.asset(ImageUtility.logoGif),
       ),
     );
   }

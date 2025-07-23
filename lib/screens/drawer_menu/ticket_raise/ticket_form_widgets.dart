@@ -1,5 +1,4 @@
 import 'dart:io';
-import 'package:dropdown_button2/dropdown_button2.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
@@ -18,7 +17,6 @@ import 'package:step_app/utilities/image_utility.dart';
 import 'package:step_app/utilities/style_utility.dart';
 import 'package:step_app/utilities/text_size_utility.dart';
 import 'package:step_app/widgets/textfield/blacktextfield.dart';
-import 'package:step_app/widgets/textfield/textfield.dart';
 import 'package:step_app/widgets/buttons/custom_button.dart';
 import 'package:step_app/widgets/checkbox.dart';
 import 'package:step_app/widgets/no_data_found.dart';
@@ -74,7 +72,7 @@ Widget generateTicketFormWidget(TicketRaiseController controller) {
                         TextSpan(
                           text: " Terms & Conditions",
                           style:
-                              StyleUtility.soraRegularWhiteTextStyle.copyWith(
+                          StyleUtility.soraRegularWhiteTextStyle.copyWith(
                             fontSize: TextSizeUtility.textSize13.sp,
                             decoration: TextDecoration.underline,
                             color: ColorUtility.color5C65E1,
@@ -249,26 +247,25 @@ Widget titleTextFieldTicketWidget(TicketRaiseController controller) {
 
 Widget ticketType(TicketRaiseController controller) {
   return Obx(() => SizedBox(
-          child: Column(
+      child: Column(
         mainAxisAlignment: MainAxisAlignment.start,
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           DropdownButtonFormField<DropdownModel>(
             decoration: InputDecoration(
               label: RichText(
-                    text: TextSpan(
-                      text: 'Issue Type',
-                      style: StyleUtility.ts14white400SoroFBF8FF
-                          .copyWith(fontSize: TextSizeUtility.textSize16.sp),
-                      children: [
-                        TextSpan(
-                          text: '*',
-                          style: TextStyle(color: Colors.red),
-                        )
-                      ],
-                    ),
-                  ) ??
-                  null,
+                text: TextSpan(
+                  text: 'Issue Type',
+                  style: StyleUtility.ts14white400SoroFBF8FF
+                      .copyWith(fontSize: TextSizeUtility.textSize16.sp),
+                  children: [
+                    TextSpan(
+                      text: '*',
+                      style: TextStyle(color: Colors.red),
+                    )
+                  ],
+                ),
+              ) ,
               labelStyle: StyleUtility.hintTextStyle.copyWith(
                 fontSize: TextSizeUtility.textSize14.sp,
                 color: Colors.white,
@@ -290,7 +287,7 @@ Widget ticketType(TicketRaiseController controller) {
               filled: true,
               fillColor: Colors.transparent,
               contentPadding:
-                  EdgeInsets.symmetric(horizontal: 16.w, vertical: 12.h),
+              EdgeInsets.symmetric(horizontal: 16.w, vertical: 12.h),
             ),
             isExpanded: true,
             dropdownColor: ColorUtility.color000000,
@@ -325,8 +322,8 @@ Widget ticketType(TicketRaiseController controller) {
               AppLogger.logD('Selected ID: ${selectedModel.value}');
             },
           ),
-      
-      
+
+
         ],
       )));
 }
@@ -348,7 +345,7 @@ Widget imageUploadTicketWidget(TicketRaiseController controller) {
       ),
       sizedboxheight(8),
       Obx(
-        () => Container(
+            () => Container(
           width: getWidth(),
           height: 130.h,
           decoration: BoxDecoration(
@@ -360,43 +357,43 @@ Widget imageUploadTicketWidget(TicketRaiseController controller) {
           child: controller.isLoadingImage.value
               ? circleProgressIndCustom()
               : controller.imagePath.value != ""
-                  ? Stack(
-                      children: [
-                        Center(
-                          child: Image.file(File(controller.imagePath.value)),
-                        ),
-                        Positioned(
-                            top: 5.h,
-                            right: 5.h,
-                            child: InkWell(
-                              onTap: () {
-                                controller.imagePath.value = '';
-                              },
-                              child: const Icon(
-                                Icons.cancel,
-                                color: Colors.white,
-                              ),
-                            ))
-                      ],
-                    )
-                  : InkWell(
-                      onTap: () {
-                        controller.imagePickOnClick();
-                      },
-                      child: Column(
-                        mainAxisAlignment: MainAxisAlignment.center,
-                        children: [
-                          SizedBox(
-                            width: 40.h,
-                            height: 40.h,
-                            child: Image.asset(ImageUtility.uploadIcon),
-                          ),
-                          Text('upload',
-                              style: StyleUtility.inputTextStyle
-                                  .copyWith(color: ColorUtility.colorFFFFF)),
-                        ],
-                      ),
+              ? Stack(
+            children: [
+              Center(
+                child: Image.file(File(controller.imagePath.value)),
+              ),
+              Positioned(
+                  top: 5.h,
+                  right: 5.h,
+                  child: InkWell(
+                    onTap: () {
+                      controller.imagePath.value = '';
+                    },
+                    child: const Icon(
+                      Icons.cancel,
+                      color: Colors.white,
                     ),
+                  ))
+            ],
+          )
+              : InkWell(
+            onTap: () {
+              controller.imagePickOnClick();
+            },
+            child: Column(
+              mainAxisAlignment: MainAxisAlignment.center,
+              children: [
+                SizedBox(
+                  width: 40.h,
+                  height: 40.h,
+                  child: Image.asset(ImageUtility.uploadIcon),
+                ),
+                Text('upload',
+                    style: StyleUtility.inputTextStyle
+                        .copyWith(color: ColorUtility.colorFFFFF)),
+              ],
+            ),
+          ),
         ),
       )
     ],
@@ -422,13 +419,13 @@ Widget videoUploadTicketWidget(TicketRaiseController controller) {
         child: Row(
           children: [
             Obx(
-              () => Expanded(
+                  () => Expanded(
                   child: Text(
-                controller.videoPath.value == ''
-                    ? "Upload video"
-                    : basename(controller.videoPath.value),
-                style: StyleUtility.ts14white400Soro,
-              )),
+                    controller.videoPath.value == ''
+                        ? "Upload video"
+                        : basename(controller.videoPath.value),
+                    style: StyleUtility.ts14white400Soro,
+                  )),
             ),
             InkWell(
               onTap: () {

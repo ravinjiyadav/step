@@ -18,7 +18,8 @@ class SelectCountryScreen extends StatelessWidget {
     return Scaffold(
       backgroundColor: ColorUtility.color0D0D0E,
       body: SafeArea(
-          child: Obx(() => controller.isLoading.value
+        child: Obx(
+          () => controller.isLoading.value
               ? circleProgressIndCustom()
               : Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
@@ -31,14 +32,23 @@ class SelectCountryScreen extends StatelessWidget {
                     countryList(controller),
                     sizedboxheight(25.0),
                   ],
-                ))),
+                ),
+        ),
+      ),
       bottomNavigationBar: Padding(
         padding: EdgeInsets.symmetric(horizontal: 16.w).copyWith(bottom: 16.h),
-        child: CustomButton(
-            onTap: () {
-              controller.continueBtnClick();
-            },
-            buttonText: AppStrings.buttonContinue),
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            CustomButton(
+              onTap: () {
+                controller.continueBtnClick();
+              },
+              buttonText: AppStrings.buttonContinue,
+            ),
+            SizedBox(height: 35.h),
+          ],
+        ),
       ),
     );
   }

@@ -3,32 +3,67 @@ import 'package:get/get.dart';
 import 'package:intl/intl.dart';
 import 'package:step_app/logger/app_logger.dart';
 import 'package:step_app/networking/api_service.dart';
+import 'package:step_app/screens/drawer_menu/edit_profile/update_health_profile_screen/get_health_data_model.dart';
 import 'package:step_app/screens/health_profile_setup/health_profile_model/gender_health_profile_model.dart';
 import 'package:step_app/screens/health_profile_setup/health_profile_model/weight_units_model.dart';
 
 class UserHealthProfileInfoController extends GetxController {
   RxBool isLoading = false.obs;
 
+  final GlobalKey<FormState> formKey = GlobalKey();
+
   var selectedHeight = ''.obs;
-  int? selectedFeet;
-  int? selectedInch;
+  var selectedFeet = 0.obs;
+  var selectedInch = 0.obs;
   var isHeightSelected = false.obs;
+  int? feetValue;
+  int? inchValue;
+
+  allApiOfHealth() async {
+    isLoading.value = true;
+    await getHealthProfileDataApi();
+    await getGenderListApi();
+    await getWeightUnitsAPi();
+    isLoading.value = false;
+  }
 
   void updateHeight(String feet, String inch) {
-    selectedHeight.value = "$feet $inch";
+    feet = feet.trim();
+    inch = inch.trim();
+    selectedHeight.value = "${feetValue ?? ''} ft ${inchValue ?? ''} inches"
+        .trim(); // Show empty if null
+    // Check if feet and inch are valid
+    if (feet.isEmpty || inch.isEmpty) {
+      // If either is empty, set values to null for API
+      feetValue = null;
+      inchValue = null;
+      isHeightSelected.value = false; // Update selection status
+    } else {
+      final numericFeet = feet.replaceAll(RegExp(r'[^0-9]'), '');
+      final numericInch = inch.replaceAll(RegExp(r'[^0-9]'), '');
 
-    final numericFeet = feet.replaceAll(RegExp(r'[^0-9]'), '');
-    final numericInch = inch.replaceAll(RegExp(r'[^0-9]'), '');
+      // Parse the numeric values
+      feetValue = int.tryParse(numericFeet);
+      inchValue = int.tryParse(numericInch);
 
-    final feetValue = int.tryParse(numericFeet) ?? 0;
-    final inchValue = int.tryParse(numericInch) ?? 0;
+      // Check if parsing was successful
+      if (feetValue == null || inchValue == null) {
+        feetValue = null;
+        inchValue = null;
+        isHeightSelected.value = false; // Update selection status
+      } else {
+        isHeightSelected.value = true; // Update selection status if valid
+      }
+    }
 
-    isHeightSelected.value = true;
-    selectedFeet = feetValue;
-    selectedInch = inchValue;
+    // Update the observable values for UI
 
-    AppLogger.logD("SelectedFeet: ${selectedFeet}");
-    AppLogger.logD("Selected Inch: ${selectedInch}");
+    selectedFeet.value = feetValue ?? 0; // Default to 0 if null
+    selectedInch.value = inchValue ?? 0; // Default to 0 if null
+
+    // Log the selected values
+    AppLogger.logD("Selected Feet: ${selectedFeet.value}");
+    AppLogger.logD("Selected Inch: ${selectedInch.value}");
   }
 
   final TextEditingController dobController = TextEditingController();
@@ -36,7 +71,6 @@ class UserHealthProfileInfoController extends GetxController {
   final TextEditingController heightController = TextEditingController();
 
   //////////////Gender Api /////////////////////////////////////////
-  // Rx<GenderHealthModel> genderHealthModel = GenderHealthModel().obs;
   RxList<GenderDataList> genderTypeList = <GenderDataList>[].obs;
   Rx<GenderDataList?> selectGenderType = Rx<GenderDataList?>(null);
   TextEditingController genderController = TextEditingController();
@@ -46,11 +80,33 @@ class UserHealthProfileInfoController extends GetxController {
   final GlobalKey genderTypeGlobalKey = GlobalKey();
   final GlobalKey unitTypeGlobalKey = GlobalKey();
 
+  /////Get Health Profile Data
+  ///
+  Rx<HealthProfileData> getHealthProfileData = HealthProfileData().obs;
+
+  Future<void> getHealthProfileDataApi() async {
+    final Map res = await ApiService.getHealthProfileAPi();
+    HealthProfileData getHealthProfileData = HealthProfileData();
+    if (res["success"]) {
+      getHealthProfileData = HealthProfileData.fromJson(res["data"] ?? {});
+      update();
+    }
+    this.getHealthProfileData.value = getHealthProfileData;
+
+    healthDataIntialize();
+    update();
+  }
+
+  healthDataIntialize() {
+    dobController.text = getHealthProfileData.value.dob ?? '';
+    weightController.text = getHealthProfileData.value.weight?.toString() ?? '';
+    selectedFeet.value = getHealthProfileData.value.heightFeet ?? 0;
+    selectedInch.value = getHealthProfileData.value.heightInches ?? 0;
+    update();
+  }
 
   getGenderListApi() async {
     try {
-      isLoading.value = true;
-
       final Map res = await ApiService.getGenderListApi();
 
       if (res["success"] == true) {
@@ -59,14 +115,22 @@ class UserHealthProfileInfoController extends GetxController {
             .map((e) => GenderDataList.fromJson(e))
             .toList();
         genderTypeList.assignAll(extractedList);
+        final int? genderId = getHealthProfileData.value.gender;
+        if (genderId != null &&
+            genderId != 0 &&
+            genderTypeList.any((g) => g.id == genderId)) {
+          final updateGender = genderTypeList.firstWhere(
+                (g) => g.id == genderId,
+          );
+          selectGenderType.value = updateGender;
+          genderController.text = updateGender.gender ?? '';
+        }
       } else {
-        AppLogger.logD("Failed to fetch gender list  ${res['msg']}");
+        AppLogger.logD("Failed to Firstly fetch gender list  ${res['msg']}");
       }
     } catch (e) {
       AppLogger.logD("Error fetching gender list: $e");
-    } finally {
-      isLoading.value = false;
-    }
+    } finally {}
   }
 
   //////////////Gender Api /////////////////////////////////////////
@@ -76,8 +140,6 @@ class UserHealthProfileInfoController extends GetxController {
 
   getWeightUnitsAPi() async {
     try {
-      isLoading.value = true;
-
       final Map res = await ApiService.weightUnitsAPi();
 
       if (res["success"] == true) {
@@ -86,15 +148,27 @@ class UserHealthProfileInfoController extends GetxController {
             .map((e) => WeightUnitsData.fromJson(e))
             .toList();
         weightUnitList.assignAll(extractedList);
+        final int? weightUnitGet = getHealthProfileData.value.weightUnit;
+
+        if (weightUnitGet != null &&
+            weightUnitGet != 0 &&
+            weightUnitList.any((g) => g.id == weightUnitGet)) {
+          final matchedWeightUnit = weightUnitList.firstWhere(
+                (g) => g.id == weightUnitGet,
+          );
+          selectWeightUnit.value = matchedWeightUnit;
+          unitController.text = matchedWeightUnit.unit ?? '';
+          AppLogger.logD(
+            "Selected WeightUnit from API: ${matchedWeightUnit.unit}",
+          );
+        }
       } else {
         // Handle the case where the API call was not successful
         AppLogger.logD("Failed to fetch weight units: ${res['msg']}");
       }
     } catch (e) {
       AppLogger.logD("Error fetching weight units: $e");
-    } finally {
-      isLoading.value = false;
-    }
+    } finally {}
   }
 
   Future<void> selectDate(BuildContext context) async {

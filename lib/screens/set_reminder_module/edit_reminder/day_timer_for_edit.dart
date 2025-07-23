@@ -37,8 +37,6 @@ Future<void> showDaysPopupMenuEdit({
               ...controller.defaultValues.map(
                 (item) => _buildRadioOption(controller, item.days!, item.days!),
               ),
-
-              // .toList(),
               Divider(color: Colors.grey.withOpacity(0.5)),
 
               _buildRadioOption(controller, "Custom", "Custom"),
@@ -101,9 +99,9 @@ Widget _buildRadioOption(
   String value,
 ) {
   return GestureDetector(
-     onTap: () => controller.setDefaultSelected(value),
+    onTap: () => controller.setDefaultSelected(value),
     child: Container(
-        color: Colors.transparent,
+      color: Colors.transparent,
       child: Row(
         children: [
           Radio<String>(

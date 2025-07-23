@@ -9,7 +9,7 @@ import 'package:step_app/screens/drawer_menu/wallet/controller/step_wallet_histo
 import 'package:step_app/screens/drawer_menu/wallet/controller/vesting_wallet_history_controller.dart';
 import 'package:step_app/screens/drawer_menu/wallet/controller/wallet_controller.dart';
 import 'package:step_app/user_controller/crypto_controller.dart';
-import 'package:step_app/widgets/screenshot/screenshot_controller.dart';
+// import 'package:step_app/widgets/screenshot/screenshot_controller.dart';
 import '../screens/bottomNavigation/forecast/forecast_controller.dart';
 
 class BottomNavBarBindings implements Bindings {
@@ -18,7 +18,7 @@ class BottomNavBarBindings implements Bindings {
     Get.lazyPut(() => BottomNavBarController());
     Get.lazyPut(() => DashboardController());
     Get.lazyPut(() => ActivitiesController());
-    Get.lazyPut(() => ScreenShotCaptureController());
+    // Get.lazyPut(() => ScreenShotCaptureController());
     Get.lazyPut(() => ForecastController());
     Get.lazyPut(() => EditProfileController());
     Get.lazyPut(() => NftBoxController());

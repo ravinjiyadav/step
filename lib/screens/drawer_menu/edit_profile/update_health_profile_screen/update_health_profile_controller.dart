@@ -1,4 +1,3 @@
-import 'package:collection/collection.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:intl/intl.dart';
@@ -17,7 +16,6 @@ class UpdateHealthProfileController extends GetxController {
   RxBool isLoading = false.obs;
   RxBool isButtonLoading = false.obs;
   RxBool isSaveEnabled = false.obs;
-
   var selectedHeight = ''.obs;
   var selectedFeet = 0.obs;
   var selectedInch = 0.obs;
@@ -40,6 +38,10 @@ class UpdateHealthProfileController extends GetxController {
   final GlobalKey professionTypeGlobalKey = GlobalKey();
   final GlobalKey fitnessLevelKey = GlobalKey();
   final GlobalKey fitnessGoalKey = GlobalKey();
+
+
+  final GlobalKey<FormState> formKey = GlobalKey();
+
 
   allApi() async {
     isLoading.value = true;
@@ -139,7 +141,7 @@ class UpdateHealthProfileController extends GetxController {
             genderIdFromProfile != 0 &&
             genderTypeList1.any((g) => g.id == genderIdFromProfile)) {
           final matchedGender = genderTypeList1.firstWhere(
-            (g) => g.id == genderIdFromProfile,
+                (g) => g.id == genderIdFromProfile,
           );
           selectGenderType1.value = matchedGender;
           genderController.text = matchedGender.gender ?? '';
@@ -177,7 +179,7 @@ class UpdateHealthProfileController extends GetxController {
             weightUnitGet != 0 &&
             weightUnitList.any((g) => g.id == weightUnitGet)) {
           final matchedWeightUnit = weightUnitList.firstWhere(
-            (g) => g.id == weightUnitGet,
+                (g) => g.id == weightUnitGet,
           );
           selectWeightUnit.value = matchedWeightUnit;
           unitController.text = matchedWeightUnit.unit ?? '';
@@ -240,7 +242,7 @@ class UpdateHealthProfileController extends GetxController {
             fitnessGoal != 0 &&
             fitnessGoalList.any((g) => g.id == fitnessGoal)) {
           final matchedFitnessGoal = fitnessGoalList.firstWhere(
-            (g) => g.id == fitnessGoal,
+                (g) => g.id == fitnessGoal,
           );
           selectFitnessGoalType.value = matchedFitnessGoal;
           fitnessGoalControler.text = matchedFitnessGoal.goal ?? '';
@@ -279,7 +281,7 @@ class UpdateHealthProfileController extends GetxController {
             fitnessLevel != 0 &&
             fitnessLevelList.any((g) => g.id == fitnessLevel)) {
           final matchedFitnessLevel = fitnessLevelList.firstWhere(
-            (g) => g.id == fitnessLevel,
+                (g) => g.id == fitnessLevel,
           );
           selectFitnessLevelType.value = matchedFitnessLevel;
           fitnessLevelController.text = matchedFitnessLevel.fitnessLevel ?? '';
@@ -314,7 +316,7 @@ class UpdateHealthProfileController extends GetxController {
             profession != 0 &&
             professionList.any((g) => g.id == profession)) {
           final matchedProfession = professionList.firstWhere(
-            (g) => g.id == profession,
+                (g) => g.id == profession,
           );
           selectProfessionType.value = matchedProfession;
           professionController.text = matchedProfession.profession ?? '';
@@ -357,28 +359,6 @@ class UpdateHealthProfileController extends GetxController {
     return true;
   }
 
-  // Map<String, dynamic> getOriginalHealthData() {
-  //   return {
-  //     "gender": getHealthProfileData.value.gender,
-  //     "dob": getHealthProfileData.value.dob?.trim() ?? '',
-  //     "weight": getHealthProfileData.value.weight ?? '',
-  //     "weight_unit": getHealthProfileData.value.weightUnit,
-  //     "height_feet": getHealthProfileData.value.heightFeet,
-  //     "height_inches": getHealthProfileData.value.heightInches,
-  //     "fitness_goal": getHealthProfileData.value.fitnessGoal,
-  //     "fitness_level": getHealthProfileData.value.fitnessLevel,
-  //     "profession": getHealthProfileData.value.profession,
-  //   };
-  // }
-
-  // Map<String, dynamic> normalize(Map<String, dynamic> data) {
-  //   return data.map((key, value) {
-  //     if (value == null || value.toString().trim().isEmpty) {
-  //       return MapEntry(key, null);
-  //     }
-  //     return MapEntry(key, value.toString().trim());
-  //   });
-  // }
 
   Future<void> sendAllData() async {
     isButtonLoading.value = true;

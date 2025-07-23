@@ -42,12 +42,14 @@ class LoyaltyProgramDetailController extends GetxController {
 
       String date = Get.arguments["date"] ?? "";
       AppLogger.logD("date is ${date}");
-      var response = await ApiService.getLoyaltyBonusDetails(perms: {
-       // "date": "2024-09-10T18:30:00.000Z",
-        "date": date,
-        "limit": 10,
-        "page": currentPage.value
-      });
+      var response = await ApiService.getLoyaltyBonusDetails(
+        perms: {
+          // "date": "2024-09-10T18:30:00.000Z",
+          "date": date,
+          "limit": 10,
+          "page": currentPage.value,
+        },
+      );
 
       if (response.success == true) {
         List<Rows> newList = response.data?.rows?.toList() ?? [];
@@ -73,45 +75,4 @@ class LoyaltyProgramDetailController extends GetxController {
       isLoading.value = false;
     }
   }
-
-// Future<void> getLoyaltyBonusDetailsApi({bool isLoadMore = false}) async {
-//   if (isLoadMore &&
-//       (!hasMoreData.value || currentPage.value > totalPages.value)) {
-//     return; // Stop if no more pages or we have reached the last page
-//   }
-//
-//   if (isLoadMore == true) {
-//     hasMoreData.value = true; // Indicate loading more data
-//     AppLogger.logD("Loading more");
-//   } else {
-//     isLoading.value = true; // Indicate initial data loading
-//   }
-//
-//   await Future.delayed(Duration(seconds: 2));
-//
-//   await NetworkCalls.getLoyaltyBonusDetails(perms: {
-//     "date": "2024-09-10T18:30:00.000Z",
-//     "limit": 5,
-//     "page": currentPage.value
-//   }).then((value) {
-//     if (value.success == true) {
-//       List<Rows> list = value.data?.rows?.toList() ?? [];
-//
-//       totalPages.value = value.data?.totalPages ?? 1;
-//
-//       if (list.isEmpty) {
-//         hasMoreData.value = false; // No more data available
-//       } else {
-//         loyaltyProgramDetailModel.addAll(list); // Append new data to list
-//         currentPage.value++; // Increment page number for next load
-//       }
-//     } else {
-//       showdialogApiError(value.msg ?? "");
-//     }
-//   }).onError((error, stackTrace) {
-//     showdialogApiError(error.toString());
-//   });
-//
-//   isLoading.value = false; // Finished initial loading
-// }
 }

@@ -137,7 +137,7 @@ class _CommunityRewardScreenState extends State<CommunityRewardScreen> {
                                     () => communityRewardCommonContainerlist(
                                       "Total Income : ",
                                       deviceTypeIsIos()
-                                          ? "${controller.teamIncome.value}"
+                                          ? "${controller.teamIncome.value} "
                                           : "\$${controller.teamIncome.value}",
                                     ),
                                   ),

@@ -11,11 +11,14 @@ import 'package:step_app/utilities/app_strings.dart';
 import 'package:step_app/utilities/color_utility.dart';
 import 'package:step_app/utilities/common_method.dart';
 import 'package:step_app/utilities/const_funtions.dart';
+import 'package:step_app/utilities/pop_up/show_pop_common.dart';
 import 'package:step_app/utilities/style_utility.dart';
 import 'package:step_app/utilities/text_size_utility.dart';
 import 'package:step_app/widgets/appbars/common_appbar.dart';
 import 'package:step_app/widgets/buttons/custom_button.dart';
 import 'package:step_app/widgets/no_data_found.dart';
+import 'package:step_app/widgets/textfield/blacktextfield.dart';
+import 'package:step_app/widgets/textfield/validations_field.dart';
 
 class EditProfileScreen extends StatefulWidget {
   const EditProfileScreen({super.key});
@@ -31,6 +34,13 @@ class _EditProfileScreenState extends State<EditProfileScreen> {
   void initState() {
     super.initState();
     controller.getUserProfileDataApi();
+    controller.getUserCountryList();
+    final countryId = controller.userProfileData.value.countryId;
+    if (countryId != 0) {
+      controller.getStateListApi(countryId);
+      controller.getCityListApi(controller.userProfileData.value.stateId);
+    }
+
     AppLogger.logD("Image path is ${controller.selectImagePath.value}");
   }
 
@@ -56,132 +66,315 @@ class _EditProfileScreenState extends State<EditProfileScreen> {
                         ? Center(child: circleProgressIndCustom())
                         : SafeArea(
                             child: SingleChildScrollView(
-                              child: Column(
-                                crossAxisAlignment: CrossAxisAlignment.start,
-                                children: [
-                                  profileContainer(controller),
-                                  PersonalAndFitnessInfo(
-                                    controller: controller,
-                                  ),
-                                  Form(
-                                    key: controller.profileformKey,
-                                    child: Container(
-                                      width: getWidth(),
-                                      padding: EdgeInsets.symmetric(
-                                        horizontal: 16.w,
-                                        vertical: 16.h,
-                                      ),
-                                      decoration: BoxDecoration(
-                                        borderRadius: BorderRadius.circular(
-                                          16.r,
+                              child: Form(
+                                key: controller.formKey,
+                                child: Column(
+                                  crossAxisAlignment: CrossAxisAlignment.start,
+                                  children: [
+                                    profileContainer(controller),
+                                    PersonalAndFitnessInfo(
+                                      controller: controller,
+                                    ),
+                                    Form(
+                                      key: controller.profileformKey,
+                                      child: Container(
+                                        width: getWidth(),
+                                        padding: EdgeInsets.symmetric(
+                                          horizontal: 16.w,
+                                          vertical: 16.h,
                                         ),
-                                      ),
-                                      child: Column(
-                                        children: [
-                                          sizedboxheight(5.h),
-                                          Row(
-                                            children: [
-                                              Expanded(
-                                                child:
-                                                    firstNameTextFieldEditProfile(
-                                                      controller,
-                                                    ),
-                                              ),
-                                              sizedboxWidth(17.h),
-                                              Expanded(
-                                                child:
-                                                    lastNameTextFieldEditProfile(
-                                                      controller,
-                                                    ),
-                                              ),
-                                            ],
+                                        decoration: BoxDecoration(
+                                          borderRadius: BorderRadius.circular(
+                                            16.r,
                                           ),
-
-                                          sizedboxheight(17.h),
-                                          countryNameField(controller),
-                                          sizedboxheight(17.h),
-                                          Form(
-                                            key: controller.emailFormKey,
-                                            child: emailTextFieldEditProfile(
-                                              controller,
+                                        ),
+                                        child: Column(
+                                          children: [
+                                            sizedboxheight(5.h),
+                                            Row(
+                                              children: [
+                                                Expanded(
+                                                  child:
+                                                      firstNameTextFieldEditProfile(
+                                                        controller,
+                                                      ),
+                                                ),
+                                                sizedboxWidth(17.h),
+                                                Expanded(
+                                                  child:
+                                                      lastNameTextFieldEditProfile(
+                                                        controller,
+                                                      ),
+                                                ),
+                                              ],
                                             ),
-                                          ),
-                                          sizedboxheight(15.h),
-                                          controller
-                                                  .userProfileData
-                                                  .value
-                                                  .isEmailVerify
-                                              ? SizedBox()
-                                              : Padding(
-                                                  padding: EdgeInsets.only(
-                                                    bottom: 10.h,
-                                                  ),
-                                                  child: Container(
-                                                    alignment:
-                                                        Alignment.centerRight,
-                                                    child: Container(
-                                                      height: 44.h,
-                                                      decoration: BoxDecoration(
-                                                        gradient: const LinearGradient(
-                                                          colors: ColorUtility
-                                                              .blueGradientColor,
-                                                        ),
-                                                        borderRadius:
-                                                            BorderRadius.circular(
-                                                              8,
-                                                            ),
-                                                      ),
-                                                      child: MaterialButton(
-                                                        onPressed: () {
-                                                          controller
-                                                              .getOtpBtnClick();
-                                                        },
-                                                        child: Padding(
-                                                          padding:
-                                                              EdgeInsets.symmetric(
-                                                                horizontal:
-                                                                    10.w,
-                                                              ),
-                                                          child: Text(
-                                                            "Get OTP",
-                                                            maxLines: 1,
-                                                            style: StyleUtility
-                                                                .soraRegularWhiteTextStyle
-                                                                .copyWith(
-                                                                  fontSize:
-                                                                      TextSizeUtility
-                                                                          .textSize14
-                                                                          .sp,
+                                            sizedboxheight(17.h),
+                                            Obx(
+                                              () => Column(
+                                                children: [
+                                                  BlacktextField(
+                                                    readonly: true,
+                                                    key: controller
+                                                        .countryGlobalKey,
+                                                    isEnable: false,
+                                                    title: "Country",
+                                                    validators: validateCountry,
+                                                    controller: controller
+                                                        .countryController,
+                                                    hintText: "Select Country",
+                                                    suffixIconSow: true,
+                                                    suffixIcon:
+                                                        Icons.arrow_drop_down,
+                                                    suffixIconColor:
+                                                        Colors.white,
+                                                    prefixIcon:
+                                                        controller
+                                                            .countryEmoji
+                                                            .value
+                                                            .isNotEmpty
+                                                        ? Padding(
+                                                            padding:
+                                                                EdgeInsets.symmetric(
+                                                                  horizontal:
+                                                                      1.w,
                                                                 ),
-                                                          ),
-                                                        ),
-                                                      ),
-                                                    ),
+                                                            child: Text(
+                                                              controller
+                                                                  .countryEmoji
+                                                                  .value,
+                                                              style: StyleUtility
+                                                                  .soraBoldFBF8FFTextStyle
+                                                                  .copyWith(
+                                                                    fontSize:
+                                                                        18.w,
+                                                                  ),
+                                                            ),
+                                                          )
+                                                        : null,
+                                                    onTapTextField: () async {
+                                                      controller
+                                                          .filteredCountryList
+                                                          .assignAll(
+                                                            controller
+                                                                .countryList,
+                                                          );
+                                                      final selected =
+                                                          await showCommonDialogForCountryStateCity(
+                                                            context:
+                                                                Get.context!,
+                                                            key: controller
+                                                                .countryGlobalKey,
+                                                            items: controller
+                                                                .countryList,
+                                                            isFlag: true,
+                                                          );
+
+                                                      if (selected != null) {
+                                                        controller
+                                                                .selectCountryId
+                                                                .value =
+                                                            selected.id ?? 0;
+                                                        controller
+                                                                .countryEmoji
+                                                                .value =
+                                                            selected.emoji ??
+                                                            '';
+                                                        controller
+                                                                .countryController
+                                                                .text =
+                                                            selected.name ?? '';
+                                                        controller
+                                                                .stateList
+                                                                .value =
+                                                            [];
+                                                        controller
+                                                                .cityList
+                                                                .value =
+                                                            [];
+                                                        controller
+                                                            .getStateListApi(
+                                                              selected.id,
+                                                            );
+                                                        controller
+                                                            .stateController
+                                                            .clear();
+                                                        controller
+                                                                .selectStateId
+                                                                .value =
+                                                            0;
+
+                                                        controller
+                                                            .cityController
+                                                            .clear();
+                                                      }
+                                                    },
                                                   ),
-                                                ),
 
-                                          // controller.userProfileData.value
-                                          //         .mobileNumber.isEmpty
-                                          //     ?
+                                                  SizedBox(height: 17.h),
 
-                                          // Container()
-                                          //  :
-                                          Form(
-                                            key: controller.mobileFormKey,
-                                            child:
-                                                mobileNumberTextFieldEditProfile(
-                                                  controller,
-                                                ),
-                                          ),
-                                          controller
-                                                  .userProfileData
-                                                  .value
-                                                  .isPhoneVerify
-                                              ? SizedBox()
-                                              : Column(
-                                                  children: [
-                                                    sizedboxheight(10),
-                                                    Container(
+                                                  // State Selection
+                                                  BlacktextField(
+                                                    readonly: true,
+                                                    key: controller
+                                                        .stateGlobalKey,
+                                                    isEnable: false,
+                                                    title: "State",
+                                                    validators: validateState,
+                                                    onTapTextField: () async {
+                                                      AppLogger.logD(
+                                                        "Value is ${controller.selectCountryId.value}",
+                                                      );
+                                                      if (controller
+                                                              .selectCountryId
+                                                              .value ==
+                                                          0) {
+                                                        AppNotifier.showErrorSnackBar(
+                                                          message:
+                                                              "Please select country first.",
+                                                        );
+                                                        return;
+                                                      } else {
+                                                        if (controller
+                                                            .stateList
+                                                            .isEmpty) {
+                                                          AppNotifier.showInfoSnackBar(
+                                                            message:
+                                                                "Please wait state is loading..",
+                                                          );
+                                                        } else {
+                                                          final selected =
+                                                              await showCommonDialogForCountryStateCity(
+                                                                context: Get
+                                                                    .context!,
+                                                                key: controller
+                                                                    .stateGlobalKey,
+                                                                items: controller
+                                                                    .stateList,
+                                                              );
+                                                          if (selected !=
+                                                              null) {
+                                                            controller
+                                                                    .selectStateId
+                                                                    .value =
+                                                                selected.id ??
+                                                                0;
+                                                            controller
+                                                                    .stateController
+                                                                    .text =
+                                                                selected.name ??
+                                                                '';
+                                                            controller
+                                                                    .cityList
+                                                                    .value =
+                                                                [];
+                                                            controller
+                                                                .getCityListApi(
+                                                                  selected.id,
+                                                                );
+                                                            controller
+                                                                .cityController
+                                                                .clear();
+                                                          }
+                                                        }
+                                                      }
+                                                    },
+                                                    controller: controller
+                                                        .stateController,
+                                                    hintText: "Select State",
+                                                    suffixIconSow: true,
+                                                    suffixIcon:
+                                                        Icons.arrow_drop_down,
+                                                    suffixIconColor:
+                                                        Colors.white,
+                                                  ),
+
+                                                  SizedBox(height: 17.h),
+
+                                                  // City Selection
+                                                  BlacktextField(
+                                                    readonly: true,
+                                                    key: controller
+                                                        .cityGlobalKey,
+                                                    isEnable: false,
+                                                    title: "City",
+                                                    validators: validateCity,
+                                                    onTapTextField: () async {
+                                                      if (controller
+                                                              .selectStateId
+                                                              .value ==
+                                                          0) {
+                                                        AppNotifier.showErrorSnackBar(
+                                                          message:
+                                                              "Please select state first.",
+                                                        );
+                                                        return;
+                                                      } else {
+                                                        if (controller
+                                                            .cityList
+                                                            .isEmpty) {
+                                                          AppNotifier.showInfoSnackBar(
+                                                            message:
+                                                                "Please wait city is loading..",
+                                                          );
+                                                        } else {
+                                                          final selected =
+                                                              await showCommonDialogForCountryStateCity(
+                                                                context: Get
+                                                                    .context!,
+                                                                key: controller
+                                                                    .cityGlobalKey,
+                                                                items: controller
+                                                                    .cityList,
+                                                              );
+
+                                                          if (selected !=
+                                                              null) {
+                                                            controller
+                                                                    .selectCityId
+                                                                    .value =
+                                                                selected.id ??
+                                                                0;
+                                                            controller
+                                                                    .cityController
+                                                                    .text =
+                                                                selected.name ??
+                                                                '';
+                                                          }
+                                                        }
+                                                      }
+                                                    },
+                                                    controller: controller
+                                                        .cityController,
+                                                    hintText: "Select City",
+                                                    suffixIconSow: true,
+                                                    suffixIcon:
+                                                        Icons.arrow_drop_down,
+                                                    suffixIconColor:
+                                                        Colors.white,
+                                                  ),
+
+                                                  SizedBox(height: 17.h),
+                                                ],
+                                              ),
+                                            ),
+
+                                            Form(
+                                              key: controller.emailFormKey,
+                                              child: emailTextFieldEditProfile(
+                                                controller,
+                                              ),
+                                            ),
+                                            sizedboxheight(15.h),
+                                            controller
+                                                    .userProfileData
+                                                    .value
+                                                    .isEmailVerify
+                                                ? SizedBox()
+                                                : Padding(
+                                                    padding: EdgeInsets.only(
+                                                      bottom: 10.h,
+                                                    ),
+                                                    child: Container(
                                                       alignment:
                                                           Alignment.centerRight,
                                                       child: Container(
@@ -198,25 +391,8 @@ class _EditProfileScreenState extends State<EditProfileScreen> {
                                                         ),
                                                         child: MaterialButton(
                                                           onPressed: () {
-                                                            if (controller
-                                                                    .mobileNumber
-                                                                    .text
-                                                                    .length <
-                                                                6) {
-                                                              AppNotifier.showErrorSnackBar(
-                                                                message: AppStrings
-                                                                    .toastPleaseEnterWhatsappNumber,
-                                                              );
-                                                              CommonMethod.hideKeyBoard(
-                                                                Get.context!,
-                                                              );
-                                                            } else {
-                                                              controller
-                                                                  .getOtpPhoneNoBtnClick();
-                                                              CommonMethod.hideKeyBoard(
-                                                                Get.context!,
-                                                              );
-                                                            }
+                                                            controller
+                                                                .getOtpBtnClick();
                                                           },
                                                           child: Padding(
                                                             padding:
@@ -240,44 +416,125 @@ class _EditProfileScreenState extends State<EditProfileScreen> {
                                                         ),
                                                       ),
                                                     ),
-                                                  ],
-                                                ),
+                                                  ),
 
-                                          sizedboxheight(10),
-                                          controller
-                                                  .userProfileData
-                                                  .value
-                                                  .referredBy
-                                                  .isEmpty
-                                              ? Container()
-                                              : referralNumberField(controller),
-                                          // sizedboxheight(10),
-
-                                          // walletAddressField(controller)
-                                          // sizedboxheight(10),
-                                          // bioTextFieldEditProfile(controller),
-                                        ],
+                                            Form(
+                                              key: controller.mobileFormKey,
+                                              child:
+                                                  mobileNumberTextFieldEditProfile(
+                                                    controller,
+                                                  ),
+                                            ),
+                                            controller
+                                                    .userProfileData
+                                                    .value
+                                                    .isPhoneVerify
+                                                ? SizedBox()
+                                                : Column(
+                                                    children: [
+                                                      sizedboxheight(10),
+                                                      Container(
+                                                        alignment: Alignment
+                                                            .centerRight,
+                                                        child: Container(
+                                                          height: 44.h,
+                                                          decoration: BoxDecoration(
+                                                            gradient: const LinearGradient(
+                                                              colors: ColorUtility
+                                                                  .blueGradientColor,
+                                                            ),
+                                                            borderRadius:
+                                                                BorderRadius.circular(
+                                                                  8,
+                                                                ),
+                                                          ),
+                                                          child: MaterialButton(
+                                                            onPressed: () {
+                                                              if (controller
+                                                                      .mobileNumber
+                                                                      .text
+                                                                      .length <
+                                                                  6) {
+                                                                AppNotifier.showErrorSnackBar(
+                                                                  message:
+                                                                      AppStrings
+                                                                          .toastPleaseEnterWhatsappNumber,
+                                                                );
+                                                                CommonMethod.hideKeyBoard(
+                                                                  Get.context!,
+                                                                );
+                                                              } else {
+                                                                controller
+                                                                    .getOtpPhoneNoBtnClick();
+                                                                CommonMethod.hideKeyBoard(
+                                                                  Get.context!,
+                                                                );
+                                                              }
+                                                            },
+                                                            child: Padding(
+                                                              padding:
+                                                                  EdgeInsets.symmetric(
+                                                                    horizontal:
+                                                                        10.w,
+                                                                  ),
+                                                              child: Text(
+                                                                "Get OTP",
+                                                                maxLines: 1,
+                                                                style: StyleUtility
+                                                                    .soraRegularWhiteTextStyle
+                                                                    .copyWith(
+                                                                      fontSize: TextSizeUtility
+                                                                          .textSize14
+                                                                          .sp,
+                                                                    ),
+                                                              ),
+                                                            ),
+                                                          ),
+                                                        ),
+                                                      ),
+                                                    ],
+                                                  ),
+                                            sizedboxheight(17.h),
+                                            countryNameField(controller),
+                                            sizedboxheight(10),
+                                            controller
+                                                    .userProfileData
+                                                    .value
+                                                    .referredBy
+                                                    .isEmpty
+                                                ? Container()
+                                                : referralNumberField(
+                                                    controller,
+                                                  ),
+                                          ],
+                                        ),
                                       ),
                                     ),
-                                  ),
-                                  sizedboxheight(16),
-                                  Obx(
-                                    () => Padding(
-                                      padding: EdgeInsets.symmetric(
-                                        horizontal: 16.w,
-                                      ),
-                                      child: CustomButton(
-                                        isLoading:
-                                            controller.isProfileLoading.value,
-                                        buttonText: AppStrings.buttonUpdate,
-                                        onTap: () {
-                                          controller.updateBtnClick();
-                                        },
+                                    sizedboxheight(16),
+                                    Obx(
+                                      () => Padding(
+                                        padding: EdgeInsets.symmetric(
+                                          horizontal: 16.w,
+                                        ),
+                                        child: CustomButton(
+                                          isLoading:
+                                              controller.isProfileLoading.value,
+                                          buttonText: AppStrings.buttonUpdate,
+                                          onTap: () {
+                                            if (!controller
+                                                .formKey
+                                                .currentState!
+                                                .validate()) {
+                                              return;
+                                            }
+                                            controller.updateBtnClick();
+                                          },
+                                        ),
                                       ),
                                     ),
-                                  ),
-                                  sizedboxheight(16),
-                                ],
+                                    sizedboxheight(16),
+                                  ],
+                                ),
                               ),
                             ),
                           ),
@@ -295,5 +552,8 @@ class _EditProfileScreenState extends State<EditProfileScreen> {
   void dispose() {
     super.dispose();
     controller.selectImagePath.value = "";
+    controller.selectCityId.value = 0;
+    controller.selectCountryId.value = 0;
+    controller.selectStateId.value = 0;
   }
 }

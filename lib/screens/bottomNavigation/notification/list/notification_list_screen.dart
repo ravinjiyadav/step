@@ -117,13 +117,7 @@ class _NotificationListScreenState extends State<NotificationListScreen> {
                                           ? ImageUtility.greyUserIcon
                                           : ImageUtility.userIcon,
                                       width: 60.w),
-                                  //         null
-                                  // color: notification.users?[0].readDate !=
-                                  //         null
-                                  //     ? ColorUtility.color7D7D7D
-                                  //         .withAlpha(90)
-                                  //     : null,
-
+                                 
                                   SizedBox(
                                     width: 8.w,
                                   ),
