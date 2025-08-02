@@ -46,7 +46,7 @@ class NftBoxController extends GetxController {
     // amountController.text.replaceAll('\$', '');
     int amount = int.tryParse(amountGet) ?? 0;
     amount += 100;
-    amountController.text = '\$${amount.toString()}';
+    amountController.text = amount.toString();
   }
 
   void decrementAmount() {
@@ -61,11 +61,11 @@ class NftBoxController extends GetxController {
       amount = 100;
     }
 
-    amountController.text = '\$${amount.toString()}';
+    amountController.text = amount.toString();
   }
 
   void setData() {
-    amountController.text = "\$100";
+    amountController.text = "100";
     getBoxValue();
   }
 

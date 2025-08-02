@@ -22,7 +22,7 @@ class LoginController extends GetxController {
   GlobalKey<FormState> formKey = GlobalKey();
 
   TextEditingController emailController = TextEditingController(
-    text: kDebugMode ? "mahima@espsofttech.org" : "",
+    text: kDebugMode ? "amit.espsofttech@gmail.com" : "",
   );
   TextEditingController passwordController = TextEditingController(
     text: kDebugMode ? "Espsoft123#" : "",
