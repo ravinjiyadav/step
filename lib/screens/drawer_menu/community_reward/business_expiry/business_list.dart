@@ -111,7 +111,7 @@ class BusinessList extends StatelessWidget {
                                             TextSizeUtility.textSize12.sp),
                               ),
                               Text(
-                                "\$${business.remainingAmount ?? ""}",
+                                business.remainingAmount ?? "",
                                 style: StyleUtility.soraRegular2F3034TextStyle
                                     .copyWith(
                                         color: ColorUtility.colorFBF8FF,
