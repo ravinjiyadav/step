@@ -17,6 +17,7 @@ class RouteName {
   static const String leaderBoardScreen = "/leaderBoardScreen";
   static const String faqScreen = "/FaqScreen";
   static const String withdrawScreen = "/WithdrawScreen";
+  static const String migrateScreen = "/MigrateScreen";
   static const String claimRewardScreen = "/ClaimRewardScreen";
   static const String stepRewardHistory = "/StepRewardHistory";
   static const String subscription = "/Subscription";

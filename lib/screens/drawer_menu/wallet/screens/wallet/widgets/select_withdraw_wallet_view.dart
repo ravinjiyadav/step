@@ -73,7 +73,7 @@ class SelectWithdrawWalletView extends StatelessWidget {
 
               onButtonTap1: () {
                 Get.back();
-                Routes.withdrawScreen(WalletWithdrawalType.stepWallet);
+                Routes.migrateScreen();
               },
               title: "StepMint Wallet",
               balance: controller.walletStatisticsMap.value.stepWalletBalance,
@@ -85,7 +85,7 @@ class SelectWithdrawWalletView extends StatelessWidget {
 
               onButtonTap1: () {
                 Get.back();
-                Routes.withdrawScreen(WalletWithdrawalType.referralWallet);
+                Routes.migrateScreen();
               },
               buttonTextSecond: "Transfer",
               onButtonTap2: () {

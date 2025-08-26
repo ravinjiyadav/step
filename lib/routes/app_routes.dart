@@ -13,6 +13,7 @@ import 'package:step_app/bindings/health_profile_bindings.dart';
 import 'package:step_app/bindings/login_binding.dart';
 import 'package:step_app/bindings/loyalty_program_detail_binding.dart';
 import 'package:step_app/bindings/community_reward_binding.dart';
+import 'package:step_app/bindings/migrate_binding.dart';
 import 'package:step_app/bindings/nft_box_history_bindings.dart';
 import 'package:step_app/bindings/nft_box_detail_bindings.dart';
 import 'package:step_app/bindings/phone_verification_bindings.dart';
@@ -73,6 +74,7 @@ import 'package:step_app/screens/drawer_menu/ticket_raise/chat/chat_screen.dart'
 import 'package:step_app/screens/drawer_menu/ticket_raise/ticket_raise_screen.dart';
 import 'package:step_app/screens/drawer_menu/staking/staking_screen.dart';
 import 'package:step_app/screens/drawer_menu/ticket_raise/video_viewer_screen.dart';
+import 'package:step_app/screens/drawer_menu/wallet/migrate/migrate_screen.dart';
 import 'package:step_app/screens/drawer_menu/wallet/screens/transfer/transfer_screen.dart';
 import 'package:step_app/screens/drawer_menu/wallet/vesting_transfer_amount/vesting_amount_transfer_screen.dart';
 import 'package:step_app/screens/drawer_menu/withdraw/withdraw_screen.dart';
@@ -228,6 +230,16 @@ class Routes {
       binding: WithdrawBindings(),
       showCupertinoParallax: true,
     ),
+
+    GetPage(
+      name: RouteName.migrateScreen,
+      page: () => MigrateScreen(),
+      popGesture: true,
+      binding: MigrateBindings(),
+      showCupertinoParallax: true,
+    ),
+
+
     GetPage(
       name: RouteName.referralSystemScreen,
       page: () => ReferralSystemScreen(),
@@ -600,6 +612,10 @@ class Routes {
 
   static Future<void> withdrawScreen(WalletWithdrawalType type) async {
     return await Get.toNamed(RouteName.withdrawScreen, arguments: type);
+  }
+
+  static Future<void> migrateScreen() async {
+    return await Get.toNamed(RouteName.migrateScreen);
   }
 
   static Future<void> stepRewardHistory() async {
