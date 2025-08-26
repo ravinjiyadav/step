@@ -194,8 +194,9 @@ class WalletView extends StatelessWidget {
       backgroundColor: Colors.transparent,
       context: Get.context!,
       builder: (BuildContext context) {
-        return SizedBox(
-            height: 550.h,
+        return Container(
+          color: Colors.green,
+          //  height: 550.h,
             child: SelectWithdrawWalletView(controller: controller));
       },
     );

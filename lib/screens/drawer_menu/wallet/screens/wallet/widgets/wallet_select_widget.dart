@@ -12,6 +12,8 @@ class SelectWalletWidget extends StatelessWidget {
   final String title;
   final String balance;
   final int? index;
+  final String buttonTextFirst;
+  final String? buttonTextSecond;
   final VoidCallback? onButtonTap1;
   final VoidCallback? onButtonTap2;
 
@@ -21,6 +23,7 @@ class SelectWalletWidget extends StatelessWidget {
     this.onButtonTap1,
     this.onButtonTap2,
     this.index,
+    required this.buttonTextFirst, this.buttonTextSecond,
   });
 
   @override
@@ -104,17 +107,21 @@ class SelectWalletWidget extends StatelessWidget {
                 mainAxisAlignment: MainAxisAlignment.spaceBetween,
                 children: [
                   CustomButton(
-                    buttonText: index == 3 ? "Stake" : "Withdraw",
-                    image: index == 3 ? null : ImageUtility.withdraw,
+                 //   buttonText: index == 3 ? "Stake" : "Withdraw",
+                    buttonText: buttonTextFirst,
+                  //  image: index == 3 ? null : ImageUtility.withdraw,
+                    image: index == 1 ? ImageUtility.withdraw : null,
                     onTap: onButtonTap1,
                     fontsize: 12.sp,
                     height: 30.h,
                     width: 150.w,
                   ),
-                  index == 1
+                //  index == 1
+                  buttonTextSecond == null
                       ? Container()
                       : CustomButton(
-                          buttonText: index == 3 ? "View Details" : "Transfer",
+                       //   buttonText: index == 3 ? "View Details" : "Transfer",
+                          buttonText: buttonTextSecond ?? "",
                           onTap: onButtonTap2,
                           buttonType: ButtonType.enabledBorder,
                           fontsize: 12.sp,
