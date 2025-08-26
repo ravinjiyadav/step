@@ -14,6 +14,7 @@ import 'package:step_app/bindings/login_binding.dart';
 import 'package:step_app/bindings/loyalty_program_detail_binding.dart';
 import 'package:step_app/bindings/community_reward_binding.dart';
 import 'package:step_app/bindings/migrate_binding.dart';
+import 'package:step_app/bindings/migration_history_binding.dart';
 import 'package:step_app/bindings/nft_box_history_bindings.dart';
 import 'package:step_app/bindings/nft_box_detail_bindings.dart';
 import 'package:step_app/bindings/phone_verification_bindings.dart';
@@ -75,6 +76,7 @@ import 'package:step_app/screens/drawer_menu/ticket_raise/ticket_raise_screen.da
 import 'package:step_app/screens/drawer_menu/staking/staking_screen.dart';
 import 'package:step_app/screens/drawer_menu/ticket_raise/video_viewer_screen.dart';
 import 'package:step_app/screens/drawer_menu/wallet/migrate/migrate_screen.dart';
+import 'package:step_app/screens/drawer_menu/wallet/migrate_history/migration_history_screen.dart';
 import 'package:step_app/screens/drawer_menu/wallet/screens/transfer/transfer_screen.dart';
 import 'package:step_app/screens/drawer_menu/wallet/vesting_transfer_amount/vesting_amount_transfer_screen.dart';
 import 'package:step_app/screens/drawer_menu/withdraw/withdraw_screen.dart';
@@ -238,7 +240,6 @@ class Routes {
       binding: MigrateBindings(),
       showCupertinoParallax: true,
     ),
-
 
     GetPage(
       name: RouteName.referralSystemScreen,
@@ -431,6 +432,13 @@ class Routes {
       page: () => TransferScreen(),
       popGesture: true,
       binding: TransferBindings(),
+    ),
+
+    GetPage(
+      name: RouteName.migrationHistoryScreen,
+      page: () => MigrationHistoryScreen(),
+      popGesture: true,
+      binding: MigrationHistoryBindings(),
     ),
 
     GetPage(
@@ -766,6 +774,10 @@ class Routes {
     return await Get.toNamed(RouteName.transferScreen);
   }
 
+  static Future<void> migrationHistoryScreen(int? id) async {
+    return await Get.toNamed(RouteName.migrationHistoryScreen);
+  }
+
   static Future<void> nftboxDetailScreen(int amount) async {
     return await Get.toNamed(
       RouteName.nftboxDetailScreen,
@@ -831,6 +843,6 @@ class Routes {
   }
 
   static Future<void> profileInfoCountry() async {
-    return await Get.toNamed(RouteName.profileInfoCountry, );
+    return await Get.toNamed(RouteName.profileInfoCountry);
   }
 }
