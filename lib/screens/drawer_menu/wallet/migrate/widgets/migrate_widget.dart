@@ -43,17 +43,7 @@ class MigrateWidget extends StatelessWidget {
               ),
             ),
 
-            SizedBox(height: 25.h),
-            SimpleTextField(
-              controller: controller.withdrawAddressController,
-              readOnly: true,
-              hintText: AppStrings.hintEnterWalletAddress,
-              inputTextHeader: "Withdraw Address",
-              inputTextStyle: StyleUtility.inputTextStyle.copyWith(
-                fontSize: TextSizeUtility.textSize10.sp,
-              ),
-              maxLine: 2,
-            ),
+
             SizedBox(height: 25.h),
             AmountInputField(controller: controller),
 

@@ -8,6 +8,7 @@ import 'package:step_app/networking/repository/withdraw_wallet_repository.dart';
 import 'package:step_app/networking/uitil_function.dart';
 import 'package:step_app/screens/drawer_menu/wallet/controller/wallet_controller.dart';
 import 'package:step_app/screens/drawer_menu/withdraw/withdrawal_info_model.dart';
+import 'package:step_app/screens/enums/wallet_withdrawal_type.dart';
 import 'package:step_app/user_controller/user_controller.dart';
 import 'package:step_app/utilities/app_notifier.dart';
 import 'package:step_app/utilities/app_strings.dart';
@@ -21,17 +22,16 @@ class MigrateController extends GetxController {
 
   RxBool termCondCheckBox = false.obs;
 
-  RxString balanceAvaliable = ''.obs;
-
-  // --------- WITHDRAW BUTTON CLICK ---------------
-  TextEditingController withdrawAddressController = TextEditingController();
   TextEditingController amountcontroller = TextEditingController();
+
+  WalletMigrateType? walletTpe;
 
   @override
   Future<void> onInit() async {
     super.onInit();
 
-    withdrawAddressController.text = userController.userData.value.bnbAddress;
+    walletTpe =
+        (Get.arguments as WalletMigrateType?) ?? WalletMigrateType.stepWallet;
 
     await getWithdrawalInfo();
   }
@@ -41,21 +41,17 @@ class MigrateController extends GetxController {
   Future<void> getWithdrawalInfo() async {
     isLoading.value = true;
 
-    // int type = walletTpe == WalletWithdrawalType.stepWallet
-    //     ? 3
-    //     : 4; // 3 for step and 4 for referral
+    int type = walletTpe == WalletMigrateType.stepWallet
+        ? 3
+        : 4; // 3 for step and 4 for referral
 
-    int type = 3;
     try {
       await WithdrawWalletRepository.withdrawWalletInfo(type)
           .then((value) async {
             if (value.success == true && value.data != null) {
               withdrawalInfo.value = value.data!;
 
-              balanceAvaliable.value =
-                  withdrawalInfo.value.walletBalance ?? "0";
-
-              AppLogger.logD('getAvalibleBalance-->${balanceAvaliable.value}');
+              amountcontroller.text = withdrawalInfo.value.walletBalance ?? "0";
             } else {
               AppLogger.logD(value.msg ?? "");
             }
@@ -83,16 +79,6 @@ class MigrateController extends GetxController {
       );
       return;
     }
-
-    if (apiPeramDouble(amountcontroller.text) >
-        apiPeramDouble(balanceAvaliable.value)) {
-      AppNotifier.showErrorSnackBar(
-        message: AppStrings.toastInsufficientFundsInYourWallet,
-      );
-      return;
-    }
-
-    // ---- check is verify email -----------
     stepWithdrawApi();
   }
 
@@ -117,18 +103,14 @@ class MigrateController extends GetxController {
     isMigrateLoading.value = false;
   }
 
-  // --------------- CHECK IS EMAIL VERIFY API ---------
-
   resetVariable() {
     isLoading.value = false;
     amountcontroller.clear();
-    balanceAvaliable.value = "";
   }
 
   @override
   void dispose() {
     super.dispose();
-    withdrawAddressController.dispose();
     amountcontroller.dispose();
     withdrawalInfo.close();
     isLoading.close();

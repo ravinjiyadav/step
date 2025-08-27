@@ -11,32 +11,24 @@ import '../../../../../utilities/app_strings.dart';
 import '../../../../../utilities/color_utility.dart';
 import '../migrate_controller.dart';
 
-  class AmountInputField extends StatelessWidget {
-
+class AmountInputField extends StatelessWidget {
   final MigrateController controller;
+
   const AmountInputField({super.key, required this.controller});
 
   @override
   Widget build(BuildContext context) {
     return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        Row(
-          mainAxisAlignment: MainAxisAlignment.spaceBetween,
-          children: [
-            Text(
-              "Amount",
-              style: StyleUtility.soraRegularWhiteTextStyle.copyWith(
-                  fontSize: TextSizeUtility.textSize16.sp,
-                  fontWeight: FontWeight.w400),
-            ),
-            Text(
-              "Balance: ${controller.balanceAvaliable.value} MNT",
-              style: StyleUtility.ts14white400Soro
-                  .copyWith(color: ColorUtility.colorE8E8E8),
-            ),
-          ],
+        Text(
+          "Amount",
+          style: StyleUtility.soraRegularWhiteTextStyle.copyWith(
+            fontSize: TextSizeUtility.textSize16.sp,
+            fontWeight: FontWeight.w400,
+          ),
         ),
-        SizedBox(height: 5.h,),
+        SizedBox(height: 5.h),
         Container(
           alignment: Alignment.center,
           child: Row(
@@ -48,87 +40,66 @@ import '../migrate_controller.dart';
                   maxLines: 1,
                   style: StyleUtility.inputTextStyle,
                   textAlignVertical: TextAlignVertical.center,
-                  readOnly: false,
+                  readOnly: true,
                   validator: validateWithdrawAmountrequired,
-                  onChanged: (String val) {
-                  },
+                  onChanged: (String val) {},
                   keyboardType: TextInputType.numberWithOptions(decimal: true),
                   inputFormatters: [
                     FilteringTextInputFormatter.allow(
-                        RegExp(r'^(\d+)?\.?\d{0,2}'))
+                      RegExp(r'^(\d+)?\.?\d{0,2}'),
+                    ),
                   ],
                   decoration: InputDecoration(
                     floatingLabelBehavior: FloatingLabelBehavior.never,
-                    contentPadding:
-                    EdgeInsets.only(left: 10.w, top: 2.h, right: 10.w),
+                    contentPadding: EdgeInsets.only(
+                      left: 10.w,
+                      top: 2.h,
+                      right: 10.w,
+                    ),
                     filled: true,
                     fillColor: Colors.transparent,
                     hintStyle: StyleUtility.hintTextStyle,
                     hintText: AppStrings.hintEnterAmount,
                     labelStyle: StyleUtility.hintTextStyle,
-                    suffixIcon: InkWell(
-                      onTap: () {
-                        if (apiPeramDouble(controller.balanceAvaliable.value) <=
-                            0) {
-                          controller.amountcontroller.clear();
-                          return;
-                        } else {
-                          controller.amountcontroller.text =
-                              controller.balanceAvaliable.value;
-                        }
-                        },
-                      child: Container(
-                        width: 83.w,
-                        height: 20.h,
-                        alignment: Alignment.center,
-                        padding: EdgeInsets.all(4.w),
-                        margin: EdgeInsets.all(8.w),
-                        decoration: BoxDecoration(
-                          borderRadius: BorderRadius.circular(4.0),
-                          color: ColorUtility.colorFBF8FF,
-                        ),
-                        child: Text(
-                          "Max",
-                          style: StyleUtility.ts14white400Soro
-                              .copyWith(color: ColorUtility.color0D0D0E),
-                        ),
-                      ),
-                    ),
+
                     border: OutlineInputBorder(
                       borderRadius: BorderRadius.circular(4.r),
                       borderSide: BorderSide(
-                          color: ColorUtility.colorFBF8FF.withValues(alpha: 0.30),
-                          width: 1),
+                        color: ColorUtility.colorFBF8FF.withValues(alpha: 0.30),
+                        width: 1,
+                      ),
                     ),
                     disabledBorder: OutlineInputBorder(
                       borderRadius: BorderRadius.circular(10.r),
                       borderSide: BorderSide(
-                          color: ColorUtility.colorFBF8FF.withValues(alpha: 0.30),
-                          width: 1),
+                        color: ColorUtility.colorFBF8FF.withValues(alpha: 0.30),
+                        width: 1,
+                      ),
                     ),
                     enabledBorder: OutlineInputBorder(
                       borderRadius: BorderRadius.circular(4.r),
                       borderSide: BorderSide(
-                          color: ColorUtility.colorFBF8FF.withValues(alpha: 0.30),
-                          width: 1),
+                        color: ColorUtility.colorFBF8FF.withValues(alpha: 0.30),
+                        width: 1,
+                      ),
                     ),
                     focusedBorder: OutlineInputBorder(
                       borderRadius: BorderRadius.circular(4.r),
                       borderSide: BorderSide(
-                          color: ColorUtility.colorFBF8FF.withValues(alpha: 0.30),
-                          width: 1),
+                        color: ColorUtility.colorFBF8FF.withValues(alpha: 0.30),
+                        width: 1,
+                      ),
                     ),
                     focusedErrorBorder: OutlineInputBorder(
                       borderRadius: BorderRadius.circular(4.r),
                       borderSide: BorderSide(
-                          color: ColorUtility.colorFBF8FF.withValues(alpha: 0.30),
-                          width: 1),
+                        color: ColorUtility.colorFBF8FF.withValues(alpha: 0.30),
+                        width: 1,
+                      ),
                     ),
                     errorBorder: OutlineInputBorder(
                       borderRadius: BorderRadius.circular(4.r),
-                      borderSide: BorderSide(
-                        color: ColorUtility.color999999,
-                      ),
+                      borderSide: BorderSide(color: ColorUtility.color999999),
                     ),
                     focusColor: Colors.white,
                   ),

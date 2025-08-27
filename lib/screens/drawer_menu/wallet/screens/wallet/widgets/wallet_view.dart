@@ -162,7 +162,7 @@ class WalletView extends StatelessWidget {
 
                     walletsButton(
                       "Migrate",
-                      ImageUtility.walletIconWithBg,
+                      ImageUtility.migrateIcon,
                       controller,
                       () {
                         final UserController userController = Get.find();

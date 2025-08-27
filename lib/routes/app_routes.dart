@@ -622,8 +622,8 @@ class Routes {
     return await Get.toNamed(RouteName.withdrawScreen, arguments: type);
   }
 
-  static Future<void> migrateScreen() async {
-    return await Get.toNamed(RouteName.migrateScreen);
+  static Future<void> migrateScreen(WalletMigrateType type) async {
+    return await Get.toNamed(RouteName.migrateScreen,arguments: type);
   }
 
   static Future<void> stepRewardHistory() async {

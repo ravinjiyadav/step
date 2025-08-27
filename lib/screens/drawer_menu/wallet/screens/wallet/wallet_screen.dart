@@ -51,7 +51,6 @@ class _WalletScreenState extends State<WalletScreen> {
 
         // Check which tab is currently active and fetch the correct data
         switch (controller.selectedTabIndex.value) {
-
           case 0:
             stepWalletHistoryController.fetchWithdrawHistory(); // Step History
             break;
@@ -59,10 +58,15 @@ class _WalletScreenState extends State<WalletScreen> {
             stepWalletHistoryController.fetchWithdrawHistory(); // Step History
             break;
           case 2:
+            stepWalletHistoryController.fetchWithdrawHistory(); // Step History
+
+            break;
+          case 3:
             referralWalletHistoryController
                 .fetchWithdrawHistory(); // Referral History
             break;
-          case 3:
+
+          case 4:
             vestingWalletHistoryController
                 .fetchVestingWalletHistory(); // Vesting History
             break;
@@ -76,33 +80,32 @@ class _WalletScreenState extends State<WalletScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-        body: SafeArea(
-            child: Column(
-      children: [
-        SizedBox(height: 5.h),
-        Padding(
-          padding: EdgeInsets.symmetric(horizontal: 16.w),
-          child: CommonMenuHeader(),
-        ),
-        Expanded(
-          child: Stack(
-            children: [
-              Obx(
-                () => controller.isLoading.value
-                    ? circleProgressIndCustom()
-                    : Stack(
-                        children: [
-                          SingleChildScrollView(
-                              controller: scrollController,
-                              child: Column(
+      body: SafeArea(
+        child: Column(
+          children: [
+            SizedBox(height: 5.h),
+            Padding(
+              padding: EdgeInsets.symmetric(horizontal: 16.w),
+              child: CommonMenuHeader(),
+            ),
+            Expanded(
+              child: Stack(
+                children: [
+                  Obx(
+                    () => controller.isLoading.value
+                        ? circleProgressIndCustom()
+                        : Stack(
+                            children: [
+                              SingleChildScrollView(
+                                controller: scrollController,
+                                child: Column(
                                   crossAxisAlignment: CrossAxisAlignment.start,
                                   children: [
-                                    SizedBox(
-                                      height: 5.h,
-                                    ),
+                                    SizedBox(height: 5.h),
                                     Padding(
                                       padding: EdgeInsets.symmetric(
-                                          horizontal: 16.w),
+                                        horizontal: 16.w,
+                                      ),
                                       child: WalletView(controller: controller),
                                     ),
                                     sizedboxheight(24.h),
@@ -110,21 +113,24 @@ class _WalletScreenState extends State<WalletScreen> {
                                     sizedboxheight(25),
                                     Padding(
                                       padding: EdgeInsets.symmetric(
-                                          horizontal: 16.w),
+                                        horizontal: 16.w,
+                                      ),
                                       child: Text(
                                         "Terms & Conditions ",
                                         textAlign: TextAlign.center,
                                         style: StyleUtility
                                             .soraSemiBoldWhiteTextStyle
                                             .copyWith(
-                                          fontSize:
-                                              TextSizeUtility.textSize14.sp,
-                                        ),
+                                              fontSize:
+                                                  TextSizeUtility.textSize14.sp,
+                                            ),
                                       ),
                                     ),
                                     sizedboxheight(2),
                                     CustomHtmlWidget(
-                                      data: controller.walletStatisticsMap.value
+                                      data: controller
+                                          .walletStatisticsMap
+                                          .value
                                           .termsCondition,
                                     ),
                                     // Text(
@@ -135,21 +141,25 @@ class _WalletScreenState extends State<WalletScreen> {
                                     //           color: ColorUtility.color999999),
                                     // ),
                                     sizedboxheight(25.h),
-                                    WalletTabView(
-                                      controller: controller,
-                                    )
-                                  ])),
-                        ],
-                      ),
+                                    WalletTabView(controller: controller),
+                                  ],
+                                ),
+                              ),
+                            ],
+                          ),
+                  ),
+                  Obx(
+                    () => controller.isLoadingMeta.value
+                        ? circleProgressIndCustomDialogBehv()
+                        : Container(),
+                  ),
+                ],
               ),
-              Obx(() => controller.isLoadingMeta.value
-                  ? circleProgressIndCustomDialogBehv()
-                  : Container())
-            ],
-          ),
+            ),
+          ],
         ),
-      ],
-    )));
+      ),
+    );
   }
 
   @override

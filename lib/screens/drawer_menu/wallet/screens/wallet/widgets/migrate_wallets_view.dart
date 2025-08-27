@@ -63,7 +63,7 @@ class MigrateWalletView extends StatelessWidget {
 
               onButtonTap1: () {
                 Get.back();
-                Routes.migrateScreen();
+                Routes.migrateScreen(WalletMigrateType.stepWallet);
 
               },
               title: "StepMint Wallet",
@@ -76,7 +76,7 @@ class MigrateWalletView extends StatelessWidget {
 
               onButtonTap1: () {
                 Get.back();
-                Routes.migrateScreen();
+                Routes.migrateScreen(WalletMigrateType.referralWallet);
               },
 
               title: "Business Wallet ",

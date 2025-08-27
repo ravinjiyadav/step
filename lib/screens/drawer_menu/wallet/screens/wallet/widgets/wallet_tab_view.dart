@@ -167,7 +167,7 @@ class WalletTabView extends StatelessWidget {
                             : disableGradient,
                         borderRadius: BorderRadius.circular(4.w)),
                     child: Text(
-                      'NFT BOX Wallet',
+                      'Stepmint  Coin Wallet',
                       style: StyleUtility.ts12white400SoroFBF8FF.copyWith(
                           fontSize: TextSizeUtility.textSize11.sp,
                           fontWeight: controller.selectedTabIndex.value == 0
@@ -181,7 +181,6 @@ class WalletTabView extends StatelessWidget {
                 ),
 
                 SizedBox(width: 8.w),
-
 
                 GestureDetector(
                   onTap: () {
@@ -197,7 +196,7 @@ class WalletTabView extends StatelessWidget {
                             : disableGradient,
                         borderRadius: BorderRadius.circular(4.w)),
                     child: Text(
-                      'StepMint Wallet',
+                      'Stepmint Business Wallet',
                       style: StyleUtility.ts12white400SoroFBF8FF.copyWith(
                           fontSize: TextSizeUtility.textSize11.sp,
                           fontWeight: controller.selectedTabIndex.value == 1
@@ -209,7 +208,12 @@ class WalletTabView extends StatelessWidget {
                     ),
                   ),
                 ),
+
+
+
                 SizedBox(width: 8.w),
+
+
                 GestureDetector(
                   onTap: () {
                     controller.selectedTabIndex.value = 2;
@@ -224,7 +228,7 @@ class WalletTabView extends StatelessWidget {
                             : disableGradient,
                         borderRadius: BorderRadius.circular(4.w)),
                     child: Text(
-                      'Business Wallet',
+                      'StepMint Wallet',
                       style: StyleUtility.ts12white400SoroFBF8FF.copyWith(
                           fontSize: TextSizeUtility.textSize11.sp,
                           fontWeight: controller.selectedTabIndex.value == 2
@@ -251,13 +255,40 @@ class WalletTabView extends StatelessWidget {
                             : disableGradient,
                         borderRadius: BorderRadius.circular(4.w)),
                     child: Text(
-                      'Vesting Wallet',
+                      'Business Wallet',
                       style: StyleUtility.ts12white400SoroFBF8FF.copyWith(
                           fontSize: TextSizeUtility.textSize11.sp,
                           fontWeight: controller.selectedTabIndex.value == 3
                               ? FontWeight.w600
                               : FontWeight.w400,
                           color: controller.selectedTabIndex.value == 3
+                              ? ColorUtility.colorFFFFF
+                              : ColorUtility.colorDBDBDB),
+                    ),
+                  ),
+                ),
+                SizedBox(width: 8.w),
+                GestureDetector(
+                  onTap: () {
+                    controller.selectedTabIndex.value = 4;
+                    controller.update();
+                  },
+                  child: Container(
+                    padding: EdgeInsets.symmetric(horizontal: 10, vertical: 8),
+                    alignment: Alignment.center,
+                    decoration: BoxDecoration(
+                        gradient: controller.selectedTabIndex.value == 4
+                            ? gradient
+                            : disableGradient,
+                        borderRadius: BorderRadius.circular(4.w)),
+                    child: Text(
+                      'Vesting Wallet',
+                      style: StyleUtility.ts12white400SoroFBF8FF.copyWith(
+                          fontSize: TextSizeUtility.textSize11.sp,
+                          fontWeight: controller.selectedTabIndex.value == 4
+                              ? FontWeight.w600
+                              : FontWeight.w400,
+                          color: controller.selectedTabIndex.value == 4
                               ? ColorUtility.colorFFFFF
                               : ColorUtility.colorDBDBDB),
                     ),
@@ -285,13 +316,17 @@ class WalletTabView extends StatelessWidget {
 
           Padding(
             padding: EdgeInsets.symmetric(horizontal: 16.w),
-            child: controller.selectedTabIndex.value == 0
-                ? StepWalletHistoryScreen()
-                : controller.selectedTabIndex.value == 1
+            child:
+
+            controller.selectedTabIndex.value == 0
+                ? StepWalletHistoryScreen() :
+                  controller.selectedTabIndex.value == 1
                 ? StepWalletHistoryScreen()
                 : controller.selectedTabIndex.value == 2
-                ? ReferralWalletHistoryScreen()
+                ? StepWalletHistoryScreen()
                 : controller.selectedTabIndex.value == 3
+                ? ReferralWalletHistoryScreen()
+                : controller.selectedTabIndex.value == 4
                 ? VestingWalletHistoryScreen()
                 : Container(),
           ),
@@ -316,7 +351,8 @@ class _WalletTabsState extends State<WalletTabs> {
   // final RxInt selectedTabIndex = 1.obs;
 
   final List<String> tabs = [
-    "NFT Box Wallet", // ✅ added new tab
+    "StepMint Coin Wallet",
+    "Business Coin Wallet",
     "StepMint Wallet",
     "Business Wallet",
     "Vesting Wallet"
@@ -340,11 +376,11 @@ class _WalletTabsState extends State<WalletTabs> {
   @override
   Widget build(BuildContext context) {
     return Obx(
-      () => Padding(
-        padding: EdgeInsets.symmetric(horizontal: 16.w, vertical: 16.h),
-        child: SingleChildScrollView(
-          controller: _scrollController,
-          scrollDirection: Axis.horizontal,
+      () => SingleChildScrollView(
+        controller: _scrollController,
+        scrollDirection: Axis.horizontal,
+        child: Padding(
+          padding: EdgeInsets.symmetric(horizontal: 16.w, vertical: 16.h),
           child: Row(
             children: List.generate(tabs.length, (index) {
               final isSelected = widget.selectedTabIndex.value == index;
@@ -353,9 +389,10 @@ class _WalletTabsState extends State<WalletTabs> {
                 child: GestureDetector(
                   onTap: () => _onTabTap(index),
                   child: Container(
-                    width: 120.w,
-                    padding: EdgeInsets.symmetric(horizontal: 2, vertical: 8),
-                    alignment: Alignment.center,
+
+                              padding: EdgeInsets.symmetric(horizontal: 10.w, vertical: 8.h,),
+
+                  alignment: Alignment.center,
                     decoration: BoxDecoration(
                       gradient: isSelected ? gradient : disableGradient,
                       borderRadius: BorderRadius.circular(4.w),

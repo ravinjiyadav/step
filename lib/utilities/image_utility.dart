@@ -90,6 +90,7 @@ class ImageUtility {
   // static const String greenUpwardIcon = 'assets/icons/green_upward_icon.png';
   static const String stakeIcon = 'assets/icons/stake_icon.png';
   static const String walletIconWithBg = 'assets/icons/wallet_icon_with_bg.png';
+  static const String migrateIcon = 'assets/icons/migrate_icon.png';
 
   ////Phase 3 images
   // static String dashboardFooterBg = 'assets/images/dashboard_footer_bg_img.png';
