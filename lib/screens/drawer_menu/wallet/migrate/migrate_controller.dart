@@ -45,7 +45,7 @@ class MigrateController extends GetxController {
     //     ? 3
     //     : 4; // 3 for step and 4 for referral
 
-    int type = 1;
+    int type = 3;
     try {
       await WithdrawWalletRepository.withdrawWalletInfo(type)
           .then((value) async {

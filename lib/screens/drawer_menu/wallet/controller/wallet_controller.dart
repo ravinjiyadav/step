@@ -15,7 +15,8 @@ import '../../../../networking/common_show_dialogs.dart';
 
 class WalletController extends GetxController {
   RxBool isLoading = false.obs;
-  RxInt selectedTabIndex = 1.obs;
+  RxInt selectedTabIndex = 0.obs;
+
 
 
   refreshPage() async {

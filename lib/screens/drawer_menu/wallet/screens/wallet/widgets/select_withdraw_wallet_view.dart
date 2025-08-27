@@ -54,45 +54,36 @@ class SelectWithdrawWalletView extends StatelessWidget {
               ),
             ),
 
-            SizedBox(height: 15.h),
-            SelectWalletWidget(
-              index: 1,
-              buttonTextFirst: "Withdraw",
-              onButtonTap1: () {
-                Get.back();
-                Routes.withdrawScreen(WalletWithdrawalType.stepWallet);
-              },
-              title: "NFT Box Wallet",
-              balance: controller.walletStatisticsMap.value.stepWalletBalance,
-            ),
+
 
             SizedBox(height: 15.h),
             SelectWalletWidget(
               index: 2,
-              buttonTextFirst: "Migrate",
+              buttonTextFirst: "Withdraw",
 
               onButtonTap1: () {
                 Get.back();
-                Routes.migrateScreen();
+                Routes.withdrawScreen(WalletWithdrawalType.stepWallet);
+
               },
-              title: "StepMint Wallet",
+              title: "StepMint Coin Wallet",
               balance: controller.walletStatisticsMap.value.stepWalletBalance,
             ),
             SizedBox(height: 5.h),
             SizedBox(height: 15.h),
             SelectWalletWidget(
-              buttonTextFirst: "Migrate",
+              buttonTextFirst: "Withdraw",
 
               onButtonTap1: () {
                 Get.back();
-                Routes.migrateScreen();
+                Routes.withdrawScreen(WalletWithdrawalType.referralWallet);
               },
               buttonTextSecond: "Transfer",
               onButtonTap2: () {
                 Get.back();
                 Routes.transferScreen();
               },
-              title: "Business Wallet ",
+              title: "Business Coin Wallet ",
               balance:
                   controller.walletStatisticsMap.value.referralWalletBalance,
             ),

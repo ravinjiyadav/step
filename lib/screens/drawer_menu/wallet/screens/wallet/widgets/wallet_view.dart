@@ -14,6 +14,8 @@ import 'package:step_app/utilities/style_utility.dart';
 import 'package:step_app/utilities/text_size_utility.dart';
 import 'package:step_app/widgets/dialogs/common_dialog.dart';
 
+import 'migrate_wallets_view.dart';
+
 class WalletView extends StatelessWidget {
   WalletView({super.key, required this.controller});
 
@@ -29,20 +31,21 @@ class WalletView extends StatelessWidget {
         SizedBox(height: 10.h),
         Text(
           "Wallet",
-          style: StyleUtility.ts24white600SoroFBF8FF
-              .copyWith(fontSize: TextSizeUtility.textSize18.sp),
+          style: StyleUtility.ts24white600SoroFBF8FF.copyWith(
+            fontSize: TextSizeUtility.textSize18.sp,
+          ),
         ),
-        SizedBox(
-          height: 12.h,
-        ),
+        SizedBox(height: 12.h),
         Container(
           width: getWidth(),
           padding: EdgeInsets.all(8.w),
           decoration: BoxDecoration(
-              borderRadius: BorderRadius.circular(8.0),
-              image: DecorationImage(
-                  image: ExactAssetImage(ImageUtility.walletBg),
-                  fit: BoxFit.cover)),
+            borderRadius: BorderRadius.circular(8.0),
+            image: DecorationImage(
+              image: ExactAssetImage(ImageUtility.walletBg),
+              fit: BoxFit.cover,
+            ),
+          ),
           child: Padding(
             padding: EdgeInsets.all(8.w),
             child: Column(
@@ -63,19 +66,22 @@ class WalletView extends StatelessWidget {
                       child: Image.asset(ImageUtility.coinIcon),
                     ),
                     RichText(
-                        text: TextSpan(
-                      // text: ' ${controller.walletStatisticsMap.value.mainBalance}',
-                      text:
-                          ' ${controller.walletStatisticsMap.value.totalBalance}',
-                      style: StyleUtility.ts24white600SoroFBF8FF,
-                      children: <TextSpan>[
-                        TextSpan(
+                      text: TextSpan(
+                        // text: ' ${controller.walletStatisticsMap.value.mainBalance}',
+                        text:
+                            ' ${controller.walletStatisticsMap.value.totalBalance}',
+                        style: StyleUtility.ts24white600SoroFBF8FF,
+                        children: <TextSpan>[
+                          TextSpan(
                             text: ' MNT',
                             style: TextStyle(
-                                fontWeight: FontWeight.w300,
-                                fontSize: TextSizeUtility.textSize16)),
-                      ],
-                    )),
+                              fontWeight: FontWeight.w300,
+                              fontSize: TextSizeUtility.textSize16,
+                            ),
+                          ),
+                        ],
+                      ),
+                    ),
                   ],
                 ),
                 userController.userData.value.bnbAddress != ""
@@ -86,49 +92,92 @@ class WalletView extends StatelessWidget {
                             Expanded(
                               child: Text(
                                 getFormattedText(
-                                    userController.userData.value.bnbAddress),
+                                  userController.userData.value.bnbAddress,
+                                ),
                                 style: StyleUtility.ts14white400Soro.copyWith(),
                               ),
                             ),
                             sizedboxWidth(50),
                             GestureDetector(
-                                onTap: () {
-                                  Clipboard.setData(ClipboardData(
+                              onTap: () {
+                                Clipboard.setData(
+                                  ClipboardData(
                                     text: userController
-                                        .userData.value.bnbAddress,
-                                  ));
-                                  AppNotifier.showSuccessSnackBar(
-                                      message:
-                                          '${userController.userData.value.bnbAddress} ${AppStrings.toastCopied}');
-                                },
-                                child: Container(
-                                  width: 38.w,
-                                  height: 32.h,
-                                  alignment: Alignment.center,
-                                  decoration: BoxDecoration(
-                                      borderRadius: BorderRadius.circular(8.0),
-                                      color: ColorUtility.colorE8E8E8),
-                                  child: SizedBox(
-                                    width: 16,
-                                    height: 16,
-                                    child: Image.asset(
-                                      ImageUtility.copy,
-                                      color: Colors.black,
-                                    ),
+                                        .userData
+                                        .value
+                                        .bnbAddress,
                                   ),
-                                ))
+                                );
+                                AppNotifier.showSuccessSnackBar(
+                                  message:
+                                      '${userController.userData.value.bnbAddress} ${AppStrings.toastCopied}',
+                                );
+                              },
+                              child: Container(
+                                width: 38.w,
+                                height: 32.h,
+                                alignment: Alignment.center,
+                                decoration: BoxDecoration(
+                                  borderRadius: BorderRadius.circular(8.0),
+                                  color: ColorUtility.colorE8E8E8,
+                                ),
+                                child: SizedBox(
+                                  width: 16,
+                                  height: 16,
+                                  child: Image.asset(
+                                    ImageUtility.copy,
+                                    color: Colors.black,
+                                  ),
+                                ),
+                              ),
+                            ),
                           ],
                         ),
                       )
-                    : SizedBox(
-                        height: 20.h,
-                      ),
-                sizedboxheight(10),
+                    : SizedBox(height: 20.h),
+                sizedboxheight(15),
                 Row(
-                  mainAxisAlignment: MainAxisAlignment.start,
+                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
                   children: [
-                    transferBtnWidget("Wallets", ImageUtility.walletIconWithBg,
-                        2, controller),
+                    walletsButton(
+                      "Wallets",
+                      ImageUtility.walletIconWithBg,
+                      controller,
+                      () {
+                        final UserController userController = Get.find();
+                        if (userController.userData.value.bnbAddress == "") {
+                          CommonDialogs.connectWalletDialog(
+                            onConnect: () {
+                              controller.connectWallet();
+                            },
+                          );
+                          return;
+                        } else {
+                          walletsBottomSheet(controller);
+                        }
+                      },
+                    ),
+
+                    SizedBox(width: 20.w),
+
+                    walletsButton(
+                      "Migrate",
+                      ImageUtility.walletIconWithBg,
+                      controller,
+                      () {
+                        final UserController userController = Get.find();
+                        if (userController.userData.value.bnbAddress == "") {
+                          CommonDialogs.connectWalletDialog(
+                            onConnect: () {
+                              controller.connectWallet();
+                            },
+                          );
+                          return;
+                        } else {
+                          migrateBottomSheet(controller);
+                        }
+                      },
+                    ),
                   ],
                 ),
                 sizedboxheight(10),
@@ -140,53 +189,41 @@ class WalletView extends StatelessWidget {
     );
   }
 
-  Widget transferBtnWidget(
-      buttonText, image, int type, WalletController controller) {
-    return Container(
+  Widget walletsButton(
+    buttonText,
+    image,
+
+    WalletController controller,
+    VoidCallback onTap,
+  ) {
+    return Expanded(
+      child: Container(
         height: 44.h,
         decoration: BoxDecoration(
           gradient: LinearGradient(colors: ColorUtility.blueGradientColor),
           borderRadius: BorderRadius.circular(8),
         ),
         child: MaterialButton(
-          onPressed: () {
-
-
-           // controller.connectWallet();
-
-            final UserController userController = Get.find();
-            if (userController.userData.value.bnbAddress == "") {
-              CommonDialogs.connectWalletDialog(onConnect: () {
-              //  controller.connectWalletBtnClick();
-                controller.connectWallet();
-              });
-              return;
-            } else {
-              withdrawBottomSheet(controller);
-              // Routes.withdrawScreen();
-            }
-
-
-          },
+          onPressed: onTap,
           child: Row(
             children: [
-              SizedBox(
-                height: 22.h,
-                child: Image.asset(image),
-              ),
+              SizedBox(height: 22.h, child: Image.asset(image)),
               sizedboxWidth(5),
               Text(
                 buttonText,
                 maxLines: 1,
-                style: StyleUtility.soraRegularWhiteTextStyle
-                    .copyWith(fontSize: TextSizeUtility.textSize14.sp),
+                style: StyleUtility.soraRegularWhiteTextStyle.copyWith(
+                  fontSize: TextSizeUtility.textSize14.sp,
+                ),
               ),
             ],
           ),
-        ));
+        ),
+      ),
+    );
   }
 
-  withdrawBottomSheet(WalletController controller) {
+  walletsBottomSheet(WalletController controller) {
     return showModalBottomSheet(
       isDismissible: true,
       useSafeArea: true,
@@ -194,10 +231,20 @@ class WalletView extends StatelessWidget {
       backgroundColor: Colors.transparent,
       context: Get.context!,
       builder: (BuildContext context) {
-        return Container(
-          color: Colors.green,
-          //  height: 550.h,
-            child: SelectWithdrawWalletView(controller: controller));
+        return SelectWithdrawWalletView(controller: controller);
+      },
+    );
+  }
+
+  migrateBottomSheet(WalletController controller) {
+    return showModalBottomSheet(
+      isDismissible: true,
+      useSafeArea: true,
+      isScrollControlled: true,
+      backgroundColor: Colors.transparent,
+      context: Get.context!,
+      builder: (BuildContext context) {
+        return MigrateWalletView(controller: controller);
       },
     );
   }

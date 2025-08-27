@@ -51,6 +51,10 @@ class _WalletScreenState extends State<WalletScreen> {
 
         // Check which tab is currently active and fetch the correct data
         switch (controller.selectedTabIndex.value) {
+
+          case 0:
+            stepWalletHistoryController.fetchWithdrawHistory(); // Step History
+            break;
           case 1:
             stepWalletHistoryController.fetchWithdrawHistory(); // Step History
             break;

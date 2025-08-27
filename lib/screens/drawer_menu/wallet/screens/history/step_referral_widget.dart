@@ -60,6 +60,7 @@ class StepReferralWidget extends StatelessWidget {
           SizedBox(height: 8.h),
 
           i == 0 ? migrateView() : withdrawalView(),
+        // withdrawalView(),
         ],
       ),
     );
@@ -318,7 +319,7 @@ class StepReferralWidget extends StatelessWidget {
                   width: 65.w,
                   height: 25.h,
                   onTap: () {
-                    // Routes.migrationHistoryScreen(data.id);
+                    Routes.migrationHistoryScreen(data.id);
                   },
                 ),
               ],

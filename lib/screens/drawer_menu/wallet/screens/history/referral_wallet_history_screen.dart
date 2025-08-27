@@ -4,9 +4,6 @@ import 'package:get/get.dart';
 import 'package:step_app/screens/drawer_menu/wallet/controller/referral_wallet_history_controller.dart';
 import 'package:step_app/screens/drawer_menu/wallet/model/step_wallet_history_model.dart';
 import 'package:step_app/screens/drawer_menu/wallet/screens/history/step_referral_widget.dart';
-import 'package:step_app/utilities/color_utility.dart';
-import 'package:step_app/utilities/style_utility.dart';
-import 'package:step_app/utilities/text_size_utility.dart';
 import 'package:step_app/widgets/no_data_found.dart';
 
 class ReferralWalletHistoryScreen extends StatefulWidget {

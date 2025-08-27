@@ -35,7 +35,7 @@ Widget withdrawContainer(WithdrawController controller) {
           Text(
             "${controller.walletTpe == WalletWithdrawalType.stepWallet ? "StepMint" : "Business"} Wallet Withdraw",
             style:
-                StyleUtility.soraBoldFBF8FFTextStyle.copyWith(fontSize: 22.sp),
+            StyleUtility.soraBoldFBF8FFTextStyle.copyWith(fontSize: 22.sp),
           ),
           Text(
             "Get your balance in your registered Wallet",
@@ -52,7 +52,7 @@ Widget withdrawContainer(WithdrawController controller) {
           text("Burning Fee 1%"),
           sizedboxheight(7),
           Obx(
-            () => text("You will get : ${controller.receivedAmount.value} MNT"),
+                () => text("You will get : ${controller.receivedAmount.value} MNT"),
           ),
           sizedboxheight(20),
           Row(
@@ -107,7 +107,7 @@ Widget withdrawContainer(WithdrawController controller) {
                 CustomCountDownWidget(
                   endTime: controller.withdrawalInfo.value.timeDuration != null
                       ? DateTime.parse(
-                          controller.withdrawalInfo.value.timeDuration!)
+                      controller.withdrawalInfo.value.timeDuration!)
                       : DateTime.now().add(Duration(days: 1)),
                   textStyle: TextStyle(
                     color: Colors.blue,
@@ -189,7 +189,7 @@ Widget amountField(WithdrawController controller) {
                 decoration: InputDecoration(
                   floatingLabelBehavior: FloatingLabelBehavior.never,
                   contentPadding:
-                      EdgeInsets.only(left: 10.w, top: 2.h, right: 10.w),
+                  EdgeInsets.only(left: 10.w, top: 2.h, right: 10.w),
                   filled: true,
                   fillColor: Colors.transparent,
                   hintStyle: StyleUtility.hintTextStyle,
@@ -202,7 +202,7 @@ Widget amountField(WithdrawController controller) {
                         controller.amountcontroller.clear();
                         return;
                       } else if (apiPeramDouble(
-                              controller.balanceAvaliable.value) >=
+                          controller.balanceAvaliable.value) >=
                           1500) {
                         controller.amountcontroller.text = "1500";
                       } else {
@@ -289,19 +289,19 @@ Widget text(text) {
 
 Widget withdrawBtn(WithdrawController controller) {
   return Obx(() => CustomButton(
-        onTap: () {
-          if (controller.withdrawalInfo.value.showTimer == false &&
-              controller.withdrawalInfo.value.isWithdrawAllow == true) {
-            controller.withdrawBtnClick();
-          }
-        },
-        isLoading: controller.isWithdrawLoading.value,
-        buttonText: AppStrings.buttonWithdraw,
-        buttonType: controller.withdrawalInfo.value.showTimer == true ||
-                controller.withdrawalInfo.value.isWithdrawAllow == false
-            ? ButtonType.disableType
-            : null,
-      ));
+    onTap: () {
+      if (controller.withdrawalInfo.value.showTimer == false &&
+          controller.withdrawalInfo.value.isWithdrawAllow == true) {
+        controller.withdrawBtnClick();
+      }
+    },
+    isLoading: controller.isWithdrawLoading.value,
+    buttonText: AppStrings.buttonWithdraw,
+    buttonType: controller.withdrawalInfo.value.showTimer == true ||
+        controller.withdrawalInfo.value.isWithdrawAllow == false
+        ? ButtonType.disableType
+        : null,
+  ));
 }
 
 Widget textNote(WithdrawController controller) {

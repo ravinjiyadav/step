@@ -137,7 +137,7 @@ class WithdrawController extends GetxController {
     };
 
     final Map res =
-        await WithdrawWalletRepository.referralWithdrawRequest(rawData);
+    await WithdrawWalletRepository.referralWithdrawRequest(rawData);
 
     if (res["success"]) {
       AppNotifier.showSuccessSnackBar(message: res["msg"] ?? "");

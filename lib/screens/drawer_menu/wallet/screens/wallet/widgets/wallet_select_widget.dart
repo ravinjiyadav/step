@@ -23,7 +23,8 @@ class SelectWalletWidget extends StatelessWidget {
     this.onButtonTap1,
     this.onButtonTap2,
     this.index,
-    required this.buttonTextFirst, this.buttonTextSecond,
+    required this.buttonTextFirst,
+    this.buttonTextSecond,
   });
 
   @override
@@ -37,10 +38,12 @@ class SelectWalletWidget extends StatelessWidget {
         child: Container(
           padding: EdgeInsets.symmetric(horizontal: 12.w, vertical: 16.h),
           decoration: BoxDecoration(
-              borderRadius: BorderRadius.circular(8.0),
-              image: DecorationImage(
-                  image: ExactAssetImage(ImageUtility.selectWalletBgImage),
-                  fit: BoxFit.fill)),
+            borderRadius: BorderRadius.circular(8.0),
+            image: DecorationImage(
+              image: ExactAssetImage(ImageUtility.selectWalletBgImage),
+              fit: BoxFit.fill,
+            ),
+          ),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
@@ -50,77 +53,74 @@ class SelectWalletWidget extends StatelessWidget {
                     height: 32.h,
                     padding: EdgeInsets.all(10.w),
                     decoration: BoxDecoration(
-                        shape: BoxShape.circle,
-                        color:
-                            ColorUtility.color56E3FF.withValues(alpha: 0.10)),
+                      shape: BoxShape.circle,
+                      color: ColorUtility.color56E3FF.withValues(alpha: 0.10),
+                    ),
                     child: Image.asset(ImageUtility.walletNewIcon),
                   ),
-                  SizedBox(
-                    width: 15.w,
-                  ),
-                  Text(
-                    title,
-                    style: StyleUtility.soraBoldFBF8FFTextStyle
-                        .copyWith(fontSize: 14.sp),
-                  ),
-                  SizedBox(
-                    width: 10.w,
-                  ),
+                  SizedBox(width: 15.w),
                   Expanded(
-                    child: Container(
-                      alignment: Alignment.centerRight,
-                      child: Row(
-                        mainAxisAlignment: MainAxisAlignment.end,
-                        children: [
-                          SizedBox(
-                              width: 15.w,
-                              child: Image.asset(
-                                ImageUtility.coinIcon,
-                              )),
-                          SizedBox(
-                            width: 5.w,
-                          ),
-                          RichText(
-                              textAlign: TextAlign.right,
-                              text: TextSpan(
-                                text: balance,
-                                style: StyleUtility.soraBoldFBF8FFTextStyle
-                                    .copyWith(fontSize: 12.sp),
-                                children: const <TextSpan>[
-                                  TextSpan(
-                                      text: ' MNT',
-                                      style: TextStyle(
-                                          fontWeight: FontWeight.bold,
-                                          fontSize: 8)),
-                                ],
-                              )),
-                        ],
+                    child: Text(
+                      title,
+                      style: StyleUtility.soraBoldFBF8FFTextStyle.copyWith(
+                        fontSize: 14.sp,
                       ),
                     ),
-                  )
+                  ),
+                  SizedBox(width: 10.w),
+                  Container(
+                    alignment: Alignment.centerRight,
+                    child: Row(
+                      mainAxisAlignment: MainAxisAlignment.end,
+                      children: [
+                        SizedBox(
+                          width: 15.w,
+                          child: Image.asset(ImageUtility.coinIcon),
+                        ),
+                        SizedBox(width: 5.w),
+                        RichText(
+                          textAlign: TextAlign.right,
+                          text: TextSpan(
+                            text: balance,
+                            style: StyleUtility.soraBoldFBF8FFTextStyle
+                                .copyWith(fontSize: 12.sp),
+                            children: const <TextSpan>[
+                              TextSpan(
+                                text: ' MNT',
+                                style: TextStyle(
+                                  fontWeight: FontWeight.bold,
+                                  fontSize: 8,
+                                ),
+                              ),
+                            ],
+                          ),
+                        ),
+                      ],
+                    ),
+                  ),
                 ],
               ),
-              SizedBox(
-                height: 40.h,
-              ),
+              SizedBox(height: 40.h),
               Row(
                 mainAxisAlignment: MainAxisAlignment.spaceBetween,
                 children: [
                   CustomButton(
-                 //   buttonText: index == 3 ? "Stake" : "Withdraw",
+                    //   buttonText: index == 3 ? "Stake" : "Withdraw",
                     buttonText: buttonTextFirst,
-                  //  image: index == 3 ? null : ImageUtility.withdraw,
-                    image: index == 1 ? ImageUtility.withdraw : null,
+                    //  image: index == 3 ? null : ImageUtility.withdraw,
+                    image: buttonTextFirst == "Withdraw"
+                        ? ImageUtility.withdraw
+                        : null,
                     onTap: onButtonTap1,
                     fontsize: 12.sp,
                     height: 30.h,
                     width: 150.w,
                   ),
-                //  index == 1
+                  //  index == 1
                   buttonTextSecond == null
                       ? Container()
                       : CustomButton(
-                       //   buttonText: index == 3 ? "View Details" : "Transfer",
+                          //   buttonText: index == 3 ? "View Details" : "Transfer",
                           buttonText: buttonTextSecond ?? "",
                           onTap: onButtonTap2,
                           buttonType: ButtonType.enabledBorder,
@@ -129,7 +129,7 @@ class SelectWalletWidget extends StatelessWidget {
                           width: 150.w,
                         ),
                 ],
-              )
+              ),
             ],
           ),
         ),
