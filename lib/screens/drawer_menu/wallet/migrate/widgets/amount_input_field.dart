@@ -31,81 +31,69 @@ class AmountInputField extends StatelessWidget {
         SizedBox(height: 5.h),
         Container(
           alignment: Alignment.center,
-          child: Row(
-            children: [
-              Expanded(
-                child: TextFormField(
-                  controller: controller.amountcontroller,
-                  textAlign: TextAlign.start,
-                  maxLines: 1,
-                  style: StyleUtility.inputTextStyle,
-                  textAlignVertical: TextAlignVertical.center,
-                  readOnly: true,
-                  validator: validateWithdrawAmountrequired,
-                  onChanged: (String val) {},
-                  keyboardType: TextInputType.numberWithOptions(decimal: true),
-                  inputFormatters: [
-                    FilteringTextInputFormatter.allow(
-                      RegExp(r'^(\d+)?\.?\d{0,2}'),
-                    ),
-                  ],
-                  decoration: InputDecoration(
-                    floatingLabelBehavior: FloatingLabelBehavior.never,
-                    contentPadding: EdgeInsets.only(
-                      left: 10.w,
-                      top: 2.h,
-                      right: 10.w,
-                    ),
-                    filled: true,
-                    fillColor: Colors.transparent,
-                    hintStyle: StyleUtility.hintTextStyle,
-                    hintText: AppStrings.hintEnterAmount,
-                    labelStyle: StyleUtility.hintTextStyle,
+          child: TextFormField(
+            controller: controller.amountcontroller,
+            textAlign: TextAlign.start,
+            maxLines: 1,
+            style: StyleUtility.inputTextStyle,
+            textAlignVertical: TextAlignVertical.center,
+            readOnly: true,
+            validator: validateWithdrawAmountrequired,
+            enableInteractiveSelection: false, // 👈 disable copy/paste menu
+            decoration: InputDecoration(
+              floatingLabelBehavior: FloatingLabelBehavior.never,
+              contentPadding: EdgeInsets.only(
+                left: 10.w,
+                top: 2.h,
+                right: 10.w,
+              ),
+              filled: true,
+              fillColor: Colors.transparent,
+              hintStyle: StyleUtility.hintTextStyle,
+              hintText: AppStrings.hintEnterAmount,
+              labelStyle: StyleUtility.hintTextStyle,
 
-                    border: OutlineInputBorder(
-                      borderRadius: BorderRadius.circular(4.r),
-                      borderSide: BorderSide(
-                        color: ColorUtility.colorFBF8FF.withValues(alpha: 0.30),
-                        width: 1,
-                      ),
-                    ),
-                    disabledBorder: OutlineInputBorder(
-                      borderRadius: BorderRadius.circular(10.r),
-                      borderSide: BorderSide(
-                        color: ColorUtility.colorFBF8FF.withValues(alpha: 0.30),
-                        width: 1,
-                      ),
-                    ),
-                    enabledBorder: OutlineInputBorder(
-                      borderRadius: BorderRadius.circular(4.r),
-                      borderSide: BorderSide(
-                        color: ColorUtility.colorFBF8FF.withValues(alpha: 0.30),
-                        width: 1,
-                      ),
-                    ),
-                    focusedBorder: OutlineInputBorder(
-                      borderRadius: BorderRadius.circular(4.r),
-                      borderSide: BorderSide(
-                        color: ColorUtility.colorFBF8FF.withValues(alpha: 0.30),
-                        width: 1,
-                      ),
-                    ),
-                    focusedErrorBorder: OutlineInputBorder(
-                      borderRadius: BorderRadius.circular(4.r),
-                      borderSide: BorderSide(
-                        color: ColorUtility.colorFBF8FF.withValues(alpha: 0.30),
-                        width: 1,
-                      ),
-                    ),
-                    errorBorder: OutlineInputBorder(
-                      borderRadius: BorderRadius.circular(4.r),
-                      borderSide: BorderSide(color: ColorUtility.color999999),
-                    ),
-                    focusColor: Colors.white,
-                  ),
+              border: OutlineInputBorder(
+                borderRadius: BorderRadius.circular(4.r),
+                borderSide: BorderSide(
+                  color: ColorUtility.colorFBF8FF.withValues(alpha: 0.30),
+                  width: 1,
                 ),
               ),
-            ],
+              disabledBorder: OutlineInputBorder(
+                borderRadius: BorderRadius.circular(10.r),
+                borderSide: BorderSide(
+                  color: ColorUtility.colorFBF8FF.withValues(alpha: 0.30),
+                  width: 1,
+                ),
+              ),
+              enabledBorder: OutlineInputBorder(
+                borderRadius: BorderRadius.circular(4.r),
+                borderSide: BorderSide(
+                  color: ColorUtility.colorFBF8FF.withValues(alpha: 0.30),
+                  width: 1,
+                ),
+              ),
+              focusedBorder: OutlineInputBorder(
+                borderRadius: BorderRadius.circular(4.r),
+                borderSide: BorderSide(
+                  color: ColorUtility.colorFBF8FF.withValues(alpha: 0.30),
+                  width: 1,
+                ),
+              ),
+              focusedErrorBorder: OutlineInputBorder(
+                borderRadius: BorderRadius.circular(4.r),
+                borderSide: BorderSide(
+                  color: ColorUtility.colorFBF8FF.withValues(alpha: 0.30),
+                  width: 1,
+                ),
+              ),
+              errorBorder: OutlineInputBorder(
+                borderRadius: BorderRadius.circular(4.r),
+                borderSide: BorderSide(color: ColorUtility.color999999),
+              ),
+              focusColor: Colors.white,
+            ),
           ),
         ),
       ],

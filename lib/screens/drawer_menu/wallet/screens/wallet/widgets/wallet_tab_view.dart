@@ -144,175 +144,175 @@ class WalletTabView extends StatelessWidget {
 
           SizedBox(height: 15.h),
 
-          SingleChildScrollView(
-            scrollDirection: Axis.horizontal,
-            child: Row(
-              children: [
+          // SingleChildScrollView(
+          //   scrollDirection: Axis.horizontal,
+          //   child: Row(
+          //     children: [
+          //
+          //       SizedBox(
+          //         width: 16.w,
+          //       ),
+          //
+          //       GestureDetector(
+          //         onTap: () {
+          //           controller.selectedTabIndex.value = 0;
+          //           controller.update();
+          //         },
+          //         child: Container(
+          //           padding: EdgeInsets.symmetric(horizontal: 10, vertical: 8),
+          //           alignment: Alignment.center,
+          //           decoration: BoxDecoration(
+          //               gradient: controller.selectedTabIndex.value == 0
+          //                   ? gradient
+          //                   : disableGradient,
+          //               borderRadius: BorderRadius.circular(4.w)),
+          //           child: Text(
+          //             'Stepmint  Coin Wallet',
+          //             style: StyleUtility.ts12white400SoroFBF8FF.copyWith(
+          //                 fontSize: TextSizeUtility.textSize11.sp,
+          //                 fontWeight: controller.selectedTabIndex.value == 0
+          //                     ? FontWeight.w600
+          //                     : FontWeight.w400,
+          //                 color: controller.selectedTabIndex.value == 0
+          //                     ? ColorUtility.colorFFFFF
+          //                     : ColorUtility.colorDBDBDB),
+          //           ),
+          //         ),
+          //       ),
+          //
+          //       SizedBox(width: 8.w),
+          //
+          //       GestureDetector(
+          //         onTap: () {
+          //           controller.selectedTabIndex.value = 1;
+          //           controller.update();
+          //         },
+          //         child: Container(
+          //           padding: EdgeInsets.symmetric(horizontal: 10, vertical: 8),
+          //           alignment: Alignment.center,
+          //           decoration: BoxDecoration(
+          //               gradient: controller.selectedTabIndex.value == 1
+          //                   ? gradient
+          //                   : disableGradient,
+          //               borderRadius: BorderRadius.circular(4.w)),
+          //           child: Text(
+          //             'Business Coin Wallet',
+          //             style: StyleUtility.ts12white400SoroFBF8FF.copyWith(
+          //                 fontSize: TextSizeUtility.textSize11.sp,
+          //                 fontWeight: controller.selectedTabIndex.value == 1
+          //                     ? FontWeight.w600
+          //                     : FontWeight.w400,
+          //                 color: controller.selectedTabIndex.value == 1
+          //                     ? ColorUtility.colorFFFFF
+          //                     : ColorUtility.colorDBDBDB),
+          //           ),
+          //         ),
+          //       ),
+          //
+          //
+          //
+          //       SizedBox(width: 8.w),
+          //
+          //
+          //       GestureDetector(
+          //         onTap: () {
+          //           controller.selectedTabIndex.value = 2;
+          //           controller.update();
+          //         },
+          //         child: Container(
+          //           padding: EdgeInsets.symmetric(horizontal: 10, vertical: 8),
+          //           alignment: Alignment.center,
+          //           decoration: BoxDecoration(
+          //               gradient: controller.selectedTabIndex.value == 2
+          //                   ? gradient
+          //                   : disableGradient,
+          //               borderRadius: BorderRadius.circular(4.w)),
+          //           child: Text(
+          //             'StepMint Wallet',
+          //             style: StyleUtility.ts12white400SoroFBF8FF.copyWith(
+          //                 fontSize: TextSizeUtility.textSize11.sp,
+          //                 fontWeight: controller.selectedTabIndex.value == 2
+          //                     ? FontWeight.w600
+          //                     : FontWeight.w400,
+          //                 color: controller.selectedTabIndex.value == 2
+          //                     ? ColorUtility.colorFFFFF
+          //                     : ColorUtility.colorDBDBDB),
+          //           ),
+          //         ),
+          //       ),
+          //       SizedBox(width: 8.w),
+          //       GestureDetector(
+          //         onTap: () {
+          //           controller.selectedTabIndex.value = 3;
+          //           controller.update();
+          //         },
+          //         child: Container(
+          //           padding: EdgeInsets.symmetric(horizontal: 10, vertical: 8),
+          //           alignment: Alignment.center,
+          //           decoration: BoxDecoration(
+          //               gradient: controller.selectedTabIndex.value == 3
+          //                   ? gradient
+          //                   : disableGradient,
+          //               borderRadius: BorderRadius.circular(4.w)),
+          //           child: Text(
+          //             'Business Wallet',
+          //             style: StyleUtility.ts12white400SoroFBF8FF.copyWith(
+          //                 fontSize: TextSizeUtility.textSize11.sp,
+          //                 fontWeight: controller.selectedTabIndex.value == 3
+          //                     ? FontWeight.w600
+          //                     : FontWeight.w400,
+          //                 color: controller.selectedTabIndex.value == 3
+          //                     ? ColorUtility.colorFFFFF
+          //                     : ColorUtility.colorDBDBDB),
+          //           ),
+          //         ),
+          //       ),
+          //       SizedBox(width: 8.w),
+          //       GestureDetector(
+          //         onTap: () {
+          //           controller.selectedTabIndex.value = 4;
+          //           controller.update();
+          //         },
+          //         child: Container(
+          //           padding: EdgeInsets.symmetric(horizontal: 10, vertical: 8),
+          //           alignment: Alignment.center,
+          //           decoration: BoxDecoration(
+          //               gradient: controller.selectedTabIndex.value == 4
+          //                   ? gradient
+          //                   : disableGradient,
+          //               borderRadius: BorderRadius.circular(4.w)),
+          //           child: Text(
+          //             'Vesting Wallet',
+          //             style: StyleUtility.ts12white400SoroFBF8FF.copyWith(
+          //                 fontSize: TextSizeUtility.textSize11.sp,
+          //                 fontWeight: controller.selectedTabIndex.value == 4
+          //                     ? FontWeight.w600
+          //                     : FontWeight.w400,
+          //                 color: controller.selectedTabIndex.value == 4
+          //                     ? ColorUtility.colorFFFFF
+          //                     : ColorUtility.colorDBDBDB),
+          //           ),
+          //         ),
+          //       ),
+          //       SizedBox(width: 8.w),
+          //
+          //
+          //
+          //
+          //
+          //
+          //
+          //
+          //       //  scrollDirection: Axis.horizontal,
+          //
+          //
+          //
+          //     ],
+          //   ),
+          // ),
 
-                SizedBox(
-                  width: 16.w,
-                ),
 
-                GestureDetector(
-                  onTap: () {
-                    controller.selectedTabIndex.value = 0;
-                    controller.update();
-                  },
-                  child: Container(
-                    padding: EdgeInsets.symmetric(horizontal: 10, vertical: 8),
-                    alignment: Alignment.center,
-                    decoration: BoxDecoration(
-                        gradient: controller.selectedTabIndex.value == 0
-                            ? gradient
-                            : disableGradient,
-                        borderRadius: BorderRadius.circular(4.w)),
-                    child: Text(
-                      'Stepmint  Coin Wallet',
-                      style: StyleUtility.ts12white400SoroFBF8FF.copyWith(
-                          fontSize: TextSizeUtility.textSize11.sp,
-                          fontWeight: controller.selectedTabIndex.value == 0
-                              ? FontWeight.w600
-                              : FontWeight.w400,
-                          color: controller.selectedTabIndex.value == 0
-                              ? ColorUtility.colorFFFFF
-                              : ColorUtility.colorDBDBDB),
-                    ),
-                  ),
-                ),
-
-                SizedBox(width: 8.w),
-
-                GestureDetector(
-                  onTap: () {
-                    controller.selectedTabIndex.value = 1;
-                    controller.update();
-                  },
-                  child: Container(
-                    padding: EdgeInsets.symmetric(horizontal: 10, vertical: 8),
-                    alignment: Alignment.center,
-                    decoration: BoxDecoration(
-                        gradient: controller.selectedTabIndex.value == 1
-                            ? gradient
-                            : disableGradient,
-                        borderRadius: BorderRadius.circular(4.w)),
-                    child: Text(
-                      'Business Coin Wallet',
-                      style: StyleUtility.ts12white400SoroFBF8FF.copyWith(
-                          fontSize: TextSizeUtility.textSize11.sp,
-                          fontWeight: controller.selectedTabIndex.value == 1
-                              ? FontWeight.w600
-                              : FontWeight.w400,
-                          color: controller.selectedTabIndex.value == 1
-                              ? ColorUtility.colorFFFFF
-                              : ColorUtility.colorDBDBDB),
-                    ),
-                  ),
-                ),
-
-
-
-                SizedBox(width: 8.w),
-
-
-                GestureDetector(
-                  onTap: () {
-                    controller.selectedTabIndex.value = 2;
-                    controller.update();
-                  },
-                  child: Container(
-                    padding: EdgeInsets.symmetric(horizontal: 10, vertical: 8),
-                    alignment: Alignment.center,
-                    decoration: BoxDecoration(
-                        gradient: controller.selectedTabIndex.value == 2
-                            ? gradient
-                            : disableGradient,
-                        borderRadius: BorderRadius.circular(4.w)),
-                    child: Text(
-                      'StepMint Wallet',
-                      style: StyleUtility.ts12white400SoroFBF8FF.copyWith(
-                          fontSize: TextSizeUtility.textSize11.sp,
-                          fontWeight: controller.selectedTabIndex.value == 2
-                              ? FontWeight.w600
-                              : FontWeight.w400,
-                          color: controller.selectedTabIndex.value == 2
-                              ? ColorUtility.colorFFFFF
-                              : ColorUtility.colorDBDBDB),
-                    ),
-                  ),
-                ),
-                SizedBox(width: 8.w),
-                GestureDetector(
-                  onTap: () {
-                    controller.selectedTabIndex.value = 3;
-                    controller.update();
-                  },
-                  child: Container(
-                    padding: EdgeInsets.symmetric(horizontal: 10, vertical: 8),
-                    alignment: Alignment.center,
-                    decoration: BoxDecoration(
-                        gradient: controller.selectedTabIndex.value == 3
-                            ? gradient
-                            : disableGradient,
-                        borderRadius: BorderRadius.circular(4.w)),
-                    child: Text(
-                      'Business Wallet',
-                      style: StyleUtility.ts12white400SoroFBF8FF.copyWith(
-                          fontSize: TextSizeUtility.textSize11.sp,
-                          fontWeight: controller.selectedTabIndex.value == 3
-                              ? FontWeight.w600
-                              : FontWeight.w400,
-                          color: controller.selectedTabIndex.value == 3
-                              ? ColorUtility.colorFFFFF
-                              : ColorUtility.colorDBDBDB),
-                    ),
-                  ),
-                ),
-                SizedBox(width: 8.w),
-                GestureDetector(
-                  onTap: () {
-                    controller.selectedTabIndex.value = 4;
-                    controller.update();
-                  },
-                  child: Container(
-                    padding: EdgeInsets.symmetric(horizontal: 10, vertical: 8),
-                    alignment: Alignment.center,
-                    decoration: BoxDecoration(
-                        gradient: controller.selectedTabIndex.value == 4
-                            ? gradient
-                            : disableGradient,
-                        borderRadius: BorderRadius.circular(4.w)),
-                    child: Text(
-                      'Vesting Wallet',
-                      style: StyleUtility.ts12white400SoroFBF8FF.copyWith(
-                          fontSize: TextSizeUtility.textSize11.sp,
-                          fontWeight: controller.selectedTabIndex.value == 4
-                              ? FontWeight.w600
-                              : FontWeight.w400,
-                          color: controller.selectedTabIndex.value == 4
-                              ? ColorUtility.colorFFFFF
-                              : ColorUtility.colorDBDBDB),
-                    ),
-                  ),
-                ),
-                SizedBox(width: 8.w),
-
-
-
-
-
-
-
-
-                //  scrollDirection: Axis.horizontal,
-
-
-
-              ],
-            ),
-          ),
-
-
-     //  WalletTabs(selectedTabIndex: controller.selectedTabIndex),
+       WalletTabs(selectedTabIndex: controller.selectedTabIndex),
 
           Padding(
             padding: EdgeInsets.symmetric(horizontal: 16.w),
