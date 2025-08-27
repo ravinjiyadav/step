@@ -196,7 +196,7 @@ class WalletTabView extends StatelessWidget {
                             : disableGradient,
                         borderRadius: BorderRadius.circular(4.w)),
                     child: Text(
-                      'Stepmint Business Wallet',
+                      'Business Coin Wallet',
                       style: StyleUtility.ts12white400SoroFBF8FF.copyWith(
                           fontSize: TextSizeUtility.textSize11.sp,
                           fontWeight: controller.selectedTabIndex.value == 1
