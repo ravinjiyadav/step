@@ -228,7 +228,7 @@ class _MigrationHistoryScreenState extends State<MigrationHistoryScreen> {
                                 CustomButton(
                                   fontsize: TextSizeUtility.textSize14.sp,
                                   buttonText:  data.claim ?? "",
-                                  width: 65.w,
+                                  width: 87.w,
                                   height: 32.h,
                                   buttonType: data.isEnable == true ? ButtonType.enableType : ButtonType.disableType,
                                   onTap: () {

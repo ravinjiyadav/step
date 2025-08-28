@@ -41,7 +41,7 @@ class Data {
   String? releaseAmount;
   String? claim;
   bool? isEnable;
-  Null? claimDate;
+  String? claimDate;
 
   Data(
       {this.migrtionId,
