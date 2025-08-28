@@ -1,10 +1,12 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
+import 'package:step_app/networking/uitil_function.dart';
 import 'package:step_app/routes/app_routes.dart';
 import 'package:step_app/screens/drawer_menu/wallet/controller/wallet_controller.dart';
 import 'package:step_app/screens/drawer_menu/wallet/screens/wallet/widgets/wallet_select_widget.dart';
 import 'package:step_app/screens/enums/wallet_withdrawal_type.dart';
+import 'package:step_app/utilities/app_notifier.dart';
 import 'package:step_app/utilities/color_utility.dart';
 import 'package:step_app/utilities/style_utility.dart';
 
@@ -54,29 +56,41 @@ class MigrateWalletView extends StatelessWidget {
               ),
             ),
 
-
-
             SizedBox(height: 15.h),
+
             SelectWalletWidget(
               index: 2,
               buttonTextFirst: "Migrate",
 
               onButtonTap1: () {
-                Get.back();
-                Routes.migrateScreen(WalletMigrateType.stepWallet);
-
+                if (apiPeramDouble(
+                      controller.walletStatisticsMap.value.stepWalletBalance,
+                    ) >
+                    0) {
+                  Get.back();
+                  Routes.migrateScreen(WalletMigrateType.stepWallet);
+                }
               },
               title: "StepMint Wallet",
               balance: controller.walletStatisticsMap.value.stepWalletBalance,
             ),
-            SizedBox(height: 5.h),
+
             SizedBox(height: 15.h),
+
             SelectWalletWidget(
               buttonTextFirst: "Migrate",
 
               onButtonTap1: () {
-                Get.back();
-                Routes.migrateScreen(WalletMigrateType.referralWallet);
+                if (apiPeramDouble(
+                      controller
+                          .walletStatisticsMap
+                          .value
+                          .referralWalletBalance,
+                    ) >
+                    0) {
+                  Get.back();
+                  Routes.migrateScreen(WalletMigrateType.referralWallet);
+                }
               },
 
               title: "Business Wallet ",
@@ -86,11 +100,9 @@ class MigrateWalletView extends StatelessWidget {
                 Routes.transferScreen();
               },
               balance:
-              controller.walletStatisticsMap.value.referralWalletBalance,
+                  controller.walletStatisticsMap.value.referralWalletBalance,
             ),
-            SizedBox(height: 5.h),
-            SizedBox(height: 15.h),
-
+            SizedBox(height: 25.h),
           ],
         ),
       ),

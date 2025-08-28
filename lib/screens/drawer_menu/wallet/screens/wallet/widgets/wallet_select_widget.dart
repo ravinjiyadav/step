@@ -2,6 +2,7 @@
 
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:step_app/networking/uitil_function.dart' show apiPeramDouble;
 import 'package:step_app/utilities/color_utility.dart';
 import 'package:step_app/utilities/enum.dart';
 import 'package:step_app/utilities/image_utility.dart';
@@ -105,9 +106,7 @@ class SelectWalletWidget extends StatelessWidget {
                 mainAxisAlignment: MainAxisAlignment.spaceBetween,
                 children: [
                   CustomButton(
-                    //   buttonText: index == 3 ? "Stake" : "Withdraw",
                     buttonText: buttonTextFirst,
-                    //  image: index == 3 ? null : ImageUtility.withdraw,
                     image: buttonTextFirst == "Withdraw"
                         ? ImageUtility.withdraw
                         : null,
@@ -116,7 +115,6 @@ class SelectWalletWidget extends StatelessWidget {
                     height: 30.h,
                     width: 150.w,
                   ),
-                  //  index == 1
                   buttonTextSecond == null
                       ? Container()
                       : CustomButton(

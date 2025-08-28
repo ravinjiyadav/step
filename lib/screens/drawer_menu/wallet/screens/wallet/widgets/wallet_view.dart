@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
+import 'package:step_app/networking/uitil_function.dart' show apiPeramDouble;
 import 'package:step_app/screens/drawer_menu/wallet/controller/wallet_controller.dart';
 import 'package:step_app/screens/drawer_menu/wallet/screens/wallet/widgets/select_withdraw_wallet_view.dart';
 import 'package:step_app/user_controller/user_controller.dart';
@@ -160,6 +161,11 @@ class WalletView extends StatelessWidget {
 
                     SizedBox(width: 20.w),
 
+
+                    apiPeramDouble(controller.walletStatisticsMap.value
+                        .stepWalletBalance) > 0 ||
+                        apiPeramDouble(controller.walletStatisticsMap.value
+                            .referralWalletBalance) > 0 ?
                     walletsButton(
                       "Migrate",
                       ImageUtility.migrateIcon,
@@ -177,7 +183,10 @@ class WalletView extends StatelessWidget {
                           migrateBottomSheet(controller);
                         }
                       },
-                    ),
+                    )
+                        :Expanded(child: SizedBox()),
+
+
                   ],
                 ),
                 sizedboxheight(10),
@@ -206,6 +215,7 @@ class WalletView extends StatelessWidget {
         child: MaterialButton(
           onPressed: onTap,
           child: Row(
+            mainAxisAlignment: MainAxisAlignment.center,
             children: [
               SizedBox(height: 22.h, child: Image.asset(image)),
               sizedboxWidth(5),

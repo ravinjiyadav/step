@@ -82,7 +82,7 @@ class MigrateController extends GetxController {
         ? 3
         : 4; // stepMint wallet  = 3 and business wallet  = 4
 
-    final Map<String, dynamic> rawData = {"walletId": walletId};
+    final Map<String, dynamic> rawData = {"wallet_id": walletId};
 
     final Map res = await WithdrawWalletRepository.migrateWallet(rawData);
 
