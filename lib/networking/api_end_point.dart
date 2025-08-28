@@ -112,6 +112,8 @@ class ApiEndPoint {
   static const vestingWalletReleaseHistory = "/vestingWalletReleaseHistory";
 
   static const migrationListById = "/v3/migrationListById";
+  static const getMigrationInfo = "/v3/getMigrationInfo";
+  static const migrateWallet = "/v3/migrateWallet";
 
   //Staking Module
   static const staking = "/staking";

@@ -5,24 +5,24 @@ import 'package:get/get.dart';
 import 'package:step_app/logger/app_logger.dart';
 import 'package:step_app/networking/common_show_dialogs.dart';
 import 'package:step_app/networking/repository/withdraw_wallet_repository.dart';
-import 'package:step_app/networking/uitil_function.dart';
 import 'package:step_app/screens/drawer_menu/wallet/controller/wallet_controller.dart';
-import 'package:step_app/screens/drawer_menu/withdraw/withdrawal_info_model.dart';
 import 'package:step_app/screens/enums/wallet_withdrawal_type.dart';
 import 'package:step_app/user_controller/user_controller.dart';
 import 'package:step_app/utilities/app_notifier.dart';
 import 'package:step_app/utilities/app_strings.dart';
-import 'package:step_app/utilities/const_funtions.dart';
+
+import 'migration_info_model.dart';
 
 class MigrateController extends GetxController {
   RxBool isLoading = false.obs;
   RxBool isMigrateLoading = false.obs;
-  GlobalKey<FormState> formKey = GlobalKey();
   final UserController userController = Get.find();
 
   RxBool termCondCheckBox = false.obs;
 
-  TextEditingController amountcontroller = TextEditingController();
+  TextEditingController amountController = TextEditingController();
+
+  Data data = Data();
 
   WalletMigrateType? walletTpe;
 
@@ -33,25 +33,22 @@ class MigrateController extends GetxController {
     walletTpe =
         (Get.arguments as WalletMigrateType?) ?? WalletMigrateType.stepWallet;
 
-    await getWithdrawalInfo();
+    await migrationInfo();
   }
 
-  Rx<Data> withdrawalInfo = Data().obs;
-
-  Future<void> getWithdrawalInfo() async {
+  Future<void> migrationInfo() async {
     isLoading.value = true;
 
-    int type = walletTpe == WalletMigrateType.stepWallet
-        ? 3
-        : 4; // 3 for step and 4 for referral
-
     try {
-      await WithdrawWalletRepository.withdrawWalletInfo(type)
+      await WithdrawWalletRepository.migrationInfo()
           .then((value) async {
             if (value.success == true && value.data != null) {
-              withdrawalInfo.value = value.data!;
-
-              amountcontroller.text = withdrawalInfo.value.walletBalance ?? "0";
+              data = value.data ?? Data();
+              if (walletTpe == WalletMigrateType.stepWallet) {
+                amountController.text = data.stepBalance ?? "0.0";
+              } else {
+                amountController.text = data.referralBalance ?? "0.0";
+              }
             } else {
               AppLogger.logD(value.msg ?? "");
             }
@@ -69,34 +66,34 @@ class MigrateController extends GetxController {
   }
 
   Future<void> migrateBtnClick() async {
-    if (!formKey.currentState!.validate()) return;
-
-    removeFocusTwo();
-
     if (termCondCheckBox == false) {
       AppNotifier.showErrorSnackBar(
         message: AppStrings.toastPleaseCheckTermsConditions,
       );
       return;
     }
-    stepWithdrawApi();
+    migrateApi();
   }
 
-  stepWithdrawApi() async {
+  migrateApi() async {
     isMigrateLoading.value = true;
-    final Map<String, dynamic> rawData = {"usd_amount": amountcontroller.text};
 
-    final Map res = await WithdrawWalletRepository.stepWithdrawRequest(rawData);
+    int walletId = walletTpe == WalletMigrateType.stepWallet
+        ? 3
+        : 4; // stepMint wallet  = 3 and business wallet  = 4
+
+    final Map<String, dynamic> rawData = {"walletId": walletId};
+
+    final Map res = await WithdrawWalletRepository.migrateWallet(rawData);
 
     if (res["success"]) {
       AppNotifier.showSuccessSnackBar(message: res["msg"] ?? "");
 
       resetVariable();
 
-      await getWithdrawalInfo();
-
       final WalletController walletController = Get.find();
       walletController.refreshPage();
+      Navigator.pop(Get.context!);
     } else {
       showdialogApiError(res["msg"]);
     }
@@ -105,14 +102,13 @@ class MigrateController extends GetxController {
 
   resetVariable() {
     isLoading.value = false;
-    amountcontroller.clear();
+    amountController.clear();
   }
 
   @override
   void dispose() {
     super.dispose();
-    amountcontroller.dispose();
-    withdrawalInfo.close();
+    amountController.dispose();
     isLoading.close();
   }
 }

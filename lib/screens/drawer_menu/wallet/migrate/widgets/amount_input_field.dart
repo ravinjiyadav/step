@@ -21,25 +21,38 @@ class AmountInputField extends StatelessWidget {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        Text(
-          "Amount",
-          style: StyleUtility.soraRegularWhiteTextStyle.copyWith(
-            fontSize: TextSizeUtility.textSize16.sp,
-            fontWeight: FontWeight.w400,
-          ),
+        Row(
+          mainAxisAlignment: MainAxisAlignment.spaceBetween,
+          children: [
+            Text(
+              "Amount",
+              style: StyleUtility.soraRegularWhiteTextStyle.copyWith(
+                fontSize: TextSizeUtility.textSize16.sp,
+                fontWeight: FontWeight.w400,
+              ),
+            ),
+            Text(
+              "Balance: ${controller.amountController.text} MNT",
+              style: StyleUtility.ts14white400Soro.copyWith(
+                color: ColorUtility.colorE8E8E8,
+              ),
+            ),
+          ],
         ),
+
         SizedBox(height: 5.h),
         Container(
           alignment: Alignment.center,
           child: TextFormField(
-            controller: controller.amountcontroller,
+            controller: controller.amountController,
             textAlign: TextAlign.start,
             maxLines: 1,
             style: StyleUtility.inputTextStyle,
             textAlignVertical: TextAlignVertical.center,
             readOnly: true,
             validator: validateWithdrawAmountrequired,
-            enableInteractiveSelection: false, // 👈 disable copy/paste menu
+            enableInteractiveSelection: false,
+            // 👈 disable copy/paste menu
             decoration: InputDecoration(
               floatingLabelBehavior: FloatingLabelBehavior.never,
               contentPadding: EdgeInsets.only(

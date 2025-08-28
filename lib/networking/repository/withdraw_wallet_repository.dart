@@ -1,5 +1,6 @@
 import 'dart:convert';
 import 'package:step_app/networking/api_service.dart';
+import 'package:step_app/screens/drawer_menu/wallet/migrate/migration_info_model.dart';
 import 'package:step_app/screens/drawer_menu/wallet/migrate_history/migration_history_model.dart';
 import 'package:step_app/screens/drawer_menu/wallet/model/step_wallet_history_model.dart';
 import 'package:step_app/screens/drawer_menu/wallet/model/vesting_wallet_history_model.dart';
@@ -78,5 +79,17 @@ class WithdrawWalletRepository {
         .then((value) => MigrationHistoryModel.fromJson(value));
   }
 
+
+  static Future<MigrationInfoModel> migrationInfo() async {
+    String path = ApiEndPoint.getMigrationInfo;
+    return await ApiService.getRequest(path)
+        .then((value) => MigrationInfoModel.fromJson(value));
+  }
+
+
+  static Future<Map> migrateWallet(Map<String, dynamic> data) async {
+    String path = ApiEndPoint.migrateWallet;
+    return await ApiService.postRequest(path, perms: jsonEncode(data));
+  }
 
 }
