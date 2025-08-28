@@ -13,10 +13,10 @@ class MigrationHistoryController extends GetxController {
   RxInt page = 1.obs;
   final int limit = 10;
 
-  Future<void> fetchVestingWalletReleaseHistory() async {
+  Future<void> fetchVestingWalletReleaseHistory(int id) async {
     if (isLoading.value || !hasMore.value) return;
 
-    AppLogger.logD("Fetch Next 2");
+    AppLogger.logD("id is => $id");
     isLoading.value = true;
 
     final Map<String, dynamic> rawData = {

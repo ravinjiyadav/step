@@ -8,10 +8,9 @@ import 'package:step_app/utilities/text_size_utility.dart';
 import 'package:step_app/widgets/buttons/custom_button.dart';
 
 class StepReferralWidget extends StatelessWidget {
-  const StepReferralWidget({super.key, required this.data, required this.i});
+  const StepReferralWidget({super.key, required this.data});
 
   final History data;
-  final int i;
 
   @override
   Widget build(BuildContext context) {
@@ -59,7 +58,8 @@ class StepReferralWidget extends StatelessWidget {
 
           SizedBox(height: 8.h),
 
-          i == 0 ? migrateView() : withdrawalView(),
+          data.type == "Withdraw" ?withdrawalView() : migrateView(),
+        //  withdrawalView(),
         // withdrawalView(),
         ],
       ),
@@ -258,14 +258,13 @@ class StepReferralWidget extends StatelessWidget {
                   crossAxisAlignment: CrossAxisAlignment.center,
                   children: [
                     Text(
-                      "% Rewards",
+                      "Released Coin",
                       style: StyleUtility.soraRegular999999TextStyle.copyWith(
                         fontSize: TextSizeUtility.textSize10.sp,
                       ),
                     ),
                     SizedBox(height: 7.h),
                     Text(
-                      // data.status?.toLowerCase() == 'rejected' ||
                       data.status ?? "",
                       style: StyleUtility.soraRegular2F3034TextStyle.copyWith(
                         color: ColorUtility.colorFBF8FF,
@@ -306,7 +305,7 @@ class StepReferralWidget extends StatelessWidget {
               mainAxisAlignment: MainAxisAlignment.spaceBetween,
               children: [
                 Text(
-                  "Migrated Amount",
+                  "Transaction History",
                   style: StyleUtility.soraRegular999999TextStyle.copyWith(
                     fontSize: TextSizeUtility.textSize12.sp,
                   ),

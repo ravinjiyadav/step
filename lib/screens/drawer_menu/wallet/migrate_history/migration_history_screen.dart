@@ -22,10 +22,17 @@ class MigrationHistoryScreen extends StatefulWidget {
 class _MigrationHistoryScreenState extends State<MigrationHistoryScreen> {
   MigrationHistoryController controller = Get.find();
 
+   int id = 0;
   @override
   void initState() {
     super.initState();
-    controller.fetchVestingWalletReleaseHistory();
+
+    if (Get.arguments != null && Get.arguments?["id"] != null) {
+      id = Get.arguments?["id"];
+    }
+
+
+    controller.fetchVestingWalletReleaseHistory(id);
   }
 
   @override
@@ -59,7 +66,7 @@ class _MigrationHistoryScreenState extends State<MigrationHistoryScreen> {
                             scrollInfo.metrics.maxScrollExtent &&
                         !controller.isLoading.value) {
                       AppLogger.logD("Fetch Next");
-                      controller.fetchVestingWalletReleaseHistory();
+                      controller.fetchVestingWalletReleaseHistory(1);
                     }
                     return false;
                   },

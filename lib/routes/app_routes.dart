@@ -775,7 +775,7 @@ class Routes {
   }
 
   static Future<void> migrationHistoryScreen(int? id) async {
-    return await Get.toNamed(RouteName.migrationHistoryScreen);
+    return await Get.toNamed(RouteName.migrationHistoryScreen,arguments: {"id": id});
   }
 
   static Future<void> nftboxDetailScreen(int amount) async {

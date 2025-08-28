@@ -39,7 +39,8 @@ class _ReferralWalletHistoryScreenState
         shrinkWrap: true,
         padding: EdgeInsets.only(bottom: 25.h),
         physics: NeverScrollableScrollPhysics(),
-        itemCount: controller.walletHistoryList.length +
+        itemCount:
+            controller.walletHistoryList.length +
             (controller.hasMore.value ? 1 : 0),
         itemBuilder: (context, index) {
           if (index == controller.walletHistoryList.length &&
@@ -48,7 +49,7 @@ class _ReferralWalletHistoryScreenState
           }
 
           History data = controller.walletHistoryList[index];
-          return StepReferralWidget(data: data,i: index,);
+          return StepReferralWidget(data: data);
         },
       );
     });
@@ -62,4 +63,3 @@ class _ReferralWalletHistoryScreenState
     });
   }
 }
-

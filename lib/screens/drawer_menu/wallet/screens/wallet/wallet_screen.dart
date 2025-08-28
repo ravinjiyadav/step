@@ -3,7 +3,9 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
 import 'package:step_app/logger/app_logger.dart';
 import 'package:step_app/screens/bottomNavigation/common_header/common_menu_header.dart';
+import 'package:step_app/screens/drawer_menu/wallet/controller/business_coin_wallet_history_controller.dart';
 import 'package:step_app/screens/drawer_menu/wallet/controller/referral_wallet_history_controller.dart';
+import 'package:step_app/screens/drawer_menu/wallet/controller/step_coin_wallet_history_controller.dart';
 import 'package:step_app/screens/drawer_menu/wallet/controller/step_wallet_history_controller.dart';
 import 'package:step_app/screens/drawer_menu/wallet/controller/vesting_wallet_history_controller.dart';
 import 'package:step_app/screens/drawer_menu/wallet/controller/wallet_controller.dart';
@@ -27,6 +29,8 @@ class WalletScreen extends StatefulWidget {
 class _WalletScreenState extends State<WalletScreen> {
   final WalletController controller = Get.find();
 
+  final StepCoinWalletHistoryController stepCoinWalletHistoryListController = Get.find();
+  final BusinessCoinWalletHistoryController businessCoinWalletHistoryController = Get.find();
   final StepWalletHistoryController stepWalletHistoryController = Get.find();
   final ReferralWalletHistoryController referralWalletHistoryController =
       Get.find();
@@ -52,10 +56,10 @@ class _WalletScreenState extends State<WalletScreen> {
         // Check which tab is currently active and fetch the correct data
         switch (controller.selectedTabIndex.value) {
           case 0:
-            stepWalletHistoryController.fetchWithdrawHistory(); // Step History
+            stepCoinWalletHistoryListController.fetchStepCoinHistory(); // Step coin History
             break;
           case 1:
-            stepWalletHistoryController.fetchWithdrawHistory(); // Step History
+            businessCoinWalletHistoryController.fetchBusinessCoinHistory(); // Step History
             break;
           case 2:
             stepWalletHistoryController.fetchWithdrawHistory(); // Step History
