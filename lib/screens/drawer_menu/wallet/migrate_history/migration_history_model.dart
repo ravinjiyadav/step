@@ -37,8 +37,8 @@ class MigrationHistoryModel {
 class Data {
   int? migrtionId;
   String? releaseDate;
-  String? amount;
-  String? remainingAmount;
+  String? balanceAmount;
+  String? releaseAmount;
   String? claim;
   bool? isEnable;
   Null? claimDate;
@@ -46,8 +46,8 @@ class Data {
   Data(
       {this.migrtionId,
         this.releaseDate,
-        this.amount,
-        this.remainingAmount,
+        this.balanceAmount,
+        this.releaseAmount,
         this.claim,
         this.isEnable,
         this.claimDate});
@@ -55,8 +55,8 @@ class Data {
   Data.fromJson(Map<String, dynamic> json) {
     migrtionId = json['migrtion_id'];
     releaseDate = json['release_date'];
-    amount = json['amount'];
-    remainingAmount = json['remaining_amount'];
+    balanceAmount = json['balance_amount'];
+    releaseAmount = json['release_amount'];
     claim = json['claim'];
     isEnable = json['is_enable'];
     claimDate = json['claim_date'];
@@ -66,12 +66,11 @@ class Data {
     final Map<String, dynamic> data = new Map<String, dynamic>();
     data['migrtion_id'] = this.migrtionId;
     data['release_date'] = this.releaseDate;
-    data['amount'] = this.amount;
-    data['remaining_amount'] = this.remainingAmount;
+    data['balance_amount'] = this.balanceAmount;
+    data['release_amount'] = this.releaseAmount;
     data['claim'] = this.claim;
     data['is_enable'] = this.isEnable;
     data['claim_date'] = this.claimDate;
     return data;
   }
 }
-

@@ -148,7 +148,7 @@ class _MigrationHistoryScreenState extends State<MigrationHistoryScreen> {
                                     ),
                                     SizedBox(height: 7.h),
                                     Text(
-                                      "${data.amount ?? 0}",
+                                      "${data.balanceAmount ?? 0}",
                                       style: StyleUtility
                                           .soraSemiBoldWhiteTextStyle
                                           .copyWith(
@@ -213,7 +213,7 @@ class _MigrationHistoryScreenState extends State<MigrationHistoryScreen> {
                                     ),
                                     SizedBox(height: 7.h),
                                     Text(
-                                      data.amount ?? "",
+                                      data.releaseAmount ?? "",
                                       style: StyleUtility
                                           .soraSemiBold20BF55TextStyle
                                           .copyWith(

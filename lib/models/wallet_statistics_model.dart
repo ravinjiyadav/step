@@ -12,6 +12,8 @@ class WalletStatisticsModel {
   String _stepWalletBalance = '0.00';
   String _referralWalletBalance = '0.00';
   String _vestingWalletBalance = '0.00';
+  String _stepCoinBalance = '0.00';
+  String _businessCoinBalance = '0.00';
   String _termsCondition = '';
   WalletStatisticsModel();
 
@@ -27,6 +29,8 @@ class WalletStatisticsModel {
     _stepWalletBalance = apiPeramString(data['step_wallet_balance']);
     _referralWalletBalance = apiPeramString(data['referral_wallet_balance']);
     _vestingWalletBalance = apiPeramString(data['vesting_wallet_balance']);
+    _stepCoinBalance = apiPeramString(data['stepcoin_balance']);
+    _businessCoinBalance = apiPeramString(data['businesscoin_balance']);
     _termsCondition = apiPeramString(data['termsCondition']);
   }
 
@@ -41,5 +45,7 @@ class WalletStatisticsModel {
   String get stepWalletBalance => _stepWalletBalance;
   String get referralWalletBalance => _referralWalletBalance;
   String get vestingWalletBalance => _vestingWalletBalance;
+  String get stepCoinBalance => _stepCoinBalance;
+  String get businessCoinBalance => _businessCoinBalance;
   String get termsCondition => _termsCondition;
 }

@@ -67,7 +67,7 @@ class SelectWithdrawWalletView extends StatelessWidget {
 
               },
               title: "Step Coin Wallet",
-              balance: controller.walletStatisticsMap.value.stepWalletBalance,
+              balance: controller.walletStatisticsMap.value.stepCoinBalance,
             ),
             SizedBox(height: 5.h),
             SizedBox(height: 15.h),
@@ -85,7 +85,7 @@ class SelectWithdrawWalletView extends StatelessWidget {
               },
               title: "Business Coin Wallet ",
               balance:
-                  controller.walletStatisticsMap.value.referralWalletBalance,
+                  controller.walletStatisticsMap.value.businessCoinBalance,
             ),
             SizedBox(height: 5.h),
             SizedBox(height: 15.h),
