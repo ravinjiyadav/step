@@ -80,6 +80,11 @@ class MigrateWalletView extends StatelessWidget {
               },
 
               title: "Business Wallet ",
+              buttonTextSecond: "Transfer",
+              onButtonTap2: () {
+                Get.back();
+                Routes.transferScreen();
+              },
               balance:
               controller.walletStatisticsMap.value.referralWalletBalance,
             ),

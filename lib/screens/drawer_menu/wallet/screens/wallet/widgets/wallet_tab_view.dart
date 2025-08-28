@@ -351,7 +351,7 @@ class _WalletTabsState extends State<WalletTabs> {
   // final RxInt selectedTabIndex = 1.obs;
 
   final List<String> tabs = [
-    "StepMint Coin Wallet",
+    "Step Coin Wallet",
     "Business Coin Wallet",
     "StepMint Wallet",
     "Business Wallet",

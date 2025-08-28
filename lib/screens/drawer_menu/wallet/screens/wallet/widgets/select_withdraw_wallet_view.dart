@@ -66,7 +66,7 @@ class SelectWithdrawWalletView extends StatelessWidget {
                 Routes.withdrawScreen(WalletWithdrawalType.stepWallet);
 
               },
-              title: "StepMint Coin Wallet",
+              title: "Step Coin Wallet",
               balance: controller.walletStatisticsMap.value.stepWalletBalance,
             ),
             SizedBox(height: 5.h),
