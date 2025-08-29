@@ -770,7 +770,7 @@ class Routes {
     return await Get.toNamed(RouteName.stakingScreen);
   }
 
-  static Future<void> transferScreen() async {
+  static Future<void> transferScreen(TransferType transferType) async {
     return await Get.toNamed(RouteName.transferScreen);
   }
 

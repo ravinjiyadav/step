@@ -81,7 +81,7 @@ class SelectWithdrawWalletView extends StatelessWidget {
               buttonTextSecond: "Transfer",
               onButtonTap2: () {
                 Get.back();
-                Routes.transferScreen();
+                Routes.transferScreen(TransferType.businessCoinWallet);
               },
               title: "Business Coin Wallet ",
               balance:

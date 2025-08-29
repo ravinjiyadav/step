@@ -6,6 +6,7 @@ import 'package:step_app/networking/repository/withdraw_wallet_repository.dart';
 import 'package:step_app/networking/uitil_function.dart';
 import 'package:step_app/screens/drawer_menu/wallet/controller/wallet_controller.dart';
 import 'package:step_app/screens/drawer_menu/wallet/screens/transfer/model/business_wallet_detail_model.dart';
+import 'package:step_app/screens/enums/wallet_withdrawal_type.dart';
 import 'package:step_app/utilities/app_notifier.dart';
 import 'package:step_app/utilities/app_strings.dart';
 import 'package:step_app/utilities/const_funtions.dart';
@@ -21,9 +22,15 @@ class TransferController extends GetxController {
 
   Rx<BusinessDetails> businessWalletDetail = BusinessDetails().obs;
 
+  TransferType? transferType;
+
   @override
   void onInit() {
     super.onInit();
+
+    transferType =
+        (Get.arguments as TransferType?) ?? TransferType.businessCoinWallet;
+
     getBusinessDetails();
     fetchTransferHistory();
   }
@@ -34,16 +41,17 @@ class TransferController extends GetxController {
     try {
       await WithdrawWalletRepository.businessWalletDetails()
           .then((value) async {
-        if (value.success == true && value.data != null) {
-          businessWalletDetail.value = value.data!;
-        } else {
-          AppLogger.logD(value.msg ?? "");
-        }
-        isLoading.value = false;
-      }).onError((error, stackTrace) async {
-        AppLogger.logD(error.toString());
-        isLoading.value = false;
-      });
+            if (value.success == true && value.data != null) {
+              businessWalletDetail.value = value.data!;
+            } else {
+              AppLogger.logD(value.msg ?? "");
+            }
+            isLoading.value = false;
+          })
+          .onError((error, stackTrace) async {
+            AppLogger.logD(error.toString());
+            isLoading.value = false;
+          });
     } catch (e) {
       AppLogger.logD("Error: $e");
     } finally {
@@ -57,31 +65,37 @@ class TransferController extends GetxController {
     if (apiPeramDouble(amountController.text) >
         apiPeramDouble(businessWalletDetail.value.businessWalletBalance)) {
       AppNotifier.showErrorSnackBar(
-          message: AppStrings.toastInsufficientFundsInYourWallet);
+        message: AppStrings.toastInsufficientFundsInYourWallet,
+      );
       return;
     }
 
     removeFocusTwo();
     isTransferBtnLoading.value = true;
 
-    Map req = {"amount": amountController.text};
-    await WithdrawWalletRepository.transferAmount(req).then((res) async {
-      if (res["success"] == true) {
-        AppNotifier.showSuccessSnackBar(message: res["msg"] ?? "");
+    Map req = {
+      "amount": amountController.text,
+      "wallet_id": transferType == TransferType.businessWallet ? 4 : 6,
+    };
+    await WithdrawWalletRepository.transferAmount(req)
+        .then((res) async {
+          if (res["success"] == true) {
+            AppNotifier.showSuccessSnackBar(message: res["msg"] ?? "");
 
-        resetScreen();
-      } else {
-        showdialogApiError(res["msg"]);
+            resetScreen();
+          } else {
+            showdialogApiError(res["msg"]);
 
-        AppLogger.logD(res["msg"] ?? "");
-      }
-      isTransferBtnLoading.value = false;
-    }).onError((error, stackTrace) async {
-      AppNotifier.showErrorSnackBar(message: error.toString());
+            AppLogger.logD(res["msg"] ?? "");
+          }
+          isTransferBtnLoading.value = false;
+        })
+        .onError((error, stackTrace) async {
+          AppNotifier.showErrorSnackBar(message: error.toString());
 
-      AppLogger.logD(error.toString());
-      isTransferBtnLoading.value = false;
-    });
+          AppLogger.logD(error.toString());
+          isTransferBtnLoading.value = false;
+        });
   }
 
   RxList<History> walletHistoryList = <History>[].obs;
@@ -98,33 +112,33 @@ class TransferController extends GetxController {
     AppLogger.logD("Fetch Next 2");
     isLoadingHistory.value = true;
 
-    final Map<String, dynamic> rawData = {
-      "page": page.value,
-      "limit": limit,
-    };
+    final Map<String, dynamic> rawData = {"page": page.value, "limit": limit};
 
     try {
       await WithdrawWalletRepository.businessWalletTransferHistory(rawData)
           .then((value) async {
-        if (value.success == true) {
-          List<History> history = value.data?.history ?? [];
-          if (history.isEmpty) {
-            hasMore.value = false; // No more posts to load
-          } else {
-            if (history.length < 10) {
-              hasMore.value = false; // No more posts to load
+            if (value.success == true) {
+              List<History> history = value.data?.history ?? [];
+              if (history.isEmpty) {
+                hasMore.value = false; // No more posts to load
+              } else {
+                if (history.length < 10) {
+                  hasMore.value = false; // No more posts to load
+                }
+                walletHistoryList.addAll(
+                  history,
+                ); // Add fetched posts to the list
+                page.value++; // Increment the page for next fetch
+              }
+            } else {
+              AppLogger.logD(value.msg ?? "");
             }
-            walletHistoryList.addAll(history); // Add fetched posts to the list
-            page.value++; // Increment the page for next fetch
-          }
-        } else {
-          AppLogger.logD(value.msg ?? "");
-        }
-        isLoadingHistory.value = false;
-      }).onError((error, stackTrace) async {
-        AppLogger.logD(error.toString());
-        isLoadingHistory.value = false;
-      });
+            isLoadingHistory.value = false;
+          })
+          .onError((error, stackTrace) async {
+            AppLogger.logD(error.toString());
+            isLoadingHistory.value = false;
+          });
     } catch (e) {
       AppLogger.logD("Error: $e");
     } finally {
@@ -133,9 +147,9 @@ class TransferController extends GetxController {
   }
 
   onMaxClick() {
-    amountController.text =
-        apiPeramInt(businessWalletDetail.value.businessWalletBalance ?? "")
-            .toString();
+    amountController.text = apiPeramInt(
+      businessWalletDetail.value.businessWalletBalance ?? "",
+    ).toString();
   }
 
   resetScreen() {
