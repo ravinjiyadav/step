@@ -37,7 +37,6 @@ class WithdrawController extends GetxController {
     AppLogger.logD("Wallet Type is $walletTpe");
 
     withdrawAddressController.text = userController.userData.value.bnbAddress;
-    walletTypeController.text = "Stepmint Wallet";
 
     await getWithdrawalInfo();
   }
@@ -48,8 +47,8 @@ class WithdrawController extends GetxController {
     isLoading.value = true;
 
     int type = walletTpe == WalletWithdrawalType.stepWallet
-        ? 3
-        : 4; // 3 for step and 4 for referral
+        ? 5
+        : 6; // 5 for step and 6 for referral
     try {
       await WithdrawWalletRepository.withdrawWalletInfo(type)
           .then((value) async {
@@ -84,7 +83,6 @@ class WithdrawController extends GetxController {
 // --------- WITHDRAW BUTTON CLICK ---------------
   TextEditingController withdrawAddressController = TextEditingController();
   TextEditingController amountcontroller = TextEditingController();
-  TextEditingController walletTypeController = TextEditingController();
 
   Future<void> withdrawBtnClick() async {
     if (!formKey.currentState!.validate()) return;
@@ -110,10 +108,10 @@ class WithdrawController extends GetxController {
   stepWithdrawApi() async {
     isWithdrawLoading.value = true;
     final Map<String, dynamic> rawData = {
-      "usd_amount": amountcontroller.text,
+      "mnt_amount": amountcontroller.text,
     };
 
-    final Map res = await WithdrawWalletRepository.stepWithdrawRequest(rawData);
+    final Map res = await WithdrawWalletRepository.stepCoinWithdrawRequest(rawData);
 
     if (res["success"]) {
       AppNotifier.showSuccessSnackBar(message: res["msg"] ?? "");
@@ -133,11 +131,11 @@ class WithdrawController extends GetxController {
   referralWithdrawApi() async {
     isWithdrawLoading.value = true;
     final Map<String, dynamic> rawData = {
-      "usd_amount": amountcontroller.text,
+      "mnt_amount": amountcontroller.text,
     };
 
     final Map res =
-    await WithdrawWalletRepository.referralWithdrawRequest(rawData);
+    await WithdrawWalletRepository.businessCoinWithdrawRequest(rawData);
 
     if (res["success"]) {
       AppNotifier.showSuccessSnackBar(message: res["msg"] ?? "");

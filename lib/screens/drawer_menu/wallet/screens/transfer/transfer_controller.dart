@@ -34,6 +34,7 @@ class TransferController extends GetxController {
     getBusinessDetails();
     fetchTransferHistory();
   }
+  String? balance;
 
   Future<void> getBusinessDetails() async {
     isLoading.value = true;
@@ -41,17 +42,22 @@ class TransferController extends GetxController {
     try {
       await WithdrawWalletRepository.businessWalletDetails()
           .then((value) async {
-            if (value.success == true && value.data != null) {
-              businessWalletDetail.value = value.data!;
-            } else {
-              AppLogger.logD(value.msg ?? "");
-            }
-            isLoading.value = false;
-          })
+        if (value.success == true && value.data != null) {
+          businessWalletDetail.value = value.data!;
+
+          balance =
+          transferType == TransferType.businessWallet ? businessWalletDetail
+              .value.businessWalletBalance : businessWalletDetail.value
+              .businessCoinBalance;
+        } else {
+          AppLogger.logD(value.msg ?? "");
+        }
+        isLoading.value = false;
+      })
           .onError((error, stackTrace) async {
-            AppLogger.logD(error.toString());
-            isLoading.value = false;
-          });
+        AppLogger.logD(error.toString());
+        isLoading.value = false;
+      });
     } catch (e) {
       AppLogger.logD("Error: $e");
     } finally {
@@ -63,7 +69,10 @@ class TransferController extends GetxController {
 
   Future<void> transferAmount() async {
     if (apiPeramDouble(amountController.text) >
-        apiPeramDouble(businessWalletDetail.value.businessWalletBalance)) {
+
+        // apiPeramDouble(businessWalletDetail.value.businessWalletBalance)) {
+
+        apiPeramDouble(balance)) {
       AppNotifier.showErrorSnackBar(
         message: AppStrings.toastInsufficientFundsInYourWallet,
       );
@@ -79,23 +88,23 @@ class TransferController extends GetxController {
     };
     await WithdrawWalletRepository.transferAmount(req)
         .then((res) async {
-          if (res["success"] == true) {
-            AppNotifier.showSuccessSnackBar(message: res["msg"] ?? "");
+      if (res["success"] == true) {
+        AppNotifier.showSuccessSnackBar(message: res["msg"] ?? "");
 
-            resetScreen();
-          } else {
-            showdialogApiError(res["msg"]);
+        resetScreen();
+      } else {
+        showdialogApiError(res["msg"]);
 
-            AppLogger.logD(res["msg"] ?? "");
-          }
-          isTransferBtnLoading.value = false;
-        })
+        AppLogger.logD(res["msg"] ?? "");
+      }
+      isTransferBtnLoading.value = false;
+    })
         .onError((error, stackTrace) async {
-          AppNotifier.showErrorSnackBar(message: error.toString());
+      AppNotifier.showErrorSnackBar(message: error.toString());
 
-          AppLogger.logD(error.toString());
-          isTransferBtnLoading.value = false;
-        });
+      AppLogger.logD(error.toString());
+      isTransferBtnLoading.value = false;
+    });
   }
 
   RxList<History> walletHistoryList = <History>[].obs;
@@ -117,28 +126,28 @@ class TransferController extends GetxController {
     try {
       await WithdrawWalletRepository.businessWalletTransferHistory(rawData)
           .then((value) async {
-            if (value.success == true) {
-              List<History> history = value.data?.history ?? [];
-              if (history.isEmpty) {
-                hasMore.value = false; // No more posts to load
-              } else {
-                if (history.length < 10) {
-                  hasMore.value = false; // No more posts to load
-                }
-                walletHistoryList.addAll(
-                  history,
-                ); // Add fetched posts to the list
-                page.value++; // Increment the page for next fetch
-              }
-            } else {
-              AppLogger.logD(value.msg ?? "");
+        if (value.success == true) {
+          List<History> history = value.data?.history ?? [];
+          if (history.isEmpty) {
+            hasMore.value = false; // No more posts to load
+          } else {
+            if (history.length < 10) {
+              hasMore.value = false; // No more posts to load
             }
-            isLoadingHistory.value = false;
-          })
+            walletHistoryList.addAll(
+              history,
+            ); // Add fetched posts to the list
+            page.value++; // Increment the page for next fetch
+          }
+        } else {
+          AppLogger.logD(value.msg ?? "");
+        }
+        isLoadingHistory.value = false;
+      })
           .onError((error, stackTrace) async {
-            AppLogger.logD(error.toString());
-            isLoadingHistory.value = false;
-          });
+        AppLogger.logD(error.toString());
+        isLoadingHistory.value = false;
+      });
     } catch (e) {
       AppLogger.logD("Error: $e");
     } finally {
@@ -148,7 +157,7 @@ class TransferController extends GetxController {
 
   onMaxClick() {
     amountController.text = apiPeramInt(
-      businessWalletDetail.value.businessWalletBalance ?? "",
+      balance ?? "",
     ).toString();
   }
 

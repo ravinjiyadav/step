@@ -623,7 +623,7 @@ class Routes {
   }
 
   static Future<void> migrateScreen(WalletMigrateType type) async {
-    return await Get.toNamed(RouteName.migrateScreen,arguments: type);
+    return await Get.toNamed(RouteName.migrateScreen, arguments: type);
   }
 
   static Future<void> stepRewardHistory() async {
@@ -771,11 +771,17 @@ class Routes {
   }
 
   static Future<void> transferScreen(TransferType transferType) async {
-    return await Get.toNamed(RouteName.transferScreen);
+    return await Get.toNamed(
+      RouteName.transferScreen,
+      arguments: transferType,
+    );
   }
 
   static Future<void> migrationHistoryScreen(int? id) async {
-    return await Get.toNamed(RouteName.migrationHistoryScreen,arguments: {"id": id});
+    return await Get.toNamed(
+      RouteName.migrationHistoryScreen,
+      arguments: {"id": id},
+    );
   }
 
   static Future<void> nftboxDetailScreen(int amount) async {

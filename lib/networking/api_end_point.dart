@@ -107,8 +107,8 @@ class ApiEndPoint {
   static const withdrawalWallethistory = "/withdrawalWallethistory";
   static const vestingWalletHistory = "/vestingWalletHistory";
   static const withdrawWalletInfo = "/withdrawWalletInfo/";
-  static const stepWithdrawRequest = "/stepWithdrawRequest";
-  static const referralWithdrawRequest = "/referralWithdrawRequest";
+  static const stepcoinWithdrawRequest = "/stepcoinWithdrawRequest";
+  static const businesscoinWithdrawRequest = "/businesscoinWithdrawRequest";
   static const vestingWalletReleaseHistory = "/vestingWalletReleaseHistory";
 
   static const migrationListById = "/v3/migrationListById";

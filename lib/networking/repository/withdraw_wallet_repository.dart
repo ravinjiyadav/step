@@ -36,13 +36,13 @@ class WithdrawWalletRepository {
         .then((value) => WithdrawalWalletInfoModel.fromJson(value));
   }
 
-  static Future<Map> stepWithdrawRequest(Map<String, dynamic> data) async {
-    String path = ApiEndPoint.stepWithdrawRequest;
+  static Future<Map> stepCoinWithdrawRequest(Map<String, dynamic> data) async {
+    String path = ApiEndPoint.stepcoinWithdrawRequest;
     return await ApiService.postRequest(path, perms: jsonEncode(data));
   }
 
-  static Future<Map> referralWithdrawRequest(Map<String, dynamic> data) async {
-    String path = ApiEndPoint.referralWithdrawRequest;
+  static Future<Map> businessCoinWithdrawRequest(Map<String, dynamic> data) async {
+    String path = ApiEndPoint.businesscoinWithdrawRequest;
     return await ApiService.postRequest(path, perms: jsonEncode(data));
   }
 

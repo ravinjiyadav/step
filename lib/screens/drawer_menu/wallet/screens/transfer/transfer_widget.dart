@@ -22,7 +22,7 @@ Widget amountTransferField(TransferController controller) {
                 fontWeight: FontWeight.w400),
           ),
           Text(
-            "Balance: ${controller.businessWalletDetail.value.businessWalletBalance ?? 0} MNT",
+            "Balance: ${controller.balance ?? 0} MNT",
             style: StyleUtility.ts14white400Soro
                 .copyWith(color: ColorUtility.colorE8E8E8),
           ),
