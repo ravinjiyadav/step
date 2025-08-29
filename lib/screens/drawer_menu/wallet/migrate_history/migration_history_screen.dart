@@ -22,17 +22,11 @@ class MigrationHistoryScreen extends StatefulWidget {
 class _MigrationHistoryScreenState extends State<MigrationHistoryScreen> {
   MigrationHistoryController controller = Get.find();
 
-   int id = 0;
   @override
   void initState() {
     super.initState();
 
-    if (Get.arguments != null && Get.arguments?["id"] != null) {
-      id = Get.arguments?["id"];
-    }
-
-
-    controller.fetchMigrationHistory(id);
+    controller.fetchMigrationHistory();
   }
 
   @override
@@ -61,11 +55,9 @@ class _MigrationHistoryScreenState extends State<MigrationHistoryScreen> {
 
                 return ListView.builder(
                   padding: EdgeInsets.only(bottom: 25.h),
-                  itemCount:
-                  controller.migrationHistoryList.length,
+                  itemCount: controller.migrationHistoryList.length,
                   itemBuilder: (context, index) {
-                    if (index ==
-                        controller.migrationHistoryList.length &&
+                    if (index == controller.migrationHistoryList.length &&
                         controller.migrationHistoryList.isNotEmpty) {
                       return SizedBox(
                         height: 200,
@@ -102,26 +94,21 @@ class _MigrationHistoryScreenState extends State<MigrationHistoryScreen> {
                             ),
 
                             child: Row(
-                              mainAxisAlignment:
-                              MainAxisAlignment.spaceBetween,
+                              mainAxisAlignment: MainAxisAlignment.spaceBetween,
                               children: [
                                 Text(
                                   "Date",
-                                  style: StyleUtility
-                                      .soraRegularFBF8FFTextStyle
+                                  style: StyleUtility.soraRegularFBF8FFTextStyle
                                       .copyWith(
-                                    fontSize:
-                                    TextSizeUtility.textSize10.sp,
-                                  ),
+                                        fontSize: TextSizeUtility.textSize10.sp,
+                                      ),
                                 ),
                                 Text(
                                   "${data.releaseDate}",
-                                  style: StyleUtility
-                                      .soraRegularFBF8FFTextStyle
+                                  style: StyleUtility.soraRegularFBF8FFTextStyle
                                       .copyWith(
-                                    fontSize:
-                                    TextSizeUtility.textSize10.sp,
-                                  ),
+                                        fontSize: TextSizeUtility.textSize10.sp,
+                                      ),
                                 ),
                               ],
                             ),
@@ -129,22 +116,19 @@ class _MigrationHistoryScreenState extends State<MigrationHistoryScreen> {
                           Padding(
                             padding: EdgeInsets.all(8.w),
                             child: Row(
-                              mainAxisAlignment:
-                              MainAxisAlignment.spaceBetween,
+                              mainAxisAlignment: MainAxisAlignment.spaceBetween,
                               children: [
                                 Column(
-                                  crossAxisAlignment:
-                                  CrossAxisAlignment.start,
+                                  crossAxisAlignment: CrossAxisAlignment.start,
                                   children: [
                                     Text(
                                       "Migration Amount",
                                       style: StyleUtility
                                           .soraRegular999999TextStyle
                                           .copyWith(
-                                        fontSize: TextSizeUtility
-                                            .textSize10
-                                            .sp,
-                                      ),
+                                            fontSize:
+                                                TextSizeUtility.textSize10.sp,
+                                          ),
                                     ),
                                     SizedBox(height: 7.h),
                                     Text(
@@ -152,26 +136,23 @@ class _MigrationHistoryScreenState extends State<MigrationHistoryScreen> {
                                       style: StyleUtility
                                           .soraSemiBoldWhiteTextStyle
                                           .copyWith(
-                                        fontSize: TextSizeUtility
-                                            .textSize12
-                                            .sp,
-                                      ),
+                                            fontSize:
+                                                TextSizeUtility.textSize12.sp,
+                                          ),
                                     ),
                                   ],
                                 ),
                                 Column(
-                                  crossAxisAlignment:
-                                  CrossAxisAlignment.end,
+                                  crossAxisAlignment: CrossAxisAlignment.end,
                                   children: [
                                     Text(
-                                      "% Rewards",
+                                      "Released Coin",
                                       style: StyleUtility
                                           .soraRegular999999TextStyle
                                           .copyWith(
-                                        fontSize: TextSizeUtility
-                                            .textSize10
-                                            .sp,
-                                      ),
+                                            fontSize:
+                                                TextSizeUtility.textSize10.sp,
+                                          ),
                                     ),
                                     SizedBox(height: 2.h),
                                     Text(
@@ -179,11 +160,10 @@ class _MigrationHistoryScreenState extends State<MigrationHistoryScreen> {
                                       style: StyleUtility
                                           .soraRegular2F3034TextStyle
                                           .copyWith(
-                                        color: ColorUtility.colorFBF8FF,
-                                        fontSize: TextSizeUtility
-                                            .textSize12
-                                            .sp,
-                                      ),
+                                            color: ColorUtility.colorFBF8FF,
+                                            fontSize:
+                                                TextSizeUtility.textSize12.sp,
+                                          ),
                                     ),
                                   ],
                                 ),
@@ -194,22 +174,19 @@ class _MigrationHistoryScreenState extends State<MigrationHistoryScreen> {
                           Padding(
                             padding: EdgeInsets.all(8.w),
                             child: Row(
-                              mainAxisAlignment:
-                              MainAxisAlignment.spaceBetween,
+                              mainAxisAlignment: MainAxisAlignment.spaceBetween,
                               children: [
                                 Column(
-                                  crossAxisAlignment:
-                                  CrossAxisAlignment.start,
+                                  crossAxisAlignment: CrossAxisAlignment.start,
                                   children: [
                                     Text(
                                       "Amount Migrated",
                                       style: StyleUtility
                                           .soraRegular999999TextStyle
                                           .copyWith(
-                                        fontSize: TextSizeUtility
-                                            .textSize10
-                                            .sp,
-                                      ),
+                                            fontSize:
+                                                TextSizeUtility.textSize10.sp,
+                                          ),
                                     ),
                                     SizedBox(height: 7.h),
                                     Text(
@@ -217,23 +194,31 @@ class _MigrationHistoryScreenState extends State<MigrationHistoryScreen> {
                                       style: StyleUtility
                                           .soraSemiBold20BF55TextStyle
                                           .copyWith(
-                                        fontSize: TextSizeUtility
-                                            .textSize12
-                                            .sp,
-                                      ),
+                                            fontSize:
+                                                TextSizeUtility.textSize12.sp,
+                                          ),
                                     ),
                                   ],
                                 ),
 
-                                CustomButton(
-                                  fontsize: TextSizeUtility.textSize14.sp,
-                                  buttonText:  data.claim ?? "",
-                                  width: 87.w,
-                                  height: 32.h,
-                                  buttonType: data.isEnable == true ? ButtonType.enableType : ButtonType.disableType,
-                                  onTap: () {
-                                   // data.isEnable == true ? ButtonType.enableType : ButtonType.disableType,
-                                  },
+                                Obx(
+                                  () => CustomButton(
+                                    fontsize: TextSizeUtility.textSize14.sp,
+                                    buttonText: data.claim ?? "",
+                                    // width: 87.w,
+                                    width: 100.w,
+                                    height: 32.h,
+                                    isLoading: data.isClaimLoading.value,
+                                    buttonType: data.isEnable == true
+                                        ? ButtonType.enableType
+                                        : ButtonType.disableType,
+                                    onTap: () {
+                                      if (data.isEnable == true) {
+                                        controller.migrateApi(data);
+                                      }
+                                      // data.isEnable == true ? ButtonType.enableType : ButtonType.disableType,
+                                    },
+                                  ),
                                 ),
                               ],
                             ),

@@ -1,3 +1,5 @@
+import 'package:get/get.dart';
+
 class MigrationHistoryModel {
   bool? success;
   int? status;
@@ -21,17 +23,7 @@ class MigrationHistoryModel {
     }
   }
 
-  Map<String, dynamic> toJson() {
-    final Map<String, dynamic> data = new Map<String, dynamic>();
-    data['success'] = this.success;
-    data['status'] = this.status;
-    data['msg'] = this.msg;
-    data['epoch'] = this.epoch;
-    if (this.data != null) {
-      data['data'] = this.data!.map((v) => v.toJson()).toList();
-    }
-    return data;
-  }
+
 }
 
 class Data {
@@ -42,6 +34,7 @@ class Data {
   String? claim;
   bool? isEnable;
   String? claimDate;
+  RxBool isClaimLoading = false.obs;
 
   Data(
       {this.migrtionId,
@@ -50,7 +43,8 @@ class Data {
         this.releaseAmount,
         this.claim,
         this.isEnable,
-        this.claimDate});
+        this.claimDate,
+      });
 
   Data.fromJson(Map<String, dynamic> json) {
     migrtionId = json['migrtion_id'];
@@ -62,15 +56,4 @@ class Data {
     claimDate = json['claim_date'];
   }
 
-  Map<String, dynamic> toJson() {
-    final Map<String, dynamic> data = new Map<String, dynamic>();
-    data['migrtion_id'] = this.migrtionId;
-    data['release_date'] = this.releaseDate;
-    data['balance_amount'] = this.balanceAmount;
-    data['release_amount'] = this.releaseAmount;
-    data['claim'] = this.claim;
-    data['is_enable'] = this.isEnable;
-    data['claim_date'] = this.claimDate;
-    return data;
-  }
 }

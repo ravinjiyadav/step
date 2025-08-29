@@ -114,6 +114,7 @@ class ApiEndPoint {
   static const migrationListById = "/v3/migrationListById";
   static const getMigrationInfo = "/v3/getMigrationInfo";
   static const migrateWallet = "/v3/migrateWallet";
+  static const claimMigrationAmount = "/v3/claimMigrationAmount";
 
   //Staking Module
   static const staking = "/staking";

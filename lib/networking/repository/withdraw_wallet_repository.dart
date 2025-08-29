@@ -92,4 +92,10 @@ class WithdrawWalletRepository {
     return await ApiService.postRequest(path, perms: jsonEncode(data));
   }
 
+  static Future<Map> claimMigrationAmount(Map<String, dynamic> data) async {
+    String path = ApiEndPoint.claimMigrationAmount;
+    return await ApiService.postRequest(path, perms: jsonEncode(data));
+  }
+
+
 }
