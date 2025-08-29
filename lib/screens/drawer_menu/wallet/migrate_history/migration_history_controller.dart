@@ -49,7 +49,7 @@ class MigrationHistoryController extends GetxController {
     data.isClaimLoading.value = true;
 
     AppLogger.logD("Clicked");
-    final Map<String, dynamic> rawData = {"migration_id": data.migrtionId};
+    final Map<String, dynamic> rawData = {"migration_id": data.detailId};
 
     final Map res = await WithdrawWalletRepository.claimMigrationAmount(
       rawData,

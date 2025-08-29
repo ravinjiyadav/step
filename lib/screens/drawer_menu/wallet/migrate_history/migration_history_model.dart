@@ -28,6 +28,7 @@ class MigrationHistoryModel {
 
 class Data {
   int? migrtionId;
+  int? detailId;
   String? releaseDate;
   String? balanceAmount;
   String? releaseAmount;
@@ -38,6 +39,7 @@ class Data {
 
   Data(
       {this.migrtionId,
+      this.detailId,
         this.releaseDate,
         this.balanceAmount,
         this.releaseAmount,
@@ -48,6 +50,7 @@ class Data {
 
   Data.fromJson(Map<String, dynamic> json) {
     migrtionId = json['migrtion_id'];
+    detailId = json['detail_id'];
     releaseDate = json['release_date'];
     balanceAmount = json['balance_amount'];
     releaseAmount = json['release_amount'];
