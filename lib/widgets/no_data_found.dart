@@ -58,7 +58,7 @@ Widget noDataFound(
   return Center(
     child: Padding(
       padding: EdgeInsets.only(
-          top: topPadding ?? (isTopPadding ? getHeight(0.2) : 0)),
+          top: topPadding ?? (isTopPadding ? getHeight(0.2) : 0),bottom: 20),
       child: Column(
         mainAxisAlignment: MainAxisAlignment.center,
         children: [
