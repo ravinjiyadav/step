@@ -102,7 +102,7 @@ class MigrateWalletView extends StatelessWidget {
               balance:
                   controller.walletStatisticsMap.value.referralWalletBalance,
             ),
-            SizedBox(height: 25.h),
+            SizedBox(height: 45.h),
           ],
         ),
       ),
