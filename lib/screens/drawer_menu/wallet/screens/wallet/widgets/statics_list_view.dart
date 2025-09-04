@@ -29,16 +29,7 @@ class StaticsListView extends StatelessWidget {
             scrollDirection: Axis.horizontal,
             child: Row(
               children: [
-                StaticsWidget(
-                  text: controller.walletStatisticsMap.value.migrationAmount,
-                  buttonText: "Released\ncoin",
-                ),
-                sizedboxWidth(10.w),
-                StaticsWidget(
-                  text: controller.walletStatisticsMap.value.migrationRequest,
-                  buttonText: "Migrated\nToken",
-                ),
-                sizedboxWidth(10.w),
+
 
 
 
@@ -67,7 +58,18 @@ class StaticsListView extends StatelessWidget {
                   text: controller.walletStatisticsMap.value.totalWithdraw,
                   buttonText: "Total\nWithdrawn",
                 ),
-                sizedboxWidth(5),
+                sizedboxWidth(10.w),
+                StaticsWidget(
+                  text: controller.walletStatisticsMap.value.migrationAmount,
+                  buttonText: "Released\ncoin",
+                ),
+                sizedboxWidth(10.w),
+                StaticsWidget(
+                  text: controller.walletStatisticsMap.value.migrationRequest,
+                  buttonText: "Migrated\nToken",
+                ),
+                sizedboxWidth(5.w),
+
               ],
             ),
           ),
