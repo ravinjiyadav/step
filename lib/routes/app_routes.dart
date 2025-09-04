@@ -11,7 +11,6 @@ import 'package:step_app/bindings/faq_binding.dart';
 import 'package:step_app/bindings/forecast_bindings.dart';
 import 'package:step_app/bindings/health_profile_bindings.dart';
 import 'package:step_app/bindings/login_binding.dart';
-import 'package:step_app/bindings/loyalty_program_detail_binding.dart';
 import 'package:step_app/bindings/community_reward_binding.dart';
 import 'package:step_app/bindings/migrate_binding.dart';
 import 'package:step_app/bindings/migration_history_binding.dart';
@@ -21,7 +20,6 @@ import 'package:step_app/bindings/phone_verification_bindings.dart';
 import 'package:step_app/bindings/profile_info_country_bindings.dart';
 import 'package:step_app/bindings/referral_system_bindings.dart';
 import 'package:step_app/bindings/reminder_bindings.dart';
-import 'package:step_app/bindings/rewarl_level_binding.dart';
 import 'package:step_app/bindings/select_country_binding.dart';
 import 'package:step_app/bindings/drawer_menu_bindings.dart';
 import 'package:step_app/bindings/signup_binding.dart';
@@ -66,8 +64,6 @@ import 'package:step_app/screens/drawer_menu/edit_profile/phone_otp_enter/phone_
 import 'package:step_app/screens/drawer_menu/faq/faq_screen.dart';
 import 'package:step_app/screens/bottomNavigation/forecast/forecast_screen.dart';
 import 'package:step_app/screens/drawer_menu/referralSystem/referral_system_screen.dart';
-import 'package:step_app/screens/drawer_menu/reward%20level/loyalty_program_detail/loyalty_program_detail_screen.dart';
-import 'package:step_app/screens/drawer_menu/reward%20level/reward_level_screen.dart';
 import 'package:step_app/screens/drawer_menu/drawer_menu_screen/drawer_menu_screen.dart';
 import 'package:step_app/screens/auth/splash/splash_screen.dart';
 import 'package:step_app/routes/route_name.dart';
@@ -198,22 +194,6 @@ class Routes {
       page: () => WebViewScreen(),
       popGesture: true,
       binding: WebViewBinding(PageType.alphaNftTermConditionWebViewScreen),
-      showCupertinoParallax: true,
-    ),
-
-    GetPage(
-      name: RouteName.rewardLevelShow,
-      page: () => RewardLevelScreen(),
-      popGesture: true,
-      binding: RewardLevelBindings(),
-      showCupertinoParallax: true,
-    ),
-
-    GetPage(
-      name: RouteName.loyaltyProgramDetailScreen,
-      page: () => LoyaltyProgramDetailScreen(),
-      popGesture: true,
-      binding: LoyaltyProgramDetailBinding(),
       showCupertinoParallax: true,
     ),
 
@@ -555,16 +535,7 @@ class Routes {
     return await Get.toNamed(RouteName.howItWorkScreen);
   }
 
-  static Future<void> rewardLevelShow() async {
-    return await Get.toNamed(RouteName.rewardLevelShow);
-  }
 
-  static Future<void> loyaltyProgramDetailScreen(String date) async {
-    return await Get.toNamed(
-      RouteName.loyaltyProgramDetailScreen,
-      arguments: {"date": date},
-    );
-  }
 
   static Future<void> referralSystemScreen() async {
     return await Get.toNamed(RouteName.referralSystemScreen);

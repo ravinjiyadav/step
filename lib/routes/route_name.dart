@@ -7,9 +7,6 @@ class RouteName {
   static const String bottomBarScreen = "/bottomBarScreen";
   static const String drawerMenuScreen = "/drawerMenuScreen";
   static const String howItWorkScreen = "/howItWorkScreen";
-  static const String rewardLevelShow = "/rewardLevelShow";
-  static const String loyaltyProgramDetailScreen =
-      "/loyaltyProgramDetailScreen";
   static const String referralSystemScreen = "/ReferralSystemScreen";
   static const String communityRewardScreen = "/communityRewardScreen";
   static const String editProfileScreen = "/editProfileScreen";
