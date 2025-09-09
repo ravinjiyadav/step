@@ -18,10 +18,6 @@ class ApiEndPoint {
 
   // live
 
-
-  // static int androidAppVersion = 36; //22  july
-  // static int iosAppVersion = 36; // 22 july
-
   // static int androidAppVersion = 37; //2  aug 2025
   // static int iosAppVersion = 37; // 2 Aug 2025
 
