@@ -914,7 +914,11 @@
 				CURRENT_PROJECT_VERSION = 1;
 				DEVELOPMENT_TEAM = 8N3D344F83;
 				ENABLE_BITCODE = NO;
+<<<<<<< HEAD
 				FLUTTER_BUILD_NAME = 3.0.9;
+=======
+				FLUTTER_BUILD_NAME = 3.0.8;
+>>>>>>> 6d2070ff39b3322840230f7e5cb74e2c3e6c2686
 				FLUTTER_BUILD_NUMBER = 1;
 				INFOPLIST_FILE = Runner/Info.plist;
 				INFOPLIST_KEY_CFBundleDisplayName = "Step Mint";
@@ -924,7 +928,11 @@
 					"$(inherited)",
 					"@executable_path/Frameworks",
 				);
+<<<<<<< HEAD
 				MARKETING_VERSION = 3.0.9;
+=======
+				MARKETING_VERSION = 3.0.8;
+>>>>>>> 6d2070ff39b3322840230f7e5cb74e2c3e6c2686
 				PRODUCT_BUNDLE_IDENTIFIER = espstepmint;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				PROVISIONING_PROFILE_SPECIFIER = "";
@@ -951,7 +959,11 @@
 				CURRENT_PROJECT_VERSION = 1;
 				DEVELOPMENT_TEAM = 8N3D344F83;
 				ENABLE_BITCODE = NO;
+<<<<<<< HEAD
 				FLUTTER_BUILD_NAME = 3.0.9;
+=======
+				FLUTTER_BUILD_NAME = 3.0.8;
+>>>>>>> 6d2070ff39b3322840230f7e5cb74e2c3e6c2686
 				FLUTTER_BUILD_NUMBER = 1;
 				INFOPLIST_FILE = Runner/Info.plist;
 				INFOPLIST_KEY_CFBundleDisplayName = "Step Mint";
@@ -961,7 +973,11 @@
 					"$(inherited)",
 					"@executable_path/Frameworks",
 				);
+<<<<<<< HEAD
 				MARKETING_VERSION = 3.0.9;
+=======
+				MARKETING_VERSION = 3.0.8;
+>>>>>>> 6d2070ff39b3322840230f7e5cb74e2c3e6c2686
 				PRODUCT_BUNDLE_IDENTIFIER = espstepmint;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				PROVISIONING_PROFILE_SPECIFIER = "";
