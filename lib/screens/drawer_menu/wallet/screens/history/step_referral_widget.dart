@@ -58,6 +58,8 @@ class StepReferralWidget extends StatelessWidget {
 
           SizedBox(height: 8.h),
 
+          data.type == "Adjustment" ? BalanceAdjustmentView(data: data):
+
           data.type == "Withdraw" ?withdrawalView() : migrateView(),
         //  withdrawalView(),
         // withdrawalView(),
@@ -329,3 +331,126 @@ class StepReferralWidget extends StatelessWidget {
     );
   }
 }
+
+
+class BalanceAdjustmentView extends StatelessWidget {
+  const BalanceAdjustmentView({
+    super.key,
+    required this.data,
+  });
+
+  final History data;
+
+  @override
+  Widget build(BuildContext context) {
+    return Column(
+
+      children: [
+        Padding(
+          padding: EdgeInsets.all(8.w),
+          child: Row(
+            mainAxisAlignment: MainAxisAlignment.spaceBetween,
+            children: [
+              Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text(
+                    "Adjustment Date",
+                    style: StyleUtility.soraRegular999999TextStyle
+                        .copyWith(fontSize: TextSizeUtility.textSize10.sp),
+                  ),
+                  SizedBox(
+                    height: 2.h,
+                  ),
+                  Text(
+                    data.requestedDate ?? "",
+                    style: StyleUtility.soraRegular2F3034TextStyle.copyWith(
+                        color: ColorUtility.colorFBF8FF,
+                        fontSize: TextSizeUtility.textSize12.sp),
+                  ),
+                ],
+              ),
+
+              Column(
+                crossAxisAlignment: CrossAxisAlignment.end,
+                children: [
+                  Text(
+                    "Status",
+                    style: StyleUtility.soraRegular999999TextStyle
+                        .copyWith(fontSize: TextSizeUtility.textSize12.sp),
+                  ),
+                  SizedBox(
+                    height: 7.h,
+                  ),
+                  Text(
+                    data.status ?? "",
+                    style: StyleUtility.soraRegular2F3034TextStyle.copyWith(
+                        color: data.status?.toLowerCase() == "approved" || data.status?.toLowerCase() == "adjusted"
+                            ? ColorUtility.color20CA3B
+                            : data.status?.toLowerCase() == "pending"
+                            ? ColorUtility.colorFFEE58
+                            : ColorUtility.colorFC2E2E,
+                        fontSize: TextSizeUtility.textSize12.sp),
+                  ),
+                ],
+              ),
+            ],
+          ),
+        ),
+        Padding(
+          padding: EdgeInsets.only(right: 8.w, bottom: 8.w, left: 8.w),
+          child: Row(
+            mainAxisAlignment: MainAxisAlignment.spaceBetween,
+            children: [
+              Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text(
+                    "Adjustment Time",
+                    style: StyleUtility.soraRegular999999TextStyle
+                        .copyWith(fontSize: TextSizeUtility.textSize10.sp),
+                  ),
+                  SizedBox(
+                    height: 2.h,
+                  ),
+                  Text(
+                    data.requestedTime ?? "",
+                    style: StyleUtility.soraRegular2F3034TextStyle.copyWith(
+                        color: ColorUtility.colorFBF8FF,
+                        fontSize: TextSizeUtility.textSize12.sp),
+                  ),
+                ],
+              ),
+
+              Column(
+                crossAxisAlignment: CrossAxisAlignment.end,
+                children: [
+                  Text(
+                    "Amount",
+                    style: StyleUtility.soraRegular999999TextStyle
+                        .copyWith(fontSize: TextSizeUtility.textSize10.sp),
+                  ),
+                  SizedBox(
+                    height: 7.h,
+                  ),
+                  Text(
+                    "${data.usdAmount} MNT",
+                    style: StyleUtility.soraRegular2F3034TextStyle.copyWith(
+                        color: data.status?.toLowerCase() == "approved"
+                            ? ColorUtility.color20CA3B
+                            : data.status?.toLowerCase() == "pending"
+                            ? ColorUtility.colorFFEE58
+                            : ColorUtility.colorFC2E2E,
+                        //ColorUtility.colorFBF8FF,
+                        fontSize: TextSizeUtility.textSize12.sp),
+                  ),
+                ],
+              ),
+            ],
+          ),
+        ),
+      ],
+    );
+  }
+}
+
