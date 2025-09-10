@@ -10,7 +10,6 @@ import 'package:step_app/screens/bottomNavigation/dashboard/dashboard_screen.dar
 import 'package:step_app/user_controller/user_model.dart';
 import 'package:step_app/utilities/app_notifier.dart';
 import 'package:step_app/utilities/shared_preference.dart';
-
 import '../logger/app_logger.dart';
 import '../networking/api_service.dart';
 

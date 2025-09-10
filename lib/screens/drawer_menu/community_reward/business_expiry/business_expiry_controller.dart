@@ -1,7 +1,6 @@
 import 'package:get/get.dart';
 import 'package:step_app/logger/app_logger.dart';
 import 'package:step_app/networking/api_service.dart';
-
 import 'business_model.dart';
 
 class BusinessExpiryController extends GetxController {

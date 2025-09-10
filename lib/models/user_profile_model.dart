@@ -21,6 +21,13 @@ class UserProfileModel {
   bool _isPhoneVerify = false;
   String _countryName = '';
   String _countryCode = '';
+  String _country = '';
+  int _countryId = 0;
+  String _stateName = '';
+  int _stateId = 0;
+  String _cityName = '';
+  int _cityId = 0;
+  String _emoji = '';
 
   UserProfileModel();
 
@@ -44,6 +51,13 @@ class UserProfileModel {
     _mobileNumber = apiPeramString(data['mobile']);
     _countryCode = apiPeramString(data['country_code']);
     _userRank = apiPeramString(data['user_rank']);
+    _country = apiPeramString(data['country']);
+    _countryId = apiPeramInt(data['country_id']);
+    _cityName = apiPeramString(data['city']);
+    _stateName = apiPeramString(data['state']);
+    _cityId = apiPeramInt(data['city_id']);
+    _stateId = apiPeramInt(data['state_id']);
+    _emoji = apiPeramString(data['emoji']);
   }
 
   num get mainBalance => _mainBalance;
@@ -66,4 +80,11 @@ class UserProfileModel {
   String get mobileNumber => _mobileNumber;
   String get countryCode => _countryCode;
   String get userRank => _userRank;
+  String get country => _country;
+  int get countryId => _countryId;
+  int get stateId => _stateId;
+  String get stateName => _stateName;
+  int get cityId => _cityId;
+  String get cityName => _cityName;
+  String get emoji => _emoji;
 }

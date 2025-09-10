@@ -16,20 +16,20 @@ class FitnessGoalModel {
     if (json['fitnessGoalList'] != null) {
       fitnessGoalList = <FitnessGoalList>[];
       json['fitnessGoalList'].forEach((v) {
-        fitnessGoalList!.add(new FitnessGoalList.fromJson(v));
+        fitnessGoalList!.add(FitnessGoalList.fromJson(v));
       });
     }
   }
 
   Map<String, dynamic> toJson() {
-    final Map<String, dynamic> data = new Map<String, dynamic>();
-    data['success'] = this.success;
-    data['status'] = this.status;
-    data['msg'] = this.msg;
-    data['epoch'] = this.epoch;
-    if (this.fitnessGoalList != null) {
+    final Map<String, dynamic> data = <String, dynamic>{};
+    data['success'] = success;
+    data['status'] = status;
+    data['msg'] = msg;
+    data['epoch'] = epoch;
+    if (fitnessGoalList != null) {
       data['fitnessGoalList'] =
-          this.fitnessGoalList!.map((v) => v.toJson()).toList();
+          fitnessGoalList!.map((v) => v.toJson()).toList();
     }
     return data;
   }
@@ -47,9 +47,9 @@ class FitnessGoalList {
   }
 
   Map<String, dynamic> toJson() {
-    final Map<String, dynamic> data = new Map<String, dynamic>();
-    data['id'] = this.id;
-    data['goal'] = this.goal;
+    final Map<String, dynamic> data = <String, dynamic>{};
+    data['id'] = id;
+    data['goal'] = goal;
     return data;
   }
 }

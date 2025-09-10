@@ -16,20 +16,20 @@ class ProfessionModel {
     if (json['fitnessLevelList'] != null) {
       fitnessLevelList = <FitnessLevelList>[];
       json['fitnessLevelList'].forEach((v) {
-        fitnessLevelList!.add(new FitnessLevelList.fromJson(v));
+        fitnessLevelList!.add(FitnessLevelList.fromJson(v));
       });
     }
   }
 
   Map<String, dynamic> toJson() {
-    final Map<String, dynamic> data = new Map<String, dynamic>();
-    data['success'] = this.success;
-    data['status'] = this.status;
-    data['msg'] = this.msg;
-    data['epoch'] = this.epoch;
-    if (this.fitnessLevelList != null) {
+    final Map<String, dynamic> data = <String, dynamic>{};
+    data['success'] = success;
+    data['status'] = status;
+    data['msg'] = msg;
+    data['epoch'] = epoch;
+    if (fitnessLevelList != null) {
       data['fitnessLevelList'] =
-          this.fitnessLevelList!.map((v) => v.toJson()).toList();
+          fitnessLevelList!.map((v) => v.toJson()).toList();
     }
     return data;
   }
@@ -47,9 +47,9 @@ class FitnessLevelList {
   }
 
   Map<String, dynamic> toJson() {
-    final Map<String, dynamic> data = new Map<String, dynamic>();
-    data['id'] = this.id;
-    data['fitness_level'] = this.fitnessLevel;
+    final Map<String, dynamic> data = <String, dynamic>{};
+    data['id'] = id;
+    data['fitness_level'] = fitnessLevel;
     return data;
   }
 }

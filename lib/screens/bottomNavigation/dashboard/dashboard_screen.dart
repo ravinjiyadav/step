@@ -1,5 +1,3 @@
-
-
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
@@ -92,24 +90,24 @@ class _DashBoardScreenState extends State<DashBoardScreen> {
                                       editProfileController:
                                           editProfileController,
                                     ),
-                                    Obx(
-                                      () =>
-                                          controller
-                                                  .percentModel
-                                                  .value
-                                                  .isShow ==
-                                              true
-                                          ? DashboarProfilePercentWidget(
-                                              controller: controller,
-                                              percentData:
-                                                  controller
-                                                      .percentModel
-                                                      .value
-                                                      .healthProfilePercentage ??
-                                                  0,
-                                            )
-                                          : Container(),
-                                    ),
+                                    // Obx(
+                                    //   () =>
+                                    //       controller
+                                    //               .percentModel
+                                    //               .value
+                                    //               .isShow ==
+                                    //           true
+                                    //       ? DashboarProfilePercentWidget(
+                                    //           controller: controller,
+                                    //           percentData:
+                                    //               controller
+                                    //                   .percentModel
+                                    //                   .value
+                                    //                   .healthProfilePercentage ??
+                                    //               0,
+                                    //         )
+                                    //       : Container(),
+                                    // ),
                                     StepProgressWidget(provider),
                                     SizedBox(height: 10.h),
                                     Text(
@@ -229,57 +227,5 @@ class _DashBoardScreenState extends State<DashBoardScreen> {
         onYes.call("");
       },
     );
-
-    // showDialog(
-    //   context: Get.context!,
-    //   builder: (BuildContext context) {
-    //     return AlertDialog(
-    //       backgroundColor: ColorUtility.bgColor,
-    //       titlePadding: EdgeInsets.all(22.h).copyWith(bottom: 5.h),
-    //       contentPadding: EdgeInsets.all(16.h),
-    //       shape:
-    //           RoundedRectangleBorder(borderRadius: borderRadiuscircular(8.r)),
-    //       content: SizedBox(
-    //         width: double.infinity,
-    //         child: Row(
-    //           crossAxisAlignment: CrossAxisAlignment.start,
-    //           mainAxisAlignment: MainAxisAlignment.start,
-    //           children: [
-    //             Expanded(
-    //               child: Text("Are you ready to start your walk?",
-    //                   textAlign: TextAlign.center,
-    //                   style: StyleUtility.ts14white400Soro),
-    //             ),
-    //           ],
-    //         ),
-    //       ),
-    //       actionsAlignment: MainAxisAlignment.center,
-    //       actions: <Widget>[
-    //         Button(
-    //           onPressed: () {
-    //             Navigator.pop(context);
-    //             onYes.call("");
-    //           },
-    //           buttonName: AppStrings.buttonYes,
-    //           btnWidth: getWidth(0.23),
-    //           btnHeight: getHeight(0.045),
-    //           btnfontsize: 12.sp,
-    //           borderRadius: borderRadiuscircular(3.r),
-    //         ),
-    //         sizedboxWidth(10),
-    //         Button(
-    //           onPressed: () {
-    //             Navigator.pop(context);
-    //           },
-    //           buttonName: AppStrings.buttonNo,
-    //           btnWidth: getWidth(0.23),
-    //           btnHeight: getHeight(0.045),
-    //           btnfontsize: 12.sp,
-    //           borderRadius: borderRadiuscircular(3.r),
-    //         ),
-    //       ],
-    //     );
-    //   },
-    // );
   }
 }

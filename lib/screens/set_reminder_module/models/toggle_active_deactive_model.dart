@@ -16,19 +16,19 @@ class ToggelActiveDeactive {
     if (json['toggelList'] != null) {
       toggelList = <ToggelList>[];
       json['toggelList'].forEach((v) {
-        toggelList!.add(new ToggelList.fromJson(v));
+        toggelList!.add(ToggelList.fromJson(v));
       });
     }
   }
 
   Map<String, dynamic> toJson() {
-    final Map<String, dynamic> data = new Map<String, dynamic>();
-    data['success'] = this.success;
-    data['status'] = this.status;
-    data['msg'] = this.msg;
-    data['epoch'] = this.epoch;
-    if (this.toggelList != null) {
-      data['toggelList'] = this.toggelList!.map((v) => v.toJson()).toList();
+    final Map<String, dynamic> data = <String, dynamic>{};
+    data['success'] = success;
+    data['status'] = status;
+    data['msg'] = msg;
+    data['epoch'] = epoch;
+    if (toggelList != null) {
+      data['toggelList'] = toggelList!.map((v) => v.toJson()).toList();
     }
     return data;
   }
@@ -46,9 +46,9 @@ class ToggelList {
   }
 
   Map<String, dynamic> toJson() {
-    final Map<String, dynamic> data = new Map<String, dynamic>();
-    data['id'] = this.id;
-    data['is_active'] = this.isActive;
+    final Map<String, dynamic> data = <String, dynamic>{};
+    data['id'] = id;
+    data['is_active'] = isActive;
     return data;
   }
 }

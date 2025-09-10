@@ -232,15 +232,15 @@ class ApiService {
     return await getRequest(path);
   }
 
-  static Future<Map> displayallsubscriptionplanforuser() async {
-    const String path = "/displayallsubscriptionplanforuser";
-    return await getRequest(path);
-  }
+  // static Future<Map> displayallsubscriptionplanforuser() async {
+  //   const String path = "/displayallsubscriptionplanforuser";
+  //   return await getRequest(path);
+  // }
 
-  static Future<Map> getAlphaPackage(Map req) async {
-    const String path = "/displayAlphaPackages";
-    return await postRequest(path, perms: req);
-  }
+  // static Future<Map> getAlphaPackage(Map req) async {
+  //   const String path = "/displayAlphaPackages";
+  //   return await postRequest(path, perms: req);
+  // }
 
   static Future<Map> getUserProfileforstepmint(int id) async {
     String path = "/getUserProfileforstepmint?user_id=$id";
@@ -254,32 +254,32 @@ class ApiService {
     return await postRequest(path, perms: FormData.fromMap(data), baseUrl: 2);
   }
 
-  static Future<Map> getleaderboard() async {
-    const String path = "/getleaderboard";
-    return await getRequest(path);
-  }
+  // static Future<Map> getleaderboard() async {
+  //   const String path = "/getleaderboard";
+  //   return await getRequest(path);
+  // }
 
-  static Future<Map> getOtp() async {
-    // const String path = "/getOtp";
-    const String path = "/checkLDP1";
-    return await getRequest(path);
-  }
+  // static Future<Map> getOtp() async {
+  //   // const String path = "/getOtp";
+  //   const String path = "/checkLDP1";
+  //   return await getRequest(path);
+  // }
 
-  static Future<Map> ldpOneUpdate(Map<String, dynamic> data) async {
-    const String path = "/ldpUpdate";
-    return await putRequest(path, perms: jsonEncode(data));
-  }
+  // static Future<Map> ldpOneUpdate(Map<String, dynamic> data) async {
+  //   const String path = "/ldpUpdate";
+  //   return await putRequest(path, perms: jsonEncode(data));
+  // }
 
-  static Future<Map> getLdp2Users() async {
-    //  const String path = "/getLdp2Users";
-    const String path = "/checkLDP2";
-    return await getRequest(path);
-  }
+  // static Future<Map> getLdp2Users() async {
+  //   //  const String path = "/getLdp2Users";
+  //   const String path = "/checkLDP2";
+  //   return await getRequest(path);
+  // }
 
-  static Future<Map> ldpTwoUpdate(Map<String, dynamic> data) async {
-    const String path = "/ldp2Update";
-    return await putRequest(path, perms: jsonEncode(data));
-  }
+  // static Future<Map> ldpTwoUpdate(Map<String, dynamic> data) async {
+  //   const String path = "/ldp2Update";
+  //   return await putRequest(path, perms: jsonEncode(data));
+  // }
 
   static Future<Map> referraluserlist() async {
     const String path = "/referraluserlist";
@@ -306,10 +306,10 @@ class ApiService {
     return await getRequest(path);
   }
 
-  static Future<Map> withdrawalhistory() async {
-    const String path = "/withdrawalhistory";
-    return await getRequest(path);
-  }
+  // static Future<Map> withdrawalhistory() async {
+  //   const String path = "/withdrawalhistory";
+  //   return await getRequest(path);
+  // }
 
   //new api
 
@@ -343,10 +343,10 @@ class ApiService {
     return await getRequest(path);
   }
 
-  static Future<Map> nftPackageDetail(int id) async {
-    String path = "/displayselectedsubscriptionplanforuser?id=$id";
-    return await getRequest(path);
-  }
+  // static Future<Map> nftPackageDetail(int id) async {
+  //   String path = "/displayselectedsubscriptionplanforuser?id=$id";
+  //   return await getRequest(path);
+  // }
 
   static Future<Map> getFAQslist() async {
     String path = "/getFAQslist";
@@ -655,6 +655,26 @@ class ApiService {
   static Future<dynamic> calculateHealthMetrix() async {
     const String path = ApiEndPoint.calculateHealthMetrixApi;
     return await getRequest(path);
+  }
+
+  static Future<dynamic> getUserCountryList() async {
+    const String path = '/getusercountrylist';
+    return await getRequest(path);
+  }
+
+  static Future<dynamic> getuserStateList(int stateId) async {
+    String path = '/getstatelist?countryid=$stateId';
+    return await getRequest(path);
+  }
+
+  static Future<dynamic> getCityList(int cityId) async {
+    final String path = '/getcitylist?stateid=$cityId';
+    return await getRequest(path);
+  }
+
+  static Future<dynamic> updateCityAPi(Map<String, dynamic> data) async {
+    const String path = ApiEndPoint.updatecityAPi;
+    return await postRequest(path, perms: jsonEncode(data));
   }
 }
 

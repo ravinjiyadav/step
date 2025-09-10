@@ -16,20 +16,20 @@ class ReminderListModel {
     if (json['all_reminder_list'] != null) {
       allReminderList = <AllReminderList>[];
       json['all_reminder_list'].forEach((v) {
-        allReminderList!.add(new AllReminderList.fromJson(v));
+        allReminderList!.add(AllReminderList.fromJson(v));
       });
     }
   }
 
   Map<String, dynamic> toJson() {
-    final Map<String, dynamic> data = new Map<String, dynamic>();
-    data['success'] = this.success;
-    data['status'] = this.status;
-    data['msg'] = this.msg;
-    data['epoch'] = this.epoch;
-    if (this.allReminderList != null) {
+    final Map<String, dynamic> data = <String, dynamic>{};
+    data['success'] = success;
+    data['status'] = status;
+    data['msg'] = msg;
+    data['epoch'] = epoch;
+    if (allReminderList != null) {
       data['all_reminder_list'] =
-          this.allReminderList!.map((v) => v.toJson()).toList();
+          allReminderList!.map((v) => v.toJson()).toList();
     }
     return data;
   }
@@ -74,18 +74,18 @@ class AllReminderList {
   }
 
   Map<String, dynamic> toJson() {
-    final Map<String, dynamic> data = new Map<String, dynamic>();
-    data['id'] = this.id;
-    data['title'] = this.title;
-    data['message'] = this.message;
-    data['days'] = this.days;
-    data['enabled_icon_url'] = this.enabledIconUrl;
-    data['disabled_icon_url'] = this.disabledIconUrl;
-    data['time'] = this.time;
-    data['repetition_minutes'] = this.repetitionMinutes;
-    data['days_value'] = this.daysValue;
-    data['is_active'] = this.isActive;
-    data['selected_days'] = this.selectedDays;
+    final Map<String, dynamic> data = <String, dynamic>{};
+    data['id'] = id;
+    data['title'] = title;
+    data['message'] = message;
+    data['days'] = days;
+    data['enabled_icon_url'] = enabledIconUrl;
+    data['disabled_icon_url'] = disabledIconUrl;
+    data['time'] = time;
+    data['repetition_minutes'] = repetitionMinutes;
+    data['days_value'] = daysValue;
+    data['is_active'] = isActive;
+    data['selected_days'] = selectedDays;
     return data;
   }
 }

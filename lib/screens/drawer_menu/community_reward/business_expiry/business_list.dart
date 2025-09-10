@@ -5,7 +5,6 @@ import 'package:step_app/utilities/color_utility.dart';
 import 'package:step_app/utilities/style_utility.dart';
 import 'package:step_app/utilities/text_size_utility.dart';
 import 'package:step_app/widgets/no_data_found.dart';
-
 import 'business_expiry_controller.dart';
 
 class BusinessList extends StatelessWidget {
@@ -112,7 +111,7 @@ class BusinessList extends StatelessWidget {
                                             TextSizeUtility.textSize12.sp),
                               ),
                               Text(
-                                "\$${business.remainingAmount ?? ""}",
+                                business.remainingAmount ?? "",
                                 style: StyleUtility.soraRegular2F3034TextStyle
                                     .copyWith(
                                         color: ColorUtility.colorFBF8FF,

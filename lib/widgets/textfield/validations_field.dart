@@ -286,3 +286,80 @@ String? validateCustomMessage(value) {
   }
   return null;
 }
+
+String? validateGender(value) {
+  if (value.isEmpty) {
+    return 'Gender is required.';
+  }
+  return null;
+}
+
+String? validateDob(value) {
+  if (value.isEmpty) {
+    return 'Date of birth is required.';
+  }
+  return null;
+}
+
+String? validateHeight(String? value) {
+  if (value == null || value.isEmpty || value == '0 ft 0 inches') {
+    return 'Height is required.';
+  }
+  return null;
+}
+
+String? validateWeight(value) {
+  if (value.isEmpty) {
+    return 'Weight is required.';
+  }
+  return null;
+}
+
+String? validateWeightUnit(value) {
+  if (value.isEmpty) {
+    return 'Unit is required.';
+  }
+  return null;
+}
+
+String? validateProfession(value) {
+  if (value.isEmpty) {
+    return 'Profession is required.';
+  }
+  return null;
+}
+
+String? validateFitnessLevel(value) {
+  if (value.isEmpty) {
+    return 'Fitness level is required.';
+  }
+  return null;
+}
+
+String? validateFitnessGoal(value) {
+  if (value.isEmpty) {
+    return 'Fitness goal is required.';
+  }
+  return null;
+}
+
+String? validateCountry(value) {
+  if (value.isEmpty) {
+    return 'Country is required.';
+  }
+  return null;
+}
+
+String? validateState(value) {
+  if (value.isEmpty) {
+    return 'State is required.';
+  }
+  return null;
+}
+
+String? validateCity(value) {
+  if (value.isEmpty) {
+    return 'City is required.';
+  }
+  return null;
+}

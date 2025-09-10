@@ -20,20 +20,20 @@ class ReminderTitlesModel {
     if (json['reminder_titles_list'] != null) {
       reminderTitlesList = <ReminderTitlesList>[];
       json['reminder_titles_list'].forEach((v) {
-        reminderTitlesList!.add(new ReminderTitlesList.fromJson(v));
+        reminderTitlesList!.add(ReminderTitlesList.fromJson(v));
       });
     }
   }
 
   Map<String, dynamic> toJson() {
-    final Map<String, dynamic> data = new Map<String, dynamic>();
-    data['success'] = this.success;
-    data['status'] = this.status;
-    data['msg'] = this.msg;
-    data['epoch'] = this.epoch;
-    if (this.reminderTitlesList != null) {
+    final Map<String, dynamic> data = <String, dynamic>{};
+    data['success'] = success;
+    data['status'] = status;
+    data['msg'] = msg;
+    data['epoch'] = epoch;
+    if (reminderTitlesList != null) {
       data['reminder_titles_list'] =
-          this.reminderTitlesList!.map((v) => v.toJson()).toList();
+          reminderTitlesList!.map((v) => v.toJson()).toList();
     }
     return data;
   }
@@ -53,10 +53,10 @@ class ReminderTitlesList {
   }
 
   Map<String, dynamic> toJson() {
-    final Map<String, dynamic> data = new Map<String, dynamic>();
-    data['id'] = this.id;
-    data['title'] = this.title;
-    data['icon_url'] = this.iconUrl;
+    final Map<String, dynamic> data = <String, dynamic>{};
+    data['id'] = id;
+    data['title'] = title;
+    data['icon_url'] = iconUrl;
     return data;
   }
 }

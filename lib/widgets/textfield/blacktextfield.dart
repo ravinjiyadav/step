@@ -47,6 +47,7 @@ class BlacktextField extends StatelessWidget {
     this.suffixIconWidget,
     this.isSuffixIconWidgetShow = false,
     this.suffixIconColor,
+    this.inputTextStyle,
   });
 
   final TextEditingController? controller;
@@ -85,6 +86,7 @@ class BlacktextField extends StatelessWidget {
   final Widget? suffixIconWidget;
   final bool? isSuffixIconWidgetShow;
   final Color? suffixIconColor;
+  final TextStyle? inputTextStyle;
 
   @override
   Widget build(BuildContext context) {
@@ -114,13 +116,15 @@ class BlacktextField extends StatelessWidget {
               textAlign: TextAlign.start,
               keyboardType: textInputType ?? TextInputType.text,
               maxLines: maxLine ?? 1,
-              onChanged:onChange ?? null,
+              onChanged: onChange ?? null,
               //  (value) {
               //   onChange?.call(value);
               // },
-              style: StyleUtility.inputTextStyle.copyWith(
-                fontSize: TextSizeUtility.textSize14.sp,
-              ),
+              style:
+                  inputTextStyle ??
+                  StyleUtility.inputTextStyle.copyWith(
+                    fontSize: TextSizeUtility.textSize14.sp,
+                  ),
               textAlignVertical: TextAlignVertical.center,
               inputFormatters: inputFormatter,
               cursorColor: ColorUtility.colorFBF8FF,

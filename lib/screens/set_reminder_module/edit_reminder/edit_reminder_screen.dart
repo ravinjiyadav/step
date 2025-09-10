@@ -36,9 +36,7 @@ class _EditReminderScreenState extends State<EditReminderScreen> {
       controller.id = Get.arguments?["id"];
       AppLogger.logD('Reminderid ${controller.id}');
     }
-
     controller.getReminderById(controller.id);
-    // controller.newReminderApis();
   }
 
   @override

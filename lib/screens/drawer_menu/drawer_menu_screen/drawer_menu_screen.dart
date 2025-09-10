@@ -87,13 +87,6 @@ class _DrawerMenuScreenState extends State<DrawerMenuScreen> {
                             Routes.communityRewardScreen();
                           },
                         ),
-                        // DrawerTileWidget(
-                        //   title: "Walkers Loyalty Reward",
-                        //   image: ImageUtility.walkersLoyaltyProgram,
-                        //   onTap: () {
-                        //     Routes.rewardLevelShow();
-                        //   },
-                        // ),
                       ],
                     ),
                     CustomExpansionTile(
@@ -136,22 +129,6 @@ class _DrawerMenuScreenState extends State<DrawerMenuScreen> {
                       ],
                     ),
 
-                    // DrawerTileWidget(
-                    //   title: "Wallet",
-                    //   image: ImageUtility.walletIcon,
-                    //   onTap: () {
-                    //     // final UserController userController = Get.find();
-                    //     // if (userController.userData.value.bnbAddress == "") {
-                    //     //   CommonDialogs.connectWalletDialog(onConnect: () {
-                    //     //     controller.connectWalletBtnClick();
-                    //     //   });
-                    //     //   return;
-                    //     // }else{
-                    //     //   Routes.walletScreen();
-                    //     // }
-                    //     Routes.walletScreen();
-                    //   },
-                    // ),
                     DrawerTileWidget(
                       title: "Reminder",
                       image: ImageUtility.reminderIcon,
@@ -176,26 +153,10 @@ class _DrawerMenuScreenState extends State<DrawerMenuScreen> {
                       },
                     ),
 
-                    // DrawerTileWidget(
-                    //   title: "Leaderboard",
-                    //   image: ImageUtility.leaderboardIcon,
-                    //   onTap: () {
-                    //     Routes.leaderBoardScreen();
-                    //   },
-                    // ),
-                    // DrawerTileWidget(
-                    //   title: "Events",
-                    //   image: ImageUtility.eventsIcon,
-                    //   onTap: () {
-                    //     Routes.eventScreen();
-                    //   },
-                    // ),
                     DrawerTileWidget(
                       title: "Help & Support",
                       image: ImageUtility.helpSupportIcon,
                       onTap: () {
-                        // Routes.ticketRaiseScreen();
-
                         controller.helpSupportClick();
                       },
                     ),

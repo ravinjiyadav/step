@@ -116,152 +116,271 @@ class StepReferralWidget extends StatelessWidget {
               ],
             ),
           ),
-          Padding(
-            padding: EdgeInsets.all(8.w),
-            child: Row(
-              mainAxisAlignment: MainAxisAlignment.spaceBetween,
-              children: [
-                Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
+
+          data.type == "Adjustment" ? Column(
+
+            children: [
+              Padding(
+                padding: EdgeInsets.all(8.w),
+                child: Row(
+                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
                   children: [
-                    Text(
-                      "Requested Date",
-                      style: StyleUtility.soraRegular999999TextStyle
-                          .copyWith(fontSize: TextSizeUtility.textSize10.sp),
+                    Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Text(
+                          "Adjustment Date",
+                          style: StyleUtility.soraRegular999999TextStyle
+                              .copyWith(fontSize: TextSizeUtility.textSize10.sp),
+                        ),
+                        SizedBox(
+                          height: 2.h,
+                        ),
+                        Text(
+                          data.requestedDate ?? "",
+                          style: StyleUtility.soraRegular2F3034TextStyle.copyWith(
+                              color: ColorUtility.colorFBF8FF,
+                              fontSize: TextSizeUtility.textSize12.sp),
+                        ),
+                      ],
                     ),
-                    SizedBox(
-                      height: 2.h,
-                    ),
-                    Text(
-                      data.requestedDate ?? "",
-                      style: StyleUtility.soraRegular2F3034TextStyle.copyWith(
-                          color: ColorUtility.colorFBF8FF,
-                          fontSize: TextSizeUtility.textSize12.sp),
-                    ),
-                  ],
-                ),
-                Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Text(
-                      data.status?.toLowerCase() == 'rejected'
-                          ? "Rejected Date"
-                          : "Approved Date",
-                      style: StyleUtility.soraRegular999999TextStyle
-                          .copyWith(fontSize: TextSizeUtility.textSize10.sp),
-                    ),
-                    SizedBox(
-                      height: 7.h,
-                    ),
-                    Text(
-                      // data.status?.toLowerCase() == 'rejected' ||
-                      data.status?.toLowerCase() == 'pending'
-                          ? "NA"
-                          : data.approvedDate ?? "",
-                      style: StyleUtility.soraRegular2F3034TextStyle.copyWith(
-                          color: ColorUtility.colorFBF8FF,
-                          fontSize: TextSizeUtility.textSize12.sp),
-                    )
-                  ],
-                ),
-                Column(
-                  crossAxisAlignment: CrossAxisAlignment.end,
-                  children: [
-                    Text(
-                      "Status",
-                      style: StyleUtility.soraRegular999999TextStyle
-                          .copyWith(fontSize: TextSizeUtility.textSize12.sp),
-                    ),
-                    SizedBox(
-                      height: 7.h,
-                    ),
-                    Text(
-                      data.status ?? "",
-                      style: StyleUtility.soraRegular2F3034TextStyle.copyWith(
-                          color: data.status?.toLowerCase() == "approved"
-                              ? ColorUtility.color20CA3B
-                              : data.status?.toLowerCase() == "pending"
+
+                    Column(
+                      crossAxisAlignment: CrossAxisAlignment.end,
+                      children: [
+                        Text(
+                          "Status",
+                          style: StyleUtility.soraRegular999999TextStyle
+                              .copyWith(fontSize: TextSizeUtility.textSize12.sp),
+                        ),
+                        SizedBox(
+                          height: 7.h,
+                        ),
+                        Text(
+                          data.status ?? "",
+                          style: StyleUtility.soraRegular2F3034TextStyle.copyWith(
+                              color: data.status?.toLowerCase() == "approved" || data.status?.toLowerCase() == "adjusted"
+                                  ? ColorUtility.color20CA3B
+                                  : data.status?.toLowerCase() == "pending"
                                   ? ColorUtility.colorFFEE58
                                   : ColorUtility.colorFC2E2E,
-                          fontSize: TextSizeUtility.textSize12.sp),
+                              fontSize: TextSizeUtility.textSize12.sp),
+                        ),
+                      ],
                     ),
                   ],
                 ),
-              ],
-            ),
-          ),
-          Padding(
-            padding: EdgeInsets.only(right: 8.w, bottom: 8.w, left: 8.w),
-            child: Row(
-              mainAxisAlignment: MainAxisAlignment.spaceBetween,
-              children: [
-                Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
+              ),
+              Padding(
+                padding: EdgeInsets.only(right: 8.w, bottom: 8.w, left: 8.w),
+                child: Row(
+                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
                   children: [
-                    Text(
-                      "Requested Time",
-                      style: StyleUtility.soraRegular999999TextStyle
-                          .copyWith(fontSize: TextSizeUtility.textSize10.sp),
+                    Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Text(
+                          "Adjustment Time",
+                          style: StyleUtility.soraRegular999999TextStyle
+                              .copyWith(fontSize: TextSizeUtility.textSize10.sp),
+                        ),
+                        SizedBox(
+                          height: 2.h,
+                        ),
+                        Text(
+                          data.requestedTime ?? "",
+                          style: StyleUtility.soraRegular2F3034TextStyle.copyWith(
+                              color: ColorUtility.colorFBF8FF,
+                              fontSize: TextSizeUtility.textSize12.sp),
+                        ),
+                      ],
                     ),
-                    SizedBox(
-                      height: 2.h,
-                    ),
-                    Text(
-                      data.requestedTime ?? "",
-                      style: StyleUtility.soraRegular2F3034TextStyle.copyWith(
-                          color: ColorUtility.colorFBF8FF,
-                          fontSize: TextSizeUtility.textSize12.sp),
-                    ),
-                  ],
-                ),
-                Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Text(
-                      data.status?.toLowerCase() == 'rejected'
-                          ? "Rejected Time"
-                          : "Approved Time",
-                      style: StyleUtility.soraRegular999999TextStyle
-                          .copyWith(fontSize: TextSizeUtility.textSize10.sp),
-                    ),
-                    SizedBox(
-                      height: 2.h,
-                    ),
-                    Text(
-                      data.approvedTime ?? "",
-                      style: StyleUtility.soraRegular2F3034TextStyle.copyWith(
-                          color: ColorUtility.colorFBF8FF,
-                          fontSize: TextSizeUtility.textSize12.sp),
-                    ),
-                  ],
-                ),
-                Column(
-                  crossAxisAlignment: CrossAxisAlignment.end,
-                  children: [
-                    Text(
-                      "Amount",
-                      style: StyleUtility.soraRegular999999TextStyle
-                          .copyWith(fontSize: TextSizeUtility.textSize10.sp),
-                    ),
-                    SizedBox(
-                      height: 7.h,
-                    ),
-                    Text(
-                      "${data.usdAmount} MNT",
-                      style: StyleUtility.soraRegular2F3034TextStyle.copyWith(
-                          color: data.status?.toLowerCase() == "approved"
-                              ? ColorUtility.color20CA3B
-                              : data.status?.toLowerCase() == "pending"
+
+                    Column(
+                      crossAxisAlignment: CrossAxisAlignment.end,
+                      children: [
+                        Text(
+                          "Amount",
+                          style: StyleUtility.soraRegular999999TextStyle
+                              .copyWith(fontSize: TextSizeUtility.textSize10.sp),
+                        ),
+                        SizedBox(
+                          height: 7.h,
+                        ),
+                        Text(
+                          "${data.usdAmount} MNT",
+                          style: StyleUtility.soraRegular2F3034TextStyle.copyWith(
+                              color: data.status?.toLowerCase() == "approved"
+                                  ? ColorUtility.color20CA3B
+                                  : data.status?.toLowerCase() == "pending"
                                   ? ColorUtility.colorFFEE58
                                   : ColorUtility.colorFC2E2E,
-                          //ColorUtility.colorFBF8FF,
-                          fontSize: TextSizeUtility.textSize12.sp),
+                              //ColorUtility.colorFBF8FF,
+                              fontSize: TextSizeUtility.textSize12.sp),
+                        ),
+                      ],
                     ),
                   ],
                 ),
-              ],
-            ),
-          ),
+              ),
+            ],
+          ):
+
+
+
+          Column(
+
+            children: [
+              Padding(
+                padding: EdgeInsets.all(8.w),
+                child: Row(
+                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                  children: [
+                    Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Text(
+                          "Requested Date",
+                          style: StyleUtility.soraRegular999999TextStyle
+                              .copyWith(fontSize: TextSizeUtility.textSize10.sp),
+                        ),
+                        SizedBox(
+                          height: 2.h,
+                        ),
+                        Text(
+                          data.requestedDate ?? "",
+                          style: StyleUtility.soraRegular2F3034TextStyle.copyWith(
+                              color: ColorUtility.colorFBF8FF,
+                              fontSize: TextSizeUtility.textSize12.sp),
+                        ),
+                      ],
+                    ),
+                    Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Text(
+                          data.status?.toLowerCase() == 'rejected'
+                              ? "Rejected Date"
+                              : "Approved Date",
+                          style: StyleUtility.soraRegular999999TextStyle
+                              .copyWith(fontSize: TextSizeUtility.textSize10.sp),
+                        ),
+                        SizedBox(
+                          height: 7.h,
+                        ),
+                        Text(
+                          // data.status?.toLowerCase() == 'rejected' ||
+                          data.status?.toLowerCase() == 'pending'
+                              ? "NA"
+                              : data.approvedDate ?? "",
+                          style: StyleUtility.soraRegular2F3034TextStyle.copyWith(
+                              color: ColorUtility.colorFBF8FF,
+                              fontSize: TextSizeUtility.textSize12.sp),
+                        )
+                      ],
+                    ),
+                    Column(
+                      crossAxisAlignment: CrossAxisAlignment.end,
+                      children: [
+                        Text(
+                          "Status",
+                          style: StyleUtility.soraRegular999999TextStyle
+                              .copyWith(fontSize: TextSizeUtility.textSize12.sp),
+                        ),
+                        SizedBox(
+                          height: 7.h,
+                        ),
+                        Text(
+                          data.status ?? "",
+                          style: StyleUtility.soraRegular2F3034TextStyle.copyWith(
+                              color: data.status?.toLowerCase() == "approved"
+                                  ? ColorUtility.color20CA3B
+                                  : data.status?.toLowerCase() == "pending"
+                                  ? ColorUtility.colorFFEE58
+                                  : ColorUtility.colorFC2E2E,
+                              fontSize: TextSizeUtility.textSize12.sp),
+                        ),
+                      ],
+                    ),
+                  ],
+                ),
+              ),
+              Padding(
+                padding: EdgeInsets.only(right: 8.w, bottom: 8.w, left: 8.w),
+                child: Row(
+                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                  children: [
+                    Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Text(
+                          "Requested Time",
+                          style: StyleUtility.soraRegular999999TextStyle
+                              .copyWith(fontSize: TextSizeUtility.textSize10.sp),
+                        ),
+                        SizedBox(
+                          height: 2.h,
+                        ),
+                        Text(
+                          data.requestedTime ?? "",
+                          style: StyleUtility.soraRegular2F3034TextStyle.copyWith(
+                              color: ColorUtility.colorFBF8FF,
+                              fontSize: TextSizeUtility.textSize12.sp),
+                        ),
+                      ],
+                    ),
+                    Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Text(
+                          data.status?.toLowerCase() == 'rejected'
+                              ? "Rejected Time"
+                              : "Approved Time",
+                          style: StyleUtility.soraRegular999999TextStyle
+                              .copyWith(fontSize: TextSizeUtility.textSize10.sp),
+                        ),
+                        SizedBox(
+                          height: 2.h,
+                        ),
+                        Text(
+                          data.approvedTime ?? "",
+                          style: StyleUtility.soraRegular2F3034TextStyle.copyWith(
+                              color: ColorUtility.colorFBF8FF,
+                              fontSize: TextSizeUtility.textSize12.sp),
+                        ),
+                      ],
+                    ),
+                    Column(
+                      crossAxisAlignment: CrossAxisAlignment.end,
+                      children: [
+                        Text(
+                          "Amount",
+                          style: StyleUtility.soraRegular999999TextStyle
+                              .copyWith(fontSize: TextSizeUtility.textSize10.sp),
+                        ),
+                        SizedBox(
+                          height: 7.h,
+                        ),
+                        Text(
+                          "${data.usdAmount} MNT",
+                          style: StyleUtility.soraRegular2F3034TextStyle.copyWith(
+                              color: data.status?.toLowerCase() == "approved"
+                                  ? ColorUtility.color20CA3B
+                                  : data.status?.toLowerCase() == "pending"
+                                  ? ColorUtility.colorFFEE58
+                                  : ColorUtility.colorFC2E2E,
+                              //ColorUtility.colorFBF8FF,
+                              fontSize: TextSizeUtility.textSize12.sp),
+                        ),
+                      ],
+                    ),
+                  ],
+                ),
+              ),
+            ],
+          )
+
+
         ],
       ),
     );

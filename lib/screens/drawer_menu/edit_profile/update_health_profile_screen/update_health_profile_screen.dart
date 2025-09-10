@@ -3,8 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
-import 'package:step_app/screens/set_reminder_module/new_reminder/widgets/pop_up/show_pop_for_gender.dart';
-import 'package:step_app/utilities/app_notifier.dart';
+import 'package:step_app/utilities/pop_up/show_pop_common.dart';
 import 'package:step_app/utilities/color_utility.dart';
 import 'package:step_app/utilities/style_utility.dart';
 import 'package:step_app/utilities/text_size_utility.dart';
@@ -13,11 +12,11 @@ import 'package:step_app/widgets/buttons/custom_button.dart';
 import 'package:step_app/widgets/footer_gif_widget.dart';
 import 'package:step_app/widgets/shimmer_effect_animation.dart';
 import 'package:step_app/widgets/textfield/blacktextfield.dart';
+import 'package:step_app/widgets/textfield/validations_field.dart';
 import 'update_health_profile_controller.dart';
 
 class UpdateHealthProfileScreen extends StatefulWidget {
   UpdateHealthProfileScreen({super.key});
-
   @override
   State<UpdateHealthProfileScreen> createState() =>
       _UpdateHealthProfileScreenState();
@@ -25,7 +24,6 @@ class UpdateHealthProfileScreen extends StatefulWidget {
 
 class _UpdateHealthProfileScreenState extends State<UpdateHealthProfileScreen> {
   final UpdateHealthProfileController controller = Get.find();
-
   @override
   void initState() {
     super.initState();
@@ -73,7 +71,6 @@ class _UpdateHealthProfileScreenState extends State<UpdateHealthProfileScreen> {
                   onSelectedItemChanged: (int index) {
                     selectedInch = '$index${index == 1 ? ' inch' : ' inches'}';
                     controller.updateHeight(selectedFeet, selectedInch);
-                    // controller.checkIfDataChanged();
                   },
                   children: List.generate(
                     12,
@@ -95,25 +92,27 @@ class _UpdateHealthProfileScreenState extends State<UpdateHealthProfileScreen> {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: appbarOnlyTitleCenterBackgroundColorBlack(
-        "Health Profile Setup",
+        "Health Profile",
         isBackBtnShow: true,
         centerTitle: false,
       ),
       body: SafeArea(
-        child: SafeArea(
-          child: Stack(
-            children: [
-              FooterGifWidget(),
-              Obx(
-                () => controller.isLoading.value
-                    ? ShimmerEffectWithListView()
-                    : SingleChildScrollView(
-                        padding: EdgeInsets.all(16.sp),
+        child: Stack(
+          children: [
+            FooterGifWidget(),
+            Obx(
+              () => controller.isLoading.value
+                  ? ShimmerEffectWithListView()
+                  : SingleChildScrollView(
+                      padding: EdgeInsets.all(16.sp),
+                      child: Form(
+                        key: controller.formKey,
                         child: Column(
                           crossAxisAlignment: CrossAxisAlignment.start,
                           children: [
                             BlacktextField(
                               key: controller.genderTypeGlobalKey,
+                              validators: validateGender,
                               controller: controller.genderController,
                               title: 'Gender',
                               hintText:
@@ -135,7 +134,6 @@ class _UpdateHealthProfileScreenState extends State<UpdateHealthProfileScreen> {
                                   controller.genderController.text = selected
                                       .gender
                                       .toString();
-                                  // controller.checkIfDataChanged();
                                 }
                               },
                             ),
@@ -143,6 +141,7 @@ class _UpdateHealthProfileScreenState extends State<UpdateHealthProfileScreen> {
                             BlacktextField(
                               readonly: true,
                               isEnable: false,
+                              validators: validateDob,
                               title: "Date of Birth",
                               isAstricShow: false,
                               onTapTextField: () {
@@ -159,11 +158,11 @@ class _UpdateHealthProfileScreenState extends State<UpdateHealthProfileScreen> {
                               ),
                             ),
                             SizedBox(height: 20.h),
-
                             Row(
                               children: [
                                 Expanded(
                                   child: BlacktextField(
+                                    validators: validateWeight,
                                     controller: controller.weightController,
                                     textInputType:
                                         TextInputType.numberWithOptions(
@@ -174,25 +173,20 @@ class _UpdateHealthProfileScreenState extends State<UpdateHealthProfileScreen> {
                                         RegExp(r'^\d*\.?\d{0,2}'),
                                       ),
                                     ],
-                                    // // onChange: (value) =>
-                                    // // controller.checkIfDataChanged(),
-                                    // inputFormatter: [
-                                    //   FilteringTextInputFormatter.digitsOnly,
-                                    //   FilteringTextInputFormatter.digitsOnly,
-                                    // ],
                                     title: "Weight",
                                     hintText: 'Weight',
                                     isAstricShow: false,
                                   ),
                                 ),
                                 SizedBox(width: 20.w),
-                                Container(
+                                SizedBox(
                                   width: 126.w,
                                   child: BlacktextField(
                                     readonly: true,
                                     key: controller.unitTypeGlobalKey,
                                     isEnable: false,
                                     title: "Unit",
+                                    validators: validateWeightUnit,
                                     isAstricShow: false,
                                     suffixIconSow: true,
                                     suffixIcon: Icons.arrow_drop_down,
@@ -217,7 +211,6 @@ class _UpdateHealthProfileScreenState extends State<UpdateHealthProfileScreen> {
                               ],
                             ),
                             SizedBox(height: 20.h),
-
                             Obx(
                               () => TextFormField(
                                 controller: TextEditingController(
@@ -230,6 +223,7 @@ class _UpdateHealthProfileScreenState extends State<UpdateHealthProfileScreen> {
                                       : '',
                                 ),
                                 readOnly: true,
+                                validator: validateHeight,
                                 style: StyleUtility.ts14white400SoroFBF8FF
                                     .copyWith(
                                       fontSize: TextSizeUtility.textSize14.sp,
@@ -270,6 +264,16 @@ class _UpdateHealthProfileScreenState extends State<UpdateHealthProfileScreen> {
                                       color: ColorUtility.color686868,
                                     ),
                                   ),
+                                  errorBorder: OutlineInputBorder(
+                                    borderRadius: BorderRadius.circular(8.r),
+                                    borderSide: BorderSide(
+                                      width: 1,
+                                      color: ColorUtility.colorC80000,
+                                    ),
+                                  ),
+                                  errorStyle: StyleUtility
+                                      .soraRegularC80000extStyle
+                                      .copyWith(fontSize: 12.sp),
                                   focusedBorder: OutlineInputBorder(
                                     borderRadius: BorderRadius.circular(8.r),
                                     borderSide: BorderSide(
@@ -283,6 +287,7 @@ class _UpdateHealthProfileScreenState extends State<UpdateHealthProfileScreen> {
                             SizedBox(height: 20.h),
                             BlacktextField(
                               readonly: true,
+                              validators: validateProfession,
                               key: controller.professionTypeGlobalKey,
                               isEnable: false,
                               title: "Profession",
@@ -310,6 +315,7 @@ class _UpdateHealthProfileScreenState extends State<UpdateHealthProfileScreen> {
                             SizedBox(height: 20.h),
                             BlacktextField(
                               readonly: true,
+                              validators: validateFitnessLevel,
                               key: controller.fitnessLevelKey,
                               isEnable: false,
                               title: "Fitness Level",
@@ -338,6 +344,7 @@ class _UpdateHealthProfileScreenState extends State<UpdateHealthProfileScreen> {
                             SizedBox(height: 20.h),
                             BlacktextField(
                               readonly: true,
+                              validators: validateFitnessGoal,
                               key: controller.fitnessGoalKey,
                               isEnable: false,
                               title: "Fitness Goal",
@@ -371,32 +378,8 @@ class _UpdateHealthProfileScreenState extends State<UpdateHealthProfileScreen> {
                                 buttonText: "Submit",
                                 height: 44.h,
                                 onTap: () async {
-                                  if (controller
-                                          .genderController
-                                          .text
-                                          .isEmpty &&
-                                      controller
-                                          .weightController
-                                          .text
-                                          .isEmpty &&
-                                      controller.unitController.text.isEmpty &&
-                                      controller.dobController.text.isEmpty &&
-                                      controller.selectedHeight.value.isEmpty &&
-                                      controller
-                                          .professionController
-                                          .text
-                                          .isEmpty &&
-                                      controller
-                                          .fitnessLevelController
-                                          .text
-                                          .isEmpty &&
-                                      controller
-                                          .fitnessGoalControler
-                                          .text
-                                          .isEmpty) {
-                                    AppNotifier.showErrorSnackBar(
-                                      message: "Please fill the data.",
-                                    );
+                                  if (!controller.formKey.currentState!
+                                      .validate()) {
                                     return;
                                   } else {
                                     await controller.sendAllData();
@@ -410,9 +393,9 @@ class _UpdateHealthProfileScreenState extends State<UpdateHealthProfileScreen> {
                           ],
                         ),
                       ),
-              ),
-            ],
-          ),
+                    ),
+            ),
+          ],
         ),
       ),
     );

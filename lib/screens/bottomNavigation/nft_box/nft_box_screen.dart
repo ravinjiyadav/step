@@ -27,18 +27,18 @@ class _NftBoxScreenState extends State<NftBoxScreen> {
   void initState() {
     super.initState();
     controller.setData();
-    controller.amountController.addListener(() {
-      String text = controller.amountController.text;
-
-      if (text.isEmpty) return;
-
-      if (!text.startsWith('\$')) {
-        controller.amountController.text = '\$${text.replaceAll('\$', '')}';
-        controller.amountController.selection = TextSelection.fromPosition(
-          TextPosition(offset: controller.amountController.text.length),
-        );
-      }
-    });
+    // controller.amountController.addListener(() {
+    //   String text = controller.amountController.text;
+    //
+    //   if (text.isEmpty) return;
+    //
+    //   if (!text.startsWith('\$')) {
+    //     controller.amountController.text = '\$${text.replaceAll('\$', '')}';
+    //     controller.amountController.selection = TextSelection.fromPosition(
+    //       TextPosition(offset: controller.amountController.text.length),
+    //     );
+    //   }
+    // });
   }
 
   @override
@@ -127,7 +127,7 @@ class _NftBoxScreenState extends State<NftBoxScreen> {
                                                         // Push text slightly right
                                                         border:
                                                             InputBorder.none,
-                                                        hintText: "\$100",
+                                                        hintText: "100",
                                                         hintStyle: TextStyle(
                                                             color:
                                                                 Colors.white54),
@@ -180,7 +180,7 @@ class _NftBoxScreenState extends State<NftBoxScreen> {
                                               MainAxisAlignment.spaceAround,
                                           children: [
                                             SelectPurchaseNft(
-                                              text: "\$500",
+                                              text: "500",
                                               onTap: () {
                                                 controller.textFieldEnable
                                                     .value = false;
@@ -189,7 +189,7 @@ class _NftBoxScreenState extends State<NftBoxScreen> {
                                               },
                                             ),
                                             SelectPurchaseNft(
-                                              text: "\$1000",
+                                              text: "1000",
                                               onTap: () {
                                                 controller.textFieldEnable
                                                     .value = false;
@@ -198,7 +198,7 @@ class _NftBoxScreenState extends State<NftBoxScreen> {
                                               },
                                             ),
                                             SelectPurchaseNft(
-                                              text: "\$10000",
+                                              text: "10000",
                                               onTap: () {
                                                 controller.textFieldEnable
                                                     .value = false;
@@ -252,7 +252,7 @@ class _NftBoxScreenState extends State<NftBoxScreen> {
                                         height: 6.h,
                                       ),
                                       Text(
-                                        "\$${controller.boxValue.value.nftBoxValue ?? ""}",
+                                        "${controller.boxValue.value.nftBoxValue ?? ""}",
                                         style: StyleUtility
                                             .soraBoldFFFFFTextStyle
                                             .copyWith(fontSize: 18.sp),

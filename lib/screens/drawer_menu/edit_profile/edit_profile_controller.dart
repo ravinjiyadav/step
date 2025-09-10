@@ -5,6 +5,7 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:path/path.dart';
 import 'package:step_app/logger/app_logger.dart';
+import 'package:step_app/models/country_state_city_model.dart';
 import 'package:step_app/models/user_profile_model.dart';
 import 'package:step_app/networking/api_service.dart';
 import 'package:step_app/routes/app_routes.dart';
@@ -28,6 +29,10 @@ class EditProfileController extends GetxController {
     getUserProfileDataApi();
   }
 
+  // final CountryStateCityController countryStateCityController = Get.find();
+  final GlobalKey<FormState> formKey = GlobalKey();
+  final GlobalKey<FormState> profileSetUpformKey = GlobalKey();
+
   Rx<UserProfileModel> userProfileData = UserProfileModel().obs;
 
   RxBool isLoadingPage = false.obs;
@@ -37,7 +42,8 @@ class EditProfileController extends GetxController {
 
     final UserController userController = Get.find();
     final Map res = await ApiService.getUserProfileforstepmint(
-        userController.userData.value.userId);
+      userController.userData.value.userId,
+    );
 
     UserProfileModel userProfileData = UserProfileModel();
 
@@ -64,6 +70,15 @@ class EditProfileController extends GetxController {
     countryName.text = userProfileData.value.countryName;
     mobileNumber.text = userProfileData.value.mobileNumber;
     countryCode.value = userProfileData.value.countryCode;
+    countryController.text = userProfileData.value.country;
+    stateController.text = userProfileData.value.stateName;
+    cityController.text = userProfileData.value.cityName;
+    countryEmoji.value = userProfileData.value.emoji;
+
+    selectCountryId.value = userProfileData.value.countryId;
+    selectStateId.value = userProfileData.value.stateId;
+    selectCityId.value = userProfileData.value.cityId;
+
     print("Initialized country code: ${countryCode.value}");
 
     if (countryCode.value == "") {
@@ -80,7 +95,7 @@ class EditProfileController extends GetxController {
   TextEditingController countryName = TextEditingController();
   TextEditingController mobileNumber = TextEditingController();
   TextEditingController referredBy = TextEditingController();
-  TextEditingController walletAddressField= TextEditingController();
+  TextEditingController walletAddressField = TextEditingController();
 
   TextEditingController bioController = TextEditingController();
 
@@ -90,8 +105,8 @@ class EditProfileController extends GetxController {
   Future<void> profilePictureOnClick() async {
     final ImagePickerController imagepickerController = Get.find();
 
-    String selectImagePathString =
-        await imagepickerController.getImageFromImagePicker(true, isLoading);
+    String selectImagePathString = await imagepickerController
+        .getImageFromImagePicker(true, isLoading);
 
     if (selectImagePathString != '') {
       selectImagePath.value = selectImagePathString;
@@ -112,9 +127,10 @@ class EditProfileController extends GetxController {
           lookupMimeType(selectImagePath.value) ?? 'image/jpeg'; // 'image/jpeg'
       List mediaType = mimeType.split('/');
       multipartFileProfilePic = await dio.MultipartFile.fromFile(
-          selectImagePath.value,
-          filename: basename(selectImagePath.value),
-          contentType: MediaType(mediaType[0], mediaType[1]));
+        selectImagePath.value,
+        filename: basename(selectImagePath.value),
+        contentType: MediaType(mediaType[0], mediaType[1]),
+      );
     }
 
     isProfileLoading.value = true;
@@ -124,19 +140,20 @@ class EditProfileController extends GetxController {
       "user_id": userController.userData.value.userId,
       "first_name": firstNameController.text.trim(),
       "last_name": lastNameController.text.trim(),
-      // "bio": bioController.text.trim(),
       "profile_pic": multipartFileProfilePic ?? "",
       "old_profile_pic": userProfileData.value.profilePicName,
+      "city_id": selectCityId.value,
       "whichquerytorun": emailController.text == userProfileData.value.email
           ? "updateuser_without_email"
-          : "updateuser_with_email"
+          : "updateuser_with_email",
     };
 
     AppLogger.logD('raw data--->$rawData');
     // printDebugCustom(
     // 'raw data multipartFileProfilePic?.filename--->${multipartFileProfilePic?}');
     AppLogger.logD(
-        'raw data multipartFileProfilePic?.filename--->${multipartFileProfilePic?.filename}');
+      'raw data multipartFileProfilePic?.filename--->${multipartFileProfilePic?.filename}',
+    );
 
     final Map res = await ApiService.updateUserProfileforstepmint(rawData);
 
@@ -145,7 +162,6 @@ class EditProfileController extends GetxController {
       AppNotifier.showSuccessSnackBar(message: res["msg"]);
 
       Preference.setFName(firstNameController.text);
-
 
       // await refreshPage();
 
@@ -179,9 +195,7 @@ class EditProfileController extends GetxController {
     if (!emailFormKey.currentState!.validate()) return;
     getOtpLoading.value = true;
 
-    final Map<String, dynamic> rawData = {
-      "email": emailController.text.trim(),
-    };
+    final Map<String, dynamic> rawData = {"email": emailController.text.trim()};
 
     final Map res = await ApiService.sendEmailOtp(rawData);
 
@@ -201,6 +215,121 @@ class EditProfileController extends GetxController {
     getOtpLoading.value = false;
   }
 
+  RxString countryEmoji = ''.obs;
+
+  final GlobalKey countryGlobalKey = GlobalKey();
+  final GlobalKey stateGlobalKey = GlobalKey();
+  final GlobalKey cityGlobalKey = GlobalKey();
+
+  final TextEditingController countryController = TextEditingController();
+  final TextEditingController stateController = TextEditingController();
+  final TextEditingController cityController = TextEditingController();
+
+  RxList<CountryModelDataList> countryList = <CountryModelDataList>[].obs;
+  RxList<CountryModelDataList> stateList = <CountryModelDataList>[].obs;
+  RxList<CountryModelDataList> cityList = <CountryModelDataList>[].obs;
+
+  RxInt selectCityId = 0.obs;
+  RxInt selectCountryId = 0.obs;
+  RxInt selectStateId = 0.obs;
+
+  RxList<CountryModelDataList> filteredCountryList =
+      <CountryModelDataList>[].obs;
+  RxList<CountryModelDataList> filteredStateList = <CountryModelDataList>[].obs;
+  RxList<CountryModelDataList> filteredCityList = <CountryModelDataList>[].obs;
+
+  void filterCountries(String countryName) {
+    final country = countryName.trim().toLowerCase();
+    filteredCountryList.assignAll(
+      countryList
+          .where((c) => c.name?.toLowerCase().contains(country) ?? false)
+          .toList(),
+    );
+    AppLogger.logD(
+      "Filtered country names: ${filteredCountryList.map((e) => e.name).toList()}",
+    );
+  }
+
+  void filterState(String stateName) {
+    final state = stateName.trim().toLowerCase();
+    filteredStateList.assignAll(
+      stateList
+          .where((c) => c.name?.toLowerCase().contains(state) ?? false)
+          .toList(),
+    );
+    AppLogger.logD(
+      "Filtered country names: ${filteredStateList.map((e) => e.name).toList()}",
+    );
+  }
+
+  void filterCity(String cityName) {
+    final city = cityName.trim().toLowerCase();
+    filteredCityList.assignAll(
+      cityList
+          .where((c) => c.name?.toLowerCase().contains(city) ?? false)
+          .toList(),
+    );
+    AppLogger.logD(
+      "Filtered country names: ${filteredCityList.map((e) => e.name).toList()}",
+    );
+  }
+
+  Future<void> getUserCountryList() async {
+    final Map res = await ApiService.getUserCountryList();
+
+    List<CountryModelDataList> countryList = <CountryModelDataList>[];
+
+    if (res["success"]) {
+      final List data = res["data"] ?? [];
+
+      for (Map d in data) {
+        countryList.add(CountryModelDataList.fromJson(d));
+      }
+    }
+
+    this.countryList.assignAll(countryList);
+    // countryList.assignAll(countryList);
+    filteredCountryList.assignAll(countryList); // initialize filtered list
+  }
+
+  Future<void> getStateListApi(id) async {
+    try {
+      final Map res = await ApiService.getuserStateList(id);
+
+      List<CountryModelDataList> stateList = <CountryModelDataList>[];
+
+      if (res["success"]) {
+        final List data = res["data"] ?? [];
+
+        for (Map d in data) {
+          stateList.add(CountryModelDataList.fromJson(d));
+        }
+      }
+
+      this.stateList.assignAll(stateList);
+      filteredStateList.assignAll(stateList); // initialize filtered list
+    } catch (e) {
+      AppLogger.logD("e $e");
+    } finally {}
+  }
+
+  Future<void> getCityListApi(id) async {
+    final Map res = await ApiService.getCityList(id);
+
+    List<CountryModelDataList> cityList = <CountryModelDataList>[];
+
+    if (res["success"]) {
+      final List data = res["data"] ?? [];
+
+      for (Map d in data) {
+        cityList.add(CountryModelDataList.fromJson(d));
+      }
+    }
+
+    this.cityList.assignAll(cityList);
+    filteredCityList.assignAll(cityList); // initialize filtered list
+  }
+
   Future<void> getOtpPhoneNoBtnClick() async {
     await removeFocusTwo();
 
@@ -211,7 +340,7 @@ class EditProfileController extends GetxController {
 
       final Map<String, dynamic> rawData = {
         "phone": mobileNumber.text,
-        "countryCode": countryCode.value
+        "countryCode": countryCode.value,
       };
       print("Raww  dataa $rawData");
 

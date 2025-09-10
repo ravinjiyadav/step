@@ -125,9 +125,7 @@ class _CommunityRewardScreenState extends State<CommunityRewardScreen> {
                                   Obx(
                                     () => communityRewardCommonContainerlist(
                                       "Team Purchase :",
-                                      deviceTypeIsIos()
-                                          ? controller.teamPurchase.value
-                                          : "\$${controller.teamPurchase.value}",
+                                      controller.teamPurchase.value,
                                     ),
                                   ),
                                   SizedBox(
@@ -136,9 +134,7 @@ class _CommunityRewardScreenState extends State<CommunityRewardScreen> {
                                   Obx(
                                     () => communityRewardCommonContainerlist(
                                       "Total Income : ",
-                                      deviceTypeIsIos()
-                                          ? "${controller.teamIncome.value}"
-                                          : "\$${controller.teamIncome.value}",
+                                       controller.teamIncome.value,
                                     ),
                                   ),
                                   Obx(
@@ -477,7 +473,7 @@ Widget teamList(List<MatchingBonusTeamModel> dataList) {
                             fontSize: TextSizeUtility.textSize12.sp),
                       ),
                       Text(
-                        "\$${data.userPurchase}",
+                        data.userPurchase,
                         style: StyleUtility.soraRegular2F3034TextStyle.copyWith(
                             // color: ColorUtility.colorFBF8FF,
                             color: ColorUtility.color20BF55,
@@ -653,10 +649,7 @@ Widget nodes(List<MatchingBonusNodeModel> dataList) {
                                             fontSize:
                                                 TextSizeUtility.textSize12.sp),
                                   ),
-                                  Text(
-                                    deviceTypeIsIos()
-                                        ? "${data.totalBusiness}"
-                                        : "\$${data.totalBusiness}",
+                                  Text("${data.totalBusiness}",
                                     style: StyleUtility
                                         .soraRegular2F3034TextStyle
                                         .copyWith(
@@ -681,9 +674,7 @@ Widget nodes(List<MatchingBonusNodeModel> dataList) {
                                                 TextSizeUtility.textSize12.sp),
                                   ),
                                   Text(
-                                    deviceTypeIsIos()
-                                        ? "${data.remainingBalance}"
-                                        : "\$${data.remainingBalance}",
+                                    "${data.remainingBalance}",
                                     style: StyleUtility
                                         .soraRegular2F3034TextStyle
                                         .copyWith(
@@ -847,9 +838,7 @@ Widget bonusHistory(List<MatchingBonusHistoryModel> dataList) {
                             fontSize: TextSizeUtility.textSize12.sp),
                       ),
                       Text(
-                        deviceTypeIsIos()
-                            ? "${data.usdAmount}~${data.amount}MNT"
-                            : "\$${data.usdAmount}~${data.amount}MNT",
+                         "${data.usdAmount}~${data.amount}MNT",
                         style: StyleUtility.soraRegular2F3034TextStyle.copyWith(
                             color: ColorUtility.color20BF55,
                             fontSize: TextSizeUtility.textSize14.sp),

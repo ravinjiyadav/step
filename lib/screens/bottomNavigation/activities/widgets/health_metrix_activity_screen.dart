@@ -1,4 +1,3 @@
-import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
@@ -33,7 +32,7 @@ class HealthMetrixActivityScreen extends StatelessWidget {
             ),
             SizedBox(height: 20.h),
             Text(
-              "Activate your Health Matrix for personalized insights to update your health profile now!",
+              'Activate your Health Matrix for personalized insights by updating your health profile!',
               textAlign: TextAlign.center,
               style: StyleUtility.soraNormalFFFFFTextStyle.copyWith(
                 fontSize: 14.sp,
@@ -53,7 +52,7 @@ class HealthMetrixActivityScreen extends StatelessWidget {
                 ),
                 child: Center(
                   child: Text(
-                    "Click here",
+                    "Update Now",
                     textAlign: TextAlign.center,
                     style: StyleUtility.soraNormalFFFFFTextStyle.copyWith(
                       fontSize: 14.sp,
@@ -80,6 +79,13 @@ class HealthMetrixActivityScreen extends StatelessWidget {
               value: data.bmi?.value.toString() ?? '',
               textUnit: data.bmi?.category ?? '',
               isActive: true,
+              isActiveColor: (data.bmi?.category == 'Underweight')
+                  ? ColorUtility.colorFCE400
+                  : (data.bmi?.category == 'Normal')
+                  ? ColorUtility.color1C8137
+                  : (data.bmi?.category ?? '') == 'Overweight'
+                  ? Colors.orangeAccent
+                  : ColorUtility.colorBC2020,
             ),
           ),
           SizedBox(height: 20.h),
@@ -108,7 +114,6 @@ class HealthMetrixActivityScreen extends StatelessWidget {
             isActive: false,
           ),
           SizedBox(height: 20.h),
-
           HealthMetrixCommonContainer(
             image: ImageUtility.targetIcon,
             title: data.goal?.title ?? '',
@@ -128,7 +133,7 @@ class HealthMetrixCommonContainer extends StatelessWidget {
   final String value;
   final String textUnit;
   final bool isActive;
-
+  final Color? isActiveColor;
   const HealthMetrixCommonContainer({
     super.key,
     required this.image,
@@ -136,6 +141,7 @@ class HealthMetrixCommonContainer extends StatelessWidget {
     required this.value,
     required this.textUnit,
     required this.isActive,
+    this.isActiveColor,
   });
 
   @override
@@ -184,7 +190,7 @@ class HealthMetrixCommonContainer extends StatelessWidget {
                         textUnit,
                         style: StyleUtility.soraRegularFFFFFTextStyle.copyWith(
                           fontSize: 14.sp,
-                          color: ColorUtility.color56E3FF,
+                          color: isActiveColor ?? ColorUtility.color56E3FF,
                         ),
                       ),
                     ],

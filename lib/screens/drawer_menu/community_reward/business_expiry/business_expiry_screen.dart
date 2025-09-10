@@ -60,7 +60,7 @@ class _BusinessExpiryScreenState extends State<BusinessExpiryScreen> {
                             .copyWith(fontSize: 14.sp),
                       ),
                       Text(
-                        "\$${matchingBonusNodeModel.totalBusiness}",
+                        "${matchingBonusNodeModel.totalBusiness}",
                         style: StyleUtility.soraRegularFFFFFTextStyle
                             .copyWith(fontSize: 14.sp),
                       ),
@@ -78,7 +78,7 @@ class _BusinessExpiryScreenState extends State<BusinessExpiryScreen> {
                             .copyWith(fontSize: 14.sp),
                       ),
                       Text(
-                        "\$${matchingBonusNodeModel.remainingBalance}",
+                        "${matchingBonusNodeModel.remainingBalance}",
                         style: StyleUtility.soraRegularFFFFFTextStyle
                             .copyWith(fontSize: 14.sp),
                       ),
