@@ -186,47 +186,47 @@ class NftBoxSubscriptionPage extends StatelessWidget {
                         ),
                       )
                     : SizedBox(),
-                deviceTypeIsIos()
-                    ? Padding(
-                        padding: EdgeInsets.only(
-                          left: 5.w,
-                          right: 5.w,
-                          top: 10.h,
-                        ),
-                        child: RichText(
-                          textAlign: TextAlign.center,
-                          text: TextSpan(
-                            text:
-                                'To purchase any subscription package, simply visit',
-                            style: StyleUtility.ts16white400SoroFBF8FF.copyWith(
-                              fontSize: 16.sp,
-                            ),
-                            children: <TextSpan>[
-                              TextSpan(
-                                text: ' Stepmint.io ',
-                                style: StyleUtility.ts16white400SoroFBF8FF
-                                    .copyWith(
-                                      color: ColorUtility.color5C65E1,
-                                      fontSize: 16.sp,
-                                    ),
-                                recognizer: TapGestureRecognizer()
-                                  ..onTap = () async {
-                                    AppLogger.logD("Tapped");
-                                    await Clipboard.setData(
-                                      ClipboardData(text: "StepMint.io"),
-                                    );
-                                    // AppNotifier.showSuccessSnackBar(
-                                    //     message: "Copied StepMint.io");
-                                    AppNotifier.showSuccessSnackBar(
-                                      message: AppStrings.toastCopiedStepMintIo,
-                                    );
-                                  },
-                              ),
-                            ],
-                          ),
-                        ),
-                      )
-                    : const SizedBox(),
+              //   deviceTypeIsIos()
+              //       ? Padding(
+              //           padding: EdgeInsets.only(
+              //             left: 5.w,
+              //             right: 5.w,
+              //             top: 10.h,
+              //           ),
+              //           child: RichText(
+              //             textAlign: TextAlign.center,
+              //             text: TextSpan(
+              //               text:
+              //                   'To purchase any subscription package, simply visit',
+              //               style: StyleUtility.ts16white400SoroFBF8FF.copyWith(
+              //                 fontSize: 16.sp,
+              //               ),
+              //               children: <TextSpan>[
+              //                 TextSpan(
+              //                   text: ' Stepmint.io ',
+              //                   style: StyleUtility.ts16white400SoroFBF8FF
+              //                       .copyWith(
+              //                         color: ColorUtility.color5C65E1,
+              //                         fontSize: 16.sp,
+              //                       ),
+              //                   recognizer: TapGestureRecognizer()
+              //                     ..onTap = () async {
+              //                       AppLogger.logD("Tapped");
+              //                       await Clipboard.setData(
+              //                         ClipboardData(text: "StepMint.io"),
+              //                       );
+              //                       // AppNotifier.showSuccessSnackBar(
+              //                       //     message: "Copied StepMint.io");
+              //                       AppNotifier.showSuccessSnackBar(
+              //                         message: AppStrings.toastCopiedStepMintIo,
+              //                       );
+              //                     },
+              //                 ),
+              //               ],
+              //             ),
+              //           ),
+              //         )
+              //       : const SizedBox(),
               ],
             ),
           ),
