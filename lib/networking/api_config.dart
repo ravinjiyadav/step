@@ -20,7 +20,7 @@ class ApiConfig {
   // static final String _metamaskDAppBaseUrlDev = "https://metamask.app.link/dapp/stepsmints.espsofttechnologies.com/stepmint";
 
   static final String _metamaskDAppBaseUrlDev =
-      "$metaMaskDAppUrl/stepsmints.espsofttechnologies.com/stepmint";
+      "$metaMaskDAppUrl/stepsmints.espsofttechnologies.com";
 
 //  -------========------------- Start SERVER-2 ----For Publish  Live Urls------------------ New docker ------------------ API URL
 //
