@@ -59,71 +59,75 @@ class _StepRewardHistoryScreenState extends State<StepRewardHistoryScreen>
     return Scaffold(
       appBar: appbarOnlyTitleCenter("Step Reward History",
           centerTitle: false, isBackBtnShow: true),
-      body: Padding(
-          padding:  EdgeInsets.symmetric(horizontal: 16.w),
-          child: Obx(
-            () => controller.isLoading.value
-                ? circleProgressIndCustom()
-                : controller.stepRewardHistoryList.isEmpty
-                    ? NftBoxRewardHistory()
-                    : Column(
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        children: [
-                          SizedBox(height: 16.h),
-
-                          AnimatedBuilder(
-                            animation: _tabController.animation!,
-                            builder: (context, _) {
-                              int selectedIndex = _tabController.index;
-                              return TabBar(
-                                controller: _tabController,
-                                dividerColor: Colors.transparent,
-                                indicator: GradientTabIndicator(
-                                    gradient: gradient, indicatorHeight: 1),
-                                indicatorWeight: 0.2,
-                                labelPadding:
-                                    EdgeInsets.symmetric(horizontal: 6),
-                                indicatorSize: TabBarIndicatorSize.tab,
-                                labelColor: Colors.transparent,
-                                unselectedLabelColor: Colors.transparent,
-                                tabs: [
-                                  // Tab(
-                                  //     child: gradientText(
-                                  //         "Subscription", selectedIndex == 0)),
-                                  // Tab(
-                                  //     child: gradientText(
-                                  //         "NFT Box", selectedIndex == 1)),
-
-
-                                  Tab(
-                                      child: gradientText(
-                                          "NFT Box", selectedIndex == 0)),
-
-                                  Tab(
-                                      child: gradientText(
-                                          "Subscription", selectedIndex == 1)),
-
-                                ],
-                              );
-                            },
-                          ),
-                          SizedBox(height: 20.h),
-                          Expanded(
-                            child: TabBarView(
-                              controller: _tabController,
-                              children: [
-
-                                NftBoxRewardHistory(),
-                                StepRewardListWidget(
-                                  controller: controller,
-                                )
-
-                              ],
+      body: SafeArea(
+        child: Padding(
+            padding:  EdgeInsets.symmetric(horizontal: 16.w),
+            child: Obx(
+              () => controller.isLoading.value
+                  ? circleProgressIndCustom()
+                  : controller.stepRewardHistoryList.isEmpty
+                      ? NftBoxRewardHistory()
+                      : Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            SizedBox(height: 16.h),
+        
+                            AnimatedBuilder(
+                              animation: _tabController.animation!,
+                              builder: (context, _) {
+                                int selectedIndex = _tabController.index;
+                                return TabBar(
+                                  controller: _tabController,
+                                  dividerColor: Colors.transparent,
+                                  indicator: GradientTabIndicator(
+                                      gradient: gradient, indicatorHeight: 1),
+                                  indicatorWeight: 0.2,
+                                  labelPadding:
+                                      EdgeInsets.symmetric(horizontal: 6),
+                                  indicatorSize: TabBarIndicatorSize.tab,
+                                  labelColor: Colors.transparent,
+                                  unselectedLabelColor: Colors.transparent,
+                                  tabs: [
+                                    // Tab(
+                                    //     child: gradientText(
+                                    //         "Subscription", selectedIndex == 0)),
+                                    // Tab(
+                                    //     child: gradientText(
+                                    //         "NFT Box", selectedIndex == 1)),
+        
+        
+                                    Tab(
+                                        child: gradientText(
+                                            "NFT Box", selectedIndex == 0)),
+        
+                                    Tab(
+                                        child: gradientText(
+                                          //  "Subscription",
+                                            "Shoe NFT",
+                                            selectedIndex == 1)),
+        
+                                  ],
+                                );
+                              },
                             ),
-                          ),
-                        ],
-                      ),
-          )),
+                            SizedBox(height: 20.h),
+                            Expanded(
+                              child: TabBarView(
+                                controller: _tabController,
+                                children: [
+        
+                                  NftBoxRewardHistory(),
+                                  StepRewardListWidget(
+                                    controller: controller,
+                                  )
+        
+                                ],
+                              ),
+                            ),
+                          ],
+                        ),
+            )),
+      ),
     );
   }
 

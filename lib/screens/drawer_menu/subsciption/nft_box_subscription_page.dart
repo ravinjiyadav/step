@@ -68,7 +68,8 @@ class NftBoxSubscriptionPage extends StatelessWidget {
                   mainAxisAlignment: MainAxisAlignment.spaceBetween,
                   children: [
                     Text(
-                      "Total Subscription",
+                     // "Total Subscription",
+                      "Total Alliance",
                       style: StyleUtility.soraRegularDBDBDBTextStyle.copyWith(
                         fontSize: 12.sp,
                         color: ColorUtility.colorD3D3AF,
@@ -175,7 +176,7 @@ class NftBoxSubscriptionPage extends StatelessWidget {
                                       onTap: () {
                                         Routes.nftboxHistoryScreen();
                                       },
-                                      buttonText: "View Subscription History",
+                                      buttonText: "View History",
                                     ),
                                     SizedBox(height: 8.h),
                                   ],
