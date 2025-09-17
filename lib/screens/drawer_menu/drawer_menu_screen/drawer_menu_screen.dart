@@ -59,7 +59,7 @@ class _DrawerMenuScreenState extends State<DrawerMenuScreen> {
                       ),
                       key: Key('1'),
                       title: Text(
-                        "My Earnings",
+                        "My Rewards",
                         style: StyleUtility.soraRegular2F3034TextStyle.copyWith(
                           fontSize: TextSizeUtility.textSize16.sp,
                           color: ColorUtility.whiteColor,

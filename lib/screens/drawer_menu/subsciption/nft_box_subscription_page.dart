@@ -50,10 +50,16 @@ class NftBoxSubscriptionPage extends StatelessWidget {
                 Row(
                   mainAxisAlignment: MainAxisAlignment.spaceBetween,
                   children: [
-                    Text(
-                      "NFT Box",
-                      style: StyleUtility.soraSemiBoldFBF8FFTextStyle.copyWith(
-                        fontSize: 22.sp,
+                    InkWell(
+            onTap :(){
+
+            //  AppLogger.logD("${Navigator.maybePop(context)}");
+            },
+                      child: Text(
+                        "NFT Box",
+                        style: StyleUtility.soraSemiBoldFBF8FFTextStyle.copyWith(
+                          fontSize: 22.sp,
+                        ),
                       ),
                     ),
                     Text(
