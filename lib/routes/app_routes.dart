@@ -257,13 +257,13 @@ class Routes {
       binding: StepRewardHistoryBindings(),
       showCupertinoParallax: true,
     ),
-    GetPage(
-      name: RouteName.faqScreen,
-      page: () => FaqScreen(),
-      popGesture: true,
-      binding: FaqBinding(),
-      showCupertinoParallax: true,
-    ),
+    // GetPage(
+    //   name: RouteName.faqScreen,
+    //   page: () => FaqScreen(),
+    //   popGesture: true,
+    //   binding: FaqBinding(),
+    //   showCupertinoParallax: true,
+    // ),
     GetPage(
       name: RouteName.subscription,
       page: () => SubscriptionPage(),
@@ -594,9 +594,9 @@ class Routes {
     return await Get.toNamed(RouteName.leaderBoardScreen);
   }
 
-  static Future<void> faqScreen() async {
-    return await Get.toNamed(RouteName.faqScreen);
-  }
+  // static Future<void> faqScreen() async {
+  //   return await Get.toNamed(RouteName.faqScreen);
+  // }
 
   static Future<void> withdrawScreen(WalletWithdrawalType type) async {
     return await Get.toNamed(RouteName.withdrawScreen, arguments: type);

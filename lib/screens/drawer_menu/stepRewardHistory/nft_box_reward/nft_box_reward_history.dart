@@ -179,7 +179,7 @@ class _NftBoxRewardHistoryState extends State<NftBoxRewardHistory> {
                               crossAxisAlignment: CrossAxisAlignment.start,
                               children: [
                                 Text(
-                                  "MNT Price",
+                                  "MNT Value",
                                   style: StyleUtility.soraRegular999999TextStyle
                                       .copyWith(
                                       fontSize: TextSizeUtility.textSize12.sp),

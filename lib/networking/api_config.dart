@@ -2,7 +2,7 @@ enum Environment { dev, live }
 
 class ApiConfig {
   static const Environment currentEnvironment =
-      Environment.live; // Change to 'live' for production
+      Environment.dev; // Change to 'live' for production
 
   // -------========------------- Start SERVER-1 ----For Testing New docker Dev urls ------------------ API URL
 

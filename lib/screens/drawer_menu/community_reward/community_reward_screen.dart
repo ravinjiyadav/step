@@ -124,7 +124,7 @@ class _CommunityRewardScreenState extends State<CommunityRewardScreen> {
                                   ),
                                   Obx(
                                     () => communityRewardCommonContainerlist(
-                                      "Team Purchase :",
+                                      "MNT Acquired by Team :",
                                       controller.teamPurchase.value,
                                     ),
                                   ),
@@ -133,7 +133,7 @@ class _CommunityRewardScreenState extends State<CommunityRewardScreen> {
                                   ),
                                   Obx(
                                     () => communityRewardCommonContainerlist(
-                                      "Total Income : ",
+                                      "Total MNT Collected : ",
                                        controller.teamIncome.value,
                                     ),
                                   ),
@@ -467,7 +467,7 @@ Widget teamList(List<MatchingBonusTeamModel> dataList) {
                     mainAxisAlignment: MainAxisAlignment.spaceBetween,
                     children: [
                       Text(
-                        "Purchase Amount",
+                        "Acquired NFT Plan",
                         style: StyleUtility.soraRegular2F3034TextStyle.copyWith(
                             color: ColorUtility.color999999,
                             fontSize: TextSizeUtility.textSize12.sp),
@@ -665,7 +665,7 @@ Widget nodes(List<MatchingBonusNodeModel> dataList) {
                                 crossAxisAlignment: CrossAxisAlignment.end,
                                 children: [
                                   Text(
-                                    "Remaining Amount",
+                                    "Remaining Value",
                                     style: StyleUtility
                                         .soraRegular2F3034TextStyle
                                         .copyWith(
@@ -832,7 +832,7 @@ Widget bonusHistory(List<MatchingBonusHistoryModel> dataList) {
                     mainAxisAlignment: MainAxisAlignment.spaceBetween,
                     children: [
                       Text(
-                        "Amount",
+                        "MNT Acquired",
                         style: StyleUtility.soraRegular2F3034TextStyle.copyWith(
                             color: ColorUtility.color999999,
                             fontSize: TextSizeUtility.textSize12.sp),

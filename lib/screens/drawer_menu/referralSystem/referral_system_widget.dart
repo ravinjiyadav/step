@@ -58,12 +58,16 @@ Widget rowGradientContainer() {
               style: StyleUtility.soraRegularFBF8FFTextStyle
                   .copyWith(fontSize: 14.sp)),
           SizedBox(width: 40.w),
-          Text("They Purchase\nPlan",
+          Text(
+            "They Acquire \nNFT Plan",
+            // "They Purchase\nPlan",
               textAlign: TextAlign.center,
               style: StyleUtility.soraRegularFBF8FFTextStyle
                   .copyWith(fontSize: 14.sp)),
-          SizedBox(width: 40.w),
-          Text("You Start\nEarning",
+          SizedBox(width: 20.w),
+          Text(
+            "You start\nacquiring MNT\nReward",
+            // "You Start\nEarning",
               textAlign: TextAlign.center,
               style: StyleUtility.soraRegularFBF8FFTextStyle
                   .copyWith(fontSize: 14.sp)),
@@ -243,7 +247,8 @@ Widget detailsContainerReferral(ReferralSystemController controller) {
               children: [
                 Expanded(
                     child: Text(
-                  "Total Income",
+                  // "Total Income",
+                  "Total MNT Collected",
                   style: StyleUtility.headerTextStyle.copyWith(
                       fontSize: TextSizeUtility.textSize14.sp,
                       color: ColorUtility.colorD0D0D0),
@@ -626,7 +631,8 @@ Widget tabViewReferralUserWidget(List<ReferralUserModel> dataList) {
                         crossAxisAlignment: CrossAxisAlignment.end,
                         children: [
                           Text(
-                            "Package Amount",
+                            // "Package Amount",
+                            "Acquired NFT Plan",
                             style: StyleUtility.soraRegular2F3034TextStyle
                                 .copyWith(
                                     color: ColorUtility.color999999,

@@ -200,7 +200,7 @@ class StepReferralWidget extends StatelessWidget {
                       crossAxisAlignment: CrossAxisAlignment.end,
                       children: [
                         Text(
-                          "Amount",
+                          "MNT",
                           style: StyleUtility.soraRegular999999TextStyle
                               .copyWith(fontSize: TextSizeUtility.textSize10.sp),
                         ),
@@ -208,7 +208,7 @@ class StepReferralWidget extends StatelessWidget {
                           height: 7.h,
                         ),
                         Text(
-                          "${data.usdAmount} MNT",
+                          "${data.usdAmount} ",
                           style: StyleUtility.soraRegular2F3034TextStyle.copyWith(
                               color: data.status?.toLowerCase() == "approved"
                                   ? ColorUtility.color20CA3B
@@ -354,7 +354,7 @@ class StepReferralWidget extends StatelessWidget {
                       crossAxisAlignment: CrossAxisAlignment.end,
                       children: [
                         Text(
-                          "Amount",
+                          "MNT",
                           style: StyleUtility.soraRegular999999TextStyle
                               .copyWith(fontSize: TextSizeUtility.textSize10.sp),
                         ),
@@ -362,7 +362,7 @@ class StepReferralWidget extends StatelessWidget {
                           height: 7.h,
                         ),
                         Text(
-                          "${data.usdAmount} MNT",
+                          "${data.usdAmount} ",
                           style: StyleUtility.soraRegular2F3034TextStyle.copyWith(
                               color: data.status?.toLowerCase() == "approved"
                                   ? ColorUtility.color20CA3B

@@ -72,7 +72,7 @@ class StakeView extends StatelessWidget {
                   Row(
                     mainAxisAlignment: MainAxisAlignment.spaceBetween,
                     children: [
-                      Text("Amount",
+                      Text("MNT",
                           style: StyleUtility.soraBoldFBF8FFTextStyle.copyWith(
                             fontSize: 16.sp,
                           )),
@@ -112,7 +112,7 @@ class StakeView extends StatelessWidget {
                               filled: true,
                               fillColor: Colors.transparent,
                               hintStyle: StyleUtility.hintTextStyle,
-                              hintText: AppStrings.hintEnterAmount,
+                              hintText: "Enter MNT",
                               labelStyle: StyleUtility.hintTextStyle,
                               suffixIcon: InkWell(
                                 onTap: () {

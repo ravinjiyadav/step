@@ -47,9 +47,15 @@ Widget withdrawContainer(WithdrawController controller) {
           sizedboxheight(25),
           amountField(controller),
           sizedboxheight(15),
-          text("Withdraw Fee 4%"),
+          text(
+            // "Withdraw Fee 4%"
+            "Withdrawal Deduction : 4%"
+            ),
           sizedboxheight(7),
-          text("Burning Fee 1%"),
+          text(
+            // "Burning Fee 1%"
+            "Burning Deduction : 1%"
+            ),
           sizedboxheight(7),
           Obx(
             () => text("You will get : ${controller.receivedAmount.value} MNT"),
@@ -152,7 +158,7 @@ Widget amountField(WithdrawController controller) {
         mainAxisAlignment: MainAxisAlignment.spaceBetween,
         children: [
           Text(
-            "Amount",
+            "MNT",
             style: StyleUtility.soraRegularWhiteTextStyle.copyWith(
                 fontSize: TextSizeUtility.textSize16.sp,
                 fontWeight: FontWeight.w400),
@@ -193,7 +199,7 @@ Widget amountField(WithdrawController controller) {
                   filled: true,
                   fillColor: Colors.transparent,
                   hintStyle: StyleUtility.hintTextStyle,
-                  hintText: AppStrings.hintEnterAmount,
+                  hintText: "Enter MNT",
                   labelStyle: StyleUtility.hintTextStyle,
                   suffixIcon: InkWell(
                     onTap: () {
