@@ -610,7 +610,7 @@ Widget tabViewReferralUserWidget(List<ReferralUserModel> dataList) {
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
                           Text(
-                            "Package Count",
+                            "NFT Count",
                             style: StyleUtility.soraRegular2F3034TextStyle
                                 .copyWith(
                                     color: ColorUtility.color999999,
