@@ -467,7 +467,7 @@ Widget tabViewReferralHistoryWidget(List<ReferralHistoryModel> dataList) {
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
                           Text(
-                            "Amount",
+                            "MNT",
                             style: StyleUtility.soraRegular2F3034TextStyle
                                 .copyWith(
                                     color: ColorUtility.color999999,
@@ -477,7 +477,7 @@ Widget tabViewReferralHistoryWidget(List<ReferralHistoryModel> dataList) {
                             height: 7.h,
                           ),
                           Text(
-                            "${data.amount} MNT",
+                            "${data.amount} ",
                             style: StyleUtility.soraRegular2F3034TextStyle
                                 .copyWith(
                                     color: ColorUtility.color20BF55,
