@@ -607,6 +607,7 @@ Widget tabViewReferralUserWidget(List<ReferralUserModel> dataList) {
                     mainAxisAlignment: MainAxisAlignment.spaceBetween,
                     children: [
                       Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
                           Text(
                             "Package Count",
