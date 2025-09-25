@@ -137,7 +137,9 @@ class _VestingWalletHistoryScreenState
                           ),
                           SizedBox(height: 7.h),
                           Text(
-                            history.amount ?? "",
+                            CommonMethod.deviceTypeIsIos()
+                                ? history.amount ?? ""
+                                : "${history.amount ?? ""} MNT",
                             style: StyleUtility.soraBoldFFFFFTextStyle.copyWith(
                               color: ColorUtility.colorFBF8FF,
                               fontSize: TextSizeUtility.textSize12.sp,

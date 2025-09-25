@@ -451,7 +451,7 @@ Widget tabViewReferralHistoryWidget(List<ReferralHistoryModel> dataList) {
                 mainAxisAlignment: MainAxisAlignment.spaceBetween,
                 children: [
                   Text(
-                    "Date",
+                    CommonMethod.deviceTypeIsIos() ? "Date" : "Purchase Date",
                     style: StyleUtility.soraRegular2F3034TextStyle.copyWith(
                       color: ColorUtility.color999999,
                       fontSize: TextSizeUtility.textSize12.sp,
