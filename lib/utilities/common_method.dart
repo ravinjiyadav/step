@@ -170,6 +170,17 @@ class CommonMethod {
   static hideKeyBoard(BuildContext context) {
     FocusScope.of(context).unfocus();
   }
+
+
+
+
+  /// device info
+  static bool deviceTypeIsIos() {
+    return Platform.isIOS ? true : false;
+  }
+
+
+
 }
 
 BoxDecoration commonDecorationImageBg() {

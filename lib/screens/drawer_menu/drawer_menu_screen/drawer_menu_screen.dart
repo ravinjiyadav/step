@@ -145,7 +145,7 @@ class _DrawerMenuScreenState extends State<DrawerMenuScreen> {
                         Routes.stakingScreen();
                       },
                     ),
-                    Platform.isIOS
+                    CommonMethod.deviceTypeIsIos()
                         ? Container()
                         : DrawerTileWidget(
                             title: "My Bucket",
