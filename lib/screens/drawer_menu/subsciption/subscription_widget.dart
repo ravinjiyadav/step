@@ -423,23 +423,25 @@ Widget subscriptionWidget(
                                               );
                                             },
                                           ),
-                                    deviceTypeIsIos()
-                                        ? Container()
-                                        : sizedboxheight(12.h),
 
-                                    mySubscriptionModel.freeSignup
-                                        ? const SizedBox()
-                                        : CustomButton(
-                                            // buttonType: mySubscriptionModel.claimBtn2BtnType,
-                                            buttonType: ButtonType.disableType,
-                                            buttonText: mySubscriptionModel
-                                                .claimBtn2BtnName,
-                                            onTap: () {
-                                              controller.claimBtnClick(
-                                                mySubscriptionModel,
-                                              );
-                                            },
-                                          ),
+
+                                    // deviceTypeIsIos()
+                                    //     ? Container()
+                                    //     : sizedboxheight(12.h),
+
+                                    // mySubscriptionModel.freeSignup
+                                    //     ? const SizedBox()
+                                    //     : CustomButton(
+                                    //         // buttonType: mySubscriptionModel.claimBtn2BtnType,
+                                    //         buttonType: ButtonType.disableType,
+                                    //         buttonText: mySubscriptionModel
+                                    //             .claimBtn2BtnName,
+                                    //         onTap: () {
+                                    //           controller.claimBtnClick(
+                                    //             mySubscriptionModel,
+                                    //           );
+                                    //         },
+                                    //       ),
 
                                     mySubscriptionModel.freeSignup
                                         ? Container(

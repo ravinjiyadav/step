@@ -140,10 +140,6 @@ class WalletTabView extends StatelessWidget {
           //     ],
           //   ),
           // ),
-
-
-
-
           SizedBox(height: 15.h),
 
           // SingleChildScrollView(
@@ -312,17 +308,13 @@ class WalletTabView extends StatelessWidget {
           //     ],
           //   ),
           // ),
-
-
-       WalletTabs(selectedTabIndex: controller.selectedTabIndex),
+          WalletTabs(selectedTabIndex: controller.selectedTabIndex),
 
           Padding(
             padding: EdgeInsets.symmetric(horizontal: 16.w),
-            child:
-
-            controller.selectedTabIndex.value == 0
-                ? StepCoinWalletHistoryView() :
-                  controller.selectedTabIndex.value == 1
+            child: controller.selectedTabIndex.value == 0
+                ? StepCoinWalletHistoryView()
+                : controller.selectedTabIndex.value == 1
                 ? BusinessCoinWalletHistoryView()
                 : controller.selectedTabIndex.value == 2
                 ? StepWalletHistoryScreen()
@@ -357,7 +349,7 @@ class _WalletTabsState extends State<WalletTabs> {
     "Business Coin Wallet",
     "StepMint Wallet",
     "Business Wallet",
-    "Vesting Wallet"
+    "Vesting Wallet",
   ];
 
   void _onTabTap(int index) {
@@ -391,10 +383,12 @@ class _WalletTabsState extends State<WalletTabs> {
                 child: GestureDetector(
                   onTap: () => _onTabTap(index),
                   child: Container(
+                    padding: EdgeInsets.symmetric(
+                      horizontal: 10.w,
+                      vertical: 8.h,
+                    ),
 
-                              padding: EdgeInsets.symmetric(horizontal: 10.w, vertical: 8.h,),
-
-                  alignment: Alignment.center,
+                    alignment: Alignment.center,
                     decoration: BoxDecoration(
                       gradient: isSelected ? gradient : disableGradient,
                       borderRadius: BorderRadius.circular(4.w),

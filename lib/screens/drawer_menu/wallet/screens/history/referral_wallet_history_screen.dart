@@ -40,7 +40,7 @@ class _ReferralWalletHistoryScreenState
         padding: EdgeInsets.only(bottom: 25.h),
         physics: NeverScrollableScrollPhysics(),
         itemCount:
-            controller.walletHistoryList.length +
+        controller.walletHistoryList.length +
             (controller.hasMore.value ? 1 : 0),
         itemBuilder: (context, index) {
           if (index == controller.walletHistoryList.length &&

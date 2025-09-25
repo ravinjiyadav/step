@@ -4,6 +4,7 @@ import 'package:get/get.dart';
 import 'package:step_app/screens/drawer_menu/wallet/controller/vesting_wallet_history_controller.dart';
 import 'package:step_app/screens/drawer_menu/wallet/model/vesting_wallet_history_model.dart';
 import 'package:step_app/utilities/color_utility.dart';
+import 'package:step_app/utilities/common_method.dart';
 import 'package:step_app/utilities/style_utility.dart';
 import 'package:step_app/utilities/text_size_utility.dart';
 import 'package:step_app/widgets/no_data_found.dart';
@@ -42,7 +43,8 @@ class _VestingWalletHistoryScreenState
       return ListView.builder(
         shrinkWrap: true,
         physics: NeverScrollableScrollPhysics(),
-        itemCount: controller.vestingWalletHistoryList.length +
+        itemCount:
+            controller.vestingWalletHistoryList.length +
             (controller.hasMore.value ? 1 : 0),
         itemBuilder: (context, index) {
           if (index == controller.vestingWalletHistoryList.length &&
@@ -56,16 +58,15 @@ class _VestingWalletHistoryScreenState
             decoration: BoxDecoration(
               color: ColorUtility.color050505,
               border: Border.all(
-                  color: ColorUtility.color999999.withValues(alpha: 0.5)),
+                color: ColorUtility.color999999.withValues(alpha: 0.5),
+              ),
               borderRadius: BorderRadius.circular(8.0),
             ),
             child: Column(
               children: [
                 Container(
                   height: 24.h,
-                  padding: EdgeInsets.symmetric(
-                    horizontal: 10.w,
-                  ),
+                  padding: EdgeInsets.symmetric(horizontal: 10.w),
                   alignment: Alignment.center,
                   decoration: BoxDecoration(
                     borderRadius: BorderRadius.only(
@@ -78,19 +79,19 @@ class _VestingWalletHistoryScreenState
                     children: [
                       Text(
                         "Type",
-                        style: StyleUtility.soraRegular999999TextStyle
-                            .copyWith(fontSize: TextSizeUtility.textSize10.sp),
+                        style: StyleUtility.soraRegular999999TextStyle.copyWith(
+                          fontSize: TextSizeUtility.textSize10.sp,
+                        ),
                       ),
-                      SizedBox(
-                        width: 4.w,
-                      ),
+                      SizedBox(width: 4.w),
                       Text(
                         history.type ?? "",
                         // data.txnType,
                         style: StyleUtility.soraRegular2F3034TextStyle.copyWith(
-                            color: ColorUtility.colorFBF8FF,
-                            fontSize: TextSizeUtility.textSize10.sp),
-                      )
+                          color: ColorUtility.colorFBF8FF,
+                          fontSize: TextSizeUtility.textSize10.sp,
+                        ),
+                      ),
                     ],
                   ),
                 ),
@@ -107,18 +108,18 @@ class _VestingWalletHistoryScreenState
                             "Date",
                             style: StyleUtility.soraRegular999999TextStyle
                                 .copyWith(
-                                    fontSize: TextSizeUtility.textSize10.sp),
+                                  fontSize: TextSizeUtility.textSize10.sp,
+                                ),
                           ),
-                          SizedBox(
-                            height: 2.h,
-                          ),
+                          SizedBox(height: 2.h),
                           Text(
                             history.transferDate ?? "",
                             // data.requestDate,
                             style: StyleUtility.soraRegular2F3034TextStyle
                                 .copyWith(
-                                    color: ColorUtility.colorFBF8FF,
-                                    fontSize: TextSizeUtility.textSize12.sp),
+                                  color: ColorUtility.colorFBF8FF,
+                                  fontSize: TextSizeUtility.textSize12.sp,
+                                ),
                           ),
                         ],
                       ),
@@ -126,20 +127,24 @@ class _VestingWalletHistoryScreenState
                         crossAxisAlignment: CrossAxisAlignment.center,
                         children: [
                           Text(
-                            "Amount",
+                            // "Amount",
+                            CommonMethod.deviceTypeIsIos() ? "MNT" : "Amount",
+
                             style: StyleUtility.soraRegular999999TextStyle
                                 .copyWith(
-                                    fontSize: TextSizeUtility.textSize10.sp),
+                                  fontSize: TextSizeUtility.textSize10.sp,
+                                ),
                           ),
-                          SizedBox(
-                            height: 7.h,
-                          ),
+                          SizedBox(height: 7.h),
                           Text(
-                            "${history.amount ?? ""} MNT",
+                            CommonMethod.deviceTypeIsIos()
+                                ? history.amount ?? ""
+                                : "${history.amount ?? ""} MNT",
                             style: StyleUtility.soraBoldFFFFFTextStyle.copyWith(
-                                color: ColorUtility.colorFBF8FF,
-                                fontSize: TextSizeUtility.textSize12.sp),
-                          )
+                              color: ColorUtility.colorFBF8FF,
+                              fontSize: TextSizeUtility.textSize12.sp,
+                            ),
+                          ),
                         ],
                       ),
                       Column(
@@ -149,17 +154,17 @@ class _VestingWalletHistoryScreenState
                             "Status",
                             style: StyleUtility.soraRegular999999TextStyle
                                 .copyWith(
-                                    fontSize: TextSizeUtility.textSize12.sp),
+                                  fontSize: TextSizeUtility.textSize12.sp,
+                                ),
                           ),
-                          SizedBox(
-                            height: 7.h,
-                          ),
+                          SizedBox(height: 7.h),
                           Text(
                             "Success",
                             style: StyleUtility.soraRegular2F3034TextStyle
                                 .copyWith(
-                                    color: ColorUtility.color20CA3B,
-                                    fontSize: TextSizeUtility.textSize12.sp),
+                                  color: ColorUtility.color20CA3B,
+                                  fontSize: TextSizeUtility.textSize12.sp,
+                                ),
                           ),
                         ],
                       ),

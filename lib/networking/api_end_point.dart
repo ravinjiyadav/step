@@ -18,14 +18,11 @@ class ApiEndPoint {
 
   // live
 
-  // static int androidAppVersion = 36; //22  july
-  // static int iosAppVersion = 36; // 22 july
-
   // static int androidAppVersion = 37; //2  aug 2025
   // static int iosAppVersion = 37; // 2 Aug 2025
 
-  static int androidAppVersion = 38;
-  static int iosAppVersion = 38;
+  static int androidAppVersion = 38; // 8 sept 2025
+  static int iosAppVersion = 38; // 24 sept 2025
 
   // Date 9 sept 2024
   //   New data base url -
@@ -152,8 +149,4 @@ class ApiEndPoint {
 
   ////////////Health Metrix BMI BMR  Api
   static const calculateHealthMetrixApi = "/v3/calculateMetrics";
-
-
-
-
 }

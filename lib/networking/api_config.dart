@@ -14,6 +14,9 @@ class ApiConfig {
   static final String _referralLinkBaseUrlDev =
       "https://stepsmints.espsofttechnologies.com/signup/";
 
+  // static final String _webBaseUrlDev =
+  //     "https://stepsmints.espsofttechnologies.com/stepmint";
+
   static final String _webBaseUrlDev =
       "https://stepsmints.espsofttechnologies.com";
 
