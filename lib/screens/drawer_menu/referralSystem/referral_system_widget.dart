@@ -11,6 +11,7 @@ import 'package:step_app/user_controller/user_controller.dart';
 import 'package:step_app/utilities/app_notifier.dart';
 import 'package:step_app/utilities/app_strings.dart';
 import 'package:step_app/utilities/color_utility.dart';
+import 'package:step_app/utilities/common_method.dart';
 import 'package:step_app/utilities/const_funtions.dart';
 import 'package:step_app/utilities/image_utility.dart';
 import 'package:step_app/utilities/style_utility.dart';
@@ -22,57 +23,91 @@ Widget rowGradientContainer() {
       Row(
         mainAxisAlignment: MainAxisAlignment.spaceAround,
         children: [
-          SizedBox(
-            width: 10.w,
-          ),
-          StepCircle(
-            number: '1',
-          ),
+          SizedBox(width: 10.w),
+          StepCircle(number: '1'),
           Expanded(
-              child: DottedLine(
-                  dashLength: 6,
-                  dashGapLength: 4,
-                  lineThickness: 1,
-                  dashColor: ColorUtility.color56E3FF)),
-          StepCircle(
-            number: '2',
+            child: DottedLine(
+              dashLength: 6,
+              dashGapLength: 4,
+              lineThickness: 1,
+              dashColor: ColorUtility.color56E3FF,
+            ),
           ),
+          StepCircle(number: '2'),
           Expanded(
-              child: DottedLine(
-                  dashLength: 6,
-                  dashGapLength: 4,
-                  lineThickness: 1,
-                  dashColor: ColorUtility.color56E3FF)),
+            child: DottedLine(
+              dashLength: 6,
+              dashGapLength: 4,
+              lineThickness: 1,
+              dashColor: ColorUtility.color56E3FF,
+            ),
+          ),
           StepCircle(number: '3', isLast: true),
-          SizedBox(
-            width: 10.w,
-          ),
+          SizedBox(width: 10.w),
         ],
       ),
       SizedBox(height: 8.h),
-      Row(
-        mainAxisAlignment: MainAxisAlignment.spaceAround,
-        children: [
-          Text("Refer Your\nFriends",
-              textAlign: TextAlign.center,
-              style: StyleUtility.soraRegularFBF8FFTextStyle
-                  .copyWith(fontSize: 14.sp)),
-          SizedBox(width: 40.w),
-          Text(
-            "They Acquire \nNFT Plan",
-            // "They Purchase\nPlan",
-              textAlign: TextAlign.center,
-              style: StyleUtility.soraRegularFBF8FFTextStyle
-                  .copyWith(fontSize: 14.sp)),
-          SizedBox(width: 20.w),
-          Text(
-            "You start\nacquiring MNT\nReward",
-            // "You Start\nEarning",
-              textAlign: TextAlign.center,
-              style: StyleUtility.soraRegularFBF8FFTextStyle
-                  .copyWith(fontSize: 14.sp)),
-        ],
-      ),
+      CommonMethod.deviceTypeIsIos()
+          ? Row(
+              mainAxisAlignment: MainAxisAlignment.spaceAround,
+              children: [
+                Text(
+                  "Refer Your\nFriends",
+                  textAlign: TextAlign.center,
+                  style: StyleUtility.soraRegularFBF8FFTextStyle.copyWith(
+                    fontSize: 14.sp,
+                  ),
+                ),
+                SizedBox(width: 40.w),
+                Text(
+                  "They Acquire \nNFT Plan",
+                  // "They Purchase\nPlan",
+                  textAlign: TextAlign.center,
+                  style: StyleUtility.soraRegularFBF8FFTextStyle.copyWith(
+                    fontSize: 14.sp,
+                  ),
+                ),
+                SizedBox(width: 20.w),
+                Text(
+                  "You start\nacquiring MNT\nReward",
+                  // "You Start\nEarning",
+                  textAlign: TextAlign.center,
+                  style: StyleUtility.soraRegularFBF8FFTextStyle.copyWith(
+                    fontSize: 14.sp,
+                  ),
+                ),
+              ],
+            )
+          : Row(
+              mainAxisAlignment: MainAxisAlignment.spaceAround,
+              children: [
+                Text(
+                  "Refer Your\nFriends",
+                  textAlign: TextAlign.center,
+                  style: StyleUtility.soraRegularFBF8FFTextStyle.copyWith(
+                    fontSize: 14.sp,
+                  ),
+                ),
+                SizedBox(width: 40.w),
+                Text(
+                  "The Purchase \nPlan",
+                  // "They Purchase\nPlan",
+                  textAlign: TextAlign.center,
+                  style: StyleUtility.soraRegularFBF8FFTextStyle.copyWith(
+                    fontSize: 14.sp,
+                  ),
+                ),
+                SizedBox(width: 20.w),
+                Text(
+                  "You Start \n Earning",
+                  // "You Start\nEarning",
+                  textAlign: TextAlign.center,
+                  style: StyleUtility.soraRegularFBF8FFTextStyle.copyWith(
+                    fontSize: 14.sp,
+                  ),
+                ),
+              ],
+            ),
     ],
   );
 }
@@ -88,11 +123,12 @@ class StepCircle extends StatelessWidget {
     return Container(
       padding: EdgeInsets.all(9.w),
       decoration: BoxDecoration(
-          color: Colors.transparent,
-          shape: BoxShape.circle,
-          border: Border.all(
-            color: ColorUtility.color56E3FF.withValues(alpha: 0.40),
-          )),
+        color: Colors.transparent,
+        shape: BoxShape.circle,
+        border: Border.all(
+          color: ColorUtility.color56E3FF.withValues(alpha: 0.40),
+        ),
+      ),
       child: Text(
         number,
         style: StyleUtility.soraBoldFBF8FFTextStyle.copyWith(fontSize: 16.sp),
@@ -108,48 +144,57 @@ Widget referralLinkWidget(ReferralSystemController controller) {
     children: [
       Text(
         "Referral Link",
-        style: StyleUtility.headerTextStyle
-            .copyWith(fontSize: TextSizeUtility.textSize14.sp),
+        style: StyleUtility.headerTextStyle.copyWith(
+          fontSize: TextSizeUtility.textSize14.sp,
+        ),
       ),
       sizedboxheight(10),
       Container(
         // height: 48,
         padding: EdgeInsets.all(8.w),
         decoration: BoxDecoration(
-            borderRadius: BorderRadius.circular(4.0),
-            border: Border.all(color: Colors.white, width: 0.25)),
+          borderRadius: BorderRadius.circular(4.0),
+          border: Border.all(color: Colors.white, width: 0.25),
+        ),
         child: Row(
           children: [
             Obx(
               () => Expanded(
-                  child: Text(
-                controller.referralLink.value,
-                style: StyleUtility.soraBoldE8E8E8TextStyle
-                    .copyWith(fontSize: TextSizeUtility.textSize11.sp),
-              )),
+                child: Text(
+                  controller.referralLink.value,
+                  style: StyleUtility.soraBoldE8E8E8TextStyle.copyWith(
+                    fontSize: TextSizeUtility.textSize11.sp,
+                  ),
+                ),
+              ),
             ),
             InkWell(
               onTap: () {
                 Clipboard.setData(
-                    ClipboardData(text: controller.referralLink.value));
+                  ClipboardData(text: controller.referralLink.value),
+                );
 
                 AppNotifier.showSuccessSnackBar(
-                    message: AppStrings.toastCopied);
+                  message: AppStrings.toastCopied,
+                );
               },
               child: Container(
                 height: 32,
                 width: 38,
                 alignment: Alignment.center,
                 decoration: BoxDecoration(
-                    borderRadius: BorderRadius.circular(8.0),
-                    gradient:
-                        LinearGradient(colors: ColorUtility.blueGradientColor)),
+                  borderRadius: BorderRadius.circular(8.0),
+                  gradient: LinearGradient(
+                    colors: ColorUtility.blueGradientColor,
+                  ),
+                ),
                 child: SizedBox(
-                    height: 16.h,
-                    width: 16.w,
-                    child: Image.asset(ImageUtility.copy)),
+                  height: 16.h,
+                  width: 16.w,
+                  child: Image.asset(ImageUtility.copy),
+                ),
               ),
-            )
+            ),
           ],
         ),
       ),
@@ -164,46 +209,55 @@ Widget referralCodeWidget(ReferralSystemController controller) {
     children: [
       Text(
         "Referral Code",
-        style: StyleUtility.headerTextStyle
-            .copyWith(fontSize: TextSizeUtility.textSize14.sp),
+        style: StyleUtility.headerTextStyle.copyWith(
+          fontSize: TextSizeUtility.textSize14.sp,
+        ),
       ),
       sizedboxheight(10),
       Container(
         padding: EdgeInsets.all(8.w),
         decoration: BoxDecoration(
-            borderRadius: BorderRadius.circular(4.0),
-            border: Border.all(color: Colors.white, width: 0.25)),
+          borderRadius: BorderRadius.circular(4.0),
+          border: Border.all(color: Colors.white, width: 0.25),
+        ),
         child: Row(
           children: [
             Obx(
               () => Expanded(
-                  child: Text(
-                controller.referralCode.value,
-                style: StyleUtility.soraBoldE8E8E8TextStyle
-                    .copyWith(fontSize: TextSizeUtility.textSize11.sp),
-              )),
+                child: Text(
+                  controller.referralCode.value,
+                  style: StyleUtility.soraBoldE8E8E8TextStyle.copyWith(
+                    fontSize: TextSizeUtility.textSize11.sp,
+                  ),
+                ),
+              ),
             ),
             InkWell(
               onTap: () {
                 Clipboard.setData(
-                    ClipboardData(text: controller.referralCode.value));
+                  ClipboardData(text: controller.referralCode.value),
+                );
                 AppNotifier.showSuccessSnackBar(
-                    message: AppStrings.toastCopied);
+                  message: AppStrings.toastCopied,
+                );
               },
               child: Container(
                 height: 32,
                 width: 38,
                 alignment: Alignment.center,
                 decoration: BoxDecoration(
-                    borderRadius: BorderRadius.circular(8.0),
-                    gradient:
-                        LinearGradient(colors: ColorUtility.blueGradientColor)),
+                  borderRadius: BorderRadius.circular(8.0),
+                  gradient: LinearGradient(
+                    colors: ColorUtility.blueGradientColor,
+                  ),
+                ),
                 child: SizedBox(
-                    height: 16.h,
-                    width: 16.w,
-                    child: Image.asset(ImageUtility.copy)),
+                  height: 16.h,
+                  width: 16.w,
+                  child: Image.asset(ImageUtility.copy),
+                ),
               ),
-            )
+            ),
           ],
         ),
       ),
@@ -220,76 +274,87 @@ Widget detailsContainerReferral(ReferralSystemController controller) {
       color: ColorUtility.color252525.withValues(alpha: 0.50),
       borderRadius: BorderRadius.circular(8.0),
     ),
-    child: Obx(() => Column(
-          children: [
-            sizedboxheight(5.h),
-            Row(
-              mainAxisAlignment: MainAxisAlignment.spaceBetween,
-              children: [
-                Expanded(
-                    child: Text(
+    child: Obx(
+      () => Column(
+        children: [
+          sizedboxheight(5.h),
+          Row(
+            mainAxisAlignment: MainAxisAlignment.spaceBetween,
+            children: [
+              Expanded(
+                child: Text(
                   "Direct Refers",
                   style: StyleUtility.headerTextStyle.copyWith(
-                      fontSize: TextSizeUtility.textSize14.sp,
-                      color: ColorUtility.colorD0D0D0),
-                )),
-                Text(
-                  controller.directRefers.value,
-                  style: StyleUtility.headerTextStyle.copyWith(
-                      fontSize: TextSizeUtility.textSize14.sp,
-                      color: ColorUtility.colorD0D0D0),
-                )
-              ],
-            ),
-            sizedboxheight(12),
-            Row(
-              mainAxisAlignment: MainAxisAlignment.spaceBetween,
-              children: [
-                Expanded(
-                    child: Text(
-                  // "Total Income",
-                  "Total MNT Collected",
-                  style: StyleUtility.headerTextStyle.copyWith(
-                      fontSize: TextSizeUtility.textSize14.sp,
-                      color: ColorUtility.colorD0D0D0),
-                )),
-                Text(
-                  "${controller.teamIncome.value}",
-                  style: StyleUtility.headerTextStyle.copyWith(
-                      fontSize: TextSizeUtility.textSize14.sp,
-                      color: ColorUtility.colorD0D0D0),
-                )
-              ],
-            ),
-            sizedboxheight(12),
-            Row(
-              mainAxisAlignment: MainAxisAlignment.spaceBetween,
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Expanded(
-                  flex: 1,
-                  child: Text(
-                    "Email",
-                    style: StyleUtility.headerTextStyle.copyWith(
-                        fontSize: TextSizeUtility.textSize14.sp,
-                        color: ColorUtility.colorD0D0D0),
+                    fontSize: TextSizeUtility.textSize14.sp,
+                    color: ColorUtility.colorD0D0D0,
                   ),
                 ),
-                Expanded(
-                  flex: 2,
-                  child: Text(
-                    userController.userData.value.email,
-                    textAlign: TextAlign.end,
-                    style: StyleUtility.headerTextStyle.copyWith(
-                        fontSize: TextSizeUtility.textSize14.sp,
-                        color: ColorUtility.colorD0D0D0),
+              ),
+              Text(
+                controller.directRefers.value,
+                style: StyleUtility.headerTextStyle.copyWith(
+                  fontSize: TextSizeUtility.textSize14.sp,
+                  color: ColorUtility.colorD0D0D0,
+                ),
+              ),
+            ],
+          ),
+          sizedboxheight(12),
+          Row(
+            mainAxisAlignment: MainAxisAlignment.spaceBetween,
+            children: [
+              Expanded(
+                child: Text(
+                  CommonMethod.deviceTypeIsIos()
+                      ? "Total MNT Collected"
+                      : "Total Income",
+                  style: StyleUtility.headerTextStyle.copyWith(
+                    fontSize: TextSizeUtility.textSize14.sp,
+                    color: ColorUtility.colorD0D0D0,
                   ),
-                )
-              ],
-            ),
-            sizedboxheight(5)
-          ],
-        )),
+                ),
+              ),
+              Text(
+                "${controller.teamIncome.value}",
+                style: StyleUtility.headerTextStyle.copyWith(
+                  fontSize: TextSizeUtility.textSize14.sp,
+                  color: ColorUtility.colorD0D0D0,
+                ),
+              ),
+            ],
+          ),
+          sizedboxheight(12),
+          Row(
+            mainAxisAlignment: MainAxisAlignment.spaceBetween,
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Expanded(
+                flex: 1,
+                child: Text(
+                  "Email",
+                  style: StyleUtility.headerTextStyle.copyWith(
+                    fontSize: TextSizeUtility.textSize14.sp,
+                    color: ColorUtility.colorD0D0D0,
+                  ),
+                ),
+              ),
+              Expanded(
+                flex: 2,
+                child: Text(
+                  userController.userData.value.email,
+                  textAlign: TextAlign.end,
+                  style: StyleUtility.headerTextStyle.copyWith(
+                    fontSize: TextSizeUtility.textSize14.sp,
+                    color: ColorUtility.colorD0D0D0,
+                  ),
+                ),
+              ),
+            ],
+          ),
+          sizedboxheight(5),
+        ],
+      ),
+    ),
   );
 }
 
@@ -315,42 +380,42 @@ Widget tabRowReferral(ReferralSystemController controller) {
             child: Text(
               "History",
               style: StyleUtility.soraRegularWhiteTextStyle.copyWith(
-                  fontSize: 14.sp,
-                  fontWeight: FontWeight.w600,
-                  color: controller.tabSelectedIndex.value == 0
-                      ? ColorUtility.whiteColor
-                      : ColorUtility.colorDBDBDB
-                          .withValues(alpha: 0.9)), // Non-selected text style
+                fontSize: 14.sp,
+                fontWeight: FontWeight.w600,
+                color: controller.tabSelectedIndex.value == 0
+                    ? ColorUtility.whiteColor
+                    : ColorUtility.colorDBDBDB.withValues(alpha: 0.9),
+              ), // Non-selected text style
             ),
           ),
         ),
       ),
-      SizedBox(
-        width: 10.w,
-      ),
+      SizedBox(width: 10.w),
       Expanded(
         child: GestureDetector(
           onTap: () {
             controller.tabSelectedIndex.value = 1;
           },
           child: Container(
-              height: 32,
-              alignment: Alignment.center,
-              decoration: BoxDecoration(
-                borderRadius: BorderRadius.circular(4.0),
-                gradient: controller.tabSelectedIndex.value == 1
-                    ? gradient
-                    : disableGradient,
+            height: 32,
+            alignment: Alignment.center,
+            decoration: BoxDecoration(
+              borderRadius: BorderRadius.circular(4.0),
+              gradient: controller.tabSelectedIndex.value == 1
+                  ? gradient
+                  : disableGradient,
+            ),
+            child: Text(
+              "Referral User List",
+              style: StyleUtility.soraRegularWhiteTextStyle.copyWith(
+                fontSize: 14.sp,
+                fontWeight: FontWeight.w600,
+                color: controller.tabSelectedIndex.value == 1
+                    ? ColorUtility.whiteColor
+                    : ColorUtility.colorDBDBDB.withValues(alpha: 0.9),
               ),
-              child: Text(
-                "Referral User List",
-                style: StyleUtility.soraRegularWhiteTextStyle.copyWith(
-                    fontSize: 14.sp,
-                    fontWeight: FontWeight.w600,
-                    color: controller.tabSelectedIndex.value == 1
-                        ? ColorUtility.whiteColor
-                        : ColorUtility.colorDBDBDB.withValues(alpha: 0.9)),
-              )),
+            ),
+          ),
         ),
       ),
     ],
@@ -376,28 +441,30 @@ Widget tabViewReferralHistoryWidget(List<ReferralHistoryModel> dataList) {
             Container(
               padding: EdgeInsets.symmetric(horizontal: 8.w, vertical: 6.h),
               decoration: BoxDecoration(
-                  color: ColorUtility.color5383D2.withValues(alpha: 0.20),
-                  borderRadius: BorderRadius.only(
-                      topRight: Radius.circular(12.w),
-                      topLeft: Radius.circular(12.w))),
+                color: ColorUtility.color5383D2.withValues(alpha: 0.20),
+                borderRadius: BorderRadius.only(
+                  topRight: Radius.circular(12.w),
+                  topLeft: Radius.circular(12.w),
+                ),
+              ),
               child: Row(
                 mainAxisAlignment: MainAxisAlignment.spaceBetween,
                 children: [
                   Text(
                     "Date",
                     style: StyleUtility.soraRegular2F3034TextStyle.copyWith(
-                        color: ColorUtility.color999999,
-                        fontSize: TextSizeUtility.textSize12.sp),
+                      color: ColorUtility.color999999,
+                      fontSize: TextSizeUtility.textSize12.sp,
+                    ),
                   ),
-                  SizedBox(
-                    width: 7.w,
-                  ),
+                  SizedBox(width: 7.w),
                   Text(
                     data.datetime,
                     style: StyleUtility.soraRegular2F3034TextStyle.copyWith(
-                        color: ColorUtility.colorFBF8FF,
-                        fontSize: TextSizeUtility.textSize12.sp),
-                  )
+                      color: ColorUtility.colorFBF8FF,
+                      fontSize: TextSizeUtility.textSize12.sp,
+                    ),
+                  ),
                 ],
               ),
             ),
@@ -405,9 +472,7 @@ Widget tabViewReferralHistoryWidget(List<ReferralHistoryModel> dataList) {
               padding: EdgeInsets.all(8.w),
               child: Column(
                 children: [
-                  SizedBox(
-                    height: 7.h,
-                  ),
+                  SizedBox(height: 7.h),
                   Row(
                     mainAxisAlignment: MainAxisAlignment.spaceBetween,
                     children: [
@@ -418,18 +483,18 @@ Widget tabViewReferralHistoryWidget(List<ReferralHistoryModel> dataList) {
                             "Name",
                             style: StyleUtility.soraRegular2F3034TextStyle
                                 .copyWith(
-                                    color: ColorUtility.color999999,
-                                    fontSize: TextSizeUtility.textSize12.sp),
+                                  color: ColorUtility.color999999,
+                                  fontSize: TextSizeUtility.textSize12.sp,
+                                ),
                           ),
-                          SizedBox(
-                            height: 7.h,
-                          ),
+                          SizedBox(height: 7.h),
                           Text(
                             data.name,
                             style: StyleUtility.soraRegular2F3034TextStyle
                                 .copyWith(
-                                    color: ColorUtility.colorFBF8FF,
-                                    fontSize: TextSizeUtility.textSize14.sp),
+                                  color: ColorUtility.colorFBF8FF,
+                                  fontSize: TextSizeUtility.textSize14.sp,
+                                ),
                           ),
                         ],
                       ),
@@ -440,26 +505,24 @@ Widget tabViewReferralHistoryWidget(List<ReferralHistoryModel> dataList) {
                             "Referral Percentage",
                             style: StyleUtility.soraRegular2F3034TextStyle
                                 .copyWith(
-                                    color: ColorUtility.color999999,
-                                    fontSize: TextSizeUtility.textSize12.sp),
+                                  color: ColorUtility.color999999,
+                                  fontSize: TextSizeUtility.textSize12.sp,
+                                ),
                           ),
-                          SizedBox(
-                            height: 7.h,
-                          ),
+                          SizedBox(height: 7.h),
                           Text(
                             "${data.referralPercent}%",
                             style: StyleUtility.soraRegular2F3034TextStyle
                                 .copyWith(
-                                    color: ColorUtility.colorFBF8FF,
-                                    fontSize: TextSizeUtility.textSize14.sp),
+                                  color: ColorUtility.colorFBF8FF,
+                                  fontSize: TextSizeUtility.textSize14.sp,
+                                ),
                           ),
                         ],
-                      )
+                      ),
                     ],
                   ),
-                  SizedBox(
-                    height: 7.h,
-                  ),
+                  SizedBox(height: 7.h),
                   Row(
                     mainAxisAlignment: MainAxisAlignment.spaceBetween,
                     children: [
@@ -467,29 +530,29 @@ Widget tabViewReferralHistoryWidget(List<ReferralHistoryModel> dataList) {
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
                           Text(
-                            "MNT",
+                            CommonMethod.deviceTypeIsIos() ? "MNT" : "Amount",
                             style: StyleUtility.soraRegular2F3034TextStyle
                                 .copyWith(
-                                    color: ColorUtility.color999999,
-                                    fontSize: TextSizeUtility.textSize12.sp),
+                                  color: ColorUtility.color999999,
+                                  fontSize: TextSizeUtility.textSize12.sp,
+                                ),
                           ),
-                          SizedBox(
-                            height: 7.h,
-                          ),
+                          SizedBox(height: 7.h),
                           Text(
-                            "${data.amount} ",
+                            CommonMethod.deviceTypeIsIos()
+                                ? "${data.amount} "
+                                : "${data.amount} MNT",
                             style: StyleUtility.soraRegular2F3034TextStyle
                                 .copyWith(
-                                    color: ColorUtility.color20BF55,
-                                    fontSize: TextSizeUtility.textSize14.sp),
+                                  color: ColorUtility.color20BF55,
+                                  fontSize: TextSizeUtility.textSize14.sp,
+                                ),
                           ),
                         ],
                       ),
                     ],
                   ),
-                  SizedBox(
-                    height: 7.h,
-                  ),
+                  SizedBox(height: 7.h),
                   Row(
                     mainAxisAlignment: MainAxisAlignment.spaceBetween,
                     children: [
@@ -500,18 +563,18 @@ Widget tabViewReferralHistoryWidget(List<ReferralHistoryModel> dataList) {
                             "From",
                             style: StyleUtility.soraRegular2F3034TextStyle
                                 .copyWith(
-                                    color: ColorUtility.color999999,
-                                    fontSize: TextSizeUtility.textSize12.sp),
+                                  color: ColorUtility.color999999,
+                                  fontSize: TextSizeUtility.textSize12.sp,
+                                ),
                           ),
-                          SizedBox(
-                            height: 7.h,
-                          ),
+                          SizedBox(height: 7.h),
                           Text(
                             data.user,
                             style: StyleUtility.soraRegular2F3034TextStyle
                                 .copyWith(
-                                    color: ColorUtility.colorFBF8FF,
-                                    fontSize: TextSizeUtility.textSize14.sp),
+                                  color: ColorUtility.colorFBF8FF,
+                                  fontSize: TextSizeUtility.textSize14.sp,
+                                ),
                           ),
                         ],
                       ),
@@ -522,23 +585,23 @@ Widget tabViewReferralHistoryWidget(List<ReferralHistoryModel> dataList) {
                             "",
                             style: StyleUtility.soraRegular2F3034TextStyle
                                 .copyWith(
-                                    color: ColorUtility.color999999,
-                                    fontSize: TextSizeUtility.textSize12.sp),
+                                  color: ColorUtility.color999999,
+                                  fontSize: TextSizeUtility.textSize12.sp,
+                                ),
                           ),
                           Text(
                             "",
                             style: StyleUtility.soraRegular2F3034TextStyle
                                 .copyWith(
-                                    color: ColorUtility.colorFBF8FF,
-                                    fontSize: TextSizeUtility.textSize14.sp),
+                                  color: ColorUtility.colorFBF8FF,
+                                  fontSize: TextSizeUtility.textSize14.sp,
+                                ),
                           ),
                         ],
-                      )
+                      ),
                     ],
                   ),
-                  SizedBox(
-                    height: 7.h,
-                  ),
+                  SizedBox(height: 7.h),
                 ],
               ),
             ),
@@ -570,28 +633,30 @@ Widget tabViewReferralUserWidget(List<ReferralUserModel> dataList) {
             Container(
               padding: EdgeInsets.symmetric(horizontal: 8.w, vertical: 6.h),
               decoration: BoxDecoration(
-                  color: ColorUtility.color5383D2.withValues(alpha: 0.20),
-                  borderRadius: BorderRadius.only(
-                      topRight: Radius.circular(12.w),
-                      topLeft: Radius.circular(12.w))),
+                color: ColorUtility.color5383D2.withValues(alpha: 0.20),
+                borderRadius: BorderRadius.only(
+                  topRight: Radius.circular(12.w),
+                  topLeft: Radius.circular(12.w),
+                ),
+              ),
               child: Row(
                 mainAxisAlignment: MainAxisAlignment.spaceBetween,
                 children: [
                   Text(
                     "Joining Date",
                     style: StyleUtility.soraRegular2F3034TextStyle.copyWith(
-                        color: ColorUtility.color999999,
-                        fontSize: TextSizeUtility.textSize12.sp),
+                      color: ColorUtility.color999999,
+                      fontSize: TextSizeUtility.textSize12.sp,
+                    ),
                   ),
-                  SizedBox(
-                    width: 7.w,
-                  ),
+                  SizedBox(width: 7.w),
                   Text(
                     data.joiningDate,
                     style: StyleUtility.soraRegular2F3034TextStyle.copyWith(
-                        color: ColorUtility.colorFBF8FF,
-                        fontSize: TextSizeUtility.textSize12.sp),
-                  )
+                      color: ColorUtility.colorFBF8FF,
+                      fontSize: TextSizeUtility.textSize12.sp,
+                    ),
+                  ),
                 ],
               ),
             ),
@@ -600,9 +665,7 @@ Widget tabViewReferralUserWidget(List<ReferralUserModel> dataList) {
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  SizedBox(
-                    height: 7.h,
-                  ),
+                  SizedBox(height: 7.h),
                   Row(
                     mainAxisAlignment: MainAxisAlignment.spaceBetween,
                     children: [
@@ -610,21 +673,23 @@ Widget tabViewReferralUserWidget(List<ReferralUserModel> dataList) {
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
                           Text(
-                            "NFT Count",
+                            CommonMethod.deviceTypeIsIos()
+                                ? "NFT Count"
+                                : "Package Count",
                             style: StyleUtility.soraRegular2F3034TextStyle
                                 .copyWith(
-                                    color: ColorUtility.color999999,
-                                    fontSize: TextSizeUtility.textSize12.sp),
+                                  color: ColorUtility.color999999,
+                                  fontSize: TextSizeUtility.textSize12.sp,
+                                ),
                           ),
-                          SizedBox(
-                            height: 7.h,
-                          ),
+                          SizedBox(height: 7.h),
                           Text(
                             data.packageCount,
                             style: StyleUtility.soraRegular2F3034TextStyle
                                 .copyWith(
-                                    color: ColorUtility.colorFBF8FF,
-                                    fontSize: TextSizeUtility.textSize14.sp),
+                                  color: ColorUtility.colorFBF8FF,
+                                  fontSize: TextSizeUtility.textSize14.sp,
+                                ),
                           ),
                         ],
                       ),
@@ -633,52 +698,50 @@ Widget tabViewReferralUserWidget(List<ReferralUserModel> dataList) {
                         children: [
                           Text(
                             // "Package Amount",
-                            "Acquired NFT Plan",
+                            CommonMethod.deviceTypeIsIos()
+                                ? "Acquired NFT Plan"
+                                : "Package Amount",
                             style: StyleUtility.soraRegular2F3034TextStyle
                                 .copyWith(
-                                    color: ColorUtility.color999999,
-                                    fontSize: TextSizeUtility.textSize12.sp),
+                                  color: ColorUtility.color999999,
+                                  fontSize: TextSizeUtility.textSize12.sp,
+                                ),
                           ),
-                          SizedBox(
-                            height: 7.h,
-                          ),
+                          SizedBox(height: 7.h),
                           Text(
                             data.purchaseAmount,
                             style: StyleUtility.soraRegular2F3034TextStyle
                                 .copyWith(
-                                    color: ColorUtility.colorFBF8FF,
-                                    fontSize: TextSizeUtility.textSize14.sp),
+                                  color: ColorUtility.colorFBF8FF,
+                                  fontSize: TextSizeUtility.textSize14.sp,
+                                ),
                           ),
                         ],
-                      )
+                      ),
                     ],
                   ),
-                  SizedBox(
-                    height: 7.h,
-                  ),
+                  SizedBox(height: 7.h),
                   Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
                       Text(
                         "Email",
                         style: StyleUtility.soraRegular2F3034TextStyle.copyWith(
-                            color: ColorUtility.color999999,
-                            fontSize: TextSizeUtility.textSize12.sp),
+                          color: ColorUtility.color999999,
+                          fontSize: TextSizeUtility.textSize12.sp,
+                        ),
                       ),
-                      SizedBox(
-                        height: 7.h,
-                      ),
+                      SizedBox(height: 7.h),
                       Text(
                         data.email,
                         style: StyleUtility.soraRegular2F3034TextStyle.copyWith(
-                            color: ColorUtility.colorFBF8FF,
-                            fontSize: TextSizeUtility.textSize14.sp),
+                          color: ColorUtility.colorFBF8FF,
+                          fontSize: TextSizeUtility.textSize14.sp,
+                        ),
                       ),
                     ],
                   ),
-                  SizedBox(
-                    height: 7.h,
-                  ),
+                  SizedBox(height: 7.h),
                   Row(
                     mainAxisAlignment: MainAxisAlignment.spaceBetween,
                     children: [
@@ -689,13 +752,14 @@ Widget tabViewReferralUserWidget(List<ReferralUserModel> dataList) {
                             "Address",
                             style: StyleUtility.soraRegular2F3034TextStyle
                                 .copyWith(
-                                    color: ColorUtility.color999999,
-                                    fontSize: TextSizeUtility.textSize12.sp),
+                                  color: ColorUtility.color999999,
+                                  fontSize: TextSizeUtility.textSize12.sp,
+                                ),
                           ),
-                          SizedBox(
-                            height: 7.h,
+                          SizedBox(height: 7.h),
+                          textValueOnlyForAddressCopyIconWidget(
+                            data.bnbAddress,
                           ),
-                          textValueOnlyForAddressCopyIconWidget(data.bnbAddress)
                         ],
                       ),
                     ],

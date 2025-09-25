@@ -6,6 +6,7 @@ import 'package:step_app/screens/drawer_menu/wallet/screens/history/referral_wal
 import 'package:step_app/screens/drawer_menu/wallet/screens/history/step_wallet_history_screen.dart';
 import 'package:step_app/screens/drawer_menu/wallet/screens/history/vesting_wallet_history_screen.dart';
 import 'package:step_app/utilities/color_utility.dart';
+import 'package:step_app/utilities/common_method.dart';
 import 'package:step_app/utilities/const_funtions.dart';
 import 'package:step_app/utilities/style_utility.dart';
 import 'package:step_app/utilities/text_size_utility.dart';
@@ -25,19 +26,22 @@ class WalletTabView extends StatelessWidget {
             width: getWidth(),
             padding: EdgeInsets.all(8.sp),
             decoration: BoxDecoration(
-                border: Border(
-              bottom: BorderSide(
-                color: ColorUtility.color999999.withValues(alpha: 0.25),
-                width: 1.0,
+              border: Border(
+                bottom: BorderSide(
+                  color: ColorUtility.color999999.withValues(alpha: 0.25),
+                  width: 1.0,
+                ),
+                top: BorderSide(
+                  color: ColorUtility.color999999.withValues(alpha: 0.25),
+                  width: 1.0,
+                ),
               ),
-              top: BorderSide(
-                color: ColorUtility.color999999.withValues(alpha: 0.25),
-                width: 1.0,
-              ),
-            )),
+            ),
             child: Text(
               // "Withdrawal History",
-              "Withdraw History Screen",
+              CommonMethod.deviceTypeIsIos()
+                  ? "Withdraw History Screen"
+                  : "Withdrawal History",
               textAlign: TextAlign.center,
               style: StyleUtility.ts16white400SoroFBF8FF,
             ),
@@ -57,20 +61,22 @@ class WalletTabView extends StatelessWidget {
                       width: 70.w,
                       alignment: Alignment.center,
                       decoration: BoxDecoration(
-                          gradient: controller.selectedTabIndex.value == 1
-                              ? gradient
-                              : disableGradient,
-                          borderRadius: BorderRadius.circular(4.w)),
+                        gradient: controller.selectedTabIndex.value == 1
+                            ? gradient
+                            : disableGradient,
+                        borderRadius: BorderRadius.circular(4.w),
+                      ),
                       child: Text(
                         'StepMint Wallet',
                         style: StyleUtility.ts12white400SoroFBF8FF.copyWith(
-                            fontSize: TextSizeUtility.textSize11.sp,
-                            fontWeight: controller.selectedTabIndex.value == 1
-                                ? FontWeight.w600
-                                : FontWeight.w400,
-                            color: controller.selectedTabIndex.value == 1
-                                ? ColorUtility.colorFFFFF
-                                : ColorUtility.colorDBDBDB),
+                          fontSize: TextSizeUtility.textSize11.sp,
+                          fontWeight: controller.selectedTabIndex.value == 1
+                              ? FontWeight.w600
+                              : FontWeight.w400,
+                          color: controller.selectedTabIndex.value == 1
+                              ? ColorUtility.colorFFFFF
+                              : ColorUtility.colorDBDBDB,
+                        ),
                       ),
                     ),
                   ),
@@ -86,20 +92,22 @@ class WalletTabView extends StatelessWidget {
                       padding: EdgeInsets.symmetric(horizontal: 2, vertical: 8),
                       alignment: Alignment.center,
                       decoration: BoxDecoration(
-                          gradient: controller.selectedTabIndex.value == 2
-                              ? gradient
-                              : disableGradient,
-                          borderRadius: BorderRadius.circular(4.w)),
+                        gradient: controller.selectedTabIndex.value == 2
+                            ? gradient
+                            : disableGradient,
+                        borderRadius: BorderRadius.circular(4.w),
+                      ),
                       child: Text(
                         'Business Wallet',
                         style: StyleUtility.ts12white400SoroFBF8FF.copyWith(
-                            fontSize: TextSizeUtility.textSize11.sp,
-                            fontWeight: controller.selectedTabIndex.value == 2
-                                ? FontWeight.w600
-                                : FontWeight.w400,
-                            color: controller.selectedTabIndex.value == 2
-                                ? ColorUtility.colorFFFFF
-                                : ColorUtility.colorDBDBDB),
+                          fontSize: TextSizeUtility.textSize11.sp,
+                          fontWeight: controller.selectedTabIndex.value == 2
+                              ? FontWeight.w600
+                              : FontWeight.w400,
+                          color: controller.selectedTabIndex.value == 2
+                              ? ColorUtility.colorFFFFF
+                              : ColorUtility.colorDBDBDB,
+                        ),
                       ),
                     ),
                   ),
@@ -115,20 +123,22 @@ class WalletTabView extends StatelessWidget {
                       padding: EdgeInsets.symmetric(horizontal: 2, vertical: 8),
                       alignment: Alignment.center,
                       decoration: BoxDecoration(
-                          gradient: controller.selectedTabIndex.value == 3
-                              ? gradient
-                              : disableGradient,
-                          borderRadius: BorderRadius.circular(4.w)),
+                        gradient: controller.selectedTabIndex.value == 3
+                            ? gradient
+                            : disableGradient,
+                        borderRadius: BorderRadius.circular(4.w),
+                      ),
                       child: Text(
                         'Vesting Wallet',
                         style: StyleUtility.ts12white400SoroFBF8FF.copyWith(
-                            fontSize: TextSizeUtility.textSize11.sp,
-                            fontWeight: controller.selectedTabIndex.value == 3
-                                ? FontWeight.w600
-                                : FontWeight.w400,
-                            color: controller.selectedTabIndex.value == 3
-                                ? ColorUtility.colorFFFFF
-                                : ColorUtility.colorDBDBDB),
+                          fontSize: TextSizeUtility.textSize11.sp,
+                          fontWeight: controller.selectedTabIndex.value == 3
+                              ? FontWeight.w600
+                              : FontWeight.w400,
+                          color: controller.selectedTabIndex.value == 3
+                              ? ColorUtility.colorFFFFF
+                              : ColorUtility.colorDBDBDB,
+                        ),
                       ),
                     ),
                   ),
@@ -141,11 +151,11 @@ class WalletTabView extends StatelessWidget {
             child: controller.selectedTabIndex.value == 1
                 ? StepWalletHistoryScreen()
                 : controller.selectedTabIndex.value == 2
-                    ? ReferralWalletHistoryScreen()
-                    : controller.selectedTabIndex.value == 3
-                        ? VestingWalletHistoryScreen()
-                        : Container(),
-          )
+                ? ReferralWalletHistoryScreen()
+                : controller.selectedTabIndex.value == 3
+                ? VestingWalletHistoryScreen()
+                : Container(),
+          ),
         ],
       );
     });

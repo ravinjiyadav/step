@@ -148,7 +148,7 @@ class _DrawerMenuScreenState extends State<DrawerMenuScreen> {
                     CommonMethod.deviceTypeIsIos()
                         ? Container()
                         : DrawerTileWidget(
-                            title: "My Bucket",
+                            title: "My Subscription",
                             image: ImageUtility.mysubscriptionIcon,
                             onTap: () {
                               Routes.subscription();
