@@ -74,8 +74,7 @@ class NftBoxSubscriptionPage extends StatelessWidget {
                   mainAxisAlignment: MainAxisAlignment.spaceBetween,
                   children: [
                     Text(
-                     // "Total Subscription",
-                      "Total Alliance",
+                      "Total Subscription",
                       style: StyleUtility.soraRegularDBDBDBTextStyle.copyWith(
                         fontSize: 12.sp,
                         color: ColorUtility.colorD3D3AF,

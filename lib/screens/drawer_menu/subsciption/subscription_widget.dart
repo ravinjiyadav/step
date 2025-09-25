@@ -124,7 +124,7 @@ Widget subscriptionWidget(
                                     ? differenceInDays == 0
                                           ? "Expire Today"
                                           : "Expire in ${differenceInDays.toString()} Days"
-                                    : "Active",
+                                    : "Subscribed",
                                 style: StyleUtility.soraBoldFFFFFTextStyle
                                     .copyWith(fontSize: 12.sp),
                               ),

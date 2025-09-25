@@ -13,7 +13,7 @@ class SubscriptionPage extends StatelessWidget {
   Widget build(BuildContext context) {
     return Scaffold(
         appBar: appbarOnlyTitleCenter(
-            "My Bucket",
+            "My Subscription",
             centerTitle: false, isBackBtnShow: true),
         body: SafeArea(
           child: Obx(
