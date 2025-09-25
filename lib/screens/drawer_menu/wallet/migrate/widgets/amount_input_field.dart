@@ -2,6 +2,7 @@ import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:step_app/utilities/common_method.dart';
 import 'package:step_app/utilities/style_utility.dart';
 import 'package:step_app/utilities/text_size_utility.dart';
 import 'package:step_app/widgets/textfield/validations_field.dart';
@@ -25,7 +26,7 @@ class AmountInputField extends StatelessWidget {
           mainAxisAlignment: MainAxisAlignment.spaceBetween,
           children: [
             Text(
-              "Amount",
+              CommonMethod.deviceTypeIsIos() ? "MNT" : "Amount",
               style: StyleUtility.soraRegularWhiteTextStyle.copyWith(
                 fontSize: TextSizeUtility.textSize16.sp,
                 fontWeight: FontWeight.w400,
@@ -63,7 +64,7 @@ class AmountInputField extends StatelessWidget {
               filled: true,
               fillColor: Colors.transparent,
               hintStyle: StyleUtility.hintTextStyle,
-              hintText: AppStrings.hintEnterAmount,
+              hintText: CommonMethod.deviceTypeIsIos()? "Enter MNT" : "Enter Amount",
               labelStyle: StyleUtility.hintTextStyle,
 
               border: OutlineInputBorder(

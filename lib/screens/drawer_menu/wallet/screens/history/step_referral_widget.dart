@@ -3,6 +3,8 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:step_app/routes/app_routes.dart';
 import 'package:step_app/screens/drawer_menu/wallet/model/step_wallet_history_model.dart';
 import 'package:step_app/utilities/color_utility.dart';
+import 'package:step_app/utilities/common_alert_dialog.dart';
+import 'package:step_app/utilities/common_method.dart';
 import 'package:step_app/utilities/style_utility.dart';
 import 'package:step_app/utilities/text_size_utility.dart';
 import 'package:step_app/widgets/buttons/custom_button.dart';
@@ -58,11 +60,13 @@ class StepReferralWidget extends StatelessWidget {
 
           SizedBox(height: 8.h),
 
-          data.type == "Adjustment" ? BalanceAdjustmentView(data: data):
-
-          data.type == "Withdraw" ?withdrawalView() : migrateView(),
-        //  withdrawalView(),
-        // withdrawalView(),
+          data.type == "Adjustment"
+              ? BalanceAdjustmentView(data: data)
+              : data.type == "Withdraw"
+              ? withdrawalView()
+              : migrateView(),
+          //  withdrawalView(),
+          // withdrawalView(),
         ],
       ),
     );
@@ -196,14 +200,16 @@ class StepReferralWidget extends StatelessWidget {
                   crossAxisAlignment: CrossAxisAlignment.end,
                   children: [
                     Text(
-                      "Amount",
+                      CommonMethod.deviceTypeIsIos() ? "MNT" : "Amount",
                       style: StyleUtility.soraRegular999999TextStyle.copyWith(
                         fontSize: TextSizeUtility.textSize10.sp,
                       ),
                     ),
                     SizedBox(height: 7.h),
                     Text(
-                      "${data.usdAmount} MNT",
+                      CommonMethod.deviceTypeIsIos()
+                          ? "${data.usdAmount} "
+                          : "${data.usdAmount} MNT",
                       style: StyleUtility.soraRegular2F3034TextStyle.copyWith(
                         color: data.status?.toLowerCase() == "approved"
                             ? ColorUtility.color20CA3B
@@ -332,19 +338,14 @@ class StepReferralWidget extends StatelessWidget {
   }
 }
 
-
 class BalanceAdjustmentView extends StatelessWidget {
-  const BalanceAdjustmentView({
-    super.key,
-    required this.data,
-  });
+  const BalanceAdjustmentView({super.key, required this.data});
 
   final History data;
 
   @override
   Widget build(BuildContext context) {
     return Column(
-
       children: [
         Padding(
           padding: EdgeInsets.all(8.w),
@@ -356,17 +357,17 @@ class BalanceAdjustmentView extends StatelessWidget {
                 children: [
                   Text(
                     "Adjustment Date",
-                    style: StyleUtility.soraRegular999999TextStyle
-                        .copyWith(fontSize: TextSizeUtility.textSize10.sp),
+                    style: StyleUtility.soraRegular999999TextStyle.copyWith(
+                      fontSize: TextSizeUtility.textSize10.sp,
+                    ),
                   ),
-                  SizedBox(
-                    height: 2.h,
-                  ),
+                  SizedBox(height: 2.h),
                   Text(
                     data.requestedDate ?? "",
                     style: StyleUtility.soraRegular2F3034TextStyle.copyWith(
-                        color: ColorUtility.colorFBF8FF,
-                        fontSize: TextSizeUtility.textSize12.sp),
+                      color: ColorUtility.colorFBF8FF,
+                      fontSize: TextSizeUtility.textSize12.sp,
+                    ),
                   ),
                 ],
               ),
@@ -376,21 +377,23 @@ class BalanceAdjustmentView extends StatelessWidget {
                 children: [
                   Text(
                     "Status",
-                    style: StyleUtility.soraRegular999999TextStyle
-                        .copyWith(fontSize: TextSizeUtility.textSize12.sp),
+                    style: StyleUtility.soraRegular999999TextStyle.copyWith(
+                      fontSize: TextSizeUtility.textSize12.sp,
+                    ),
                   ),
-                  SizedBox(
-                    height: 7.h,
-                  ),
+                  SizedBox(height: 7.h),
                   Text(
                     data.status ?? "",
                     style: StyleUtility.soraRegular2F3034TextStyle.copyWith(
-                        color: data.status?.toLowerCase() == "approved" || data.status?.toLowerCase() == "adjusted"
-                            ? ColorUtility.color20CA3B
-                            : data.status?.toLowerCase() == "pending"
-                            ? ColorUtility.colorFFEE58
-                            : ColorUtility.colorFC2E2E,
-                        fontSize: TextSizeUtility.textSize12.sp),
+                      color:
+                          data.status?.toLowerCase() == "approved" ||
+                              data.status?.toLowerCase() == "adjusted"
+                          ? ColorUtility.color20CA3B
+                          : data.status?.toLowerCase() == "pending"
+                          ? ColorUtility.colorFFEE58
+                          : ColorUtility.colorFC2E2E,
+                      fontSize: TextSizeUtility.textSize12.sp,
+                    ),
                   ),
                 ],
               ),
@@ -407,17 +410,17 @@ class BalanceAdjustmentView extends StatelessWidget {
                 children: [
                   Text(
                     "Adjustment Time",
-                    style: StyleUtility.soraRegular999999TextStyle
-                        .copyWith(fontSize: TextSizeUtility.textSize10.sp),
+                    style: StyleUtility.soraRegular999999TextStyle.copyWith(
+                      fontSize: TextSizeUtility.textSize10.sp,
+                    ),
                   ),
-                  SizedBox(
-                    height: 2.h,
-                  ),
+                  SizedBox(height: 2.h),
                   Text(
                     data.requestedTime ?? "",
                     style: StyleUtility.soraRegular2F3034TextStyle.copyWith(
-                        color: ColorUtility.colorFBF8FF,
-                        fontSize: TextSizeUtility.textSize12.sp),
+                      color: ColorUtility.colorFBF8FF,
+                      fontSize: TextSizeUtility.textSize12.sp,
+                    ),
                   ),
                 ],
               ),
@@ -426,23 +429,25 @@ class BalanceAdjustmentView extends StatelessWidget {
                 crossAxisAlignment: CrossAxisAlignment.end,
                 children: [
                   Text(
-                    "Amount",
-                    style: StyleUtility.soraRegular999999TextStyle
-                        .copyWith(fontSize: TextSizeUtility.textSize10.sp),
+                    CommonMethod.deviceTypeIsIos() ? "MNT" : "Amount",
+                    style: StyleUtility.soraRegular999999TextStyle.copyWith(
+                      fontSize: TextSizeUtility.textSize10.sp,
+                    ),
                   ),
-                  SizedBox(
-                    height: 7.h,
-                  ),
+                  SizedBox(height: 7.h),
                   Text(
-                    "${data.usdAmount} MNT",
+                    CommonMethod.deviceTypeIsIos()
+                        ? "${data.usdAmount}"
+                        : "${data.usdAmount} MNT",
                     style: StyleUtility.soraRegular2F3034TextStyle.copyWith(
-                        color: data.status?.toLowerCase() == "approved"
-                            ? ColorUtility.color20CA3B
-                            : data.status?.toLowerCase() == "pending"
-                            ? ColorUtility.colorFFEE58
-                            : ColorUtility.colorFC2E2E,
-                        //ColorUtility.colorFBF8FF,
-                        fontSize: TextSizeUtility.textSize12.sp),
+                      color: data.status?.toLowerCase() == "approved"
+                          ? ColorUtility.color20CA3B
+                          : data.status?.toLowerCase() == "pending"
+                          ? ColorUtility.colorFFEE58
+                          : ColorUtility.colorFC2E2E,
+                      //ColorUtility.colorFBF8FF,
+                      fontSize: TextSizeUtility.textSize12.sp,
+                    ),
                   ),
                 ],
               ),
@@ -453,4 +458,3 @@ class BalanceAdjustmentView extends StatelessWidget {
     );
   }
 }
-

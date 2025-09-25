@@ -10,6 +10,7 @@ import 'package:step_app/screens/drawer_menu/withdraw/withdraw_controller.dart';
 import 'package:step_app/screens/enums/wallet_withdrawal_type.dart';
 import 'package:step_app/utilities/app_strings.dart';
 import 'package:step_app/utilities/color_utility.dart';
+import 'package:step_app/utilities/common_method.dart';
 import 'package:step_app/utilities/const_funtions.dart';
 import 'package:step_app/utilities/enum.dart';
 import 'package:step_app/utilities/style_utility.dart';
@@ -52,9 +53,17 @@ Widget withdrawContainer(WithdrawController controller) {
           sizedboxheight(25),
           amountField(controller),
           sizedboxheight(15),
-          text("Withdraw Fee 4%"),
+          text(
+            CommonMethod.deviceTypeIsIos()
+                ? "Withdrawal Deduction: 4%"
+                : "Withdraw Fee 4%",
+          ),
           sizedboxheight(7),
-          text("Burning Fee 1%"),
+          text(
+            CommonMethod.deviceTypeIsIos()
+                ? "Burning Deduction: 1%"
+                : "Burning Fee 1%",
+          ),
           sizedboxheight(7),
           Obx(
             () => text("You will get : ${controller.receivedAmount.value} MNT"),
@@ -158,7 +167,7 @@ Widget amountField(WithdrawController controller) {
         mainAxisAlignment: MainAxisAlignment.spaceBetween,
         children: [
           Text(
-            "Amount",
+            CommonMethod.deviceTypeIsIos() ? "MNT" : "Amount",
             style: StyleUtility.soraRegularWhiteTextStyle.copyWith(
               fontSize: TextSizeUtility.textSize16.sp,
               fontWeight: FontWeight.w400,
@@ -205,7 +214,9 @@ Widget amountField(WithdrawController controller) {
                   filled: true,
                   fillColor: Colors.transparent,
                   hintStyle: StyleUtility.hintTextStyle,
-                  hintText: AppStrings.hintEnterAmount,
+                  hintText: CommonMethod.deviceTypeIsIos()
+                      ? "Enter MNT"
+                      : "Enter Amount",
                   labelStyle: StyleUtility.hintTextStyle,
                   suffixIcon: InkWell(
                     onTap: () {
