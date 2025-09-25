@@ -1,4 +1,6 @@
 // ignore_for_file: prefer_const_constructors
+import 'dart:io';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
@@ -59,7 +61,7 @@ class _DrawerMenuScreenState extends State<DrawerMenuScreen> {
                       ),
                       key: Key('1'),
                       title: Text(
-                        "My Earnings",
+                        "My Rewards",
                         style: StyleUtility.soraRegular2F3034TextStyle.copyWith(
                           fontSize: TextSizeUtility.textSize16.sp,
                           color: ColorUtility.whiteColor,
@@ -143,15 +145,15 @@ class _DrawerMenuScreenState extends State<DrawerMenuScreen> {
                         Routes.stakingScreen();
                       },
                     ),
-                    DrawerTileWidget(
-                      title: deviceTypeIsIos()
-                          ? "My Bucket"
-                          : "My Subscription",
-                      image: ImageUtility.mysubscriptionIcon,
-                      onTap: () {
-                        Routes.subscription();
-                      },
-                    ),
+                    Platform.isIOS
+                        ? Container()
+                        : DrawerTileWidget(
+                            title: "My Bucket",
+                            image: ImageUtility.mysubscriptionIcon,
+                            onTap: () {
+                              Routes.subscription();
+                            },
+                          ),
 
                     DrawerTileWidget(
                       title: "Help & Support",
@@ -213,13 +215,13 @@ class _DrawerMenuScreenState extends State<DrawerMenuScreen> {
                             Routes.privacyPolicyWebViewScreen();
                           },
                         ),
-                        DrawerTileWidget(
-                          title: "FAQs",
-                          image: ImageUtility.faqIcon,
-                          onTap: () {
-                            Routes.faqScreen();
-                          },
-                        ),
+                        // DrawerTileWidget(
+                        //   title: "FAQs",
+                        //   image: ImageUtility.faqIcon,
+                        //   onTap: () {
+                        //     Routes.faqScreen();
+                        //   },
+                        // ),
                       ],
                     ),
                     DrawerTileWidget(

@@ -126,7 +126,8 @@ class _VestingWalletHistoryScreenState
                         crossAxisAlignment: CrossAxisAlignment.center,
                         children: [
                           Text(
-                            "Amount",
+                            // "Amount",
+                            "MNT",
                             style: StyleUtility.soraRegular999999TextStyle
                                 .copyWith(
                                     fontSize: TextSizeUtility.textSize10.sp),
@@ -135,7 +136,7 @@ class _VestingWalletHistoryScreenState
                             height: 7.h,
                           ),
                           Text(
-                            "${history.amount ?? ""} MNT",
+                            history.amount ?? "",
                             style: StyleUtility.soraBoldFFFFFTextStyle.copyWith(
                                 color: ColorUtility.colorFBF8FF,
                                 fontSize: TextSizeUtility.textSize12.sp),

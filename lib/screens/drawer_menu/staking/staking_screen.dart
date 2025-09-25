@@ -220,7 +220,7 @@ class _StakingScreenState extends State<StakingScreen> {
                                                                     .center,
                                                             children: [
                                                               Text(
-                                                                "Released Amount",
+                                                                "Released MNT",
                                                                 style: StyleUtility
                                                                     .soraRegular999999TextStyle
                                                                     .copyWith(
@@ -328,7 +328,7 @@ class _StakingScreenState extends State<StakingScreen> {
                                                                   .start,
                                                           children: [
                                                             Text(
-                                                              "Stake Amount",
+                                                              "Stake MNT",
                                                               style: StyleUtility
                                                                   .soraRegular999999TextStyle
                                                                   .copyWith(
@@ -357,7 +357,7 @@ class _StakingScreenState extends State<StakingScreen> {
                                                               TextSizeUtility
                                                                   .textSize14
                                                                   .sp,
-                                                          buttonText: "Claim",
+                                                          buttonText: "Collect",
                                                           buttonType: data
                                                                       .claim ==
                                                                   0

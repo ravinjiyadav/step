@@ -50,10 +50,16 @@ class NftBoxSubscriptionPage extends StatelessWidget {
                 Row(
                   mainAxisAlignment: MainAxisAlignment.spaceBetween,
                   children: [
-                    Text(
-                      "NFT Box",
-                      style: StyleUtility.soraSemiBoldFBF8FFTextStyle.copyWith(
-                        fontSize: 22.sp,
+                    InkWell(
+            onTap :(){
+
+            //  AppLogger.logD("${Navigator.maybePop(context)}");
+            },
+                      child: Text(
+                        "NFT Box",
+                        style: StyleUtility.soraSemiBoldFBF8FFTextStyle.copyWith(
+                          fontSize: 22.sp,
+                        ),
                       ),
                     ),
                     Text(
@@ -68,7 +74,8 @@ class NftBoxSubscriptionPage extends StatelessWidget {
                   mainAxisAlignment: MainAxisAlignment.spaceBetween,
                   children: [
                     Text(
-                      "Total Subscription",
+                     // "Total Subscription",
+                      "Total Alliance",
                       style: StyleUtility.soraRegularDBDBDBTextStyle.copyWith(
                         fontSize: 12.sp,
                         color: ColorUtility.colorD3D3AF,
@@ -175,7 +182,7 @@ class NftBoxSubscriptionPage extends StatelessWidget {
                                       onTap: () {
                                         Routes.nftboxHistoryScreen();
                                       },
-                                      buttonText: "View Subscription History",
+                                      buttonText: "View History",
                                     ),
                                     SizedBox(height: 8.h),
                                   ],
@@ -186,47 +193,47 @@ class NftBoxSubscriptionPage extends StatelessWidget {
                         ),
                       )
                     : SizedBox(),
-                deviceTypeIsIos()
-                    ? Padding(
-                        padding: EdgeInsets.only(
-                          left: 5.w,
-                          right: 5.w,
-                          top: 10.h,
-                        ),
-                        child: RichText(
-                          textAlign: TextAlign.center,
-                          text: TextSpan(
-                            text:
-                                'To purchase any subscription package, simply visit',
-                            style: StyleUtility.ts16white400SoroFBF8FF.copyWith(
-                              fontSize: 16.sp,
-                            ),
-                            children: <TextSpan>[
-                              TextSpan(
-                                text: ' Stepmint.io ',
-                                style: StyleUtility.ts16white400SoroFBF8FF
-                                    .copyWith(
-                                      color: ColorUtility.color5C65E1,
-                                      fontSize: 16.sp,
-                                    ),
-                                recognizer: TapGestureRecognizer()
-                                  ..onTap = () async {
-                                    AppLogger.logD("Tapped");
-                                    await Clipboard.setData(
-                                      ClipboardData(text: "StepMint.io"),
-                                    );
-                                    // AppNotifier.showSuccessSnackBar(
-                                    //     message: "Copied StepMint.io");
-                                    AppNotifier.showSuccessSnackBar(
-                                      message: AppStrings.toastCopiedStepMintIo,
-                                    );
-                                  },
-                              ),
-                            ],
-                          ),
-                        ),
-                      )
-                    : const SizedBox(),
+              //   deviceTypeIsIos()
+              //       ? Padding(
+              //           padding: EdgeInsets.only(
+              //             left: 5.w,
+              //             right: 5.w,
+              //             top: 10.h,
+              //           ),
+              //           child: RichText(
+              //             textAlign: TextAlign.center,
+              //             text: TextSpan(
+              //               text:
+              //                   'To purchase any subscription package, simply visit',
+              //               style: StyleUtility.ts16white400SoroFBF8FF.copyWith(
+              //                 fontSize: 16.sp,
+              //               ),
+              //               children: <TextSpan>[
+              //                 TextSpan(
+              //                   text: ' Stepmint.io ',
+              //                   style: StyleUtility.ts16white400SoroFBF8FF
+              //                       .copyWith(
+              //                         color: ColorUtility.color5C65E1,
+              //                         fontSize: 16.sp,
+              //                       ),
+              //                   recognizer: TapGestureRecognizer()
+              //                     ..onTap = () async {
+              //                       AppLogger.logD("Tapped");
+              //                       await Clipboard.setData(
+              //                         ClipboardData(text: "StepMint.io"),
+              //                       );
+              //                       // AppNotifier.showSuccessSnackBar(
+              //                       //     message: "Copied StepMint.io");
+              //                       AppNotifier.showSuccessSnackBar(
+              //                         message: AppStrings.toastCopiedStepMintIo,
+              //                       );
+              //                     },
+              //                 ),
+              //               ],
+              //             ),
+              //           ),
+              //         )
+              //       : const SizedBox(),
               ],
             ),
           ),
