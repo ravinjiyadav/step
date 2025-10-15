@@ -94,4 +94,7 @@ class AppStrings {
       "File Size must be less than 5 MB";
   static const String toastPleaseTryAgain = "Please Try Again!";
   static const String toastPleaseCheckTermsConditions = "Please check terms & conditions";
+
+  static const String coinName = "Anant";
+
 }

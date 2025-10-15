@@ -3,8 +3,9 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
 import 'package:step_app/routes/app_routes.dart';
 import 'package:step_app/screens/drawer_menu/wallet/controller/wallet_controller.dart';
-import 'package:step_app/screens/drawer_menu/wallet/screens/wallet/widgets/wallet_select_widget.dart';
+import 'package:step_app/screens/drawer_menu/wallet/screens/wallet/widgets/select_wallet_widget.dart';
 import 'package:step_app/screens/enums/wallet_withdrawal_type.dart';
+import 'package:step_app/utilities/app_strings.dart';
 import 'package:step_app/utilities/color_utility.dart';
 import 'package:step_app/utilities/style_utility.dart';
 
@@ -60,6 +61,7 @@ class SelectWithdrawWalletView extends StatelessWidget {
             SelectWalletWidget(
               index: 2,
               buttonTextFirst: "Withdraw",
+              coinName: AppStrings.coinName,
 
               onButtonTap1: () {
                 Get.back();
@@ -73,7 +75,7 @@ class SelectWithdrawWalletView extends StatelessWidget {
             SizedBox(height: 15.h),
             SelectWalletWidget(
               buttonTextFirst: "Withdraw",
-
+              coinName: AppStrings.coinName,
               onButtonTap1: () {
                 Get.back();
                 Routes.withdrawScreen(WalletWithdrawalType.referralWallet);
@@ -91,6 +93,7 @@ class SelectWithdrawWalletView extends StatelessWidget {
             SizedBox(height: 15.h),
             SelectWalletWidget(
               title: "Vesting Wallet",
+              coinName: AppStrings.coinName,
               index: 3,
               buttonTextFirst: "Stake",
               onButtonTap1: () {

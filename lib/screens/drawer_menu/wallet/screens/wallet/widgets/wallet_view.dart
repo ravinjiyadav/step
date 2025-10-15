@@ -74,7 +74,7 @@ class WalletView extends StatelessWidget {
                         style: StyleUtility.ts24white600SoroFBF8FF,
                         children: <TextSpan>[
                           TextSpan(
-                            text: ' MNT',
+                            text: ' ${AppStrings.coinName}',
                             style: TextStyle(
                               fontWeight: FontWeight.w300,
                               fontSize: TextSizeUtility.textSize16,

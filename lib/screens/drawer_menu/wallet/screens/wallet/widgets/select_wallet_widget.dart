@@ -15,6 +15,7 @@ class SelectWalletWidget extends StatelessWidget {
   final int? index;
   final String buttonTextFirst;
   final String? buttonTextSecond;
+  final String coinName;
   final VoidCallback? onButtonTap1;
   final VoidCallback? onButtonTap2;
 
@@ -25,7 +26,7 @@ class SelectWalletWidget extends StatelessWidget {
     this.onButtonTap2,
     this.index,
     required this.buttonTextFirst,
-    this.buttonTextSecond,
+    this.buttonTextSecond, required this.coinName,
   });
 
   @override
@@ -85,9 +86,10 @@ class SelectWalletWidget extends StatelessWidget {
                             text: balance,
                             style: StyleUtility.soraBoldFBF8FFTextStyle
                                 .copyWith(fontSize: 12.sp),
-                            children: const <TextSpan>[
+                            children:  <TextSpan>[
                               TextSpan(
-                                text: ' MNT',
+                               // text: ' MNT',
+                                text: ' $coinName',
                                 style: TextStyle(
                                   fontWeight: FontWeight.bold,
                                   fontSize: 8,
