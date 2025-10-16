@@ -53,9 +53,9 @@ class WithdrawWalletRepository {
         .then((value) => VestingWalletReleaseHistoryModel.fromJson(value));
   }
 
-  static Future<BusinessWalletDetailModel> businessWalletDetails() async {
+  static Future<BusinessWalletDetailModel> businessWalletDetails(Map<String, dynamic> perms) async {
     String path = "/transfer";
-    return await ApiService.getRequest(path)
+    return await ApiService.getRequest(path,queryParameter: perms)
         .then((value) => BusinessWalletDetailModel.fromJson(value));
   }
 

@@ -45,7 +45,9 @@ class TransferController extends GetxController {
     isLoading.value = true;
 
     try {
-      await WithdrawWalletRepository.businessWalletDetails()
+
+      Map<String, dynamic> req = {"wallet_id": transferType == TransferType.businessWallet ? 4 : 6};
+      await WithdrawWalletRepository.businessWalletDetails(req)
           .then((value) async {
             if (value.success == true && value.data != null) {
               businessWalletDetail.value = value.data!;
