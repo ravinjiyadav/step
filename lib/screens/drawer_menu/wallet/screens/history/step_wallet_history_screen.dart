@@ -50,7 +50,7 @@ class _StepWalletHistoryScreenState extends State<StepWalletHistoryScreen> {
 
           History data = controller.walletHistoryList[index];
 
-          return StepReferralWidget(data: data);
+          return StepReferralWidget(data: data,coinName: "MNT");
         },
       );
     });

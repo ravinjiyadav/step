@@ -95,6 +95,6 @@ class AppStrings {
   static const String toastPleaseTryAgain = "Please Try Again!";
   static const String toastPleaseCheckTermsConditions = "Please check terms & conditions";
 
-  static const String coinName = "Anant";
+  static const String coinName = "ANANT";
 
 }

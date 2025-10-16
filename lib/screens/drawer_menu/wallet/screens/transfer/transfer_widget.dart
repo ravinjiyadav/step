@@ -17,13 +17,13 @@ Widget amountTransferField(TransferController controller) {
         mainAxisAlignment: MainAxisAlignment.spaceBetween,
         children: [
           Text(
-            CommonMethod.deviceTypeIsIos() ? "MNT" : "Amount",
+            CommonMethod.deviceTypeIsIos() ? controller.coinName : "Amount",
             style: StyleUtility.soraRegularWhiteTextStyle.copyWith(
                 fontSize: TextSizeUtility.textSize16.sp,
                 fontWeight: FontWeight.w400),
           ),
           Text(
-            "Balance: ${controller.balance ?? 0} MNT",
+            "Balance: ${controller.balance ?? 0} ${controller.coinName}",
             style: StyleUtility.ts14white400Soro
                 .copyWith(color: ColorUtility.colorE8E8E8),
           ),
@@ -54,7 +54,7 @@ Widget amountTransferField(TransferController controller) {
                   fillColor: Colors.transparent,
                   hintStyle: StyleUtility.hintTextStyle,
                   hintText: CommonMethod.deviceTypeIsIos()
-                      ? "Enter MNT"
+                      ? "Enter ${controller.coinName}"
                       : "Enter Amount",
                   labelStyle: StyleUtility.hintTextStyle,
                   suffixIcon: InkWell(

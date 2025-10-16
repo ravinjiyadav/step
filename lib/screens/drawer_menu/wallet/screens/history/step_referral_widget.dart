@@ -10,9 +10,10 @@ import 'package:step_app/utilities/text_size_utility.dart';
 import 'package:step_app/widgets/buttons/custom_button.dart';
 
 class StepReferralWidget extends StatelessWidget {
-  const StepReferralWidget({super.key, required this.data});
+  const StepReferralWidget({super.key, required this.data, required this.coinName});
 
   final History data;
+  final String coinName;
 
   @override
   Widget build(BuildContext context) {
@@ -63,7 +64,7 @@ class StepReferralWidget extends StatelessWidget {
           data.type == "Adjustment"
               ? BalanceAdjustmentView(data: data)
               : data.type == "Withdraw"
-              ? withdrawalView()
+              ? withdrawalView(coinName)
               : migrateView(),
           //  withdrawalView(),
           // withdrawalView(),
@@ -72,7 +73,7 @@ class StepReferralWidget extends StatelessWidget {
     );
   }
 
-  Widget withdrawalView() {
+  Widget withdrawalView(String coinName) {
     return Container(
       padding: EdgeInsets.symmetric(horizontal: 8.w),
 
@@ -200,7 +201,8 @@ class StepReferralWidget extends StatelessWidget {
                   crossAxisAlignment: CrossAxisAlignment.end,
                   children: [
                     Text(
-                      CommonMethod.deviceTypeIsIos() ? "MNT" : "Amount",
+                    //  CommonMethod.deviceTypeIsIos() ? "MNT" : "Amount",
+                      CommonMethod.deviceTypeIsIos() ? coinName : "Amount",
                       style: StyleUtility.soraRegular999999TextStyle.copyWith(
                         fontSize: TextSizeUtility.textSize10.sp,
                       ),
@@ -209,7 +211,8 @@ class StepReferralWidget extends StatelessWidget {
                     Text(
                       CommonMethod.deviceTypeIsIos()
                           ? "${data.usdAmount} "
-                          : "${data.usdAmount} MNT",
+                         // : "${data.usdAmount} MNT",
+                          : "${data.usdAmount} $coinName",
                       style: StyleUtility.soraRegular2F3034TextStyle.copyWith(
                         color: data.status?.toLowerCase() == "approved"
                             ? ColorUtility.color20CA3B

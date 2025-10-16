@@ -66,7 +66,7 @@ Widget withdrawContainer(WithdrawController controller) {
           ),
           sizedboxheight(7),
           Obx(
-            () => text("You will get : ${controller.receivedAmount.value} MNT"),
+            () => text("You will get : ${controller.receivedAmount.value} ${AppStrings.coinName}"),
           ),
           sizedboxheight(20),
           Row(
@@ -167,14 +167,14 @@ Widget amountField(WithdrawController controller) {
         mainAxisAlignment: MainAxisAlignment.spaceBetween,
         children: [
           Text(
-            CommonMethod.deviceTypeIsIos() ? "MNT" : "Amount",
+            CommonMethod.deviceTypeIsIos() ? AppStrings.coinName : "Amount",
             style: StyleUtility.soraRegularWhiteTextStyle.copyWith(
               fontSize: TextSizeUtility.textSize16.sp,
               fontWeight: FontWeight.w400,
             ),
           ),
           Text(
-            "Balance: ${controller.balanceAvaliable.value} MNT",
+            "Balance: ${controller.balanceAvaliable.value} ${AppStrings.coinName}",
             style: StyleUtility.ts14white400Soro.copyWith(
               color: ColorUtility.colorE8E8E8,
             ),
@@ -215,7 +215,7 @@ Widget amountField(WithdrawController controller) {
                   fillColor: Colors.transparent,
                   hintStyle: StyleUtility.hintTextStyle,
                   hintText: CommonMethod.deviceTypeIsIos()
-                      ? "Enter MNT"
+                      ? "Enter ${AppStrings.coinName}"
                       : "Enter Amount",
                   labelStyle: StyleUtility.hintTextStyle,
                   suffixIcon: InkWell(

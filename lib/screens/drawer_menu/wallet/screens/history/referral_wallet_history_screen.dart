@@ -49,7 +49,7 @@ class _ReferralWalletHistoryScreenState
           }
 
           History data = controller.walletHistoryList[index];
-          return StepReferralWidget(data: data);
+          return StepReferralWidget(data: data,coinName: "MNT");
         },
       );
     });

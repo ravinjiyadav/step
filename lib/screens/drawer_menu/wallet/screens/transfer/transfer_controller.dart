@@ -24,12 +24,16 @@ class TransferController extends GetxController {
 
   TransferType? transferType;
 
+  String coinName = "";
+
   @override
   void onInit() {
     super.onInit();
 
     transferType =
         (Get.arguments as TransferType?) ?? TransferType.businessCoinWallet;
+
+    coinName =  transferType == TransferType.businessWallet ? "MNT" : AppStrings.coinName;
 
     getBusinessDetails();
     fetchTransferHistory();
