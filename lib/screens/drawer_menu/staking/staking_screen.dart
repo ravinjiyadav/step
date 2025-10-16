@@ -3,6 +3,7 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
 import 'package:step_app/screens/drawer_menu/staking/staking_controller.dart';
 import 'package:step_app/screens/drawer_menu/staking/widgets/stake_view.dart';
+import 'package:step_app/utilities/app_strings.dart';
 import 'package:step_app/utilities/color_utility.dart';
 import 'package:step_app/utilities/common_method.dart';
 import 'package:step_app/utilities/const_funtions.dart';
@@ -224,7 +225,7 @@ class _StakingScreenState extends State<StakingScreen> {
                                                         children: [
                                                           Text(
                                                             CommonMethod.deviceTypeIsIos()
-                                                                ? "Released MNT"
+                                                                ? "Released ${data.releaseAmountCoinName ?? ""}"
                                                                 : "Released Amount",
                                                             style: StyleUtility
                                                                 .soraRegular999999TextStyle
@@ -238,7 +239,7 @@ class _StakingScreenState extends State<StakingScreen> {
                                                           SizedBox(height: 7.h),
                                                           Text(
                                                             // "${data.amount ?? 0} MNT",
-                                                            "${data.releaseAmount ?? ""} MNT",
+                                                            "${data.releaseAmount ?? ""} ${data.releaseAmountCoinName ?? ""}",
                                                             style: StyleUtility
                                                                 .soraRegular999999TextStyle
                                                                 .copyWith(
@@ -334,7 +335,7 @@ class _StakingScreenState extends State<StakingScreen> {
                                                       children: [
                                                         Text(
                                                           CommonMethod.deviceTypeIsIos()
-                                                              ? "Stake MNT"
+                                                              ? "Stake ${data.stakeAmountCoinName ?? ""}"
                                                               : "Stake Amount",
                                                           style: StyleUtility
                                                               .soraRegular999999TextStyle
@@ -347,7 +348,7 @@ class _StakingScreenState extends State<StakingScreen> {
                                                         ),
                                                         SizedBox(height: 7.h),
                                                         Text(
-                                                          "${data.stakeAmount} MNT",
+                                                          "${data.stakeAmount ?? ""} ${data.stakeAmountCoinName ?? ""}",
                                                           style: StyleUtility
                                                               .soraRegular999999TextStyle
                                                               .copyWith(
@@ -365,8 +366,10 @@ class _StakingScreenState extends State<StakingScreen> {
                                                       fontsize: TextSizeUtility
                                                           .textSize14
                                                           .sp,
-                                                      buttonText: CommonMethod.deviceTypeIsIos()
-                                                                ? "Collect":"Claim",
+                                                      buttonText:
+                                                          CommonMethod.deviceTypeIsIos()
+                                                          ? "Collect"
+                                                          : "Claim",
                                                       buttonType:
                                                           data.claim == 0
                                                           ? ButtonType

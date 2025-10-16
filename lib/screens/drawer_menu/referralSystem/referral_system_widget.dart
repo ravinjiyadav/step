@@ -67,9 +67,9 @@ Widget rowGradientContainer() {
                     fontSize: 14.sp,
                   ),
                 ),
-                SizedBox(width: 20.w),
+                SizedBox(width: 10.w),
                 Text(
-                  "You start\nacquiring MNT\nReward",
+                  "You start\nacquiring ${AppStrings.coinName}\nReward",
                   // "You Start\nEarning",
                   textAlign: TextAlign.center,
                   style: StyleUtility.soraRegularFBF8FFTextStyle.copyWith(
@@ -305,9 +305,10 @@ Widget detailsContainerReferral(ReferralSystemController controller) {
             children: [
               Expanded(
                 child: Text(
-                  CommonMethod.deviceTypeIsIos()
-                      ? "Total MNT Collected"
-                      : "Total Income",
+                  // CommonMethod.deviceTypeIsIos()
+                  //     ? "Total MNT Collected"
+                  //     : "Total Income",
+                  "Total Collection",
                   style: StyleUtility.headerTextStyle.copyWith(
                     fontSize: TextSizeUtility.textSize14.sp,
                     color: ColorUtility.colorD0D0D0,
@@ -530,7 +531,7 @@ Widget tabViewReferralHistoryWidget(List<ReferralHistoryModel> dataList) {
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
                           Text(
-                            CommonMethod.deviceTypeIsIos() ? "MNT" : "Amount",
+                            CommonMethod.deviceTypeIsIos() ? data.coinName : "Amount",
                             style: StyleUtility.soraRegular2F3034TextStyle
                                 .copyWith(
                                   color: ColorUtility.color999999,
@@ -539,9 +540,10 @@ Widget tabViewReferralHistoryWidget(List<ReferralHistoryModel> dataList) {
                           ),
                           SizedBox(height: 7.h),
                           Text(
-                            CommonMethod.deviceTypeIsIos()
-                                ? "${data.amount} "
-                                : "${data.amount} MNT",
+                            // CommonMethod.deviceTypeIsIos()
+                            //     ? "${data.amount} "
+                            //     : 
+                                "${data.amount} ${data.coinName}",
                             style: StyleUtility.soraRegular2F3034TextStyle
                                 .copyWith(
                                   color: ColorUtility.color20BF55,

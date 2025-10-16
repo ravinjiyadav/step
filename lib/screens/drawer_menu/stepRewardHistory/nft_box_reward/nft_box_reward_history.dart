@@ -60,8 +60,6 @@ class _NftBoxRewardHistoryState extends State<NftBoxRewardHistory> {
                     width: 1.0,
                   ),
                   borderRadius: BorderRadius.circular(12.0),
-
-                  //  gradient: LinearGradient(colors: ColorUtility.borderButtonColor)
                 ),
                 child: Column(
                   children: [
@@ -105,7 +103,7 @@ class _NftBoxRewardHistoryState extends State<NftBoxRewardHistory> {
                                 crossAxisAlignment: CrossAxisAlignment.start,
                                 children: [
                                   Text(
-                                    "MNT Reward",
+                                    "${boxReward.coinName} Reward",
                                     style: StyleUtility
                                         .soraRegular999999TextStyle
                                         .copyWith(
@@ -186,8 +184,8 @@ class _NftBoxRewardHistoryState extends State<NftBoxRewardHistory> {
                             children: [
                               Text(
                                 CommonMethod.deviceTypeIsIos()
-                                    ? "MNT Value"
-                                    : "MNT Price",
+                                    ? "${boxReward.coinName} Value"
+                                    : "${boxReward.coinName} Price",
                                 style: StyleUtility.soraRegular999999TextStyle
                                     .copyWith(
                                       fontSize: TextSizeUtility.textSize12.sp,

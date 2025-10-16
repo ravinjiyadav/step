@@ -142,9 +142,10 @@ class _CommunityRewardScreenState extends State<CommunityRewardScreen> {
                           SizedBox(height: 10.h),
                           Obx(
                             () => communityRewardCommonContainerlist(
-                              CommonMethod.deviceTypeIsIos()
-                                  ? "Total MNT Collected :"
-                                  : "Total Income :",
+                              "Total Collection :",
+                              // CommonMethod.deviceTypeIsIos()
+                              //     ? "Total MNT Collected :"
+                              //     : "Total Income :",
                               controller.teamIncome.value,
                             ),
                           ),
@@ -858,7 +859,9 @@ Widget bonusHistory(List<MatchingBonusHistoryModel> dataList) {
                     children: [
                       Text(
                         CommonMethod.deviceTypeIsIos()
-                            ? "MNT Acquired"
+                            ? 
+                            // "MNT Acquired"
+                            "${data.coinName} Acquired"
                             : "Amount",
                         style: StyleUtility.soraRegular2F3034TextStyle.copyWith(
                           color: ColorUtility.color999999,
@@ -866,7 +869,7 @@ Widget bonusHistory(List<MatchingBonusHistoryModel> dataList) {
                         ),
                       ),
                       Text(
-                        "${data.usdAmount}~${data.amount}MNT",
+                        "${data.usdAmount}~${data.amount} ${data.coinName}",
                         style: StyleUtility.soraRegular2F3034TextStyle.copyWith(
                           color: ColorUtility.color20BF55,
                           fontSize: TextSizeUtility.textSize14.sp,

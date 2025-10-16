@@ -61,7 +61,7 @@ class StakeView extends StatelessWidget {
                               .copyWith(fontSize: 14.sp),
                         ),
                         Text(
-                          "${controller.stakingModel.value.data?.vestingBalance ?? ""} MNT",
+                          "${controller.stakingModel.value.data?.vestingBalance ?? ""} ${AppStrings.coinName}",
                           style: StyleUtility.soraRegular999999TextStyle
                               .copyWith(
                                 fontSize: 14.sp,
@@ -75,13 +75,15 @@ class StakeView extends StatelessWidget {
                       mainAxisAlignment: MainAxisAlignment.spaceBetween,
                       children: [
                         Text(
-                          CommonMethod.deviceTypeIsIos() ? "MNT" : "Amount",
+                          CommonMethod.deviceTypeIsIos()
+                              ? AppStrings.coinName
+                              : "Amount",
                           style: StyleUtility.soraBoldFBF8FFTextStyle.copyWith(
                             fontSize: 16.sp,
                           ),
                         ),
                         Text(
-                          "Balance: ${controller.stakingModel.value.data?.vestingBalance ?? "0.00"} MNT ",
+                          "Balance: ${controller.stakingModel.value.data?.vestingBalance ?? "0.00"} ${AppStrings.coinName} ",
                           style: StyleUtility.soraRegular999999TextStyle
                               .copyWith(
                                 fontSize: 14.sp,
@@ -121,7 +123,7 @@ class StakeView extends StatelessWidget {
                                 fillColor: Colors.transparent,
                                 hintStyle: StyleUtility.hintTextStyle,
                                 hintText: CommonMethod.deviceTypeIsIos()
-                                    ? "Enter MNT"
+                                    ? "Enter ${AppStrings.coinName}"
                                     : "Enter Amount",
                                 labelStyle: StyleUtility.hintTextStyle,
                                 suffixIcon: InkWell(

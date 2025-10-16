@@ -42,13 +42,16 @@ class NftReward {
   String? rewardPercent;
   String? rewardDate;
   String? mntPrice;
+  String? coinName;
 
   NftReward(
       {this.reward,
         this.steps,
         this.rewardPercent,
         this.rewardDate,
-        this.mntPrice});
+        this.mntPrice,
+        this.coinName,
+        });
 
   NftReward.fromJson(Map<String, dynamic> json) {
     reward = json['reward'];
@@ -56,6 +59,7 @@ class NftReward {
     rewardPercent = json['reward_percent'];
     rewardDate = json['reward_date'];
     mntPrice = json['mnt_price'];
+    coinName = json['coinname'];
   }
 
   Map<String, dynamic> toJson() {
@@ -65,6 +69,7 @@ class NftReward {
     data['reward_percent'] = rewardPercent;
     data['reward_date'] = rewardDate;
     data['mnt_price'] = mntPrice;
+    data['coinname'] = coinName;
     return data;
   }
 }

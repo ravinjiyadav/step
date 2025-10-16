@@ -62,15 +62,20 @@ class NftHistory {
   String? amountMnt;
   String? investmentDate;
   String? expiryDate;
+  String? coinName;
 
   NftHistory(
-      {this.amountUsd, this.amountMnt, this.investmentDate, this.expiryDate});
+      {this.amountUsd, this.amountMnt, this.investmentDate, this.expiryDate
+      
+      , this.coinName
+      });
 
   NftHistory.fromJson(Map<String, dynamic> json) {
     amountUsd = json['amount_usd'];
     amountMnt = json['amount_mnt'];
     investmentDate = json['investment_date'];
     expiryDate = json['expiry_date'];
+    coinName = json['coinname'];
   }
 
   Map<String, dynamic> toJson() {
@@ -79,6 +84,7 @@ class NftHistory {
     data['amount_mnt'] = amountMnt;
     data['investment_date'] = investmentDate;
     data['expiry_date'] = expiryDate;
+    data['coinname'] = coinName;
     return data;
   }
 }
