@@ -134,7 +134,7 @@ class _CommunityRewardScreenState extends State<CommunityRewardScreen> {
                           Obx(
                             () => communityRewardCommonContainerlist(
                               CommonMethod.deviceTypeIsIos()
-                                  ? "MNT Acquired by Team :"
+                                  ? "Collected by team :"
                                   : "Team Purchase :",
                               controller.teamPurchase.value,
                             ),
