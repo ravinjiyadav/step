@@ -55,7 +55,7 @@ Widget rowGradientContainer() {
                   "Refer Your\nFriends",
                   textAlign: TextAlign.center,
                   style: StyleUtility.soraRegularFBF8FFTextStyle.copyWith(
-                    fontSize: 14.sp,
+                    fontSize: 12.sp,
                   ),
                 ),
                 SizedBox(width: 40.w),
@@ -64,7 +64,7 @@ Widget rowGradientContainer() {
                   // "They Purchase\nPlan",
                   textAlign: TextAlign.center,
                   style: StyleUtility.soraRegularFBF8FFTextStyle.copyWith(
-                    fontSize: 14.sp,
+                    fontSize: 12.sp,
                   ),
                 ),
                 SizedBox(width: 10.w),
@@ -73,7 +73,7 @@ Widget rowGradientContainer() {
                   // "You Start\nEarning",
                   textAlign: TextAlign.center,
                   style: StyleUtility.soraRegularFBF8FFTextStyle.copyWith(
-                    fontSize: 14.sp,
+                    fontSize: 12.sp,
                   ),
                 ),
               ],
@@ -85,7 +85,7 @@ Widget rowGradientContainer() {
                   "Refer Your\nFriends",
                   textAlign: TextAlign.center,
                   style: StyleUtility.soraRegularFBF8FFTextStyle.copyWith(
-                    fontSize: 14.sp,
+                    fontSize: 12.sp,
                   ),
                 ),
                 SizedBox(width: 40.w),
@@ -94,7 +94,7 @@ Widget rowGradientContainer() {
                   // "They Purchase\nPlan",
                   textAlign: TextAlign.center,
                   style: StyleUtility.soraRegularFBF8FFTextStyle.copyWith(
-                    fontSize: 14.sp,
+                    fontSize: 12.sp,
                   ),
                 ),
                 SizedBox(width: 20.w),
@@ -103,7 +103,7 @@ Widget rowGradientContainer() {
                   // "You Start\nEarning",
                   textAlign: TextAlign.center,
                   style: StyleUtility.soraRegularFBF8FFTextStyle.copyWith(
-                    fontSize: 14.sp,
+                    fontSize: 12.sp,
                   ),
                 ),
               ],
