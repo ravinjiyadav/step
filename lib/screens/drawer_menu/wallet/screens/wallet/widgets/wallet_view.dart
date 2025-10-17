@@ -68,16 +68,17 @@ class WalletView extends StatelessWidget {
                     ),
                     RichText(
                       text: TextSpan(
-                        // text: ' ${controller.walletStatisticsMap.value.mainBalance}',
                         text:
                             ' ${controller.walletStatisticsMap.value.totalBalance}',
-                        style: StyleUtility.ts24white600SoroFBF8FF,
+                        style: StyleUtility.ts24white600SoroFBF8FF.copyWith(
+                            fontSize: TextSizeUtility.textSize20.sp
+                        ),
                         children: <TextSpan>[
                           TextSpan(
                             text: ' ${AppStrings.coinName}',
                             style: TextStyle(
                               fontWeight: FontWeight.w300,
-                              fontSize: TextSizeUtility.textSize16,
+                              fontSize: TextSizeUtility.textSize14,
                             ),
                           ),
                         ],
@@ -85,6 +86,45 @@ class WalletView extends StatelessWidget {
                     ),
                   ],
                 ),
+
+
+
+                apiPeramDouble(controller.walletStatisticsMap.value
+                    .stepWalletBalance) > 0 ||
+                    apiPeramDouble(controller.walletStatisticsMap.value
+                        .referralWalletBalance) > 0 ?
+                Padding(
+                  padding:  EdgeInsets.only(top: 7.h),
+                  child: Row(
+                    children: [
+                      SizedBox(
+                        width: getWidth(0.07),
+                        child: Image.asset(ImageUtility.coinIcon),
+                      ),
+                      RichText(
+                        text: TextSpan(
+                          text:
+                          ' ${controller.walletStatisticsMap.value.totalBalanceMnt}',
+
+                          style: StyleUtility.ts24white600SoroFBF8FF.copyWith(
+                            fontSize: TextSizeUtility.textSize20.sp
+                          ),
+                          children: <TextSpan>[
+                            TextSpan(
+                              text: ' MNT',
+                              style: TextStyle(
+                                fontWeight: FontWeight.w300,
+                                fontSize: TextSizeUtility.textSize14,
+                              ),
+                            ),
+                          ],
+                        ),
+                      ),
+                    ],
+                  ),
+                ):SizedBox(),
+
+
                 userController.userData.value.bnbAddress != ""
                     ? Padding(
                         padding: EdgeInsets.all(8.w),

@@ -10,6 +10,7 @@ class WalletStatisticsModel {
   String _migrationAmount = '';
   //new
   String _totalBalance = '0.00';
+  String _totalBalanceMnt = '0.00';
   String _stepWalletBalance = '0.00';
   String _referralWalletBalance = '0.00';
   String _vestingWalletBalance = '0.00';
@@ -31,6 +32,7 @@ class WalletStatisticsModel {
 
     //new
     _totalBalance = apiPeramString(data['total_balance']);
+    _totalBalanceMnt = apiPeramString(data['total_balance_mnt']);
     _stepWalletBalance = apiPeramString(data['step_wallet_balance']);
     _referralWalletBalance = apiPeramString(data['referral_wallet_balance']);
     _vestingWalletBalance = apiPeramString(data['vesting_wallet_balance']);
@@ -50,6 +52,7 @@ class WalletStatisticsModel {
 
   //new
   String get totalBalance => _totalBalance;
+  String get totalBalanceMnt => _totalBalanceMnt;
   String get stepWalletBalance => _stepWalletBalance;
   String get referralWalletBalance => _referralWalletBalance;
   String get vestingWalletBalance => _vestingWalletBalance;
