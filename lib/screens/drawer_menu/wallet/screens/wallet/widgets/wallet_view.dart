@@ -63,8 +63,11 @@ class WalletView extends StatelessWidget {
                 Row(
                   children: [
                     SizedBox(
-                      width: getWidth(0.07),
-                      child: Image.asset(ImageUtility.coinIcon),
+                      width: 27.w,
+                      child: Padding(
+                        padding: const EdgeInsets.all(2.0),
+                        child: Image.asset(ImageUtility.anantCoinIcon),
+                      ),
                     ),
                     RichText(
                       text: TextSpan(
@@ -98,7 +101,7 @@ class WalletView extends StatelessWidget {
                   child: Row(
                     children: [
                       SizedBox(
-                        width: getWidth(0.07),
+                        width: 27.w,
                         child: Image.asset(ImageUtility.coinIcon),
                       ),
                       RichText(

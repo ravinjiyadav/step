@@ -3,6 +3,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:step_app/networking/uitil_function.dart' show apiPeramDouble;
+import 'package:step_app/utilities/app_strings.dart';
 import 'package:step_app/utilities/color_utility.dart';
 import 'package:step_app/utilities/enum.dart';
 import 'package:step_app/utilities/image_utility.dart';
@@ -77,7 +78,9 @@ class SelectWalletWidget extends StatelessWidget {
                       children: [
                         SizedBox(
                           width: 15.w,
-                          child: Image.asset(ImageUtility.coinIcon),
+                          child: Image.asset(
+                              coinName == AppStrings.coinName ?  ImageUtility.anantCoinIcon :
+                              ImageUtility.coinIcon),
                         ),
                         SizedBox(width: 5.w),
                         RichText(
