@@ -37,7 +37,7 @@ Widget withdrawContainer(WithdrawController controller) {
         children: [
           sizedboxheight(10),
           Text(
-            "${controller.walletTpe == WalletWithdrawalType.stepWallet ? "StepMint" : "Business"} Wallet Withdraw",
+            "${controller.walletTpe == WalletWithdrawalType.stepWallet ? "Step Coin" : "Business Coin"} Wallet Withdraw",
             style: StyleUtility.soraBoldFBF8FFTextStyle.copyWith(
               fontSize: 22.sp,
             ),
