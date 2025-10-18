@@ -72,7 +72,7 @@ class WalletView extends StatelessWidget {
                     RichText(
                       text: TextSpan(
                         text:
-                            ' ${controller.walletStatisticsMap.value.totalBalance}',
+                            ' ${controller.walletStatisticsMap.value.totalBalanceAnanta}',
                         style: StyleUtility.ts24white600SoroFBF8FF.copyWith(
                             fontSize: TextSizeUtility.textSize20.sp
                         ),
