@@ -103,6 +103,7 @@ class ApiEndPoint {
   static const withdrawWalletInfo = "/withdrawWalletInfo/";
   static const stepcoinWithdrawRequest = "/stepcoinWithdrawRequest";
   static const businesscoinWithdrawRequest = "/businesscoinWithdrawRequest";
+  static const nftCoinWithdrawRequest = "/nftcoinWithdrawRequest";
   static const vestingWalletReleaseHistory = "/vestingWalletReleaseHistory";
 
   static const migrationListById = "/v3/migrationListById";

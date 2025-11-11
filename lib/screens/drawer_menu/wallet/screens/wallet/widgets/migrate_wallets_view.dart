@@ -59,7 +59,6 @@ class MigrateWalletView extends StatelessWidget {
             SizedBox(height: 15.h),
 
             SelectWalletWidget(
-              index: 2,
               buttonTextFirst: "Migrate",
               coinName: "MNT",
 

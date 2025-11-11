@@ -1,4 +1,4 @@
-enum WalletWithdrawalType { stepWallet, referralWallet }
+enum WalletWithdrawalType { stepCoinWallet, referralWallet,nftCoinWallet }
 
 
 enum WalletMigrateType { stepWallet, referralWallet }

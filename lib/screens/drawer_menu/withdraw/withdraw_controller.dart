@@ -22,50 +22,56 @@ class WithdrawController extends GetxController {
   GlobalKey<FormState> formKey = GlobalKey();
   final UserController userController = Get.find();
 
-  WalletWithdrawalType? walletTpe;
+  WalletWithdrawalType walletType = WalletWithdrawalType.stepCoinWallet;
 
   RxBool termCondCheckBox = false.obs;
 
+  Rx<Data> withdrawalInfo = Data().obs;
+
+  RxString balanceAvaliable = ''.obs;
 
   @override
   Future<void> onInit() async {
     super.onInit();
 
-    walletTpe = (Get.arguments as WalletWithdrawalType?) ??
-        WalletWithdrawalType.stepWallet;
+    walletType =
+        (Get.arguments as WalletWithdrawalType?) ??
+        WalletWithdrawalType.stepCoinWallet;
 
-    AppLogger.logD("Wallet Type is $walletTpe");
+    AppLogger.logD("Wallet Type is $walletType");
 
     withdrawAddressController.text = userController.userData.value.bnbAddress;
 
     await getWithdrawalInfo();
   }
 
-  Rx<Data> withdrawalInfo = Data().obs;
-
   Future<void> getWithdrawalInfo() async {
     isLoading.value = true;
-
-    int type = walletTpe == WalletWithdrawalType.stepWallet
+    int type = walletType == WalletWithdrawalType.stepCoinWallet
         ? 5
-        : 6; // 5 for step and 6 for referral
+        : walletType == WalletWithdrawalType.referralWallet
+        ? 6
+        : 7; // 5 for step and 6 for referral   7 for NFT box
+
     try {
       await WithdrawWalletRepository.withdrawWalletInfo(type)
           .then((value) async {
-        if (value.success == true && value.data != null) {
-          withdrawalInfo.value = value.data!;
+            if (value.success == true && value.data != null) {
+              withdrawalInfo.value = value.data!;
 
-          balanceAvaliable.value = withdrawalInfo.value.walletBalance ?? "0";
+              balanceAvaliable.value =
+                  withdrawalInfo.value.walletBalance ?? "0";
 
-          AppLogger.logD('getAvalibleBalance-->${balanceAvaliable.value}');
-        } else {
-          AppLogger.logD(value.msg ?? "");
-        }
-        isLoading.value = false;
-      }).onError((error, stackTrace) async {
-        AppLogger.logD(error.toString());
-        isLoading.value = false;
-      });
+              AppLogger.logD('getAvalibleBalance-->${balanceAvaliable.value}');
+            } else {
+              AppLogger.logD(value.msg ?? "");
+            }
+            isLoading.value = false;
+          })
+          .onError((error, stackTrace) async {
+            AppLogger.logD(error.toString());
+            isLoading.value = false;
+          });
     } catch (e) {
       AppLogger.logD("Error: $e");
     } finally {
@@ -73,14 +79,12 @@ class WithdrawController extends GetxController {
     }
   }
 
-  RxString balanceAvaliable = ''.obs;
-
-// --------- MAX BUTTON CLICK ---------------
+  // --------- MAX BUTTON CLICK ---------------
   maxBtnClick(String value) {
     receivedAmount.value = getPercentRemaingAmount(apiPeramDouble(value), 5);
   }
 
-// --------- WITHDRAW BUTTON CLICK ---------------
+  // --------- WITHDRAW BUTTON CLICK ---------------
   TextEditingController withdrawAddressController = TextEditingController();
   TextEditingController amountcontroller = TextEditingController();
 
@@ -90,55 +94,48 @@ class WithdrawController extends GetxController {
     removeFocusTwo();
 
     if (termCondCheckBox == false) {
-      AppNotifier.showErrorSnackBar(message: AppStrings.toastPleaseCheckTermsConditions);
+      AppNotifier.showErrorSnackBar(
+        message: AppStrings.toastPleaseCheckTermsConditions,
+      );
       return;
     }
-
     if (apiPeramDouble(amountcontroller.text) >
         apiPeramDouble(balanceAvaliable.value)) {
       AppNotifier.showErrorSnackBar(
-          message: AppStrings.toastInsufficientFundsInYourWallet);
+        message: AppStrings.toastInsufficientFundsInYourWallet,
+      );
       return;
     }
-
-    // ---- check is verify email -----------
     await checkIsEmailVerify();
   }
 
-  stepWithdrawApi() async {
+  Future<void> _performWithdrawApi() async {
     isWithdrawLoading.value = true;
-    final Map<String, dynamic> rawData = {
-      "mnt_amount": amountcontroller.text,
-    };
 
-    final Map res = await WithdrawWalletRepository.stepCoinWithdrawRequest(rawData);
+    final Map<String, dynamic> payload = {"mnt_amount": amountcontroller.text};
 
-    if (res["success"]) {
-      AppNotifier.showSuccessSnackBar(message: res["msg"] ?? "");
+    final Map response;
 
-      resetVariable();
-
-      await getWithdrawalInfo();
-
-      final WalletController walletController = Get.find();
-      walletController.refreshPage();
-    } else {
-      showdialogApiError(res["msg"]);
+    switch (walletType) {
+      case WalletWithdrawalType.stepCoinWallet:
+        response = await WithdrawWalletRepository.stepCoinWithdrawRequest(
+          payload,
+        );
+        break;
+      case WalletWithdrawalType.referralWallet:
+        response = await WithdrawWalletRepository.businessCoinWithdrawRequest(
+          payload,
+        );
+        break;
+      case WalletWithdrawalType.nftCoinWallet:
+        response = await WithdrawWalletRepository.nftCoinWithdrawRequest(
+          payload,
+        );
+        break;
     }
-    isWithdrawLoading.value = false;
-  }
 
-  referralWithdrawApi() async {
-    isWithdrawLoading.value = true;
-    final Map<String, dynamic> rawData = {
-      "mnt_amount": amountcontroller.text,
-    };
-
-    final Map res =
-    await WithdrawWalletRepository.businessCoinWithdrawRequest(rawData);
-
-    if (res["success"]) {
-      AppNotifier.showSuccessSnackBar(message: res["msg"] ?? "");
+    if (response["success"]) {
+      AppNotifier.showSuccessSnackBar(message: response["msg"] ?? "");
 
       resetVariable();
 
@@ -147,7 +144,7 @@ class WithdrawController extends GetxController {
       final WalletController walletController = Get.find();
       walletController.refreshPage();
     } else {
-      showdialogApiError(res["msg"]);
+      showdialogApiError(response["msg"]);
     }
     isWithdrawLoading.value = false;
   }
@@ -157,13 +154,17 @@ class WithdrawController extends GetxController {
     if (withdrawalInfo.value.isEmailVerify == 0) {
       showdialogEmailNotVerified();
     } else {
-      if (walletTpe == WalletWithdrawalType.stepWallet) {
-        stepWithdrawApi();
-      } else {
-        referralWithdrawApi();
-      }
+      await _performWithdrawApi();
     }
     AppLogger.logD('isEmailVerify-->${withdrawalInfo.value.isEmailVerify}');
+  }
+
+  String getWalletName() {
+    return walletType == WalletWithdrawalType.stepCoinWallet
+        ? "Step Coin"
+        : walletType == WalletWithdrawalType.referralWallet
+        ? "Business Coin"
+        : "NFT Coin";
   }
 
   resetVariable() {

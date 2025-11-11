@@ -46,6 +46,11 @@ class WithdrawWalletRepository {
     return await ApiService.postRequest(path, perms: jsonEncode(data));
   }
 
+  static Future<Map> nftCoinWithdrawRequest(Map<String, dynamic> data) async {
+    String path = ApiEndPoint.nftCoinWithdrawRequest;
+    return await ApiService.postRequest(path, perms: jsonEncode(data));
+  }
+
   static Future<VestingWalletReleaseHistoryModel> vestingWalletReleaseHistory(
       Map req) async {
     String path = ApiEndPoint.vestingWalletReleaseHistory;

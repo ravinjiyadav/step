@@ -13,7 +13,6 @@ import 'package:step_app/widgets/buttons/custom_button.dart';
 class SelectWalletWidget extends StatelessWidget {
   final String title;
   final String balance;
-  final int? index;
   final String buttonTextFirst;
   final String? buttonTextSecond;
   final String coinName;
@@ -25,7 +24,6 @@ class SelectWalletWidget extends StatelessWidget {
     required this.balance,
     this.onButtonTap1,
     this.onButtonTap2,
-    this.index,
     required this.buttonTextFirst,
     this.buttonTextSecond, required this.coinName,
   });
@@ -123,7 +121,6 @@ class SelectWalletWidget extends StatelessWidget {
                   buttonTextSecond == null
                       ? Container()
                       : CustomButton(
-                          //   buttonText: index == 3 ? "View Details" : "Transfer",
                           buttonText: buttonTextSecond ?? "",
                           onTap: onButtonTap2,
                           buttonType: ButtonType.enabledBorder,

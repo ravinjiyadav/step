@@ -59,20 +59,36 @@ class SelectWithdrawWalletView extends StatelessWidget {
 
             SizedBox(height: 15.h),
             SelectWalletWidget(
-              index: 2,
               buttonTextFirst: "Withdraw",
               coinName: AppStrings.coinName,
 
               onButtonTap1: () {
                 Get.back();
-                Routes.withdrawScreen(WalletWithdrawalType.stepWallet);
+                Routes.withdrawScreen(WalletWithdrawalType.stepCoinWallet);
 
               },
               title: "Step Coin Wallet",
               balance: controller.walletStatisticsMap.value.stepCoinBalance,
             ),
-            SizedBox(height: 5.h),
             SizedBox(height: 15.h),
+
+            SelectWalletWidget(
+              buttonTextFirst: "Withdraw",
+              coinName: AppStrings.coinName,
+
+              onButtonTap1: () {
+                Get.back();
+                Routes.withdrawScreen(WalletWithdrawalType.nftCoinWallet);
+
+              },
+              title: "NFT Coin Wallet",
+              balance: controller.walletStatisticsMap.value.nftCoinBalance,
+            ),
+            SizedBox(height: 15.h),
+
+
+
+
             SelectWalletWidget(
               buttonTextFirst: "Withdraw",
               coinName: AppStrings.coinName,
@@ -89,12 +105,10 @@ class SelectWithdrawWalletView extends StatelessWidget {
               balance:
                   controller.walletStatisticsMap.value.businessCoinBalance,
             ),
-            SizedBox(height: 5.h),
             SizedBox(height: 15.h),
             SelectWalletWidget(
               title: "Vesting Wallet",
               coinName: AppStrings.coinName,
-              index: 3,
               buttonTextFirst: "Stake",
               onButtonTap1: () {
                 Get.back();
