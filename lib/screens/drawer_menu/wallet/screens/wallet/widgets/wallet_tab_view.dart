@@ -3,6 +3,7 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
 import 'package:step_app/screens/drawer_menu/wallet/controller/wallet_controller.dart';
 import 'package:step_app/screens/drawer_menu/wallet/screens/history/business_coin_wallet_hIstory_view.dart';
+import 'package:step_app/screens/drawer_menu/wallet/screens/history/nft_coin_wallet_history_view.dart';
 import 'package:step_app/screens/drawer_menu/wallet/screens/history/referral_wallet_history_screen.dart';
 import 'package:step_app/screens/drawer_menu/wallet/screens/history/step_coin_wallet_history_view.dart';
 import 'package:step_app/screens/drawer_menu/wallet/screens/history/step_wallet_history_screen.dart';
@@ -55,14 +56,21 @@ class WalletTabView extends StatelessWidget {
             child: controller.selectedTabIndex.value == 0
                 ? StepCoinWalletHistoryView()
                 : controller.selectedTabIndex.value == 1
-                ? BusinessCoinWalletHistoryView()
+                ? NFTCoinWalletHistoryView()
                 : controller.selectedTabIndex.value == 2
-                ? StepWalletHistoryScreen()
+                ? BusinessCoinWalletHistoryView()
                 : controller.selectedTabIndex.value == 3
-                ? ReferralWalletHistoryScreen()
+                ? StepWalletHistoryScreen()
                 : controller.selectedTabIndex.value == 4
+                ? ReferralWalletHistoryScreen()
+                : controller.selectedTabIndex.value == 5
                 ? VestingWalletHistoryScreen()
                 : Container(),
+
+
+
+
+
           ),
         ],
       );
@@ -86,10 +94,11 @@ class _WalletTabsState extends State<WalletTabs> {
 
   final List<String> tabs = [
     "Step Coin Wallet",
+    "NFT Coin Wallet",
     "Business Coin Wallet",
     "StepMint Wallet",
     "Business Wallet",
-    "Vesting Wallet",
+    "Vesting Wallet"
   ];
 
   void _onTabTap(int index) {

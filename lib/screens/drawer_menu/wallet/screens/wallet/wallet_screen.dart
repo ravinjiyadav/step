@@ -4,6 +4,7 @@ import 'package:get/get.dart';
 import 'package:step_app/logger/app_logger.dart';
 import 'package:step_app/screens/bottomNavigation/common_header/common_menu_header.dart';
 import 'package:step_app/screens/drawer_menu/wallet/controller/business_coin_wallet_history_controller.dart';
+import 'package:step_app/screens/drawer_menu/wallet/controller/nft_coin_wallet_history_controller.dart';
 import 'package:step_app/screens/drawer_menu/wallet/controller/referral_wallet_history_controller.dart';
 import 'package:step_app/screens/drawer_menu/wallet/controller/step_coin_wallet_history_controller.dart';
 import 'package:step_app/screens/drawer_menu/wallet/controller/step_wallet_history_controller.dart';
@@ -29,8 +30,12 @@ class WalletScreen extends StatefulWidget {
 class _WalletScreenState extends State<WalletScreen> {
   final WalletController controller = Get.find();
 
-  final StepCoinWalletHistoryController stepCoinWalletHistoryListController = Get.find();
-  final BusinessCoinWalletHistoryController businessCoinWalletHistoryController = Get.find();
+  final StepCoinWalletHistoryController stepCoinWalletHistoryListController =
+      Get.find();
+  final NFTCoinWalletHistoryController nftCoinWalletHistoryListController =
+      Get.find();
+  final BusinessCoinWalletHistoryController
+  businessCoinWalletHistoryController = Get.find();
   final StepWalletHistoryController stepWalletHistoryController = Get.find();
   final ReferralWalletHistoryController referralWalletHistoryController =
       Get.find();
@@ -56,21 +61,28 @@ class _WalletScreenState extends State<WalletScreen> {
         // Check which tab is currently active and fetch the correct data
         switch (controller.selectedTabIndex.value) {
           case 0:
-            stepCoinWalletHistoryListController.fetchStepCoinHistory(); // Step coin History
+            stepCoinWalletHistoryListController
+                .fetchStepCoinHistory(); // Step coin History
             break;
+
           case 1:
-            businessCoinWalletHistoryController.fetchBusinessCoinHistory(); // Step History
+            nftCoinWalletHistoryListController
+                .fetchNFTCoinHistory(); // nft coin History
             break;
           case 2:
+            businessCoinWalletHistoryController
+                .fetchBusinessCoinHistory(); // Step History
+            break;
+          case 3:
             stepWalletHistoryController.fetchWithdrawHistory(); // Step History
 
             break;
-          case 3:
+          case 4:
             referralWalletHistoryController
                 .fetchWithdrawHistory(); // Referral History
             break;
 
-          case 4:
+          case 5:
             vestingWalletHistoryController
                 .fetchVestingWalletHistory(); // Vesting History
             break;
@@ -137,13 +149,6 @@ class _WalletScreenState extends State<WalletScreen> {
                                           .value
                                           .termsCondition,
                                     ),
-                                    // Text(
-                                    //   controller.walletStatisticsMap.value
-                                    //       .termsCondition,
-                                    //   style: StyleUtility.ts12white400Soro
-                                    //       .copyWith(
-                                    //           color: ColorUtility.color999999),
-                                    // ),
                                     sizedboxheight(25.h),
                                     WalletTabView(controller: controller),
                                   ],
