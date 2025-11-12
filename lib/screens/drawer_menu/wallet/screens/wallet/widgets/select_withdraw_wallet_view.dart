@@ -81,7 +81,7 @@ class SelectWithdrawWalletView extends StatelessWidget {
                 Routes.withdrawScreen(WalletWithdrawalType.nftCoinWallet);
 
               },
-              title: "NFT Coin Wallet",
+              title: "Legacy Wallet",
               balance: controller.walletStatisticsMap.value.nftCoinBalance,
             ),
             SizedBox(height: 15.h),
