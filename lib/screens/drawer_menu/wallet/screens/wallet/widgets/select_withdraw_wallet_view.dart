@@ -55,21 +55,6 @@ class SelectWithdrawWalletView extends StatelessWidget {
               ),
             ),
 
-
-
-            SizedBox(height: 15.h),
-            SelectWalletWidget(
-              buttonTextFirst: "Withdraw",
-              coinName: AppStrings.coinName,
-
-              onButtonTap1: () {
-                Get.back();
-                Routes.withdrawScreen(WalletWithdrawalType.stepCoinWallet);
-
-              },
-              title: "Step Coin Wallet",
-              balance: controller.walletStatisticsMap.value.stepCoinBalance,
-            ),
             SizedBox(height: 15.h),
 
             SelectWalletWidget(
@@ -79,15 +64,26 @@ class SelectWithdrawWalletView extends StatelessWidget {
               onButtonTap1: () {
                 Get.back();
                 Routes.withdrawScreen(WalletWithdrawalType.nftCoinWallet);
-
               },
-              title: "Legacy Wallet",
+              title: "Step Legacy Wallet",
               balance: controller.walletStatisticsMap.value.nftCoinBalance,
             ),
+
             SizedBox(height: 15.h),
 
+            SelectWalletWidget(
+              buttonTextFirst: "Withdraw",
+              coinName: AppStrings.coinName,
 
+              onButtonTap1: () {
+                Get.back();
+                Routes.withdrawScreen(WalletWithdrawalType.stepCoinWallet);
+              },
+              title: "Step Coin Wallet",
+              balance: controller.walletStatisticsMap.value.stepCoinBalance,
+            ),
 
+            SizedBox(height: 15.h),
 
             SelectWalletWidget(
               buttonTextFirst: "Withdraw",
@@ -102,8 +98,7 @@ class SelectWithdrawWalletView extends StatelessWidget {
                 Routes.transferScreen(TransferType.businessCoinWallet);
               },
               title: "Business Coin Wallet ",
-              balance:
-                  controller.walletStatisticsMap.value.businessCoinBalance,
+              balance: controller.walletStatisticsMap.value.businessCoinBalance,
             ),
             SizedBox(height: 15.h),
             SelectWalletWidget(

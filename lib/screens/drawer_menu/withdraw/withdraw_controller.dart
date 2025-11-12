@@ -164,7 +164,7 @@ class WithdrawController extends GetxController {
         ? "Step Coin"
         : walletType == WalletWithdrawalType.referralWallet
         ? "Business Coin"
-        : "Legacy Wallet";
+        : "Step Legacy";
   }
 
   resetVariable() {

@@ -46,7 +46,6 @@ class WalletTabView extends StatelessWidget {
             ),
           ),
 
-
           SizedBox(height: 15.h),
 
           WalletTabs(selectedTabIndex: controller.selectedTabIndex),
@@ -54,9 +53,9 @@ class WalletTabView extends StatelessWidget {
           Padding(
             padding: EdgeInsets.symmetric(horizontal: 16.w),
             child: controller.selectedTabIndex.value == 0
-                ? StepCoinWalletHistoryView()
-                : controller.selectedTabIndex.value == 1
                 ? NFTCoinWalletHistoryView()
+                : controller.selectedTabIndex.value == 1
+                ? StepCoinWalletHistoryView()
                 : controller.selectedTabIndex.value == 2
                 ? BusinessCoinWalletHistoryView()
                 : controller.selectedTabIndex.value == 3
@@ -66,11 +65,6 @@ class WalletTabView extends StatelessWidget {
                 : controller.selectedTabIndex.value == 5
                 ? VestingWalletHistoryScreen()
                 : Container(),
-
-
-
-
-
           ),
         ],
       );
@@ -93,12 +87,12 @@ class _WalletTabsState extends State<WalletTabs> {
   // final RxInt selectedTabIndex = 1.obs;
 
   final List<String> tabs = [
+    "Step Legacy Wallet",
     "Step Coin Wallet",
-    "Legacy Wallet",
     "Business Coin Wallet",
     "StepMint Wallet",
     "Business Wallet",
-    "Vesting Wallet"
+    "Vesting Wallet",
   ];
 
   void _onTabTap(int index) {

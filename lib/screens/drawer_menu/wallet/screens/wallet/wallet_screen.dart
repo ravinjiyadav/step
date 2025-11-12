@@ -61,13 +61,14 @@ class _WalletScreenState extends State<WalletScreen> {
         // Check which tab is currently active and fetch the correct data
         switch (controller.selectedTabIndex.value) {
           case 0:
-            stepCoinWalletHistoryListController
-                .fetchStepCoinHistory(); // Step coin History
-            break;
-
-          case 1:
             nftCoinWalletHistoryListController
                 .fetchNFTCoinHistory(); // nft coin History
+
+            break;
+          case 1:
+            stepCoinWalletHistoryListController
+                .fetchStepCoinHistory(); // Step coin History
+
             break;
           case 2:
             businessCoinWalletHistoryController
