@@ -2,7 +2,6 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:step_app/screens/drawer_menu/wallet/screens/transfer/transfer_controller.dart';
-import 'package:step_app/utilities/app_strings.dart';
 import 'package:step_app/utilities/color_utility.dart';
 import 'package:step_app/utilities/common_method.dart';
 import 'package:step_app/utilities/const_funtions.dart';

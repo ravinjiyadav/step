@@ -127,7 +127,15 @@ class _WalletScreenState extends State<WalletScreen> {
                                       child: WalletView(controller: controller),
                                     ),
                                     sizedboxheight(24.h),
-                                    CreditBalanceView(),
+                                    CreditBalanceView(
+                                      creditBalance: "20000.00",
+                                      // controller.creditBalance.value,
+                                      noteText: "You can only use this balance to buy NFT Box"
+                                      // controller
+                                      //     .walletStatisticsMap
+                                      //     .value
+                                      //     .creditNote,
+                                    ),
                                     sizedboxheight(24.h),
                                     StaticsListView(controller: controller),
                                     sizedboxheight(25),

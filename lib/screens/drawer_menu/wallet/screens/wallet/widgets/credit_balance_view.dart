@@ -8,8 +8,14 @@ import 'package:step_app/utilities/text_size_utility.dart';
 import 'package:step_app/widgets/buttons/custom_button.dart';
 
 class CreditBalanceView extends StatelessWidget {
-  final String amount = "2000";
-  const CreditBalanceView({super.key});
+  final String creditBalance;
+  final String noteText;
+
+  const CreditBalanceView({
+    super.key,
+    required this.creditBalance,
+    required this.noteText,
+  });
 
   @override
   Widget build(BuildContext context) {
@@ -36,9 +42,10 @@ class CreditBalanceView extends StatelessWidget {
           SizedBox(height: 10.h),
           Row(
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
+            crossAxisAlignment: CrossAxisAlignment.end,
             children: [
               Text(
-                "$amount ${AppStrings.coinName}",
+                "$creditBalance ${AppStrings.coinName}",
                 style: StyleUtility.soraBoldFBF8FFTextStyle.copyWith(
                   fontSize: 16.sp,
                   color: ColorUtility.colorFBF8FF,
@@ -56,6 +63,35 @@ class CreditBalanceView extends StatelessWidget {
                 },
               ),
             ],
+          ),
+
+          SizedBox(height: 20.h),
+          Container(
+            padding: EdgeInsets.symmetric(horizontal: 8.w, vertical: 12.h),
+            decoration: BoxDecoration(
+              border: Border.all(
+                color: ColorUtility.colorEFC901.withAlpha(50),
+                width: 2.0,
+              ),
+              borderRadius: BorderRadius.circular(4.0),
+            ),
+            child: Row(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Icon(Icons.star, color: ColorUtility.colorEFC901, size: 22.sp),
+                SizedBox(width: 5.w),
+                Expanded(
+                  child: Text(
+                    noteText,
+                    style: StyleUtility.soraRegular999999TextStyle.copyWith(
+                      fontSize: 12.sp,
+                      color: ColorUtility.colorEFC901,
+                      fontWeight: FontWeight.w400,
+                    ),
+                  ),
+                ),
+              ],
+            ),
           ),
         ],
       ),

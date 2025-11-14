@@ -2,7 +2,6 @@ import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
 import 'package:step_app/screens/drawer_menu/wallet/controller/nft_coin_wallet_history_controller.dart';
-import 'package:step_app/screens/drawer_menu/wallet/controller/step_coin_wallet_history_controller.dart';
 import 'package:step_app/screens/drawer_menu/wallet/model/step_wallet_history_model.dart';
 import 'package:step_app/screens/drawer_menu/wallet/screens/history/step_referral_widget.dart';
 import 'package:step_app/utilities/app_strings.dart';
