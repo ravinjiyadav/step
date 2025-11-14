@@ -4,6 +4,7 @@ import 'package:step_app/bindings/bmi_bmr_detail_bindings.dart';
 import 'package:step_app/bindings/bottom_nav_bar_binding.dart';
 import 'package:step_app/bindings/business_expiry_bindings.dart';
 import 'package:step_app/bindings/chat_bindings.dart';
+import 'package:step_app/bindings/credit_history_bindings.dart';
 import 'package:step_app/bindings/life_style_goal_bindings.dart';
 import 'package:step_app/bindings/forgot_password_binding.dart';
 import 'package:step_app/bindings/edit_profile_binding.dart';
@@ -72,6 +73,7 @@ import 'package:step_app/screens/drawer_menu/ticket_raise/chat/chat_screen.dart'
 import 'package:step_app/screens/drawer_menu/ticket_raise/ticket_raise_screen.dart';
 import 'package:step_app/screens/drawer_menu/staking/staking_screen.dart';
 import 'package:step_app/screens/drawer_menu/ticket_raise/video_viewer_screen.dart';
+import 'package:step_app/screens/drawer_menu/wallet/credit/credit_history_screen.dart';
 import 'package:step_app/screens/drawer_menu/wallet/migrate/migrate_screen.dart';
 import 'package:step_app/screens/drawer_menu/wallet/migrate_history/migration_history_screen.dart';
 import 'package:step_app/screens/drawer_menu/wallet/screens/send_coin/send_coin_screen.dart';
@@ -516,6 +518,12 @@ class Routes {
       popGesture: true,
       binding: ProfileInfoCountryBindings(),
     ),
+    GetPage(
+      name: RouteName.creditHistoryScreen,
+      page: () => CreditHistoryScreen(),
+      popGesture: true,
+      binding: CreditHistoryBindings(),
+    ),
   ];
 
   static Future<void> splashScreen() async {
@@ -844,5 +852,8 @@ class Routes {
 
   static Future<void> profileInfoCountry() async {
     return await Get.toNamed(RouteName.profileInfoCountry);
+  }
+  static Future<void> creditHistoryScreen() async {
+    return await Get.toNamed(RouteName.creditHistoryScreen);
   }
 }

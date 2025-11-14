@@ -16,8 +16,8 @@ class RouteName {
   static const String withdrawScreen = "/WithdrawScreen";
   static const String sendCoinScreen = "/sendCoinScreen";
 
-
   static const String migrateScreen = "/MigrateScreen";
+  static const String creditHistoryScreen = "/creditHistoryScreen";
   static const String claimRewardScreen = "/ClaimRewardScreen";
   static const String stepRewardHistory = "/StepRewardHistory";
   static const String subscription = "/Subscription";
@@ -101,5 +101,4 @@ class RouteName {
   static const String bmiDetailScreen = "/bmiDetailScreen";
   static const String bmrDetailScreen = "/bmrDetailScreen";
   static const String profileInfoCountry = "/profileInfoCountry";
-
 }

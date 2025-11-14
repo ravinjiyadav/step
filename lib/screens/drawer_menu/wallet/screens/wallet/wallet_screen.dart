@@ -10,6 +10,7 @@ import 'package:step_app/screens/drawer_menu/wallet/controller/step_coin_wallet_
 import 'package:step_app/screens/drawer_menu/wallet/controller/step_wallet_history_controller.dart';
 import 'package:step_app/screens/drawer_menu/wallet/controller/vesting_wallet_history_controller.dart';
 import 'package:step_app/screens/drawer_menu/wallet/controller/wallet_controller.dart';
+import 'package:step_app/screens/drawer_menu/wallet/screens/wallet/widgets/credit_balance_view.dart';
 import 'package:step_app/screens/drawer_menu/wallet/screens/wallet/widgets/statics_list_view.dart';
 import 'package:step_app/screens/drawer_menu/wallet/screens/wallet/widgets/wallet_tab_view.dart';
 import 'package:step_app/screens/drawer_menu/wallet/screens/wallet/widgets/wallet_view.dart';
@@ -125,6 +126,8 @@ class _WalletScreenState extends State<WalletScreen> {
                                       ),
                                       child: WalletView(controller: controller),
                                     ),
+                                    sizedboxheight(24.h),
+                                    CreditBalanceView(),
                                     sizedboxheight(24.h),
                                     StaticsListView(controller: controller),
                                     sizedboxheight(25),

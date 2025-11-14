@@ -214,5 +214,7 @@ class _NftBoxRewardHistoryState extends State<NftBoxRewardHistory> {
         );
       }),
     );
+ 
+ 
   }
 }
