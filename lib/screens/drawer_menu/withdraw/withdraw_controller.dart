@@ -161,7 +161,8 @@ class WithdrawController extends GetxController {
 
   String getWalletName() {
     return walletType == WalletWithdrawalType.stepCoinWallet
-        ? "Step Coin"
+       // ? "Step Coin"
+        ? "NFT Box"
         : walletType == WalletWithdrawalType.referralWallet
         ? "Business Coin"
         : "Step Legacy";

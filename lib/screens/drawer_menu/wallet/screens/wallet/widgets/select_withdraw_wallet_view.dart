@@ -79,7 +79,8 @@ class SelectWithdrawWalletView extends StatelessWidget {
                 Get.back();
                 Routes.withdrawScreen(WalletWithdrawalType.stepCoinWallet);
               },
-              title: "Step Coin Wallet",
+             // title: "Step Coin Wallet",
+              title: "NFT Box Wallet",
               balance: controller.walletStatisticsMap.value.stepCoinBalance,
             ),
 
@@ -97,7 +98,8 @@ class SelectWithdrawWalletView extends StatelessWidget {
                 Get.back();
                 Routes.transferScreen(TransferType.businessCoinWallet);
               },
-              title: "Business Coin Wallet ",
+            //  title: "Business Coin Wallet ",
+              title: "Business Wallet ",
               balance: controller.walletStatisticsMap.value.businessCoinBalance,
             ),
             SizedBox(height: 15.h),

@@ -88,7 +88,8 @@ class _WalletTabsState extends State<WalletTabs> {
 
   final List<String> tabs = [
     "Step Legacy Wallet",
-    "Step Coin Wallet",
+ //   "Step Coin Wallet",
+    "NFT Box Wallet",
     "Business Coin Wallet",
     "StepMint Wallet",
     "Business Wallet",
