@@ -233,6 +233,14 @@ String? validateLastName(value) {
   return null;
 }
 
+
+String? validateWalletAddress(value) {
+  if (value.isEmpty) {
+    return 'Wallet address is required.';
+  }
+  return null;
+}
+
 String? validateReminder(value) {
   if (value.isEmpty) {
     return 'Please select a reminder type.';

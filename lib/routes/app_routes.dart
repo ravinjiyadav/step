@@ -22,6 +22,7 @@ import 'package:step_app/bindings/referral_system_bindings.dart';
 import 'package:step_app/bindings/reminder_bindings.dart';
 import 'package:step_app/bindings/select_country_binding.dart';
 import 'package:step_app/bindings/drawer_menu_bindings.dart';
+import 'package:step_app/bindings/send_coin_binding.dart';
 import 'package:step_app/bindings/signup_binding.dart';
 import 'package:step_app/bindings/splash_binding.dart';
 import 'package:step_app/bindings/step_reward_history_bindings.dart';
@@ -73,6 +74,7 @@ import 'package:step_app/screens/drawer_menu/staking/staking_screen.dart';
 import 'package:step_app/screens/drawer_menu/ticket_raise/video_viewer_screen.dart';
 import 'package:step_app/screens/drawer_menu/wallet/migrate/migrate_screen.dart';
 import 'package:step_app/screens/drawer_menu/wallet/migrate_history/migration_history_screen.dart';
+import 'package:step_app/screens/drawer_menu/wallet/screens/send_coin/send_coin_screen.dart';
 import 'package:step_app/screens/drawer_menu/wallet/screens/transfer/transfer_screen.dart';
 import 'package:step_app/screens/drawer_menu/wallet/vesting_transfer_amount/vesting_amount_transfer_screen.dart';
 import 'package:step_app/screens/drawer_menu/withdraw/withdraw_screen.dart';
@@ -210,6 +212,14 @@ class Routes {
       page: () => WithdrawScreen(),
       popGesture: true,
       binding: WithdrawBindings(),
+      showCupertinoParallax: true,
+    ),
+
+    GetPage(
+      name: RouteName.sendCoinScreen,
+      page: () => SendCoinScreen(),
+      popGesture: true,
+      binding: SendCoinBinding(),
       showCupertinoParallax: true,
     ),
 
@@ -592,6 +602,19 @@ class Routes {
   static Future<void> withdrawScreen(WalletWithdrawalType type) async {
     return await Get.toNamed(RouteName.withdrawScreen, arguments: type);
   }
+
+  static Future<void> sendCoinScreen(SendType type) async {
+    return await Get.toNamed(RouteName.sendCoinScreen, arguments: type);
+  }
+
+
+
+
+
+
+
+
+
 
   static Future<void> migrateScreen(WalletMigrateType type) async {
     return await Get.toNamed(RouteName.migrateScreen, arguments: type);

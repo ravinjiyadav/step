@@ -26,6 +26,7 @@ class AppStrings {
   static const String buttonAgreeSave = 'Agree & Save';
   static const String buttonDownloadNow = 'Download Now';
   static const String buttonWithdraw = "Withdraw";
+  static const String buttonSend = "Send";
   static const String buttonMigrate = "Migrate";
   static const String buttonTransfer = "Transfer";
   static const String buttonVerify = 'Verify';

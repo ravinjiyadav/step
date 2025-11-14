@@ -68,6 +68,10 @@ class SelectWithdrawWalletView extends StatelessWidget {
               title: "Step Legacy Wallet",
               balance: controller.walletStatisticsMap.value.nftCoinBalance,
               buttonTextSecond: "Send",
+              onButtonTap2: () {
+                Get.back();
+                Routes.sendCoinScreen(SendType.legacy);
+              },
             ),
 
             SizedBox(height: 15.h),
@@ -84,6 +88,10 @@ class SelectWithdrawWalletView extends StatelessWidget {
               title: "NFT Box Wallet",
               balance: controller.walletStatisticsMap.value.stepCoinBalance,
               buttonTextSecond: "Send",
+              onButtonTap2: () {
+                Get.back();
+                Routes.sendCoinScreen(SendType.nftBox);
+              },
             ),
 
             SizedBox(height: 15.h),
@@ -99,11 +107,15 @@ class SelectWithdrawWalletView extends StatelessWidget {
                 Get.back();
                 Routes.transferScreen(TransferType.businessCoinWallet);
               },
-              buttonTextSecond: "Send",
-              onButtonTap2: () {},
               //  title: "Business Coin Wallet ",
               title: "Business Wallet ",
               balance: controller.walletStatisticsMap.value.businessCoinBalance,
+              buttonTextSecond: "Send",
+
+              onButtonTap2: () {
+                Get.back();
+                Routes.sendCoinScreen(SendType.business);
+              },
             ),
 
             SizedBox(height: 15.h),
