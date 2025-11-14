@@ -55,190 +55,194 @@ class _CreditHistoryScreenState extends State<CreditHistoryScreen> {
                 return SizedBox(height: 200, child: circleProgressIndCustom());
               }
               var creditHistory = controller.creditRewardHistory[index];
-              return Container(
-                margin: EdgeInsets.only(top: 15.h),
-                decoration: BoxDecoration(
-                  color: ColorUtility.color050505.withValues(alpha: 0.10),
-                  border: Border.all(
-                    color: ColorUtility.color999999,
-                    width: 1.0,
+              return Padding(
+            padding: EdgeInsets.symmetric(horizontal: 16.w),
+                child: Container(
+                  margin: EdgeInsets.only(top: 15.h),
+                
+                  decoration: BoxDecoration(
+                    color: ColorUtility.color050505.withValues(alpha: 0.10),
+                    border: Border.all(
+                      color: ColorUtility.color999999,
+                      width: 1.0,
+                    ),
+                    borderRadius: BorderRadius.circular(12.0),
                   ),
-                  borderRadius: BorderRadius.circular(12.0),
-                ),
-                child: Column(
-                  children: [
-                    Container(
-                      padding: EdgeInsets.symmetric(
-                        horizontal: 10.0,
-                        vertical: 10.h,
-                      ),
-                      decoration: BoxDecoration(
-                        borderRadius: BorderRadius.only(
-                          topLeft: Radius.circular(12.w),
-                          topRight: Radius.circular(12.w),
+                  child: Column(
+                    children: [
+                      Container(
+                        padding: EdgeInsets.symmetric(
+                          horizontal: 10.0,
+                          vertical: 10.h,
                         ),
-                        color: ColorUtility.color5383D2.withValues(alpha: 0.20),
+                        decoration: BoxDecoration(
+                          borderRadius: BorderRadius.only(
+                            topLeft: Radius.circular(12.w),
+                            topRight: Radius.circular(12.w),
+                          ),
+                          color: ColorUtility.color5383D2.withValues(alpha: 0.20),
+                        ),
+                        child: Row(
+                          children: [
+                            Text(
+                              "Type",
+                              style: StyleUtility.soraRegularFBF8FFTextStyle
+                                  .copyWith(fontSize: 10.sp),
+                            ),
+                            SizedBox(width: 7.w),
+                            Text(
+                              creditHistory.rewardDate ?? "",
+                              style: StyleUtility.soraRegularFBF8FFTextStyle
+                                  .copyWith(fontSize: 10.sp),
+                            ),
+                          ],
+                        ),
                       ),
-                      child: Row(
-                        children: [
-                          Text(
-                            "Type",
-                            style: StyleUtility.soraRegularFBF8FFTextStyle
-                                .copyWith(fontSize: 10.sp),
-                          ),
-                          SizedBox(width: 10.w),
-                          Text(
-                            creditHistory.rewardDate ?? "",
-                            style: StyleUtility.soraRegularFBF8FFTextStyle
-                                .copyWith(fontSize: 10.sp),
-                          ),
-                        ],
+                      Padding(
+                        padding: EdgeInsets.all(10.w),
+                        child: Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            Row(
+                              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                              children: [
+                                Column(
+                                  crossAxisAlignment: CrossAxisAlignment.start,
+                                  children: [
+                                    Text(
+                                      "Date",
+                                      style: StyleUtility
+                                          .soraRegular999999TextStyle
+                                          .copyWith(
+                                            fontSize:
+                                                TextSizeUtility.textSize12.sp,
+                                          ),
+                                    ),
+                                    SizedBox(height: 2.h),
+                                    Text(
+                                      creditHistory.reward ?? "",
+                                      style: StyleUtility
+                                          .soraSemiBoldD0D0D0TextStyle
+                                          .copyWith(
+                                            fontSize:
+                                                TextSizeUtility.textSize12.sp,
+                                          ),
+                                    ),
+                                  ],
+                                ),
+                                Column(
+                                  crossAxisAlignment: CrossAxisAlignment.end,
+                                  children: [
+                                    Text(
+                                      "Time",
+                                      style: StyleUtility
+                                          .soraRegular999999TextStyle
+                                          .copyWith(
+                                            fontSize:
+                                                TextSizeUtility.textSize12.sp,
+                                          ),
+                                    ),
+                                    SizedBox(height: 2.h),
+                                    Text(
+                                      "11:30 AM",
+                
+                                      style: StyleUtility
+                                          .soraSemiBoldD0D0D0TextStyle
+                                          .copyWith(
+                                            fontSize:
+                                                TextSizeUtility.textSize12.sp,
+                                          ),
+                                    ),
+                                  ],
+                                ),
+                              ],
+                            ),
+                            SizedBox(height: 10.h),
+                            Row(
+                              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                              children: [
+                                // creditHistory.value != null
+                                //     ?
+                                Column(
+                                  crossAxisAlignment: CrossAxisAlignment.start,
+                                  children: [
+                                    Text(
+                                      "Credit Used",
+                                      style: StyleUtility
+                                          .soraRegular999999TextStyle
+                                          .copyWith(
+                                            fontSize:
+                                                TextSizeUtility.textSize12.sp,
+                                          ),
+                                    ),
+                                    SizedBox(height: 2.h),
+                                    Text(
+                                      creditHistory.steps ?? "",
+                                      style: StyleUtility
+                                          .soraSemiBoldD0D0D0TextStyle
+                                          .copyWith(
+                                            color: ColorUtility.colorD0D0D0,
+                                            fontSize:
+                                                TextSizeUtility.textSize12.sp,
+                                          ),
+                                    ),
+                                  ],
+                                ),
+                                // : Column(
+                                //     crossAxisAlignment:
+                                //         CrossAxisAlignment.start,
+                                //     children: [
+                                //       Text(
+                                //         "Wallet Address",
+                                //         style: StyleUtility
+                                //             .soraRegular999999TextStyle
+                                //             .copyWith(
+                                //               fontSize: TextSizeUtility
+                                //                   .textSize12
+                                //                   .sp,
+                                //             ),
+                                //       ),
+                                //       SizedBox(height: 7.h),
+                                //       getAddreeLast4digitWidget(
+                                //         "23ab...f67d",
+                                //         gradienText: false,
+                                //       ),
+                                //     ],
+                                //   ),
+                                Column(
+                                  crossAxisAlignment: CrossAxisAlignment.end,
+                                  children: [
+                                    Text(
+                                      "Amount",
+                                      style: StyleUtility
+                                          .soraRegular999999TextStyle
+                                          .copyWith(
+                                            fontSize:
+                                                TextSizeUtility.textSize12.sp,
+                                          ),
+                                    ),
+                                    SizedBox(height: 2.h),
+                                    Text(
+                                      creditHistory.steps ?? "",
+                                      style: StyleUtility
+                                          .soraSemiBoldD0D0D0TextStyle
+                                          .copyWith(
+                                            color:
+                                                // amount == deduct ? ColorUtility.colorFF3B30 :
+                                                ColorUtility.color20BF55,
+                                            fontSize:
+                                                TextSizeUtility.textSize12.sp,
+                                          ),
+                                    ),
+                                  ],
+                                ),
+                              ],
+                            ),
+                          ],
+                        ),
                       ),
-                    ),
-                    Padding(
-                      padding: EdgeInsets.all(10.w),
-                      child: Column(
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        children: [
-                          Row(
-                            mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                            children: [
-                              Column(
-                                crossAxisAlignment: CrossAxisAlignment.start,
-                                children: [
-                                  Text(
-                                    "Date",
-                                    style: StyleUtility
-                                        .soraRegular999999TextStyle
-                                        .copyWith(
-                                          fontSize:
-                                              TextSizeUtility.textSize12.sp,
-                                        ),
-                                  ),
-                                  SizedBox(height: 7.h),
-                                  Text(
-                                    creditHistory.reward ?? "",
-                                    style: StyleUtility
-                                        .soraSemiBoldD0D0D0TextStyle
-                                        .copyWith(
-                                          fontSize:
-                                              TextSizeUtility.textSize12.sp,
-                                        ),
-                                  ),
-                                ],
-                              ),
-                              Column(
-                                crossAxisAlignment: CrossAxisAlignment.end,
-                                children: [
-                                  Text(
-                                    "Time",
-                                    style: StyleUtility
-                                        .soraRegular999999TextStyle
-                                        .copyWith(
-                                          fontSize:
-                                              TextSizeUtility.textSize12.sp,
-                                        ),
-                                  ),
-                                  SizedBox(height: 7.h),
-                                  Text(
-                                    "11:30 AM",
-
-                                    style: StyleUtility
-                                        .soraSemiBoldD0D0D0TextStyle
-                                        .copyWith(
-                                          fontSize:
-                                              TextSizeUtility.textSize12.sp,
-                                        ),
-                                  ),
-                                ],
-                              ),
-                            ],
-                          ),
-                          SizedBox(height: 10.h),
-                          Row(
-                            mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                            children: [
-                              // creditHistory.value != null
-                              //     ?
-                              Column(
-                                crossAxisAlignment: CrossAxisAlignment.start,
-                                children: [
-                                  Text(
-                                    "Credit Used",
-                                    style: StyleUtility
-                                        .soraRegular999999TextStyle
-                                        .copyWith(
-                                          fontSize:
-                                              TextSizeUtility.textSize12.sp,
-                                        ),
-                                  ),
-                                  SizedBox(height: 7.h),
-                                  Text(
-                                    creditHistory.steps ?? "",
-                                    style: StyleUtility
-                                        .soraSemiBoldD0D0D0TextStyle
-                                        .copyWith(
-                                          color: ColorUtility.colorD0D0D0,
-                                          fontSize:
-                                              TextSizeUtility.textSize12.sp,
-                                        ),
-                                  ),
-                                ],
-                              ),
-                              // : Column(
-                              //     crossAxisAlignment:
-                              //         CrossAxisAlignment.start,
-                              //     children: [
-                              //       Text(
-                              //         "Wallet Address",
-                              //         style: StyleUtility
-                              //             .soraRegular999999TextStyle
-                              //             .copyWith(
-                              //               fontSize: TextSizeUtility
-                              //                   .textSize12
-                              //                   .sp,
-                              //             ),
-                              //       ),
-                              //       SizedBox(height: 7.h),
-                              //       getAddreeLast4digitWidget(
-                              //         "23ab...f67d",
-                              //         gradienText: false,
-                              //       ),
-                              //     ],
-                              //   ),
-                              Column(
-                                crossAxisAlignment: CrossAxisAlignment.end,
-                                children: [
-                                  Text(
-                                    "Amount",
-                                    style: StyleUtility
-                                        .soraRegular999999TextStyle
-                                        .copyWith(
-                                          fontSize:
-                                              TextSizeUtility.textSize12.sp,
-                                        ),
-                                  ),
-                                  SizedBox(height: 7.h),
-                                  Text(
-                                    creditHistory.steps ?? "",
-                                    style: StyleUtility
-                                        .soraSemiBoldD0D0D0TextStyle
-                                        .copyWith(
-                                          color:
-                                              // amount == deduct ? ColorUtility.colorFF3B30 :
-                                              ColorUtility.color20BF55,
-                                          fontSize:
-                                              TextSizeUtility.textSize12.sp,
-                                        ),
-                                  ),
-                                ],
-                              ),
-                            ],
-                          ),
-                        ],
-                      ),
-                    ),
-                  ],
+                    ],
+                  ),
                 ),
               );
             },

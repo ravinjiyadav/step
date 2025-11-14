@@ -15,7 +15,6 @@ class RouteName {
   static const String faqScreen = "/FaqScreen";
   static const String withdrawScreen = "/WithdrawScreen";
   static const String sendCoinScreen = "/sendCoinScreen";
-
   static const String migrateScreen = "/MigrateScreen";
   static const String creditHistoryScreen = "/creditHistoryScreen";
   static const String claimRewardScreen = "/ClaimRewardScreen";
