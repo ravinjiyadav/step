@@ -4,7 +4,6 @@ import 'package:step_app/routes/app_routes.dart';
 import 'package:step_app/utilities/app_strings.dart';
 import 'package:step_app/utilities/color_utility.dart';
 import 'package:step_app/utilities/style_utility.dart';
-import 'package:step_app/utilities/text_size_utility.dart';
 import 'package:step_app/widgets/buttons/custom_button.dart';
 
 class CreditBalanceView extends StatelessWidget {
@@ -75,22 +74,13 @@ class CreditBalanceView extends StatelessWidget {
               ),
               borderRadius: BorderRadius.circular(4.0),
             ),
-            child: Row(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Icon(Icons.star, color: ColorUtility.colorEFC901, size: 22.sp),
-                SizedBox(width: 5.w),
-                Expanded(
-                  child: Text(
-                    noteText,
-                    style: StyleUtility.soraRegular999999TextStyle.copyWith(
-                      fontSize: 12.sp,
-                      color: ColorUtility.colorEFC901,
-                      fontWeight: FontWeight.w400,
-                    ),
-                  ),
-                ),
-              ],
+            child: Text(
+              noteText,
+              style: StyleUtility.soraRegular999999TextStyle.copyWith(
+                fontSize: 12.sp,
+                color: ColorUtility.colorEFC901,
+                fontWeight: FontWeight.w400,
+              ),
             ),
           ),
         ],
