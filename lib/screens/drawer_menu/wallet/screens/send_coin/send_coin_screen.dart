@@ -108,11 +108,11 @@ class SendCoinScreen extends StatelessWidget {
                                             .balanceAvailable
                                             .value,
                                       ) >=
-                                          1500) {
+                                          3000) {
                                         controller
                                             .amountController
                                             .text =
-                                        "1500";
+                                        "3000";
                                       } else {
                                         controller
                                             .amountController
