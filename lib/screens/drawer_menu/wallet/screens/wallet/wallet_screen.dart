@@ -131,7 +131,7 @@ class _WalletScreenState extends State<WalletScreen> {
                                       creditBalance: controller
                                           .walletStatisticsMap
                                           .value
-                                          .stepReward,
+                                          .creditBalance,
 
                                       noteText:
                                           // "You can only use this balance to buy NFT Box",
