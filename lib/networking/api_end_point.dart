@@ -114,6 +114,11 @@ class ApiEndPoint {
   static const migrateWallet = "/v3/migrateWallet";
   static const claimMigrationAmount = "/v3/claimMigrationAmount";
 
+
+  //send  coin
+
+  static const transferCreditInfo = "/v3/transferCreditInfo/";
+
   //Staking Module
   static const staking = "/staking";
   static const submitStaking = "/submitStaking";

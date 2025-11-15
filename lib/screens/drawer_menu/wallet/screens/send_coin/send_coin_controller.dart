@@ -5,12 +5,13 @@ import 'package:step_app/networking/common_show_dialogs.dart';
 import 'package:step_app/networking/repository/withdraw_wallet_repository.dart';
 import 'package:step_app/networking/uitil_function.dart';
 import 'package:step_app/screens/drawer_menu/wallet/controller/wallet_controller.dart';
-import 'package:step_app/screens/drawer_menu/withdraw/withdrawal_info_model.dart';
+import 'package:step_app/screens/drawer_menu/wallet/screens/send_coin/send_coin_info_model.dart';
 import 'package:step_app/screens/enums/wallet_withdrawal_type.dart';
 import 'package:step_app/user_controller/user_controller.dart';
 import 'package:step_app/utilities/app_notifier.dart';
 import 'package:step_app/utilities/app_strings.dart';
 import 'package:step_app/utilities/const_funtions.dart';
+
 
 class SendCoinController extends GetxController {
   RxBool isLoading = false.obs;
@@ -19,7 +20,7 @@ class SendCoinController extends GetxController {
   GlobalKey<FormState> formKey = GlobalKey();
   SendType sendType = SendType.legacy;
   RxBool termCondCheckBox = false.obs;
-  Rx<Data> withdrawalInfo = Data().obs;
+  Rx<SendCoinData> walletInfo = SendCoinData().obs;
   RxString balanceAvailable = ''.obs;
   TextEditingController withdrawAddressController = TextEditingController();
   TextEditingController amountController = TextEditingController();
@@ -29,24 +30,24 @@ class SendCoinController extends GetxController {
     super.onInit();
     sendType = (Get.arguments as SendType?) ?? SendType.legacy;
     AppLogger.logD("SendType is $sendType");
-    await getWithdrawalInfo();
+    await getTransferCreditInfo();
   }
 
-  Future<void> getWithdrawalInfo() async {
+  Future<void> getTransferCreditInfo() async {
     isLoading.value = true;
-    int type = sendType == SendType.legacy
+    int type = sendType == SendType.nftBox
         ? 5
-        : sendType == SendType.nftBox
+        : sendType == SendType.business
         ? 6
-        : 7; // 5 for step and 6 for referral   7 for NFT box
+        : 7;
 
     try {
-      await WithdrawWalletRepository.withdrawWalletInfo(type)
+      await WithdrawWalletRepository.transferCreditInfo(type)
           .then((value) async {
             if (value.success == true && value.data != null) {
-              withdrawalInfo.value = value.data!;
+              walletInfo.value = value.data!;
               balanceAvailable.value =
-                  withdrawalInfo.value.walletBalance ?? "0";
+                  walletInfo.value.walletBalance ?? "0";
               AppLogger.logD(
                 'Get Available Balance-->${balanceAvailable.value}',
               );
@@ -71,7 +72,7 @@ class SendCoinController extends GetxController {
     receivedAmount.value = getPercentRemaingAmount(apiPeramDouble(value), 5);
   }
 
-  Future<void> withdrawBtnClick() async {
+  Future<void> sendBtnClick() async {
     if (!formKey.currentState!.validate()) return;
     removeFocusTwo();
     if (termCondCheckBox == false) {
@@ -87,10 +88,10 @@ class SendCoinController extends GetxController {
       );
       return;
     }
-    await _performWithdrawApi();
+    await _transferApi();
   }
 
-  Future<void> _performWithdrawApi() async {
+  Future<void> _transferApi() async {
     isWithdrawLoading.value = true;
 
     final Map<String, dynamic> payload = {"mnt_amount": amountController.text};
@@ -118,7 +119,7 @@ class SendCoinController extends GetxController {
     if (response["success"]) {
       AppNotifier.showSuccessSnackBar(message: response["msg"] ?? "");
       resetVariable();
-      await getWithdrawalInfo();
+      await getTransferCreditInfo();
 
       final WalletController walletController = Get.find();
       walletController.refreshPage();
@@ -150,7 +151,7 @@ class SendCoinController extends GetxController {
     AppLogger.logD("Controller dispose call");
     withdrawAddressController.dispose();
     amountController.dispose();
-    withdrawalInfo.close();
+    walletInfo.close();
     receivedAmount.close();
     isLoading.close();
   }

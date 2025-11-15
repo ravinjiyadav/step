@@ -4,6 +4,7 @@ import 'package:step_app/screens/drawer_menu/wallet/migrate/migration_info_model
 import 'package:step_app/screens/drawer_menu/wallet/migrate_history/migration_history_model.dart';
 import 'package:step_app/screens/drawer_menu/wallet/model/step_wallet_history_model.dart';
 import 'package:step_app/screens/drawer_menu/wallet/model/vesting_wallet_history_model.dart';
+import 'package:step_app/screens/drawer_menu/wallet/screens/send_coin/send_coin_info_model.dart';
 import 'package:step_app/screens/drawer_menu/wallet/screens/transfer/model/business_wallet_detail_model.dart';
 import 'package:step_app/screens/drawer_menu/wallet/screens/transfer/model/business_wallet_transfer_history_model.dart';
 import 'package:step_app/screens/drawer_menu/wallet/vesting_transfer_amount/vesting_wallet_release_history_model.dart';
@@ -101,6 +102,15 @@ class WithdrawWalletRepository {
     String path = ApiEndPoint.claimMigrationAmount;
     return await ApiService.postRequest(path, perms: jsonEncode(data));
   }
+
+
+  static Future<SendCoinInfoModel> transferCreditInfo(int type) async {
+    String path = "${ApiEndPoint.transferCreditInfo}$type";
+    return await ApiService.getRequest(path)
+        .then((value) => SendCoinInfoModel.fromJson(value));
+  }
+
+
 
 
 }

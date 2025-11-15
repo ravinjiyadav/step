@@ -139,17 +139,11 @@ class SendCoinScreen extends StatelessWidget {
                                 SizedBox(height: 15.h),
 
                                 text(
-                                  CommonMethod.deviceTypeIsIos()
-                                      ? "Withdrawal Deduction: 4%"
-                                      : "Withdraw Fee 4%",
+                                  "Transfer Fee ${controller.walletInfo.value.settingTransferFee} %",
                                 ),
 
                                 SizedBox(height: 7.h),
-                                Obx(
-                                  () => text(
-                                    "You will get : ${controller.receivedAmount.value} ${AppStrings.coinName}",
-                                  ),
-                                ),
+
                                 SizedBox(height: 10.h),
 
                                 Row(
@@ -206,16 +200,22 @@ class SendCoinScreen extends StatelessWidget {
                                   () => CustomButton(
                                     onTap: () {
                                       if (controller
-                                                  .withdrawalInfo
+                                                  .walletInfo
                                                   .value
                                                   .showTimer ==
-                                              false &&
-                                          controller
-                                                  .withdrawalInfo
-                                                  .value
-                                                  .isWithdrawAllow ==
-                                              true) {
-                                        controller.withdrawBtnClick();
+                                              false
+
+                                          // &&
+                                          // controller
+                                          //         .walletInfo
+                                          //         .value
+                                          //         .isWithdrawAllow ==
+                                          //     true
+
+
+
+                                      ) {
+                                        controller.sendBtnClick();
                                       }
                                     },
                                     isLoading:
@@ -223,15 +223,19 @@ class SendCoinScreen extends StatelessWidget {
                                     buttonText: AppStrings.buttonSend,
                                     buttonType:
                                         controller
-                                                    .withdrawalInfo
+                                                    .walletInfo
                                                     .value
                                                     .showTimer ==
-                                                true ||
-                                            controller
-                                                    .withdrawalInfo
-                                                    .value
-                                                    .isWithdrawAllow ==
-                                                false
+                                                true
+
+
+
+                                            // ||
+                                            // controller
+                                            //         .walletInfo
+                                            //         .value
+                                            //         .isWithdrawAllow ==
+                                            //     false
                                         ? ButtonType.disableType
                                         : null,
                                   ),
@@ -239,12 +243,12 @@ class SendCoinScreen extends StatelessWidget {
 
                                 SizedBox(height: 10.h),
 
-                                if (controller.withdrawalInfo.value.showTimer ==
+                                if (controller.walletInfo.value.showTimer ==
                                     true)
                                   Wrap(
                                     children: [
                                       Text(
-                                        "Next Withdrawal Available In : ",
+                                        "Next Transfer Available In : ",
                                         style: StyleUtility
                                             .soraRegularWhiteTextStyle
                                             .copyWith(
@@ -256,13 +260,13 @@ class SendCoinScreen extends StatelessWidget {
                                       CustomCountDownWidget(
                                         endTime:
                                             controller
-                                                    .withdrawalInfo
+                                                    .walletInfo
                                                     .value
                                                     .timeDuration !=
                                                 null
                                             ? DateTime.parse(
                                                 controller
-                                                    .withdrawalInfo
+                                                    .walletInfo
                                                     .value
                                                     .timeDuration!,
                                               )
@@ -313,7 +317,7 @@ Widget textNote(SendCoinController controller) {
     crossAxisAlignment: CrossAxisAlignment.start,
     children: [
       Text(
-        controller.withdrawalInfo.value.note ?? "",
+        controller.walletInfo.value.note ?? "",
         style: StyleUtility.soraSemiBoldWhiteTextStyle.copyWith(
           fontSize: TextSizeUtility.textSize14.sp,
         ),
@@ -321,7 +325,7 @@ Widget textNote(SendCoinController controller) {
 
       SizedBox(height: 2.h),
       CustomHtmlWidget(
-        data: controller.withdrawalInfo.value.withdrawalLimitMsg ?? "",
+        data: controller.walletInfo.value.message ?? "",
       ),
     ],
   );
