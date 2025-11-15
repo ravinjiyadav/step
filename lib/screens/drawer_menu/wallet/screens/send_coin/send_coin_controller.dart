@@ -13,14 +13,13 @@ import 'package:step_app/utilities/const_funtions.dart';
 
 class SendCoinController extends GetxController {
   RxBool isLoading = false.obs;
-  RxBool isWithdrawLoading = false.obs;
-  RxnNum receivedAmount = RxnNum(0);
+  RxBool isTransferLoading = false.obs;
   GlobalKey<FormState> formKey = GlobalKey();
   SendType sendType = SendType.legacy;
   RxBool termCondCheckBox = false.obs;
   Rx<SendCoinData> walletInfo = SendCoinData().obs;
   RxString balanceAvailable = ''.obs;
-  TextEditingController withdrawAddressController = TextEditingController();
+  TextEditingController addressController = TextEditingController();
   TextEditingController amountController = TextEditingController();
 
   @override
@@ -65,9 +64,6 @@ class SendCoinController extends GetxController {
   }
 
   // --------- MAX BUTTON CLICK ---------------
-  maxBtnClick(String value) {
-    receivedAmount.value = getPercentRemaingAmount(apiPeramDouble(value), 5);
-  }
 
   Future<void> sendBtnClick() async {
     if (!formKey.currentState!.validate()) return;
@@ -89,7 +85,7 @@ class SendCoinController extends GetxController {
   }
 
   Future<void> _transferApi() async {
-    isWithdrawLoading.value = true;
+    isTransferLoading.value = true;
     int type = sendType == SendType.nftBox
         ? 5
         : sendType == SendType.business
@@ -98,8 +94,7 @@ class SendCoinController extends GetxController {
 
     final Map<String, dynamic> payload = {
       "transfer_amount": amountController.text,
-      "receiver_address": withdrawAddressController.text.trim(),
-
+      "receiver_address": addressController.text.trim(),
       "walletType": type,
     };
 
@@ -117,7 +112,7 @@ class SendCoinController extends GetxController {
     } else {
       showdialogApiError(response["msg"]);
     }
-    isWithdrawLoading.value = false;
+    isTransferLoading.value = false;
   }
 
   String getWalletName() {
@@ -132,7 +127,6 @@ class SendCoinController extends GetxController {
     isLoading.value = false;
 
     amountController.clear();
-    receivedAmount.value = 0;
     balanceAvailable.value = "";
   }
 
@@ -140,10 +134,9 @@ class SendCoinController extends GetxController {
   void dispose() {
     super.dispose();
     AppLogger.logD("Controller dispose call");
-    withdrawAddressController.dispose();
+    addressController.dispose();
     amountController.dispose();
     walletInfo.close();
-    receivedAmount.close();
     isLoading.close();
   }
 }

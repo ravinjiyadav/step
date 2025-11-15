@@ -76,7 +76,7 @@ class SendCoinScreen extends StatelessWidget {
 
                                 SimpleTextField(
                                   controller:
-                                      controller.withdrawAddressController,
+                                      controller.addressController,
                                   hintText: AppStrings.hintEnterWalletAddress,
                                   inputTextHeader: "Wallet Address",
                                   validators: validateWalletAddress,
@@ -121,16 +121,11 @@ class SendCoinScreen extends StatelessWidget {
                                             .value;
                                       }
 
-                                      controller.maxBtnClick(
-                                        controller
-                                            .amountController
-                                            .text,
-                                      );
+
                                     },
 
                                   onChange: (value){
 
-                                    controller.maxBtnClick(value);
                                   },
 
 
@@ -219,7 +214,7 @@ class SendCoinScreen extends StatelessWidget {
                                       }
                                     },
                                     isLoading:
-                                        controller.isWithdrawLoading.value,
+                                        controller.isTransferLoading.value,
                                     buttonText: AppStrings.buttonSend,
                                     buttonType:
                                         controller
