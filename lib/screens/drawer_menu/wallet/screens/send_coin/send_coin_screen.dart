@@ -67,7 +67,7 @@ class SendCoinScreen extends StatelessWidget {
                               children: [
                                 SizedBox(height: 10.h),
                                 Text(
-                                  "Send From ${controller.getWalletName()}",
+                                  "From ${controller.getWalletName()}",
                                   style: StyleUtility.soraBoldFBF8FFTextStyle
                                       .copyWith(fontSize: 22.sp),
                                 ),

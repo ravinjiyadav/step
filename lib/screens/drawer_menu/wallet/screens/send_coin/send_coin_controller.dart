@@ -120,7 +120,7 @@ class SendCoinController extends GetxController {
         ? "Legacy Wallet"
         : sendType == SendType.nftBox
         ? "NFT Box Wallet"
-        : "Business Wallet";
+        : "Business Coin Wallet";
   }
 
   resetVariable() {
