@@ -7,11 +7,9 @@ import 'package:step_app/networking/uitil_function.dart';
 import 'package:step_app/screens/drawer_menu/wallet/controller/wallet_controller.dart';
 import 'package:step_app/screens/drawer_menu/wallet/screens/send_coin/send_coin_info_model.dart';
 import 'package:step_app/screens/enums/wallet_withdrawal_type.dart';
-import 'package:step_app/user_controller/user_controller.dart';
 import 'package:step_app/utilities/app_notifier.dart';
 import 'package:step_app/utilities/app_strings.dart';
 import 'package:step_app/utilities/const_funtions.dart';
-
 
 class SendCoinController extends GetxController {
   RxBool isLoading = false.obs;
@@ -46,8 +44,7 @@ class SendCoinController extends GetxController {
           .then((value) async {
             if (value.success == true && value.data != null) {
               walletInfo.value = value.data!;
-              balanceAvailable.value =
-                  walletInfo.value.walletBalance ?? "0";
+              balanceAvailable.value = walletInfo.value.walletBalance ?? "0";
               AppLogger.logD(
                 'Get Available Balance-->${balanceAvailable.value}',
               );
@@ -93,28 +90,22 @@ class SendCoinController extends GetxController {
 
   Future<void> _transferApi() async {
     isWithdrawLoading.value = true;
+    int type = sendType == SendType.nftBox
+        ? 5
+        : sendType == SendType.business
+        ? 6
+        : 7;
 
-    final Map<String, dynamic> payload = {"mnt_amount": amountController.text};
+    final Map<String, dynamic> payload = {
+      "transfer_amount": amountController.text,
+      "receiver_address": withdrawAddressController.text.trim(),
 
-    final Map response;
+      "walletType": type,
+    };
 
-    switch (sendType) {
-      case SendType.legacy:
-        response = await WithdrawWalletRepository.stepCoinWithdrawRequest(
-          payload,
-        );
-        break;
-      case SendType.nftBox:
-        response = await WithdrawWalletRepository.businessCoinWithdrawRequest(
-          payload,
-        );
-        break;
-      case SendType.business:
-        response = await WithdrawWalletRepository.nftCoinWithdrawRequest(
-          payload,
-        );
-        break;
-    }
+    final Map response = await WithdrawWalletRepository.transferRequest(
+      payload,
+    );
 
     if (response["success"]) {
       AppNotifier.showSuccessSnackBar(message: response["msg"] ?? "");

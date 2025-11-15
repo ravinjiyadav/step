@@ -118,6 +118,7 @@ class ApiEndPoint {
   //send  coin
 
   static const transferCreditInfo = "/v3/transferCreditInfo/";
+  static const transferRequest = "/v3/transferRequest";
 
   //Staking Module
   static const staking = "/staking";
