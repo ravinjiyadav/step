@@ -119,6 +119,7 @@ class ApiEndPoint {
 
   static const transferCreditInfo = "/v3/transferCreditInfo/";
   static const transferRequest = "/v3/transferRequest";
+  static const transferHistory = "/v3/transferHistory";
 
   //Staking Module
   static const staking = "/staking";

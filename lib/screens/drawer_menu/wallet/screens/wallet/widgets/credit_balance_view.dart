@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:get/get.dart';
 import 'package:step_app/routes/app_routes.dart';
-import 'package:step_app/utilities/app_strings.dart';
 import 'package:step_app/utilities/color_utility.dart';
 import 'package:step_app/utilities/style_utility.dart';
 import 'package:step_app/widgets/buttons/custom_button.dart';
@@ -44,7 +44,7 @@ class CreditBalanceView extends StatelessWidget {
             crossAxisAlignment: CrossAxisAlignment.end,
             children: [
               Text(
-                "$creditBalance ${AppStrings.coinName}",
+                creditBalance,
                 style: StyleUtility.soraBoldFBF8FFTextStyle.copyWith(
                   fontSize: 16.sp,
                   color: ColorUtility.colorFBF8FF,
@@ -66,6 +66,7 @@ class CreditBalanceView extends StatelessWidget {
 
           SizedBox(height: 20.h),
           Container(
+            width: Get.width,
             padding: EdgeInsets.symmetric(horizontal: 8.w, vertical: 12.h),
             decoration: BoxDecoration(
               border: Border.all(

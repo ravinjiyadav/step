@@ -19,6 +19,8 @@ class WalletStatisticsModel {
   String _nftCoinBalance = '0.00';
   String _businessCoinBalance = '0.00';
   String _termsCondition = '';
+  String _creditBalance = '';
+  String _creditNote = '';
   WalletStatisticsModel();
 
   WalletStatisticsModel.fromMap(Map data) {
@@ -29,8 +31,6 @@ class WalletStatisticsModel {
     _totalWithdraw = apiPeramString(data['total_withdraw']);
     _migrationRequest = apiPeramString(data['migration_request']);
     _migrationAmount = apiPeramString(data['migration_amount']);
-
-
 
     //new
     _totalBalance = apiPeramString(data['total_balance']);
@@ -43,6 +43,8 @@ class WalletStatisticsModel {
     _nftCoinBalance = apiPeramString(data['nftcoin_balance']);
     _businessCoinBalance = apiPeramString(data['businesscoin_balance']);
     _termsCondition = apiPeramString(data['termsCondition']);
+    _creditBalance = apiPeramString(data['credit_balance']);
+    _creditNote = apiPeramString(data['credit_note']);
   }
 
   String get referralAmount => _referralAmount;
@@ -65,4 +67,6 @@ class WalletStatisticsModel {
   String get nftCoinBalance => _nftCoinBalance;
   String get businessCoinBalance => _businessCoinBalance;
   String get termsCondition => _termsCondition;
+  String get creditBalance => _creditBalance;
+  String get creditNote => _creditNote;
 }

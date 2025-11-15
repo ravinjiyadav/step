@@ -116,4 +116,9 @@ class WithdrawWalletRepository {
     return await ApiService.postRequest(path, perms: jsonEncode(data));
   }
 
+  static Future<Map> creditHistory(Map<String, dynamic> data) async {
+    String path = ApiEndPoint.transferHistory;
+    return await ApiService.postRequest(path, perms: jsonEncode(data));
+  }
+
 }
