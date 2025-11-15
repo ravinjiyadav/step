@@ -1,5 +1,6 @@
 import 'dart:convert';
 import 'package:step_app/networking/api_service.dart';
+import 'package:step_app/screens/drawer_menu/wallet/credit/credit_history_model.dart';
 import 'package:step_app/screens/drawer_menu/wallet/migrate/migration_info_model.dart';
 import 'package:step_app/screens/drawer_menu/wallet/migrate_history/migration_history_model.dart';
 import 'package:step_app/screens/drawer_menu/wallet/model/step_wallet_history_model.dart';
@@ -21,20 +22,25 @@ class WithdrawWalletRepository {
 
   static Future<StepWalletHistoryModel> withdrawalWalletHistory(Map req) async {
     String path = ApiEndPoint.withdrawalWallethistory;
-    return await ApiService.postRequest(path, perms: req)
-        .then((value) => StepWalletHistoryModel.fromJson(value));
+    return await ApiService.postRequest(
+      path,
+      perms: req,
+    ).then((value) => StepWalletHistoryModel.fromJson(value));
   }
 
   static Future<VestingWalletHistoryModel> vestingWalletHistory(Map req) async {
     String path = ApiEndPoint.vestingWalletHistory;
-    return await ApiService.postRequest(path, perms: req)
-        .then((value) => VestingWalletHistoryModel.fromJson(value));
+    return await ApiService.postRequest(
+      path,
+      perms: req,
+    ).then((value) => VestingWalletHistoryModel.fromJson(value));
   }
 
   static Future<WithdrawalWalletInfoModel> withdrawWalletInfo(int type) async {
     String path = "${ApiEndPoint.withdrawWalletInfo}$type";
-    return await ApiService.getRequest(path)
-        .then((value) => WithdrawalWalletInfoModel.fromJson(value));
+    return await ApiService.getRequest(
+      path,
+    ).then((value) => WithdrawalWalletInfoModel.fromJson(value));
   }
 
   static Future<Map> stepCoinWithdrawRequest(Map<String, dynamic> data) async {
@@ -42,7 +48,9 @@ class WithdrawWalletRepository {
     return await ApiService.postRequest(path, perms: jsonEncode(data));
   }
 
-  static Future<Map> businessCoinWithdrawRequest(Map<String, dynamic> data) async {
+  static Future<Map> businessCoinWithdrawRequest(
+    Map<String, dynamic> data,
+  ) async {
     String path = ApiEndPoint.businesscoinWithdrawRequest;
     return await ApiService.postRequest(path, perms: jsonEncode(data));
   }
@@ -53,16 +61,23 @@ class WithdrawWalletRepository {
   }
 
   static Future<VestingWalletReleaseHistoryModel> vestingWalletReleaseHistory(
-      Map req) async {
+    Map req,
+  ) async {
     String path = ApiEndPoint.vestingWalletReleaseHistory;
-    return await ApiService.postRequest(path, perms: req)
-        .then((value) => VestingWalletReleaseHistoryModel.fromJson(value));
+    return await ApiService.postRequest(
+      path,
+      perms: req,
+    ).then((value) => VestingWalletReleaseHistoryModel.fromJson(value));
   }
 
-  static Future<BusinessWalletDetailModel> businessWalletDetails(Map<String, dynamic> perms) async {
+  static Future<BusinessWalletDetailModel> businessWalletDetails(
+    Map<String, dynamic> perms,
+  ) async {
     String path = "/transfer";
-    return await ApiService.getRequest(path,queryParameter: perms)
-        .then((value) => BusinessWalletDetailModel.fromJson(value));
+    return await ApiService.getRequest(
+      path,
+      queryParameter: perms,
+    ).then((value) => BusinessWalletDetailModel.fromJson(value));
   }
 
   static Future<Map> transferAmount(Map req) async {
@@ -71,27 +86,30 @@ class WithdrawWalletRepository {
   }
 
   static Future<BusinessWalletTransferHistoryModel>
-      businessWalletTransferHistory(Map req) async {
+  businessWalletTransferHistory(Map req) async {
     String path = "/businessTransferHistory";
-    return await ApiService.postRequest(path, perms: req)
-        .then((value) => BusinessWalletTransferHistoryModel.fromJson(value));
+    return await ApiService.postRequest(
+      path,
+      perms: req,
+    ).then((value) => BusinessWalletTransferHistoryModel.fromJson(value));
   }
-
 
   static Future<MigrationHistoryModel> migrationListById(
-      Map<String, dynamic> req) async {
+    Map<String, dynamic> req,
+  ) async {
     String path = ApiEndPoint.migrationListById;
-    return await ApiService.getRequest(path, queryParameter: req)
-        .then((value) => MigrationHistoryModel.fromJson(value));
+    return await ApiService.getRequest(
+      path,
+      queryParameter: req,
+    ).then((value) => MigrationHistoryModel.fromJson(value));
   }
-
 
   static Future<MigrationInfoModel> migrationInfo() async {
     String path = ApiEndPoint.getMigrationInfo;
-    return await ApiService.getRequest(path)
-        .then((value) => MigrationInfoModel.fromJson(value));
+    return await ApiService.getRequest(
+      path,
+    ).then((value) => MigrationInfoModel.fromJson(value));
   }
-
 
   static Future<Map> migrateWallet(Map<String, dynamic> data) async {
     String path = ApiEndPoint.migrateWallet;
@@ -103,22 +121,29 @@ class WithdrawWalletRepository {
     return await ApiService.postRequest(path, perms: jsonEncode(data));
   }
 
-
   static Future<SendCoinInfoModel> transferCreditInfo(int type) async {
     String path = "${ApiEndPoint.transferCreditInfo}$type";
-    return await ApiService.getRequest(path)
-        .then((value) => SendCoinInfoModel.fromJson(value));
+    return await ApiService.getRequest(
+      path,
+    ).then((value) => SendCoinInfoModel.fromJson(value));
   }
-
 
   static Future<Map> transferRequest(Map<String, dynamic> data) async {
     String path = ApiEndPoint.transferRequest;
     return await ApiService.postRequest(path, perms: jsonEncode(data));
   }
 
-  static Future<Map> creditHistory(Map<String, dynamic> data) async {
-    String path = ApiEndPoint.transferHistory;
-    return await ApiService.postRequest(path, perms: jsonEncode(data));
+  // static Future<Map> creditHistory(Map<String, dynamic> data) async {
+  //   String path = ApiEndPoint.transferCreditHistory;
+  //   return await ApiService.postRequest(path, perms: jsonEncode(data));
+  // }
+  static Future<CreditHistoryModel>
+  creditHistory(Map req) async {
+    String path = 
+    ApiEndPoint.transferCreditHistory;
+    return await ApiService.postRequest(
+      path,
+      perms: req,
+    ).then((value) => CreditHistoryModel.fromJson(value));
   }
-
 }

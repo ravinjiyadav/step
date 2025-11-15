@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
 import 'package:step_app/utilities/color_utility.dart';
+import 'package:step_app/utilities/const_funtions.dart';
 import 'package:step_app/utilities/style_utility.dart';
 import 'package:step_app/utilities/text_size_utility.dart';
 import 'package:step_app/widgets/appbars/common_appbar.dart';
@@ -56,10 +57,10 @@ class _CreditHistoryScreenState extends State<CreditHistoryScreen> {
               }
               var creditHistory = controller.creditRewardHistory[index];
               return Padding(
-            padding: EdgeInsets.symmetric(horizontal: 16.w),
+                padding: EdgeInsets.symmetric(horizontal: 16.w),
                 child: Container(
                   margin: EdgeInsets.only(top: 15.h),
-                
+
                   decoration: BoxDecoration(
                     color: ColorUtility.color050505.withValues(alpha: 0.10),
                     border: Border.all(
@@ -80,7 +81,9 @@ class _CreditHistoryScreenState extends State<CreditHistoryScreen> {
                             topLeft: Radius.circular(12.w),
                             topRight: Radius.circular(12.w),
                           ),
-                          color: ColorUtility.color5383D2.withValues(alpha: 0.20),
+                          color: ColorUtility.color5383D2.withValues(
+                            alpha: 0.20,
+                          ),
                         ),
                         child: Row(
                           children: [
@@ -91,7 +94,7 @@ class _CreditHistoryScreenState extends State<CreditHistoryScreen> {
                             ),
                             SizedBox(width: 7.w),
                             Text(
-                              creditHistory.rewardDate ?? "",
+                              creditHistory.trxType ?? "",
                               style: StyleUtility.soraRegularFBF8FFTextStyle
                                   .copyWith(fontSize: 10.sp),
                             ),
@@ -120,7 +123,7 @@ class _CreditHistoryScreenState extends State<CreditHistoryScreen> {
                                     ),
                                     SizedBox(height: 2.h),
                                     Text(
-                                      creditHistory.reward ?? "",
+                                      creditHistory.trxDate ?? "",
                                       style: StyleUtility
                                           .soraSemiBoldD0D0D0TextStyle
                                           .copyWith(
@@ -144,8 +147,8 @@ class _CreditHistoryScreenState extends State<CreditHistoryScreen> {
                                     ),
                                     SizedBox(height: 2.h),
                                     Text(
-                                      "11:30 AM",
-                
+                                      creditHistory.trxTime ?? "",
+
                                       style: StyleUtility
                                           .soraSemiBoldD0D0D0TextStyle
                                           .copyWith(
@@ -161,54 +164,29 @@ class _CreditHistoryScreenState extends State<CreditHistoryScreen> {
                             Row(
                               mainAxisAlignment: MainAxisAlignment.spaceBetween,
                               children: [
-                                // creditHistory.value != null
-                                //     ?
-                                Column(
-                                  crossAxisAlignment: CrossAxisAlignment.start,
-                                  children: [
-                                    Text(
-                                      "Credit Used",
-                                      style: StyleUtility
-                                          .soraRegular999999TextStyle
-                                          .copyWith(
-                                            fontSize:
-                                                TextSizeUtility.textSize12.sp,
+                                creditHistory.typeid == 0
+                                    ? Column(
+                                        crossAxisAlignment:
+                                            CrossAxisAlignment.start,
+                                        children: [
+                                          Text(
+                                            "Wallet Address",
+                                            style: StyleUtility
+                                                .soraRegular999999TextStyle
+                                                .copyWith(
+                                                  fontSize: TextSizeUtility
+                                                      .textSize12
+                                                      .sp,
+                                                ),
                                           ),
-                                    ),
-                                    SizedBox(height: 2.h),
-                                    Text(
-                                      creditHistory.steps ?? "",
-                                      style: StyleUtility
-                                          .soraSemiBoldD0D0D0TextStyle
-                                          .copyWith(
-                                            color: ColorUtility.colorD0D0D0,
-                                            fontSize:
-                                                TextSizeUtility.textSize12.sp,
+                                          SizedBox(height: 7.h),
+                                          getAddreeLast4digitWidget(
+                                            creditHistory.sender ?? "",
+                                            gradienText: false,
                                           ),
-                                    ),
-                                  ],
-                                ),
-                                // : Column(
-                                //     crossAxisAlignment:
-                                //         CrossAxisAlignment.start,
-                                //     children: [
-                                //       Text(
-                                //         "Wallet Address",
-                                //         style: StyleUtility
-                                //             .soraRegular999999TextStyle
-                                //             .copyWith(
-                                //               fontSize: TextSizeUtility
-                                //                   .textSize12
-                                //                   .sp,
-                                //             ),
-                                //       ),
-                                //       SizedBox(height: 7.h),
-                                //       getAddreeLast4digitWidget(
-                                //         "23ab...f67d",
-                                //         gradienText: false,
-                                //       ),
-                                //     ],
-                                //   ),
+                                        ],
+                                      )
+                                    : Container(),
                                 Column(
                                   crossAxisAlignment: CrossAxisAlignment.end,
                                   children: [
@@ -223,13 +201,13 @@ class _CreditHistoryScreenState extends State<CreditHistoryScreen> {
                                     ),
                                     SizedBox(height: 2.h),
                                     Text(
-                                      creditHistory.steps ?? "",
+                                      creditHistory.amount ?? "",
                                       style: StyleUtility
                                           .soraSemiBoldD0D0D0TextStyle
                                           .copyWith(
-                                            color:
-                                                // amount == deduct ? ColorUtility.colorFF3B30 :
-                                                ColorUtility.color20BF55,
+                                            color: creditHistory.typeid == 0
+                                                ? ColorUtility.color20BF55
+                                                : ColorUtility.colorFF3B30,
                                             fontSize:
                                                 TextSizeUtility.textSize12.sp,
                                           ),
