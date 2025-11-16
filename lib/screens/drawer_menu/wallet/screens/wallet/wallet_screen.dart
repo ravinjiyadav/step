@@ -134,11 +134,11 @@ class _WalletScreenState extends State<WalletScreen> {
                                           .creditBalance,
 
                                       noteText:
-                                          // "You can only use this balance to buy NFT Box",
-                                          controller
-                                              .walletStatisticsMap
-                                              .value
-                                              .creditNote,
+                                          "You can only use this balance to buy NFT Box",
+                                          // controller
+                                          //     .walletStatisticsMap
+                                          //     .value
+                                          //     .creditNote,
                                     ),
                                     sizedboxheight(24.h),
                                     StaticsListView(controller: controller),

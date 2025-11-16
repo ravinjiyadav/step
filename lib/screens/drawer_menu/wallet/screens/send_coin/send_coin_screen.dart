@@ -1,4 +1,3 @@
-
 import 'package:flutter/gestures.dart' show TapGestureRecognizer;
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
@@ -75,8 +74,7 @@ class SendCoinScreen extends StatelessWidget {
                                 SizedBox(height: 25.h),
 
                                 SimpleTextField(
-                                  controller:
-                                      controller.addressController,
+                                  controller: controller.addressController,
                                   hintText: AppStrings.hintEnterWalletAddress,
                                   inputTextHeader: "Wallet Address",
                                   validators: validateWalletAddress,
@@ -84,51 +82,33 @@ class SendCoinScreen extends StatelessWidget {
 
                                 SizedBox(height: 22.h),
 
-
-
                                 MaxTextField(
-
-                                    headingPrefixTitle:  CommonMethod.deviceTypeIsIos()
-                                        ? AppStrings.coinName
-                                        : "Amount",
-                                    headingSuffixTitle:   "Balance: ${controller.balanceAvailable.value} ${AppStrings.coinName}",
-                                    amountController:  controller.amountController,
-                                    onMaxClick: () {
-                                      if (apiPeramDouble(
-                                        controller
-                                            .balanceAvailable
-                                            .value,
-                                      ) <=
-                                          0) {
-                                        controller.amountController
-                                            .clear();
-                                        return;
-                                      } else if (apiPeramDouble(
-                                        controller
-                                            .balanceAvailable
-                                            .value,
-                                      ) >=
-                                          3000) {
-                                        controller
-                                            .amountController
-                                            .text =
-                                        "3000";
-                                      } else {
-                                        controller
-                                            .amountController
-                                            .text = controller
-                                            .balanceAvailable
-                                            .value;
-                                      }
-
-
-                                    },
-
-                                  onChange: (value){
-
+                                  headingPrefixTitle:
+                                      CommonMethod.deviceTypeIsIos()
+                                      ? AppStrings.coinName
+                                      : "Amount",
+                                  headingSuffixTitle:
+                                      "Balance: ${controller.balanceAvailable.value} ${AppStrings.coinName}",
+                                  amountController: controller.amountController,
+                                  onMaxClick: () {
+                                    if (apiPeramDouble(
+                                          controller.balanceAvailable.value,
+                                        ) <=
+                                        0) {
+                                      controller.amountController.clear();
+                                      return;
+                                    } else if (apiPeramDouble(
+                                          controller.balanceAvailable.value,
+                                        ) >=
+                                        3000) {
+                                      controller.amountController.text = "3000";
+                                    } else {
+                                      controller.amountController.text =
+                                          controller.balanceAvailable.value;
+                                    }
                                   },
 
-
+                                  onChange: (value) {},
                                 ),
 
                                 SizedBox(height: 15.h),
@@ -195,20 +175,16 @@ class SendCoinScreen extends StatelessWidget {
                                   () => CustomButton(
                                     onTap: () {
                                       if (controller
-                                                  .walletInfo
-                                                  .value
-                                                  .showTimer ==
-                                              false
-
-                                          // &&
-                                          // controller
-                                          //         .walletInfo
-                                          //         .value
-                                          //         .isWithdrawAllow ==
-                                          //     true
-
-
-
+                                              .walletInfo
+                                              .value
+                                              .showTimer ==
+                                          false
+                                      // &&
+                                      // controller
+                                      //         .walletInfo
+                                      //         .value
+                                      //         .isWithdrawAllow ==
+                                      //     true
                                       ) {
                                         controller.sendBtnClick();
                                       }
@@ -217,20 +193,14 @@ class SendCoinScreen extends StatelessWidget {
                                         controller.isTransferLoading.value,
                                     buttonText: AppStrings.buttonSend,
                                     buttonType:
-                                        controller
-                                                    .walletInfo
-                                                    .value
-                                                    .showTimer ==
-                                                true
-
-
-
-                                            // ||
-                                            // controller
-                                            //         .walletInfo
-                                            //         .value
-                                            //         .isWithdrawAllow ==
-                                            //     false
+                                        controller.walletInfo.value.showTimer ==
+                                            true
+                                        // ||
+                                        // controller
+                                        //         .walletInfo
+                                        //         .value
+                                        //         .isWithdrawAllow ==
+                                        //     false
                                         ? ButtonType.disableType
                                         : null,
                                   ),
@@ -320,9 +290,8 @@ Widget textNote(SendCoinController controller) {
 
       SizedBox(height: 2.h),
       CustomHtmlWidget(
-        data: controller.walletInfo.value.message ?? "",
+        data: controller.walletInfo.value.transferLimitMsg ?? "",
       ),
     ],
   );
 }
-
