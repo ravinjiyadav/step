@@ -114,7 +114,8 @@ class SendCoinScreen extends StatelessWidget {
                                 SizedBox(height: 15.h),
 
                                 text(
-                                  "Transfer Fee ${controller.walletInfo.value.settingTransferFee} %",
+                                  // "Transfer Fee ${controller.walletInfo.value.settingTransferFee} %",
+                                  "Transfer Fee ${controller.walletInfo.value.transferFee} %",
                                 ),
 
                                 SizedBox(height: 7.h),
