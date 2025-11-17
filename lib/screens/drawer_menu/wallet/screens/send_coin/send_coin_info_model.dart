@@ -143,6 +143,7 @@ class SendCoinData {
   String? settingTransferFee;
   String? transferLimitMsg;
   bool? showTimer;
+  bool? isTransferAllow;
   String? message;
   String? note;
 
@@ -164,6 +165,7 @@ class SendCoinData {
       this.settingTransferFee,
       this.transferLimitMsg,
       this.showTimer,
+      this.isTransferAllow,
       this.message,
       this.note});
 
@@ -185,6 +187,7 @@ class SendCoinData {
     settingTransferFee = json['setting_transfer_fee'];
     transferLimitMsg = json['transfer_limit_msg'];
     showTimer = json['show_timer'];
+    isTransferAllow = json['is_transfer_allow'];
     message = json['message'];
     note = json['note'];
   }
@@ -208,6 +211,7 @@ class SendCoinData {
     data['setting_transfer_fee'] = this.settingTransferFee;
     data['transfer_limit_msg'] = this.transferLimitMsg;
     data['show_timer'] = this.showTimer;
+    data['is_transfer_allow'] = this.isTransferAllow;
     data['message'] = this.message;
     data['note'] = this.note;
     return data;

@@ -199,12 +199,12 @@ class SendCoinScreen extends StatelessWidget {
                                               .value
                                               .showTimer ==
                                           false
-                                      // &&
-                                      // controller
-                                      //         .walletInfo
-                                      //         .value
-                                      //         .isWithdrawAllow ==
-                                      //     true
+                                      &&
+                                      controller
+                                              .walletInfo
+                                              .value
+                                              .isTransferAllow ==
+                                          true
                                       ) {
                                         controller.sendBtnClick();
                                       }
@@ -215,12 +215,12 @@ class SendCoinScreen extends StatelessWidget {
                                     buttonType:
                                         controller.walletInfo.value.showTimer ==
                                             true
-                                        // ||
-                                        // controller
-                                        //         .walletInfo
-                                        //         .value
-                                        //         .isWithdrawAllow ==
-                                        //     false
+                                        ||
+                                        controller
+                                                .walletInfo
+                                                .value
+                                                .isTransferAllow ==
+                                            false
                                         ? ButtonType.disableType
                                         : null,
                                   ),
