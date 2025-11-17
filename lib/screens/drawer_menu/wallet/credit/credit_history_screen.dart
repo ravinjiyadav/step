@@ -1,7 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
+import 'package:step_app/utilities/app_strings.dart';
 import 'package:step_app/utilities/color_utility.dart';
+import 'package:step_app/utilities/common_method.dart';
 import 'package:step_app/utilities/const_funtions.dart';
 import 'package:step_app/utilities/style_utility.dart';
 import 'package:step_app/utilities/text_size_utility.dart';
@@ -191,7 +193,9 @@ class _CreditHistoryScreenState extends State<CreditHistoryScreen> {
                                   crossAxisAlignment: CrossAxisAlignment.end,
                                   children: [
                                     Text(
-                                      "Amount",
+                                      CommonMethod.deviceTypeIsIos()
+                                          ? AppStrings.coinName
+                                          : "Amount",
                                       style: StyleUtility
                                           .soraRegular999999TextStyle
                                           .copyWith(
@@ -201,7 +205,9 @@ class _CreditHistoryScreenState extends State<CreditHistoryScreen> {
                                     ),
                                     SizedBox(height: 2.h),
                                     Text(
-                                      creditHistory.amount ?? "",
+                                      CommonMethod.deviceTypeIsIos()
+                                          ? creditHistory.amount ?? ""
+                                          : "${creditHistory.amount ?? ""} ${AppStrings.coinName}",
                                       style: StyleUtility
                                           .soraSemiBoldD0D0D0TextStyle
                                           .copyWith(
