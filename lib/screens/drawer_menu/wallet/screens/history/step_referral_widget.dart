@@ -4,12 +4,18 @@ import 'package:step_app/routes/app_routes.dart';
 import 'package:step_app/screens/drawer_menu/wallet/model/step_wallet_history_model.dart';
 import 'package:step_app/utilities/color_utility.dart';
 import 'package:step_app/utilities/common_method.dart';
+import 'package:step_app/utilities/const_funtions.dart'
+    show getAddreeLast4digitWidget;
 import 'package:step_app/utilities/style_utility.dart';
 import 'package:step_app/utilities/text_size_utility.dart';
 import 'package:step_app/widgets/buttons/custom_button.dart';
 
 class StepReferralWidget extends StatelessWidget {
-  const StepReferralWidget({super.key, required this.data, required this.coinName});
+  const StepReferralWidget({
+    super.key,
+    required this.data,
+    required this.coinName,
+  });
 
   final History data;
   final String coinName;
@@ -64,7 +70,11 @@ class StepReferralWidget extends StatelessWidget {
               ? BalanceAdjustmentView(data: data)
               : data.type == "Withdraw"
               ? withdrawalView(coinName)
-              : migrateView(),
+              : data.type == "Credit Transfer"
+              ? transferView(coinName)
+              : data.type == "Migration"
+              ? migrateView()
+              : airDropView(),
           //  withdrawalView(),
           // withdrawalView(),
         ],
@@ -200,7 +210,7 @@ class StepReferralWidget extends StatelessWidget {
                   crossAxisAlignment: CrossAxisAlignment.end,
                   children: [
                     Text(
-                    //  CommonMethod.deviceTypeIsIos() ? "MNT" : "Amount",
+                      //  CommonMethod.deviceTypeIsIos() ? "MNT" : "Amount",
                       CommonMethod.deviceTypeIsIos() ? coinName : "Amount",
                       style: StyleUtility.soraRegular999999TextStyle.copyWith(
                         fontSize: TextSizeUtility.textSize10.sp,
@@ -210,7 +220,7 @@ class StepReferralWidget extends StatelessWidget {
                     Text(
                       CommonMethod.deviceTypeIsIos()
                           ? "${data.usdAmount} "
-                         // : "${data.usdAmount} MNT",
+                          // : "${data.usdAmount} MNT",
                           : "${data.usdAmount} $coinName",
                       style: StyleUtility.soraRegular2F3034TextStyle.copyWith(
                         color: data.status?.toLowerCase() == "approved"
@@ -331,6 +341,207 @@ class StepReferralWidget extends StatelessWidget {
                     Routes.migrationHistoryScreen(data.id);
                   },
                 ),
+              ],
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+
+  Widget transferView(String coinName) {
+    return Container(
+      padding: EdgeInsets.symmetric(horizontal: 8.w),
+
+      child: Column(
+        children: [
+          Row(
+            mainAxisAlignment: MainAxisAlignment.spaceBetween,
+            children: [
+              Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text(
+                    "Transfer Date",
+                    style: StyleUtility.soraRegular999999TextStyle.copyWith(
+                      fontSize: TextSizeUtility.textSize10.sp,
+                    ),
+                  ),
+                  SizedBox(height: 2.h),
+                  Text(
+                    data.requestedDate ?? "",
+                    style: StyleUtility.soraRegular2F3034TextStyle.copyWith(
+                      color: ColorUtility.colorFBF8FF,
+                      fontSize: TextSizeUtility.textSize12.sp,
+                    ),
+                  ),
+                ],
+              ),
+
+              Column(
+                crossAxisAlignment: CrossAxisAlignment.end,
+                children: [
+                  Text(
+                    "Transfer Time",
+                    style: StyleUtility.soraRegular999999TextStyle.copyWith(
+                      fontSize: TextSizeUtility.textSize10.sp,
+                    ),
+                  ),
+                  SizedBox(height: 2.h),
+                  Text(
+                    data.requestedTime ?? "",
+                    style: StyleUtility.soraRegular2F3034TextStyle.copyWith(
+                      color: ColorUtility.colorFBF8FF,
+                      fontSize: TextSizeUtility.textSize12.sp,
+                    ),
+                  ),
+                ],
+              ),
+            ],
+          ),
+
+          SizedBox(height: 8.h),
+          Padding(
+            padding: EdgeInsets.only(bottom: 8.w),
+            child: Row(
+              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+              children: [
+                Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(
+                      "Wallet Address",
+                      style: StyleUtility.soraRegular999999TextStyle.copyWith(
+                        fontSize: TextSizeUtility.textSize10.sp,
+                      ),
+                    ),
+                    SizedBox(height: 7.h),
+                    getAddreeLast4digitWidget(
+                      data.trxHash ?? "",
+                      gradienText: false,
+                    ),
+                  ],
+                ),
+
+                Column(
+                  crossAxisAlignment: CrossAxisAlignment.end,
+                  children: [
+                    Text(
+                      CommonMethod.deviceTypeIsIos() ? coinName : "Amount",
+                      style: StyleUtility.soraRegular999999TextStyle.copyWith(
+                        fontSize: TextSizeUtility.textSize10.sp,
+                      ),
+                    ),
+                    SizedBox(height: 7.h),
+                    Text(
+                      CommonMethod.deviceTypeIsIos()
+                          ? "${data.usdAmount} "
+                          : "${data.usdAmount} $coinName",
+                      style: StyleUtility.soraRegular2F3034TextStyle.copyWith(
+                        color: ColorUtility.color20CA3B,
+                        //ColorUtility.colorFBF8FF,
+                        fontSize: TextSizeUtility.textSize12.sp,
+                      ),
+                    ),
+                  ],
+                ),
+              ],
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+
+  Widget airDropView() {
+    return Container(
+      padding: EdgeInsets.symmetric(horizontal: 8.w),
+
+      child: Column(
+        children: [
+          Row(
+            mainAxisAlignment: MainAxisAlignment.spaceBetween,
+            children: [
+              Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text(
+                    "Approved Date",
+                    style: StyleUtility.soraRegular999999TextStyle.copyWith(
+                      fontSize: TextSizeUtility.textSize10.sp,
+                    ),
+                  ),
+                  SizedBox(height: 7.h),
+                  Text(
+                    data.approvedDate ?? "",
+                    style: StyleUtility.soraRegular2F3034TextStyle.copyWith(
+                      color: ColorUtility.colorFBF8FF,
+                      fontSize: TextSizeUtility.textSize12.sp,
+                    ),
+                  ),
+                ],
+              ),
+
+              Column(
+                crossAxisAlignment: CrossAxisAlignment.center,
+                children: [
+                  Text(
+                    "Approved Time",
+                    style: StyleUtility.soraRegular999999TextStyle.copyWith(
+                      fontSize: TextSizeUtility.textSize10.sp,
+                    ),
+                  ),
+                  SizedBox(height: 2.h),
+                  Text(
+                    data.approvedTime ?? "",
+                    style: StyleUtility.soraRegular2F3034TextStyle.copyWith(
+                      color: ColorUtility.colorFBF8FF,
+                      fontSize: TextSizeUtility.textSize12.sp,
+                    ),
+                  ),
+                ],
+              ),
+
+              Column(
+                crossAxisAlignment: CrossAxisAlignment.end,
+                children: [
+                  Text(
+                    CommonMethod.deviceTypeIsIos() ? coinName : "Amount",
+                    style: StyleUtility.soraRegular999999TextStyle.copyWith(
+                      fontSize: TextSizeUtility.textSize10.sp,
+                    ),
+                  ),
+                  SizedBox(height: 7.h),
+                  Text(
+                    CommonMethod.deviceTypeIsIos()
+                        ? "${data.usdAmount} "
+                        : "${data.usdAmount} $coinName",
+                    style: StyleUtility.soraRegular2F3034TextStyle.copyWith(
+                      color: ColorUtility.color20CA3B,
+
+                      fontSize: TextSizeUtility.textSize12.sp,
+                    ),
+                  ),
+                ],
+              ),
+            ],
+          ),
+
+          SizedBox(height: 8.h),
+          Padding(
+            padding: EdgeInsets.only(bottom: 8.w),
+            child: Row(
+              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+              children: [
+                Text(
+                  "Transaction Hash",
+                  style: StyleUtility.soraRegular999999TextStyle.copyWith(
+                    fontSize: TextSizeUtility.textSize10.sp,
+                  ),
+                ),
+                SizedBox(width: 7.h),
+
+                getAddreeLast4digitWidget(data.trxHash ?? ""),
               ],
             ),
           ),

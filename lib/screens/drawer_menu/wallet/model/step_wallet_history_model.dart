@@ -60,6 +60,7 @@ class History {
   int? id;
   int? userId;
   String? usdAmount;
+  String? trxHash;
   String? type;
   String? status;
   String? requestedDate;
@@ -71,6 +72,7 @@ class History {
       {this.id,
         this.userId,
         this.usdAmount,
+        this.trxHash,
         this.type,
         this.status,
         this.requestedDate,
@@ -82,6 +84,7 @@ class History {
     id = json['id'];
     userId = json['user_id'];
     usdAmount = json['usd_amount'];
+    trxHash = json['trx_hash'];
     type = json['type'];
     status = json['status'];
     requestedDate = json['requested_date'];
@@ -95,6 +98,7 @@ class History {
     data['id'] = id;
     data['user_id'] = userId;
     data['usd_amount'] = usdAmount;
+    data['trx_hash'] = trxHash;
     data['type'] = type;
     data['status'] = status;
     data['requested_date'] = requestedDate;
