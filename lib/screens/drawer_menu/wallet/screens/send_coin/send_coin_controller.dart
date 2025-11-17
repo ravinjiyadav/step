@@ -24,8 +24,6 @@ class SendCoinController extends GetxController {
 
   RxnNum receivedAmount = RxnNum(0);
 
-
-
   @override
   Future<void> onInit() async {
     super.onInit();
@@ -119,6 +117,13 @@ class SendCoinController extends GetxController {
     isTransferLoading.value = false;
   }
 
+  resetVariable() {
+    isLoading.value = false;
+    amountController.clear();
+    receivedAmount.value = 0;
+    balanceAvailable.value = "";
+  }
+
   String getWalletName() {
     return sendType == SendType.legacy
         ? "Legacy Wallet"
@@ -130,15 +135,6 @@ class SendCoinController extends GetxController {
   // --------- MAX BUTTON CLICK ---------------
   calculateReceived(String value) {
     receivedAmount.value = getPercentRemaingAmount(apiPeramDouble(value), 5);
-  }
-
-
-
-  resetVariable() {
-    isLoading.value = false;
-
-    amountController.clear();
-    balanceAvailable.value = "";
   }
 
   @override
