@@ -100,41 +100,41 @@ class SendCoinScreen extends StatelessWidget {
                                     } else if (apiPeramDouble(
                                           controller.balanceAvailable.value,
                                         ) >=
-
-
                                         apiPeramInt(
                                           controller
                                               .walletInfo
                                               .value
                                               .maxWithdrawalLimit,
                                         )
-
-
-                                     //   3000
-
-
-
                                     ) {
-                                   //   controller.amountController.text = "3000";
-                                      controller.amountController.text = "${apiPeramInt(
-                                          controller
-                                              .walletInfo
-                                              .value
-                                              .maxWithdrawalLimit
-                                      )}";
+                                      controller.amountController.text =
+                                          "${apiPeramInt(controller.walletInfo.value.maxWithdrawalLimit)}";
                                     } else {
                                       controller.amountController.text =
                                           controller.balanceAvailable.value;
                                     }
+
+                                    controller.calculateReceived(
+                                      controller.amountController.text,
+                                    );
                                   },
 
-                                  onChange: (value) {},
+                                  onChange: (value) {
+                                    controller.calculateReceived(value);
+                                  },
                                 ),
 
                                 SizedBox(height: 15.h),
 
                                 text(
                                   "Transfer Fee ${controller.walletInfo.value.settingTransferFee} %",
+                                ),
+
+                                SizedBox(height: 5.h),
+                                Obx(
+                                  () => text(
+                                    "Receiver will get : ${controller.receivedAmount.value} ${AppStrings.coinName}",
+                                  ),
                                 ),
 
                                 SizedBox(height: 7.h),

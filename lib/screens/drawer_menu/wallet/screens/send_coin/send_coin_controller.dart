@@ -22,6 +22,10 @@ class SendCoinController extends GetxController {
   TextEditingController addressController = TextEditingController();
   TextEditingController amountController = TextEditingController();
 
+  RxnNum receivedAmount = RxnNum(0);
+
+
+
   @override
   Future<void> onInit() async {
     super.onInit();
@@ -122,6 +126,13 @@ class SendCoinController extends GetxController {
         ? "NFT Box Wallet"
         : "Business Coin Wallet";
   }
+
+  // --------- MAX BUTTON CLICK ---------------
+  calculateReceived(String value) {
+    receivedAmount.value = getPercentRemaingAmount(apiPeramDouble(value), 5);
+  }
+
+
 
   resetVariable() {
     isLoading.value = false;
