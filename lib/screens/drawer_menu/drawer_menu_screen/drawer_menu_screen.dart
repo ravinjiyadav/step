@@ -145,23 +145,16 @@ class _DrawerMenuScreenState extends State<DrawerMenuScreen> {
                         Routes.stakingScreen();
                       },
                     ),
-                    // CommonMethod.deviceTypeIsIos()
-                    //     ? Container()
-                    //     : DrawerTileWidget(
-                    //         title: "My Subscription",
-                    //         image: ImageUtility.mysubscriptionIcon,
-                    //         onTap: () {
-                    //           Routes.subscription();
-                    //         },
-                    //       ),
+                    CommonMethod.deviceTypeIsIos()
+                        ? Container()
+                        : DrawerTileWidget(
+                            title: "My Subscription",
+                            image: ImageUtility.mysubscriptionIcon,
+                            onTap: () {
+                              Routes.subscription();
+                            },
+                          ),
 
-                    DrawerTileWidget(
-                      title: "My Subscription",
-                      image: ImageUtility.mysubscriptionIcon,
-                      onTap: () {
-                        Routes.subscription();
-                      },
-                    ),
 
                     DrawerTileWidget(
                       title: "Help & Support",
