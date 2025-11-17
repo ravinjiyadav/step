@@ -181,7 +181,7 @@ class _CreditHistoryScreenState extends State<CreditHistoryScreen> {
                                           ),
                                           SizedBox(height: 7.h),
                                           getAddreeLast4digitWidget(
-                                            creditHistory.sender ?? "",
+                                            creditHistory.senderWallet ?? "",
                                             gradienText: false,
                                           ),
                                         ],
