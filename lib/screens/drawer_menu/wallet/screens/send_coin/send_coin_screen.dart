@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
+import 'package:step_app/logger/app_logger.dart';
 import 'package:step_app/networking/uitil_function.dart';
 import 'package:step_app/routes/app_routes.dart';
 import 'package:step_app/screens/drawer_menu/wallet/screens/send_coin/send_coin_controller.dart';
@@ -91,6 +92,14 @@ class SendCoinScreen extends StatelessWidget {
                                       "Balance: ${controller.balanceAvailable.value} ${AppStrings.coinName}",
                                   amountController: controller.amountController,
                                   onMaxClick: () {
+
+                                    AppLogger.logD("Balance is ${apiPeramDouble(controller.balanceAvailable.value,)}");
+                                    AppLogger.logD("limit is ${apiPeramInt(
+                                      controller
+                                          .walletInfo
+                                          .value
+                                          .maxTransferLimit,
+                                    )}");
                                     if (apiPeramDouble(
                                           controller.balanceAvailable.value,
                                         ) <=
@@ -104,11 +113,11 @@ class SendCoinScreen extends StatelessWidget {
                                           controller
                                               .walletInfo
                                               .value
-                                              .maxWithdrawalLimit,
+                                              .maxTransferLimit,
                                         )
                                     ) {
                                       controller.amountController.text =
-                                          "${apiPeramInt(controller.walletInfo.value.maxWithdrawalLimit)}";
+                                          "${apiPeramInt(controller.walletInfo.value.maxTransferLimit)}";
                                     } else {
                                       controller.amountController.text =
                                           controller.balanceAvailable.value;
