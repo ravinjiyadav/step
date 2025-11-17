@@ -100,8 +100,28 @@ class SendCoinScreen extends StatelessWidget {
                                     } else if (apiPeramDouble(
                                           controller.balanceAvailable.value,
                                         ) >=
-                                        3000) {
-                                      controller.amountController.text = "3000";
+
+
+                                        apiPeramInt(
+                                          controller
+                                              .walletInfo
+                                              .value
+                                              .maxWithdrawalLimit,
+                                        )
+
+
+                                     //   3000
+
+
+
+                                    ) {
+                                   //   controller.amountController.text = "3000";
+                                      controller.amountController.text = "${apiPeramInt(
+                                          controller
+                                              .walletInfo
+                                              .value
+                                              .maxWithdrawalLimit
+                                      )}";
                                     } else {
                                       controller.amountController.text =
                                           controller.balanceAvailable.value;
