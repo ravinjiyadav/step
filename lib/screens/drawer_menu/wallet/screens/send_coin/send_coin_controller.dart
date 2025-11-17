@@ -126,7 +126,7 @@ class SendCoinController extends GetxController {
 
   String getWalletName() {
     return sendType == SendType.legacy
-        ? "Legacy Wallet"
+        ? "Step Legacy Wallet"
         : sendType == SendType.nftBox
         ? "NFT Box Wallet"
         : "Business Coin Wallet";

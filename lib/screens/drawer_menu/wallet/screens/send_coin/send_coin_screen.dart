@@ -67,7 +67,7 @@ class SendCoinScreen extends StatelessWidget {
                               children: [
                                 SizedBox(height: 10.h),
                                 Text(
-                                  "From ${controller.getWalletName()}",
+                                  "${controller.getWalletName()}",
                                   style: StyleUtility.soraBoldFBF8FFTextStyle
                                       .copyWith(fontSize: 22.sp),
                                 ),
@@ -136,7 +136,7 @@ class SendCoinScreen extends StatelessWidget {
                                 SizedBox(height: 15.h),
 
                                 text(
-                                  "Transfer Fee ${controller.walletInfo.value.settingTransferFee} %",
+                                  "Transfer Fee ${controller.walletInfo.value.settingTransferFee ?? ""} %",
                                 ),
 
                                 SizedBox(height: 5.h),
