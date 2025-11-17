@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
+import 'package:step_app/utilities/app_strings.dart';
 import 'package:step_app/utilities/color_utility.dart';
 import 'package:step_app/utilities/const_funtions.dart';
 import 'package:step_app/utilities/style_utility.dart';
@@ -172,22 +173,56 @@ class _NftBoxHistoryScreenState extends State<NftBoxHistoryScreen> {
                             Padding(
                               padding: EdgeInsets.all(8.w),
                               child: Row(
-                                //  mai,
+                                mainAxisAlignment:
+                                    MainAxisAlignment.spaceBetween,
                                 children: [
-                                  Text(
-                                    history.coinName ?? "",
-                                    style: StyleUtility
-                                        .soraRegular999999TextStyle
-                                        .copyWith(fontSize: 10.sp),
+                                  Column(
+                                    crossAxisAlignment:
+                                        CrossAxisAlignment.start,
+                                    //  mai,
+                                    children: [
+                                      Text(
+                                        history.coinName ?? "",
+                                        style: StyleUtility
+                                            .soraRegular999999TextStyle
+                                            .copyWith(fontSize: 10.sp),
+                                      ),
+                                      SizedBox(width: 7.w),
+                                      Text(
+                                        history.amountMnt ?? "",
+                                        style: StyleUtility
+                                            .soraBoldFBF8FFTextStyle
+                                            .copyWith(
+                                              fontSize: 12.sp,
+                                              color: ColorUtility.color56E3FF,
+                                            ),
+                                      ),
+                                    ],
                                   ),
-                                  SizedBox(width: 7.w),
-                                  Text(
-                                    history.amountMnt ?? "",
-                                    style: StyleUtility.soraBoldFBF8FFTextStyle
-                                        .copyWith(
-                                          fontSize: 12.sp,
-                                          color: ColorUtility.color56E3FF,
-                                        ),
+
+                                  Column(
+                                    crossAxisAlignment: CrossAxisAlignment.end,
+                                    children: [
+                                      Text(
+                                        "Credit Used",
+                                        style: StyleUtility
+                                            .soraRegular999999TextStyle
+                                            .copyWith(fontSize: 10.sp),
+                                      ),
+                                      SizedBox(width: 7.w),
+                                      Text(
+                                        history.creditUsed != null &&
+                                                history.creditUsed!.isNotEmpty
+                                            ? '${history.creditUsed} ${AppStrings.coinName}'
+                                            : '',
+                                        style: StyleUtility
+                                            .soraBoldFBF8FFTextStyle
+                                            .copyWith(
+                                              fontSize: 12.sp,
+                                              color: ColorUtility.color56E3FF,
+                                            ),
+                                      ),
+                                    ],
                                   ),
                                 ],
                               ),
