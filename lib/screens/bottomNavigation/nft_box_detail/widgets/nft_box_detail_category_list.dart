@@ -29,7 +29,7 @@ class NftBoxDetailCategoryList extends StatelessWidget {
           height: 16.sp,
         ),
         SizedBox(
-          height: 370.h,
+          height: 350.h,
           child: ListView.builder(
               itemCount:
                   controller.nftDetails.value.rewardCategories?.length ?? 0,
