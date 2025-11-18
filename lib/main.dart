@@ -92,17 +92,25 @@ class _MyAppState extends State<MyApp> {
     return ScreenUtilInit(
       designSize: const Size(375, 812),
       builder: (context, child) {
-        return GetMaterialApp(
-          debugShowCheckedModeBanner: false,
-          title: 'Step Mint',
-          navigatorKey: NavigationService.navigatorKey,
-          theme: ThemeData(scaffoldBackgroundColor: Colors.black),
-          // initialRoute: RouteName.initialSplashScreen,
-          initialRoute: RouteName.routeDecide,
-          popGesture: true,
-          defaultTransition: Transition.cupertino,
-          transitionDuration: const Duration(milliseconds: 450),
-          getPages: Routes.getPages,
+        return AnnotatedRegion<SystemUiOverlayStyle>(
+          value: const SystemUiOverlayStyle(
+            statusBarColor: Colors.transparent,
+            statusBarIconBrightness: Brightness.light,
+            statusBarBrightness: Brightness.dark,
+          ),
+
+          child:  GetMaterialApp(
+            debugShowCheckedModeBanner: false,
+            title: 'Step Mint',
+            navigatorKey: NavigationService.navigatorKey,
+            theme: ThemeData(scaffoldBackgroundColor: Colors.black),
+            // initialRoute: RouteName.initialSplashScreen,
+            initialRoute: RouteName.routeDecide,
+            popGesture: true,
+            defaultTransition: Transition.cupertino,
+            transitionDuration: const Duration(milliseconds: 450),
+            getPages: Routes.getPages,
+          ),
         );
       },
     );
