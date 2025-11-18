@@ -42,8 +42,6 @@ void main() async {
     ),
   );
   // await dependencyInjection();
-  // runApp(const MyApp());
-  // Register the controller
   runApp(
     MultiProvider(
       providers: [
@@ -56,19 +54,10 @@ void main() async {
 
 Future<void> dependencyInjection() async {
   final UserController userController = UserController();
-  // final GlobalController globalController = GlobalController();
   final ConnectivityPlusController connectivityPlusController =
       ConnectivityPlusController();
-  // final ThemeController themeController =
-  //     ThemeController();
-
-  // Get.put(preferences, permanent: true);
   Get.put(userController, permanent: true);
-  // Get.put(globalController, permanent: true);
   Get.put(connectivityPlusController, permanent: true);
-  // Get.put(themeController, permanent: true);
-  // userController.alreadyLoginCheck();
-
   userController.setUserDataM();
 }
 
