@@ -15,9 +15,11 @@ class SelectWalletWidget extends StatelessWidget {
   final String balance;
   final String buttonTextFirst;
   final String? buttonTextSecond;
+  final String? buttonTextThird;
   final String coinName;
   final VoidCallback? onButtonTap1;
   final VoidCallback? onButtonTap2;
+  final VoidCallback? onButtonTap3;
 
   const SelectWalletWidget({
     required this.title,
@@ -25,7 +27,7 @@ class SelectWalletWidget extends StatelessWidget {
     this.onButtonTap1,
     this.onButtonTap2,
     required this.buttonTextFirst,
-    this.buttonTextSecond, required this.coinName,
+    this.buttonTextSecond, required this.coinName, this.buttonTextThird, this.onButtonTap3,
   });
 
   @override
@@ -130,6 +132,20 @@ class SelectWalletWidget extends StatelessWidget {
                         ),
                 ],
               ),
+
+              SizedBox(height: 10.h),
+
+              buttonTextThird == null
+                  ? Container()
+                  : CustomButton(
+                buttonText: buttonTextThird ?? "",
+                onTap: onButtonTap3,
+                buttonType: ButtonType.enabledBorder,
+                fontsize: 12.sp,
+                height: 30.h,
+              ),
+
+
             ],
           ),
         ),

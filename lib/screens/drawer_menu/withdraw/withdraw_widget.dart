@@ -227,8 +227,18 @@ Widget amountField(WithdrawController controller) {
                       } else if (apiPeramDouble(
                             controller.balanceAvaliable.value,
                           ) >=
-                          1500) {
-                        controller.amountcontroller.text = "1500";
+                          apiPeramInt(
+                            controller
+                                .withdrawalInfo
+                                .value
+                                .maxWithdrawalLimit,
+                          )) {
+                        controller.amountcontroller.text = "${apiPeramInt(
+                          controller
+                              .withdrawalInfo
+                              .value
+                              .maxWithdrawalLimit,
+                        )}";
                       } else {
                         controller.amountcontroller.text =
                             controller.balanceAvaliable.value;
