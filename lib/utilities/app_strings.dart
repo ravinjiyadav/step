@@ -97,5 +97,6 @@ class AppStrings {
   static const String toastPleaseCheckTermsConditions = "Please check terms & conditions";
 
   static const String coinName = "ANANT";
+  static const String usdt = "USDT";
 
 }

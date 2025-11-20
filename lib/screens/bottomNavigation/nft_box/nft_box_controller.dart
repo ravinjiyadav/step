@@ -4,6 +4,7 @@ import 'package:step_app/logger/app_logger.dart';
 import 'package:step_app/networking/repository/nft_box_repository.dart';
 import 'package:step_app/routes/route_name.dart';
 import 'package:step_app/utilities/app_notifier.dart';
+import 'package:step_app/utilities/app_strings.dart';
 import 'package:step_app/utilities/common_method.dart';
 import 'nft_box_value_model.dart';
 
@@ -46,7 +47,7 @@ class NftBoxController extends GetxController {
     // amountController.text.replaceAll('\$', '');
     int amount = int.tryParse(amountGet) ?? 0;
     amount += 100;
-    amountController.text = amount.toString();
+    amountController.text = '${amount.toString()} ${AppStrings.usdt}';
   }
 
   void decrementAmount() {
@@ -61,16 +62,17 @@ class NftBoxController extends GetxController {
       amount = 100;
     }
 
-    amountController.text = amount.toString();
+   amountController.text = '${amount.toString()} ${AppStrings.usdt}';
   }
 
   void setData() {
-    amountController.text = "100";
+    amountController.text = "100 ${AppStrings.usdt}";
     getBoxValue();
   }
 
   String getAmountWithoutDoller() {
-    return amountController.text.replaceAll('\$', '');
+    // return amountController.text.replaceAll('\$', '');
+    return amountController.text.replaceAll(AppStrings.usdt, '').trim();
   }
 
   RxBool isLoading = false.obs;
