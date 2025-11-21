@@ -316,7 +316,9 @@ Widget detailsContainerReferral(ReferralSystemController controller) {
                 ),
               ),
               Text(
-                "${controller.teamIncome.value}",
+                deviceTypeIsIos()
+                    ? "${controller.teamIncome.value}"
+                    : "${controller.teamIncome.value} ${AppStrings.usdt}",
                 style: StyleUtility.headerTextStyle.copyWith(
                   fontSize: TextSizeUtility.textSize14.sp,
                   color: ColorUtility.colorD0D0D0,

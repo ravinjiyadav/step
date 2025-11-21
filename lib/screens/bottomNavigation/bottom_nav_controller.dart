@@ -7,6 +7,7 @@ import 'package:step_app/networking/api_service.dart';
 import 'package:step_app/screens/bottomNavigation/activities/activities_controller.dart';
 import 'package:step_app/screens/bottomNavigation/activities/activities_screen.dart';
 import 'package:step_app/screens/bottomNavigation/dashboard/dashboard_screen.dart';
+import 'package:step_app/screens/bottomNavigation/forecast/forecast_screen.dart';
 import 'package:step_app/screens/drawer_menu/wallet/screens/wallet/wallet_screen.dart';
 import 'package:step_app/utilities/common_method.dart';
 import 'package:step_app/utilities/const_funtions.dart';
@@ -24,10 +25,10 @@ class BottomNavBarController extends GetxController {
     DashBoardScreen(),
     ActivitiesScreen(),
 
-    // deviceTypeIsIos()
-    //     ? ForecastScreen(isComeFromBottomNavBar: true)
-    //     //  : NftPackagesScreen() //  ios -- android
-    //     :
+    deviceTypeIsIos()
+        ? ForecastScreen(isComeFromBottomNavBar: true)
+        //  : NftPackagesScreen() //  ios -- android
+        :
          NftBoxScreen(), //  ios -- android,
     WalletScreen(),
   ].obs;

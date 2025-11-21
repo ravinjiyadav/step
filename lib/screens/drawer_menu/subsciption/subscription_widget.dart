@@ -197,8 +197,7 @@ Widget subscriptionWidget(
                                                         ),
                                                   ),
                                                   Text(
-                                                   mySubscriptionModel
-                                                              .priceUSD,
+                                                    '${mySubscriptionModel.priceUSD} ${AppStrings.usdt}',
                                                     style: StyleUtility
                                                         .soraSemiBoldFBF8FFTextStyle
                                                         .copyWith(
@@ -290,7 +289,7 @@ Widget subscriptionWidget(
                                       mySubscriptionModel.name,
                                       mySubscriptionModel.freeSignup
                                           ? ""
-                                          : mySubscriptionModel.priceUSD,
+                                          : '${mySubscriptionModel.priceUSD} ${AppStrings.usdt}',
                                     ),
                                     mySubscriptionModel.freeSignup
                                         ? const SizedBox()
@@ -424,7 +423,6 @@ Widget subscriptionWidget(
                                             },
                                           ),
 
-
                                     // deviceTypeIsIos()
                                     //     ? Container()
                                     //     : sizedboxheight(12.h),
@@ -442,7 +440,6 @@ Widget subscriptionWidget(
                                     //           );
                                     //         },
                                     //       ),
-
                                     mySubscriptionModel.freeSignup
                                         ? Container(
                                             margin: EdgeInsets.only(

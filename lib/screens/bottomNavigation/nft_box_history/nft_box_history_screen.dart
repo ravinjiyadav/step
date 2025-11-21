@@ -157,7 +157,7 @@ class _NftBoxHistoryScreenState extends State<NftBoxHistoryScreen> {
                                       ),
                                       SizedBox(height: 7.h),
                                       Text(
-                                        "+${history.amountUsd}",
+                                        "+${history.amountUsd} ${AppStrings.usdt}",
                                         style: StyleUtility
                                             .soraBoldFBF8FFTextStyle
                                             .copyWith(
