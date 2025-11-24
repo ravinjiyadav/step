@@ -74,8 +74,6 @@ class StepCoinWalletHistoryController extends GetxController {
 
     if (response["success"]) {
       AppNotifier.showSuccessSnackBar(message: response["msg"] ?? "");
-
-      // await getTransferCreditInfo();
       resetData();
       fetchStepCoinHistory();
 

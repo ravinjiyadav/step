@@ -16,7 +16,7 @@ class StepReferralWidget extends StatelessWidget {
     super.key,
     required this.data,
     required this.coinName,
-     this.onCancel,
+    this.onCancel,
   });
 
   final History data;
@@ -72,7 +72,7 @@ class StepReferralWidget extends StatelessWidget {
           data.type == "Adjustment"
               ? BalanceAdjustmentView(data: data)
               : data.type == "Withdraw"
-              ? withdrawalView(coinName,onCancel)
+              ? withdrawalView(coinName, onCancel)
               : data.type == "Credit Transfer"
               ? transferView(coinName)
               : data.type == "Migration"
@@ -117,7 +117,8 @@ class StepReferralWidget extends StatelessWidget {
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   Text(
-                    data.status?.toLowerCase() == 'rejected' ||  data.status?.toLowerCase() == 'cancelled'
+                    data.status?.toLowerCase() == 'rejected' ||
+                            data.status?.toLowerCase() == 'cancelled'
                         ? "Rejected Date"
                         : "Approved Date",
                     style: StyleUtility.soraRegular999999TextStyle.copyWith(
@@ -192,7 +193,8 @@ class StepReferralWidget extends StatelessWidget {
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     Text(
-                      data.status?.toLowerCase() == 'rejected' ||  data.status?.toLowerCase() == 'cancelled'
+                      data.status?.toLowerCase() == 'rejected' ||
+                              data.status?.toLowerCase() == 'cancelled'
                           ? "Rejected Time"
                           : "Approved Time",
                       style: StyleUtility.soraRegular999999TextStyle.copyWith(
@@ -243,23 +245,17 @@ class StepReferralWidget extends StatelessWidget {
 
           data.status?.toLowerCase() == 'pending'
               ? Container(
-                  alignment: Alignment.centerRight,
+                  alignment: Alignment.center,
                   child: Padding(
                     padding: EdgeInsets.only(bottom: 12.h, top: 5.h),
                     child: Obx(
                       () => CustomButton(
-                        isLoading:  data.isLoading.value,
+                        isLoading: data.isLoading.value,
                         fontsize: TextSizeUtility.textSize12.sp,
                         buttonText: "Cancel Request",
                         width: 160.w,
                         height: 25.h,
-                        // onTap: () async {
-                        //
-                        //
-                        //  data.isLoading.value = !data.isLoading.value;
-                        // },
-
-                        onTap: onCancel ?? (){},
+                        onTap: onCancel ?? () {},
                       ),
                     ),
                   ),
