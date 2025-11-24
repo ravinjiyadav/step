@@ -117,7 +117,7 @@ class StepReferralWidget extends StatelessWidget {
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   Text(
-                    data.status?.toLowerCase() == 'rejected'
+                    data.status?.toLowerCase() == 'rejected' ||  data.status?.toLowerCase() == 'cancelled'
                         ? "Rejected Date"
                         : "Approved Date",
                     style: StyleUtility.soraRegular999999TextStyle.copyWith(
@@ -192,7 +192,7 @@ class StepReferralWidget extends StatelessWidget {
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     Text(
-                      data.status?.toLowerCase() == 'rejected'
+                      data.status?.toLowerCase() == 'rejected' ||  data.status?.toLowerCase() == 'cancelled'
                           ? "Rejected Time"
                           : "Approved Time",
                       style: StyleUtility.soraRegular999999TextStyle.copyWith(

@@ -146,4 +146,12 @@ class WithdrawWalletRepository {
       perms: req,
     ).then((value) => CreditHistoryModel.fromJson(value));
   }
+
+  static Future<Map> cancelWithdraw(Map req) async {
+    String path = ApiEndPoint.cancelWithdrawalRequest;
+    return await ApiService.postRequest(
+      path,
+      perms: req,
+    );
+  }
 }

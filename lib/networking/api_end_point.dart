@@ -113,6 +113,7 @@ class ApiEndPoint {
   static const getMigrationInfo = "/v3/getMigrationInfo";
   static const migrateWallet = "/v3/migrateWallet";
   static const claimMigrationAmount = "/v3/claimMigrationAmount";
+  static const cancelWithdrawalRequest = "/v3/cancelWithdrawalRequest";
 
 
   //send  coin

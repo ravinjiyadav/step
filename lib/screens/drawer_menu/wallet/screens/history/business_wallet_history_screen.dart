@@ -54,7 +54,7 @@ class _BusinessWalletHistoryScreenState
               data: data,coinName: "MNT",
             onCancel: (){
 
-                AppLogger.logD("Cancel call from referal");
+                AppLogger.logD("Cancel call from business");
             },
 
 

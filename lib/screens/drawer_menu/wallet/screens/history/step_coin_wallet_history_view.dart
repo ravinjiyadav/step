@@ -56,7 +56,9 @@ class _StepCoinWalletHistoryViewState extends State<StepCoinWalletHistoryView> {
 
             onCancel: (){
 
-              AppLogger.logD("Cancel call from Step coin");
+
+              controller.cancelWithdraw(data);
+
             },);
         },
       );
