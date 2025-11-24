@@ -237,6 +237,22 @@ class StepReferralWidget extends StatelessWidget {
               ],
             ),
           ),
+
+          data.status?.toLowerCase() == 'pending'
+              ? Container(
+                  alignment: Alignment.centerRight,
+                  child: Padding(
+                    padding: EdgeInsets.only(bottom: 12.h, top: 5.h),
+                    child: CustomButton(
+                      fontsize: TextSizeUtility.textSize12.sp,
+                      buttonText: "Cancel Request",
+                      width: 125.w,
+                      height: 25.h,
+                      onTap: () {},
+                    ),
+                  ),
+                )
+              : SizedBox(),
         ],
       ),
     );
