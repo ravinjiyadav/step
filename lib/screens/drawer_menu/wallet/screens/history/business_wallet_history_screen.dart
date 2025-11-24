@@ -1,22 +1,23 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
-import 'package:step_app/screens/drawer_menu/wallet/controller/referral_wallet_history_controller.dart';
+import 'package:step_app/logger/app_logger.dart';
+import 'package:step_app/screens/drawer_menu/wallet/controller/business_wallet_history_controller.dart';
 import 'package:step_app/screens/drawer_menu/wallet/model/step_wallet_history_model.dart';
 import 'package:step_app/screens/drawer_menu/wallet/screens/history/step_referral_widget.dart';
 import 'package:step_app/widgets/no_data_found.dart';
 
-class ReferralWalletHistoryScreen extends StatefulWidget {
-  const ReferralWalletHistoryScreen({super.key});
+class BusinessWalletHistoryScreen extends StatefulWidget {
+  const BusinessWalletHistoryScreen({super.key});
 
   @override
-  State<ReferralWalletHistoryScreen> createState() =>
-      _ReferralWalletHistoryScreenState();
+  State<BusinessWalletHistoryScreen> createState() =>
+      _BusinessWalletHistoryScreenState();
 }
 
-class _ReferralWalletHistoryScreenState
-    extends State<ReferralWalletHistoryScreen> {
-  ReferralWalletHistoryController controller = Get.find();
+class _BusinessWalletHistoryScreenState
+    extends State<BusinessWalletHistoryScreen> {
+  BusinessWalletHistoryController controller = Get.find();
 
   @override
   void initState() {
@@ -49,7 +50,15 @@ class _ReferralWalletHistoryScreenState
           }
 
           History data = controller.walletHistoryList[index];
-          return StepReferralWidget(data: data,coinName: "MNT");
+          return StepReferralWidget(
+              data: data,coinName: "MNT",
+            onCancel: (){
+
+                AppLogger.logD("Cancel call from referal");
+            },
+
+
+          );
         },
       );
     });

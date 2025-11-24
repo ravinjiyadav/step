@@ -7,6 +7,8 @@ import 'package:step_app/screens/drawer_menu/wallet/screens/history/step_referra
 import 'package:step_app/utilities/app_strings.dart';
 import 'package:step_app/widgets/no_data_found.dart';
 
+import '../../../../../logger/app_logger.dart';
+
 class NFTCoinWalletHistoryView extends StatefulWidget {
   const NFTCoinWalletHistoryView({super.key});
 
@@ -51,7 +53,14 @@ class _NFTCoinWalletHistoryViewState extends State<NFTCoinWalletHistoryView> {
 
           History data = controller.walletHistoryList[index];
 
-          return StepReferralWidget(data: data,coinName: AppStrings.coinName);
+          return StepReferralWidget(data: data,coinName: AppStrings.coinName,
+
+
+            onCancel: (){
+
+              AppLogger.logD("Cancel call from NFT coin");
+            },
+          );
         },
       );
     });

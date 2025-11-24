@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:get/get.dart';
 import 'package:step_app/routes/app_routes.dart';
 import 'package:step_app/screens/drawer_menu/wallet/model/step_wallet_history_model.dart';
 import 'package:step_app/utilities/color_utility.dart';
@@ -15,10 +16,12 @@ class StepReferralWidget extends StatelessWidget {
     super.key,
     required this.data,
     required this.coinName,
+     this.onCancel,
   });
 
   final History data;
   final String coinName;
+  final VoidCallback? onCancel;
 
   @override
   Widget build(BuildContext context) {
@@ -69,7 +72,7 @@ class StepReferralWidget extends StatelessWidget {
           data.type == "Adjustment"
               ? BalanceAdjustmentView(data: data)
               : data.type == "Withdraw"
-              ? withdrawalView(coinName)
+              ? withdrawalView(coinName,onCancel)
               : data.type == "Credit Transfer"
               ? transferView(coinName)
               : data.type == "Migration"
@@ -82,7 +85,7 @@ class StepReferralWidget extends StatelessWidget {
     );
   }
 
-  Widget withdrawalView(String coinName) {
+  Widget withdrawalView(String coinName, VoidCallback? onCancel) {
     return Container(
       padding: EdgeInsets.symmetric(horizontal: 8.w),
 
@@ -243,12 +246,21 @@ class StepReferralWidget extends StatelessWidget {
                   alignment: Alignment.centerRight,
                   child: Padding(
                     padding: EdgeInsets.only(bottom: 12.h, top: 5.h),
-                    child: CustomButton(
-                      fontsize: TextSizeUtility.textSize12.sp,
-                      buttonText: "Cancel Request",
-                      width: 125.w,
-                      height: 25.h,
-                      onTap: () {},
+                    child: Obx(
+                      () => CustomButton(
+                        isLoading:  data.isLoading.value,
+                        fontsize: TextSizeUtility.textSize12.sp,
+                        buttonText: "Cancel Request",
+                        width: 160.w,
+                        height: 25.h,
+                        // onTap: () async {
+                        //
+                        //
+                        //  data.isLoading.value = !data.isLoading.value;
+                        // },
+
+                        onTap: onCancel ?? (){},
+                      ),
                     ),
                   ),
                 )

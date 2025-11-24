@@ -1,5 +1,7 @@
 // ignore_for_file: prefer_collection_literals
 
+import 'package:get/get.dart';
+
 class StepWalletHistoryModel {
   bool? success;
   int? status;
@@ -63,6 +65,7 @@ class History {
   String? trxHash;
   String? type;
   String? status;
+  RxBool isLoading = false.obs;
   String? requestedDate;
   String? requestedTime;
   String? approvedDate;
