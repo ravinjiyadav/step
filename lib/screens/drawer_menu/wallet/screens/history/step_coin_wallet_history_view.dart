@@ -59,7 +59,9 @@ class _StepCoinWalletHistoryViewState extends State<StepCoinWalletHistoryView> {
 
               controller.cancelWithdraw(data);
 
-            },);
+            },
+
+          );
         },
       );
     });

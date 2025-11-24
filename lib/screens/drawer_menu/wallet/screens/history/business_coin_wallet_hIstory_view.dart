@@ -52,7 +52,12 @@ class _BusinessCoinWalletHistoryViewState
 
           History data = controller.walletHistoryList[index];
 
-          return StepReferralWidget(data: data,coinName: AppStrings.coinName,);
+          return StepReferralWidget(data: data,coinName: AppStrings.coinName,
+
+            onCancel: (){
+              controller.cancelWithdraw(data);
+            },
+          );
         },
       );
     });

@@ -1,7 +1,9 @@
 import 'package:get/get.dart';
 import 'package:step_app/logger/app_logger.dart';
+import 'package:step_app/networking/common_show_dialogs.dart';
 import 'package:step_app/networking/repository/withdraw_wallet_repository.dart';
 import 'package:step_app/screens/drawer_menu/wallet/model/step_wallet_history_model.dart';
+import 'package:step_app/utilities/app_notifier.dart';
 
 class NFTCoinWalletHistoryController extends GetxController {
   RxList<History> walletHistoryList = <History>[].obs;
@@ -54,6 +56,32 @@ class NFTCoinWalletHistoryController extends GetxController {
       isLoading.value = false;
     }
   }
+
+  Future<void> cancelWithdraw(History history) async {
+
+    history.isLoading.value = true;
+
+
+    final Map<String, dynamic> rawData = {
+      "id": history.id,
+      "rejected_by": "USER",
+    };
+
+    final Map response = await WithdrawWalletRepository.cancelWithdraw(rawData);
+
+    if (response["success"]) {
+      AppNotifier.showSuccessSnackBar(message: response["msg"] ?? "");
+      resetData();
+      fetchNFTCoinHistory();
+
+    } else {
+      showdialogApiError(response["msg"]);
+    }
+
+    history.isLoading.value = false;
+  }
+
+
 
   void resetData() {
     AppLogger.logD("Reset Data");

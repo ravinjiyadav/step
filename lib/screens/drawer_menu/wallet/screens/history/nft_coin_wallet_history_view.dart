@@ -57,8 +57,7 @@ class _NFTCoinWalletHistoryViewState extends State<NFTCoinWalletHistoryView> {
 
 
             onCancel: (){
-
-              AppLogger.logD("Cancel call from NFT coin");
+              controller.cancelWithdraw(data);
             },
           );
         },
