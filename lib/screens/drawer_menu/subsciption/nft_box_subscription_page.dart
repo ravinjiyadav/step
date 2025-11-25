@@ -71,15 +71,15 @@ class NftBoxSubscriptionPage extends StatelessWidget {
                   ],
                 ),
                 Row(
-                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                  mainAxisAlignment: MainAxisAlignment.end,
                   children: [
-                    Text(
-                      "Total Subscription",
-                      style: StyleUtility.soraRegularDBDBDBTextStyle.copyWith(
-                        fontSize: 12.sp,
-                        color: ColorUtility.colorD3D3AF,
-                      ),
-                    ),
+                    // Text(
+                    //   "Total Subscription",
+                    //   style: StyleUtility.soraRegularDBDBDBTextStyle.copyWith(
+                    //     fontSize: 12.sp,
+                    //     color: ColorUtility.colorD3D3AF,
+                    //   ),
+                    // ),
                     Text(
                       controller.nftDetails.value.amountMnt ?? "0 MNT",
                       style: StyleUtility.soraRegularDBDBDBTextStyle.copyWith(
