@@ -21,6 +21,12 @@ class WalletStatisticsModel {
   String _termsCondition = '';
   String _creditBalance = '';
   String _creditNote = '';
+
+  String _stepEarningAnant = '';
+  String _matchingEarningAnant = '';
+  String _referralEarningAnant = '';
+  String _withdrawMnt = '';
+  String _withdrawAnant = '';
   WalletStatisticsModel();
 
   WalletStatisticsModel.fromMap(Map data) {
@@ -45,6 +51,12 @@ class WalletStatisticsModel {
     _termsCondition = apiPeramString(data['termsCondition']);
     _creditBalance = apiPeramString(data['credit_balance']);
     _creditNote = apiPeramString(data['credit_note']);
+
+    _stepEarningAnant = apiPeramString(data['step_earning_anant']);
+    _matchingEarningAnant = apiPeramString(data['matching_earning_anant']);
+    _referralEarningAnant = apiPeramString(data['referral_earning_anant']);
+    _withdrawMnt = apiPeramString(data['withdraw_mnt']);
+    _withdrawAnant = apiPeramString(data['withdraw_anant']);
   }
 
   String get referralAmount => _referralAmount;
@@ -69,4 +81,10 @@ class WalletStatisticsModel {
   String get termsCondition => _termsCondition;
   String get creditBalance => _creditBalance;
   String get creditNote => _creditNote;
+
+  String get stepEarningAnant => _stepEarningAnant;
+  String get matchingEarningAnant => _matchingEarningAnant;
+  String get referralEarningAnant => _referralEarningAnant;
+  String get withdrawMnt => _withdrawMnt;
+  String get withdrawAnant => _withdrawAnant;
 }
