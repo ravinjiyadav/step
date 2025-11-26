@@ -211,33 +211,33 @@ class _CommunityRewardScreenState extends State<CommunityRewardScreen> {
                                 : SizedBox(),
                           ),
                           SizedBox(height: 10.h),
-                          Row(
-                            crossAxisAlignment: CrossAxisAlignment.start,
-                            children: [
-                              Text(
-                                "Note : ",
-                                style: StyleUtility.soraRegularWhiteTextStyle
-                                    .copyWith(
-                                      color: ColorUtility.colorE8E8E8,
-                                      fontSize: TextSizeUtility.textSize14.sp,
-                                    ),
-                              ),
-                              Expanded(
-                                child: Obx(
-                                  () => Text(
-                                    controller.communityMessage.value,
-                                    style: StyleUtility
-                                        .soraRegularWhiteTextStyle
-                                        .copyWith(
-                                          color: ColorUtility.colorE8E8E8,
-                                          fontSize:
-                                              TextSizeUtility.textSize14.sp,
-                                        ),
-                                  ),
-                                ),
-                              ),
-                            ],
-                          ),
+                          // Row(
+                          //   crossAxisAlignment: CrossAxisAlignment.start,
+                          //   children: [
+                          //     Text(
+                          //       "Note : ",
+                          //       style: StyleUtility.soraRegularWhiteTextStyle
+                          //           .copyWith(
+                          //             color: ColorUtility.colorE8E8E8,
+                          //             fontSize: TextSizeUtility.textSize14.sp,
+                          //           ),
+                          //     ),
+                          //     Expanded(
+                          //       child: Obx(
+                          //         () => Text(
+                          //           controller.communityMessage.value,
+                          //           style: StyleUtility
+                          //               .soraRegularWhiteTextStyle
+                          //               .copyWith(
+                          //                 color: ColorUtility.colorE8E8E8,
+                          //                 fontSize:
+                          //                     TextSizeUtility.textSize14.sp,
+                          //               ),
+                          //         ),
+                          //       ),
+                          //     ),
+                          //   ],
+                          // ),
                         ],
                       ),
                     ),

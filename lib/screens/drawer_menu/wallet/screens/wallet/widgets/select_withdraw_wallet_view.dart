@@ -40,16 +40,26 @@ class SelectWithdrawWalletView extends StatelessWidget {
                 ),
               ),
               child: Padding(
-                padding: EdgeInsets.symmetric(horizontal: 16.w, vertical: 12.h),
+              //  padding: EdgeInsets.symmetric(horizontal: 16.w, vertical: 12.h),
+                padding: EdgeInsets.symmetric(horizontal: 16.w, vertical: 4.h),
                 child: Row(
+                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
                   children: [
-                    SizedBox(width: 5.w),
-                    Text(
-                      'Select Wallet',
-                      style: StyleUtility.soraBoldFBF8FFTextStyle.copyWith(
-                        fontSize: 16.sp,
+                    Padding(
+                      padding:  EdgeInsets.only(left: 5.w),
+                      child: Text(
+                        'Select Wallet',
+                        style: StyleUtility.soraBoldFBF8FFTextStyle.copyWith(
+                          fontSize: 16.sp,
+                        ),
                       ),
                     ),
+
+                    IconButton(onPressed: (){
+                      Get.back();
+                    }, icon: Icon(Icons.clear,
+                    size: 25.sp,
+                    color: Colors.white,))
                   ],
                 ),
               ),
