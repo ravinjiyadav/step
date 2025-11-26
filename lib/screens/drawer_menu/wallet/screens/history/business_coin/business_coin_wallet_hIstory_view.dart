@@ -1,26 +1,28 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
-import 'package:step_app/screens/drawer_menu/wallet/controller/step_wallet_history_controller.dart';
+import 'package:step_app/screens/drawer_menu/wallet/screens/history/business_coin/business_coin_wallet_history_controller.dart';
 import 'package:step_app/screens/drawer_menu/wallet/model/step_wallet_history_model.dart';
-import 'package:step_app/screens/drawer_menu/wallet/screens/history/step_referral_widget.dart';
+import 'package:step_app/screens/drawer_menu/wallet/screens/history/widgets/step_referral_widget.dart';
+import 'package:step_app/utilities/app_strings.dart';
 import 'package:step_app/widgets/no_data_found.dart';
 
-class StepWalletHistoryScreen extends StatefulWidget {
-  const StepWalletHistoryScreen({super.key});
+class BusinessCoinWalletHistoryView extends StatefulWidget {
+  const BusinessCoinWalletHistoryView({super.key});
 
   @override
-  State<StepWalletHistoryScreen> createState() =>
-      _StepWalletHistoryScreenState();
+  State<BusinessCoinWalletHistoryView> createState() =>
+      _BusinessCoinWalletHistoryViewState();
 }
 
-class _StepWalletHistoryScreenState extends State<StepWalletHistoryScreen> {
-  StepWalletHistoryController controller = Get.find();
+class _BusinessCoinWalletHistoryViewState
+    extends State<BusinessCoinWalletHistoryView> {
+  BusinessCoinWalletHistoryController controller = Get.find();
 
   @override
   void initState() {
     super.initState();
-    controller.fetchWithdrawHistory();
+    controller.fetchBusinessCoinHistory();
   }
 
   @override
@@ -50,7 +52,12 @@ class _StepWalletHistoryScreenState extends State<StepWalletHistoryScreen> {
 
           History data = controller.walletHistoryList[index];
 
-          return StepReferralWidget(data: data,coinName: "MNT");
+          return StepReferralWidget(data: data,coinName: AppStrings.coinName,
+
+            onCancel: (){
+              controller.cancelWithdraw(data);
+            },
+          );
         },
       );
     });

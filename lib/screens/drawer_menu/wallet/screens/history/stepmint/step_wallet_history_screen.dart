@@ -1,23 +1,21 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
-import 'package:step_app/logger/app_logger.dart';
-import 'package:step_app/screens/drawer_menu/wallet/controller/business_wallet_history_controller.dart';
+import 'package:step_app/screens/drawer_menu/wallet/screens/history/stepmint/step_wallet_history_controller.dart';
 import 'package:step_app/screens/drawer_menu/wallet/model/step_wallet_history_model.dart';
-import 'package:step_app/screens/drawer_menu/wallet/screens/history/step_referral_widget.dart';
+import 'package:step_app/screens/drawer_menu/wallet/screens/history/widgets/step_referral_widget.dart';
 import 'package:step_app/widgets/no_data_found.dart';
 
-class BusinessWalletHistoryScreen extends StatefulWidget {
-  const BusinessWalletHistoryScreen({super.key});
+class StepWalletHistoryScreen extends StatefulWidget {
+  const StepWalletHistoryScreen({super.key});
 
   @override
-  State<BusinessWalletHistoryScreen> createState() =>
-      _BusinessWalletHistoryScreenState();
+  State<StepWalletHistoryScreen> createState() =>
+      _StepWalletHistoryScreenState();
 }
 
-class _BusinessWalletHistoryScreenState
-    extends State<BusinessWalletHistoryScreen> {
-  BusinessWalletHistoryController controller = Get.find();
+class _StepWalletHistoryScreenState extends State<StepWalletHistoryScreen> {
+  StepWalletHistoryController controller = Get.find();
 
   @override
   void initState() {
@@ -38,10 +36,11 @@ class _BusinessWalletHistoryScreenState
 
       return ListView.builder(
         shrinkWrap: true,
-        padding: EdgeInsets.only(bottom: 25.h),
         physics: NeverScrollableScrollPhysics(),
+        padding: EdgeInsets.only(bottom: 25.h),
+
         itemCount:
-        controller.walletHistoryList.length +
+            controller.walletHistoryList.length +
             (controller.hasMore.value ? 1 : 0),
         itemBuilder: (context, index) {
           if (index == controller.walletHistoryList.length &&
@@ -50,15 +49,8 @@ class _BusinessWalletHistoryScreenState
           }
 
           History data = controller.walletHistoryList[index];
-          return StepReferralWidget(
-              data: data,coinName: "MNT",
-            onCancel: (){
 
-                AppLogger.logD("Cancel call from business");
-            },
-
-
-          );
+          return StepReferralWidget(data: data,coinName: "MNT");
         },
       );
     });
@@ -67,6 +59,7 @@ class _BusinessWalletHistoryScreenState
   @override
   void dispose() {
     super.dispose();
+
     WidgetsBinding.instance.addPostFrameCallback((_) {
       controller.resetData();
     });
