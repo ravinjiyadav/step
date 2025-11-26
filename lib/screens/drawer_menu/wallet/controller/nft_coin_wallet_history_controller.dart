@@ -2,6 +2,7 @@ import 'package:get/get.dart';
 import 'package:step_app/logger/app_logger.dart';
 import 'package:step_app/networking/common_show_dialogs.dart';
 import 'package:step_app/networking/repository/withdraw_wallet_repository.dart';
+import 'package:step_app/screens/drawer_menu/wallet/controller/wallet_controller.dart';
 import 'package:step_app/screens/drawer_menu/wallet/model/step_wallet_history_model.dart';
 import 'package:step_app/utilities/app_notifier.dart';
 
@@ -72,6 +73,10 @@ class NFTCoinWalletHistoryController extends GetxController {
     if (response["success"]) {
       AppNotifier.showSuccessSnackBar(message: response["msg"] ?? "");
       resetData();
+
+      final WalletController walletController = Get.find();
+      await walletController.refreshPage();
+
       fetchNFTCoinHistory();
 
     } else {
@@ -80,6 +85,8 @@ class NFTCoinWalletHistoryController extends GetxController {
 
     history.isLoading.value = false;
   }
+
+
 
 
 
