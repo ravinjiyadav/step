@@ -2,22 +2,22 @@ import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
 import 'package:step_app/logger/app_logger.dart';
-import 'package:step_app/screens/drawer_menu/wallet/controller/step_coin_wallet_history_controller.dart';
+import 'package:step_app/screens/drawer_menu/wallet/screens/history/nft_box/nft_box_wallet_history_controller.dart';
 import 'package:step_app/screens/drawer_menu/wallet/model/step_wallet_history_model.dart';
 import 'package:step_app/screens/drawer_menu/wallet/screens/history/step_referral_widget.dart';
 import 'package:step_app/utilities/app_strings.dart';
 import 'package:step_app/widgets/no_data_found.dart';
 
-class StepCoinWalletHistoryView extends StatefulWidget {
-  const StepCoinWalletHistoryView({super.key});
+class NFTBoxWalletHistoryView extends StatefulWidget {
+  const NFTBoxWalletHistoryView({super.key});
 
   @override
-  State<StepCoinWalletHistoryView> createState() =>
-      _StepCoinWalletHistoryViewState();
+  State<NFTBoxWalletHistoryView> createState() =>
+      _NFTBoxWalletHistoryViewState();
 }
 
-class _StepCoinWalletHistoryViewState extends State<StepCoinWalletHistoryView> {
-  StepCoinWalletHistoryController controller = Get.find();
+class _NFTBoxWalletHistoryViewState extends State<NFTBoxWalletHistoryView> {
+  NFTBoxWalletHistoryController controller = Get.find();
 
   @override
   void initState() {

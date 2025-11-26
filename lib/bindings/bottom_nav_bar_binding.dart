@@ -7,7 +7,7 @@ import 'package:step_app/screens/drawer_menu/edit_profile/edit_profile_controlle
 import 'package:step_app/screens/drawer_menu/wallet/controller/business_coin_wallet_history_controller.dart';
 import 'package:step_app/screens/drawer_menu/wallet/screens/history/lagacy/legacy_wallet_history_controller.dart';
 import 'package:step_app/screens/drawer_menu/wallet/controller/business_wallet_history_controller.dart';
-import 'package:step_app/screens/drawer_menu/wallet/controller/step_coin_wallet_history_controller.dart';
+import 'package:step_app/screens/drawer_menu/wallet/screens/history/nft_box/nft_box_wallet_history_controller.dart';
 import 'package:step_app/screens/drawer_menu/wallet/controller/step_wallet_history_controller.dart';
 import 'package:step_app/screens/drawer_menu/wallet/controller/vesting_wallet_history_controller.dart';
 import 'package:step_app/screens/drawer_menu/wallet/controller/wallet_controller.dart';
@@ -28,7 +28,7 @@ class BottomNavBarBindings implements Bindings {
     //wallet module
     Get.lazyPut(() => WalletController());
     Get.lazyPut(() => CryptoController(),fenix: true);
-    Get.lazyPut(() => StepCoinWalletHistoryController());
+    Get.lazyPut(() => NFTBoxWalletHistoryController());
     Get.lazyPut(() => LegacyWalletHistoryController());
     Get.lazyPut(() => BusinessCoinWalletHistoryController());
     Get.lazyPut(() => StepWalletHistoryController());

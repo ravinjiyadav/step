@@ -5,7 +5,7 @@ import 'package:step_app/screens/drawer_menu/wallet/controller/wallet_controller
 import 'package:step_app/screens/drawer_menu/wallet/screens/history/business_coin_wallet_hIstory_view.dart';
 import 'package:step_app/screens/drawer_menu/wallet/screens/history/lagacy/legacy_wallet_history_view.dart';
 import 'package:step_app/screens/drawer_menu/wallet/screens/history/business_wallet_history_screen.dart';
-import 'package:step_app/screens/drawer_menu/wallet/screens/history/step_coin_wallet_history_view.dart';
+import 'package:step_app/screens/drawer_menu/wallet/screens/history/nft_box/nft_box_wallet_history_view.dart';
 import 'package:step_app/screens/drawer_menu/wallet/screens/history/step_wallet_history_screen.dart';
 import 'package:step_app/screens/drawer_menu/wallet/screens/history/vesting_wallet_history_screen.dart';
 import 'package:step_app/utilities/color_utility.dart';
@@ -55,7 +55,7 @@ class WalletTabView extends StatelessWidget {
             child: controller.selectedTabIndex.value == 0
                 ? LegacyWalletHistoryView()
                 : controller.selectedTabIndex.value == 1
-                ? StepCoinWalletHistoryView()
+                ? NFTBoxWalletHistoryView()
                 : controller.selectedTabIndex.value == 2
                 ? BusinessCoinWalletHistoryView()
                 : controller.selectedTabIndex.value == 3

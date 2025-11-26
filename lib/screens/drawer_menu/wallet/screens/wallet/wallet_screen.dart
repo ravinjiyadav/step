@@ -6,7 +6,7 @@ import 'package:step_app/screens/bottomNavigation/common_header/common_menu_head
 import 'package:step_app/screens/drawer_menu/wallet/controller/business_coin_wallet_history_controller.dart';
 import 'package:step_app/screens/drawer_menu/wallet/screens/history/lagacy/legacy_wallet_history_controller.dart';
 import 'package:step_app/screens/drawer_menu/wallet/controller/business_wallet_history_controller.dart';
-import 'package:step_app/screens/drawer_menu/wallet/controller/step_coin_wallet_history_controller.dart';
+import 'package:step_app/screens/drawer_menu/wallet/screens/history/nft_box/nft_box_wallet_history_controller.dart';
 import 'package:step_app/screens/drawer_menu/wallet/controller/step_wallet_history_controller.dart';
 import 'package:step_app/screens/drawer_menu/wallet/controller/vesting_wallet_history_controller.dart';
 import 'package:step_app/screens/drawer_menu/wallet/controller/wallet_controller.dart';
@@ -31,7 +31,7 @@ class WalletScreen extends StatefulWidget {
 class _WalletScreenState extends State<WalletScreen> {
   final WalletController controller = Get.find();
 
-  final StepCoinWalletHistoryController stepCoinWalletHistoryListController =
+  final NFTBoxWalletHistoryController stepCoinWalletHistoryListController =
       Get.find();
   final LegacyWalletHistoryController nftCoinWalletHistoryListController =
       Get.find();
