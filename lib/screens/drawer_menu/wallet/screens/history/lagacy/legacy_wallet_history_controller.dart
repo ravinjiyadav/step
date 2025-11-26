@@ -6,7 +6,7 @@ import 'package:step_app/screens/drawer_menu/wallet/controller/wallet_controller
 import 'package:step_app/screens/drawer_menu/wallet/model/step_wallet_history_model.dart';
 import 'package:step_app/utilities/app_notifier.dart';
 
-class NFTCoinWalletHistoryController extends GetxController {
+class LegacyWalletHistoryController extends GetxController {
   RxList<History> walletHistoryList = <History>[].obs;
 
   RxBool isLoading = false.obs;

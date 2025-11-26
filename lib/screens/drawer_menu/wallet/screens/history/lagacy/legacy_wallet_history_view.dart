@@ -1,24 +1,24 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
-import 'package:step_app/screens/drawer_menu/wallet/controller/nft_coin_wallet_history_controller.dart';
+import 'package:step_app/screens/drawer_menu/wallet/screens/history/lagacy/legacy_wallet_history_controller.dart';
 import 'package:step_app/screens/drawer_menu/wallet/model/step_wallet_history_model.dart';
 import 'package:step_app/screens/drawer_menu/wallet/screens/history/step_referral_widget.dart';
 import 'package:step_app/utilities/app_strings.dart';
 import 'package:step_app/widgets/no_data_found.dart';
 
-import '../../../../../logger/app_logger.dart';
+import '../../../../../../logger/app_logger.dart';
 
-class NFTCoinWalletHistoryView extends StatefulWidget {
-  const NFTCoinWalletHistoryView({super.key});
+class LegacyWalletHistoryView extends StatefulWidget {
+  const LegacyWalletHistoryView({super.key});
 
   @override
-  State<NFTCoinWalletHistoryView> createState() =>
-      _NFTCoinWalletHistoryViewState();
+  State<LegacyWalletHistoryView> createState() =>
+      _LegacyWalletHistoryViewState();
 }
 
-class _NFTCoinWalletHistoryViewState extends State<NFTCoinWalletHistoryView> {
-  NFTCoinWalletHistoryController controller = Get.find();
+class _LegacyWalletHistoryViewState extends State<LegacyWalletHistoryView> {
+  LegacyWalletHistoryController controller = Get.find();
 
   @override
   void initState() {
