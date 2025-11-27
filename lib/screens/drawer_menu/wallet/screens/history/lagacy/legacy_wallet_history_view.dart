@@ -24,7 +24,7 @@ class _LegacyWalletHistoryViewState extends State<LegacyWalletHistoryView> {
   void initState() {
     super.initState();
 
-    AppLogger.logD("Call from init view");
+    AppLogger.logD("Call from init view of lagacy");
 
     controller.fetchNFTCoinHistory();
   }
@@ -60,7 +60,7 @@ class _LegacyWalletHistoryViewState extends State<LegacyWalletHistoryView> {
 
 
             onCancel: (){
-            Navigator.pop(context);
+          //  Navigator.pop(context);
               controller.cancelWithdraw(data);
             },
           );

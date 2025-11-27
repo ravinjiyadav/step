@@ -260,8 +260,12 @@ class StepReferralWidget extends StatelessWidget {
                         height: 25.h,
                         // onTap: onCancel ?? () {},
                        onTap: () {
-
-                          confirmCancel(onYes: onCancel ?? () {});
+                        //  confirmCancel(onYes: onCancel ?? () {});
+                          confirmCancel(
+                              onYes: (){
+                                Navigator.pop(Get.context!);
+                                onCancel?.call();
+                          });
 
                         },
                       ),

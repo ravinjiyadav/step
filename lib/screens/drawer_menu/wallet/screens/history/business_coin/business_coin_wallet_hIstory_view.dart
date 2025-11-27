@@ -55,7 +55,7 @@ class _BusinessCoinWalletHistoryViewState
           return StepReferralWidget(data: data,coinName: AppStrings.coinName,
 
             onCancel: (){
-              Navigator.pop(context);
+             // Navigator.pop(context);
               controller.cancelWithdraw(data);
             },
           );

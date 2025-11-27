@@ -56,7 +56,7 @@ class _NFTBoxWalletHistoryViewState extends State<NFTBoxWalletHistoryView> {
 
             onCancel: (){
 
-              Navigator.pop(context);
+            //  Navigator.pop(context);
               controller.cancelWithdraw(data);
 
             },
