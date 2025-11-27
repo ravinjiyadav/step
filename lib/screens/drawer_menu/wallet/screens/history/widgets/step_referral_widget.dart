@@ -1,9 +1,12 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
+import 'package:step_app/logger/app_logger.dart';
 import 'package:step_app/routes/app_routes.dart';
 import 'package:step_app/screens/drawer_menu/wallet/model/step_wallet_history_model.dart';
+import 'package:step_app/utilities/app_strings.dart';
 import 'package:step_app/utilities/color_utility.dart';
+import 'package:step_app/utilities/common_alert_dialog.dart';
 import 'package:step_app/utilities/common_method.dart';
 import 'package:step_app/utilities/const_funtions.dart'
     show getAddreeLast4digitWidget;
@@ -255,7 +258,12 @@ class StepReferralWidget extends StatelessWidget {
                         buttonText: "Cancel Request",
                         width: 160.w,
                         height: 25.h,
-                        onTap: onCancel ?? () {},
+                        // onTap: onCancel ?? () {},
+                       onTap: () {
+
+                          confirmCancel(onYes: onCancel ?? () {});
+
+                        },
                       ),
                     ),
                   ),
@@ -263,6 +271,16 @@ class StepReferralWidget extends StatelessWidget {
               : SizedBox(),
         ],
       ),
+    );
+  }
+
+//  Future<void> confirmCancel({required ValueChanged<String> onYes}) async {
+  Future<void> confirmCancel({required VoidCallback onYes}) async {
+    await CommonAlertDialog.showDialogCommonWithBoolValue(
+      "Are you sure you want to cancel this withdrawal request?",
+      AppStrings.buttonYes,
+      AppStrings.buttonNo,
+        onYes
     );
   }
 

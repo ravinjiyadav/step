@@ -79,7 +79,7 @@ class NFTBoxWalletHistoryController extends GetxController {
 
       final WalletController walletController = Get.find();
       await walletController.refreshPage();
-      fetchStepCoinHistory();
+    //  fetchStepCoinHistory();
 
     } else {
       showdialogApiError(response["msg"]);

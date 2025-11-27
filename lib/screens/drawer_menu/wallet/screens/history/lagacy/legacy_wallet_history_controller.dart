@@ -77,7 +77,7 @@ class LegacyWalletHistoryController extends GetxController {
       final WalletController walletController = Get.find();
       await walletController.refreshPage();
 
-      fetchNFTCoinHistory();
+    //  fetchNFTCoinHistory();
 
     } else {
       showdialogApiError(response["msg"]);

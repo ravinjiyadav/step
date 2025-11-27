@@ -77,7 +77,7 @@ class BusinessCoinWalletHistoryController extends GetxController {
       final WalletController walletController = Get.find();
       await walletController.refreshPage();
 
-      fetchBusinessCoinHistory();
+    //  fetchBusinessCoinHistory();
     } else {
       showdialogApiError(response["msg"]);
     }

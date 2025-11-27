@@ -65,6 +65,8 @@ class _WalletScreenState extends State<WalletScreen> {
             nftCoinWalletHistoryListController
                 .fetchNFTCoinHistory(); // nft coin History
 
+            AppLogger.logD("Call from scroll");
+
             break;
           case 1:
             stepCoinWalletHistoryListController
