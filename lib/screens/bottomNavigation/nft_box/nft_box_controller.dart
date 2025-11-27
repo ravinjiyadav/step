@@ -47,7 +47,8 @@ class NftBoxController extends GetxController {
     // amountController.text.replaceAll('\$', '');
     int amount = int.tryParse(amountGet) ?? 0;
     amount += 100;
-    amountController.text = '${amount.toString()} ${AppStrings.usdt}';
+    // amountController.text = '${amount.toString()} ${AppStrings.usdt}';
+    amountController.text = '${amount.toString()}';
   }
 
   void decrementAmount() {
@@ -62,17 +63,17 @@ class NftBoxController extends GetxController {
       amount = 100;
     }
 
-   amountController.text = '${amount.toString()} ${AppStrings.usdt}';
+   amountController.text = '${amount.toString()}';
   }
 
   void setData() {
-    amountController.text = "100 ${AppStrings.usdt}";
+    amountController.text = "100";
     getBoxValue();
   }
 
   String getAmountWithoutDoller() {
-    // return amountController.text.replaceAll('\$', '');
-    return amountController.text.replaceAll(AppStrings.usdt, '').trim();
+    return amountController.text.replaceAll('\$', '');
+    // return amountController.text.replaceAll(AppStrings.usdt, '').trim();
   }
 
   RxBool isLoading = false.obs;

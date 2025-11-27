@@ -136,9 +136,10 @@ class _CommunityRewardScreenState extends State<CommunityRewardScreen> {
                               CommonMethod.deviceTypeIsIos()
                                   ? "Collected by team :"
                                   : "Team Purchase :",
-                              deviceTypeIsIos()
-                                  ? controller.teamPurchase.value
-                                  : "${controller.teamPurchase.value} ${AppStrings.usdt}",
+                              // deviceTypeIsIos()
+                              //     ?
+                                   controller.teamPurchase.value
+                                  // : "${controller.teamPurchase.value} ${AppStrings.usdt}",
                             ),
                           ),
                           SizedBox(height: 10.h),
@@ -148,9 +149,10 @@ class _CommunityRewardScreenState extends State<CommunityRewardScreen> {
                               // CommonMethod.deviceTypeIsIos()
                               //     ? "Total MNT Collected :"
                               //     : "Total Income :",
-                              deviceTypeIsIos()
-                                  ? "${controller.teamIncome.value}"
-                                  : "${controller.teamIncome.value} ${AppStrings.usdt}",
+                              // deviceTypeIsIos()
+                              //     ?
+                                   "${controller.teamIncome.value}"
+                                  // : "${controller.teamIncome.value} ${AppStrings.usdt}",
                             ),
                           ),
                           Obx(
@@ -485,9 +487,10 @@ Widget teamList(List<MatchingBonusTeamModel> dataList) {
                         ),
                       ),
                       Text(
-                        deviceTypeIsIos()
-                            ? data.userPurchase
-                            : "${data.userPurchase} ${AppStrings.usdt}",
+                        // deviceTypeIsIos()
+                        //     ?
+                             data.userPurchase,
+                            // : "${data.userPurchase} ${AppStrings.usdt}",
                         style: StyleUtility.soraRegular2F3034TextStyle.copyWith(
                           // color: ColorUtility.colorFBF8FF,
                           color: ColorUtility.color20BF55,
@@ -671,9 +674,10 @@ Widget nodes(List<MatchingBonusNodeModel> dataList) {
                                         ),
                                   ),
                                   Text(
-                                    deviceTypeIsIos()
-                                        ? "${data.totalBusiness}"
-                                        : "${data.totalBusiness} ${AppStrings.usdt}",
+                                    // deviceTypeIsIos()
+                                    //     ? 
+                                        "${data.totalBusiness}",
+                                        // : "${data.totalBusiness} ${AppStrings.usdt}",
                                     style: StyleUtility
                                         .soraRegular2F3034TextStyle
                                         .copyWith(
@@ -702,9 +706,8 @@ Widget nodes(List<MatchingBonusNodeModel> dataList) {
                                         ),
                                   ),
                                   Text(
-                                    deviceTypeIsIos()
-                                        ? "${data.remainingBalance}"
-                                        : "${data.remainingBalance} ${AppStrings.usdt}",
+                                    "${data.remainingBalance}",
+                                        
                                     style: StyleUtility
                                         .soraRegular2F3034TextStyle
                                         .copyWith(
@@ -879,7 +882,7 @@ Widget bonusHistory(List<MatchingBonusHistoryModel> dataList) {
                         ),
                       ),
                       Text(
-                        "${data.usdAmount} ${AppStrings.usdt}~${data.amount} ${data.coinName}",
+                        "${data.usdAmount}~${data.amount} ${data.coinName}",
                         style: StyleUtility.soraRegular2F3034TextStyle.copyWith(
                           color: ColorUtility.color20BF55,
                           fontSize: TextSizeUtility.textSize14.sp,

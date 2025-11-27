@@ -197,7 +197,7 @@ Widget subscriptionWidget(
                                                         ),
                                                   ),
                                                   Text(
-                                                    '${mySubscriptionModel.priceUSD} ${AppStrings.usdt}',
+                                                    '${mySubscriptionModel.priceUSD}',
                                                     style: StyleUtility
                                                         .soraSemiBoldFBF8FFTextStyle
                                                         .copyWith(
@@ -289,7 +289,7 @@ Widget subscriptionWidget(
                                       mySubscriptionModel.name,
                                       mySubscriptionModel.freeSignup
                                           ? ""
-                                          : '${mySubscriptionModel.priceUSD} ${AppStrings.usdt}',
+                                          : '${mySubscriptionModel.priceUSD}',
                                     ),
                                     mySubscriptionModel.freeSignup
                                         ? const SizedBox()
