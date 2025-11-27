@@ -879,9 +879,7 @@ Widget bonusHistory(List<MatchingBonusHistoryModel> dataList) {
                         ),
                       ),
                       Text(
-                        deviceTypeIsIos()
-                            ? "${data.usdAmount}~${data.amount} ${data.coinName}"
-                            : "${data.usdAmount}~${data.amount} ${data.coinName} ${AppStrings.usdt}",
+                        "${data.usdAmount} ${AppStrings.usdt}~${data.amount} ${data.coinName}",
                         style: StyleUtility.soraRegular2F3034TextStyle.copyWith(
                           color: ColorUtility.color20BF55,
                           fontSize: TextSizeUtility.textSize14.sp,
