@@ -116,7 +116,7 @@ class _VestingAmountTransferScreenState
                                     children: [
                                       Text(
                                         CommonMethod.deviceTypeIsIos()
-                                            ? "MNT"
+                                            ? data.currencyName ?? " "
                                             : "Amount",
                                         style: StyleUtility
                                             .soraRegular999999TextStyle
@@ -129,7 +129,7 @@ class _VestingAmountTransferScreenState
                                       Text(
                                         CommonMethod.deviceTypeIsIos()
                                             ? "${data.amount ?? 0}"
-                                            : "${data.amount ?? 0} MNT",
+                                            : "${data.amount ?? 0} ${data.currencyName}",
                                         style: StyleUtility
                                             .soraRegular999999TextStyle
                                             .copyWith(
