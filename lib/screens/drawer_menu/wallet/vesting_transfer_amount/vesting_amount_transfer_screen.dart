@@ -98,6 +98,7 @@ class _VestingAmountTransferScreenState
                                 color: ColorUtility.color5383D2.withValues(
                                   alpha: 0.20,
                                 ),
+                                
                                 borderRadius: BorderRadius.only(
                                   topRight: Radius.circular(8.w),
                                   topLeft: Radius.circular(8.w),
