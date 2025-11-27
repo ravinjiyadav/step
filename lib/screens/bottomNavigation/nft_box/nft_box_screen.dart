@@ -28,44 +28,44 @@ class _NftBoxScreenState extends State<NftBoxScreen> {
   void initState() {
     super.initState();
     controller.setData();
-    controller.amountController.addListener(() {
-      // current text
-      String text = controller.amountController.text;
+    // controller.amountController.addListener(() {
+    //   // current text
+    //   String text = controller.amountController.text;
 
-      // empty allowed? if not, then return
-      if (text.isEmpty) return;
+    //   // empty allowed? if not, then return
+    //   if (text.isEmpty) return;
 
-      // Remove USDT to get pure number
-      String number = text.replaceAll(AppStrings.usdt, "").trim();
+    //   // Remove USDT to get pure number
+    //   String number = text.replaceAll(AppStrings.usdt, "").trim();
 
-      // Only digits allowed
-      number = number.replaceAll(RegExp(r'[^0-9]'), "");
+    //   // Only digits allowed
+    //   number = number.replaceAll(RegExp(r'[^0-9]'), "");
 
-      // If user removed all digits → keep empty number
-      if (number.isEmpty) {
-        controller.amountController.value = TextEditingValue(
-          text: " ${AppStrings.usdt}",
-          selection: TextSelection.collapsed(offset: 0),
-        );
-        return;
-      }
+    //   // If user removed all digits → keep empty number
+    //   if (number.isEmpty) {
+    //     controller.amountController.value = TextEditingValue(
+    //       text: " ${AppStrings.usdt}",
+    //       selection: TextSelection.collapsed(offset: 0),
+    //     );
+    //     return;
+    //   }
 
-      // Remove leading zero (011 → 11)
-      if (number.length > 1 && number.startsWith("0")) {
-        number = int.parse(number).toString();
-      }
+    //   // Remove leading zero (011 → 11)
+    //   if (number.length > 1 && number.startsWith("0")) {
+    //     number = int.parse(number).toString();
+    //   }
 
-      String finalText = "$number ${AppStrings.usdt}";
+    //   String finalText = "$number ${AppStrings.usdt}";
 
-      // Avoid infinite loop
-      if (controller.amountController.text != finalText) {
-        controller.amountController.value = TextEditingValue(
-          text: finalText,
-          // cursor number ke end par fix
-          selection: TextSelection.collapsed(offset: number.length),
-        );
-      }
-    });
+    //   // Avoid infinite loop
+    //   if (controller.amountController.text != finalText) {
+    //     controller.amountController.value = TextEditingValue(
+    //       text: finalText,
+    //       // cursor number ke end par fix
+    //       selection: TextSelection.collapsed(offset: number.length),
+    //     );
+    //   }
+    // });
 
     // controller.amountController.addListener(() {
     //   String text = controller.amountController.text;
@@ -165,7 +165,7 @@ class _NftBoxScreenState extends State<NftBoxScreen> {
                                                       // Push text slightly right
                                                       border: InputBorder.none,
                                                       hintText:
-                                                          "100 ${AppStrings.usdt}",
+                                                          "100",
                                                       hintStyle: TextStyle(
                                                         color: Colors.white54,
                                                       ),
@@ -218,7 +218,7 @@ class _NftBoxScreenState extends State<NftBoxScreen> {
                                               MainAxisAlignment.spaceAround,
                                           children: [
                                             SelectPurchaseNft(
-                                              text: "500  ${AppStrings.usdt}",
+                                              text: "500",
                                               onTap: () {
                                                 controller
                                                         .textFieldEnable
@@ -232,7 +232,7 @@ class _NftBoxScreenState extends State<NftBoxScreen> {
                                             ),
                                             SizedBox(width: 12.w),
                                             SelectPurchaseNft(
-                                              text: "1000  ${AppStrings.usdt}",
+                                              text: "1000",
                                               onTap: () {
                                                 controller
                                                         .textFieldEnable
@@ -246,7 +246,7 @@ class _NftBoxScreenState extends State<NftBoxScreen> {
                                             ),
                                             SizedBox(width: 12.w),
                                             SelectPurchaseNft(
-                                              text: "10000 ${AppStrings.usdt}",
+                                              text: "10000",
                                               onTap: () {
                                                 controller
                                                         .textFieldEnable
@@ -306,7 +306,7 @@ class _NftBoxScreenState extends State<NftBoxScreen> {
                                     ),
                                     SizedBox(height: 6.h),
                                     Text(
-                                      "${controller.boxValue.value.nftBoxValue ?? ""} ${AppStrings.usdt}",
+                                      "${controller.boxValue.value.nftBoxValue ?? ""}",
                                       style: StyleUtility.soraBoldFFFFFTextStyle
                                           .copyWith(fontSize: 18.sp),
                                     ),
