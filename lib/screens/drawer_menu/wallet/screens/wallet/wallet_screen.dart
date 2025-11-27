@@ -144,23 +144,23 @@ class _WalletScreenState extends State<WalletScreen> {
                                     ),
                                     sizedboxheight(24.h),
                                     StaticsListView(controller: controller),
+                                    //sizedboxheight(25),
+                                    // Padding(
+                                    //   padding: EdgeInsets.symmetric(
+                                    //     horizontal: 16.w,
+                                    //   ),
+                                    //   child: Text(
+                                    //     "Terms & Conditions ",
+                                    //     textAlign: TextAlign.center,
+                                    //     style: StyleUtility
+                                    //         .soraSemiBoldWhiteTextStyle
+                                    //         .copyWith(
+                                    //           fontSize:
+                                    //               TextSizeUtility.textSize14.sp,
+                                    //         ),
+                                    //   ),
+                                    // ),
                                     sizedboxheight(25),
-                                    Padding(
-                                      padding: EdgeInsets.symmetric(
-                                        horizontal: 16.w,
-                                      ),
-                                      child: Text(
-                                        "Terms & Conditions ",
-                                        textAlign: TextAlign.center,
-                                        style: StyleUtility
-                                            .soraSemiBoldWhiteTextStyle
-                                            .copyWith(
-                                              fontSize:
-                                                  TextSizeUtility.textSize14.sp,
-                                            ),
-                                      ),
-                                    ),
-                                    sizedboxheight(2),
                                     CustomHtmlWidget(
                                       data: controller
                                           .walletStatisticsMap
