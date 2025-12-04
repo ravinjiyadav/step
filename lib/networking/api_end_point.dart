@@ -18,13 +18,8 @@ class ApiEndPoint {
 
   // live
 
-  // static int androidAppVersion = 40; //19 Nov
-  // static int iosAppVersion = 40; //19 Nov
-
-
-
-  static int androidAppVersion = 41;
-  static int iosAppVersion = 41;
+  static int androidAppVersion = 42;
+  static int iosAppVersion = 42;
 
   // Date 9 sept 2024
   //   New data base url -
@@ -115,7 +110,6 @@ class ApiEndPoint {
   static const migrateWallet = "/v3/migrateWallet";
   static const claimMigrationAmount = "/v3/claimMigrationAmount";
   static const cancelWithdrawalRequest = "/v3/cancelWithdrawalRequest";
-
 
   //send  coin
 
