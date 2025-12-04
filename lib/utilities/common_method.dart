@@ -1,5 +1,6 @@
 // ignore_for_file: deprecated_member_use
 
+import 'dart:convert';
 import 'dart:io';
 import 'package:device_info_plus/device_info_plus.dart';
 import 'package:flutter/material.dart';
@@ -126,6 +127,7 @@ class CommonMethod {
     }
     return "";
   }
+
 
   static logoutApp(BuildContext context,
       {bool isLogoutDialogShow = true}) async {

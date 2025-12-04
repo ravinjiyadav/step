@@ -105,36 +105,36 @@ class SendCoinController extends GetxController {
     });
   }
 
-  Future<void> _transferApi() async {
-    isTransferLoading.value = true;
-    int type = sendType == SendType.nftBox
-        ? 5
-        : sendType == SendType.business
-        ? 6
-        : 7;
-
-    final Map<String, dynamic> payload = {
-      "transfer_amount": amountController.text,
-      "receiver_address": addressController.text.trim(),
-      "walletType": type,
-    };
-
-    final Map response = await WithdrawWalletRepository.transferRequest(
-      payload,
-    );
-
-    if (response["success"]) {
-      AppNotifier.showSuccessSnackBar(message: response["msg"] ?? "");
-      resetVariable();
-      await getTransferCreditInfo();
-
-      final WalletController walletController = Get.find();
-      walletController.refreshPage();
-    } else {
-      showdialogApiError(response["msg"]);
-    }
-    isTransferLoading.value = false;
-  }
+  // Future<void> _transferApi() async {
+  //   isTransferLoading.value = true;
+  //   int type = sendType == SendType.nftBox
+  //       ? 5
+  //       : sendType == SendType.business
+  //       ? 6
+  //       : 7;
+  //
+  //   final Map<String, dynamic> payload = {
+  //     "transfer_amount": amountController.text,
+  //     "receiver_address": addressController.text.trim(),
+  //     "walletType": type,
+  //   };
+  //
+  //   final Map response = await WithdrawWalletRepository.transferRequest(
+  //     payload,
+  //   );
+  //
+  //   if (response["success"]) {
+  //     AppNotifier.showSuccessSnackBar(message: response["msg"] ?? "");
+  //     resetVariable();
+  //     await getTransferCreditInfo();
+  //
+  //     final WalletController walletController = Get.find();
+  //     walletController.refreshPage();
+  //   } else {
+  //     showdialogApiError(response["msg"]);
+  //   }
+  //   isTransferLoading.value = false;
+  // }
 
   Future<void> _sendOtpApi() async {
     isTransferLoading.value = true;
