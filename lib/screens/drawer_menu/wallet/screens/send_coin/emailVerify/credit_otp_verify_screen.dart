@@ -4,6 +4,7 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
 import 'package:pinput/pinput.dart';
 import 'package:step_app/logger/app_logger.dart';
+import 'package:step_app/screens/drawer_menu/wallet/screens/send_coin/send_coin_controller.dart';
 import 'package:step_app/utilities/app_notifier.dart';
 import 'package:step_app/utilities/app_strings.dart';
 import 'package:step_app/utilities/color_utility.dart';
@@ -27,6 +28,10 @@ class CreditOtpVerifyScreen extends StatefulWidget {
 
 class _CreditOtpVerifyScreenState extends State<CreditOtpVerifyScreen> {
   final CreditVerifyOtpController controler = Get.find();
+
+  final SendCoinController sendCoinController = Get.find();
+
+
 
   @override
   void initState() {
@@ -70,35 +75,35 @@ class _CreditOtpVerifyScreenState extends State<CreditOtpVerifyScreen> {
                             ),
                             child: Column(
                               children: [
-                                Image.asset(
-                                  ImageUtility.logo,
-                                  width: 80.w,
-                                  fit: BoxFit.contain,
-                                ),
-                                Image.asset(
-                                  ImageUtility.stepMintTextImage,
-                                  width: 95.w,
-                                  fit: BoxFit.fill,
-                                ),
-                                SizedBox(height: 5.h),
-                                Padding(
-                                  padding: EdgeInsets.symmetric(
-                                    horizontal: 8.w,
-                                  ),
-                                  child: Text(
-                                    "Transform Steps into\nStrength & Rewards",
-                                    style: StyleUtility
-                                        .soraRegularWhiteTextStyle
-                                        .copyWith(
-                                      fontSize:
-                                      TextSizeUtility.textSize16.sp,
-                                      color: ColorUtility.colorFFFFF
-                                          .withValues(alpha: 0.70),
-                                    ),
-                                    textAlign: TextAlign.center,
-                                  ),
-                                ),
-                                SizedBox(height: 24.h),
+                                // Image.asset(
+                                //   ImageUtility.logo,
+                                //   width: 80.w,
+                                //   fit: BoxFit.contain,
+                                // ),
+                                // Image.asset(
+                                //   ImageUtility.stepMintTextImage,
+                                //   width: 95.w,
+                                //   fit: BoxFit.fill,
+                                // ),
+                                // SizedBox(height: 5.h),
+                                // Padding(
+                                //   padding: EdgeInsets.symmetric(
+                                //     horizontal: 8.w,
+                                //   ),
+                                //   child: Text(
+                                //     "Transform Steps into\nStrength & Rewards",
+                                //     style: StyleUtility
+                                //         .soraRegularWhiteTextStyle
+                                //         .copyWith(
+                                //       fontSize:
+                                //       TextSizeUtility.textSize16.sp,
+                                //       color: ColorUtility.colorFFFFF
+                                //           .withValues(alpha: 0.70),
+                                //     ),
+                                //     textAlign: TextAlign.center,
+                                //   ),
+                                // ),
+                                SizedBox(height: 124.h),
                                 Text(
                                   "OTP Verification",
                                   style: StyleUtility.ts24white600SoroFBF8FF,
@@ -113,7 +118,7 @@ class _CreditOtpVerifyScreenState extends State<CreditOtpVerifyScreen> {
                                       children: [
                                         TextSpan(
                                           text:
-                                          "We’ve sent a verification code to your email - ",
+                                          "Enter code that we have sent to your email - ",
                                           style: StyleUtility
                                               .ts16white400SoroFBF8FF
                                               .copyWith(
@@ -121,7 +126,8 @@ class _CreditOtpVerifyScreenState extends State<CreditOtpVerifyScreen> {
                                           ),
                                         ),
                                         TextSpan(
-                                          text: controller.emailController.text,
+                                         // text: "xyz@gmail.com",
+                                          text: sendCoinController.email,
                                           style: StyleUtility
                                               .ts16white400SoroFBF8FF,
                                         ),
@@ -131,43 +137,10 @@ class _CreditOtpVerifyScreenState extends State<CreditOtpVerifyScreen> {
                                   ),
                                 ),
                                 sizedboxheight(30.h),
-                                // Pinput(
-                                //   controller:
-                                //       controller.emailOTPController,
-                                //   length: 6,
-                                //   animationDuration:
-                                //       const Duration(seconds: 1),
-                                //   defaultPinTheme: defaultPinTheme,
-                                //   keyboardType:
-                                //       TextInputType.number,
-                                //   onSubmitted: (String pin) {
-                                //     controller.emailOTPController
-                                //         .text = pin;
-                                //   },
-                                //   onCompleted: (pin) {
-                                //     AppLogger.logD(
-                                //         'onCompleted: $pin');
-                                //   },
-                                //   onChanged: (value) {
-                                //     AppLogger.logD(
-                                //         'onChanged: $value');
-                                //   },
-                                //   focusedPinTheme: defaultPinTheme
-                                //       .copyDecorationWith(),
-                                //   submittedPinTheme: defaultPinTheme
-                                //       .copyDecorationWith(),
-                                //   errorPinTheme: defaultPinTheme
-                                //       .copyBorderWith(
-                                //     border: Border.all(
-                                //         color: Colors.redAccent),
-                                //   ),
-                                //   pinputAutovalidateMode:
-                                //       PinputAutovalidateMode
-                                //           .disabled,
-                                // ),
+
                                 CustomOtpField(
                                   controller: controller.emailOTPController,
-                                  length: 6,
+                                  length: 4,
                                 ),
 
                                 sizedboxheight(17.h),
@@ -214,11 +187,11 @@ class _CreditOtpVerifyScreenState extends State<CreditOtpVerifyScreen> {
                                 SizedBox(height: 100.h),
                                 CustomButton(
                                   buttonText: AppStrings.buttonContinue,
-                                  isLoading: controller.isLoading,
+                                  isLoading: controller.isVerifyOtpLoading.value,
                                   onTap: () {
                                     if (controler.emailOTPController.length ==
-                                        6) {
-                                      controller.signupEmailOTPVerifyBtnClick();
+                                        4) {
+                                      controller.verifyOtpTransferApi();
                                     } else {
                                       AppNotifier.showErrorSnackBar(
                                         message: AppStrings

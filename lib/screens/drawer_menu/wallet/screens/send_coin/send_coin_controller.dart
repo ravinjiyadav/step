@@ -25,6 +25,8 @@ class SendCoinController extends GetxController {
 
   RxnNum receivedAmount = RxnNum(0);
 
+  String email = "";
+
   @override
   Future<void> onInit() async {
     super.onInit();
@@ -84,12 +86,23 @@ class SendCoinController extends GetxController {
       );
       return;
     }
-    await _transferApi();
+    //  await _transferApi();
+    await _sendOtpApi();
   }
 
-  void navigateToVerfyOtypScreen(){
+  void navigateToVerifyOtpScreen() {
+    Routes.creditOtpVerifyScreen(SendType.business).then((value) async {
+      if (value == true) {
+        AppLogger.logD("Refresh screen");
 
-    Routes.creditOtpVerifyScreen(SendType.business);
+        resetVariable();
+        await getTransferCreditInfo();
+        final WalletController walletController = Get.find();
+        walletController.refreshPage();
+      } else {
+        AppLogger.logD("Not Refresh screen");
+      }
+    });
   }
 
   Future<void> _transferApi() async {
@@ -117,6 +130,29 @@ class SendCoinController extends GetxController {
 
       final WalletController walletController = Get.find();
       walletController.refreshPage();
+    } else {
+      showdialogApiError(response["msg"]);
+    }
+    isTransferLoading.value = false;
+  }
+
+  Future<void> _sendOtpApi() async {
+    isTransferLoading.value = true;
+    final Map<String, dynamic> payload = {
+      "receiver_address": addressController.text.trim(),
+    };
+
+    final Map response =
+        await WithdrawWalletRepository.sendCreditTransferEmailOtp(payload);
+
+    if (response["success"]) {
+      email = response["data"]["email"] ?? "";
+      navigateToVerifyOtpScreen();
+      AppNotifier.showSuccessSnackBar(message: response["msg"] ?? "");
+      //  resetVariable();
+      //  await getTransferCreditInfo();
+      // final WalletController walletController = Get.find();
+      // walletController.refreshPage();
     } else {
       showdialogApiError(response["msg"]);
     }

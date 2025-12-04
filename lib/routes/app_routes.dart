@@ -622,8 +622,9 @@ class Routes {
     return await Get.toNamed(RouteName.sendCoinScreen, arguments: type);
   }
 
-  static Future<void> creditOtpVerifyScreen(SendType type) async {
-    return await Get.toNamed(RouteName.creditOtpVerifyScreen, arguments: type);
+  static Future<bool> creditOtpVerifyScreen(SendType type) async {
+    final result =    await Get.toNamed(RouteName.creditOtpVerifyScreen, arguments: type);
+    return result ?? false;
   }
 
   static Future<void> migrateScreen(WalletMigrateType type) async {

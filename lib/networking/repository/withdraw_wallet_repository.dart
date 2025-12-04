@@ -133,6 +133,20 @@ class WithdrawWalletRepository {
     return await ApiService.postRequest(path, perms: jsonEncode(data));
   }
 
+
+  static Future<Map> sendCreditTransferEmailOtp(Map<String, dynamic> data) async {
+    String path = ApiEndPoint.sendCreditTransferEmailOtp;
+    return await ApiService.postRequest(path, perms: jsonEncode(data));
+  }
+
+
+  static Future<Map> verifyCreditTransfer(Map<String, dynamic> data) async {
+    String path = ApiEndPoint.verifyCreditTransfer;
+    return await ApiService.postRequest(path, perms: jsonEncode(data));
+  }
+
+
+
   // static Future<Map> creditHistory(Map<String, dynamic> data) async {
   //   String path = ApiEndPoint.transferCreditHistory;
   //   return await ApiService.postRequest(path, perms: jsonEncode(data));

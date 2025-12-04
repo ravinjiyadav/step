@@ -7,17 +7,22 @@ import 'package:step_app/networking/api_service.dart';
 import 'package:step_app/routes/app_routes.dart';
 import 'package:step_app/screens/auth/signup/model/signup_email_model.dart';
 import 'package:step_app/screens/auth/signup/model/signup_email_otp_model.dart';
+import 'package:step_app/screens/drawer_menu/wallet/controller/wallet_controller.dart';
+import 'package:step_app/screens/enums/wallet_withdrawal_type.dart';
 import 'package:step_app/utilities/app_notifier.dart';
 import 'package:step_app/utilities/const_funtions.dart';
 
+import '../../../../../../networking/repository/withdraw_wallet_repository.dart';
+import '../send_coin_controller.dart';
+
 class CreditVerifyOtpController extends GetxController {
-  bool isLoading = false;
   Timer? timer;
   int secondsRemainingEmail = 60;
   bool enableResendEmail = false;
 
-  final GlobalKey<FormState> emailformKey = GlobalKey<FormState>();
-  final TextEditingController emailController = TextEditingController();
+  RxBool isVerifyOtpLoading = false.obs;
+
+
 
   TextEditingController emailOTPController = TextEditingController();
 
@@ -43,76 +48,77 @@ class CreditVerifyOtpController extends GetxController {
 /////////////////////////Email
 
   Rx<SignupEmailModel> emailDataModel = SignupEmailModel().obs;
-  Rx<SignupEmailOTPModel> emailOTPDataModel = SignupEmailOTPModel().obs;
 
-  Future<void> signupEmailBtnClick() async {
-    if (!emailformKey.currentState!.validate()) return;
-    isLoading = true;
-
-    update();
-    await removeFocusTwo();
-
-    final Map<String, dynamic> rawData = {
-      "email": emailController.text.trim(),
-    };
-
-    AppLogger.logD('signup raw data==>$rawData');
-    final Map res = await ApiService.signUpEmailVerifyApi(rawData);
-
-    if (res["success"] == true) {
-      emailDataModel.value = SignupEmailModel.fromJson(res);
-      update();
-      // CommonMethod.showSuccessToast(msg: res["msg"] ?? "");
-      AppNotifier.showSuccessSnackBar(message: res["msg"] ?? "");
-      Routes.signupEmailOTPScreen();
-    } else {
-      showdialogApiError(res["msg"]);
-      update();
-    }
-    isLoading = false;
-  }
 
 /////////////////////////Email OTP
+  final SendCoinController controller = Get.find();
 
-  Future<void> signupEmailOTPVerifyBtnClick() async {
-    await removeFocusTwo();
-    isLoading = true;
-    update();
 
-    final Map<String, dynamic> rawData = {
-      "token": emailDataModel.value.data![0].token,
-      "otp": emailOTPController.text.trim()
+  Future<void> verifyOtpTransferApi() async {
+
+
+
+    isVerifyOtpLoading.value = true;
+    int type = controller.sendType == SendType.nftBox
+        ? 5
+        : controller.sendType == SendType.business
+        ? 6
+        : 7;
+
+    final Map<String, dynamic> payload = {
+      "transfer_amount": controller.amountController.text,
+      "receiver_address": controller.addressController.text.trim(),
+      "walletType": type,
+      "otp": emailOTPController.text
     };
-    final Map<String, dynamic> res =
-    await ApiService.signUpEmailOtpVerifyAPi(rawData);
 
-    if (res["success"] == true) {
-      emailOTPDataModel.value = SignupEmailOTPModel.fromJson(res);
-      update();
-      AppNotifier.showSuccessSnackBar(message: res["msg"] ?? "");
-      Routes.signupMobileFieldScreen();
-      emailOTPController.text = '';
+    final Map response = await WithdrawWalletRepository.verifyCreditTransfer(
+      payload,
+    );
+
+    if (response["success"]) {
+      // controller.resetVariable();
+      // await controller.getTransferCreditInfo();
+      //
+      // final WalletController walletController = Get.find();
+      // walletController.refreshPage();
+
+      Get.back(result: true);
+
+      AppNotifier.showSuccessSnackBar(message: response["msg"] ?? "");
+
     } else {
-      showdialogApiError(res["msg"]);
+      showdialogApiError(response["msg"]);
     }
-    isLoading = false;
-    update();
+    isVerifyOtpLoading.value = false;
   }
+
+
+
+
 
 /////////////////////////Resend OTP
+
   Future<void> resendEmailOTP() async {
-    await removeFocusTwo();
-    final Map<String, dynamic> rawData = {
-      "email": emailController.text.trim(),
+
+    final Map<String, dynamic> payload = {
+      "receiver_address": controller.addressController.text.trim(),
     };
-    AppLogger.logD('resendOtp==>$rawData');
-    final Map res = await ApiService.signUpEmailVerifyApi(rawData);
-    if (res["success"] == true) {
-      emailDataModel.value = SignupEmailModel.fromJson(res);
-      update();
-      AppNotifier.showSuccessSnackBar(message: res["msg"] ?? "");
+
+    final Map response = await WithdrawWalletRepository.sendCreditTransferEmailOtp(
+      payload,
+    );
+
+    if (response["success"]) {
+
+      AppNotifier.showSuccessSnackBar(message: response["msg"] ?? "");
+
+
     } else {
-      showdialogApiError(res["msg"]);
+      showdialogApiError(response["msg"]);
     }
   }
+
+
+
 }
