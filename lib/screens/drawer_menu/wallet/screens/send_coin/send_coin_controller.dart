@@ -4,6 +4,7 @@ import 'package:step_app/logger/app_logger.dart';
 import 'package:step_app/networking/common_show_dialogs.dart';
 import 'package:step_app/networking/repository/withdraw_wallet_repository.dart';
 import 'package:step_app/networking/uitil_function.dart';
+import 'package:step_app/routes/app_routes.dart';
 import 'package:step_app/screens/drawer_menu/wallet/controller/wallet_controller.dart';
 import 'package:step_app/screens/drawer_menu/wallet/screens/send_coin/send_coin_info_model.dart';
 import 'package:step_app/screens/enums/wallet_withdrawal_type.dart';
@@ -84,6 +85,11 @@ class SendCoinController extends GetxController {
       return;
     }
     await _transferApi();
+  }
+
+  void navigateToVerfyOtypScreen(){
+
+    Routes.creditOtpVerifyScreen(SendType.business);
   }
 
   Future<void> _transferApi() async {

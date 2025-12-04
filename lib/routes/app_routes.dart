@@ -76,6 +76,7 @@ import 'package:step_app/screens/drawer_menu/ticket_raise/video_viewer_screen.da
 import 'package:step_app/screens/drawer_menu/wallet/credit/credit_history_screen.dart';
 import 'package:step_app/screens/drawer_menu/wallet/migrate/migrate_screen.dart';
 import 'package:step_app/screens/drawer_menu/wallet/migrate_history/migration_history_screen.dart';
+import 'package:step_app/screens/drawer_menu/wallet/screens/send_coin/emailVerify/credit_otp_verify_screen.dart';
 import 'package:step_app/screens/drawer_menu/wallet/screens/send_coin/send_coin_screen.dart';
 import 'package:step_app/screens/drawer_menu/wallet/screens/transfer/transfer_screen.dart';
 import 'package:step_app/screens/drawer_menu/wallet/vesting_transfer_amount/vesting_amount_transfer_screen.dart';
@@ -222,6 +223,14 @@ class Routes {
       page: () => SendCoinScreen(),
       popGesture: true,
       binding: SendCoinBinding(),
+      showCupertinoParallax: true,
+    ),
+
+    GetPage(
+      name: RouteName.creditOtpVerifyScreen,
+      page: () => CreditOtpVerifyScreen(),
+      popGesture: true,
+      binding: CreditOtpVerifyBinding(),
       showCupertinoParallax: true,
     ),
 
@@ -553,8 +562,6 @@ class Routes {
     return await Get.toNamed(RouteName.howItWorkScreen);
   }
 
-
-
   static Future<void> referralSystemScreen() async {
     return await Get.toNamed(RouteName.referralSystemScreen);
   }
@@ -615,14 +622,9 @@ class Routes {
     return await Get.toNamed(RouteName.sendCoinScreen, arguments: type);
   }
 
-
-
-
-
-
-
-
-
+  static Future<void> creditOtpVerifyScreen(SendType type) async {
+    return await Get.toNamed(RouteName.creditOtpVerifyScreen, arguments: type);
+  }
 
   static Future<void> migrateScreen(WalletMigrateType type) async {
     return await Get.toNamed(RouteName.migrateScreen, arguments: type);
@@ -773,10 +775,7 @@ class Routes {
   }
 
   static Future<void> transferScreen(TransferType transferType) async {
-    return await Get.toNamed(
-      RouteName.transferScreen,
-      arguments: transferType,
-    );
+    return await Get.toNamed(RouteName.transferScreen, arguments: transferType);
   }
 
   static Future<void> migrationHistoryScreen(int? id) async {
@@ -853,6 +852,7 @@ class Routes {
   static Future<void> profileInfoCountry() async {
     return await Get.toNamed(RouteName.profileInfoCountry);
   }
+
   static Future<void> creditHistoryScreen() async {
     return await Get.toNamed(RouteName.creditHistoryScreen);
   }
