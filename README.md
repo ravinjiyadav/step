@@ -24,3 +24,6 @@ service.startService();
 
 
 local notification add 
+
+
+scrcpy
