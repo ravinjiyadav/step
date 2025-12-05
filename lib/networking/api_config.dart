@@ -27,8 +27,8 @@ class ApiConfig {
 
 //  -------========------------- Start SERVER-2 ----For Publish  Live Urls------------------ New docker ------------------ API URL
 //
-  static final String _baseURL1Live =
-      "https://stepapp.stepmint.in/stepApi/user";
+ // static final String _baseURL1Live = "https://stepapp.stepmint.in/stepApi/user";
+  static final String _baseURL1Live = "https://stepapptemp.stepmint.in/stepApi/user";
 
   static final String _referralLinkBaseUrlLive =
       "https://www.stepmint.io/signup/";

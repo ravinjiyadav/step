@@ -75,7 +75,9 @@ class _CreditOtpVerifyScreenState extends State<CreditOtpVerifyScreen> {
                                 SizedBox(height: 70.h),
                                 Text(
                                   "Credit Transfer Verification",
-                                  style: StyleUtility.ts24white600SoroFBF8FF,
+                                  style: StyleUtility.ts24white600SoroFBF8FF.copyWith(
+                                    fontSize: 22.sp
+                                  ),
                                 ),
                                 SizedBox(height: 5.h),
                                 Padding(
