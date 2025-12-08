@@ -9,6 +9,7 @@ class ReferralHistoryModel {
   String _datetime = '';
   String _name = '';
   String _user = '';
+  String _coinName = '';
 
   ReferralHistoryModel();
 
@@ -21,6 +22,7 @@ class ReferralHistoryModel {
     _datetime = apiPeramString(data['datetime']);
     _name = apiPeramString(data['name']);
     _user = apiPeramString(data['user']);
+    _coinName = apiPeramString(data['coinname']);
   }
 
   int get userPlanId => _userPlanId;
@@ -31,6 +33,7 @@ class ReferralHistoryModel {
   String get datetime => _datetime;
   String get name => _name;
   String get user => _user;
+  String get coinName => _coinName;
 }
 
 class ReferralUserModel {

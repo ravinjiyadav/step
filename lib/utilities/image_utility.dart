@@ -90,6 +90,7 @@ class ImageUtility {
   // static const String greenUpwardIcon = 'assets/icons/green_upward_icon.png';
   static const String stakeIcon = 'assets/icons/stake_icon.png';
   static const String walletIconWithBg = 'assets/icons/wallet_icon_with_bg.png';
+  static const String migrateIcon = 'assets/icons/migrate_icon.png';
 
   ////Phase 3 images
   // static String dashboardFooterBg = 'assets/images/dashboard_footer_bg_img.png';
@@ -133,4 +134,5 @@ class ImageUtility {
   static const String dayIcon = 'assets/icons/day_icon.png';
   static const String bmrIcon = 'assets/icons/bmr_icon.png';
   static const String targetIcon = 'assets/icons/target_icon.png';
+  static const String anantCoinIcon = 'assets/icons/anant_coin_icon.png';
 }

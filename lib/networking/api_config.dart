@@ -14,18 +14,21 @@ class ApiConfig {
   static final String _referralLinkBaseUrlDev =
       "https://stepsmints.espsofttechnologies.com/signup/";
 
+  // static final String _webBaseUrlDev =
+  //     "https://stepsmints.espsofttechnologies.com/stepmint";
+
   static final String _webBaseUrlDev =
-      "https://stepsmints.espsofttechnologies.com/stepmint";
+      "https://stepsmints.espsofttechnologies.com";
 
   // static final String _metamaskDAppBaseUrlDev = "https://metamask.app.link/dapp/stepsmints.espsofttechnologies.com/stepmint";
 
   static final String _metamaskDAppBaseUrlDev =
-      "$metaMaskDAppUrl/stepsmints.espsofttechnologies.com/stepmint";
+      "$metaMaskDAppUrl/stepsmints.espsofttechnologies.com";
 
 //  -------========------------- Start SERVER-2 ----For Publish  Live Urls------------------ New docker ------------------ API URL
 //
-  static final String _baseURL1Live =
-      "https://stepapp.stepmint.in/stepApi/user";
+ // static final String _baseURL1Live = "https://stepapp.stepmint.in/stepApi/user";
+  static final String _baseURL1Live = "https://stepapptemp.stepmint.in/stepApi/user";
 
   static final String _referralLinkBaseUrlLive =
       "https://www.stepmint.io/signup/";

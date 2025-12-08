@@ -35,13 +35,15 @@ class BusinessDetails {
   String? heading;
   String? content;
   String? businessWalletBalance;
+  String? businessCoinBalance;
 
-  BusinessDetails({this.heading, this.content, this.businessWalletBalance});
+  BusinessDetails({this.heading, this.content, this.businessWalletBalance,this.businessCoinBalance});
 
   BusinessDetails.fromJson(Map<String, dynamic> json) {
     heading = json['heading'];
     content = json['content'];
     businessWalletBalance = json['business_wallet_balance'];
+    businessCoinBalance = json['businesscoin_balance'];
   }
 
   Map<String, dynamic> toJson() {
@@ -49,6 +51,7 @@ class BusinessDetails {
     data['heading'] = heading;
     data['content'] = content;
     data['business_wallet_balance'] = businessWalletBalance;
+    data['businesscoin_balance'] = businessCoinBalance;
     return data;
   }
 }

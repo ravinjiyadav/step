@@ -42,8 +42,6 @@ void main() async {
     ),
   );
   // await dependencyInjection();
-  // runApp(const MyApp());
-  // Register the controller
   runApp(
     MultiProvider(
       providers: [
@@ -56,19 +54,10 @@ void main() async {
 
 Future<void> dependencyInjection() async {
   final UserController userController = UserController();
-  // final GlobalController globalController = GlobalController();
   final ConnectivityPlusController connectivityPlusController =
       ConnectivityPlusController();
-  // final ThemeController themeController =
-  //     ThemeController();
-
-  // Get.put(preferences, permanent: true);
   Get.put(userController, permanent: true);
-  // Get.put(globalController, permanent: true);
   Get.put(connectivityPlusController, permanent: true);
-  // Get.put(themeController, permanent: true);
-  // userController.alreadyLoginCheck();
-
   userController.setUserDataM();
 }
 
@@ -103,17 +92,25 @@ class _MyAppState extends State<MyApp> {
     return ScreenUtilInit(
       designSize: const Size(375, 812),
       builder: (context, child) {
-        return GetMaterialApp(
-          debugShowCheckedModeBanner: false,
-          title: 'Step Mint',
-          navigatorKey: NavigationService.navigatorKey,
-          theme: ThemeData(scaffoldBackgroundColor: Colors.black),
-          // initialRoute: RouteName.initialSplashScreen,
-          initialRoute: RouteName.routeDecide,
-          popGesture: true,
-          defaultTransition: Transition.cupertino,
-          transitionDuration: const Duration(milliseconds: 450),
-          getPages: Routes.getPages,
+        return AnnotatedRegion<SystemUiOverlayStyle>(
+          value: const SystemUiOverlayStyle(
+            statusBarColor: Colors.transparent,
+            statusBarIconBrightness: Brightness.light,
+            statusBarBrightness: Brightness.dark,
+          ),
+
+          child:  GetMaterialApp(
+            debugShowCheckedModeBanner: false,
+            title: 'Step Mint',
+            navigatorKey: NavigationService.navigatorKey,
+            theme: ThemeData(scaffoldBackgroundColor: Colors.black),
+            // initialRoute: RouteName.initialSplashScreen,
+            initialRoute: RouteName.routeDecide,
+            popGesture: true,
+            defaultTransition: Transition.cupertino,
+            transitionDuration: const Duration(milliseconds: 450),
+            getPages: Routes.getPages,
+          ),
         );
       },
     );

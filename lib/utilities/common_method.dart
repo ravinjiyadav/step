@@ -1,5 +1,6 @@
 // ignore_for_file: deprecated_member_use
 
+import 'dart:convert';
 import 'dart:io';
 import 'package:device_info_plus/device_info_plus.dart';
 import 'package:flutter/material.dart';
@@ -127,6 +128,7 @@ class CommonMethod {
     return "";
   }
 
+
   static logoutApp(BuildContext context,
       {bool isLogoutDialogShow = true}) async {
     if (dashBoardScreenProviderGlobal.walkId != 0) {
@@ -170,6 +172,17 @@ class CommonMethod {
   static hideKeyBoard(BuildContext context) {
     FocusScope.of(context).unfocus();
   }
+
+
+
+
+  /// device info
+  static bool deviceTypeIsIos() {
+    return Platform.isIOS ? true : false;
+  }
+
+
+
 }
 
 BoxDecoration commonDecorationImageBg() {

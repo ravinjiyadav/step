@@ -68,6 +68,8 @@ class History {
   String? releaseDate;
   int? claim;
   String? releaseAmount;
+  String? stakeAmountCoinName;
+  String? releaseAmountCoinName;
 
   History(
       {this.stakeAmount,
@@ -76,7 +78,10 @@ class History {
       this.date,
       this.releaseDate,
       this.claim,
-      this.releaseAmount});
+      this.releaseAmount,
+      this.stakeAmountCoinName,
+      this.releaseAmountCoinName
+      });
 
   History.fromJson(Map<String, dynamic> json) {
     stakeAmount = json['stake_amount'];
@@ -86,6 +91,8 @@ class History {
     releaseDate = json['release_date'];
     claim = json['claim'];
     releaseAmount = json['release_amount'];
+    stakeAmountCoinName = json['stake_amount_coinname'];
+    releaseAmountCoinName = json['release_amount_coinname'];
   }
 
   Map<String, dynamic> toJson() {
@@ -97,6 +104,8 @@ class History {
     data['release_date'] = releaseDate;
     data['claim'] = claim;
     data['release_amount'] = releaseAmount;
+    data['stake_amount_coinname'] = stakeAmountCoinName;
+    data['release_amount_coinname'] = releaseAmountCoinName;
     return data;
   }
 }

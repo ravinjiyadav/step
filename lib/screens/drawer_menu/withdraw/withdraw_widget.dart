@@ -10,6 +10,7 @@ import 'package:step_app/screens/drawer_menu/withdraw/withdraw_controller.dart';
 import 'package:step_app/screens/enums/wallet_withdrawal_type.dart';
 import 'package:step_app/utilities/app_strings.dart';
 import 'package:step_app/utilities/color_utility.dart';
+import 'package:step_app/utilities/common_method.dart';
 import 'package:step_app/utilities/const_funtions.dart';
 import 'package:step_app/utilities/enum.dart';
 import 'package:step_app/utilities/style_utility.dart';
@@ -25,34 +26,47 @@ Widget withdrawContainer(WithdrawController controller) {
   return Form(
     key: controller.formKey,
     child: Container(
-        width: getWidth(),
-        padding: EdgeInsets.all(10.w),
-        decoration: BoxDecoration(
-            borderRadius: BorderRadius.circular(12.w),
-            gradient: LinearGradient(colors: ColorUtility.borderButtonColor)),
-        child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+      width: getWidth(),
+      padding: EdgeInsets.all(10.w),
+      decoration: BoxDecoration(
+        borderRadius: BorderRadius.circular(12.w),
+        gradient: LinearGradient(colors: ColorUtility.borderButtonColor),
+      ),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
           sizedboxheight(10),
           Text(
-            "${controller.walletTpe == WalletWithdrawalType.stepWallet ? "StepMint" : "Business"} Wallet Withdraw",
-            style:
-                StyleUtility.soraBoldFBF8FFTextStyle.copyWith(fontSize: 22.sp),
+            "${controller.getWalletName()} Wallet Withdraw",
+            style: StyleUtility.soraBoldFBF8FFTextStyle.copyWith(
+              fontSize: 22.sp,
+            ),
           ),
           Text(
             "Get your balance in your registered Wallet",
-            style: StyleUtility.ts14white400Soro
-                .copyWith(color: ColorUtility.color999999),
+            style: StyleUtility.ts14white400Soro.copyWith(
+              color: ColorUtility.color999999,
+            ),
           ),
           sizedboxheight(25),
           withdrawAddress(controller),
           sizedboxheight(25),
           amountField(controller),
           sizedboxheight(15),
-          text("Withdraw Fee 4%"),
+          text(
+            CommonMethod.deviceTypeIsIos()
+                ? "Withdrawal Deduction: 4%"
+                : "Withdraw Fee 4%",
+          ),
           sizedboxheight(7),
-          text("Burning Fee 1%"),
+          text(
+            CommonMethod.deviceTypeIsIos()
+                ? "Burning Deduction: 1%"
+                : "Burning Fee 1%",
+          ),
           sizedboxheight(7),
           Obx(
-            () => text("You will get : ${controller.receivedAmount.value} MNT"),
+            () => text("You will get : ${controller.receivedAmount.value} ${AppStrings.coinName}"),
           ),
           sizedboxheight(20),
           Row(
@@ -60,9 +74,7 @@ Widget withdrawContainer(WithdrawController controller) {
             mainAxisAlignment: MainAxisAlignment.start,
             children: [
               checkboxCustom(controller.termCondCheckBox),
-              SizedBox(
-                width: 2.w,
-              ),
+              SizedBox(width: 2.w),
               Expanded(
                 child: RichText(
                   textAlign: TextAlign.start,
@@ -89,7 +101,7 @@ Widget withdrawContainer(WithdrawController controller) {
                   ),
                 ),
               ),
-              sizedboxWidth(25.w)
+              sizedboxWidth(25.w),
             ],
           ),
           sizedboxheight(20),
@@ -101,13 +113,15 @@ Widget withdrawContainer(WithdrawController controller) {
                 Text(
                   "Next Withdrawal Available In : ",
                   style: StyleUtility.soraRegularWhiteTextStyle.copyWith(
-                      fontSize: TextSizeUtility.textSize14.sp,
-                      fontWeight: FontWeight.w400),
+                    fontSize: TextSizeUtility.textSize14.sp,
+                    fontWeight: FontWeight.w400,
+                  ),
                 ),
                 CustomCountDownWidget(
                   endTime: controller.withdrawalInfo.value.timeDuration != null
                       ? DateTime.parse(
-                          controller.withdrawalInfo.value.timeDuration!)
+                          controller.withdrawalInfo.value.timeDuration!,
+                        )
                       : DateTime.now().add(Duration(days: 1)),
                   textStyle: TextStyle(
                     color: Colors.blue,
@@ -116,14 +130,14 @@ Widget withdrawContainer(WithdrawController controller) {
                   onEnd: () async {
                     Get.back();
                   },
-                )
+                ),
               ],
             ),
-          SizedBox(
-            height: 10.h,
-          ),
-          textNote(controller)
-        ])),
+          SizedBox(height: 10.h),
+          textNote(controller),
+        ],
+      ),
+    ),
   );
 }
 
@@ -136,8 +150,9 @@ Widget withdrawAddress(WithdrawController controller) {
         readOnly: true,
         hintText: AppStrings.hintEnterWalletAddress,
         inputTextHeader: "Withdraw Address",
-        inputTextStyle: StyleUtility.inputTextStyle
-            .copyWith(fontSize: TextSizeUtility.textSize10.sp),
+        inputTextStyle: StyleUtility.inputTextStyle.copyWith(
+          fontSize: TextSizeUtility.textSize10.sp,
+        ),
         maxLine: 2,
       ),
       sizedboxheight(5),
@@ -152,15 +167,17 @@ Widget amountField(WithdrawController controller) {
         mainAxisAlignment: MainAxisAlignment.spaceBetween,
         children: [
           Text(
-            "Amount",
+            CommonMethod.deviceTypeIsIos() ? AppStrings.coinName : "Amount",
             style: StyleUtility.soraRegularWhiteTextStyle.copyWith(
-                fontSize: TextSizeUtility.textSize16.sp,
-                fontWeight: FontWeight.w400),
+              fontSize: TextSizeUtility.textSize16.sp,
+              fontWeight: FontWeight.w400,
+            ),
           ),
           Text(
-            "Balance: ${controller.balanceAvaliable.value} MNT",
-            style: StyleUtility.ts14white400Soro
-                .copyWith(color: ColorUtility.colorE8E8E8),
+            "Balance: ${controller.balanceAvaliable.value} ${AppStrings.coinName}",
+            style: StyleUtility.ts14white400Soro.copyWith(
+              color: ColorUtility.colorE8E8E8,
+            ),
           ),
         ],
       ),
@@ -184,16 +201,22 @@ Widget amountField(WithdrawController controller) {
                 keyboardType: TextInputType.numberWithOptions(decimal: true),
                 inputFormatters: [
                   FilteringTextInputFormatter.allow(
-                      RegExp(r'^(\d+)?\.?\d{0,2}'))
+                    RegExp(r'^(\d+)?\.?\d{0,2}'),
+                  ),
                 ],
                 decoration: InputDecoration(
                   floatingLabelBehavior: FloatingLabelBehavior.never,
-                  contentPadding:
-                      EdgeInsets.only(left: 10.w, top: 2.h, right: 10.w),
+                  contentPadding: EdgeInsets.only(
+                    left: 10.w,
+                    top: 2.h,
+                    right: 10.w,
+                  ),
                   filled: true,
                   fillColor: Colors.transparent,
                   hintStyle: StyleUtility.hintTextStyle,
-                  hintText: AppStrings.hintEnterAmount,
+                  hintText: CommonMethod.deviceTypeIsIos()
+                      ? "Enter ${AppStrings.coinName}"
+                      : "Enter Amount",
                   labelStyle: StyleUtility.hintTextStyle,
                   suffixIcon: InkWell(
                     onTap: () {
@@ -202,9 +225,20 @@ Widget amountField(WithdrawController controller) {
                         controller.amountcontroller.clear();
                         return;
                       } else if (apiPeramDouble(
-                              controller.balanceAvaliable.value) >=
-                          1500) {
-                        controller.amountcontroller.text = "1500";
+                            controller.balanceAvaliable.value,
+                          ) >=
+                          apiPeramInt(
+                            controller
+                                .withdrawalInfo
+                                .value
+                                .maxWithdrawalLimit,
+                          )) {
+                        controller.amountcontroller.text = "${apiPeramInt(
+                          controller
+                              .withdrawalInfo
+                              .value
+                              .maxWithdrawalLimit,
+                        )}";
                       } else {
                         controller.amountcontroller.text =
                             controller.balanceAvaliable.value;
@@ -224,46 +258,50 @@ Widget amountField(WithdrawController controller) {
                       ),
                       child: Text(
                         "Max",
-                        style: StyleUtility.ts14white400Soro
-                            .copyWith(color: ColorUtility.color0D0D0E),
+                        style: StyleUtility.ts14white400Soro.copyWith(
+                          color: ColorUtility.color0D0D0E,
+                        ),
                       ),
                     ),
                   ),
                   border: OutlineInputBorder(
                     borderRadius: BorderRadius.circular(4.r),
                     borderSide: BorderSide(
-                        color: ColorUtility.colorFBF8FF.withValues(alpha: 0.30),
-                        width: 1),
+                      color: ColorUtility.colorFBF8FF.withValues(alpha: 0.30),
+                      width: 1,
+                    ),
                   ),
                   disabledBorder: OutlineInputBorder(
                     borderRadius: BorderRadius.circular(10.r),
                     borderSide: BorderSide(
-                        color: ColorUtility.colorFBF8FF.withValues(alpha: 0.30),
-                        width: 1),
+                      color: ColorUtility.colorFBF8FF.withValues(alpha: 0.30),
+                      width: 1,
+                    ),
                   ),
                   enabledBorder: OutlineInputBorder(
                     borderRadius: BorderRadius.circular(4.r),
                     borderSide: BorderSide(
-                        color: ColorUtility.colorFBF8FF.withValues(alpha: 0.30),
-                        width: 1),
+                      color: ColorUtility.colorFBF8FF.withValues(alpha: 0.30),
+                      width: 1,
+                    ),
                   ),
                   focusedBorder: OutlineInputBorder(
                     borderRadius: BorderRadius.circular(4.r),
                     borderSide: BorderSide(
-                        color: ColorUtility.colorFBF8FF.withValues(alpha: 0.30),
-                        width: 1),
+                      color: ColorUtility.colorFBF8FF.withValues(alpha: 0.30),
+                      width: 1,
+                    ),
                   ),
                   focusedErrorBorder: OutlineInputBorder(
                     borderRadius: BorderRadius.circular(4.r),
                     borderSide: BorderSide(
-                        color: ColorUtility.colorFBF8FF.withValues(alpha: 0.30),
-                        width: 1),
+                      color: ColorUtility.colorFBF8FF.withValues(alpha: 0.30),
+                      width: 1,
+                    ),
                   ),
                   errorBorder: OutlineInputBorder(
                     borderRadius: BorderRadius.circular(4.r),
-                    borderSide: BorderSide(
-                      color: ColorUtility.color999999,
-                    ),
+                    borderSide: BorderSide(color: ColorUtility.color999999),
                   ),
                   focusColor: Colors.white,
                 ),
@@ -281,27 +319,31 @@ Widget text(text) {
     alignment: Alignment.centerLeft,
     child: Text(
       text,
-      style: StyleUtility.ts14white400Soro
-          .copyWith(color: ColorUtility.color999999),
+      style: StyleUtility.ts14white400Soro.copyWith(
+        color: ColorUtility.color999999,
+      ),
     ),
   );
 }
 
 Widget withdrawBtn(WithdrawController controller) {
-  return Obx(() => CustomButton(
-        onTap: () {
-          if (controller.withdrawalInfo.value.showTimer == false &&
-              controller.withdrawalInfo.value.isWithdrawAllow == true) {
-            controller.withdrawBtnClick();
-          }
-        },
-        isLoading: controller.isWithdrawLoading.value,
-        buttonText: AppStrings.buttonWithdraw,
-        buttonType: controller.withdrawalInfo.value.showTimer == true ||
-                controller.withdrawalInfo.value.isWithdrawAllow == false
-            ? ButtonType.disableType
-            : null,
-      ));
+  return Obx(
+    () => CustomButton(
+      onTap: () {
+        if (controller.withdrawalInfo.value.showTimer == false &&
+            controller.withdrawalInfo.value.isWithdrawAllow == true) {
+          controller.withdrawBtnClick();
+        }
+      },
+      isLoading: controller.isWithdrawLoading.value,
+      buttonText: AppStrings.buttonWithdraw,
+      buttonType:
+          controller.withdrawalInfo.value.showTimer == true ||
+              controller.withdrawalInfo.value.isWithdrawAllow == false
+          ? ButtonType.disableType
+          : null,
+    ),
+  );
 }
 
 Widget textNote(WithdrawController controller) {

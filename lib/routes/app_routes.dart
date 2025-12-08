@@ -4,6 +4,7 @@ import 'package:step_app/bindings/bmi_bmr_detail_bindings.dart';
 import 'package:step_app/bindings/bottom_nav_bar_binding.dart';
 import 'package:step_app/bindings/business_expiry_bindings.dart';
 import 'package:step_app/bindings/chat_bindings.dart';
+import 'package:step_app/bindings/credit_history_bindings.dart';
 import 'package:step_app/bindings/life_style_goal_bindings.dart';
 import 'package:step_app/bindings/forgot_password_binding.dart';
 import 'package:step_app/bindings/edit_profile_binding.dart';
@@ -11,17 +12,18 @@ import 'package:step_app/bindings/faq_binding.dart';
 import 'package:step_app/bindings/forecast_bindings.dart';
 import 'package:step_app/bindings/health_profile_bindings.dart';
 import 'package:step_app/bindings/login_binding.dart';
-import 'package:step_app/bindings/loyalty_program_detail_binding.dart';
 import 'package:step_app/bindings/community_reward_binding.dart';
+import 'package:step_app/bindings/migrate_binding.dart';
+import 'package:step_app/bindings/migration_history_binding.dart';
 import 'package:step_app/bindings/nft_box_history_bindings.dart';
 import 'package:step_app/bindings/nft_box_detail_bindings.dart';
 import 'package:step_app/bindings/phone_verification_bindings.dart';
 import 'package:step_app/bindings/profile_info_country_bindings.dart';
 import 'package:step_app/bindings/referral_system_bindings.dart';
 import 'package:step_app/bindings/reminder_bindings.dart';
-import 'package:step_app/bindings/rewarl_level_binding.dart';
 import 'package:step_app/bindings/select_country_binding.dart';
 import 'package:step_app/bindings/drawer_menu_bindings.dart';
+import 'package:step_app/bindings/send_coin_binding.dart';
 import 'package:step_app/bindings/signup_binding.dart';
 import 'package:step_app/bindings/splash_binding.dart';
 import 'package:step_app/bindings/step_reward_history_bindings.dart';
@@ -64,8 +66,6 @@ import 'package:step_app/screens/drawer_menu/edit_profile/phone_otp_enter/phone_
 import 'package:step_app/screens/drawer_menu/faq/faq_screen.dart';
 import 'package:step_app/screens/bottomNavigation/forecast/forecast_screen.dart';
 import 'package:step_app/screens/drawer_menu/referralSystem/referral_system_screen.dart';
-import 'package:step_app/screens/drawer_menu/reward%20level/loyalty_program_detail/loyalty_program_detail_screen.dart';
-import 'package:step_app/screens/drawer_menu/reward%20level/reward_level_screen.dart';
 import 'package:step_app/screens/drawer_menu/drawer_menu_screen/drawer_menu_screen.dart';
 import 'package:step_app/screens/auth/splash/splash_screen.dart';
 import 'package:step_app/routes/route_name.dart';
@@ -73,6 +73,11 @@ import 'package:step_app/screens/drawer_menu/ticket_raise/chat/chat_screen.dart'
 import 'package:step_app/screens/drawer_menu/ticket_raise/ticket_raise_screen.dart';
 import 'package:step_app/screens/drawer_menu/staking/staking_screen.dart';
 import 'package:step_app/screens/drawer_menu/ticket_raise/video_viewer_screen.dart';
+import 'package:step_app/screens/drawer_menu/wallet/credit/credit_history_screen.dart';
+import 'package:step_app/screens/drawer_menu/wallet/migrate/migrate_screen.dart';
+import 'package:step_app/screens/drawer_menu/wallet/migrate_history/migration_history_screen.dart';
+import 'package:step_app/screens/drawer_menu/wallet/screens/send_coin/emailVerify/credit_otp_verify_screen.dart';
+import 'package:step_app/screens/drawer_menu/wallet/screens/send_coin/send_coin_screen.dart';
 import 'package:step_app/screens/drawer_menu/wallet/screens/transfer/transfer_screen.dart';
 import 'package:step_app/screens/drawer_menu/wallet/vesting_transfer_amount/vesting_amount_transfer_screen.dart';
 import 'package:step_app/screens/drawer_menu/withdraw/withdraw_screen.dart';
@@ -198,22 +203,6 @@ class Routes {
     ),
 
     GetPage(
-      name: RouteName.rewardLevelShow,
-      page: () => RewardLevelScreen(),
-      popGesture: true,
-      binding: RewardLevelBindings(),
-      showCupertinoParallax: true,
-    ),
-
-    GetPage(
-      name: RouteName.loyaltyProgramDetailScreen,
-      page: () => LoyaltyProgramDetailScreen(),
-      popGesture: true,
-      binding: LoyaltyProgramDetailBinding(),
-      showCupertinoParallax: true,
-    ),
-
-    GetPage(
       name: RouteName.howItWorkScreen,
       page: () => WebViewScreen(),
       popGesture: true,
@@ -228,6 +217,31 @@ class Routes {
       binding: WithdrawBindings(),
       showCupertinoParallax: true,
     ),
+
+    GetPage(
+      name: RouteName.sendCoinScreen,
+      page: () => SendCoinScreen(),
+      popGesture: true,
+      binding: SendCoinBinding(),
+      showCupertinoParallax: true,
+    ),
+
+    GetPage(
+      name: RouteName.creditOtpVerifyScreen,
+      page: () => CreditOtpVerifyScreen(),
+      popGesture: true,
+      binding: CreditOtpVerifyBinding(),
+      showCupertinoParallax: true,
+    ),
+
+    GetPage(
+      name: RouteName.migrateScreen,
+      page: () => MigrateScreen(),
+      popGesture: true,
+      binding: MigrateBindings(),
+      showCupertinoParallax: true,
+    ),
+
     GetPage(
       name: RouteName.referralSystemScreen,
       page: () => ReferralSystemScreen(),
@@ -257,13 +271,13 @@ class Routes {
       binding: StepRewardHistoryBindings(),
       showCupertinoParallax: true,
     ),
-    GetPage(
-      name: RouteName.faqScreen,
-      page: () => FaqScreen(),
-      popGesture: true,
-      binding: FaqBinding(),
-      showCupertinoParallax: true,
-    ),
+    // GetPage(
+    //   name: RouteName.faqScreen,
+    //   page: () => FaqScreen(),
+    //   popGesture: true,
+    //   binding: FaqBinding(),
+    //   showCupertinoParallax: true,
+    // ),
     GetPage(
       name: RouteName.subscription,
       page: () => SubscriptionPage(),
@@ -422,6 +436,13 @@ class Routes {
     ),
 
     GetPage(
+      name: RouteName.migrationHistoryScreen,
+      page: () => MigrationHistoryScreen(),
+      popGesture: true,
+      binding: MigrationHistoryBindings(),
+    ),
+
+    GetPage(
       name: RouteName.nftboxDetailScreen,
       page: () => NftBoxDetailScreen(),
       popGesture: true,
@@ -506,6 +527,12 @@ class Routes {
       popGesture: true,
       binding: ProfileInfoCountryBindings(),
     ),
+    GetPage(
+      name: RouteName.creditHistoryScreen,
+      page: () => CreditHistoryScreen(),
+      popGesture: true,
+      binding: CreditHistoryBindings(),
+    ),
   ];
 
   static Future<void> splashScreen() async {
@@ -533,17 +560,6 @@ class Routes {
 
   static Future<void> howItWorkScreen() async {
     return await Get.toNamed(RouteName.howItWorkScreen);
-  }
-
-  static Future<void> rewardLevelShow() async {
-    return await Get.toNamed(RouteName.rewardLevelShow);
-  }
-
-  static Future<void> loyaltyProgramDetailScreen(String date) async {
-    return await Get.toNamed(
-      RouteName.loyaltyProgramDetailScreen,
-      arguments: {"date": date},
-    );
   }
 
   static Future<void> referralSystemScreen() async {
@@ -594,12 +610,25 @@ class Routes {
     return await Get.toNamed(RouteName.leaderBoardScreen);
   }
 
-  static Future<void> faqScreen() async {
-    return await Get.toNamed(RouteName.faqScreen);
-  }
+  // static Future<void> faqScreen() async {
+  //   return await Get.toNamed(RouteName.faqScreen);
+  // }
 
   static Future<void> withdrawScreen(WalletWithdrawalType type) async {
     return await Get.toNamed(RouteName.withdrawScreen, arguments: type);
+  }
+
+  static Future<void> sendCoinScreen(SendType type) async {
+    return await Get.toNamed(RouteName.sendCoinScreen, arguments: type);
+  }
+
+  static Future<bool> creditOtpVerifyScreen(SendType type) async {
+    final result =    await Get.toNamed(RouteName.creditOtpVerifyScreen, arguments: type);
+    return result ?? false;
+  }
+
+  static Future<void> migrateScreen(WalletMigrateType type) async {
+    return await Get.toNamed(RouteName.migrateScreen, arguments: type);
   }
 
   static Future<void> stepRewardHistory() async {
@@ -746,8 +775,15 @@ class Routes {
     return await Get.toNamed(RouteName.stakingScreen);
   }
 
-  static Future<void> transferScreen() async {
-    return await Get.toNamed(RouteName.transferScreen);
+  static Future<void> transferScreen(TransferType transferType) async {
+    return await Get.toNamed(RouteName.transferScreen, arguments: transferType);
+  }
+
+  static Future<void> migrationHistoryScreen(int? id) async {
+    return await Get.toNamed(
+      RouteName.migrationHistoryScreen,
+      arguments: {"id": id},
+    );
   }
 
   static Future<void> nftboxDetailScreen(int amount) async {
@@ -815,6 +851,10 @@ class Routes {
   }
 
   static Future<void> profileInfoCountry() async {
-    return await Get.toNamed(RouteName.profileInfoCountry, );
+    return await Get.toNamed(RouteName.profileInfoCountry);
+  }
+
+  static Future<void> creditHistoryScreen() async {
+    return await Get.toNamed(RouteName.creditHistoryScreen);
   }
 }

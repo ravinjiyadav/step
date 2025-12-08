@@ -7,9 +7,6 @@ class RouteName {
   static const String bottomBarScreen = "/bottomBarScreen";
   static const String drawerMenuScreen = "/drawerMenuScreen";
   static const String howItWorkScreen = "/howItWorkScreen";
-  static const String rewardLevelShow = "/rewardLevelShow";
-  static const String loyaltyProgramDetailScreen =
-      "/loyaltyProgramDetailScreen";
   static const String referralSystemScreen = "/ReferralSystemScreen";
   static const String communityRewardScreen = "/communityRewardScreen";
   static const String editProfileScreen = "/editProfileScreen";
@@ -17,6 +14,10 @@ class RouteName {
   static const String leaderBoardScreen = "/leaderBoardScreen";
   static const String faqScreen = "/FaqScreen";
   static const String withdrawScreen = "/WithdrawScreen";
+  static const String sendCoinScreen = "/sendCoinScreen";
+  static const String creditOtpVerifyScreen = "/creditOtpVerifyScreen";
+  static const String migrateScreen = "/MigrateScreen";
+  static const String creditHistoryScreen = "/creditHistoryScreen";
   static const String claimRewardScreen = "/ClaimRewardScreen";
   static const String stepRewardHistory = "/StepRewardHistory";
   static const String subscription = "/Subscription";
@@ -75,6 +76,8 @@ class RouteName {
       "/vestingAmountTransferScreen";
   static const String stakingScreen = "/stakingScreen";
   static const String transferScreen = "/transferScreen";
+
+  static const String migrationHistoryScreen = "/migrationHistoryScreen";
 
   ////////Phase 3.0
   static const String nftboxDetailScreen = "/nftboxDetailScreen";

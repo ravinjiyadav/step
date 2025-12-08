@@ -24,39 +24,46 @@ class TicketRaiseScreen extends StatelessWidget {
         child: Scaffold(
             appBar: appbarOnlyTitleCenter("Help & Support",
                 isBackBtnShow: true, centerTitle: false),
-            body: Column(children: [
-              Expanded(
-                  child: Stack(children: [
-                Positioned(
-                  bottom: 0.0,
-                  child: SizedBox(
-                    height: 198.h,
-                    child: Image.asset(ImageUtility.commonFooterBgImg),
+            body: SafeArea(
+              child: Column(children: [
+                Expanded(
+
+                    child: Stack(children: [
+                  Positioned(
+                    bottom: 0.0,
+                    child: SizedBox(
+                      height: 198.h,
+                      child: Image.asset(ImageUtility.commonFooterBgImg),
+                    ),
                   ),
-                ),
-                Obx(() => Padding(
-                      padding: EdgeInsets.symmetric(horizontal: 16.h),
-                      child: Column(
-                        children: [
-                          sizedboxheight(16),
-                          tabbarCustomTicket(controller),
-                          sizedboxheight(24),
-                          Expanded(
-                            child: Stack(
-                              children: [
-                                controller.tabCurrentIndex.value == 0
-                                    ? generateTicketFormWidget(controller)
-                                    : ticketRaisedHistoryWidget(controller),
-                                controller.isLoading.value
-                                    ? circleProgressIndCustomDialogBehv()
-                                    : Container()
-                              ],
-                            ),
-                          )
-                        ],
-                      ),
-                    )),
-              ])),
-            ])));
+                  Obx(() => Padding(
+                        padding: EdgeInsets.symmetric(horizontal: 16.h),
+                        child: Column(
+                          children: [
+                            sizedboxheight(16),
+                            tabbarCustomTicket(controller),
+                            sizedboxheight(24),
+                            Expanded(
+                              child: Stack(
+                                children: [
+                                  controller.tabCurrentIndex.value == 0
+                                      ? generateTicketFormWidget(controller)
+                                      : ticketRaisedHistoryWidget(controller),
+                                  controller.isLoading.value
+                                      ? circleProgressIndCustomDialogBehv()
+                                      : Container()
+                                ],
+                              ),
+                            )
+                          ],
+                        ),
+                      )),
+                ])),
+
+
+
+
+              ]),
+            )));
   }
 }

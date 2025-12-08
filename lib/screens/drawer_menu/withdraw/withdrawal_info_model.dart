@@ -33,6 +33,7 @@ class Data {
   String? walletBalance;
   String? timeDuration;
   String? withdrawalLimitMsg;
+  int? maxWithdrawalLimit;
   bool? showTimer;
   String? note;
   int? isEmailVerify;
@@ -43,6 +44,7 @@ class Data {
       {this.walletBalance,
       this.timeDuration,
       this.withdrawalLimitMsg,
+      this.maxWithdrawalLimit,
       this.showTimer,
       this.note,
       this.isEmailVerify,
@@ -53,6 +55,7 @@ class Data {
     walletBalance = json['wallet_balance'];
     timeDuration = json['time_duration'];
     withdrawalLimitMsg = json['withdrawal_limit_msg'];
+    maxWithdrawalLimit = json['max_withdrawal_limit'];
     showTimer = json['show_timer'];
     note = json['note'];
     isEmailVerify = json['is_email_verify'];
@@ -65,6 +68,7 @@ class Data {
     data['wallet_balance'] = walletBalance;
     data['time_duration'] = timeDuration;
     data['withdrawal_limit_msg'] = withdrawalLimitMsg;
+    data['max_withdrawal_limit'] = maxWithdrawalLimit;
     data['show_timer'] = showTimer;
     data['note'] = note;
     data['is_email_verify'] = isEmailVerify;

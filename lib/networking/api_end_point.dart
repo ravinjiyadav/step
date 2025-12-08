@@ -18,11 +18,8 @@ class ApiEndPoint {
 
   // live
 
-  // static int androidAppVersion = 37; //2  aug 2025
-  // static int iosAppVersion = 37; // 2 Aug 2025
-
-  static int androidAppVersion = 38; // 8 sept 2025
-  static int iosAppVersion = 38; // 8 sept 2025
+  static int androidAppVersion = 42; // 4 dec
+  static int iosAppVersion = 42; // 4 dec
 
   // Date 9 sept 2024
   //   New data base url -
@@ -103,9 +100,24 @@ class ApiEndPoint {
   static const withdrawalWallethistory = "/withdrawalWallethistory";
   static const vestingWalletHistory = "/vestingWalletHistory";
   static const withdrawWalletInfo = "/withdrawWalletInfo/";
-  static const stepWithdrawRequest = "/stepWithdrawRequest";
-  static const referralWithdrawRequest = "/referralWithdrawRequest";
+  static const stepcoinWithdrawRequest = "/stepcoinWithdrawRequest";
+  static const businesscoinWithdrawRequest = "/businesscoinWithdrawRequest";
+  static const nftCoinWithdrawRequest = "/nftcoinWithdrawRequest";
   static const vestingWalletReleaseHistory = "/vestingWalletReleaseHistory";
+
+  static const migrationListById = "/v3/migrationListById";
+  static const getMigrationInfo = "/v3/getMigrationInfo";
+  static const migrateWallet = "/v3/migrateWallet";
+  static const claimMigrationAmount = "/v3/claimMigrationAmount";
+  static const cancelWithdrawalRequest = "/v3/cancelWithdrawalRequest";
+
+  //send  coin
+
+  static const transferCreditInfo = "/v3/transferCreditInfo/";
+  static const transferRequest = "/v3/transferRequest";
+  static const transferCreditHistory = "/v3/transferCreditHistory";
+  static const sendCreditTransferEmailOtp = "/v3/sendCreditTransferEmailOtp";
+  static const verifyCreditTransfer = "/v3/verifyCreditTransfer";
 
   //Staking Module
   static const staking = "/staking";
@@ -144,8 +156,4 @@ class ApiEndPoint {
 
   ////////////Health Metrix BMI BMR  Api
   static const calculateHealthMetrixApi = "/v3/calculateMetrics";
-
-
-
-
 }

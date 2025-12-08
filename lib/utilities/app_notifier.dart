@@ -51,4 +51,5 @@ class AppNotifier {
       _isSessionExpired = false;
     });
   }
+
 }

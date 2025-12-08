@@ -3,6 +3,7 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get_state_manager/src/rx_flutter/rx_obx_widget.dart';
 import 'package:step_app/screens/drawer_menu/wallet/screens/transfer/transfer_controller.dart';
 import 'package:step_app/utilities/color_utility.dart';
+import 'package:step_app/utilities/common_method.dart';
 import 'package:step_app/utilities/const_funtions.dart';
 import 'package:step_app/utilities/style_utility.dart';
 import 'package:step_app/utilities/text_size_utility.dart';
@@ -33,16 +34,17 @@ class BusinessTransferListView extends StatelessWidget {
             width: getWidth(),
             padding: EdgeInsets.all(8.sp),
             decoration: BoxDecoration(
-                border: Border(
-              bottom: BorderSide(
-                color: ColorUtility.color999999.withValues(alpha: 0.25),
-                width: 1.0,
+              border: Border(
+                bottom: BorderSide(
+                  color: ColorUtility.color999999.withValues(alpha: 0.25),
+                  width: 1.0,
+                ),
+                top: BorderSide(
+                  color: ColorUtility.color999999.withValues(alpha: 0.25),
+                  width: 1.0,
+                ),
               ),
-              top: BorderSide(
-                color: ColorUtility.color999999.withValues(alpha: 0.25),
-                width: 1.0,
-              ),
-            )),
+            ),
             child: Text(
               "Transfer History",
               textAlign: TextAlign.center,
@@ -52,7 +54,8 @@ class BusinessTransferListView extends StatelessWidget {
           ListView.builder(
             shrinkWrap: true,
             physics: NeverScrollableScrollPhysics(),
-            itemCount: controller.walletHistoryList.length +
+            itemCount:
+                controller.walletHistoryList.length +
                 (controller.hasMore.value ? 1 : 0),
             itemBuilder: (context, index) {
               if (index == controller.walletHistoryList.length &&
@@ -67,16 +70,15 @@ class BusinessTransferListView extends StatelessWidget {
                 decoration: BoxDecoration(
                   color: ColorUtility.color050505,
                   border: Border.all(
-                      color: ColorUtility.color999999.withValues(alpha: 0.5)),
+                    color: ColorUtility.color999999.withValues(alpha: 0.5),
+                  ),
                   borderRadius: BorderRadius.circular(8.0),
                 ),
                 child: Column(
                   children: [
                     Container(
                       height: 24.h,
-                      padding: EdgeInsets.symmetric(
-                        horizontal: 10.w,
-                      ),
+                      padding: EdgeInsets.symmetric(horizontal: 10.w),
                       alignment: Alignment.center,
                       decoration: BoxDecoration(
                         color: ColorUtility.color5383D2.withValues(alpha: 0.20),
@@ -91,24 +93,27 @@ class BusinessTransferListView extends StatelessWidget {
                             "Type ",
                             style: StyleUtility.soraRegular999999TextStyle
                                 .copyWith(
-                                    fontSize: TextSizeUtility.textSize10.sp),
+                                  fontSize: TextSizeUtility.textSize10.sp,
+                                ),
                           ),
-                          SizedBox(
-                            width: 7.w,
-                          ),
+                          SizedBox(width: 7.w),
                           Text(
                             "Transfer",
                             style: StyleUtility.soraRegular2F3034TextStyle
                                 .copyWith(
-                                    color: ColorUtility.colorFBF8FF,
-                                    fontSize: TextSizeUtility.textSize10.sp),
-                          )
+                                  color: ColorUtility.colorFBF8FF,
+                                  fontSize: TextSizeUtility.textSize10.sp,
+                                ),
+                          ),
                         ],
                       ),
                     ),
                     Padding(
-                      padding:
-                          EdgeInsets.only(right: 8.w, bottom: 8.w, left: 8.w),
+                      padding: EdgeInsets.only(
+                        right: 8.w,
+                        bottom: 8.w,
+                        left: 8.w,
+                      ),
                       child: Row(
                         mainAxisAlignment: MainAxisAlignment.spaceBetween,
                         children: [
@@ -119,19 +124,17 @@ class BusinessTransferListView extends StatelessWidget {
                                 "Transfer Date",
                                 style: StyleUtility.soraRegular999999TextStyle
                                     .copyWith(
-                                        fontSize:
-                                            TextSizeUtility.textSize10.sp),
+                                      fontSize: TextSizeUtility.textSize10.sp,
+                                    ),
                               ),
-                              SizedBox(
-                                height: 2.h,
-                              ),
+                              SizedBox(height: 2.h),
                               Text(
                                 data.transferDate ?? "",
                                 style: StyleUtility.soraRegular2F3034TextStyle
                                     .copyWith(
-                                        color: ColorUtility.colorFBF8FF,
-                                        fontSize:
-                                            TextSizeUtility.textSize12.sp),
+                                      color: ColorUtility.colorFBF8FF,
+                                      fontSize: TextSizeUtility.textSize12.sp,
+                                    ),
                               ),
                             ],
                           ),
@@ -139,22 +142,24 @@ class BusinessTransferListView extends StatelessWidget {
                             crossAxisAlignment: CrossAxisAlignment.end,
                             children: [
                               Text(
-                                "Amount",
+                                CommonMethod.deviceTypeIsIos()
+                                    ? "MNT"
+                                    : "Amount",
                                 style: StyleUtility.soraRegular999999TextStyle
                                     .copyWith(
-                                        fontSize:
-                                            TextSizeUtility.textSize10.sp),
+                                      fontSize: TextSizeUtility.textSize10.sp,
+                                    ),
                               ),
-                              SizedBox(
-                                height: 7.h,
-                              ),
+                              SizedBox(height: 7.h),
                               Text(
-                                "${data.transferAmount} MNT",
+                                CommonMethod.deviceTypeIsIos()
+                                    ? "${data.transferAmount}"
+                                    : "${data.transferAmount} MNT",
                                 style: StyleUtility.soraRegular2F3034TextStyle
                                     .copyWith(
-                                        color: ColorUtility.colorFBF8FF,
-                                        fontSize:
-                                            TextSizeUtility.textSize12.sp),
+                                      color: ColorUtility.colorFBF8FF,
+                                      fontSize: TextSizeUtility.textSize12.sp,
+                                    ),
                               ),
                             ],
                           ),

@@ -9,7 +9,6 @@ import 'package:step_app/screens/bottomNavigation/dashboard/model/stop_walk_mode
 import 'package:step_app/screens/bottomNavigation/dashboard/model/verify_user_time_model.dart';
 import 'package:step_app/screens/drawer_menu/drawer_menu_screen/check_free_user_model.dart';
 import 'package:step_app/screens/drawer_menu/community_reward/business_expiry/business_model.dart';
-import 'package:step_app/screens/drawer_menu/reward%20level/loyalty_program_detail/loyalty_program_detail_model.dart';
 import 'package:step_app/user_controller/user_controller.dart';
 import 'package:step_app/utilities/enum.dart';
 import 'api_end_point.dart';
@@ -291,11 +290,6 @@ class ApiService {
     return await getRequest(path);
   }
 
-  static Future<Map> showsteplevelreward() async {
-    const String path = "/showsteplevelreward";
-    return await getRequest(path);
-  }
-
   static Future<Map> referralHistory() async {
     const String path = "/showreferralORmatchingbonushistory?type=1";
     return await getRequest(path);
@@ -447,15 +441,6 @@ class ApiService {
     return await postRequest(path, perms: jsonEncode(data));
   }
 
-  static Future<LoyaltyProgramDetailModel> getLoyaltyBonusDetails({
-    Map<String, dynamic>? perms,
-  }) {
-    String path = "/getLoyaltyBonusDetails";
-    return postRequest(
-      path,
-      perms: perms,
-    ).then((value) => LoyaltyProgramDetailModel.fromJson(value));
-  }
 
   ////////////////////////
 

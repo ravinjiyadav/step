@@ -26,6 +26,8 @@ class AppStrings {
   static const String buttonAgreeSave = 'Agree & Save';
   static const String buttonDownloadNow = 'Download Now';
   static const String buttonWithdraw = "Withdraw";
+  static const String buttonSend = "Send";
+  static const String buttonMigrate = "Migrate";
   static const String buttonTransfer = "Transfer";
   static const String buttonVerify = 'Verify';
   static const String buttonUpdateNow = 'Update Now';
@@ -93,4 +95,8 @@ class AppStrings {
       "File Size must be less than 5 MB";
   static const String toastPleaseTryAgain = "Please Try Again!";
   static const String toastPleaseCheckTermsConditions = "Please check terms & conditions";
+
+  static const String coinName = "ANANT";
+  // static const String usdt = "USDT";
+
 }

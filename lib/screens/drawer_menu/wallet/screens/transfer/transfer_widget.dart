@@ -2,8 +2,8 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:step_app/screens/drawer_menu/wallet/screens/transfer/transfer_controller.dart';
-import 'package:step_app/utilities/app_strings.dart';
 import 'package:step_app/utilities/color_utility.dart';
+import 'package:step_app/utilities/common_method.dart';
 import 'package:step_app/utilities/const_funtions.dart';
 import 'package:step_app/utilities/style_utility.dart';
 import 'package:step_app/utilities/text_size_utility.dart';
@@ -16,13 +16,13 @@ Widget amountTransferField(TransferController controller) {
         mainAxisAlignment: MainAxisAlignment.spaceBetween,
         children: [
           Text(
-            "Amount",
+            CommonMethod.deviceTypeIsIos() ? controller.coinName : "Amount",
             style: StyleUtility.soraRegularWhiteTextStyle.copyWith(
                 fontSize: TextSizeUtility.textSize16.sp,
                 fontWeight: FontWeight.w400),
           ),
           Text(
-            "Balance: ${controller.businessWalletDetail.value.businessWalletBalance ?? 0} MNT",
+            "Balance: ${controller.balance ?? 0} ${controller.coinName}",
             style: StyleUtility.ts14white400Soro
                 .copyWith(color: ColorUtility.colorE8E8E8),
           ),
@@ -52,7 +52,9 @@ Widget amountTransferField(TransferController controller) {
                   filled: true,
                   fillColor: Colors.transparent,
                   hintStyle: StyleUtility.hintTextStyle,
-                  hintText: AppStrings.hintEnterAmount,
+                  hintText: CommonMethod.deviceTypeIsIos()
+                      ? "Enter ${controller.coinName}"
+                      : "Enter Amount",
                   labelStyle: StyleUtility.hintTextStyle,
                   suffixIcon: InkWell(
                     onTap: () {

@@ -1,0 +1,116 @@
+import 'package:flutter/cupertino.dart';
+import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:step_app/utilities/common_method.dart';
+import 'package:step_app/utilities/style_utility.dart';
+import 'package:step_app/utilities/text_size_utility.dart';
+import 'package:step_app/widgets/textfield/validations_field.dart';
+
+import '../../../../../networking/uitil_function.dart';
+import '../../../../../utilities/app_strings.dart';
+import '../../../../../utilities/color_utility.dart';
+import '../migrate_controller.dart';
+
+class AmountInputField extends StatelessWidget {
+  final MigrateController controller;
+
+  const AmountInputField({super.key, required this.controller});
+
+  @override
+  Widget build(BuildContext context) {
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Row(
+          mainAxisAlignment: MainAxisAlignment.spaceBetween,
+          children: [
+            Text(
+              CommonMethod.deviceTypeIsIos() ? "MNT" : "Amount",
+              style: StyleUtility.soraRegularWhiteTextStyle.copyWith(
+                fontSize: TextSizeUtility.textSize16.sp,
+                fontWeight: FontWeight.w400,
+              ),
+            ),
+            Text(
+              "Balance: ${controller.amountController.text} MNT",
+              style: StyleUtility.ts14white400Soro.copyWith(
+                color: ColorUtility.colorE8E8E8,
+              ),
+            ),
+          ],
+        ),
+
+        SizedBox(height: 5.h),
+        Container(
+          alignment: Alignment.center,
+          child: TextFormField(
+            controller: controller.amountController,
+            textAlign: TextAlign.start,
+            maxLines: 1,
+            style: StyleUtility.inputTextStyle,
+            textAlignVertical: TextAlignVertical.center,
+            readOnly: true,
+            validator: validateWithdrawAmountrequired,
+            enableInteractiveSelection: false,
+            // 👈 disable copy/paste menu
+            decoration: InputDecoration(
+              floatingLabelBehavior: FloatingLabelBehavior.never,
+              contentPadding: EdgeInsets.only(
+                left: 10.w,
+                top: 2.h,
+                right: 10.w,
+              ),
+              filled: true,
+              fillColor: Colors.transparent,
+              hintStyle: StyleUtility.hintTextStyle,
+              hintText: CommonMethod.deviceTypeIsIos()? "Enter MNT" : "Enter Amount",
+              labelStyle: StyleUtility.hintTextStyle,
+
+              border: OutlineInputBorder(
+                borderRadius: BorderRadius.circular(4.r),
+                borderSide: BorderSide(
+                  color: ColorUtility.colorFBF8FF.withValues(alpha: 0.30),
+                  width: 1,
+                ),
+              ),
+              disabledBorder: OutlineInputBorder(
+                borderRadius: BorderRadius.circular(10.r),
+                borderSide: BorderSide(
+                  color: ColorUtility.colorFBF8FF.withValues(alpha: 0.30),
+                  width: 1,
+                ),
+              ),
+              enabledBorder: OutlineInputBorder(
+                borderRadius: BorderRadius.circular(4.r),
+                borderSide: BorderSide(
+                  color: ColorUtility.colorFBF8FF.withValues(alpha: 0.30),
+                  width: 1,
+                ),
+              ),
+              focusedBorder: OutlineInputBorder(
+                borderRadius: BorderRadius.circular(4.r),
+                borderSide: BorderSide(
+                  color: ColorUtility.colorFBF8FF.withValues(alpha: 0.30),
+                  width: 1,
+                ),
+              ),
+              focusedErrorBorder: OutlineInputBorder(
+                borderRadius: BorderRadius.circular(4.r),
+                borderSide: BorderSide(
+                  color: ColorUtility.colorFBF8FF.withValues(alpha: 0.30),
+                  width: 1,
+                ),
+              ),
+              errorBorder: OutlineInputBorder(
+                borderRadius: BorderRadius.circular(4.r),
+                borderSide: BorderSide(color: ColorUtility.color999999),
+              ),
+              focusColor: Colors.white,
+            ),
+          ),
+        ),
+      ],
+    );
+  }
+}

@@ -27,11 +27,11 @@ class WithdrawScreen extends StatelessWidget {
               child: Obx(() => controller.isLoading.value
                   ? circleProgressIndCustom()
                   : SingleChildScrollView(
-                      child: Padding(
-                          padding: EdgeInsets.symmetric(horizontal: 16.w),
-                          child: Container(
-                              margin: EdgeInsets.only(top: 24.h),
-                              child: withdrawContainer(controller))))))),
+                  child: Padding(
+                      padding: EdgeInsets.symmetric(horizontal: 16.w),
+                      child: Container(
+                          margin: EdgeInsets.only(top: 24.h),
+                          child: withdrawContainer(controller))))))),
     );
   }
 }
