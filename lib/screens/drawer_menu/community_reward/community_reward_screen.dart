@@ -126,6 +126,14 @@ class _CommunityRewardScreenState extends State<CommunityRewardScreen> {
                         children: [
                           Obx(
                             () => communityRewardCommonContainerlist(
+                              "Rank Rating :",
+                              controller.rankRating.value.toString(),
+                            ),
+                          ),
+                          SizedBox(height: 10.h),
+
+                          Obx(
+                                () => communityRewardCommonContainerlist(
                               "Team Size :",
                               controller.teamSize.value.toString(),
                             ),

@@ -2,7 +2,7 @@ enum Environment { dev, live }
 
 class ApiConfig {
   static const Environment currentEnvironment =
-      Environment.dev; // Change to 'live' for production
+      Environment.live; // Change to 'live' for production
 
   // -------========------------- Start SERVER-1 ----For Testing New docker Dev urls ------------------ API URL
 
@@ -27,8 +27,8 @@ class ApiConfig {
 
 //  -------========------------- Start SERVER-2 ----For Publish  Live Urls------------------ New docker ------------------ API URL
 //
- // static final String _baseURL1Live = "https://stepapp.stepmint.in/stepApi/user";
-  static final String _baseURL1Live = "https://stepapptemp.stepmint.in/stepApi/user";
+ // static final String _baseURL1Live = "https://stepapp.stepmint.in/stepApi/user";  // App runner
+  static final String _baseURL1Live = "https://stepapptemp.stepmint.in/stepApi/user"; //Ec2
 
   static final String _referralLinkBaseUrlLive =
       "https://www.stepmint.io/signup/";

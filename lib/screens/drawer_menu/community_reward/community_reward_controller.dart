@@ -10,6 +10,7 @@ class CommunityRewardController extends GetxController {
   RxString totalMatchingEarning = "".obs;
   RxString businessValidity = "".obs;
   RxString userRank = "".obs;
+  RxString rankRating = "".obs;
   RxBool isFreeSignup = true.obs;
   RxString communityMessage = "".obs;
   // RxnNum teamIncome = RxnNum(0);
@@ -72,6 +73,7 @@ class CommunityRewardController extends GetxController {
       communityMessage.value = res["data"]["statistics"]["community_message"] ?? "";
       businessValidity.value = res["data"]["statistics"]["business_validity"] ?? "";
       userRank.value = res["data"]["statistics"]["user_rank"] ?? "";
+      rankRating.value = res["data"]["statistics"]["rank_rating"] ?? "";
       teamIncome.value = res["data"]["statistics"]["totalmatchingearning"] ?? '0';
       isFreeSignup.value = res["data"]["statistics"]["free_signup"] ?? true;
       final List data = res["data"]["history"] ?? [];
