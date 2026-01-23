@@ -68,7 +68,7 @@ class FireBaseMessage {
         // Get.offAllNamed(
         //   RouteName.notificationListScreen,
         //   arguments: {'id': id},
-        // );
+        // );pod setup
 
         Get.offAllNamed(
           RouteName.reminderInnerScreen,
