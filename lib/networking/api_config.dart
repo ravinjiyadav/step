@@ -10,7 +10,7 @@ class ApiConfig {
   //     "https://stepsmints.espsofttechnologies.com/stepApi/user"; // server ec2
 
   static final String _baseURL1Dev =
-      "https://stepapp.stepmint.ai/stepApi/user/"; // server ec2
+      "https://stepapp.stepmint.ai/stepApi/user"; // server ec2
 
   // static final String _baseURL1Dev =
   //     "https://wciz2akeay.us-east-1.awsapprunner.com/stepApi/user"; // Staging server
