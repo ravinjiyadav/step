@@ -72,8 +72,13 @@ class ApiEndPoint {
 
   static String deleteUserBaseUrl = "$webBaseUrl/deleteAccount.html?data=";
 
+  // static String imageBaseURLProfilePic =
+  //     'https://stepmintbucket.s3.ap-south-1.amazonaws.com/';
+
   static String imageBaseURLProfilePic =
-      'https://stepmintbucket.s3.ap-south-1.amazonaws.com/';
+      'https://storage.googleapis.com/stepmintbucket/';
+
+
 
   static String imageBaseURLNft = '${imageBaseURLProfilePic}nft/';
 
