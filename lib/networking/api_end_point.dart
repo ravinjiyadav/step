@@ -21,8 +21,8 @@ class ApiEndPoint {
   // static int androidAppVersion = 42; // 4 dec
   // static int iosAppVersion = 42; // 4 dec
 
-  static int androidAppVersion = 43;
-  static int iosAppVersion = 43;
+  static int androidAppVersion = 44;  // 5 feb
+  static int iosAppVersion = 44;  // 5 feb
 
 
 
