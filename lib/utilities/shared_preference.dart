@@ -102,4 +102,5 @@ class Preference {
   clearSharedPreference() {
     _pref?.clear();
   }
+
 }
