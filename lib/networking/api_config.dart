@@ -6,8 +6,12 @@ class ApiConfig {
 
   // -------========------------- Start SERVER-1 ----For Testing New docker Dev urls ------------------ API URL
 
+  // static final String _baseURL1Dev =
+  //     "https://stepsmints.espsofttechnologies.com/stepApi/user"; // server ec2
+
   static final String _baseURL1Dev =
-      "https://stepsmints.espsofttechnologies.com/stepApi/user"; // server ec2
+      "https://stepapp.stepmint.ai/stepApi/user"; // server ec2
+
   // static final String _baseURL1Dev =
   //     "https://wciz2akeay.us-east-1.awsapprunner.com/stepApi/user"; // Staging server
 
@@ -22,8 +26,13 @@ class ApiConfig {
 
   // static final String _metamaskDAppBaseUrlDev = "https://metamask.app.link/dapp/stepsmints.espsofttechnologies.com/stepmint";
 
+  // static final String _metamaskDAppBaseUrlDev =
+  //     "$metaMaskDAppUrl/stepsmints.espsofttechnologies.com";
+
   static final String _metamaskDAppBaseUrlDev =
-      "$metaMaskDAppUrl/stepsmints.espsofttechnologies.com";
+      "$metaMaskDAppUrl/stepmint.ai";  // new server shift dev url
+
+
 
 //  -------========------------- Start SERVER-2 ----For Publish  Live Urls------------------ New docker ------------------ API URL
 //

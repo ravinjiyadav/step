@@ -21,8 +21,8 @@ class ApiEndPoint {
   // static int androidAppVersion = 42; // 4 dec
   // static int iosAppVersion = 42; // 4 dec
 
-  static int androidAppVersion = 43;
-  static int iosAppVersion = 43;
+  static int androidAppVersion = 44;  // 5 feb
+  static int iosAppVersion = 44;  // 5 feb
 
 
 
@@ -72,8 +72,13 @@ class ApiEndPoint {
 
   static String deleteUserBaseUrl = "$webBaseUrl/deleteAccount.html?data=";
 
+  // static String imageBaseURLProfilePic =
+  //     'https://stepmintbucket.s3.ap-south-1.amazonaws.com/';
+
   static String imageBaseURLProfilePic =
-      'https://stepmintbucket.s3.ap-south-1.amazonaws.com/';
+      'https://storage.googleapis.com/stepmintbucket/';
+
+
 
   static String imageBaseURLNft = '${imageBaseURLProfilePic}nft/';
 
