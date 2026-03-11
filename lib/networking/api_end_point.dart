@@ -21,8 +21,11 @@ class ApiEndPoint {
   // static int androidAppVersion = 42; // 4 dec
   // static int iosAppVersion = 42; // 4 dec
 
-  static int androidAppVersion = 44;  // 5 feb
-  static int iosAppVersion = 44;  // 5 feb
+  // static int androidAppVersion = 44;  // 5 feb
+  // static int iosAppVersion = 44;  // 5 feb
+
+  static int androidAppVersion = 45;  // 11 march
+  static int iosAppVersion = 45;  // 11 march
 
 
 
@@ -38,7 +41,6 @@ class ApiEndPoint {
   static String metamaskDAppBaseUrl = ApiConfig.metamaskDAppBaseUrl;
 
   //------------------ Base Url End
-
   // static Dio? getDioInstance() {
   //   try {
   //     if (_dio == null) {
