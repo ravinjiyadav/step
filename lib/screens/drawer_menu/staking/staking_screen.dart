@@ -35,7 +35,7 @@ class _StakingScreenState extends State<StakingScreen> {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: appbarOnlyTitleCenter(
-        "Staking",
+        "Staking History",
         centerTitle: false,
         isBackBtnShow: true,
       ),
@@ -49,8 +49,8 @@ class _StakingScreenState extends State<StakingScreen> {
                     padding: const EdgeInsets.all(16.0),
                     child: Column(
                       children: [
-                        StakeView(controller: controller),
-                        SizedBox(height: 30.h),
+                      //  StakeView(controller: controller),
+                      //  SizedBox(height: 30.h),
                         Obx(() {
                           if (controller.isLoadingHistory.value &&
                               controller.historyList.isEmpty) {
@@ -77,29 +77,29 @@ class _StakingScreenState extends State<StakingScreen> {
                                 },
                             child: Column(
                               children: [
-                                Container(
-                                  width: getWidth(),
-                                  padding: EdgeInsets.all(8.sp),
-                                  decoration: BoxDecoration(
-                                    border: Border(
-                                      bottom: BorderSide(
-                                        color: ColorUtility.color999999
-                                            .withValues(alpha: 0.25),
-                                        width: 1.0,
-                                      ),
-                                      top: BorderSide(
-                                        color: ColorUtility.color999999
-                                            .withValues(alpha: 0.25),
-                                        width: 1.0,
-                                      ),
-                                    ),
-                                  ),
-                                  child: Text(
-                                    "Staking History",
-                                    textAlign: TextAlign.center,
-                                    style: StyleUtility.ts16white400SoroFBF8FF,
-                                  ),
-                                ),
+                                // Container(
+                                //   width: getWidth(),
+                                //   padding: EdgeInsets.all(8.sp),
+                                //   decoration: BoxDecoration(
+                                //     border: Border(
+                                //       bottom: BorderSide(
+                                //         color: ColorUtility.color999999
+                                //             .withValues(alpha: 0.25),
+                                //         width: 1.0,
+                                //       ),
+                                //       top: BorderSide(
+                                //         color: ColorUtility.color999999
+                                //             .withValues(alpha: 0.25),
+                                //         width: 1.0,
+                                //       ),
+                                //     ),
+                                //   ),
+                                //   child: Text(
+                                //     "Staking History",
+                                //     textAlign: TextAlign.center,
+                                //     style: StyleUtility.ts16white400SoroFBF8FF,
+                                //   ),
+                                // ),
                                 ListView.builder(
                                   shrinkWrap: true,
                                   itemCount:
@@ -117,7 +117,7 @@ class _StakingScreenState extends State<StakingScreen> {
                                     }
                                     var data = controller.historyList[index];
                                     return Container(
-                                      margin: EdgeInsets.only(top: 20.0),
+                                      margin: EdgeInsets.only(bottom: 20.0),
                                       decoration: BoxDecoration(
                                         color: ColorUtility.color050505
                                             .withValues(alpha: 0.10),

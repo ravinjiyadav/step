@@ -41,6 +41,48 @@ class _VestingAmountTransferScreenState
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
+
+            Text(
+              "Total Vested : ",
+              style: StyleUtility
+                  .soraRegular2F3034TextStyle
+                  .copyWith(
+                color: ColorUtility.colorFBF8FF,
+                fontSize:
+                TextSizeUtility.textSize14.sp,
+              ),
+            ),
+
+            SizedBox(
+              height: 5.h,
+            ),
+            Text(
+              "Total Staked : ",
+              style: StyleUtility
+                  .soraRegular2F3034TextStyle
+                  .copyWith(
+                color: ColorUtility.colorFBF8FF,
+                fontSize:
+                TextSizeUtility.textSize14.sp,
+              ),
+            ),
+
+            SizedBox(
+              height: 5.h,
+            ),
+
+            Text(
+              "Total Released : ",
+              style: StyleUtility
+                  .soraRegular2F3034TextStyle
+                  .copyWith(
+                color: ColorUtility.colorFBF8FF,
+                fontSize:
+                TextSizeUtility.textSize14.sp,
+              ),
+            ),
+
+
             Expanded(
               child: Obx(() {
                 if (controller.isLoading.value &&

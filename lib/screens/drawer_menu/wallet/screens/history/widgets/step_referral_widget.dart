@@ -80,6 +80,8 @@ class StepReferralWidget extends StatelessWidget {
               ? transferView(coinName)
               : data.type == "Migration"
               ? migrateView()
+              :data.type == "Vesting Transfer"
+              ? vestingTransferView(coinName)
               : airDropView(),
           //  withdrawalView(),
           // withdrawalView(),
@@ -498,6 +500,97 @@ class StepReferralWidget extends StatelessWidget {
       ),
     );
   }
+
+  Widget vestingTransferView(String coinName) {
+    return Container(
+      padding: EdgeInsets.symmetric(horizontal: 8.w),
+
+      child: Column(
+        children: [
+          Row(
+            mainAxisAlignment: MainAxisAlignment.spaceBetween,
+            children: [
+              Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text(
+                    "Transfer Date",
+                    style: StyleUtility.soraRegular999999TextStyle.copyWith(
+                      fontSize: TextSizeUtility.textSize10.sp,
+                    ),
+                  ),
+                  SizedBox(height: 2.h),
+                  Text(
+                    data.requestedDate ?? "",
+                    style: StyleUtility.soraRegular2F3034TextStyle.copyWith(
+                      color: ColorUtility.colorFBF8FF,
+                      fontSize: TextSizeUtility.textSize12.sp,
+                    ),
+                  ),
+                ],
+              ),
+
+              Column(
+                crossAxisAlignment: CrossAxisAlignment.end,
+                children: [
+                  Text(
+                    "Transfer Time",
+                    style: StyleUtility.soraRegular999999TextStyle.copyWith(
+                      fontSize: TextSizeUtility.textSize10.sp,
+                    ),
+                  ),
+                  SizedBox(height: 2.h),
+                  Text(
+                    data.requestedTime ?? "",
+                    style: StyleUtility.soraRegular2F3034TextStyle.copyWith(
+                      color: ColorUtility.colorFBF8FF,
+                      fontSize: TextSizeUtility.textSize12.sp,
+                    ),
+                  ),
+                ],
+              ),
+            ],
+          ),
+
+          SizedBox(height: 8.h),
+          Padding(
+            padding: EdgeInsets.only(bottom: 8.w),
+            child: Row(
+              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+              children: [
+               SizedBox(),
+
+                Column(
+                  crossAxisAlignment: CrossAxisAlignment.end,
+                  children: [
+                    Text(
+                      CommonMethod.deviceTypeIsIos() ? coinName : "Amount",
+                      style: StyleUtility.soraRegular999999TextStyle.copyWith(
+                        fontSize: TextSizeUtility.textSize10.sp,
+                      ),
+                    ),
+                    SizedBox(height: 7.h),
+                    Text(
+                      CommonMethod.deviceTypeIsIos()
+                          ? "${data.usdAmount} "
+                          : "${data.usdAmount} $coinName",
+                      style: StyleUtility.soraRegular2F3034TextStyle.copyWith(
+                        color: ColorUtility.color20CA3B,
+                        //ColorUtility.colorFBF8FF,
+                        fontSize: TextSizeUtility.textSize12.sp,
+                      ),
+                    ),
+                  ],
+                ),
+              ],
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+
+
 
   Widget airDropView() {
     return Container(

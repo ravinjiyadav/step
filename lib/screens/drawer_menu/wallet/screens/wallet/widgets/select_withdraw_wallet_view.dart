@@ -125,12 +125,12 @@ class SelectWithdrawWalletView extends StatelessWidget {
                 Get.back();
                 Routes.sendCoinScreen(SendType.business);
               },
-              buttonTextThird: "Transfer",
-              onButtonTap3: (){
-
-                Get.back();
-                Routes.transferScreen(TransferType.businessCoinWallet);
-              },
+              // buttonTextThird: "Transfer",
+              // onButtonTap3: (){
+              //
+              //   Get.back();
+              //   Routes.transferScreen(TransferType.businessCoinWallet);
+              // },
             ),
 
 
@@ -139,7 +139,7 @@ class SelectWithdrawWalletView extends StatelessWidget {
             SelectWalletWidget(
               title: "Vesting Wallet",
               coinName: AppStrings.coinName,
-              buttonTextFirst: "Stake",
+              buttonTextFirst: "Staking History",
               onButtonTap1: () {
                 Get.back();
                 Routes.stakingScreen();
