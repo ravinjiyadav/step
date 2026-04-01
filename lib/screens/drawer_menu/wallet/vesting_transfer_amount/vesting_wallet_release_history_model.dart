@@ -118,8 +118,9 @@ class Data {
   int? currentPage;
   int? userId;
   List<History>? history;
+  WalletSummary? walletSummary;
 
-  Data({this.currentPage, this.userId, this.history});
+  Data({this.currentPage, this.userId, this.history, this.walletSummary});
 
   Data.fromJson(Map<String, dynamic> json) {
     currentPage = json['currentPage'];
@@ -130,6 +131,10 @@ class Data {
         history!.add(new History.fromJson(v));
       });
     }
+
+    walletSummary = json['wallet_summary'] != null
+        ? new WalletSummary.fromJson(json['wallet_summary'])
+        : null;
   }
 
   Map<String, dynamic> toJson() {
@@ -164,6 +169,29 @@ class History {
     data['release_date'] = this.releaseDate;
     data['status'] = this.status;
     data['currency_name'] = this.currencyName;
+    return data;
+  }
+}
+
+
+class WalletSummary {
+  String? totalVested;
+  String? totalStaked;
+  String? totalReleased;
+
+  WalletSummary({this.totalVested, this.totalStaked, this.totalReleased});
+
+  WalletSummary.fromJson(Map<String, dynamic> json) {
+    totalVested = json['total_vested'];
+    totalStaked = json['total_staked'];
+    totalReleased = json['total_released'];
+  }
+
+  Map<String, dynamic> toJson() {
+    final Map<String, dynamic> data = new Map<String, dynamic>();
+    data['total_vested'] = this.totalVested;
+    data['total_staked'] = this.totalStaked;
+    data['total_released'] = this.totalReleased;
     return data;
   }
 }

@@ -6,6 +6,11 @@ import 'package:step_app/screens/drawer_menu/wallet/vesting_transfer_amount/vest
 class VestingTransferAmountController extends GetxController {
   RxList<History> vestingWalletHistoryList = <History>[].obs;
 
+  Rx<WalletSummary> walletSummary = WalletSummary().obs;
+
+
+
+
   RxBool isLoading = false.obs;
   RxBool hasMore = true.obs;
   RxInt page = 1.obs;
@@ -26,6 +31,11 @@ class VestingTransferAmountController extends GetxController {
       await WithdrawWalletRepository.vestingWalletReleaseHistory(rawData)
           .then((value) async {
         if (value.success == true) {
+
+
+          walletSummary.value = value.data!.walletSummary!;
+
+
           List<History> history = value.data?.history ?? [];
           if (history.isEmpty) {
             hasMore.value = false; // No more posts to load

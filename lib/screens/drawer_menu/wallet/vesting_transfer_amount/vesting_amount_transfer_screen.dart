@@ -38,12 +38,22 @@ class _VestingAmountTransferScreenState
       ),
       body: Padding(
         padding: const EdgeInsets.all(16.0),
-        child: Column(
+        child:
+
+
+        Obx(() =>
+
+
+        controller.isLoading.value == true ?
+
+        circleProgressIndCustom() :
+
+            Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
 
             Text(
-              "Total Vested : ",
+              "Total Vested : ${controller.walletSummary.value.totalVested}",
               style: StyleUtility
                   .soraRegular2F3034TextStyle
                   .copyWith(
@@ -57,7 +67,7 @@ class _VestingAmountTransferScreenState
               height: 5.h,
             ),
             Text(
-              "Total Staked : ",
+              "Total Staked : ${controller.walletSummary.value.totalStaked}",
               style: StyleUtility
                   .soraRegular2F3034TextStyle
                   .copyWith(
@@ -72,7 +82,7 @@ class _VestingAmountTransferScreenState
             ),
 
             Text(
-              "Total Released : ",
+              "Total Released : ${controller.walletSummary.value.totalReleased}",
               style: StyleUtility
                   .soraRegular2F3034TextStyle
                   .copyWith(
@@ -98,7 +108,7 @@ class _VestingAmountTransferScreenState
                 return NotificationListener<ScrollNotification>(
                   onNotification: (ScrollNotification scrollInfo) {
                     if (scrollInfo.metrics.pixels ==
-                            scrollInfo.metrics.maxScrollExtent &&
+                        scrollInfo.metrics.maxScrollExtent &&
                         !controller.isLoading.value) {
                       AppLogger.logD("Fetch Next");
                       controller.fetchVestingWalletReleaseHistory();
@@ -107,7 +117,7 @@ class _VestingAmountTransferScreenState
                   },
                   child: ListView.builder(
                     itemCount:
-                        controller.vestingWalletHistoryList.length +
+                    controller.vestingWalletHistoryList.length +
                         (controller.hasMore.value ? 1 : 0),
                     itemBuilder: (context, index) {
                       if (index == controller.vestingWalletHistoryList.length &&
@@ -140,7 +150,7 @@ class _VestingAmountTransferScreenState
                                 color: ColorUtility.color5383D2.withValues(
                                   alpha: 0.20,
                                 ),
-                                
+
                                 borderRadius: BorderRadius.only(
                                   topRight: Radius.circular(8.w),
                                   topLeft: Radius.circular(8.w),
@@ -151,11 +161,11 @@ class _VestingAmountTransferScreenState
                               padding: EdgeInsets.all(8.w),
                               child: Row(
                                 mainAxisAlignment:
-                                    MainAxisAlignment.spaceBetween,
+                                MainAxisAlignment.spaceBetween,
                                 children: [
                                   Column(
                                     crossAxisAlignment:
-                                        CrossAxisAlignment.start,
+                                    CrossAxisAlignment.start,
                                     children: [
                                       Text(
                                         CommonMethod.deviceTypeIsIos()
@@ -164,9 +174,9 @@ class _VestingAmountTransferScreenState
                                         style: StyleUtility
                                             .soraRegular999999TextStyle
                                             .copyWith(
-                                              fontSize:
-                                                  TextSizeUtility.textSize10.sp,
-                                            ),
+                                          fontSize:
+                                          TextSizeUtility.textSize10.sp,
+                                        ),
                                       ),
                                       SizedBox(height: 7.h),
                                       Text(
@@ -176,25 +186,25 @@ class _VestingAmountTransferScreenState
                                         style: StyleUtility
                                             .soraRegular999999TextStyle
                                             .copyWith(
-                                              color: ColorUtility.colorFBF8FF,
-                                              fontSize:
-                                                  TextSizeUtility.textSize12.sp,
-                                            ),
+                                          color: ColorUtility.colorFBF8FF,
+                                          fontSize:
+                                          TextSizeUtility.textSize12.sp,
+                                        ),
                                       ),
                                     ],
                                   ),
                                   Column(
                                     crossAxisAlignment:
-                                        CrossAxisAlignment.start,
+                                    CrossAxisAlignment.start,
                                     children: [
                                       Text(
                                         "Released Date",
                                         style: StyleUtility
                                             .soraRegular999999TextStyle
                                             .copyWith(
-                                              fontSize:
-                                                  TextSizeUtility.textSize10.sp,
-                                            ),
+                                          fontSize:
+                                          TextSizeUtility.textSize10.sp,
+                                        ),
                                       ),
                                       SizedBox(height: 2.h),
                                       Text(
@@ -202,25 +212,25 @@ class _VestingAmountTransferScreenState
                                         style: StyleUtility
                                             .soraRegular2F3034TextStyle
                                             .copyWith(
-                                              color: ColorUtility.colorFBF8FF,
-                                              fontSize:
-                                                  TextSizeUtility.textSize12.sp,
-                                            ),
+                                          color: ColorUtility.colorFBF8FF,
+                                          fontSize:
+                                          TextSizeUtility.textSize12.sp,
+                                        ),
                                       ),
                                     ],
                                   ),
                                   Column(
                                     crossAxisAlignment:
-                                        CrossAxisAlignment.start,
+                                    CrossAxisAlignment.start,
                                     children: [
                                       Text(
                                         "Status",
                                         style: StyleUtility
                                             .soraRegular999999TextStyle
                                             .copyWith(
-                                              fontSize:
-                                                  TextSizeUtility.textSize12.sp,
-                                            ),
+                                          fontSize:
+                                          TextSizeUtility.textSize12.sp,
+                                        ),
                                       ),
                                       SizedBox(height: 7.h),
                                       Text(
@@ -228,10 +238,10 @@ class _VestingAmountTransferScreenState
                                         style: StyleUtility
                                             .soraRegular2F3034TextStyle
                                             .copyWith(
-                                              color: ColorUtility.colorFBF8FF,
-                                              fontSize:
-                                                  TextSizeUtility.textSize12.sp,
-                                            ),
+                                          color: ColorUtility.colorFBF8FF,
+                                          fontSize:
+                                          TextSizeUtility.textSize12.sp,
+                                        ),
                                       ),
                                     ],
                                   ),
@@ -247,8 +257,12 @@ class _VestingAmountTransferScreenState
               }),
             ),
           ],
-        ),
+        ),),
       ),
+
+
+
+
     );
   }
 }
