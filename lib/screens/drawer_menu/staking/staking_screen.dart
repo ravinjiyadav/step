@@ -366,20 +366,49 @@ class _StakingScreenState extends State<StakingScreen> {
                                                       fontsize: TextSizeUtility
                                                           .textSize14
                                                           .sp,
+                                                      // buttonText:
+                                                      //     CommonMethod.deviceTypeIsIos()
+                                                      //     ? "Collect"
+                                                      //     : "Claim",
+                                                      // buttonType:
+                                                      //     data.claim == 0
+                                                      //     ? ButtonType
+                                                      //           .disableType
+                                                      //     : null,
+
                                                       buttonText:
-                                                          CommonMethod.deviceTypeIsIos()
-                                                          ? "Collect"
+                                                      data.claim == 1
+                                                          ? "Claimed"
                                                           : "Claim",
+
                                                       buttonType:
-                                                          data.claim == 0
+                                                      //  data.claim == 0 ||  data.isEnable == true
+                                                      data.isEnable ==
+                                                          false ||
+                                                          data.claim == 1
                                                           ? ButtonType
-                                                                .disableType
+                                                          .disableType
                                                           : null,
+
                                                       width: 100.w,
                                                       height: 35.h,
-                                                      onTap: data.claim == 0
+                                                      // onTap: data.claim == 0
+                                                      //     ? null
+                                                      //     : () {},
+
+                                                      onTap:
+                                                      data.isEnable ==
+                                                          false ||
+                                                          data.claim == 1
                                                           ? null
-                                                          : () {},
+                                                          : () {
+                                                        controller
+                                                            .claimStackApi(
+                                                          data,
+                                                        );
+                                                      },
+
+
                                                     ),
                                                   ],
                                                 ),

@@ -123,6 +123,8 @@ class ApiEndPoint {
   static const claimMigrationAmount = "/v3/claimMigrationAmount";
   static const cancelWithdrawalRequest = "/v3/cancelWithdrawalRequest";
 
+  static const stakingRelease = "/v3/stakingRelease";
+
   //send  coin
 
   static const transferCreditInfo = "/v3/transferCreditInfo/";

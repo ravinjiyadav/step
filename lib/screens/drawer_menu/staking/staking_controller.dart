@@ -5,6 +5,8 @@ import 'package:step_app/networking/repository/staking_repository.dart';
 import 'package:step_app/screens/drawer_menu/staking/model/staking_history_model.dart';
 import 'package:step_app/screens/drawer_menu/staking/model/staking_model.dart';
 import 'package:step_app/utilities/app_notifier.dart';
+import '../../../networking/common_show_dialogs.dart';
+import '../../../networking/repository/withdraw_wallet_repository.dart';
 import '../wallet/controller/wallet_controller.dart';
 
 class StakingController extends GetxController {
@@ -125,6 +127,33 @@ class StakingController extends GetxController {
       isLoadingHistory.value = false;
     }
   }
+
+
+  Future<void> claimStackApi(History data) async {
+    data.isClaimLoading.value = true;
+
+    AppLogger.logD("Clicked");
+    final Map<String, dynamic> rawData = {"stak_id": data.id};
+
+    final Map res = await WithdrawWalletRepository.claimStackApi(
+      rawData,
+    );
+
+    if (res["success"]) {
+      AppNotifier.showSuccessSnackBar(message: res["msg"] ?? "");
+
+      resetScreen();
+
+      fetchStakingHistory();
+    } else {
+      showdialogApiError(res["msg"]);
+    }
+
+    data.isClaimLoading.value = false;
+  }
+
+
+
 
   resetScreen() {
     isLoadingHistory = false.obs;

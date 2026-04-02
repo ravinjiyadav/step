@@ -1,5 +1,7 @@
 // ignore_for_file: prefer_collection_literals
 
+import 'package:get/get_rx/src/rx_types/rx_types.dart';
+
 class StakingHistoryModel {
   bool? success;
   int? status;
@@ -61,35 +63,43 @@ class Data {
 }
 
 class History {
+  int? id;
   int? stakeAmount;
   int? durationMonth;
   int? apy;
   String? date;
   String? releaseDate;
   int? claim;
+  bool? isEnable;
   String? releaseAmount;
   String? stakeAmountCoinName;
   String? releaseAmountCoinName;
+  RxBool isClaimLoading = false.obs;
 
   History(
-      {this.stakeAmount,
+      {
+        this.stakeAmount,
+        this.id,
       this.durationMonth,
       this.apy,
       this.date,
       this.releaseDate,
       this.claim,
+      this.isEnable,
       this.releaseAmount,
       this.stakeAmountCoinName,
       this.releaseAmountCoinName
       });
 
   History.fromJson(Map<String, dynamic> json) {
+    id = json['id'];
     stakeAmount = json['stake_amount'];
     durationMonth = json['duration_month'];
     apy = json['apy'];
     date = json['date'];
     releaseDate = json['release_date'];
     claim = json['claim'];
+    isEnable = json['is_enable'];
     releaseAmount = json['release_amount'];
     stakeAmountCoinName = json['stake_amount_coinname'];
     releaseAmountCoinName = json['release_amount_coinname'];
@@ -97,12 +107,14 @@ class History {
 
   Map<String, dynamic> toJson() {
     final Map<String, dynamic> data = Map<String, dynamic>();
+    data['id'] = id;
     data['stake_amount'] = stakeAmount;
     data['duration_month'] = durationMonth;
     data['apy'] = apy;
     data['date'] = date;
     data['release_date'] = releaseDate;
     data['claim'] = claim;
+    data['is_enable'] = isEnable;
     data['release_amount'] = releaseAmount;
     data['stake_amount_coinname'] = stakeAmountCoinName;
     data['release_amount_coinname'] = releaseAmountCoinName;
